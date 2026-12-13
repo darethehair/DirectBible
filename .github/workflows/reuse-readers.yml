@@ -1,24 +1,49 @@
 name: Existing reader integration
 on:
   workflow_dispatch:
+    inputs:
+      full_preview:
+        description: 'Package the complete private ZIP'
+        type: boolean
+        default: false
+      visual_audit:
+        description: 'Capture the full screenshot matrix'
+        type: boolean
+        default: true
+      stage_branch:
+        description: 'Update private deployment branch (does not enable Pages)'
+        type: boolean
+        default: false
   push:
     paths:
       - '.github/workflows/reuse-readers.yml'
       - 'integration/**'
+concurrency:
+  group: directbible-private-integration-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   stage:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
-      contents: read
       actions: read
+      # Only used by explicitly requested private branch staging.
+      contents: write
     steps:
       - uses: actions/checkout@v4
+      - name: Restore pinned reader archive cache
+        id: reader-cache
+        uses: actions/cache@v4
+        with:
+          path: pinned-readers.zip
+          key: directbible-readers-b40bf92f58ca60c579d996ed649141eaf03fb2254695b31d9596a8f290a82b69
       - name: Retrieve verified original reader distributions
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api repos/darethehair/DirectBible/actions/artifacts/16649853614/zip > pinned-readers.zip
+          if ! echo 'b40bf92f58ca60c579d996ed649141eaf03fb2254695b31d9596a8f290a82b69  pinned-readers.zip' | sha256sum -c --status 2>/dev/null; then
+            gh api repos/darethehair/DirectBible/actions/artifacts/16649853614/zip > pinned-readers.zip
+          fi
           echo 'b40bf92f58ca60c579d996ed649141eaf03fb2254695b31d9596a8f290a82b69  pinned-readers.zip' | sha256sum -c -
           unzip -q pinned-readers.zip nt.zip ot.zip
           echo '4dfd7f80f3aaed2bc54e6de477e8884f4e9420f2a964dbd9edfdd177acc49e00  nt.zip' | sha256sum -c -
@@ -68,9 +93,47 @@ jobs:
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           node integration/readers.test.mjs || { tail -100 /tmp/native-http.log; exit 1; }
-          node integration/visual-audit.mjs
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.visual_audit }}" == "true" ]]; then
+            node integration/visual-audit.mjs
+          fi
+      - name: Package verified interface-only update
+        run: |
+          mkdir -p interface-update
+          cp integration/index.html integration/update.sh interface-update/
+          sha256sum interface-update/index.html > interface-update/checksums.txt
+          printf '%s\n' "$GITHUB_SHA" > interface-update/revision.txt
       - uses: actions/upload-artifact@v4
-        if: always()
+        with:
+          name: directbible-interface-update
+          path: interface-update/
+          retention-days: 14
+      - name: Stage verified site in private deployment branch
+        if: github.event_name == 'workflow_dispatch' && inputs.stage_branch && github.ref == 'refs/heads/main'
+        run: |
+          # Publish to a repository branch only; no Pages activation or visibility change.
+          # Require the repository to be private before writing any reader assets.
+          test "${{ github.event.repository.private }}" = "true"
+          cp reader-provenance.json integrated/
+          touch integrated/.nojekyll
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          branch=private-preview
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            git fetch --depth=1 origin "$branch"
+            git worktree add --detach /tmp/directbible-publish FETCH_HEAD
+          else
+            git worktree add --detach /tmp/directbible-publish HEAD
+            git -C /tmp/directbible-publish switch --orphan directbible-preview-initial
+          fi
+          rsync -a --delete --exclude=.git integrated/ /tmp/directbible-publish/
+          git -C /tmp/directbible-publish add -A
+          if ! git -C /tmp/directbible-publish diff --cached --quiet; then
+            git -C /tmp/directbible-publish commit -m "Verified DirectBible preview $GITHUB_SHA"
+            git -C /tmp/directbible-publish push origin HEAD:refs/heads/private-preview
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.visual_audit
         with:
           name: visual-audit
           path: visual-audit/
@@ -81,6 +144,7 @@ jobs:
           path: reader-provenance.json
           retention-days: 14
       - name: Package verified private preview
+        if: github.event_name == 'workflow_dispatch' && inputs.full_preview
         run: |
           cp reader-provenance.json integrated/
           cat > integrated/README.txt <<'EOF'
@@ -98,6 +162,7 @@ jobs:
           Stop the local server with Ctrl+C.
           EOF
       - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && inputs.full_preview
         with:
           name: directbible-private-preview
           path: integrated/
