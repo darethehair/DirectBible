@@ -21,6 +21,22 @@ try {
  assert.ok(await frame.locator(".study-card button[data-token]").count(),"Original OT alignment missing");
  await page.locator("#nt").click();
  await frame.locator("#ref").waitFor({timeout:60000});
+ const lookup=async ref=>{
+   await page.locator("#reference").fill(ref);
+   await page.locator("#lookup button").click();
+ };
+ await lookup("Genesis 1:1");
+ await frame.locator("#book-select").waitFor({state:"visible",timeout:120000});
+ await frame.locator(".study-card [data-tradition=mt] .layer-original").first().waitFor({timeout:120000});
+ await page.waitForFunction(()=>document.querySelector("#lookup-status").textContent.includes("OT reader."));
+ assert.equal(await frame.locator("#book-select").inputValue(),"Genesis");
+ assert.equal(await frame.locator("#chapter-select").inputValue(),"1");
+ await lookup("John 3:16");
+ await frame.locator("#ref").waitFor({timeout:60000});
+ await page.waitForFunction(()=>document.querySelector("#lookup-status").textContent.includes("NT reader."));
+ await frame.locator("body").getByText(/God so loved the world/i).first().waitFor({timeout:60000});
+ assert.equal(await frame.locator("#book").inputValue(),"john");
+ assert.equal(await frame.locator("#chapter").inputValue(),"3");
  assert.deepEqual(errors,[]);
  console.log("Existing NT and OT readers loaded and navigated through DirectBible");
 }finally{await browser.close()}
