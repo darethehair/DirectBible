@@ -73,3 +73,26 @@ jobs:
           name: reader-provenance
           path: reader-provenance.json
           retention-days: 14
+      - name: Package verified private preview
+        run: |
+          cp reader-provenance.json integrated/
+          cat > integrated/README.txt <<'EOF'
+          DirectBible private integration preview — AIDBT
+          Extract this entire archive into a new directory.
+          From that directory run:
+            python3 -m http.server 8000 --bind 127.0.0.1
+          Open http://127.0.0.1:8000/ in your browser.
+          Do not open index.html directly as a file.
+          Use a dedicated localhost port/profile to avoid existing app storage collisions.
+          NT and provisional OT distributions are unchanged; common navigation/settings
+          are provided by the integration shell. Some remote resources still need
+          Internet access. Full offline, narration, manuscript and feature-parity
+          verification is outstanding. Not for public redistribution.
+          Stop the local server with Ctrl+C.
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: directbible-private-preview
+          path: integrated/
+          retention-days: 14
+          compression-level: 3
