@@ -6,6 +6,15 @@ try {
  const errors=[];
  page.on("pageerror",e=>{errors.push(e.message);console.error(e.message)});
  await page.goto("http://127.0.0.1:8000/");
+ assert.equal(await page.locator("#reader").isVisible(),false);
+ assert.equal(await page.locator("#picker").isVisible(),false);
+ const a=await page.locator("#resume").boundingBox(),b=await page.locator("#quick-picker").boundingBox();
+ assert.ok(Math.abs(a.width-b.width)<1&&Math.abs(a.height-b.height)<1,"Startup tiles must be equal");
+ await page.locator("#quick-picker").click();
+ await page.locator("#picker-grid").getByRole("button",{name:"New Testament",exact:true}).click();
+ await page.locator("#picker-grid").getByRole("button",{name:"John",exact:true}).click();
+ await page.locator("#picker-grid").getByRole("button",{name:"1",exact:true}).click({timeout:60000});
+ await page.locator("#picker-grid").getByRole("button",{name:"1",exact:true}).click({timeout:60000});
  const frame=page.frameLocator("#reader");
  await frame.locator("#book option[value=john]").waitFor({state:"attached",timeout:60000});
  await frame.locator("#ref").fill("John 1:1");
@@ -82,7 +91,11 @@ try {
  assert.equal(await frame.locator("#widthSelect").inputValue(),"full");
  assert.equal(await frame.locator("#greekFont").inputValue(),"gentium");
  assert.equal(await frame.locator("#englishFont").inputValue(),"georgia");
+ await page.waitForFunction(()=>JSON.parse(localStorage.getItem("directbible.last")||"null")?.label==="John 3:16");
  await page.reload();
+ assert.equal(await page.locator("#last-passage").textContent(),"John 3:16");
+ await page.locator("#resume").click();
+ await frame.locator("#book option[value=john]").waitFor({state:"attached",timeout:60000});
  assert.equal(await page.locator("#shared-transliteration").isChecked(),false);
  assert.equal(await page.locator("#shared-literal").isChecked(),true);
  assert.equal(await page.locator("#shared-theme").inputValue(),"light");
