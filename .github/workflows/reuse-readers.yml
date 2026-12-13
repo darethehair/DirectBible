@@ -71,3 +71,12 @@ jobs:
           name: reader-provenance
           path: reader-provenance.json
           retention-days: 14
+      - name: Retain exact upstream archives for reproducible private builds
+        uses: actions/upload-artifact@v4
+        with:
+          name: pinned-reader-archives
+          path: |
+            nt.zip
+            ot.zip
+          retention-days: 90
+          compression-level: 0
