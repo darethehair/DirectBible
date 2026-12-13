@@ -6,7 +6,7 @@ on:
       - '.github/workflows/import-audit.yml'
 jobs:
   import-audit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     permissions:
       contents: read
