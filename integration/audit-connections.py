@@ -1,0 +1,79 @@
+import json,re,gzip,collections,unicodedata,hashlib
+from pathlib import Path
+
+root=Path("integrated")
+html=(root/"index.html").read_text()
+rows=json.loads(re.search(r"const scriptureConnections=(\[[^\n]+\]);",html)[1])
+books=json.loads((root/"nt/data/books.json").read_text())["books"]
+nt={b["name"]:b["slug"] for b in books}
+codes={b["name"]:b["code"] for b in json.loads(re.search(r"const otCatalog=(\[[^\n]+\]);",html)[1])}
+idx=json.loads((root/"ot/corpus/index.json").read_text())
+nav=collections.defaultdict(list)
+for v in idx["navigation"]:
+    tr,edition,code,*_=v["id"].split("/")
+    suffix=v["native_reference"].split(" ")[-1]
+    nav[tr,code,suffix].append(v["id"])
+mapping=collections.defaultdict(set)
+for part in idx["parts"]["correspondence"]:
+    with gzip.open(root/"ot/corpus"/part["file"],"rt") as f:
+        for entry in json.load(f):
+            for mid in entry["mt"]: mapping[mid].update(entry["lxx"])
+def parse(ref):
+    m=re.fullmatch(r"(.+) (\d+):(\d+)",ref)
+    if not m: raise ValueError(ref)
+    return m[1],int(m[2]),int(m[3])
+def native(ref,tr):
+    b,c,v=parse(ref)
+    return nav[tr,codes[b],f"{c}:{v}"]
+def normalize(s):
+    return re.findall(r"[α-ω]+", "".join(c for c in unicodedata.normalize("NFD",s.lower().replace("ς","σ")) if not unicodedata.combining(c)))
+def common(a,b):
+    # Longest contiguous normalized token run; evidence, not certification.
+    best=0
+    prev=[0]*(len(b)+1)
+    for x in a:
+        curr=[0]+[prev[j]+1 if x==y else 0 for j,y in enumerate(b)]
+        best=max(best,max(curr))
+        prev=curr
+    return best
+chapters={}
+parts_by_book=collections.defaultdict(list)
+for p in idx["parts"]["verses"]: parts_by_book[p["book"]].append(p)
+# Load each needed OT book once; retain only verse text, not alignment graphs.
+texts={}
+needed={codes[parse(ref)[0]] for row in rows for ref in row[1:3]}
+for code in needed:
+    for p in parts_by_book[code]:
+        with gzip.open(root/"ot/corpus"/p["file"],"rt") as f:
+            for verse in json.load(f): texts[verse["id"]]=verse["source_text"]
+result=[]
+seen=set()
+for row in rows:
+    n,m,g,note=row
+    key=tuple(row[:3])
+    if key in seen: raise ValueError("duplicate "+str(key))
+    seen.add(key)
+    b,c,v=parse(n)
+    path=root/"nt/data"/nt[b]/f"{c:02}.json"
+    if path not in chapters: chapters[path]={str(x["v"]):x for x in json.loads(path.read_text())["verses"]}
+    verse=chapters[path].get(str(v))
+    mt=native(m,"mt"); lxx=native(g,"lxx")
+    if not verse: status="missing-nt"
+    elif not mt or not lxx:
+        status="ot-not-in-snapshot" if any(not parts_by_book[codes[parse(ref)[0]]] for ref in (m,g)) else "native-reference-missing"
+    elif len(mt)!=1 or len(lxx)!=1: status="ambiguous-native-reference"
+    elif lxx[0] not in mapping[mt[0]]: status="correspondence-review"
+    else: status="references-and-project-mapping-match"
+    expected=sorted({i for mid in mt for i in mapping[mid]})
+    item={"nt":n,"mt":m,"lxx":g,"status":status,"mt_ids":mt,"lxx_ids":lxx,"mapped_lxx_ids":expected}
+    if verse and len(lxx)==1 and lxx[0] in texts:
+        a=normalize(verse["greek"]); b=normalize(texts[lxx[0]])
+        item.update(nt_greek=verse["greek"],lxx_greek=texts[lxx[0]],longest_exact_token_run=common(a,b))
+    result.append(item)
+counts=collections.Counter(x["status"] for x in result)
+report={"scope":"Pinned snapshot reference and correspondence audit only; no quotation certification","inventory_sha256":hashlib.sha256(json.dumps(rows,ensure_ascii=False,separators=(",",":")).encode()).hexdigest(),"counts":dict(counts),"records":result}
+Path("connection-audit.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
+print(json.dumps({"total":len(result),"counts":dict(counts)},indent=2))
+for x in result:
+    if x["status"] not in ("references-and-project-mapping-match","ot-not-in-snapshot"): print(x["nt"],x["mt"],x["lxx"],x["status"],x["mapped_lxx_ids"])
+if counts["missing-nt"]: raise SystemExit("Invalid NT references")
