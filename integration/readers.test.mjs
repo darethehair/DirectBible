@@ -25,6 +25,8 @@ try {
    await page.locator("#reference").fill(ref);
    await page.locator("#lookup button").click();
  };
+ await page.locator("#shared-width").selectOption("wide");
+ assert.equal(await frame.locator("#widthSelect").inputValue(),"wide");
  await page.locator("#shared-theme").selectOption("dark");
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#themeSelect")?.value==="dark");
  await lookup("Genesis 1:1");
@@ -34,6 +36,9 @@ try {
  assert.equal(await frame.locator("#book-select").inputValue(),"Genesis");
  assert.equal(await frame.locator("#chapter-select").inputValue(),"1");
  assert.equal(await frame.locator("#theme-select").inputValue(),"dark");
+ assert.equal(await frame.locator("#width-select").inputValue(),"wide");
+ await page.locator("#shared-width").selectOption("full");
+ assert.equal(await frame.locator("#width-select").inputValue(),"full");
  await page.locator("#shared-theme").selectOption("light");
  assert.equal(await frame.locator("#theme-select").inputValue(),"light");
  await lookup("John 3:16");
@@ -44,8 +49,11 @@ try {
  assert.equal(await frame.locator("#chapter").inputValue(),"3");
  assert.equal(await frame.locator("#verse").inputValue(),"16");
  assert.equal(await frame.locator("#themeSelect").inputValue(),"light");
+ assert.equal(await frame.locator("#widthSelect").inputValue(),"full");
  await page.reload();
  assert.equal(await page.locator("#shared-theme").inputValue(),"light");
+ assert.equal(await page.locator("#shared-width").inputValue(),"full");
+ await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#widthSelect")?.value==="full");
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#themeSelect")?.value==="light");
  assert.deepEqual(errors,[]);
  console.log("Existing NT and OT readers loaded and navigated through DirectBible");
