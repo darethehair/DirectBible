@@ -3,9 +3,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DirectBible — AIDBT integration preview</title>
 <style>
-:root{color-scheme:light dark;font:100% system-ui,sans-serif}body{margin:0;display:flex;flex-direction:column;height:100dvh}header{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.6rem 1rem;border-bottom:1px solid #8886}strong{font-size:1.15rem}small{opacity:.75}nav{display:flex;gap:.4rem;margin-left:auto}button{font:inherit;padding:.4rem .7rem;border:1px solid #888;border-radius:.4rem;cursor:pointer}button[aria-pressed=true]{outline:2px solid currentColor;font-weight:bold}iframe{flex:1;width:100%;min-height:0;border:0}
+:root{color-scheme:light dark;font:100% system-ui,sans-serif}body{margin:0;display:flex;flex-direction:column;height:100dvh}header{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.6rem 1rem;border-bottom:1px solid #8886}strong{font-size:1.15rem}small{opacity:.75}form{display:flex;gap:.35rem;flex-wrap:wrap}input{font:inherit;min-width:10rem;padding:.35rem}#lookup-status{font-size:.8rem}nav{display:flex;gap:.4rem;margin-left:auto}button{font:inherit;padding:.4rem .7rem;border:1px solid #888;border-radius:.4rem;cursor:pointer}button[aria-pressed=true]{outline:2px solid currentColor;font-weight:bold}iframe{flex:1;width:100%;min-height:0;border:0}
 </style>
-<header><strong>DirectBible</strong><small>AI Direct Bible Translation · Integration preview</small><nav aria-label="Testament"><button id="ot" aria-pressed="false">Old Testament</button><button id="nt" aria-pressed="true">New Testament</button></nav></header>
+<header><strong>DirectBible</strong><small>AI Direct Bible Translation · Integration preview</small><nav aria-label="Testament"><button id="ot" aria-pressed="false">Old Testament</button><button id="nt" aria-pressed="true">New Testament</button></nav><form id="lookup"><input id="reference" aria-label="Bible reference" placeholder="Genesis 1:1 or John 3:16" required><button>Go</button></form><span id="lookup-status" role="status"></span></header>
 <iframe id="reader" title="Original Bible reader" src="nt/reader-lab.html"></iframe>
 <script>
 const reader=document.getElementById('reader'),urls={nt:'nt/reader-lab.html',ot:'ot/index.html'};
@@ -17,5 +17,32 @@ function choose(key){
  for(const id of ['nt','ot'])document.getElementById(id).setAttribute('aria-pressed',String(id===key));
 }
 for(const id of ['nt','ot'])document.getElementById(id).addEventListener('click',()=>choose(id));
+const otBooks="Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|1 Samuel|2 Samuel|1 Kings|2 Kings|1 Chronicles|2 Chronicles|Ezra|Nehemiah|Esther|Job|Psalms|Proverbs|Ecclesiastes|Song of Songs|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi".split("|");
+const ntBooks="Matthew|Mark|Luke|John|Acts|Romans|1 Corinthians|2 Corinthians|Galatians|Ephesians|Philippians|Colossians|1 Thessalonians|2 Thessalonians|1 Timothy|2 Timothy|Titus|Philemon|Hebrews|James|1 Peter|2 Peter|1 John|2 John|3 John|Jude|Revelation".split("|");
+let request=0;
+document.getElementById('lookup').addEventListener('submit',async e=>{
+ e.preventDefault();const token=++request,status=document.getElementById('lookup-status');
+ const ref=document.getElementById('reference').value.trim();
+ const match=ref.match(/^(.*?)\s+(\d+)(?::.*)?$/);
+ const name=match?.[1].toLowerCase();
+ const key=otBooks.some(b=>b.toLowerCase()===name)?'ot':ntBooks.some(b=>b.toLowerCase()===name)?'nt':null;
+ if(!key){status.textContent='Use a full Bible book name followed by a chapter.';return}
+ choose(key);status.textContent='Opening '+ref+'…';
+ const deadline=Date.now()+60000;
+ while(Date.now()<deadline&&token===request&&active===key){
+  try{
+   const doc=reader.contentDocument;
+   const input=doc.querySelector(key==='nt'?'#ref':'#passage-query');
+   const button=doc.querySelector(key==='nt'?'#refForm button':'#find-passage');
+   const select=doc.querySelector(key==='nt'?'#book':'#book-select');
+   if(input&&button&&select&&select.options.length>2&&input.getClientRects().length){
+    input.value=ref;input.dispatchEvent(new Event('input',{bubbles:true}));button.click();
+    status.textContent='Reference sent to '+(key==='nt'?'NT':'OT')+' reader.';return;
+   }
+  }catch{}
+  await new Promise(resolve=>setTimeout(resolve,100));
+ }
+ if(token===request)status.textContent='Reader unavailable or selection changed.';
+});
 </script>
 </html>
