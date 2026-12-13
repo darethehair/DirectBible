@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DirectBible — AIDBT integration preview</title>
+<style>
+:root{color-scheme:light dark;font:100% system-ui,sans-serif}body{margin:0;display:flex;flex-direction:column;height:100dvh}header{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.6rem 1rem;border-bottom:1px solid #8886}strong{font-size:1.15rem}small{opacity:.75}nav{display:flex;gap:.4rem;margin-left:auto}button{font:inherit;padding:.4rem .7rem;border:1px solid #888;border-radius:.4rem;cursor:pointer}button[aria-pressed=true]{outline:2px solid currentColor;font-weight:bold}iframe{flex:1;width:100%;min-height:0;border:0}
+</style>
+<header><strong>DirectBible</strong><small>AI Direct Bible Translation · Integration preview</small><nav aria-label="Testament"><button id="ot" aria-pressed="false">Old Testament</button><button id="nt" aria-pressed="true">New Testament</button></nav></header>
+<iframe id="reader" title="Original Bible reader" src="nt/reader-lab.html"></iframe>
+<script>
+const reader=document.getElementById('reader'),urls={nt:'nt/reader-lab.html',ot:'ot/index.html'};
+let active='nt';const locations={...urls};
+function choose(key){
+ if(key===active)return;
+ try{const url=new URL(reader.contentWindow.location.href);const base=new URL(urls[active],location.href);if(url.origin===base.origin&&url.pathname.startsWith(base.pathname.slice(0,base.pathname.lastIndexOf('/')+1)))locations[active]=url.href}catch{}
+ active=key;reader.src=locations[key];
+ for(const id of ['nt','ot'])document.getElementById(id).setAttribute('aria-pressed',String(id===key));
+}
+for(const id of ['nt','ot'])document.getElementById(id).addEventListener('click',()=>choose(id));
+</script>
+</html>
