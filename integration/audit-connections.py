@@ -69,7 +69,7 @@ for code in needed:
 result=[]
 seen=set()
 for row in rows:
-    n,m,g,note=row
+    n,m,g,note=row[:4]
     key=tuple(row[:3])
     if key in seen: raise ValueError("duplicate "+str(key))
     seen.add(key)
@@ -84,7 +84,7 @@ for row in rows:
     elif not set(lxx).issubset({i for mid in mt for i in mapping[mid]}): status="correspondence-review"
     else: status="references-and-project-mapping-match"
     expected=sorted({i for mid in mt for i in mapping[mid]})
-    item={"nt":n,"mt":m,"lxx":g,"editorial_summary":note,"status":status,"mt_ids":mt,"lxx_ids":lxx,"mapped_lxx_ids":expected}
+    item={"nt":n,"mt":m,"lxx":g,"editorial_summary":note,"editorial_category":row[4] if len(row)>4 else None,"status":status,"mt_ids":mt,"lxx_ids":lxx,"mapped_lxx_ids":expected}
     if mt and all(i in texts for i in mt): item["mt_original"]=" ".join(texts[i] for i in mt)
     if verse and lxx and all(i in texts for i in lxx):
         greek=" ".join(texts[i] for i in lxx)
