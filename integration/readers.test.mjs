@@ -34,9 +34,10 @@ try {
  await lookup("John 3:16");
  await frame.locator("#ref").waitFor({timeout:60000});
  await page.waitForFunction(()=>document.querySelector("#lookup-status").textContent.includes("NT reader."));
- await frame.locator("body").getByText(/God so loved the world/i).first().waitFor({timeout:60000});
+ await frame.locator("body").getByText(/For God loved the world in this way/i).first().waitFor({timeout:60000});
  assert.equal(await frame.locator("#book").inputValue(),"john");
  assert.equal(await frame.locator("#chapter").inputValue(),"3");
+ assert.equal(await frame.locator("#verse").inputValue(),"16");
  assert.deepEqual(errors,[]);
  console.log("Existing NT and OT readers loaded and navigated through DirectBible");
 }finally{await browser.close()}
