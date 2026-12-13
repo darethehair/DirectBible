@@ -5,7 +5,7 @@
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif}body{margin:0;display:flex;flex-direction:column;height:100dvh}header{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.6rem 1rem;border-bottom:1px solid #8886}strong{font-size:1.15rem}small{opacity:.75}form{display:flex;gap:.35rem;flex-wrap:wrap}input{font:inherit;min-width:10rem;padding:.35rem}#lookup-status{font-size:.8rem}nav{display:flex;gap:.4rem;margin-left:auto}button{font:inherit;padding:.4rem .7rem;border:1px solid #888;border-radius:.4rem;cursor:pointer}button[aria-pressed=true]{outline:2px solid currentColor;font-weight:bold}iframe{flex:1;width:100%;min-height:0;border:0}
 </style>
-<header><strong>DirectBible</strong><small>AI Direct Bible Translation · Integration preview</small><nav aria-label="Testament"><button id="ot" aria-pressed="false">Old Testament</button><button id="nt" aria-pressed="true">New Testament</button></nav><label>Theme <select id="shared-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Width <select id="shared-width"><option value="standard">Standard</option><option value="wide">Wide</option><option value="full">Full</option></select></label><form id="lookup"><input id="reference" aria-label="Bible reference" placeholder="Genesis 1:1 or John 3:16" required><button>Go</button></form><span id="lookup-status" role="status"></span></header>
+<header><strong>DirectBible</strong><small>AI Direct Bible Translation · Integration preview</small><nav aria-label="Testament"><button id="ot" aria-pressed="false">Old Testament</button><button id="nt" aria-pressed="true">New Testament</button></nav><label>Theme <select id="shared-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Width <select id="shared-width"><option value="standard">Standard</option><option value="wide">Wide</option><option value="full">Full</option></select></label><details id="shared-fonts"><summary>Fonts</summary><label>Greek <select id="shared-greek"><option value="default">Original</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option><option value="gentium">Gentium</option><option value="sbl">SBL Greek</option></select></label> <label>English <select id="shared-english"><option value="default">Original</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option></select></label></details><form id="lookup"><input id="reference" aria-label="Bible reference" placeholder="Genesis 1:1 or John 3:16" required><button>Go</button></form><span id="lookup-status" role="status"></span></header>
 <iframe id="reader" title="Original Bible reader" src="nt/reader-lab.html"></iframe>
 <script>
 const reader=document.getElementById('reader'),urls={nt:'nt/reader-lab.html',ot:'ot/index.html'};
@@ -27,8 +27,30 @@ function applyWidth(){
  try{const control=reader.contentDocument.querySelector(active==='nt'?'#widthSelect':'#width-select');if(control&&control.value!==width.value){control.value=width.value;control.dispatchEvent(new Event('change',{bubbles:true}))}}catch{}
 }
 width.addEventListener('change',()=>{try{localStorage.setItem('directbible.shared.width',width.value)}catch{}applyWidth()});
-reader.addEventListener('load',()=>{applyTheme();applyWidth()});
-applyTheme();applyWidth();
+const fonts=[
+ {key:'greek',nt:'#greekFont',ot:'#greek-font'},
+ {key:'english',nt:'#englishFont',ot:'#english-font'}
+];
+for(const f of fonts){
+ f.control=document.getElementById('shared-'+f.key);
+ try{f.control.value=localStorage.getItem('directbible.shared.'+f.key)||'default'}catch{}
+ if(!f.control.value)f.control.value='default';
+ f.control.addEventListener('change',()=>{try{localStorage.setItem('directbible.shared.'+f.key,f.control.value)}catch{}applyFonts()});
+}
+function applyFonts(){
+ try{
+ const doc=reader.contentDocument;
+ for(const f of fonts){
+   const control=doc.querySelector(f[active]);
+   const value=active==='ot'&&f.key==='greek'&&f.control.value==='sbl'?'sblg':f.control.value;
+   if(control&&Array.from(control.options).some(o=>o.value===value)&&control.value!==value){
+     control.value=value;control.dispatchEvent(new Event('change',{bubbles:true}));
+   }
+ }
+ }catch{}
+}
+reader.addEventListener('load',()=>{applyTheme();applyWidth();applyFonts()});
+applyTheme();applyWidth();applyFonts();
 function choose(key){
  if(key===active)return;
  try{const url=new URL(reader.contentWindow.location.href);const base=new URL(urls[active],location.href);if(url.origin===base.origin&&url.pathname.startsWith(base.pathname.slice(0,base.pathname.lastIndexOf('/')+1)))locations[active]=url.href}catch{}
@@ -55,6 +77,7 @@ document.getElementById('lookup').addEventListener('submit',async e=>{
    const button=doc.querySelector(key==='nt'?'#refForm button':'#find-passage');
    const select=doc.querySelector(key==='nt'?'#book':'#book-select');
    if(input&&button&&select&&select.options.length>2&&input.getClientRects().length){
+    applyTheme();applyWidth();applyFonts();
     input.value=ref;input.dispatchEvent(new Event('input',{bubbles:true}));button.click();
     status.textContent='Reference sent to '+(key==='nt'?'NT':'OT')+' reader.';return;
    }
