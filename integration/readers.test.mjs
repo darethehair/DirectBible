@@ -45,6 +45,12 @@ try {
  await frame.locator("#ref").press("Enter");
  await frame.locator("#db-connections-dialog").getByText("Scripture Connections — New Testament",{exact:true}).waitFor();
  await frame.locator("#db-connections-dialog").getByText(connections.length+" indexed connections",{exact:false}).waitFor();
+ await frame.locator("#db-connections-dialog").getByRole("button",{name:"Graphical explorer",exact:true}).click();
+ const explorer=frame.locator("#db-connections-dialog");
+ await explorer.getByText(/indexed connections · [1-9]\d* OT books · [1-9]\d* NT books/).waitFor();
+ await explorer.locator('svg g[role="button"]').first().click({force:true});
+ await explorer.getByRole("button",{name:"View passages",exact:true}).waitFor();
+ await explorer.getByRole("button",{name:"Back to connections",exact:true}).click();
  await frame.locator("#db-connections-dialog").getByRole("button",{name:"Close",exact:true}).click();
  await frame.locator("#directbible-quick-picker").click();
  await page.locator("#picker-grid").getByRole("button",{name:"Old Testament",exact:true}).click();
