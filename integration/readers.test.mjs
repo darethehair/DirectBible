@@ -25,12 +25,17 @@ try {
    await page.locator("#reference").fill(ref);
    await page.locator("#lookup button").click();
  };
+ await page.locator("#shared-theme").selectOption("dark");
+ await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#themeSelect")?.value==="dark");
  await lookup("Genesis 1:1");
  await frame.locator("#book-select").waitFor({state:"visible",timeout:120000});
  await frame.locator(".study-card [data-tradition=mt] .layer-original").first().waitFor({timeout:120000});
  await page.waitForFunction(()=>document.querySelector("#lookup-status").textContent.includes("OT reader."));
  assert.equal(await frame.locator("#book-select").inputValue(),"Genesis");
  assert.equal(await frame.locator("#chapter-select").inputValue(),"1");
+ assert.equal(await frame.locator("#theme-select").inputValue(),"dark");
+ await page.locator("#shared-theme").selectOption("light");
+ assert.equal(await frame.locator("#theme-select").inputValue(),"light");
  await lookup("John 3:16");
  await frame.locator("#ref").waitFor({timeout:60000});
  await page.waitForFunction(()=>document.querySelector("#lookup-status").textContent.includes("NT reader."));
@@ -38,6 +43,10 @@ try {
  assert.equal(await frame.locator("#book").inputValue(),"john");
  assert.equal(await frame.locator("#chapter").inputValue(),"3");
  assert.equal(await frame.locator("#verse").inputValue(),"16");
+ assert.equal(await frame.locator("#themeSelect").inputValue(),"light");
+ await page.reload();
+ assert.equal(await page.locator("#shared-theme").inputValue(),"light");
+ await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#themeSelect")?.value==="light");
  assert.deepEqual(errors,[]);
  console.log("Existing NT and OT readers loaded and navigated through DirectBible");
 }finally{await browser.close()}
