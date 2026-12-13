@@ -369,25 +369,39 @@ function installConnections(){
  // Isolated PDF prototype: reuse the native comparison loader and connection selection.
  const exportButton=doc.createElement('button');exportButton.type='button';exportButton.textContent='PDF lab';bar.append(exportButton);
  exportButton.onclick=()=>{
- const ref=selection(),rows=matches(ref),report=doc.createElement('dialog');report.style.cssText='width:min(680px,94vw);max-height:85vh;overflow:auto;padding:1rem';
+ const ref=selection(),report=doc.createElement('dialog');report.style.cssText='width:min(680px,94vw);max-height:85vh;overflow:auto;padding:1rem';
  const make=(tag,text)=>{const e=doc.createElement(tag);if(text!==undefined)e.textContent=text;return e};
- report.append(make('h2','DirectBible PDF lab'),make('p','Enter one native verse reference. For OT, MT and LXX numbering is independent.'));
+ report.append(make('h2','DirectBible PDF lab'),make('p','Enter one native verse reference. For OT, each edition uses its own native verse number; matching numbers do not guarantee correspondence.'));
  const input=make('input');input.value=ref;input.setAttribute('aria-label','Verse reference');report.append(input);
  const options=make('div'),checks=[];for(const [key,label] of [['0','Original language'],['1','Transliteration'],['2','Literal English'],['3','Direct English']]){const l=make('label'),c=make('input');c.type='checkbox';c.checked=true;checks.push(c);l.append(c,label+' ');options.append(l)}report.append(options);
  const editions=make('div'),editionChecks=[];for(const [key,label] of (nt?[['nt','Greek NT']]:[['mt','Hebrew/Aramaic MT'],['lxx','Greek LXX']])){const l=make('label'),c=make('input');c.type='checkbox';c.checked=true;editionChecks.push([key,c,label]);l.append(c,label+' ');editions.append(l)}report.append(editions);
  const l=make('label'),connections=make('input');connections.type='checkbox';connections.checked=true;l.append(connections,' Include indexed connections');report.append(l);
+ const settings=make('div');
+ function choice(label,values){const l=make('label'),select=make('select');select.setAttribute('aria-label',label);for(const [value,text] of values){const o=make('option',text);o.value=value;select.append(o)}l.append(label+' ',select);settings.append(l,' ');return select}
+ const preset=choice('Preset',[['study','Study'],['reading','Reading'],['parallel','Parallel']]);
+ const orientation=choice('Orientation',[['auto','Automatic'],['portrait','Portrait'],['landscape','Landscape']]);
+ const paper=choice('Paper',[['letter','Letter'],['A4','A4'],['legal','Legal']]);
+ const font=choice('Text size',[['16','Normal'],['14','Small'],['19','Large']]);
+ const ink=choice('Colour',[['color','Colour'],['mono','Monochrome']]);
+ const spacing=choice('Spacing',[['comfortable','Comfortable'],['compact','Compact']]);
+ preset.onchange=()=>{checks.forEach((c,i)=>c.checked=preset.value==='study'||i===3||(preset.value==='parallel'&&i===0));connections.checked=preset.value==='study'};
+ report.append(settings);
  const run=make('button','Preview / print'),close=make('button','Close'),status=make('p','');report.append(run,close,status);doc.body.append(report);report.addEventListener('close',()=>report.remove(),{once:true});close.onclick=()=>report.close();report.showModal();
  run.onclick=async()=>{
  const target=input.value.trim(),selected=editionChecks.filter(x=>x[1].checked),layers=checks.map(x=>x.checked),include=connections.checked;
+ const parallel=selected.length>1||preset.value==='parallel';
+ const direction=orientation.value==='auto'?(parallel?'landscape':'portrait'):orientation.value;
+ const paperSize=paper.value,fontSize=font.value,monochrome=ink.value==='mono',compact=spacing.value==='compact';
  if(!/^(.*?) \d+:\d+$/.test(target)||!selected.length||!layers.some(Boolean)){status.textContent='Choose one verse, at least one edition and one layer.';return}
  const popup=window.open('','_blank');if(!popup){status.textContent='Allow popups to preview the report.';return}
  run.disabled=true;try{
  const d=popup.document;d.title='DirectBible — '+target;const el=(tag,text)=>{const e=d.createElement(tag);if(text!==undefined)e.textContent=text;return e};
- const style=el('style','body{font:16px/1.55 Georgia,serif;color:#222;max-width:760px;margin:2rem auto;padding:0 1rem}h1,h2{color:#294c3d}h2{font-size:1.15rem}small{display:block;font:11px system-ui;color:#555;text-transform:uppercase}section{break-inside:avoid;border-top:1px solid #bbb;padding:.7rem 0}footer{font:11px system-ui;margin-top:2rem;border-top:1px solid #bbb;padding-top:1rem}@page{margin:18mm}@media print{button{display:none}body{margin:0;padding:0;max-width:none}}');d.head.append(style);
+ const style=el('style','body{font:'+fontSize+'px/'+(compact?'1.35':'1.55')+' Georgia,"Noto Serif",serif;color:#222;max-width:'+(direction==='landscape'?'1050':'760')+'px;margin:2rem auto;padding:0 1rem}h1,h2{color:'+(monochrome?'#222':'#294c3d')+'}h2{font-size:1.15rem}small{display:block;font:11px system-ui;color:#555;text-transform:uppercase}section{break-inside:avoid;border-top:1px solid #bbb;padding:.7rem 0}.editions{display:grid;grid-template-columns:'+(parallel&&selected.length>1?'repeat(2,minmax(0,1fr))':'minmax(0,1fr)')+';gap:1.5rem}.layers.parallel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.layers p{margin:.45em 0;overflow-wrap:anywhere}.original-mt{direction:rtl;text-align:right;font-family:"Noto Serif Hebrew","SBL Hebrew",serif}footer{font:11px system-ui;margin-top:2rem;border-top:1px solid #bbb;padding-top:1rem}@page{size:'+paperSize+' '+direction+';margin:18mm}@media print{button{display:none}body{margin:0;padding:0;max-width:none}}');d.head.append(style);
  const print=el('button','Print / Save PDF');print.disabled=true;print.onclick=()=>popup.print();d.body.append(print,el('h1',target),el('p','DirectBible · AI Direct Bible Translation (AIDBT)'));
- for(const [ed,,label] of selected){const section=el('section');section.append(el('h2',label));try{const values=await comparisonLayers(target,ed);values.forEach((value,i)=>{if(!layers[i])return;const p=el('p');p.append(el('small',['Original language','Transliteration','Literal English','Direct English'][i]));const t=el('span',value);if(ed==='mt'&&i===0)t.dir='rtl';p.append(t);section.append(p)})}catch(error){section.append(el('p','Unavailable: '+error.message))}d.body.append(section)}
+ const editionsGrid=el('div');editionsGrid.className='editions';d.body.append(editionsGrid);
+ for(const [ed,,label] of selected){const section=el('section');section.append(el('h2',label+' · '+target));const layerGrid=el('div');layerGrid.className='layers'+(parallel&&selected.length===1?' parallel':'');section.append(layerGrid);try{const values=await comparisonLayers(target,ed);values.forEach((value,i)=>{if(!layers[i])return;const p=el('p');p.append(el('small',['Original language','Transliteration','Literal English','Direct English'][i]));const t=el('span',value);if(i===0){t.lang=ed==='mt'?'he':'grc';if(ed==='mt'){p.className='original-mt';t.dir='rtl'}}p.append(t);layerGrid.append(p)})}catch(error){section.append(el('p','Unavailable: '+error.message))}editionsGrid.append(section)}
  if(include){const section=el('section');section.append(el('h2','Scripture connections'),el('p','Existing indexed connections; editorial categories remain under review.'));for(const row of matches(target)){section.append(el('p',row[0]+' ↔ '+row[1]+(row[2]!==row[1]?' · LXX '+row[2]:'')+' · '+(row[4]||'Candidate')+' — '+row[3]))}if(!matches(target).length)section.append(el('p','No indexed connections for this verse.'));d.body.append(section)}
- d.body.append(el('footer','Experimental report · '+new Date().toISOString().slice(0,10)+' · '+document.title+' · Source and redistribution notices must be checked before sharing.'));print.disabled=false;status.textContent='Preview opened in a new tab.';
+ d.body.append(el('footer','Experimental report · '+paperSize+' · '+direction+' · '+new Date().toISOString().slice(0,10)+' · '+document.title+' · Source and redistribution notices must be checked before sharing.'));print.disabled=false;status.textContent='Preview opened in a new tab.';
  }catch(error){status.textContent=error.message}finally{run.disabled=false}
  };
  };
