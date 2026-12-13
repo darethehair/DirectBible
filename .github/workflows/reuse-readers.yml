@@ -11,14 +11,16 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
       - name: Retrieve verified original reader distributions
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api repos/darethehair/DGTBible/actions/artifacts/16645523546/zip > nt.zip
-          gh api repos/darethehair/DGTBible-OT/actions/artifacts/16646938446/zip > ot.zip
+          gh api repos/darethehair/DirectBible/actions/artifacts/16649853614/zip > pinned-readers.zip
+          echo 'b40bf92f58ca60c579d996ed649141eaf03fb2254695b31d9596a8f290a82b69  pinned-readers.zip' | sha256sum -c -
+          unzip -q pinned-readers.zip nt.zip ot.zip
           echo '4dfd7f80f3aaed2bc54e6de477e8884f4e9420f2a964dbd9edfdd177acc49e00  nt.zip' | sha256sum -c -
           echo 'fefb5b5883789af9869a290355e5b84f9f8854cce5029eec184294147d5aba98  ot.zip' | sha256sum -c -
           for edition in nt ot; do
@@ -71,12 +73,3 @@ jobs:
           name: reader-provenance
           path: reader-provenance.json
           retention-days: 14
-      - name: Retain exact upstream archives for reproducible private builds
-        uses: actions/upload-artifact@v4
-        with:
-          name: pinned-reader-archives
-          path: |
-            nt.zip
-            ot.zip
-          retention-days: 90
-          compression-level: 0
