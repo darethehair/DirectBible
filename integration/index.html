@@ -93,7 +93,37 @@ function consolidateBrand(){
    doc.head.append(style);
  }catch{}
 }
-reader.addEventListener('load',()=>{consolidateBrand();applyTheme();applyWidth();applyFonts();applyLayers()});
+function addOTChapterGrid(){
+ if(active!=='ot')return;
+ const doc=reader.contentDocument;
+ const select=doc?.querySelector('#chapter-select'),book=doc?.querySelector('#book-select');
+ if(!select||!book)return;
+ let grid=doc.getElementById('directbible-chapters');
+ if(!grid){
+   grid=doc.createElement('section');grid.id='directbible-chapters';
+   grid.setAttribute('aria-label','Chapter selection');
+   const style=doc.createElement('style');style.textContent='#directbible-chapters{max-width:66rem;margin:1rem auto;padding:.8rem;border:1px solid var(--line);border-radius:12px;background:var(--card)}#directbible-chapters div{display:grid;grid-template-columns:repeat(auto-fill,minmax(2.5rem,1fr));gap:.35rem}#directbible-chapters button{font:inherit;padding:.45rem;border:1px solid var(--line);border-radius:6px;background:var(--page);color:var(--ink);cursor:pointer}#directbible-chapters button[aria-current=true]{background:var(--selected);font-weight:bold;border-color:var(--accent)}';
+   doc.head.append(style);
+   const footer=doc.querySelector('footer.project-footer');
+   if(footer)footer.before(grid);else doc.body.append(grid);
+ }
+ function render(){
+   const heading=doc.createElement('h2');heading.textContent=book.value+' — Chapters';
+   const buttons=doc.createElement('div');
+   for(const option of select.options){
+     const b=doc.createElement('button');b.type='button';b.textContent=option.textContent;b.dataset.chapter=option.value;
+     b.setAttribute('aria-current',String(option.value===select.value));
+     b.addEventListener('click',()=>{select.value=option.value;select.dispatchEvent(new doc.defaultView.Event('change',{bubbles:true}));render();doc.defaultView.scrollTo(0,0)});
+     buttons.append(b);
+   }
+   grid.replaceChildren(heading,buttons);
+ }
+ new doc.defaultView.MutationObserver(render).observe(select,{childList:true,subtree:true});
+ doc.addEventListener('change',render);
+ doc.addEventListener('click',()=>doc.defaultView.requestAnimationFrame(render));
+ render();
+}
+reader.addEventListener('load',()=>{addOTChapterGrid();consolidateBrand();applyTheme();applyWidth();applyFonts();applyLayers()});
 applyTheme();applyWidth();applyFonts();applyLayers();
 function choose(key){
  if(key===active)return;
