@@ -68,6 +68,13 @@ jobs:
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           node integration/readers.test.mjs || { tail -100 /tmp/native-http.log; exit 1; }
+          node integration/visual-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-audit
+          path: visual-audit/
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         with:
           name: reader-provenance
