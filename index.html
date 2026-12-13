@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DirectBible — v0.2.3</title>
+<style>
+:root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
+:root[data-theme=dark]{--bg:#121212;--paper:#1d1f22;--ink:#f1f3f5;--accent:#6ea8fe;--line:#35383d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121212;--paper:#1d1f22;--ink:#f1f3f5;--accent:#6ea8fe;--line:#35383d}}
+*{box-sizing:border-box}body{margin:0;display:flex;flex-direction:column;height:100dvh;background:var(--bg);color:var(--ink)}
+header{padding:.55rem max(1rem,calc((100% - 72rem)/2));border-bottom:1px solid var(--line);background:var(--paper)}
+.brand{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}.mark{background:var(--accent);color:var(--paper);border-radius:10px;padding:.55rem;font-weight:700}strong{font-size:1.2rem}small{display:block;opacity:.75;font-size:.78rem}
+nav{display:flex;gap:.35rem;margin-left:auto}.toolbar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
+form{display:flex;gap:.35rem;flex:1 1 18rem;min-width:0}input,select,button{font:inherit;color:inherit;accent-color:var(--accent)}#reference{flex:1;min-width:0;padding:.5rem;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+button,summary{font:600 .9rem system-ui;cursor:pointer;color:var(--accent)}button{padding:.45rem .7rem;border:1px solid var(--line);border-radius:8px;background:var(--paper);min-height:38px}button[aria-pressed=true]{background:var(--accent);color:var(--paper)}details{position:relative}details[open]{padding:.45rem;border:1px solid var(--line);border-radius:8px}details label{display:inline-flex;align-items:center;gap:.25rem;margin:.25rem}select{max-width:100%;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:.3rem}#lookup-status{font-size:.8rem}iframe{flex:1;width:100%;min-height:0;border:0}
+@media(max-width:540px){header{padding:.45rem .65rem}nav{margin-left:0;width:100%}nav button{flex:1}.toolbar{gap:.35rem}form{flex-basis:100%}header small{font-size:.7rem}}
+[hidden]{display:none!important}#startup{margin:auto;width:min(100%,38rem);padding:1rem;text-align:center}#startup h1{margin:.6rem 0 .2rem}#startup .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:2rem 0}#startup .choices button{height:11rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.65rem;padding:.6rem;overflow-wrap:anywhere}#startup .choices svg{width:2rem;height:2rem;fill:none;stroke:currentColor;stroke-width:1.6}#startup .choices strong{font-size:1rem}#startup .choices span{font-size:.9rem;color:var(--ink)}#picker-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.5rem,1fr));gap:.45rem;margin:1rem 0}#picker-grid .read-chapter{grid-column:1/-1;margin-bottom:.5rem}#picker-grid.numbers{grid-template-columns:repeat(auto-fill,minmax(2.6rem,1fr))}#picker{max-height:65dvh;overflow:auto}#startup .mark{display:inline-block;font-size:1.5rem}
+</style>
+<main id="startup"><span class="mark">DB</span><h1>DirectBible</h1><small>AI Direct Bible Translation · v0.2.3</small><div class="choices" id="startup-choices"><button id="resume" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v15M12 5C9 2 4 3 2 4v15c4-2 8-1 10 1 2-2 6-3 10-1V4c-2-1-7-2-10 1Z"/></svg><strong>Continue reading</strong><span id="last-passage">John 1:1</span><small>Last selection</small></button><button id="quick-picker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg><strong>Quick picker</strong><span>Choose passage</span><small>Entire Bible</small></button></div><section id="picker" hidden><button id="picker-back">← Back</button><h2 id="picker-title"></h2><div id="picker-grid"></div></section></main><header hidden><div class="brand"><span class="mark">DB</span><div><strong>DirectBible</strong><small>AI Direct Bible Translation · v0.2.3</small></div><nav aria-label="Testament"><button id="ot" aria-pressed="false">Old Testament</button><button id="nt" aria-pressed="true">New Testament</button></nav></div><div class="toolbar"><label>Theme <select id="shared-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Width <select id="shared-width"><option value="standard">Standard</option><option value="wide">Wide</option><option value="full">Full</option></select></label><details id="shared-fonts"><summary>Fonts</summary><label>Greek <select id="shared-greek"><option value="default">Original</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option><option value="gentium">Gentium</option><option value="sbl">SBL Greek</option></select></label> <label>English <select id="shared-english"><option value="default">Original</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option></select></label></details><details id="shared-layers"><summary>Text layers</summary><label><input type="checkbox" id="shared-original" checked> Original</label> <label><input type="checkbox" id="shared-transliteration" checked> Transliteration</label> <label><input type="checkbox" id="shared-literal" checked> Literal English</label> <label><input type="checkbox" id="shared-direct" checked> Direct English</label></details><form id="lookup"><input id="reference" aria-label="Bible reference" placeholder="Genesis 1:1 or John 3:16" required><button>Go</button></form><span id="lookup-status" role="status"></span></div></header>
+<iframe hidden id="reader" title="Original Bible reader"></iframe>
+<script>
+const reader=document.getElementById('reader'),urls={nt:'nt/reader-lab.html',ot:'ot/index.html'};
+let active=null;const locations={...urls};let resumePending=null;
+const theme=document.getElementById('shared-theme');
+try{theme.value=localStorage.getItem('directbible.shared.theme')||'system'}catch{}
+if(!theme.value)theme.value='system';
+function applyTheme(){
+ // Both native readers consult these preferences during asynchronous startup.
+ try{localStorage.setItem('dgt-theme',theme.value);localStorage.setItem('dgt-ot-theme',theme.value)}catch{}
+ document.documentElement.style.colorScheme=theme.value==='system'?'light dark':theme.value;
+ if(theme.value==='system')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=theme.value;
+ try{const control=reader.contentDocument.querySelector(active==='nt'?'#themeSelect':'#theme-select');if(control&&control.value!==theme.value){control.value=theme.value;control.dispatchEvent(new Event('change',{bubbles:true}))}}catch{}
+}
+theme.addEventListener('change',()=>{try{localStorage.setItem('directbible.shared.theme',theme.value)}catch{}applyTheme()});
+const width=document.getElementById('shared-width');
+try{width.value=localStorage.getItem('directbible.shared.width')||'standard'}catch{}
+if(!width.value)width.value='standard';
+function applyWidth(){
+ try{const control=reader.contentDocument.querySelector(active==='nt'?'#widthSelect':'#width-select');if(control&&control.value!==width.value){control.value=width.value;control.dispatchEvent(new Event('change',{bubbles:true}))}}catch{}
+}
+width.addEventListener('change',()=>{try{localStorage.setItem('directbible.shared.width',width.value)}catch{}applyWidth()});
+const fonts=[
+ {key:'greek',nt:'#greekFont',ot:'#greek-font'},
+ {key:'english',nt:'#englishFont',ot:'#english-font'}
+];
+for(const f of fonts){
+ f.control=document.getElementById('shared-'+f.key);
+ try{f.control.value=localStorage.getItem('directbible.shared.'+f.key)||'default'}catch{}
+ if(!f.control.value)f.control.value='default';
+ f.control.addEventListener('change',()=>{try{localStorage.setItem('directbible.shared.'+f.key,f.control.value)}catch{}applyFonts()});
+}
+function applyFonts(){
+ try{
+ const doc=reader.contentDocument;
+ for(const f of fonts){
+   const control=doc.querySelector(f[active]);
+   const value=active==='ot'&&f.key==='greek'&&f.control.value==='sbl'?'sblg':f.control.value;
+   if(control&&Array.from(control.options).some(o=>o.value===value)&&control.value!==value){
+     control.value=value;control.dispatchEvent(new Event('change',{bubbles:true}));
+   }
+ }
+ }catch{}
+}
+const layerKeys={original:'greek',transliteration:'translit',literal:'literal',direct:'dgt'};
+function applyLayers(){
+ try{
+ const doc=reader.contentDocument;
+ for(const [key,nt] of Object.entries(layerKeys)){
+   const pref=document.getElementById('shared-'+key);
+   if(!pref.dataset.configured)continue;
+   const selector=active==='nt'?'input[data-layer="'+nt+'"]':'input[data-toggle="mt.'+key+'"],input[data-toggle="lxx.'+key+'"]';
+   for(const control of doc.querySelectorAll(selector)){
+     if(control.checked!==pref.checked){control.checked=pref.checked;control.dispatchEvent(new Event('change',{bubbles:true}))}
+   }
+ }
+ }catch{}
+}
+for(const key of Object.keys(layerKeys)){
+ const control=document.getElementById('shared-'+key);
+ try{const value=localStorage.getItem('directbible.shared.layer.'+key);if(value!==null){control.checked=value==='on';control.dataset.configured='yes'}}catch{}
+ control.addEventListener('change',()=>{control.dataset.configured='yes';try{localStorage.setItem('directbible.shared.layer.'+key,control.checked?'on':'off')}catch{}applyLayers()});
+}
+function unifyFooter(){
+ const doc=reader.contentDocument,footer=doc?.querySelector('footer.project-footer');
+ if(!footer)return;
+ const link=(label,url)=>{const a=doc.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a};
+ const picker=doc.createElement('button');picker.type='button';picker.textContent='Quick picker';picker.style.cssText='font:inherit;color:var(--accent);background:transparent;border:0;cursor:pointer;text-decoration:underline;padding:0';picker.onclick=returnToPicker;
+ footer.replaceChildren('Experimental study edition · DirectBible · AI Direct Bible Translation (AIDBT) · Created by ',link('Darethehair','https://github.com/darethehair'),' with assistance from ChatGPT · ',link('DirectBible repository','https://github.com/darethehair/DirectBible'),' · ',picker);
+ const sources=doc.createElement('div');sources.style.marginTop='.35rem';sources.append('Original reader projects: ',link('DGTBible (NT)','https://github.com/darethehair/DGTBible'),' · ',link('DGTBible-OT','https://github.com/darethehair/DGTBible-OT'));footer.append(sources);
+}
+function consolidateBrand(){
+ const doc=reader.contentDocument,nt=active==='nt';
+ const brand=doc?.querySelector(nt?'header .brand':'header.app-header .app-brand');
+ if(!brand||doc.getElementById('directbible-brand-bridge'))return;
+ const style=doc.createElement('style');style.id='directbible-brand-bridge';
+ style.textContent='.db-picker{font:inherit;cursor:pointer;padding:.45rem .7rem;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;white-space:nowrap}.db-logo{cursor:pointer}';
+ doc.head.append(style);
+ const title=brand.querySelector('h1'),logo=brand.querySelector(nt?'.mark':'.app-mark'),subtitle=brand.querySelector('p');
+ if(title)title.textContent='DirectBible';
+ if(subtitle)subtitle.textContent='AI Direct Bible Translation · v0.2.3';
+ if(logo){logo.textContent='DB';logo.classList.add('db-logo');logo.removeAttribute('aria-hidden');logo.setAttribute('role','button');logo.tabIndex=0;logo.setAttribute('aria-label','Open Quick picker');logo.onclick=returnToPicker;logo.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();returnToPicker()}}}
+ const input=doc.querySelector(nt?'#ref':'#passage-query'),button=doc.querySelector(nt?'#refForm button':'#find-passage');
+ if(input&&button){
+ const quick=doc.createElement('button');quick.type='button';quick.id='directbible-quick-picker';quick.className='db-picker';quick.textContent='Quick picker';quick.onclick=returnToPicker;button.after(quick);
+ const cross=e=>{const m=input.value.trim().match(/^(.*?)\s+\d+/);const name=m?.[1].toLowerCase();if(!(nt?otBooks:ntBooks).some(b=>b.toLowerCase()===name))return;e.preventDefault();e.stopImmediatePropagation();document.getElementById('reference').value=input.value;document.getElementById('lookup').requestSubmit()};
+ if(nt)doc.querySelector('#refForm').addEventListener('submit',cross,true);
+ else{button.addEventListener('click',cross,true);input.addEventListener('keydown',e=>{if(e.key==='Enter')cross(e)},true)}
+ }
+ // Use native appearance settings as the visible controls; mirror common values.
+ doc.addEventListener('change',e=>{
+ const pairs=[[nt?'#themeSelect':'#theme-select',theme],[nt?'#widthSelect':'#width-select',width],...fonts.map(f=>[f[active],f.control])];
+ for(const [selector,control] of pairs){if(!e.target.matches?.(selector))continue;const value=e.target.value==='sblg'?'sbl':e.target.value;if([...control.options].some(o=>o.value===value)){control.value=value;const key=control.id.replace('shared-','');try{localStorage.setItem('directbible.shared.'+key,value)}catch{}if(control===theme)applyTheme()}}
+ });
+}
+function improveOTStudy(){
+ if(active!=='ot')return;
+ const doc=reader.contentDocument,passages=doc?.querySelector('#passages');
+ if(!passages||doc.getElementById('db-ot-study-style'))return;
+ const style=doc.createElement('style');style.id='db-ot-study-style';
+ style.textContent='.db-study-link{font:700 .85rem/1.4 system-ui,sans-serif;color:var(--accent);background:transparent;border:0;padding:0;cursor:pointer}.db-study-link:hover{text-decoration:underline}.db-ms-controls{max-width:66rem;margin:.6rem auto}body.chapter-mode .study-card{position:relative;padding-left:2.5rem}body.chapter-mode .verse-header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}body.chapter-mode .chapter-number{position:absolute;left:.05rem;top:1rem;min-width:1.75rem;height:1.75rem;border:0;border-radius:50%;background:#edf3ef;color:var(--accent);font:800 .78rem system-ui,sans-serif;cursor:pointer}html[data-theme="dark"] body.chapter-mode .chapter-number{background:#252a31;color:#9fc5ff}@media(prefers-color-scheme:dark){html:not([data-theme="light"]) body.chapter-mode .chapter-number{background:#252a31;color:#9fc5ff}}';
+ doc.head.append(style);
+ const range=doc.querySelector('#manuscript-range');
+ const controls=doc.createElement('div');controls.className='db-ms-controls';
+ for(const id of ['show-leningrad','show-alexandrinus']){
+ const label=doc.getElementById(id)?.closest('label');if(label)controls.append(label);
+ }
+ passages.after(controls);
+ function study(book,ch,v){
+ const input=doc.querySelector('#passage-query');
+ input.value=book+' '+ch+':'+v;
+ doc.querySelector('#find-passage').click();
+ doc.defaultView.scrollTo(0,0);
+ }
+ function enhance(){
+ const multi=doc.body.classList.contains('range-mode');
+ for(const card of passages.querySelectorAll('.study-card[data-book]')){
+ const h=card.querySelector('.verse-header h1');if(!h)continue;
+ const old=h.querySelector('.db-study-link');
+ if(!multi){if(old)h.textContent=old.textContent;continue}
+ if(old)continue;
+ const b=doc.createElement('button');b.type='button';b.className='db-study-link';b.textContent=h.textContent;b.title='Open verse in Study mode';
+ b.onclick=()=>study(card.dataset.book,card.dataset.chapter,card.dataset.verses.split(',')[0]);
+ h.replaceChildren(b);
+ }
+ }
+ new doc.defaultView.MutationObserver(enhance).observe(passages,{childList:true,subtree:true});
+ new doc.defaultView.MutationObserver(enhance).observe(doc.body,{attributes:true,attributeFilter:['class']});
+ enhance();
+}
+function addOTChapterGrid(){
+ const doc=reader.contentDocument,nt=active==='nt';
+ const chapter=doc?.querySelector(nt?'#chapter':'#chapter-select'),book=doc?.querySelector(nt?'#book':'#book-select'),verse=doc?.querySelector(nt?'#verse':'#verse-select');
+ if(!chapter||!book||!verse||doc.getElementById('directbible-chapters'))return;
+ const style=doc.createElement('style');style.textContent='.db-number-grid{max-width:66rem;margin:1rem auto;padding:.8rem;border:1px solid var(--line,currentColor);border-radius:12px}.db-number-grid div{display:grid;grid-template-columns:repeat(auto-fill,minmax(2.5rem,1fr));gap:.35rem}.db-number-grid button{font:inherit;padding:.45rem;border:1px solid var(--line,currentColor);border-radius:6px;background:transparent;color:inherit;cursor:pointer}.db-number-grid button[aria-current=true]{font-weight:bold;outline:2px solid var(--accent,currentColor)}';
+ doc.head.append(style);
+ const anchor=doc.querySelector(nt?'#chapterVerseSelector':'footer.project-footer');
+ function makeGrid(id,select,label){
+ const section=doc.createElement('section');section.id=id;section.className='db-number-grid';section.setAttribute('aria-label',label+' selection');
+ if(anchor){if(nt)anchor.after(section);else anchor.before(section)}else doc.body.append(section);
+ let previous='';
+ function render(){
+ const name=book.selectedOptions[0]?.textContent||book.value;
+ const title=name+(label==='Verse'?' '+chapter.value:'')+' — '+label+'s';
+ const options=[...select.options].filter(o=>o.value&&!o.disabled);
+ const signature=JSON.stringify([title,select.value,options.map(o=>[o.value,o.textContent])]);
+ if(signature===previous)return;previous=signature;
+ const h=doc.createElement('h2');h.textContent=title;const buttons=doc.createElement('div');
+ for(const o of options){const b=doc.createElement('button');b.type='button';b.textContent=o.textContent;b.setAttribute('aria-current',String(o.value===select.value));b.onclick=()=>{if(!nt&&label==='Verse'){const input=doc.querySelector('#passage-query');input.value=book.value+' '+chapter.value+':'+o.value;doc.querySelector('#find-passage').click()}else{select.value=o.value;select.dispatchEvent(new doc.defaultView.Event('change',{bubbles:true}))}doc.defaultView.scrollTo(0,0)};buttons.append(b)}
+ section.replaceChildren(h,buttons);
+ }
+ const observer=new doc.defaultView.MutationObserver(render);
+ for(const s of [book,chapter,verse])observer.observe(s,{childList:true,subtree:true});
+ doc.addEventListener('change',render);doc.addEventListener('click',()=>doc.defaultView.requestAnimationFrame(render));doc.defaultView.addEventListener('hashchange',render);render();
+ }
+ if(!nt)makeGrid('directbible-verses',verse,'Verse');
+ makeGrid('directbible-chapters',chapter,'Chapter');
+ if(nt){
+ const original=doc.querySelector('#prevVerse')?.closest('nav');
+ if(original){
+ const top=original.cloneNode(true);top.id='directbible-verse-nav-top';top.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+ const [prev,next]=top.querySelectorAll('button');const pos=top.querySelector('span');
+ prev.onclick=()=>doc.getElementById('prevVerse').click();next.onclick=()=>doc.getElementById('nextVerse').click();
+ original.parentElement.prepend(top);
+ const sync=()=>{prev.disabled=doc.getElementById('prevVerse').disabled;next.disabled=doc.getElementById('nextVerse').disabled;pos.textContent=doc.getElementById('studyPosition').textContent};
+ new doc.defaultView.MutationObserver(sync).observe(original,{subtree:true,childList:true,characterData:true,attributes:true});sync();
+ }
+ }
+}
+function enforceVisualStandard(){
+ const doc=reader.contentDocument,nt=active==='nt';
+ if(!doc?.body||doc.getElementById('db-visual-standard'))return;
+ const style=doc.createElement('style');style.id='db-visual-standard';
+ style.textContent=`
+ :root{--db-width:900px;--db-gutter:1.2rem}
+ html[data-width=wide]{--db-width:max(900px,80vw)}
+ html[data-width=full]{--db-width:100%}
+ @media(max-width:560px){:root{--db-gutter:.8rem}}
+ body>header{box-sizing:border-box;margin:0!important;padding:1.1rem max(1rem,calc((100% - var(--db-width))/2))!important;background:#18251f;color:#fff;border-bottom:3px solid var(--accent2)}
+ html[data-theme=dark] body>header{background:#0d0f12}
+ #db-reading-bar{padding-inline:max(var(--db-gutter),calc((100% - var(--db-width))/2 + var(--db-gutter)))!important}
+ .db-number-grid{width:100%;max-width:calc(var(--db-width) - 2 * var(--db-gutter));margin:1rem auto}
+ .db-number-grid div{grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:.45rem}
+ .db-number-grid button{min-height:42px;border-radius:9px;border:1px solid var(--line);background:var(--paper,var(--card));font-weight:650;text-decoration:none}
+ .db-number-grid button[aria-current=true]{background:var(--accent);color:var(--paper,var(--card));outline:0;border-color:var(--accent)}
+ #directbible-quick-picker{border:1px solid var(--line);border-radius:10px;padding:.72rem .8rem;font:700 .85rem system-ui;text-decoration:none;color:var(--accent);background:transparent}
+ .db-shared-mode{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.85rem}
+ .db-shared-mode button{border:1px solid var(--line);background:transparent;color:var(--accent);border-radius:999px;padding:.42rem .8rem;font:700 .85rem system-ui;cursor:pointer;text-decoration:none}
+ .db-shared-mode button:is(.active,[aria-pressed=true]){background:var(--accent);color:var(--paper,var(--card))}
+ `+(nt?'':`
+ :root{--paper:var(--card);--bg:var(--page)}
+ body{line-height:normal}
+ body>header .app-brand p{font-size:.88rem}
+ #reader-controls,.study-card,.passage-nav,#chapter-heading,#compact-prose,#manuscript-range,.db-ms-controls,.project-footer,body.chapter-mode #passages{width:calc(100% - 2 * var(--db-gutter));max-width:calc(var(--db-width) - 2 * var(--db-gutter))!important}
+ #reader-controls{margin:var(--db-gutter) auto 1rem;padding:1rem}
+ body.chapter-mode #passages .study-card{width:100%;max-width:none!important}
+ #navigation{display:flex;align-items:center;gap:.7rem;margin-top:.85rem;flex-wrap:wrap}
+ #navigation label{display:flex;align-items:center;gap:.4rem;margin:0}
+ #navigation select{padding:.4rem;border-radius:8px}
+ .passage-search{display:flex;gap:.5rem;margin-top:.35rem}
+ #passage-query{flex:1;min-width:0;font-size:1.05rem;padding:.75rem .85rem;border-radius:10px}
+ #find-passage{border:0;border-radius:10px;padding:.72rem 1rem;background:var(--accent);color:var(--card);font-weight:700}
+ .passage-nav{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+ .passage-nav button{text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+ #labPanel{font:100% system-ui;box-sizing:border-box}
+ #labPanel .lab-group label{font-size:.8rem;color:var(--muted);font-weight:650}
+ #labPanel .lab-head button{border:1px solid var(--line);border-radius:8px;color:var(--accent);padding:.45rem .65rem;text-decoration:none}
+ #labPanel .lab-group>.flat{border:0;padding:0;margin:0}
+ #labPanel .lab-group>.flat>summary{display:none}
+ @media(max-width:540px){#navigation{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.45rem}#navigation label{display:grid;min-width:0;gap:.3rem}#navigation select{width:100%;min-width:0;min-height:38px}#reader-controls .passage-search button{padding-inline:.5rem}}
+ `+".lookup .selectors {flex-wrap:wrap}\n.lookup .selectors label,.lookup .selectors select,.lookup .search input {min-width:0;max-width:100%}\n.lookup .view-controls {display:block}\n.lookup .mode-switch {margin-top:.85rem}\n.lab-tools {display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.75rem;padding-top:.65rem;border-top:1px solid var(--line)}\n.lab-tools button {font:600 .9rem system-ui;flex:1 0 auto;min-height:40px;color:var(--accent);background:transparent;border:1px solid transparent;border-radius:8px;padding:.35rem .65rem;cursor:pointer}\n.lab-tools button:hover,.lab-tools button:focus-visible {border-color:var(--line);background:var(--bg)}\n#labPanel {width:min(94vw,46rem);max-width:100%;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:var(--shadow);max-height:85vh;max-height:85dvh;overscroll-behavior:contain}\n#labPanel::backdrop {background:#0006}\nhtml:has(#labPanel[open]) {overflow:hidden}\n.lab-head {position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;z-index:2;background:var(--paper);padding:.7rem 1rem;border-bottom:1px solid var(--line)}\n.lab-head h2 {font-size:1.05rem;margin:0}\n.lab-head button {min-height:38px}\n.lab-group {padding:1rem;overflow-wrap:anywhere}\n.lab-group>.plan-panel {margin:1rem 0 0}\n.lab-group>.plan-panel:first-child,.lab-group>#readingPlan {margin:0;padding:0;border:0}\n.lab-group>.flat>summary {display:none}\n.lab-group>.audio-launch,.lab-group>.ghost {margin:0 .45rem .6rem 0;min-height:40px}\n.lab-group>.audio-launch {vertical-align:middle}\n.lab-group>.theme-control {display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}\n.lab-group .plan-fields>*,.lab-group label,.lab-group input,.lab-group select,.lab-group button {min-width:0;max-width:100%}\n.lab-group .plan-fields label {grid-template-columns:minmax(0,1fr)}\n.lab-group #wordStudy>p:first-of-type {margin-top:0}\n.lab-group .plan-import {flex-wrap:wrap}\n.lab-group #offlineTotals {grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}\n.lab-group details>summary {cursor:pointer;color:var(--accent)}\n.lab-group .lab-help {margin:.65rem 0;font-size:.86rem}\n.lab-group .lab-help p {margin-bottom:.25rem}\n#labPick {position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);z-index:101;box-shadow:var(--shadow);border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:.6rem;display:flex;gap:.5rem;align-items:center;width:max-content;max-width:96vw}\n#labPick[hidden],.lab-group[hidden] {display:none}\n@media(max-width:660px){\n .lab-tools {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.2rem}\n .lab-tools button {padding:.3rem .1rem;font-size:.82rem;min-height:44px;overflow-wrap:anywhere}\n #labPanel {margin:auto auto 0;width:100%;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom)}\n .lab-group {padding:.8rem}\n .lab-group>.plan-panel {padding:.7rem}\n .lookup .mode-switch {gap:.25rem}\n .lookup .mode-switch button {padding:.5rem .55rem}\n}\n@media(max-width:540px){\n .lookup .selectors {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.45rem}\n .lookup .selectors label {display:grid;grid-template-columns:minmax(0,1fr);gap:.3rem}\n .lookup .selectors select {width:100%;min-height:38px}\n}\n.lab-group>a.audio-launch {display:inline-flex;align-items:center;text-decoration:none;padding:.45rem .7rem}\n#voiceDialog {width:min(94vw,35rem);max-height:86vh;max-height:86dvh;padding:0;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;overscroll-behavior:contain}\n#voiceDialog::backdrop {background:#0007}\n#pocketHost {padding:1rem}\n#pocketSettings[hidden] {display:none}\n.chapter-title-row {\n  display:flex;\n  align-items:center;\n  flex-wrap:wrap;\n  gap:.4rem .8rem;\n  margin:.1rem 0 .55rem;\n}\n.chapter-title-row h2 {margin:0;overflow-wrap:anywhere}\n#chapterTimelineLink {\n  font:600 .85rem system-ui,sans-serif;\n  padding:.4rem .7rem;\n  text-decoration:none;\n}\n#chapterTimelineLink:is(:hover,:focus-visible) {border-color:var(--accent)}\n@media(pointer:coarse){\n  #chapterTimelineLink {padding-block:.7rem}\n}\n\n/* Keep version badges and the passage controls inside narrow screens. */\n.brand > div:last-child {min-width:0}\n.brand .mark {flex:0 0 3.2rem}\n.title-row {flex-wrap:wrap;row-gap:.25rem}\n#version-status {max-width:100%;overflow-wrap:anywhere}\n@media(max-width:360px){\n .lookup .selectors {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}\n .lookup .selectors label:first-child {grid-column:1/-1}\n .lookup .search button {padding-inline:.65rem}\n .verse-nav,.chapter-nav {grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}\n .verse-nav button,.chapter-nav button {min-width:0;overflow-wrap:anywhere;padding-inline:.35rem}\n}\n\n/* Align the two Listen actions on the same baseline, including on touch screens. */\n.lab-group #openAudio,.lab-group #pocketSettings {box-sizing:border-box;vertical-align:middle;height:42px;min-height:42px;margin:0 .45rem .6rem 0;padding:.45rem .7rem;font:600 .9rem system-ui,sans-serif;line-height:1.2}\n");
+ doc.head.append(style);
+ const modes=doc.querySelector(nt?'.mode-switch':'#navigation [role=group]');
+ if(modes)modes.classList.add('db-shared-mode');
+ if(nt)return;
+ // Move existing native elements, retaining their event handlers and identities.
+ const controls=doc.querySelector('#reader-controls'),nav=doc.querySelector('#navigation');
+ const appearance=doc.querySelector('#appearance'),word=doc.querySelector('#word-study'),grammar=doc.querySelector('#grammar-mode'),legend=doc.querySelector('#grammar-legend'),help=doc.querySelector('#grammar-help');
+ if(!controls||!nav||!modes||!appearance||!word||!grammar)return;
+ nav.after(modes);
+ const bar=doc.createElement('div');bar.className='lab-tools';bar.setAttribute('role','group');bar.setAttribute('aria-label','Reader tools');modes.after(bar);
+ const panel=doc.createElement('dialog');panel.id='labPanel';panel.setAttribute('aria-labelledby','labTitle');
+ const head=doc.createElement('div');head.className='lab-head';
+ const title=doc.createElement('h2');title.id='labTitle';
+ const close=doc.createElement('button');close.type='button';close.textContent='Close';head.append(title,close);panel.append(head);
+ // Keep the dialog within the original form so delegated control events survive.
+ controls.append(panel);
+ const groups=new Map();
+ function dismiss(){if(panel.open)panel.close()}
+ close.onclick=dismiss;
+ panel.addEventListener('click',e=>{if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss()}});
+ function group(name,items){
+  const b=doc.createElement('button');b.type='button';b.textContent=name;b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','labPanel');bar.append(b);
+  const body=doc.createElement('div');body.className='lab-group';body.hidden=true;body.append(...items.filter(Boolean));panel.append(body);groups.set(name,body);
+  b.onclick=()=>{for(const [key,node] of groups)node.hidden=key!==name;title.textContent=name;if(!panel.open)panel.showModal();panel.scrollTop=0};
+ }
+ for(const details of [appearance,word]){details.classList.add('flat');details.open=true}
+ group('Appearance',[appearance]);
+ group('Grammar',[grammar.closest('.study-tools')||grammar.closest('label'),legend,help]);
+ group('Word study',[word]);
+ const pick=doc.querySelector('#pick-word');
+ if(pick)new doc.defaultView.MutationObserver(()=>{if(pick.getAttribute('aria-pressed')==='true')dismiss()}).observe(pick,{attributes:true,attributeFilter:['aria-pressed']});
+ panel.addEventListener('click',e=>{if(e.target.closest('#word-results a'))dismiss()});
+}
+function installReadingControls(){
+ const doc=reader.contentDocument,nt=active==='nt',win=doc?.defaultView;
+ const controls=doc?.querySelector(nt?'.lookup':'#reader-controls'),header=doc?.querySelector('body > header');
+ if(!controls||!header||doc.getElementById('db-reading-bar'))return;
+ const style=doc.createElement('style');
+ style.textContent='#db-reading-bar{position:sticky;top:0;z-index:12;display:flex;align-items:center;gap:.5rem;padding:.5rem max(1rem,calc((100% - 66rem)/2));background:var(--paper,var(--card,#fff));color:var(--ink,inherit);border-bottom:1px solid var(--line);font:600 .85rem system-ui}#db-reading-bar button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line,currentColor);border-radius:7px;padding:.45rem .65rem;cursor:pointer}#db-reading-bar .db-position{flex:1;text-align:center;min-width:0;overflow-wrap:anywhere}html[data-theme="dark"] #db-reading-bar{background:var(--paper,var(--card,#202124))}body.db-controls-collapsed '+(nt?'.lookup':'#reader-controls')+'{display:none!important}';
+ doc.head.append(style);
+ const bar=doc.createElement('nav');bar.id='db-reading-bar';bar.setAttribute('aria-label','Quick reading navigation');
+ const button=(label,fn)=>{const b=doc.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;bar.append(b);return b};
+ const toggle=button('Controls',()=>{setCollapsed(!doc.body.classList.contains('db-controls-collapsed'));if(!doc.body.classList.contains('db-controls-collapsed'))controls.scrollIntoView({block:'start'})});
+ toggle.setAttribute('aria-controls',controls.id||(controls.id='db-native-controls'));
+ const prev=button('← Previous',()=>step(-1));prev.setAttribute('aria-label','Previous passage');
+ const pos=doc.createElement('span');pos.className='db-position';bar.append(pos);
+ const next=button('Next →',()=>step(1));next.setAttribute('aria-label','Next passage');
+ button('Picker',returnToPicker);
+ prev.id='db-previous';next.id='db-next';
+ header.after(bar);
+ const duplicates=doc.createElement('style');duplicates.id='db-hide-duplicate-navigation';duplicates.textContent='.verse-nav,.chapter-nav,.passage-nav{display:none!important}';doc.head.append(duplicates);
+ function setCollapsed(value){doc.body.classList.toggle('db-controls-collapsed',value);toggle.setAttribute('aria-expanded',String(!value));toggle.textContent=value?'Show controls':'Hide controls';try{localStorage.setItem('directbible.controls.collapsed',String(value))}catch{}}
+ let collapsed=false;try{collapsed=localStorage.getItem('directbible.controls.collapsed')==='true'}catch{}setCollapsed(collapsed);
+ const visible=e=>!!e&&e.getClientRects().length>0;
+ function nativeNav(direction){
+ const list=nt?(direction<0?['#prevVerse','#prevChapterTop','#prevCompactChapterTop','#chronologyPrev']:['#nextVerse','#nextChapterTop','#nextCompactChapterTop','#chronologyNext']):['.passage-nav [data-step="'+direction+'"]'];
+ return list.flatMap(s=>[...doc.querySelectorAll(s)]).find(e=>!e.closest('[hidden]'));
+ }
+ let catalog=null,rangeTargets={},catalogFailed=false;
+ const otCatalog=[{"code":"Gen","name":"Genesis","slug":"genesis"},{"code":"Exod","name":"Exodus","slug":"exodus"},{"code":"Lev","name":"Leviticus","slug":"leviticus"},{"code":"Num","name":"Numbers","slug":"numbers"},{"code":"Deut","name":"Deuteronomy","slug":"deuteronomy"},{"code":"Josh","name":"Joshua","slug":"joshua"},{"code":"Judg","name":"Judges","slug":"judges"},{"code":"Ruth","name":"Ruth","slug":"ruth"},{"code":"1Sam","name":"1 Samuel","slug":"1-samuel"},{"code":"2Sam","name":"2 Samuel","slug":"2-samuel"},{"code":"1Kgs","name":"1 Kings","slug":"1-kings"},{"code":"2Kgs","name":"2 Kings","slug":"2-kings"},{"code":"1Chr","name":"1 Chronicles","slug":"1-chronicles"},{"code":"2Chr","name":"2 Chronicles","slug":"2-chronicles"},{"code":"Ezra","name":"Ezra","slug":"ezra"},{"code":"Neh","name":"Nehemiah","slug":"nehemiah"},{"code":"Esth","name":"Esther","slug":"esther"},{"code":"Job","name":"Job","slug":"job"},{"code":"Ps","name":"Psalms","slug":"psalms"},{"code":"Prov","name":"Proverbs","slug":"proverbs"},{"code":"Eccl","name":"Ecclesiastes","slug":"ecclesiastes"},{"code":"Song","name":"Song of Songs","slug":"song-of-songs"},{"code":"Isa","name":"Isaiah","slug":"isaiah"},{"code":"Jer","name":"Jeremiah","slug":"jeremiah"},{"code":"Lam","name":"Lamentations","slug":"lamentations"},{"code":"Ezek","name":"Ezekiel","slug":"ezekiel"},{"code":"Dan","name":"Daniel","slug":"daniel"},{"code":"Hos","name":"Hosea","slug":"hosea"},{"code":"Joel","name":"Joel","slug":"joel"},{"code":"Amos","name":"Amos","slug":"amos"},{"code":"Obad","name":"Obadiah","slug":"obadiah"},{"code":"Jonah","name":"Jonah","slug":"jonah"},{"code":"Mic","name":"Micah","slug":"micah"},{"code":"Nah","name":"Nahum","slug":"nahum"},{"code":"Hab","name":"Habakkuk","slug":"habakkuk"},{"code":"Zeph","name":"Zephaniah","slug":"zephaniah"},{"code":"Hag","name":"Haggai","slug":"haggai"},{"code":"Zech","name":"Zechariah","slug":"zechariah"},{"code":"Mal","name":"Malachi","slug":"malachi"}];
+ async function loadCatalog(){
+ try{
+ if(nt){
+ const [index,metadata]=await Promise.all(['scripture-index.json','data/books.json'].map(async p=>{const r=await win.fetch(p);if(!r.ok)throw Error(p);return r.json()}));
+ catalog=metadata.books.map(b=>({name:b.name,aliases:[b.name,...(b.aliases||[])],rows:(index[b.slug]||[]).flatMap((entry,i)=>(Array.isArray(entry)?entry:Array.from({length:entry},(_,j)=>j+1)).map(v=>({ch:i+1,v})))}));
+ }else{
+ const r=await win.fetch('corpus/index.json');if(!r.ok)throw Error('OT index');const index=await r.json();
+ const byCode=new Map(otCatalog.map(b=>[b.code,{...b,aliases:[b.name,b.code,b.slug],mt:[],lxx:[]}]));
+ for(const item of index.navigation||[]){
+ const [tr,,code]=item.id.split('/'),m=item.native_reference.match(/^(.*?)\s+(\d+):(\d+)$/);
+ if(m&&byCode.has(code)&&['mt','lxx'].includes(tr))byCode.get(code)[tr].push({ch:+m[2],v:+m[3]});
+ }
+ catalog=[...byCode.values()];
+ }
+ sync();
+ }catch{catalogFailed=true;sync()}
+ }
+ function rangeNavigation(){
+ const isRange=nt?visible(doc.querySelector('#rangeView')):doc.body.classList.contains('range-mode');
+ if(!isRange)return null;
+ // Use the committed passage, not text currently being typed into lookup.
+ const saved=nt?null:JSON.parse(localStorage.getItem('dgt-ot-location')||'[]');
+ const ref=nt?doc.querySelector('#rangeHeading')?.textContent:saved[4];
+ const result={};
+ if(!catalog||!ref||ref.includes(','))return result;
+ const m=ref.trim().replace(/[–—]/g,'-').match(/^(.*?)\s+(\d+)(?::(\d+))?(?:\s*-\s*(\d+)(?::(\d+))?)?$/);
+ if(!m)return result;
+ const b=catalog.find(b=>b.aliases.some(a=>a.toLowerCase()===m[1].toLowerCase()));
+ if(!b)return result;
+ const reading=nt?'nt':doc.querySelector('#reading-mode').value;
+ const tr=nt?'nt':reading==='lxx'?'lxx':reading==='mt'?'mt':(JSON.parse(sessionStorage.getItem('directbible.ot.rangeTradition')||'null')?.ref===ref?JSON.parse(sessionStorage.getItem('directbible.ot.rangeTradition')).tr:'mt');
+ const rows=[...(nt?b.rows:b[tr])].sort((a,b)=>a.ch-b.ch||a.v-b.v).filter((x,i,a)=>!i||x.ch!==a[i-1].ch||x.v!==a[i-1].v);
+ if(!rows.length)return result;
+ const ch=+m[2],v=m[3]?+m[3]:null,end=m[4]?+m[4]:null,ev=m[5]?+m[5]:null;
+ const chapterRange=v===null&&ev===null;
+ if(chapterRange){
+ const chapters=[...new Set(rows.map(x=>x.ch))],a=chapters.indexOf(ch),z=chapters.indexOf(end??ch);
+ if(a<0||z<a)return result;
+ const size=z-a+1;
+ for(const d of [-1,1]){
+ const start=d<0?Math.max(0,a-size):z+1,finish=d<0?a-1:Math.min(chapters.length-1,z+size);
+ if(start>finish||start>=chapters.length)continue;
+ result[d]=b.name+' '+chapters[start]+(start===finish?'':'-'+chapters[finish]);
+ }
+ }else{
+ const endCh=end===null?ch:v!==null&&ev===null?ch:end;
+ const endV=end===null?v:v!==null&&ev===null?end:ev;
+ const a=rows.findIndex(x=>x.ch===ch&&(v===null||x.v===v));
+ let z=-1;for(let i=0;i<rows.length;i++)if(rows[i].ch===endCh&&(endV===null||rows[i].v===endV))z=i;
+ if(a<0||z<a)return result;
+ const size=z-a+1;
+ for(const d of [-1,1]){
+ const start=d<0?Math.max(0,a-size):z+1,finish=d<0?a-1:Math.min(rows.length-1,z+size);
+ if(start>finish||start>=rows.length)continue;
+ const first=rows[start],last=rows[finish];
+ result[d]=b.name+' '+first.ch+':'+first.v+(start===finish?'':'-'+(first.ch===last.ch?'':last.ch+':')+last.v);
+ }
+ }
+ return result;
+ }
+ function step(direction){
+ const range=rangeNavigation();
+ if(range!==null){
+ const ref=range[direction];if(!ref)return;
+ const input=doc.querySelector(nt?'#ref':'#passage-query');input.value=ref;
+ const go=doc.querySelector(nt?'#refForm button:not(#directbible-quick-picker)':'#find-passage');go?.click();scrollToReading();
+ }else nativeNav(direction)?.click();
+ }
+ void loadCatalog();
+ function sync(){
+ const input=doc.querySelector(nt?'#ref':'#passage-query');
+ const p=nt?['#studyPosition','#chapterPositionTop','#compactPositionTop','#chronologyPosition','#rangeHeading'].map(s=>doc.querySelector(s)).find(e=>e&&!e.closest('[hidden]')):[...doc.querySelectorAll('.passage-nav [data-position],#chapter-heading')].find(e=>!e.closest('[hidden]'));
+ pos.textContent=p?.textContent||input?.value||'Scripture';
+ const range=rangeNavigation();for(const [b,d] of [[prev,-1],[next,1]]){const n=nativeNav(d);b.hidden=range!==null&&!range[-1]&&!range[1];b.disabled=range!==null?!range[d]:!n||n.disabled}
+ }
+ let scrollToken=0;
+ function scrollToReading(){
+ const token=++scrollToken;
+ // Allow native asynchronous rendering and scroll handlers to finish.
+ for(const delay of [80,350,850])win.setTimeout(()=>{
+ if(token!==scrollToken||reader.contentDocument!==doc||reader.hidden)return;
+ const target=nt?['#studyView','#chapterView','#compactView','#rangeView','#chronologicalView'].map(s=>doc.querySelector(s)).find(visible):[...doc.querySelectorAll('.passage-nav,#passages')].find(visible);
+ if(target){const y=target.getBoundingClientRect().top+win.scrollY-bar.offsetHeight-8;win.scrollTo(0,Math.max(0,y))}
+ sync();
+ },delay);
+ }
+ doc.addEventListener('click',e=>{
+ if(e.target.closest?.('#prevVerse,#nextVerse,#directbible-verse-nav-top button,[id^="prevChapter"],[id^="nextChapter"],[id^="prevCompactChapter"],[id^="nextCompactChapter"],.passage-nav button,#directbible-chapters button,#directbible-verses button,#verseGrid button,[data-study],[data-range-study],[data-compact-study],.chapter-number,.db-study-link,.compact-inline-number'))scrollToReading();
+ },true);
+ doc.addEventListener('change',e=>{if(e.target.matches?.('#book,#chapter,#verse,#book-select,#chapter-select,#verse-select')&&e.isTrusted)scrollToReading();sync()});
+ win.addEventListener('hashchange',sync);
+ win.setInterval(()=>{if(reader.contentDocument===doc)sync()},500);
+ sync();
+}
+function persistManuscripts(){
+ const doc=reader.contentDocument;
+ const ids=active==='nt'?['showManuscript','showRangeManuscript']:['show-leningrad','show-alexandrinus'];
+ for(const id of ids){
+   const toggle=doc?.getElementById(id);if(!toggle)continue;
+   const key='directbible.manuscript.'+id;
+   try{toggle.checked=localStorage.getItem(key)==='true'}catch{}
+   toggle.addEventListener('change',()=>{try{localStorage.setItem(key,String(toggle.checked))}catch{}});
+ }
+ // NT initializes asynchronously. Restore after native initialization as well,
+ // and notify the existing renderer, without changing its span limits.
+ const target=doc,nt=active==='nt';
+ const deadline=Date.now()+60000;
+ const timer=setInterval(()=>{
+   if(reader.contentDocument!==target||Date.now()>deadline){clearInterval(timer);return}
+   const ready=nt?target.querySelector('#openTodayReading')?.disabled===false:target.querySelector('#reader-controls')?.hidden===false;
+   if(!ready)return;
+   clearInterval(timer);
+   for(const id of ids){
+     const toggle=target.getElementById(id);if(!toggle)continue;
+     try{toggle.checked=localStorage.getItem('directbible.manuscript.'+id)==='true'}catch{}
+     if(toggle.checked)toggle.dispatchEvent(new target.defaultView.Event('change',{bubbles:true}));
+   }
+ },100);
+}
+function restoreOTReadingPreference(){
+ if(active!=='ot')return;
+ const doc=reader.contentDocument,mode=doc?.querySelector('#reading-mode');
+ if(!mode)return;
+ mode.addEventListener('change',()=>{if(!resumePending)remember()});
+ if(!resumePending)return;
+ const pending=resumePending;
+ const deadline=Date.now()+60000;
+ const timer=setInterval(()=>{
+   if(reader.contentDocument!==doc||resumePending!==pending){clearInterval(timer);return}
+   if(Date.now()>deadline){clearInterval(timer);resumePending=null;return}
+   if(doc.querySelector('#reader-controls')?.hidden!==false)return;
+   const saved=JSON.parse(localStorage.getItem('dgt-ot-location')||'[]');
+   const expected=new URLSearchParams(pending.hash.slice(1));
+   if(expected.get('view')==='range'&&saved[3]!=='range')return;
+   clearInterval(timer);
+   if(mode.value!==pending.reading){mode.value=pending.reading;mode.dispatchEvent(new doc.defaultView.Event('change',{bubbles:true}))}
+   resumePending=null;remember();
+ },100);
+}
+reader.addEventListener('load',()=>{enforceVisualStandard();installReadingControls();restoreOTReadingPreference();persistManuscripts();improveOTStudy();addOTChapterGrid();consolidateBrand();unifyFooter();applyTheme();applyWidth();applyFonts();applyLayers()});
+applyTheme();applyWidth();applyFonts();applyLayers();
+function choose(key){
+ if(key===active)return;
+ if(key!=='ot')resumePending=null;
+ try{if(!active)throw Error('No previous reader');const url=new URL(reader.contentWindow.location.href);const base=new URL(urls[active],location.href);if(url.origin===base.origin&&url.pathname.startsWith(base.pathname.slice(0,base.pathname.lastIndexOf('/')+1)))locations[active]=url.href}catch{}
+ active=key;applyTheme();reader.src=locations[key];
+ for(const id of ['nt','ot'])document.getElementById(id).setAttribute('aria-pressed',String(id===key));
+}
+for(const id of ['nt','ot'])document.getElementById(id).addEventListener('click',()=>choose(id));
+const otBooks="Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|1 Samuel|2 Samuel|1 Kings|2 Kings|1 Chronicles|2 Chronicles|Ezra|Nehemiah|Esther|Job|Psalms|Proverbs|Ecclesiastes|Song of Songs|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi".split("|");
+const ntBooks="Matthew|Mark|Luke|John|Acts|Romans|1 Corinthians|2 Corinthians|Galatians|Ephesians|Philippians|Colossians|1 Thessalonians|2 Thessalonians|1 Timothy|2 Timothy|Titus|Philemon|Hebrews|James|1 Peter|2 Peter|1 John|2 John|3 John|Jude|Revelation".split("|");
+let request=0;
+const startup=document.getElementById('startup'),picker=document.getElementById('picker'),grid=document.getElementById('picker-grid');
+let last={key:'nt',label:'John 1:1'};
+try{const saved=JSON.parse(localStorage.getItem('directbible.last')||'null');if(saved&&['nt','ot'].includes(saved.key)&&typeof saved.label==='string'&&typeof saved.hash==='string')last=saved}catch{}
+document.getElementById('last-passage').textContent=last.label;
+function openReader(key){startup.hidden=true;reader.hidden=false;choose(key)}
+document.getElementById('resume').onclick=()=>{
+ if(last.hash){
+   if(last.key==='ot')resumePending={hash:last.hash,reading:new URLSearchParams(last.hash.slice(1)).get('reading')||'parallel'};
+   locations[last.key]=urls[last.key]+last.hash;
+   if(active===last.key)reader.src=locations[last.key];
+ }
+ openReader(last.key);
+};
+function remember(){
+ if(reader.hidden||!active||resumePending)return;
+ try{
+ const d=reader.contentDocument,nt=active==='nt';
+ const ready=nt?d.querySelector('#openTodayReading')?.disabled===false:!d.querySelector('#reader-controls')?.hidden;
+ const b=d.querySelector(nt?'#book':'#book-select'),c=d.querySelector(nt?'#chapter':'#chapter-select'),v=d.querySelector(nt?'#verse':'#verse-select');
+ if(!ready||!b?.value||!c?.value||!v?.value)return;
+ let label=b.selectedOptions[0].textContent+' '+c.value+':'+v.value;
+ let hash=reader.contentWindow.location.hash;
+ if(nt){
+   if(hash.startsWith('#range='))label=decodeURIComponent(hash.slice(7));
+ }else{
+   const saved=JSON.parse(localStorage.getItem('dgt-ot-location')||'[]');
+   const view=saved[3]||'study',reading=d.querySelector('#reading-mode')?.value||saved[5]||'parallel';
+   if(view==='range'&&saved[4])label=saved[4];
+   else if(view==='chapter'||view==='compact')label=b.selectedOptions[0].textContent+' '+c.value;
+   // Use the native range selection's tradition, including a range selected
+   // in LXX mode and subsequently viewed in parallel.
+   const rangeKey='directbible.ot.rangeTradition';
+   let tr=reading==='lxx'?'lxx':'mt';
+   if(view==='range'){
+     const prior=JSON.parse(sessionStorage.getItem(rangeKey)||'null');
+     if(prior?.ref===label)tr=prior.tr;
+     else sessionStorage.setItem(rangeKey,JSON.stringify({ref:label,tr}));
+   }
+   hash='#'+new URLSearchParams({ref:label,view,reading,anchor:b.value,rangeTradition:tr}).toString();
+ }
+ last={key:active,label,hash};localStorage.setItem('directbible.last',JSON.stringify(last));
+ }catch{}
+}
+setInterval(remember,750);
+window.addEventListener('pagehide',remember);
+window.addEventListener('beforeunload',remember);
+let pickerStage=0,pickerKey='',pickerBook='',pickerChapter='';
+function renderPicker(){
+ picker.hidden=false;document.getElementById('startup-choices').hidden=true;grid.replaceChildren();grid.classList.toggle('numbers',pickerStage>=2);
+ const title=document.getElementById('picker-title');
+ const add=(label,action)=>{const b=document.createElement('button');b.textContent=label;b.onclick=action;grid.append(b)};
+ if(pickerStage===0){title.textContent='Select testament';for(const k of ['ot','nt'])add(k==='ot'?'Old Testament':'New Testament',()=>{pickerKey=k;pickerStage=1;renderPicker()})}
+ if(pickerStage===1){title.textContent='Select book';for(const b of pickerKey==='ot'?otBooks:ntBooks)add(b,async()=>{pickerBook=b;pickerStage=2;await renderNativeChoices()})}
+}
+async function renderNativeChoices(){
+ const stage=pickerStage,key=pickerKey,book=pickerBook;
+ grid.replaceChildren();document.getElementById('picker-title').textContent='Loading '+book+'…';
+ choose(key);
+ // Native selectors supply actual chapter and verse counts, never guessed counts.
+ const deadline=Date.now()+60000;
+ while(Date.now()<deadline&&pickerStage===stage&&pickerBook===book&&pickerKey===key){
+  try{
+   const d=reader.contentDocument,nt=key==='nt',b=d.querySelector(nt?'#book':'#book-select'),c=d.querySelector(nt?'#chapter':'#chapter-select'),v=d.querySelector(nt?'#verse':'#verse-select');
+   const ready=nt?d.querySelector('#openTodayReading')?.disabled===false:!d.querySelector('#reader-controls')?.hidden;
+   if(ready&&b&&c&&v){
+     const option=[...b.options].find(o=>o.textContent.trim()===book);
+     if(!option){document.getElementById('picker-title').textContent=book+' is not available in this snapshot.';return}
+     if(b.value!==option.value){b.value=option.value;b.dispatchEvent(new d.defaultView.Event('change',{bubbles:true}));await new Promise(r=>setTimeout(r,350))}
+     if(stage===3&&c.value!==pickerChapter){c.value=pickerChapter;c.dispatchEvent(new d.defaultView.Event('change',{bubbles:true}));await new Promise(r=>setTimeout(r,350))}
+     if(pickerStage!==stage||pickerBook!==book)return;
+     const options=[...(stage===2?c:v).options];
+     document.getElementById('picker-title').textContent=book+(stage===3?' '+pickerChapter+' — Select verse':' — Select chapter');
+     grid.replaceChildren();grid.classList.add('numbers');
+     const add=(label,fn)=>{const el=document.createElement('button');el.textContent=label;el.onclick=fn;grid.append(el)};
+     const go=ref=>{openReader(key);document.getElementById('reference').value=ref;document.getElementById('lookup').requestSubmit()};
+     if(stage===3){add('Read entire chapter',()=>go(book+' '+pickerChapter));grid.lastElementChild.classList.add('read-chapter')}
+     for(const o of options)add(o.textContent,()=>{if(stage===2){pickerChapter=o.value;pickerStage=3;renderNativeChoices()}else go(book+' '+pickerChapter+':'+o.value)});
+     return;
+   }
+  }catch{}
+  await new Promise(r=>setTimeout(r,100));
+ }
+ if(pickerStage===stage)document.getElementById('picker-title').textContent='Reader not ready. Go back and retry.';
+}
+function returnToPicker(){remember();document.getElementById('last-passage').textContent=last.label;reader.hidden=true;startup.hidden=false;pickerStage=0;renderPicker()}
+document.getElementById('quick-picker').onclick=()=>{pickerStage=0;renderPicker()};
+document.getElementById('picker-back').onclick=()=>{if(pickerStage===0){picker.hidden=true;document.getElementById('startup-choices').hidden=false;pickerStage=-1}else if(pickerStage===3){pickerStage=2;renderNativeChoices()}else{pickerStage--;renderPicker()}};
+
+document.getElementById('lookup').addEventListener('submit',async e=>{
+ e.preventDefault();const token=++request,status=document.getElementById('lookup-status');
+ const ref=document.getElementById('reference').value.trim();
+ const match=ref.match(/^(.*?)\s+(\d+)(?::.*)?$/);
+ const name=match?.[1].toLowerCase();
+ const key=otBooks.some(b=>b.toLowerCase()===name)?'ot':ntBooks.some(b=>b.toLowerCase()===name)?'nt':null;
+ if(!key){status.textContent='Use a full Bible book name followed by a chapter.';return}
+ choose(key);status.textContent='Opening '+ref+'…';
+ const deadline=Date.now()+60000;
+ while(Date.now()<deadline&&token===request&&active===key){
+  try{
+   const doc=reader.contentDocument;
+   const input=doc.querySelector(key==='nt'?'#ref':'#passage-query');
+   const button=doc.querySelector(key==='nt'?'#refForm button:not(#directbible-quick-picker)':'#find-passage');
+   const select=doc.querySelector(key==='nt'?'#book':'#book-select');
+   // Wait for the native startup sequence, not merely the catalog.
+   const ready=key==='nt'?doc.querySelector('#openTodayReading')?.disabled===false:!doc.querySelector('#reader-controls')?.hidden;
+   if(ready&&input&&button&&select&&select.options.length>2&&(input.getClientRects().length||doc.body.classList.contains('db-controls-collapsed'))){
+    applyTheme();applyWidth();applyFonts();applyLayers();
+    input.value=ref;input.dispatchEvent(new Event('input',{bubbles:true}));button.click();
+    status.textContent='Reference sent to '+(key==='nt'?'NT':'OT')+' reader.';return;
+   }
+  }catch{}
+  await new Promise(resolve=>setTimeout(resolve,100));
+ }
+ if(token===request)status.textContent='Reader unavailable or selection changed.';
+});
+</script>
+</html>
