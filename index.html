@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DirectBible — AIDBT</title>
+<link rel="stylesheet" href="src/reader.css">
+<script type="module" src="src/reader.mjs"></script>
+</head>
+<body>
+<header><div class="brand">DB</div><div><h1>DirectBible</h1><p>AI Direct Bible Translation</p></div><span class="version">Development prototype</span></header>
+<main>
+<section class="controls" aria-label="Scripture selection">
+<div class="selectors">
+<label>Book<select id="book" disabled></select></label>
+<label>Textual tradition<select id="tradition" disabled></select></label>
+<label>Chapter<select id="chapter" disabled></select></label>
+<label>Verse<select id="verse" disabled></select></label>
+</div>
+<fieldset><legend>Text layers</legend>
+<label><input type="checkbox" data-layer="original" checked> Original</label>
+<label><input type="checkbox" data-layer="transliteration" checked> Transliteration</label>
+<label><input type="checkbox" data-layer="literal" checked> Literal English</label>
+<label><input type="checkbox" data-layer="direct" checked> Direct English</label>
+</fieldset>
+</section>
+<p id="status" role="status">Opening verified Scripture snapshot…</p>
+<section id="passage" aria-label="Selected passage" aria-busy="true"></section>
+<details><summary>Source provenance</summary><pre id="provenance">No snapshot loaded.</pre></details>
+</main>
+<footer>Development reader · Translation review status follows the source projects.</footer>
+</body></html>
