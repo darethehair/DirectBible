@@ -22,6 +22,18 @@ try {
  assert.match(await page.locator('[data-layer="original"] .layer-text').innerText(),/בראשית|ב[\u0590-\u05ff]+/u);
  await select("#tradition","lxx","Greek LXX");
  assert.equal(await page.locator('[data-layer="original"] .layer-text').getAttribute("dir"),"ltr");
+ await page.locator("#parallel").check();
+ await page.waitForFunction(()=>document.querySelector("#status").textContent==="Loaded from verified snapshot."&&document.querySelectorAll("#passage.parallel > div[data-tradition]").length===2);
+ for(const side of ["mt","lxx"]){
+   const column=page.locator("#passage > [data-tradition="+side+"]");
+   assert.ok(await column.locator(".verse-card").count());
+   assert.notEqual(await column.locator('.layer[data-layer="direct"] .layer-text').first().innerText(),"Layer unavailable");
+ }
+ await page.locator('input[data-layer="literal"]').uncheck();
+ assert.equal(await page.locator('.layer[data-layer="literal"]:visible').count(),0);
+ await page.locator('input[data-layer="literal"]').check();
+ await page.locator("#parallel").uncheck();
+ await page.waitForFunction(()=>document.querySelector("#status").textContent==="Loaded from verified snapshot."&&!document.querySelector("#passage").classList.contains("parallel"));
  await select("#book","daniel","Daniel");
  await select("#tradition","lxx","Greek LXX");
  await select("#chapter","4","Daniel 4:");
