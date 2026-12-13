@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DirectBible — v0.1.9</title>
+<title>DirectBible — v0.2.0</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
 :root[data-theme=dark]{--bg:#121212;--paper:#1d1f22;--ink:#f1f3f5;--accent:#6ea8fe;--line:#35383d}
@@ -15,7 +15,7 @@ button,summary{font:600 .9rem system-ui;cursor:pointer;color:var(--accent)}butto
 @media(max-width:540px){header{padding:.45rem .65rem}nav{margin-left:0;width:100%}nav button{flex:1}.toolbar{gap:.35rem}form{flex-basis:100%}header small{font-size:.7rem}}
 [hidden]{display:none!important}#startup{margin:auto;width:min(100%,38rem);padding:1rem;text-align:center}#startup h1{margin:.6rem 0 .2rem}#startup .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:2rem 0}#startup .choices button{height:11rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.65rem;padding:.6rem;overflow-wrap:anywhere}#startup .choices svg{width:2rem;height:2rem;fill:none;stroke:currentColor;stroke-width:1.6}#startup .choices strong{font-size:1rem}#startup .choices span{font-size:.9rem;color:var(--ink)}#picker-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.5rem,1fr));gap:.45rem;margin:1rem 0}#picker-grid .read-chapter{grid-column:1/-1;margin-bottom:.5rem}#picker-grid.numbers{grid-template-columns:repeat(auto-fill,minmax(2.6rem,1fr))}#picker{max-height:65dvh;overflow:auto}#startup .mark{display:inline-block;font-size:1.5rem}
 </style>
-<main id="startup"><span class="mark">DB</span><h1>DirectBible</h1><small>AI Direct Bible Translation · v0.1.9</small><div class="choices" id="startup-choices"><button id="resume" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v15M12 5C9 2 4 3 2 4v15c4-2 8-1 10 1 2-2 6-3 10-1V4c-2-1-7-2-10 1Z"/></svg><strong>Continue reading</strong><span id="last-passage">John 1:1</span><small>Last selection</small></button><button id="quick-picker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg><strong>Quick picker</strong><span>Choose passage</span><small>Entire Bible</small></button></div><section id="picker" hidden><button id="picker-back">← Back</button><h2 id="picker-title"></h2><div id="picker-grid"></div></section></main><header hidden><div class="brand"><span class="mark">DB</span><div><strong>DirectBible</strong><small>AI Direct Bible Translation · v0.1.9</small></div><nav aria-label="Testament"><button id="ot" aria-pressed="false">Old Testament</button><button id="nt" aria-pressed="true">New Testament</button></nav></div><div class="toolbar"><label>Theme <select id="shared-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Width <select id="shared-width"><option value="standard">Standard</option><option value="wide">Wide</option><option value="full">Full</option></select></label><details id="shared-fonts"><summary>Fonts</summary><label>Greek <select id="shared-greek"><option value="default">Original</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option><option value="gentium">Gentium</option><option value="sbl">SBL Greek</option></select></label> <label>English <select id="shared-english"><option value="default">Original</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option></select></label></details><details id="shared-layers"><summary>Text layers</summary><label><input type="checkbox" id="shared-original" checked> Original</label> <label><input type="checkbox" id="shared-transliteration" checked> Transliteration</label> <label><input type="checkbox" id="shared-literal" checked> Literal English</label> <label><input type="checkbox" id="shared-direct" checked> Direct English</label></details><form id="lookup"><input id="reference" aria-label="Bible reference" placeholder="Genesis 1:1 or John 3:16" required><button>Go</button></form><span id="lookup-status" role="status"></span></div></header>
+<main id="startup"><span class="mark">DB</span><h1>DirectBible</h1><small>AI Direct Bible Translation · v0.2.0</small><div class="choices" id="startup-choices"><button id="resume" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v15M12 5C9 2 4 3 2 4v15c4-2 8-1 10 1 2-2 6-3 10-1V4c-2-1-7-2-10 1Z"/></svg><strong>Continue reading</strong><span id="last-passage">John 1:1</span><small>Last selection</small></button><button id="quick-picker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg><strong>Quick picker</strong><span>Choose passage</span><small>Entire Bible</small></button></div><section id="picker" hidden><button id="picker-back">← Back</button><h2 id="picker-title"></h2><div id="picker-grid"></div></section></main><header hidden><div class="brand"><span class="mark">DB</span><div><strong>DirectBible</strong><small>AI Direct Bible Translation · v0.2.0</small></div><nav aria-label="Testament"><button id="ot" aria-pressed="false">Old Testament</button><button id="nt" aria-pressed="true">New Testament</button></nav></div><div class="toolbar"><label>Theme <select id="shared-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Width <select id="shared-width"><option value="standard">Standard</option><option value="wide">Wide</option><option value="full">Full</option></select></label><details id="shared-fonts"><summary>Fonts</summary><label>Greek <select id="shared-greek"><option value="default">Original</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option><option value="gentium">Gentium</option><option value="sbl">SBL Greek</option></select></label> <label>English <select id="shared-english"><option value="default">Original</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option></select></label></details><details id="shared-layers"><summary>Text layers</summary><label><input type="checkbox" id="shared-original" checked> Original</label> <label><input type="checkbox" id="shared-transliteration" checked> Transliteration</label> <label><input type="checkbox" id="shared-literal" checked> Literal English</label> <label><input type="checkbox" id="shared-direct" checked> Direct English</label></details><form id="lookup"><input id="reference" aria-label="Bible reference" placeholder="Genesis 1:1 or John 3:16" required><button>Go</button></form><span id="lookup-status" role="status"></span></div></header>
 <iframe hidden id="reader" title="Original Bible reader"></iframe>
 <script>
 const reader=document.getElementById('reader'),urls={nt:'nt/reader-lab.html',ot:'ot/index.html'};
@@ -88,7 +88,7 @@ function consolidateBrand(){
  doc.head.append(style);
  const title=brand.querySelector('h1'),logo=brand.querySelector(nt?'.mark':'.app-mark'),subtitle=brand.querySelector('p');
  if(title)title.textContent='DirectBible';
- if(subtitle)subtitle.textContent='AI Direct Bible Translation · v0.1.9';
+ if(subtitle)subtitle.textContent='AI Direct Bible Translation · v0.2.0';
  if(logo){logo.textContent='DB';logo.classList.add('db-logo');logo.removeAttribute('aria-hidden');logo.setAttribute('role','button');logo.tabIndex=0;logo.setAttribute('aria-label','Open Quick picker');logo.onclick=returnToPicker;logo.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();returnToPicker()}}}
  const input=doc.querySelector(nt?'#ref':'#passage-query'),button=doc.querySelector(nt?'#refForm button':'#find-passage');
  if(input&&button){
@@ -176,6 +176,81 @@ function addOTChapterGrid(){
  new doc.defaultView.MutationObserver(sync).observe(original,{subtree:true,childList:true,characterData:true,attributes:true});sync();
  }
  }
+}
+function enforceVisualStandard(){
+ const doc=reader.contentDocument,nt=active==='nt';
+ if(!doc?.body||doc.getElementById('db-visual-standard'))return;
+ const style=doc.createElement('style');style.id='db-visual-standard';
+ style.textContent=`
+ :root{--db-width:900px;--db-gutter:1.2rem}
+ html[data-width=wide]{--db-width:max(900px,80vw)}
+ html[data-width=full]{--db-width:100%}
+ @media(max-width:560px){:root{--db-gutter:.8rem}}
+ body>header{box-sizing:border-box;margin:0!important;padding:1.1rem max(1rem,calc((100% - var(--db-width))/2))!important;background:#18251f;color:#fff;border-bottom:3px solid var(--accent2)}
+ html[data-theme=dark] body>header{background:#0d0f12}
+ #db-reading-bar{padding-inline:max(var(--db-gutter),calc((100% - var(--db-width))/2 + var(--db-gutter)))!important}
+ .db-number-grid{width:100%;max-width:calc(var(--db-width) - 2 * var(--db-gutter));margin:1rem auto}
+ .db-number-grid div{grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:.45rem}
+ .db-number-grid button{min-height:42px;border-radius:9px;border:1px solid var(--line);background:var(--paper,var(--card));font-weight:650;text-decoration:none}
+ .db-number-grid button[aria-current=true]{background:var(--accent);color:var(--paper,var(--card));outline:0;border-color:var(--accent)}
+ #directbible-quick-picker{border:1px solid var(--line);border-radius:10px;padding:.72rem .8rem;font:700 .85rem system-ui;text-decoration:none;color:var(--accent);background:transparent}
+ .db-shared-mode{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.85rem}
+ .db-shared-mode button{border:1px solid var(--line);background:transparent;color:var(--accent);border-radius:999px;padding:.42rem .8rem;font:700 .85rem system-ui;cursor:pointer;text-decoration:none}
+ .db-shared-mode button:is(.active,[aria-pressed=true]){background:var(--accent);color:var(--paper,var(--card))}
+ `+(nt?'':`
+ :root{--paper:var(--card);--bg:var(--page)}
+ body{line-height:normal}
+ body>header .app-brand p{font-size:.88rem}
+ #reader-controls,.study-card,.passage-nav,#chapter-heading,#compact-prose,#manuscript-range,.db-ms-controls,.project-footer,body.chapter-mode #passages{width:calc(100% - 2 * var(--db-gutter));max-width:calc(var(--db-width) - 2 * var(--db-gutter))!important}
+ #reader-controls{margin:var(--db-gutter) auto 1rem;padding:1rem}
+ body.chapter-mode #passages .study-card{width:100%;max-width:none!important}
+ #navigation{display:flex;align-items:center;gap:.7rem;margin-top:.85rem;flex-wrap:wrap}
+ #navigation label{display:flex;align-items:center;gap:.4rem;margin:0}
+ #navigation select{padding:.4rem;border-radius:8px}
+ .passage-search{display:flex;gap:.5rem;margin-top:.35rem}
+ #passage-query{flex:1;min-width:0;font-size:1.05rem;padding:.75rem .85rem;border-radius:10px}
+ #find-passage{border:0;border-radius:10px;padding:.72rem 1rem;background:var(--accent);color:var(--card);font-weight:700}
+ .passage-nav{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+ .passage-nav button{text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+ #labPanel{font:100% system-ui;box-sizing:border-box}
+ #labPanel .lab-group label{font-size:.8rem;color:var(--muted);font-weight:650}
+ #labPanel .lab-head button{border:1px solid var(--line);border-radius:8px;color:var(--accent);padding:.45rem .65rem;text-decoration:none}
+ #labPanel .lab-group>.flat{border:0;padding:0;margin:0}
+ #labPanel .lab-group>.flat>summary{display:none}
+ @media(max-width:540px){#navigation{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.45rem}#navigation label{display:grid;min-width:0;gap:.3rem}#navigation select{width:100%;min-width:0;min-height:38px}#reader-controls .passage-search button{padding-inline:.5rem}}
+ `+".lookup .selectors {flex-wrap:wrap}\n.lookup .selectors label,.lookup .selectors select,.lookup .search input {min-width:0;max-width:100%}\n.lookup .view-controls {display:block}\n.lookup .mode-switch {margin-top:.85rem}\n.lab-tools {display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.75rem;padding-top:.65rem;border-top:1px solid var(--line)}\n.lab-tools button {font:600 .9rem system-ui;flex:1 0 auto;min-height:40px;color:var(--accent);background:transparent;border:1px solid transparent;border-radius:8px;padding:.35rem .65rem;cursor:pointer}\n.lab-tools button:hover,.lab-tools button:focus-visible {border-color:var(--line);background:var(--bg)}\n#labPanel {width:min(94vw,46rem);max-width:100%;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:var(--shadow);max-height:85vh;max-height:85dvh;overscroll-behavior:contain}\n#labPanel::backdrop {background:#0006}\nhtml:has(#labPanel[open]) {overflow:hidden}\n.lab-head {position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;z-index:2;background:var(--paper);padding:.7rem 1rem;border-bottom:1px solid var(--line)}\n.lab-head h2 {font-size:1.05rem;margin:0}\n.lab-head button {min-height:38px}\n.lab-group {padding:1rem;overflow-wrap:anywhere}\n.lab-group>.plan-panel {margin:1rem 0 0}\n.lab-group>.plan-panel:first-child,.lab-group>#readingPlan {margin:0;padding:0;border:0}\n.lab-group>.flat>summary {display:none}\n.lab-group>.audio-launch,.lab-group>.ghost {margin:0 .45rem .6rem 0;min-height:40px}\n.lab-group>.audio-launch {vertical-align:middle}\n.lab-group>.theme-control {display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}\n.lab-group .plan-fields>*,.lab-group label,.lab-group input,.lab-group select,.lab-group button {min-width:0;max-width:100%}\n.lab-group .plan-fields label {grid-template-columns:minmax(0,1fr)}\n.lab-group #wordStudy>p:first-of-type {margin-top:0}\n.lab-group .plan-import {flex-wrap:wrap}\n.lab-group #offlineTotals {grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}\n.lab-group details>summary {cursor:pointer;color:var(--accent)}\n.lab-group .lab-help {margin:.65rem 0;font-size:.86rem}\n.lab-group .lab-help p {margin-bottom:.25rem}\n#labPick {position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);z-index:101;box-shadow:var(--shadow);border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:.6rem;display:flex;gap:.5rem;align-items:center;width:max-content;max-width:96vw}\n#labPick[hidden],.lab-group[hidden] {display:none}\n@media(max-width:660px){\n .lab-tools {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.2rem}\n .lab-tools button {padding:.3rem .1rem;font-size:.82rem;min-height:44px;overflow-wrap:anywhere}\n #labPanel {margin:auto auto 0;width:100%;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom)}\n .lab-group {padding:.8rem}\n .lab-group>.plan-panel {padding:.7rem}\n .lookup .mode-switch {gap:.25rem}\n .lookup .mode-switch button {padding:.5rem .55rem}\n}\n@media(max-width:540px){\n .lookup .selectors {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.45rem}\n .lookup .selectors label {display:grid;grid-template-columns:minmax(0,1fr);gap:.3rem}\n .lookup .selectors select {width:100%;min-height:38px}\n}\n.lab-group>a.audio-launch {display:inline-flex;align-items:center;text-decoration:none;padding:.45rem .7rem}\n#voiceDialog {width:min(94vw,35rem);max-height:86vh;max-height:86dvh;padding:0;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;overscroll-behavior:contain}\n#voiceDialog::backdrop {background:#0007}\n#pocketHost {padding:1rem}\n#pocketSettings[hidden] {display:none}\n.chapter-title-row {\n  display:flex;\n  align-items:center;\n  flex-wrap:wrap;\n  gap:.4rem .8rem;\n  margin:.1rem 0 .55rem;\n}\n.chapter-title-row h2 {margin:0;overflow-wrap:anywhere}\n#chapterTimelineLink {\n  font:600 .85rem system-ui,sans-serif;\n  padding:.4rem .7rem;\n  text-decoration:none;\n}\n#chapterTimelineLink:is(:hover,:focus-visible) {border-color:var(--accent)}\n@media(pointer:coarse){\n  #chapterTimelineLink {padding-block:.7rem}\n}\n\n/* Keep version badges and the passage controls inside narrow screens. */\n.brand > div:last-child {min-width:0}\n.brand .mark {flex:0 0 3.2rem}\n.title-row {flex-wrap:wrap;row-gap:.25rem}\n#version-status {max-width:100%;overflow-wrap:anywhere}\n@media(max-width:360px){\n .lookup .selectors {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}\n .lookup .selectors label:first-child {grid-column:1/-1}\n .lookup .search button {padding-inline:.65rem}\n .verse-nav,.chapter-nav {grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}\n .verse-nav button,.chapter-nav button {min-width:0;overflow-wrap:anywhere;padding-inline:.35rem}\n}\n\n/* Align the two Listen actions on the same baseline, including on touch screens. */\n.lab-group #openAudio,.lab-group #pocketSettings {box-sizing:border-box;vertical-align:middle;height:42px;min-height:42px;margin:0 .45rem .6rem 0;padding:.45rem .7rem;font:600 .9rem system-ui,sans-serif;line-height:1.2}\n");
+ doc.head.append(style);
+ const modes=doc.querySelector(nt?'.mode-switch':'#navigation [role=group]');
+ if(modes)modes.classList.add('db-shared-mode');
+ if(nt)return;
+ // Move existing native elements, retaining their event handlers and identities.
+ const controls=doc.querySelector('#reader-controls'),nav=doc.querySelector('#navigation');
+ const appearance=doc.querySelector('#appearance'),word=doc.querySelector('#word-study'),grammar=doc.querySelector('#grammar-mode'),legend=doc.querySelector('#grammar-legend'),help=doc.querySelector('#grammar-help');
+ if(!controls||!nav||!modes||!appearance||!word||!grammar)return;
+ nav.after(modes);
+ const bar=doc.createElement('div');bar.className='lab-tools';bar.setAttribute('role','group');bar.setAttribute('aria-label','Reader tools');modes.after(bar);
+ const panel=doc.createElement('dialog');panel.id='labPanel';panel.setAttribute('aria-labelledby','labTitle');
+ const head=doc.createElement('div');head.className='lab-head';
+ const title=doc.createElement('h2');title.id='labTitle';
+ const close=doc.createElement('button');close.type='button';close.textContent='Close';head.append(title,close);panel.append(head);
+ // Keep the dialog within the original form so delegated control events survive.
+ controls.append(panel);
+ const groups=new Map();
+ function dismiss(){if(panel.open)panel.close()}
+ close.onclick=dismiss;
+ panel.addEventListener('click',e=>{if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss()}});
+ function group(name,items){
+  const b=doc.createElement('button');b.type='button';b.textContent=name;b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','labPanel');bar.append(b);
+  const body=doc.createElement('div');body.className='lab-group';body.hidden=true;body.append(...items.filter(Boolean));panel.append(body);groups.set(name,body);
+  b.onclick=()=>{for(const [key,node] of groups)node.hidden=key!==name;title.textContent=name;if(!panel.open)panel.showModal();panel.scrollTop=0};
+ }
+ for(const details of [appearance,word]){details.classList.add('flat');details.open=true}
+ group('Appearance',[appearance]);
+ group('Grammar',[grammar.closest('.study-tools')||grammar.closest('label'),legend,help]);
+ group('Word study',[word]);
+ const pick=doc.querySelector('#pick-word');
+ if(pick)new doc.defaultView.MutationObserver(()=>{if(pick.getAttribute('aria-pressed')==='true')dismiss()}).observe(pick,{attributes:true,attributeFilter:['aria-pressed']});
+ panel.addEventListener('click',e=>{if(e.target.closest('#word-results a'))dismiss()});
 }
 function installReadingControls(){
  const doc=reader.contentDocument,nt=active==='nt',win=doc?.defaultView;
@@ -271,7 +346,7 @@ function restoreOTReadingPreference(){
    resumePending=null;remember();
  },100);
 }
-reader.addEventListener('load',()=>{installReadingControls();restoreOTReadingPreference();persistManuscripts();improveOTStudy();addOTChapterGrid();consolidateBrand();applyTheme();applyWidth();applyFonts();applyLayers()});
+reader.addEventListener('load',()=>{enforceVisualStandard();installReadingControls();restoreOTReadingPreference();persistManuscripts();improveOTStudy();addOTChapterGrid();consolidateBrand();applyTheme();applyWidth();applyFonts();applyLayers()});
 applyTheme();applyWidth();applyFonts();applyLayers();
 function choose(key){
  if(key===active)return;
