@@ -12,6 +12,7 @@ try {
  assert.match(await page.locator("#passage").innerText(),/In the beginning was the Word/);
  assert.equal(await page.locator("#book option").count(),66);
  async function select(selector,value,expected){
+   console.log("Selecting",selector,value,expected);
    await page.selectOption(selector,value);
    await page.waitForFunction(expected=>document.querySelector("#status").textContent==="Loaded from verified snapshot."&&document.querySelector("#passage h2")?.textContent.includes(expected),expected,{timeout:30000});
  }
@@ -35,4 +36,4 @@ try {
  await select("#book","john","John");
  assert.deepEqual(errors,[]);
  console.log("Real corpus browser smoke test passed");
-}catch(e){for(const p of browser.contexts().flatMap(c=>c.pages())){console.error("Reader status:",await p.locator("#status").textContent().catch(()=>"(missing)"));console.error("Reader URL:",p.url());}throw e}finally{await browser.close()}
+}catch(e){for(const p of browser.contexts().flatMap(c=>c.pages())){console.error("Reader status:",await p.locator("#status").textContent().catch(()=>"(missing)"));console.error("Reader URL:",p.url());console.error("Heading:",await p.locator("#passage h2").textContent({timeout:1000}).catch(()=>"(missing)"));}throw e}finally{await browser.close()}
