@@ -19,8 +19,7 @@ function applyLayers(){
  for(const input of document.querySelectorAll("[data-layer][type=checkbox]"))
  for(const layer of passage.querySelectorAll(".layer[data-layer='"+input.dataset.layer+"']"))layer.hidden=!input.checked;
 }
-function show(title,row,t){
- passage.replaceChildren();
+function show(title,row,t,target=passage){
  const card=document.createElement("article");card.className="verse-card";
  const h=document.createElement("h2");h.textContent=title+" · "+traditions[t].label;card.append(h);
  if(t==="nt"){
@@ -37,7 +36,7 @@ function show(title,row,t){
      const value=row.layers?.[key];textLayer(card,key,label,typeof value==="string"?value:value?.text);
    }
  }
- passage.append(card);applyLayers();
+ target.append(card);
 }
 function selectedBook(){return db.catalog.books.find(b=>b.slug===book.value)}
 async function update(level){
@@ -46,6 +45,7 @@ async function update(level){
  const b=selectedBook();if(!b)return;
  if(level==="book"){
    options(tradition,b.available.map(t=>[t,traditions[t].label]),tradition.value);
+   $("parallel").disabled=!(b.available.includes("mt")&&b.available.includes("lxx"));
    if(!b.available.length){options(chapter,[]);options(verse,[]);passage.replaceChildren();status.textContent="This book is not available in the imported snapshot.";return}
  }
  const t=tradition.value;
@@ -69,8 +69,29 @@ async function update(level){
  if(token!==sequence)return;
  if(!row){passage.replaceChildren();status.textContent="Verse unavailable.";return}
  const ref=t==="nt"?null:refs.find(r=>r.id===verse.value);
- show(b.name+" "+chapter.value+":"+(ref?.verse??verse.value),row,t);
- if(ref){const native=document.createElement("p");native.className="native-reference";native.textContent="Native reference: "+row.native_reference;passage.querySelector("h2").after(native);}
+ passage.replaceChildren();
+ passage.classList.remove("parallel");
+ if(ref&&$("parallel").checked&&!$("parallel").disabled){
+   const mappings=(await db.correspondence()).filter(m=>Array.isArray(m[t])&&m[t].includes(row.id));
+   if(token!==sequence)return;
+   if(mappings.length){
+     const columns=await Promise.all(["mt","lxx"].map(async side=>{
+       const ids=[...new Set(mappings.flatMap(m=>m[side]||[]))];
+       const rows=await Promise.all(ids.map(id=>db.otVerse(id)));
+       return {side,rows,ids};
+     }));
+     if(token!==sequence)return;
+     passage.classList.add("parallel");
+     for(const {side,rows,ids} of columns){
+       const column=document.createElement("div");column.dataset.tradition=side;
+       if(!rows.length){const p=document.createElement("p");p.textContent="No corresponding "+traditions[side].label+" record.";column.append(p)}
+       rows.forEach((v,i)=>{if(v)show(v.native_reference,v,side,column);else{const p=document.createElement("p");p.textContent="Unavailable: "+ids[i];column.append(p)}});
+       passage.append(column);
+     }
+   }else{show(b.name+" "+chapter.value+":"+ref.verse,row,t);const p=document.createElement("p");p.textContent="No explicit correspondence recorded for this verse.";passage.append(p)}
+ }else show(b.name+" "+chapter.value+":"+(ref?.verse??verse.value),row,t);
+ applyLayers();
+ if(ref&&!passage.classList.contains("parallel")){const native=document.createElement("p");native.className="native-reference";native.textContent="Native reference: "+row.native_reference;passage.querySelector("h2").after(native);}
  passage.dataset.book=b.slug;passage.dataset.tradition=t;passage.dataset.chapter=chapter.value;passage.dataset.verse=verse.value;
  status.textContent="Loaded from verified snapshot.";
  }catch(e){if(token===sequence){passage.replaceChildren();status.textContent=e.message}}
@@ -78,6 +99,7 @@ async function update(level){
 }
 for(const [element,level] of [[book,"book"],[tradition,"tradition"],[chapter,"chapter"],[verse,"verse"]])element.addEventListener("change",()=>update(level));
 for(const input of document.querySelectorAll("[data-layer][type=checkbox]"))input.addEventListener("change",applyLayers);
+$("parallel").addEventListener("change",()=>update("verse"));
 try{
  db=await openSnapshot(new URL("../snapshot/",import.meta.url));
  options(book,db.catalog.books.map(b=>[b.slug,b.name+(b.available.length?"":" (unavailable)")]),"john");
