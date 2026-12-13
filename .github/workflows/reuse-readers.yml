@@ -82,9 +82,28 @@ jobs:
         run: |
           cp integration/index.html integrated/index.html
           test -f integrated/index.html
+      - name: Audit Scripture Connections against native data
+        run: python3 integration/audit-connections.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scripture-connection-audit
+          path: connection-audit.json
+          retention-days: 30
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Check inline JavaScript syntax
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          html=Path('integration/index.html').read_text()
+          scripts=re.findall(r'<script>(.*?)</script>',html,re.S)
+          assert scripts
+          Path('/tmp/directbible-inline.js').write_text('\n'.join(scripts))
+          PY
+          node --check /tmp/directbible-inline.js
       - name: Test native readers
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
