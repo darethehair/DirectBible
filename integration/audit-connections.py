@@ -1,5 +1,6 @@
 import json,re,gzip,collections,unicodedata,hashlib
 from pathlib import Path
+from difflib import SequenceMatcher
 
 root=Path("integrated")
 html=(root/"index.html").read_text()
@@ -38,6 +39,23 @@ def common(a,b):
         best=max(best,max(curr))
         prev=curr
     return best
+def evidence(a,b):
+    # Exact normalized forms only; inflection, paraphrase and translation are not resolved.
+    blocks=SequenceMatcher(None,a,b,autojunk=False).get_matching_blocks()
+    aligned=sum(x.size for x in blocks)
+    run=max((x.size for x in blocks),default=0)
+    shorter=min(len(a),len(b))
+    coverage=aligned/shorter if shorter else 0
+    if run>=5: tier="extended-exact-sequence"
+    elif run>=3 and coverage>=0.5: tier="substantial-exact-overlap"
+    elif run>=3: tier="partial-exact-sequence"
+    else: tier="manual-review-needed"
+    return {"tier":tier,"nt_tokens":len(a),"lxx_tokens":len(b),
+            "ordered_exact_tokens":aligned,"shorter_verse_coverage":round(coverage,3),
+            "longest_contiguous_run":run,
+            "exact_sequences":[{"nt_offset":x.a,"lxx_offset":x.b,"tokens":a[x.a:x.a+x.size]} for x in blocks if x.size>=2]}
+assert evidence(["α","β","γ","δ","ε"],["ζ","α","β","γ","δ","ε"])["tier"]=="extended-exact-sequence"
+assert evidence(["α","β"],["γ","δ"])["tier"]=="manual-review-needed"
 chapters={}
 parts_by_book=collections.defaultdict(list)
 for p in idx["parts"]["verses"]: parts_by_book[p["book"]].append(p)
@@ -66,16 +84,21 @@ for row in rows:
     elif not set(lxx).issubset({i for mid in mt for i in mapping[mid]}): status="correspondence-review"
     else: status="references-and-project-mapping-match"
     expected=sorted({i for mid in mt for i in mapping[mid]})
-    item={"nt":n,"mt":m,"lxx":g,"status":status,"mt_ids":mt,"lxx_ids":lxx,"mapped_lxx_ids":expected}
+    item={"nt":n,"mt":m,"lxx":g,"editorial_summary":note,"status":status,"mt_ids":mt,"lxx_ids":lxx,"mapped_lxx_ids":expected}
+    if mt and all(i in texts for i in mt): item["mt_original"]=" ".join(texts[i] for i in mt)
     if verse and lxx and all(i in texts for i in lxx):
         greek=" ".join(texts[i] for i in lxx)
         a=normalize(verse["greek"]); b=normalize(greek)
-        item.update(nt_greek=verse["greek"],lxx_greek=greek,longest_exact_token_run=common(a,b))
+        item.update(nt_greek=verse["greek"],lxx_greek=greek,longest_exact_token_run=common(a,b),wording_evidence=evidence(a,b))
     result.append(item)
 counts=collections.Counter(x["status"] for x in result)
-report={"scope":"Pinned snapshot reference and correspondence audit only; no quotation certification","inventory_sha256":hashlib.sha256(json.dumps(rows,ensure_ascii=False,separators=(",",":")).encode()).hexdigest(),"counts":dict(counts),"records":result}
+wording_counts=collections.Counter(x.get("wording_evidence",{}).get("tier","text-unavailable") for x in result)
+report={"scope":"Pinned snapshot reference, correspondence and exact Greek token evidence; no quotation certification or MT/LXX preference inference","wording_counts":dict(wording_counts),"inventory_sha256":hashlib.sha256(json.dumps(rows,ensure_ascii=False,separators=(",",":")).encode()).hexdigest(),"counts":dict(counts),"records":result}
 Path("connection-audit.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
-print(json.dumps({"total":len(result),"counts":dict(counts)},indent=2))
+print(json.dumps({"total":len(result),"counts":dict(counts),"wording_counts":dict(wording_counts)},indent=2))
 for x in result:
     if x["status"] not in ("references-and-project-mapping-match","ot-not-in-snapshot"): print(x["nt"],x["mt"],x["lxx"],x["status"],x["mapped_lxx_ids"])
+for x in result:
+    if x.get("wording_evidence",{}).get("tier")=="manual-review-needed":
+        print("WORDING REVIEW",x["nt"],x["lxx"],x["nt_greek"],"||",x["lxx_greek"])
 if counts["missing-nt"]: raise SystemExit("Invalid NT references")
