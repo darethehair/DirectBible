@@ -68,7 +68,10 @@ async function update(level){
  const row=t==="nt"?ntData?.verses.find(v=>String(v.v)===verse.value):await db.otVerse(verse.value);
  if(token!==sequence)return;
  if(!row){passage.replaceChildren();status.textContent="Verse unavailable.";return}
- show(t==="nt"?b.name+" "+chapter.value+":"+verse.value:row.native_reference,row,t);
+ const ref=t==="nt"?null:refs.find(r=>r.id===verse.value);
+ show(b.name+" "+chapter.value+":"+(ref?.verse??verse.value),row,t);
+ if(ref){const native=document.createElement("p");native.className="native-reference";native.textContent="Native reference: "+row.native_reference;passage.querySelector("h2").after(native);}
+ passage.dataset.book=b.slug;passage.dataset.tradition=t;passage.dataset.chapter=chapter.value;passage.dataset.verse=verse.value;
  status.textContent="Loaded from verified snapshot.";
  }catch(e){if(token===sequence){passage.replaceChildren();status.textContent=e.message}}
  finally{if(token===sequence)passage.setAttribute("aria-busy","false")}
