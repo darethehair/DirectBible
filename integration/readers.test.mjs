@@ -12,6 +12,9 @@ try {
  await frame.locator("#refForm button").click();
  await frame.locator("body").getByText("In the beginning was the Word, and the Word was with God, and the Word was God.",{exact:false}).first().waitFor({timeout:60000});
  assert.ok(await frame.locator(".align-token").count(),"Original NT alignment missing");
+ await frame.locator("#directbible-brand-bridge").waitFor({state:"attached"});
+ assert.equal(await frame.locator("header .brand h1").isVisible(),false);
+ assert.ok(await frame.locator("#appVersion").count(),"NT version indicator removed");
  await page.locator("#ot").click();
  await frame.locator("#book-select").waitFor({state:"visible",timeout:120000});
  await frame.locator("#passage-query").fill("Genesis 1:1");
@@ -19,6 +22,9 @@ try {
  await frame.locator(".study-card [data-tradition=mt] .layer-original").first().waitFor({timeout:120000});
  await frame.locator(".study-card [data-tradition=lxx] .layer-original").first().waitFor({timeout:120000});
  assert.ok(await frame.locator(".study-card button[data-token]").count(),"Original OT alignment missing");
+ await frame.locator("#directbible-brand-bridge").waitFor({state:"attached"});
+ assert.equal(await frame.locator("header.app-header h1").isVisible(),false);
+ assert.ok(await frame.locator("#version-status").count(),"OT version indicator removed");
  await page.locator("#nt").click();
  await frame.locator("#ref").waitFor({timeout:60000});
  const lookup=async ref=>{
@@ -86,6 +92,9 @@ try {
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#greekFont")?.value==="gentium"&&document.querySelector("#reader").contentDocument.querySelector("#englishFont")?.value==="georgia");
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#widthSelect")?.value==="full");
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#themeSelect")?.value==="light");
+ await page.setViewportSize({width:390,height:844});
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"Mobile shell horizontal overflow");
+ assert.ok(await page.locator("#reader").isVisible(),"Mobile reader missing");
  assert.deepEqual(errors,[]);
  console.log("Existing NT and OT readers loaded and navigated through DirectBible");
 }finally{await browser.close()}
