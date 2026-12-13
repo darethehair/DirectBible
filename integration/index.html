@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DirectBible — AIDBT integration preview</title>
+<title>DirectBible — v0.1.2</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
 :root[data-theme=dark]{--bg:#121212;--paper:#1d1f22;--ink:#f1f3f5;--accent:#6ea8fe;--line:#35383d}
@@ -15,7 +15,7 @@ button,summary{font:600 .9rem system-ui;cursor:pointer;color:var(--accent)}butto
 @media(max-width:540px){header{padding:.45rem .65rem}nav{margin-left:0;width:100%}nav button{flex:1}.toolbar{gap:.35rem}form{flex-basis:100%}header small{font-size:.7rem}}
 [hidden]{display:none!important}#startup{margin:auto;width:min(100%,38rem);padding:1rem;text-align:center}#startup h1{margin:.6rem 0 .2rem}#startup .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:2rem 0}#startup .choices button{height:11rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.65rem;padding:.6rem;overflow-wrap:anywhere}#startup .choices svg{width:2rem;height:2rem;fill:none;stroke:currentColor;stroke-width:1.6}#startup .choices strong{font-size:1rem}#startup .choices span{font-size:.9rem;color:var(--ink)}#picker-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.5rem,1fr));gap:.45rem;margin:1rem 0}#picker-grid .read-chapter{grid-column:1/-1;margin-bottom:.5rem}#picker-grid.numbers{grid-template-columns:repeat(auto-fill,minmax(2.6rem,1fr))}#picker{max-height:65dvh;overflow:auto}#startup .mark{display:inline-block;font-size:1.5rem}
 </style>
-<main id="startup"><span class="mark">DB</span><h1>DirectBible</h1><small>AI Direct Bible Translation · v0.1.1</small><div class="choices" id="startup-choices"><button id="resume" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v15M12 5C9 2 4 3 2 4v15c4-2 8-1 10 1 2-2 6-3 10-1V4c-2-1-7-2-10 1Z"/></svg><strong>Continue reading</strong><span id="last-passage">John 1:1</span><small>Last selection</small></button><button id="quick-picker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg><strong>Quick picker</strong><span>Choose passage</span><small>Entire Bible</small></button></div><section id="picker" hidden><button id="picker-back">← Back</button><h2 id="picker-title"></h2><div id="picker-grid"></div></section></main><header hidden><div class="brand"><span class="mark">DB</span><div><strong>DirectBible</strong><small>AI Direct Bible Translation · v0.1.1</small></div><nav aria-label="Testament"><button id="ot" aria-pressed="false">Old Testament</button><button id="nt" aria-pressed="true">New Testament</button></nav></div><div class="toolbar"><label>Theme <select id="shared-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Width <select id="shared-width"><option value="standard">Standard</option><option value="wide">Wide</option><option value="full">Full</option></select></label><details id="shared-fonts"><summary>Fonts</summary><label>Greek <select id="shared-greek"><option value="default">Original</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option><option value="gentium">Gentium</option><option value="sbl">SBL Greek</option></select></label> <label>English <select id="shared-english"><option value="default">Original</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option></select></label></details><details id="shared-layers"><summary>Text layers</summary><label><input type="checkbox" id="shared-original" checked> Original</label> <label><input type="checkbox" id="shared-transliteration" checked> Transliteration</label> <label><input type="checkbox" id="shared-literal" checked> Literal English</label> <label><input type="checkbox" id="shared-direct" checked> Direct English</label></details><form id="lookup"><input id="reference" aria-label="Bible reference" placeholder="Genesis 1:1 or John 3:16" required><button>Go</button></form><span id="lookup-status" role="status"></span></div></header>
+<main id="startup"><span class="mark">DB</span><h1>DirectBible</h1><small>AI Direct Bible Translation · v0.1.2</small><div class="choices" id="startup-choices"><button id="resume" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v15M12 5C9 2 4 3 2 4v15c4-2 8-1 10 1 2-2 6-3 10-1V4c-2-1-7-2-10 1Z"/></svg><strong>Continue reading</strong><span id="last-passage">John 1:1</span><small>Last selection</small></button><button id="quick-picker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg><strong>Quick picker</strong><span>Choose passage</span><small>Entire Bible</small></button></div><section id="picker" hidden><button id="picker-back">← Back</button><h2 id="picker-title"></h2><div id="picker-grid"></div></section></main><header hidden><div class="brand"><span class="mark">DB</span><div><strong>DirectBible</strong><small>AI Direct Bible Translation · v0.1.2</small></div><nav aria-label="Testament"><button id="ot" aria-pressed="false">Old Testament</button><button id="nt" aria-pressed="true">New Testament</button></nav></div><div class="toolbar"><label>Theme <select id="shared-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Width <select id="shared-width"><option value="standard">Standard</option><option value="wide">Wide</option><option value="full">Full</option></select></label><details id="shared-fonts"><summary>Fonts</summary><label>Greek <select id="shared-greek"><option value="default">Original</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option><option value="gentium">Gentium</option><option value="sbl">SBL Greek</option></select></label> <label>English <select id="shared-english"><option value="default">Original</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option></select></label></details><details id="shared-layers"><summary>Text layers</summary><label><input type="checkbox" id="shared-original" checked> Original</label> <label><input type="checkbox" id="shared-transliteration" checked> Transliteration</label> <label><input type="checkbox" id="shared-literal" checked> Literal English</label> <label><input type="checkbox" id="shared-direct" checked> Direct English</label></details><form id="lookup"><input id="reference" aria-label="Bible reference" placeholder="Genesis 1:1 or John 3:16" required><button>Go</button></form><span id="lookup-status" role="status"></span></div></header>
 <iframe hidden id="reader" title="Original Bible reader"></iframe>
 <script>
 const reader=document.getElementById('reader'),urls={nt:'nt/reader-lab.html',ot:'ot/index.html'};
@@ -80,19 +80,28 @@ for(const key of Object.keys(layerKeys)){
  control.addEventListener('change',()=>{control.dataset.configured='yes';try{localStorage.setItem('directbible.shared.layer.'+key,control.checked?'on':'off')}catch{}applyLayers()});
 }
 function consolidateBrand(){
- try{
-   const doc=reader.contentDocument;
-   const brand=doc.querySelector(active==='nt'?'header .brand':'header.app-header .app-brand');
-   if(!brand)return;
-   // Preserve version/status nodes and upstream attribution, hide only duplicate visual branding.
-   const style=doc.createElement('style');
-   style.id='directbible-brand-bridge';
-   if(doc.getElementById(style.id))return;
-   style.textContent=active==='nt'
-     ?'header .brand .mark,header .brand h1,header .brand p{display:none!important}header .brand{min-height:0!important}'
-     :'header.app-header .app-mark,header.app-header h1,header.app-header p{display:none!important}header.app-header .app-brand{min-height:0!important}';
-   doc.head.append(style);
- }catch{}
+ const doc=reader.contentDocument,nt=active==='nt';
+ const brand=doc?.querySelector(nt?'header .brand':'header.app-header .app-brand');
+ if(!brand||doc.getElementById('directbible-brand-bridge'))return;
+ const style=doc.createElement('style');style.id='directbible-brand-bridge';
+ style.textContent='.db-picker{font:inherit;cursor:pointer;padding:.45rem .7rem;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;white-space:nowrap}.db-logo{cursor:pointer}';
+ doc.head.append(style);
+ const title=brand.querySelector('h1'),logo=brand.querySelector(nt?'.mark':'.app-mark'),subtitle=brand.querySelector('p');
+ if(title)title.textContent='DirectBible';
+ if(subtitle)subtitle.textContent='AI Direct Bible Translation · v0.1.2';
+ if(logo){logo.textContent='DB';logo.classList.add('db-logo');logo.removeAttribute('aria-hidden');logo.setAttribute('role','button');logo.tabIndex=0;logo.setAttribute('aria-label','Open Quick picker');logo.onclick=returnToPicker;logo.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();returnToPicker()}}}
+ const input=doc.querySelector(nt?'#ref':'#passage-query'),button=doc.querySelector(nt?'#refForm button':'#find-passage');
+ if(input&&button){
+ const quick=doc.createElement('button');quick.type='button';quick.id='directbible-quick-picker';quick.className='db-picker';quick.textContent='Quick picker';quick.onclick=returnToPicker;button.after(quick);
+ const cross=e=>{const m=input.value.trim().match(/^(.*?)\\s+\\d+/);const name=m?.[1].toLowerCase();if(!(nt?otBooks:ntBooks).some(b=>b.toLowerCase()===name))return;e.preventDefault();e.stopImmediatePropagation();document.getElementById('reference').value=input.value;document.getElementById('lookup').requestSubmit()};
+ if(nt)doc.querySelector('#refForm').addEventListener('submit',cross,true);
+ else{button.addEventListener('click',cross,true);input.addEventListener('keydown',e=>{if(e.key==='Enter')cross(e)},true)}
+ }
+ // Use native appearance settings as the visible controls; mirror common values.
+ doc.addEventListener('change',e=>{
+ const pairs=[[nt?'#themeSelect':'#theme-select',theme],[nt?'#widthSelect':'#width-select',width],...fonts.map(f=>[f[active],f.control])];
+ for(const [selector,control] of pairs){if(!e.target.matches?.(selector))continue;const value=e.target.value==='sblg'?'sbl':e.target.value;if([...control.options].some(o=>o.value===value)){control.value=value;const key=control.id.replace('shared-','');try{localStorage.setItem('directbible.shared.'+key,value)}catch{}if(control===theme)applyTheme()}}
+ });
 }
 function addOTChapterGrid(){
  if(active!=='ot')return;
@@ -140,8 +149,8 @@ const startup=document.getElementById('startup'),picker=document.getElementById(
 let last={key:'nt',label:'John 1:1'};
 try{const saved=JSON.parse(localStorage.getItem('directbible.last')||'null');if(saved&&['nt','ot'].includes(saved.key)&&typeof saved.label==='string'&&typeof saved.hash==='string')last=saved}catch{}
 document.getElementById('last-passage').textContent=last.label;
-function openReader(key){startup.hidden=true;document.querySelector('body > header').hidden=false;reader.hidden=false;choose(key)}
-document.getElementById('resume').onclick=()=>{if(last.hash)locations[last.key]=urls[last.key]+last.hash;openReader(last.key)};
+function openReader(key){startup.hidden=true;reader.hidden=false;choose(key)}
+document.getElementById('resume').onclick=()=>{if(last.hash){locations[last.key]=urls[last.key]+last.hash;if(active===last.key)reader.src=locations[last.key]}openReader(last.key)};
 function remember(){
  if(reader.hidden||!active)return;
  try{
@@ -193,6 +202,7 @@ async function renderNativeChoices(){
  }
  if(pickerStage===stage)document.getElementById('picker-title').textContent='Reader not ready. Go back and retry.';
 }
+function returnToPicker(){remember();document.getElementById('last-passage').textContent=last.label;reader.hidden=true;startup.hidden=false;pickerStage=0;renderPicker()}
 document.getElementById('quick-picker').onclick=()=>{pickerStage=0;renderPicker()};
 document.getElementById('picker-back').onclick=()=>{if(pickerStage===0){picker.hidden=true;document.getElementById('startup-choices').hidden=false;pickerStage=-1}else if(pickerStage===3){pickerStage=2;renderNativeChoices()}else{pickerStage--;renderPicker()}};
 
@@ -209,7 +219,7 @@ document.getElementById('lookup').addEventListener('submit',async e=>{
   try{
    const doc=reader.contentDocument;
    const input=doc.querySelector(key==='nt'?'#ref':'#passage-query');
-   const button=doc.querySelector(key==='nt'?'#refForm button':'#find-passage');
+   const button=doc.querySelector(key==='nt'?'#refForm button:not(#directbible-quick-picker)':'#find-passage');
    const select=doc.querySelector(key==='nt'?'#book':'#book-select');
    // Wait for the native startup sequence, not merely the catalog.
    const ready=key==='nt'?doc.querySelector('#openTodayReading')?.disabled===false:!doc.querySelector('#reader-controls')?.hidden;
