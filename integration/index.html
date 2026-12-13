@@ -78,7 +78,22 @@ for(const key of Object.keys(layerKeys)){
  try{const value=localStorage.getItem('directbible.shared.layer.'+key);if(value!==null){control.checked=value==='on';control.dataset.configured='yes'}}catch{}
  control.addEventListener('change',()=>{control.dataset.configured='yes';try{localStorage.setItem('directbible.shared.layer.'+key,control.checked?'on':'off')}catch{}applyLayers()});
 }
-reader.addEventListener('load',()=>{applyTheme();applyWidth();applyFonts();applyLayers()});
+function consolidateBrand(){
+ try{
+   const doc=reader.contentDocument;
+   const brand=doc.querySelector(active==='nt'?'header .brand':'header.app-header .app-brand');
+   if(!brand)return;
+   // Preserve version/status nodes and upstream attribution, hide only duplicate visual branding.
+   const style=doc.createElement('style');
+   style.id='directbible-brand-bridge';
+   if(doc.getElementById(style.id))return;
+   style.textContent=active==='nt'
+     ?'header .brand .mark,header .brand h1,header .brand p{display:none!important}header .brand{min-height:0!important}'
+     :'header.app-header .app-mark,header.app-header h1,header.app-header p{display:none!important}header.app-header .app-brand{min-height:0!important}';
+   doc.head.append(style);
+ }catch{}
+}
+reader.addEventListener('load',()=>{consolidateBrand();applyTheme();applyWidth();applyFonts();applyLayers()});
 applyTheme();applyWidth();applyFonts();applyLayers();
 function choose(key){
  if(key===active)return;
