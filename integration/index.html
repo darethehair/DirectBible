@@ -76,7 +76,9 @@ document.getElementById('lookup').addEventListener('submit',async e=>{
    const input=doc.querySelector(key==='nt'?'#ref':'#passage-query');
    const button=doc.querySelector(key==='nt'?'#refForm button':'#find-passage');
    const select=doc.querySelector(key==='nt'?'#book':'#book-select');
-   if(input&&button&&select&&select.options.length>2&&input.getClientRects().length){
+   // Wait for the native startup sequence, not merely the catalog.
+   const ready=key==='nt'?doc.querySelector('#openTodayReading')?.disabled===false:!doc.querySelector('#reader-controls')?.hidden;
+   if(ready&&input&&button&&select&&select.options.length>2&&input.getClientRects().length){
     applyTheme();applyWidth();applyFonts();
     input.value=ref;input.dispatchEvent(new Event('input',{bubbles:true}));button.click();
     status.textContent='Reference sent to '+(key==='nt'?'NT':'OT')+' reader.';return;
