@@ -61,3 +61,11 @@ test("changed chapter and corrupt gzip rejected before reading",async()=>{
  f.files.set("ot/"+f.vpart.file,Buffer.from("bad"));
  await assert.rejects(db.otVerse(id),/checksum mismatch/);
 });
+
+test("native paragraph segments retain distinct identities",()=>{
+ const a="lxx/swete/Gen/3/1/p1",b="lxx/swete/Gen/3/1/p2";
+ assert.equal(nativeIdentity(a).verse,"1/p1");
+ assert.deepEqual(nativeIdentity(b).segments,["p2"]);
+ assert.notEqual(nativeIdentity(a).id,nativeIdentity(b).id);
+ assert.equal(nativeReferences([{id:a,native_reference:"Genesis 3:1 paragraph 1"}],"Gen","lxx")[0].id,a);
+});
