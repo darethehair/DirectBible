@@ -1,5 +1,7 @@
 import {chromium} from "playwright";
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+const connections=JSON.parse(readFileSync(new URL("./index.html",import.meta.url),"utf8").match(/const scriptureConnections=(\[[^\n]+\]);/)[1]);
 const browser=await chromium.launch({headless:true});
 try {
  const page=await browser.newPage();
@@ -37,11 +39,12 @@ try {
  await frame.locator("#ref").fill("Matthew");
  await frame.locator("#refForm").getByRole("button",{name:"Go",exact:true}).click();
  await frame.locator("#db-connections-dialog").getByText("Scripture Connections — Matthew",{exact:true}).waitFor();
- await frame.locator("#db-connections-dialog").getByText("64 indexed connections",{exact:false}).waitFor();
+ await frame.locator("#db-connections-dialog").getByText(connections.filter(row=>row[0].startsWith("Matthew ")).length+" indexed connections",{exact:false}).waitFor();
  await frame.locator("#db-connections-dialog").getByRole("button",{name:"Close",exact:true}).click();
  await frame.locator("#ref").fill("NT");
  await frame.locator("#ref").press("Enter");
  await frame.locator("#db-connections-dialog").getByText("Scripture Connections — New Testament",{exact:true}).waitFor();
+ await frame.locator("#db-connections-dialog").getByText(connections.length+" indexed connections",{exact:false}).waitFor();
  await frame.locator("#db-connections-dialog").getByRole("button",{name:"Close",exact:true}).click();
  await frame.locator("#directbible-quick-picker").click();
  await page.locator("#picker-grid").getByRole("button",{name:"Old Testament",exact:true}).click();
