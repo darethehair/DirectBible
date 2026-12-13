@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - '.github/workflows/reuse-readers.yml'
+      - 'integration/**'
 jobs:
   stage:
     runs-on: ubuntu-24.04
@@ -50,6 +51,10 @@ jobs:
               print(edition,len(files),'original files staged')
           Path('reader-provenance.json').write_text(json.dumps(result,indent=2)+'\n')
           PY
+      - name: Stage shared navigation shell
+        run: |
+          cp integration/index.html integrated/index.html
+          test -f integrated/index.html
       - uses: actions/upload-artifact@v4
         with:
           name: reader-provenance
