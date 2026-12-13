@@ -36,7 +36,7 @@ try {
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#verse")?.value==="2");
  await frame.locator("#db-previous").click();
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#verse")?.value==="1");
- await frame.locator("#ref").fill("Matthew");
+ await frame.locator("#ref").fill("connections Matthew");
  await frame.locator("#refForm").getByRole("button",{name:"Go",exact:true}).click();
  await frame.locator("#db-connections-dialog").getByText("Scripture Connections — Matthew",{exact:true}).waitFor();
  await frame.locator("#db-connections-dialog").getByText(connections.filter(row=>row[0].startsWith("Matthew ")).length+" indexed connections",{exact:false}).waitFor();
@@ -51,6 +51,13 @@ try {
  await explorer.locator('svg g[role="button"]').first().click({force:true});
  await explorer.getByRole("button",{name:"View passages",exact:true}).waitFor();
  await explorer.getByRole("button",{name:"Back to connections",exact:true}).click();
+ await frame.locator("#db-connections-dialog").getByRole("button",{name:"Close",exact:true}).click();
+ await frame.locator("#ref").fill("Matthew");
+ await frame.locator("#ref").press("Enter");
+ await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#book")?.value==="matthew"&&document.querySelector("#reader").contentDocument.querySelector("#chapter")?.value==="1");
+ assert.equal(await frame.locator("#db-connections-dialog").isVisible(),false);
+ await frame.locator("#db-reading-bar").getByRole("button",{name:"Book connections",exact:true}).click();
+ await frame.locator("#db-connections-dialog").getByText("Scripture Connections — Matthew",{exact:true}).waitFor();
  await frame.locator("#db-connections-dialog").getByRole("button",{name:"Close",exact:true}).click();
  await frame.locator("#directbible-quick-picker").click();
  await page.locator("#picker-grid").getByRole("button",{name:"Old Testament",exact:true}).click();
