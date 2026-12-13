@@ -14,6 +14,8 @@ const theme=document.getElementById('shared-theme');
 try{theme.value=localStorage.getItem('directbible.shared.theme')||'system'}catch{}
 if(!theme.value)theme.value='system';
 function applyTheme(){
+ // Both native readers consult these preferences during asynchronous startup.
+ try{localStorage.setItem('dgt-theme',theme.value);localStorage.setItem('dgt-ot-theme',theme.value)}catch{}
  document.documentElement.style.colorScheme=theme.value==='system'?'light dark':theme.value;
  try{const control=reader.contentDocument.querySelector(active==='nt'?'#themeSelect':'#theme-select');if(control&&control.value!==theme.value){control.value=theme.value;control.dispatchEvent(new Event('change',{bubbles:true}))}}catch{}
 }
@@ -30,7 +32,7 @@ applyTheme();applyWidth();
 function choose(key){
  if(key===active)return;
  try{const url=new URL(reader.contentWindow.location.href);const base=new URL(urls[active],location.href);if(url.origin===base.origin&&url.pathname.startsWith(base.pathname.slice(0,base.pathname.lastIndexOf('/')+1)))locations[active]=url.href}catch{}
- active=key;reader.src=locations[key];
+ active=key;applyTheme();reader.src=locations[key];
  for(const id of ['nt','ot'])document.getElementById(id).setAttribute('aria-pressed',String(id===key));
 }
 for(const id of ['nt','ot'])document.getElementById(id).addEventListener('click',()=>choose(id));
