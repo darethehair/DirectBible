@@ -23,8 +23,10 @@ def parse(ref):
     if not m: raise ValueError(ref)
     return m[1],int(m[2]),int(m[3])
 def native(ref,tr):
+    if "," in ref: return [i for part in ref.split(",") for i in native(part.strip(),tr)]
     b,c,v=parse(ref)
-    return nav[tr,codes[b],f"{c}:{v}"]
+    exact=nav[tr,codes[b],f"{c}:{v}"]
+    return exact or [x["id"] for x in idx["navigation"] if x["id"].split("/")[0]==tr and x["id"].split("/")[2:5]==[codes[b],str(c),str(v)]]
 def normalize(s):
     return re.findall(r"[α-ω]+", "".join(c for c in unicodedata.normalize("NFD",s.lower().replace("ς","σ")) if not unicodedata.combining(c)))
 def common(a,b):
@@ -41,7 +43,7 @@ parts_by_book=collections.defaultdict(list)
 for p in idx["parts"]["verses"]: parts_by_book[p["book"]].append(p)
 # Load each needed OT book once; retain only verse text, not alignment graphs.
 texts={}
-needed={codes[parse(ref)[0]] for row in rows for ref in row[1:3]}
+needed={codes[parse(ref)[0]] for row in rows for value in row[1:3] for ref in value.split(", ")}
 for code in needed:
     for p in parts_by_book[code]:
         with gzip.open(root/"ot/corpus"/p["file"],"rt") as f:
@@ -60,15 +62,15 @@ for row in rows:
     mt=native(m,"mt"); lxx=native(g,"lxx")
     if not verse: status="missing-nt"
     elif not mt or not lxx:
-        status="ot-not-in-snapshot" if any(not parts_by_book[codes[parse(ref)[0]]] for ref in (m,g)) else "native-reference-missing"
-    elif len(mt)!=1 or len(lxx)!=1: status="ambiguous-native-reference"
-    elif lxx[0] not in mapping[mt[0]]: status="correspondence-review"
+        status="ot-not-in-snapshot" if any(not parts_by_book[codes[parse(ref)[0]]] for value in (m,g) for ref in value.split(", ")) else "native-reference-missing"
+    elif not set(lxx).issubset({i for mid in mt for i in mapping[mid]}): status="correspondence-review"
     else: status="references-and-project-mapping-match"
     expected=sorted({i for mid in mt for i in mapping[mid]})
     item={"nt":n,"mt":m,"lxx":g,"status":status,"mt_ids":mt,"lxx_ids":lxx,"mapped_lxx_ids":expected}
-    if verse and len(lxx)==1 and lxx[0] in texts:
-        a=normalize(verse["greek"]); b=normalize(texts[lxx[0]])
-        item.update(nt_greek=verse["greek"],lxx_greek=texts[lxx[0]],longest_exact_token_run=common(a,b))
+    if verse and lxx and all(i in texts for i in lxx):
+        greek=" ".join(texts[i] for i in lxx)
+        a=normalize(verse["greek"]); b=normalize(greek)
+        item.update(nt_greek=verse["greek"],lxx_greek=greek,longest_exact_token_run=common(a,b))
     result.append(item)
 counts=collections.Counter(x["status"] for x in result)
 report={"scope":"Pinned snapshot reference and correspondence audit only; no quotation certification","inventory_sha256":hashlib.sha256(json.dumps(rows,ensure_ascii=False,separators=(",",":")).encode()).hexdigest(),"counts":dict(counts),"records":result}
