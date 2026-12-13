@@ -15,9 +15,9 @@ export const traditions=Object.freeze({
 export function nativeIdentity(id){
  if(typeof id!=="string") throw Error("Invalid native ID");
  const parts=id.split("/");
- if(parts.length!==5||!["mt","lxx"].includes(parts[0])||parts.some(x=>!x||x==="."||x==="..")) throw Error("Invalid OT native ID: "+id);
- const [tradition,edition,book,chapter,verse]=parts;
- return {id,tradition,edition,book,chapter,verse};
+ if(parts.length<5||!["mt","lxx"].includes(parts[0])||parts.some(x=>!x||x==="."||x==="..")) throw Error("Invalid OT native ID: "+id);
+ const [tradition,edition,book,chapter,verse,...segments]=parts;
+ return {id,tradition,edition,book,chapter,verse: [verse,...segments].join("/"),segments};
 }
 export function catalog(ntBooks,otNavigation){
  const availability=new Map();
