@@ -90,6 +90,14 @@ jobs:
           name: scripture-connection-audit
           path: connection-audit.json
           retention-days: 30
+      - name: Audit preservation of the divine name
+        run: python3 integration/audit-divine-names.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: divine-name-audit
+          path: divine-name-audit.json
+          retention-days: 30
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
