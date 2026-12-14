@@ -409,8 +409,10 @@ function installConnections(){
  group('Publication layout',[bibleEdition,anchorEdition,contentsOption,columns,disclaimer,verseNumbers],true);
  group('Study material and notes',[notesOption,bookSummary,chapterSummary,statistics,relatedText,timelineOption,mapOption,manuscriptOption,otManuscriptOption]);
  group('Paper and typography',[orientation,paper,font,ink,spacing,runningHeaders,pageNumbers]);
- const run=make('button','Preview / print'),close=make('button','Close'),status=make('p','');const actions=make('div');actions.className='publish-actions';actions.append(run,close);report.append(actions,status);doc.body.append(report);report.addEventListener('close',()=>report.remove(),{once:true});close.onclick=()=>report.close();report.showModal();
- run.onclick=async()=>{
+ const run=make('button','Preview / print'),close=make('button','Close'),status=make('p','');const actions=make('div');actions.className='publish-actions';const epub=make('button','Download EPUB');actions.append(run,epub,close);report.append(actions,status);doc.body.append(report);report.addEventListener('close',()=>report.remove(),{once:true});close.onclick=()=>report.close();report.showModal();
+ epub.onclick=()=>publish(true);
+ run.onclick=()=>publish(false);
+ async function publish(asEpub){
  const target=input.value.trim(),combined=/^(?:bible|whole bible|entire bible)$/i.test(target);
  const selected=combined?[[bibleEdition.value,null,bibleEdition.value==='mt'?'Hebrew/Aramaic MT':'Greek LXX']]:editionChecks.filter(x=>x[1].checked),layers=checks.map(x=>x.checked),include=connections.checked;
  if(combined&&(preset.value!=='reading'||!layers[3]||layers.filter(Boolean).length!==1)){status.textContent='Whole Bible export requires Bible Reading mode with Direct English only.';return}
@@ -422,9 +424,10 @@ function installConnections(){
  const wholeOT=combined||!nt&&/^(?:ot|old testament)$/i.test(target);
  const wholeBook=!parsed&&!wholeNT&&!wholeOT;
  if(!target||!selected.length||!layers.some(Boolean)){status.textContent='Choose a supported passage, at least one edition and one layer.';return}
- const popup=window.open('','_blank');if(!popup){status.textContent='Allow popups to preview the report.';return}
- run.disabled=true;try{
- const d=popup.document;d.title='DirectBible — '+target;const el=(tag,text)=>{const e=d.createElement(tag);if(text!==undefined)e.textContent=text;return e};
+ if(asEpub&&(manuscriptOption.value==='yes'||(otManuscriptOption&&otManuscriptOption.value!=='no')||mapOption.value==='yes'||timelineOption.value==='yes')){status.textContent='EPUB currently supports text and notes only. Turn off manuscript, map and timeline options.';return}
+ const popup=asEpub?null:window.open('','_blank');if(!asEpub&&!popup){status.textContent='Allow popups to preview the report.';return}
+ run.disabled=epub.disabled=true;status.textContent=asEpub?'Preparing EPUB…':'Preparing preview…';try{
+ const d=asEpub?document.implementation.createHTMLDocument('DirectBible'):popup.document;d.title='DirectBible — '+target;const el=(tag,text)=>{const e=d.createElement(tag);if(text!==undefined)e.textContent=text;return e};
  const style=el('style','body{font:'+fontSize+'px/'+(compact?'1.35':'1.55')+' Georgia,"Noto Serif",serif;color:#222;max-width:'+(direction==='landscape'?'1050':'760')+'px;margin:2rem auto;padding:0 1rem}h1,h2{color:'+(monochrome?'#222':'#294c3d')+'}h2{font-size:1.15rem}small{display:block;font:11px system-ui;color:#555;text-transform:uppercase}section{break-inside:avoid;border-top:1px solid #bbb;padding:.7rem 0}.editions{display:grid;grid-template-columns:'+(parallel&&selected.length>1?'repeat(2,minmax(0,1fr))':'minmax(0,1fr)')+';gap:1.5rem}.layers.parallel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.layers p{margin:.45em 0;overflow-wrap:anywhere}.original-mt{direction:rtl;text-align:right;font-family:"Noto Serif Hebrew","SBL Hebrew",serif}footer{font:11px system-ui;margin-top:2rem;border-top:1px solid #bbb;padding-top:1rem}@page{size:'+paperSize+' '+direction+';margin:18mm}@media print{button{display:none}body{margin:0;padding:0;max-width:none}}');d.head.append(style);
  const cssString=value=>JSON.stringify(String(value).replace(/[\r\n\f]/g,' ')).replace(/</g,'\\3c ');
  const pageDecorations=(runningHeaders.value==='yes'?'@top-left{content:"AIDBT · DirectBible";font:9pt Georgia;color:#555}@top-right{content:'+cssString(target)+';font:9pt Georgia;color:#555}':'')+(pageNumbers.value==='yes'?'@bottom-center{content:counter(page);font:9pt Georgia;color:#555}':'');
@@ -656,9 +659,9 @@ function installConnections(){
  if(((!nt||combined)&&selected.some(x=>x[0]==='lxx'))||(nt&&relatedIncluded))credit('Greek OT: H. B. Swete, The Old Testament in Greek; First1KGreek digital source adaptation, CC BY-SA 4.0, with OpenLXX Ecclesiastes source (CC0 1.0). Native references preserved; Daniel uses Old Greek.',[['First1KGreek','https://github.com/OpenGreekAndLatin/First1KGreek/tree/eb81494731fd632f582c4b94634127bdbd596b43'],['CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/'],['Source inventory','https://github.com/darethehair/DGTBible-OT/blob/baf09f220da4b60f8fcd652b19c38b492c95e91b/docs/SOURCE-PINS.md']]);
  try{const provenance=await comparisonResource('report-provenance',()=>comparisonJSON('reader-provenance.json'));const pins=[];for(const key of ['nt','ot'])if(provenance[key]?.revision)pins.push(key.toUpperCase()+' '+provenance[key].revision);if(pins.length)attribution.append(el('p','Scripture snapshot: '+pins.join(' · ')));else attribution.append(el('p','Scripture snapshot revision unavailable.'))}catch{attribution.append(el('p','Scripture snapshot revision unavailable in this installation.'))}
  credit('Project and further source details:',[['DirectBible','https://github.com/darethehair/DirectBible']]);d.body.append(attribution);
- d.body.append(el('footer','Experimental report · '+paperSize+' · '+direction+' · '+new Date().toISOString().slice(0,10)+' · '+document.title+' · Source and redistribution notices must be checked before sharing.'));if(d.fonts?.ready)await d.fonts.ready;print.disabled=false;status.textContent='Preview opened in a new tab. Page margin headers and numbering require browser support.';
- }catch(error){status.textContent=error.message;if(!popup.closed){popup.document.body.replaceChildren();const message=popup.document.createElement('p');message.textContent='Report not generated: '+error.message;popup.document.body.append(message)}}finally{run.disabled=false}
- };
+ d.body.append(el('footer','Experimental report · '+paperSize+' · '+direction+' · '+new Date().toISOString().slice(0,10)+' · '+document.title+' · Source and redistribution notices must be checked before sharing.'));if(asEpub){const {downloadPublication}=await import(new URL('epub.mjs',location.href).href);downloadPublication(d,target);status.textContent='EPUB download prepared.';}else{if(d.fonts?.ready)await d.fonts.ready;print.disabled=false;status.textContent='Preview opened in a new tab. Page margin headers and numbering require browser support.';}
+ }catch(error){status.textContent=error.message;if(popup&&!popup.closed){popup.document.body.replaceChildren();const message=popup.document.createElement('p');message.textContent='Report not generated: '+error.message;popup.document.body.append(message)}}finally{run.disabled=epub.disabled=false}
+ }
  };
 
  const bookLinks=doc.createElement('button');bookLinks.type='button';bookLinks.textContent='Book connections';bookLinks.onclick=()=>{const book=doc.querySelector(nt?'#book':'#book-select')?.selectedOptions[0]?.textContent.trim();if(book)showConnections(matches(book),book)};bar.append(bookLinks);
