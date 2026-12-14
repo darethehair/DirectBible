@@ -1,0 +1,64 @@
+{
+ "9":{
+  "mt":{
+   "transliteration":"wa|yyōʾmer|YHWH|ʾel|qayin|ʾê|heḇel|ʾāḥî|ḵā|wa|yyōʾmer|lōʾ|yāḏaʿtî|hă|šōmēr|ʾāḥî|y|ʾānōḵî",
+   "literal":"And|said|LORD|to|Cain|where|Abel|brother|your|and|he said|not|I know|question|keeper of|brother|my|I",
+   "direct":"1:And|3:the LORD|2:said|4:to|5:Cain|,|“|6:Where|+:is~English copula in the Hebrew question|7:Abel|,|9:your|8:brother|?”|10:And|11:he said|,|“|13:I do|12:not|13:know|.|+:Am~English copula in the Hebrew question|18:I|+:the~English article for the construct noun|15:keeper of|17:my|16:brother|?”",
+   "omit":{"14":"Hebrew question prefix is realized by English inversion"}
+  },
+  "lxx":{
+   "morphology":[["καί","CONJ"],["λέγω","V.AOR.ACT.IND.3SG"],["ὁ","ART.NOM.SG.M"],["θεός","N.NOM.SG.M"],["πρός","PREP"],["Κάιν","PROPN"],["ποῦ","ADV.INT"],["εἰμί","V.PRES.ACT.IND.3SG"],["Ἅβελ","PROPN"],["ὁ","ART.NOM.SG.M"],["ἀδελφός","N.NOM.SG.M"],["σύ","PRON.GEN.2SG"],["ὁ","ART.NOM.SG.M"],["δέ","CONJ"],["λέγω","V.AOR.ACT.IND.3SG"],["οὐ","PARTICLE.NEG"],["γινώσκω","V.PRES.ACT.IND.1SG"],["μή","PARTICLE.NEG"],["φύλαξ","N.NOM.SG.M"],["ὁ","ART.GEN.SG.M"],["ἀδελφός","N.GEN.SG.M"],["ἐγώ","PRON.GEN.1SG"],["εἰμί","V.PRES.ACT.IND.1SG"],["εἰμί","V.PRES.ACT.IND.1SG"],["ἐγώ","PRON.NOM.1SG"]],
+   "transliteration":"kai|eipen|ho|theos|pros|Kain|Pou|estin|Habel|ho|adelphos|sou|ho|de|eipen|Ou|ginōskō|mē|phylax|tou|adelphou|mou|ei|miʼ|egō",
+   "literal":"And|said|the|God|to|Cain|where|is|Abel|the|brother|your|he|but|said|not|I know|question expecting no|keeper|of the|brother|my|am|~Second fragment of the digital split copula|I",
+   "direct":"1:And|4:God|2:said|5:to|6:Cain|,|“|7:Where|8:is|9:Abel|,|12:your|11:brother|?”|14:But|13:he|15:said|,|“|17:I do|16:not|17:know|.|23,24:Am|25:I|+:the~English definite article with keeper|19:keeper|20:of|22:my|21:brother|?”",
+   "omit":{"3":"Article before God unexpressed in English","10":"English possessive supplies definiteness","18":"The question particle signals a negative answer; English leaves that expectation implicit"},
+   "notes":["The pinned transcription splits the last copula as εἰ μί’. Those two fragments are read together for translation and have separate source offsets."]
+  }
+ },
+ "10":{
+  "mt":{
+   "transliteration":"wa|yyōʾmer|me|ʿāśîṯā|qôl|dəmê|ʾāḥî|ḵā|ṣōʿăqîm|ʾēla|y|min|hā|ʾăḏāmā",
+   "literal":"and|he said|what|you have done|voice of|blood of|brother|your|crying out|to|me|from|the|ground",
+   "direct":"1:And|2:he said|,|“|3:What|4:have you done|?|+:The~English article for the construct noun|5:voice of|8:your|7:brother’s|6:blood|9:is crying out|10:to|11:me|12:from|13:the|14:ground|."
+  },
+  "lxx":{
+   "morphology":[["καί","CONJ"],["λέγω","V.AOR.ACT.IND.3SG"],["ὁ","ART.NOM.SG.M"],["θεός","N.NOM.SG.M"],["τίς","INT.ACC.SG.N"],["ποιέω","V.AOR.ACT.IND.2SG"],["φωνή","N.NOM.SG.F"],["αἷμα","N.GEN.SG.N"],["ὁ","ART.GEN.SG.M"],["ἀδελφός","N.GEN.SG.M"],["σύ","PRON.GEN.2SG"],["βοάω","V.PRES.ACT.IND.3SG"],["πρός","PREP"],["ἐγώ","PRON.ACC.1SG"],["ἐκ","PREP"],["ὁ","ART.GEN.SG.F"],["γῆ","N.GEN.SG.F"]],
+   "transliteration":"kai|eipen|ho|theos|Ti|epoiēsas|phōnē|haimatos|tou|adelphou|sou|boai|pros|me|ek|tēs|gēs",
+   "literal":"and|said|the|God|what|you have done|voice|of blood|of the|brother|your|cries|to|me|from|the|earth",
+   "direct":"1:And|4:God|2:said|,|“|5:What|6:have you done|?|+:The~English article before voice|7:voice of|11:your|10:brother’s|8:blood|12:cries out|13:to|14:me|15:from|16:the|17:earth|.",
+   "omit":{"3":"Article before God unexpressed in English","9":"English possessive supplies definiteness"}
+  }
+ },
+ "11":{
+  "mt":{
+   "transliteration":"wə|ʿattā|ʾārûr|ʾāttā|min|hā|ʾăḏāmā|ʾăšer|pāṣəṯā|ʾeṯ|pî|hā|lā|qaḥaṯ|ʾeṯ|dəmê|ʾāḥî|ḵā|mi|yyāḏe|ḵā",
+   "literal":"and|now|cursed|you|from|the|ground|that|opened|~Direct-object marker|mouth|its|to|take|~Direct-object marker|blood of|brother|your|from|hand|your",
+   "direct":"1:And|2:now|4:you|+:are~English copula in the Hebrew verbless clause|3:cursed|5:from|6:the|7:ground|,|8:which|9:opened|12:its|11:mouth|13:to|14:receive|18:your|17:brother’s|16:blood|19:from|21:your|20:hand|.",
+   "omit":{"10":"Direct-object marker","15":"Direct-object marker"}
+  },
+  "lxx":{
+   "morphology":[["καί","CONJ"],["νῦν","ADV"],["ἐπικατάρατος","ADJ.NOM.SG.M"],["σύ","PRON.NOM.2SG"],["ἐπί","PREP"],["ὁ","ART.GEN.SG.F"],["γῆ","N.GEN.SG.F"],["ὅς","REL.NOM.SG.F"],["χαίνω","V.AOR.ACT.IND.3SG"],["ὁ","ART.ACC.SG.N"],["στόμα","N.ACC.SG.N"],["αὐτός","PRON.GEN.SG.F"],["δέχομαι","V.AOR.MID.INF"],["ὁ","ART.ACC.SG.N"],["αἷμα","N.ACC.SG.N"],["ὁ","ART.GEN.SG.M"],["ἀδελφός","N.GEN.SG.M"],["σύ","PRON.GEN.2SG"],["ἐκ","PREP"],["ὁ","ART.GEN.SG.F"],["χείρ","N.GEN.SG.F"],["σύ","PRON.GEN.2SG"]],
+   "transliteration":"kai|nyn|epikataratos|sy|epi|tēs|gēs|ē|echanen|to|stoma|autēs|dexasthai|to|haima|tou|adelphou|sou|ek|tēs|cheiros|sou",
+   "literal":"and|now|cursed|you|upon|the|earth|which|opened wide|the|mouth|of it|to receive|the|blood|of the|brother|your|from|the|hand|your",
+   "direct":"1:And|2:now|4:you|+:are~English copula in the Greek verbless clause|3:cursed|5:upon|6:the|7:earth|,|8:which|9:opened wide|12:its|11:mouth|13:to receive|18:your|17:brother’s|15:blood|19:from|22:your|21:hand|.",
+   "omit":{"10":"English possessive supplies definiteness","14":"English possessive supplies definiteness","16":"English possessive supplies definiteness","20":"English possessive supplies definiteness"},
+   "notes":["The digital ἢ is understood here as the relative pronoun, with earth as its antecedent."]
+  }
+ },
+ "12":{
+  "mt":{
+   "transliteration":"kî|ṯaʿăḇōḏ|ʾeṯ|hā|ʾăḏāmā|lōʾ|ṯōsēp̄|tēṯ|kōḥā|h|lā|ḵ|nāʿ|wā|nāḏ|tihye|ḇā|ʾāreṣ",
+   "literal":"when|you work|~Direct-object marker|the|ground|not|it will again|give|strength|its|to|you|fugitive|and|wanderer|you will be|in the|earth",
+   "direct":"1:When|2:you work|4:the|5:ground|,|7:it will|6:no|7:longer|8:give|10:its|9:strength|11:to|12:you|.|16:You will be|+:a~English indefinite article|13:fugitive|14:and|+:a~English indefinite article|15:wanderer|17:on the|18:earth|.”",
+   "omit":{"3":"Direct-object marker"}
+  },
+  "lxx":{
+   "morphology":[["ὅτι","CONJ"],["ἐργάζομαι","V.PRES.MID.IND.2SG"],["ὁ","ART.ACC.SG.F"],["γῆ","N.ACC.SG.F"],["καί","CONJ"],["οὐ","PARTICLE.NEG"],["προστίθημι","V.FUT.ACT.IND.3SG"],["ὁ","ART.ACC.SG.F"],["ἰσχύς","N.ACC.SG.F"],["αὐτός","PRON.GEN.SG.F"],["δίδωμι","V.AOR.ACT.INF"],["σύ","PRON.DAT.2SG"],["στένω","V.PRES.ACT.PTCP.NOM.SG.M"],["καί","CONJ"],["τρέμω","V.PRES.ACT.PTCP.NOM.SG.M"],["εἰμί","V.FUT.MID.IND.2SG"],["ἐπί","PREP"],["ὁ","ART.GEN.SG.F"],["γῆ","N.GEN.SG.F"]],
+   "transliteration":"hoti|ergai|tēn|gēn|kai|ou|prosthēsei|tēn|ischyn|autēs|dounai|soi|stenōn|kai|tremōn|esēi|epi|tēs|gēs",
+   "literal":"because|you work|the|earth|and|not|it will again|the|strength|of it|give|to you|groaning|and|trembling|you will be|upon|the|earth",
+   "direct":"1:For|2:you work|3:the|4:earth|,|5:and|7:it will|6:no|7:longer|11:give|10:its|9:strength|12:to you|.|16:You will be|13:groaning|14:and|15:trembling|17:on|18:the|19:earth|.”",
+   "omit":{"8":"English possessive supplies definiteness"},
+   "notes":["The Greek has groaning and trembling, in place of the Hebrew description as a fugitive and wanderer."]
+  }
+ }
+}

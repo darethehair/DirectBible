@@ -1,0 +1,5990 @@
+{
+  "1": {
+    "mt": {
+      "literal": "then|said|Solomon|Yahweh|said|to|dwell|in the|thick darkness",
+      "direct": "1:Then|3:Solomon|2:said|:|4:Yahweh|5:said|+:he would~Supplied for English syntax|7:dwell|8:in the|9:thick darkness|.",
+      "omit": {
+        "6": "Hebrew infinitive marker is expressed by the English subordinate construction"
+      },
+      "transliteration": "ʾāz|ʾāmar|šəlōmō|YHWH|ʾāmar|li|šəkōn|bā|ʿărāp̄el"
+    },
+    "lxx": {
+      "literal": "then|said|Salomon|Lord|said|to|dwell|in|deep darkness",
+      "direct": "1:Then|3:Salomon|2:said|:|+:The~Supplied for English syntax|4:Lord|5:said|+:he would~Supplied for English syntax|7:dwell|8:in|9:deep darkness|.",
+      "omit": {
+        "6": "Greek infinitive article represented by the subordinate construction"
+      },
+      "transliteration": "Totē|eipen|Salōmōn|Kyrios|eipen|tou|kataskēnōsai|en|gnophōi",
+      "morphology": [
+        [
+          "τότε",
+          "ADV"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Σαλωμών",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "κατασκηνόω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "γνόφος",
+          "N.DAT.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        1,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "2": {
+    "mt": {
+      "literal": "and|I|have built|house of|exalted dwelling|for|you|and|established place|for|dwelling of|your|ages",
+      "direct": "1:And|2:I|3:have built|+:a~Supplied for English syntax|4:house of|5:exalted dwelling|6:for|7:you|8:and|+:an~Supplied for English syntax|9:established place|10:for|12:your|11:dwelling|13:forever|.",
+      "omit": {},
+      "transliteration": "wa|ʾănî|bānîṯî|ḇêṯ|zəḇul|lā|ḵ|û|māḵôn|lə|šiḇt|ḵā|ʿôlāmîm"
+    },
+    "lxx": {
+      "literal": "and|I|have built|house|for the|name|of you|holy|to you|and|ready|to|dwell|for|the|ages",
+      "direct": "1:And|2:I|3:have built|+:a~Supplied for English syntax|4:house|5:for|7:your|6:name|,|8:holy|9:to you|,|10:and|11:ready|12,13:for dwelling|14,15,16:forever|.",
+      "omit": {},
+      "transliteration": "kai|egō|oikodomēka|oikon|tōi|anomati|sou|hagion|soi|kai|hetoimon|tou|kataskēnōsai|eis|tous|aiōnas",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "οἰκοδομέω",
+          "V.PERF.ACT.IND.1SG"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἅγιος",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἕτοιμος",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "κατασκηνόω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "αἰών",
+          "N.ACC.PL.M"
+        ]
+      ],
+      "notes": [
+        "Swete explicitly says “for your name,” absent in the shorter Hebrew wording at this verse."
+      ],
+      "source_ref": [
+        6,
+        2,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "3": {
+    "mt": {
+      "literal": "and|turned|the|king|~Direct-object marker not separately expressed|face of|his|and|blessed|~Direct-object marker not separately expressed|all|assembly of|Israel|and|all|assembly of|Israel|stood",
+      "direct": "1:And|3:the|4:king|2:turned|7:his|6:face|8:and|9:blessed|11:all|+:the~Supplied for English syntax|12:assembly of|13:Israel|,|14:and|15:all|+:the~Supplied for English syntax|16:assembly of|17:Israel|18:stood|.",
+      "omit": {
+        "5": "Direct-object marker not separately expressed",
+        "10": "Direct-object marker not separately expressed"
+      },
+      "transliteration": "wa|yassēḇ|ha|mmeleḵ|ʾeṯ|pānāy|w|wa|yəḇāreḵ|ʾēṯ|kol|qəhal|yiśrāʾēl|wə|ḵol|qəhal|yiśrāʾēl|ʿômēḏ"
+    },
+    "lxx": {
+      "literal": "and|turned|the|king|the|face|of him|and|blessed|the|whole|assembly|of Israel|and|all|assembly|of Israel|was standing nearby",
+      "direct": "1:And|3:the|4:king|2:turned|7:his|6:face|8:and|9:blessed|11:whole|10:the|12:assembly|13:of Israel|,|14:and|15:all|+:the~Supplied for English syntax|16:assembly|17:of Israel|18:was standing nearby|.",
+      "omit": {
+        "5": "Article displaced by possessive"
+      },
+      "transliteration": "kai|epestrepses|ho|basileus|to|prosaaopon|autou|kai|eulogēses|tēn|pasan|ekklēsian|Israēl|kai|pasa|ekklēsia|Israēl|pareistēkei",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιστρέφω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εὐλογέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "ἐκκλησία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "ἐκκλησία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "παρίστημι",
+          "V.PLUP.ACT.IND.3SG"
+        ]
+      ],
+      "source_ref": [
+        6,
+        3,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "4": {
+    "mt": {
+      "literal": "and|he said|blessed|Yahweh|God of|Israel|who|spoke|with|mouth of|his|with|David|father of|my|and|with|hands of|his|fulfilled|to|say",
+      "direct": "1:And|2:he said|:|3:Blessed|+:be~Supplied for English syntax|4:Yahweh|,|+:the~Supplied for English syntax|5:God of|6:Israel|,|7:who|8:spoke|9:with|11:his|10:mouth|12:to|13:David|,|15:my|14:father|,|16:and|17:with|19:his|18:hands|20:fulfilled|+:it~Supplied for English syntax|21,22:saying|:",
+      "omit": {},
+      "transliteration": "wa|yyōʾmer|bārûḵ|YHWH|ʾĕlōhê|yiśrāʾēl|ʾăšer|dibbēr|bə|p̄î|w|ʾēṯ|dāwîḏ|ʾāḇî|y|û|ḇə|yāḏāy|w|millēʾ|lē|ʾmōr"
+    },
+    "lxx": {
+      "literal": "and|he said|blessed|Lord|the|God|of Israel|who|spoke|with|mouth|of him|to|Daueid|the|father|of me|and|with|hands|of him|fulfilled|saying",
+      "direct": "1:And|2:he said|:|3:Blessed|+:be~Supplied for English syntax|+:the~Supplied for English syntax|4:Lord|,|5:the|6:God|7:of Israel|,|8:who|9:spoke|10:with|12:his|11:mouth|13:to|14:Daueid|,|17:my|16:father|,|18:and|19:with|21:his|20:hands|22:fulfilled|+:it~Supplied for English syntax|23:saying|:",
+      "omit": {
+        "15": "Article displaced by possessive"
+      },
+      "transliteration": "kai|eipen|Eulogētos|Kyrios|ho|theos|Israēl|hos|elalēseu|heo|stomati|autou|pros|Daueid|ton|patera|mou|kai|en|chersin|autou|eplērōsen|legōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "εὐλογητός",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ὅς",
+          "PRON.REL.NOM.SG.M"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "στόμα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "πατήρ",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "χείρ",
+          "N.DAT.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "πληρόω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ]
+      ],
+      "notes": [
+        "The word broken at the exact pinned line division is rejoined without replacing its final letter. The unusual ἑο is read in the mouth phrase as “with.”"
+      ],
+      "source_ref": [
+        6,
+        4,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "5": {
+    "mt": {
+      "literal": "from|the|day|when|I brought out|~Direct-object marker not separately expressed|people of|my|from|land of|Egypt|not|I chose|in|a city|from|all|tribes of|Israel|to|build|house|to|be|name of|my|there|and|not|I chose|in|a man|to|be|leader|over|people of|my|Israel",
+      "direct": "1:From|2:the|3:day|4:when|5:I brought out|8:my|7:people|9:from|+:the~Supplied for English syntax|10:land of|11:Egypt|,|+:I did~Supplied for English syntax|12:not|13,14:choose|15:a city|16:from|17:all|+:the~Supplied for English syntax|18:tribes of|19:Israel|20:to|21:build|+:a~Supplied for English syntax|22:house|23:for|26:my|25:name|24:to be|27:there|,|28:and|+:I did~Supplied for English syntax|29:not|30,31:choose|32:a man|33:to|34:be|+:a~Supplied for English syntax|35:leader|36:over|38:my|37:people|39:Israel|;",
+      "omit": {
+        "6": "Direct-object marker not separately expressed"
+      },
+      "transliteration": "min|ha|yyôm|ʾăšer|hôṣēʾṯî|ʾeṯ|ʿammî|y|mē|ʾereṣ|miṣrayim|lōʾ|ḇāḥartî|ḇə|ʿîr|mi|kol|šiḇṭê|yiśrāʾēl|li|ḇənôṯ|bayiṯ|li|hyôṯ|šəmî|y|šām|wə|lōʾ|ḇāḥartî|ḇə|ʾîš|li|hyôṯ|nāḡîḏ|ʿal|ʿammî|y|yiśrāʾēl"
+    },
+    "lxx": {
+      "literal": "from|the|day|when|I brought up|the|people|of me|from|land of|Egypt|not|I chose|in|city|from|all|tribes of|Israel|to|build|house|for|to be|name|of me|there|and|not|I chose|in|man|to|be|as|ruler|over|the|people|of me|Israel",
+      "direct": "1:From|2:the|3:day|4:when|5:I brought up|8:my|7:people|9:from|+:the~Supplied for English syntax|10:land of|11:Egypt|,|+:I did~Supplied for English syntax|12:not|13,14:choose|+:a~Supplied for English syntax|15:city|16:from|17:all|+:the~Supplied for English syntax|18:tribes of|19:Israel|20,21:to build|+:a~Supplied for English syntax|22:house|23:for|26:my|25:name|24:to be|27:there|,|28:and|+:I did~Supplied for English syntax|29:not|30,31:choose|+:a~Supplied for English syntax|32:man|33,34:to be|35:as|+:a~Supplied for English syntax|36:ruler|37:over|40:my|39:people|41:Israel|;",
+      "omit": {
+        "6": "Articles displaced by possessives",
+        "38": "Articles displaced by possessives"
+      },
+      "transliteration": "Apo|tēs|hēmeras|hēs|anēgagon|ton|laon|mou|ek|gēs|Aigyptou|ouk|exelexamēn|en|polei|apo|pasōn|phylōn|Israēl|tou|oikodomēsai|oikon|tou|einai|onoma|mou|ekei|kai|ouk|exelexamēn|en|andri|tou|einai|eis|hēgoumenon|epi|ton|laon|mou|Israēl",
+      "morphology": [
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὅς",
+          "REL.GEN.SG.F"
+        ],
+        [
+          "ἀνάγω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "λαός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Αἰγύπτου",
+          "PROPN"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἐκλέγω",
+          "V.AOR.MID.IND.1SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "πόλις",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.PL.F"
+        ],
+        [
+          "φυλή",
+          "N.GEN.PL.F"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἰκοδομέω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.INF"
+        ],
+        [
+          "ὄνομα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ἐκεῖ",
+          "ADV"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἐκλέγω",
+          "V.AOR.MID.IND.1SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ἀνήρ",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.INF"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἡγέομαι",
+          "V.PRES.MID.PTCP.ACC.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "λαός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ]
+      ],
+      "source_ref": [
+        6,
+        5,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "6": {
+    "mt": {
+      "literal": "and|I chose|in|Jerusalem|to|be|name of|my|there|and|I chose|in|David|to|be|over|people of|my|Israel",
+      "direct": "1:But|2,3:I chose|4:Jerusalem|5:for|8:my|7:name|6:to be|9:there|,|10:and|11,12:I chose|13:David|14:to|15:be|16:over|18:my|17:people|19:Israel|.",
+      "omit": {},
+      "transliteration": "wā|ʾevḥar|bi|yrûšālayim|li|hyôṯ|šəmî|y|šām|wā|ʾevḥar|bə|dāwîḏ|li|hyôṯ|ʿal|ʿammî|y|yiśrāʾēl"
+    },
+    "lxx": {
+      "literal": "and|I chose|in|Daueid|to|be|over|the|people|of me|Israel",
+      "direct": "1:And|2,3:I chose|4:Daueid|5,6:to be|7:over|10:my|9:people|11:Israel|.",
+      "omit": {
+        "8": "Article displaced by possessive"
+      },
+      "transliteration": "kai|exelexamēn|en|Daueid|tou|einai|epi|ton|laon|mou|Israēl",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐκλέγω",
+          "V.AOR.MID.IND.1SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.INF"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "λαός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "The Greek does not repeat the Hebrew explicit choice of Jerusalem for the name here."
+      ],
+      "source_ref": [
+        6,
+        6,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "7": {
+    "mt": {
+      "literal": "and|it was|with|heart of|David|father of|my|to|build|house|for|name of|Yahweh|God of|Israel",
+      "direct": "1:And|2:it was|3:in|+:the~Supplied for English syntax|4:heart of|5:David|,|7:my|6:father|,|8:to|9:build|+:a~Supplied for English syntax|10:house|11:for|+:the~Supplied for English syntax|12:name of|13:Yahweh|,|+:the~Supplied for English syntax|14:God of|15:Israel|.",
+      "omit": {},
+      "transliteration": "wa|yəhî|ʿim|ləḇaḇ|dāwîḏ|ʾāḇî|y|li|ḇənôṯ|bayiṯ|lə|šēm|YHWH|ʾĕlōhê|yiśrāʾēl"
+    },
+    "lxx": {
+      "literal": "and|it came to be|upon|heart of|Daueid|the|father|of me|to|build|house|for the|name|of Lord|God of|Israel",
+      "direct": "1:And|2:it came to be|3:upon|+:the~Supplied for English syntax|4:heart of|5:Daueid|,|8:my|7:father|,|9,10:to build|+:a~Supplied for English syntax|11:house|12:for the|13:name|14:of the Lord|,|+:the~Supplied for English syntax|15:God of|16:Israel|.",
+      "omit": {
+        "6": "Article displaced by possessive"
+      },
+      "transliteration": "kai|egeneto|epi|kardian|Daueid|tou|patros|mou|tou|oikodomēsai|oikon|tōi|onomati|Kyriou|theou|Israēl",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "καρδία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "πατήρ",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἰκοδομέω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "θεός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ]
+      ],
+      "source_ref": [
+        6,
+        7,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "8": {
+    "mt": {
+      "literal": "and|said|Yahweh|to|David|father of|my|because|that|it was|with|heart of|your|to|build|house|for|name of|my|you did well|that|it was|with|heart of|your",
+      "direct": "1:And|3:Yahweh|2:said|4:to|5:David|,|7:my|6:father|:|8,9:Because|10:it was|11:in|13:your|12:heart|14:to|15:build|+:a~Supplied for English syntax|16:house|17:for|19:my|18:name|,|20:you did well|21:that|22:it was|23:in|25:your|24:heart|.",
+      "omit": {},
+      "transliteration": "wa|yyōʾmer|YHWH|ʾel|dāwîḏ|ʾāḇî|y|yaʿan|ʾăšer|hāyā|ʿim|ləḇāḇ|ḵā|li|ḇənôṯ|bayiṯ|li|šəmî|y|hêṭîḇôṯā|kî|hāyā|ʿim|ləḇāḇe|ḵā"
+    },
+    "lxx": {
+      "literal": "and|said|Lord|to|Daueid|father|of me|because|it came to be|upon|heart|of you|to|build|house|for the|name|of me|well|it came to be|upon|heart|of you",
+      "direct": "1:And|+:the~Supplied for English syntax|3:Lord|2:said|4:to|5:Daueid|,|7:my|6:father|:|8:Because|9:it came to be|10:upon|12:your|11:heart|13,14:to build|+:a~Supplied for English syntax|15:house|16:for|18:my|17:name|,|19:well|20:it came to be|21:upon|23:your|22:heart|.",
+      "omit": {},
+      "transliteration": "kai|eipen|Kyrios|pros|Daueid|patera|mou|Dioti|egeneto|epi|kardian|sou|tou|oikodomēsai|oikon|tōi|onomati|mou|kalōs|egeneto|epi|kardiao|sou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "πατήρ",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "διότι",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "καρδία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἰκοδομέω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "καλῶς",
+          "ADV"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "καρδία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "source_ref": [
+        6,
+        8,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "9": {
+    "mt": {
+      "literal": "only|you|not|will build|the|house|but|son of|your|the one|coming out|from|loins of|your|he|will build|the|house|for|name of|my",
+      "direct": "1:Only|2:you|+:will~Supplied for English syntax|3:not|4:build|5:the|6:house|;|7:but|9:your|8:son|,|10,11:who comes out|12:from|14:your|13:loins|,|15:he|16:will build|17:the|18:house|19:for|21:my|20:name|.",
+      "omit": {},
+      "transliteration": "raq|ʾattā|lōʾ|ṯiḇneh|ha|bāyiṯ|kî|ḇin|ḵā|ha|yyôṣē|mē|ḥălāṣe|ḵā|hûʾ|yiḇneh|ha|bayiṯ|li|šəmî|y"
+    },
+    "lxx": {
+      "literal": "only|you|not|will build|the|house|for|the|son|of you|who|will go out|from|the|loins|of you|this one|will build|the|house|for the|name|of me",
+      "direct": "1:Only|2:you|+:will~Supplied for English syntax|3:not|4:build|5:the|6:house|,|7:for|10:your|9:son|,|11:who|12:will go out|13:from|16:your|15:loins|,|17:this one|18:will build|19:the|20:house|21:for|23:my|22:name|.",
+      "omit": {
+        "8": "Articles displaced by possessives",
+        "14": "Articles displaced by possessives"
+      },
+      "transliteration": "plēn|sy|ouk|oikodomēseis|ton|oikon|hoti|ho|hyios|sou|os|exeleusetai|ek|tēs|osphyos|sou|houtos|oikodomēsei|ton|oikon|tōi|onomati|mou",
+      "morphology": [
+        [
+          "πλήν",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.NOM.SG.2"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "οἰκοδομέω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ὅς",
+          "PRON.REL.NOM.SG.M"
+        ],
+        [
+          "ἐξέρχομαι",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ὀσφύς",
+          "N.GEN.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.SG.M"
+        ],
+        [
+          "οἰκοδομέω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ]
+      ],
+      "source_ref": [
+        6,
+        9,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "10": {
+    "mt": {
+      "literal": "and|established|Yahweh|~Direct-object marker not separately expressed|word of|his|that|he spoke|and|I arose|in place of|David|father of|my|and|I sat|upon|throne of|Israel|just as|which|spoke|Yahweh|and|I built|the|house|for|name of|Yahweh|God of|Israel",
+      "direct": "1:And|3:Yahweh|2:established|6:his|5:word|7:that|8:he spoke|,|9:and|10:I arose|11:in place of|12:David|,|14:my|13:father|,|15:and|16:I sat|17:upon|+:the~Supplied for English syntax|18:throne of|19:Israel|20,21:just as|23:Yahweh|22:spoke|,|24:and|25:I built|26:the|27:house|28:for|+:the~Supplied for English syntax|29:name of|30:Yahweh|,|+:the~Supplied for English syntax|31:God of|32:Israel|.",
+      "omit": {
+        "4": "Direct-object marker not separately expressed"
+      },
+      "transliteration": "wa|yyāqem|YHWH|ʾeṯ|dəḇār|ô|ʾăšer|dibbēr|wā|ʾāqûm|taḥaṯ|dāwîḏ|ʾāḇî|y|wā|ʾēšēḇ|ʿal|kissēʾ|yiśrāʾēl|ka|ʾăšer|dibbēr|YHWH|wā|ʾeḇne|ha|bayiṯ|lə|šēm|YHWH|ʾĕlōhê|yiśrāʾēl"
+    },
+    "lxx": {
+      "literal": "and|established|Lord|the|word|this|which|he spoke|and|I came to be|in place of|Daueid|the|father|of me|and|I sat|on|the|throne|of Israel|as|spoke|Lord|and|I built|the|house|for the|name|of Lord|God of|Israel",
+      "direct": "1:And|+:the~Supplied for English syntax|3:Lord|2:established|6:this|5:word|7:which|8:he spoke|,|9:and|10:I came to be|11:in place of|12:Daueid|,|15:my|14:father|,|16:and|17:I sat|18:on|19:the|20:throne|21:of Israel|22:as|+:the~Supplied for English syntax|24:Lord|23:spoke|,|25:and|26:I built|27:the|28:house|29:for the|30:name|31:of the Lord|,|+:the~Supplied for English syntax|32:God of|33:Israel|.",
+      "omit": {
+        "4": "Article displaced by demonstrative",
+        "13": "Article displaced by possessive"
+      },
+      "transliteration": "kai|anestēsen|Kyrios|ton|logon|touton|hon|elalēsen|kai|egenēthēn|anti|Daueid|tou|patros|mou|kai|ekathisa|epi|ton|thronon|Israēl|kathōs|elalēsen|Kyrios|kai|oikodomēsa|ton|oikon|tōi|onomati|Kyriou|theou|Israēl",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀνίστημι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "λόγος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.SG.M"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίγνομαι",
+          "V.AOR.PASS.IND.1SG"
+        ],
+        [
+          "ἀντί",
+          "PREP"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "πατήρ",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καθίζω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "θρόνος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "καθώς",
+          "CONJ"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οἰκοδομέω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "θεός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ]
+      ],
+      "source_ref": [
+        6,
+        10,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "11": {
+    "mt": {
+      "literal": "and|I placed|there|~Direct-object marker not separately expressed|the|ark|where|there|covenant of|Yahweh|which|he cut|with|sons of|Israel",
+      "direct": "1:And|2:I placed|5:the|6:ark|3:there|,|7:where|8:in which|+:is~Supplied for English syntax|+:the~Supplied for English syntax|9:covenant of|10:Yahweh|11:which|12:he made|13:with|+:the~Supplied for English syntax|14:sons of|15:Israel|.",
+      "omit": {
+        "4": "Direct-object marker not separately expressed"
+      },
+      "transliteration": "wā|ʾāśîm|šām|ʾeṯ|hā|ʾārôn|ʾăšer|šām|bərîṯ|YHWH|ʾăšer|kāraṯ|ʿim|bənê|yiśrāʾēl"
+    },
+    "lxx": {
+      "literal": "and|I placed|there|the|ark|in|which|there|covenant of|Lord|which|he made as covenant|with the|Israel",
+      "direct": "1:And|2:I placed|4:the|5:ark|3:there|,|6:in|7:which|8:there|+:is~Supplied for English syntax|+:the~Supplied for English syntax|9:covenant of|+:the~Supplied for English syntax|10:Lord|11:which|12:he made as covenant|13:with|14:Israel|.",
+      "omit": {},
+      "transliteration": "kai|ethēka|ekei|tēn|kibōton|en|ē|ekei|diathēkē|Kyriou|hēn|dietheto|tōi|Israēl",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τίθημι",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "ἐκεῖ",
+          "ADV"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "κιβωτός",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὅς",
+          "PRON.REL.DAT.SG.F"
+        ],
+        [
+          "ἐκεῖ",
+          "ADV"
+        ],
+        [
+          "διαθήκη",
+          "N.NOM.SG.F"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.IMPF.ACT.IND.3SG"
+        ],
+        [
+          "διατίθημι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ]
+      ],
+      "source_ref": [
+        6,
+        11,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "12": {
+    "mt": {
+      "literal": "and|he stood|before|face of|altar of|Yahweh|in front of|all|assembly of|Israel|and|he spread out|palms of|his",
+      "direct": "1:And|2:he stood|3,4:before|+:the~Supplied for English syntax|5:altar of|6:Yahweh|,|7:in front of|8:all|+:the~Supplied for English syntax|9:assembly of|10:Israel|,|11:and|12:he spread out|14:his|13:hands|.",
+      "omit": {},
+      "transliteration": "wa|yaʿămōḏ|li|p̄ənê|mizbaḥ|YHWH|neḡeḏ|kol|qəhal|yiśrāʾēl|wa|yip̄rōś|kappāy|w"
+    },
+    "lxx": {
+      "literal": "and|he stood|before|the|altar|of Lord|in front of|all|assembly of|Israel|and|he spread out|the|hands|of him",
+      "direct": "1:And|2:he stood|3:before|4:the|5:altar|6:of the Lord|,|7:in front of|8:all|+:the~Supplied for English syntax|9:assembly of|10:Israel|,|11:and|12:he spread out|15:his|14:hands|.",
+      "omit": {
+        "13": "Article displaced by possessive"
+      },
+      "transliteration": "Kai|estē|katenauti|tou|thysiastēriou|Kyriou|enanti|pasēs|ekklēsias|Israēl|kai|diepetasen|tas|cheiras|autou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἵστημι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κατέναντι",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "θυσιαστήριον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἔναντι",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.SG.F"
+        ],
+        [
+          "ἐκκλησία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "διαπετάννυμι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "χείρ",
+          "N.ACC.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        12,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "13": {
+    "mt": {
+      "literal": "for|made|Solomon|platform|of bronze|and|he put|it|in|midst of|the|court|five|cubits|length of|its|and|five|cubits|width of|its|and|cubits|three|height of|its|and|he stood|on|it|and|he knelt|on|knees of|his|in front of|all|assembly of|Israel|and|he spread out|palms of|his|the|heaven|toward",
+      "direct": "1:For|3:Solomon|2:made|+:a~Supplied for English syntax|4:platform|5:of bronze|6:and|7:he put|8:it|9:in|+:the~Supplied for English syntax|10:midst of|11:the|12:court|,|13:five|14:cubits|+:in~Supplied for English syntax|16:its|15:length|,|17:and|18:five|19:cubits|+:in~Supplied for English syntax|21:its|20:width|,|22:and|24:three|23:cubits|+:in~Supplied for English syntax|26:its|25:height|.|27:And|28:he stood|29:on|30:it|31:and|32:he knelt|33:on|35:his|34:knees|36:in front of|37:all|+:the~Supplied for English syntax|38:assembly of|39:Israel|,|40:and|41:he spread out|43:his|42:hands|44,45,46:toward heaven|.",
+      "omit": {},
+      "transliteration": "kî|ʿāśā|šəlōmō|kiyyôr|nəḥōšeṯ|wa|yyittənē|hû|bə|ṯôḵ|hā|ʿăzārā|ḥāmēš|ʾammôṯ|ʾorkə|ô|wə|ḥāmēš|ʾammôṯ|roḥbə|ô|wə|ʾammôṯ|šālôš|qômāṯ|ô|wa|yaʿămōḏ|ʿālāy|w|wa|yiḇraḵ|ʿal|birkāy|w|neḡeḏ|kol|qəhal|yiśrāʾēl|wa|yip̄rōś|kappāy|w|ha|ššāmaymā|h",
+      "notes": [
+        "Hebrew uses the same noun elsewhere for a basin, but the raised bronze object serves as a platform here."
+      ]
+    },
+    "lxx": {
+      "literal": "for|made|Salomon|platform|bronze|and|he placed|it|in|midst|of the|court|of the|sanctuary|five|cubits|the|length|of it|and|five|cubits|the|width|of it|and|three|cubits|the|height|of it|and|he stood|on|it|and|he fell|upon|the|knees|before|all|assembly of|Israel|and|he spread out|the|hands|of him|toward|the|heaven",
+      "direct": "1:For|3:Salomon|2:made|+:a~Supplied for English syntax|5:bronze|4:platform|6:and|7:he placed|8:it|9:in|+:the~Supplied for English syntax|10:midst|11:of the|12:court|13:of the|14:sanctuary|,|15:five|16:cubits|+:in~Supplied for English syntax|19:its|18:length|,|20:and|21:five|22:cubits|+:in~Supplied for English syntax|25:its|24:width|,|26:and|27:three|28:cubits|+:in~Supplied for English syntax|31:its|30:height|.|32:And|33:he stood|34:on|35:it|36:and|37:he fell|38:upon|39:his|40:knees|41:before|42:all|+:the~Supplied for English syntax|43:assembly of|44:Israel|,|45:and|46:he spread out|49:his|48:hands|50:toward|51:the|52:heaven|.",
+      "omit": {
+        "17": "Articles displaced by possessives",
+        "23": "Articles displaced by possessives",
+        "29": "Articles displaced by possessives",
+        "47": "Articles displaced by possessives"
+      },
+      "transliteration": "hoti|epoiēses|Salōmōn|boasin|chalkēn|kai|ethēkeu|autēn|en|mesōi|tēs|aulēs|tou|hierou|pente|pēchōn|to|mēkos|autēs|kai|pente|pēcheōn|to|heuros|autēs|kai|triōn|pēcheōn|to|hypsos|autēs|kai|estē|ep᾿|autēs|kai|epesen|epi|ta|gonata|enanti|pasēs|ekklēsias|Israēl|kai|diepetasen|tas|cheiras|autou|eis|ton|ouranon",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Σαλωμών",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "βάσις",
+          "N.ACC.SG.F"
+        ],
+        [
+          "χαλκοῦς",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τίθημι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "μέσος",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "αὐλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἱερόν",
+          "N.GEN.SG.N"
+        ],
+        [
+          "πέντε",
+          "NUM"
+        ],
+        [
+          "πῆχυς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "μῆκος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πέντε",
+          "NUM"
+        ],
+        [
+          "πῆχυς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "εὖρος",
+          "N.NOM.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τρεῖς",
+          "NUM"
+        ],
+        [
+          "πῆχυς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὕψος",
+          "N.NOM.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἵστημι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πίπτω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "γόνυ",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ἔναντι",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.SG.F"
+        ],
+        [
+          "ἐκκλησία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "διαπετάννυμι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "χείρ",
+          "N.ACC.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οὐρανός",
+          "N.ACC.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        13,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "14": {
+    "mt": {
+      "literal": "and|he said|Yahweh|God of|Israel|there is no|like|you|God|in the|heavens|and|on the|earth|keeping|the|covenant|and|the|steadfast kindness|for the|servants of|your|the ones|walking|before|face of|your|with|all|heart of|their",
+      "direct": "1:And|2:he said|:|3:Yahweh|,|+:the~Supplied for English syntax|4:God of|5:Israel|,|6:there is no|9:God|7:like|8:you|10:in the|11:heavens|12:and|13:on the|14:earth|,|+:you who~Supplied for English syntax|15:keep|16:the|17:covenant|18:and|19:the|20:steadfast kindness|21:for|23:your|22:servants|24,25:who walk|26,27,28:before you|29:with|30:all|32:their|31:heart|,",
+      "omit": {},
+      "transliteration": "wa|yyōʾmar|YHWH|ʾĕlōhê|yiśrāʾēl|ʾên|kāmô|ḵā|ʾĕlōhîm|ba|ššāmayim|û|ḇā|ʾāreṣ|šōmēr|ha|bərîṯ|wə|ha|ḥeseḏ|la|ʿăḇāḏe|ḵā|ha|hōləḵîm|lə|p̄āne|ḵā|bə|ḵol|libbā|m"
+    },
+    "lxx": {
+      "literal": "and|said|Lord|the|God|of Israel|not|there is|like|you|God|in|heaven|and|on|the|earth|keeping|the|covenant|and|the|mercy|for the|servants|of you|the ones|walking|before|you|with|whole|heart",
+      "direct": "1:And|2:said|:|3:Lord|,|4:the|5:God|6:of Israel|,|7,8:there is no|11:God|9:like|10:you|12:in|13:heaven|14:and|15:on|16:the|17:earth|,|+:you who~Supplied for English syntax|18:keep|19:the|20:covenant|21:and|22:the|23:mercy|24:for|26:your|25:servants|27,28:who walk|29:before|30:you|31:with|+:a~Supplied for English syntax|32:whole|33:heart|.",
+      "omit": {},
+      "transliteration": "kai|eipen|Kyrie|ho|theos|Israēl|ouk|estin|homoios|soi|theos|en|ouranōi|kai|epi|tēs|gēs|phylassaōn|tēn|diathēkēn|kai|to|hēleos|tois|paisin|sou|tois|poreuomenois|enantion|sou|en|holēi|kardai",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "ὅμοιος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "οὐρανός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "φυλάσσω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "διαθήκη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἔλεος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "παῖς",
+          "N.DAT.PL.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "πορεύομαι",
+          "V.PRES.MID.PTCP.DAT.PL.M"
+        ],
+        [
+          "ἐναντίον",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὅλος",
+          "ADJ.DAT.SG.F"
+        ],
+        [
+          "καρδία",
+          "N.DAT.SG.F"
+        ]
+      ],
+      "source_ref": [
+        6,
+        14,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "15": {
+    "mt": {
+      "literal": "who|you kept|for|servant of|your|David|father of|my|~Direct-object marker not separately expressed|what|you spoke|to|him|and|you spoke|with|mouth of|your|and|with|hand of|your|you fulfilled|as|day|the|this",
+      "direct": "1:who|2:kept|3:for|5:your|4:servant|6:David|,|8:my|7:father|,|10:what|11:you spoke|12:to|13:him|.|14:And|15:you spoke|16:with|18:your|17:mouth|19:and|20:with|22:your|21:hand|23:you fulfilled|+:it~Supplied for English syntax|24:as|27:this|25:day|.",
+      "omit": {
+        "26": "Article displaced by demonstrative",
+        "9": "Direct-object marker not separately expressed"
+      },
+      "transliteration": "ʾăšer|šāmartā|lə|ʿaḇdə|ḵā|dāwîḏ|ʾāḇî|y|ʾēṯ|ʾăšer|dibbartā|l|ô|wa|təḏabbēr|bə|p̄î|ḵā|û|ḇə|yāḏə|ḵā|millēʾṯā|ka|yyôm|ha|zzeh"
+    },
+    "lxx": {
+      "literal": "you kept|for the|servant|of you|Daueid|the|father|of me|what|you spoke|to him|saying|and|you spoke|with|mouth|of you|and|with|hands|of you|you fulfilled|as|the|day|this",
+      "direct": "1:You kept|2:for|4:your|3:servant|5:Daueid|,|8:my|7:father|,|9:what|10:you spoke|11:to him|,|12:saying|;|13:and|14:you spoke|15:with|17:your|16:mouth|18:and|19:with|21:your|20:hands|22:you fulfilled|+:it~Supplied for English syntax|23:as|26:this|25:day|.",
+      "omit": {
+        "6": "Article displaced by possessive",
+        "24": "Article displaced by demonstrative"
+      },
+      "transliteration": "ephylaxas|tōi|paidi|sou|Daueid|tōi|patri|mou|ha|elalēsas|autōi|legōn|kai|elalēsas|en|stomati|sou|kai|en|chersin|sou|eplērōsas|hōs|hē|hēmera|hautē",
+      "morphology": [
+        [
+          "φυλάσσω",
+          "V.AOR.ACT.IND.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "παῖς",
+          "N.DAT.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "πατήρ",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.PL.N"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.2SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.2SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "στόμα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "χείρ",
+          "N.DAT.PL.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "πληρόω",
+          "V.AOR.ACT.IND.2SG"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.NOM.SG.F"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.SG.F"
+        ]
+      ],
+      "source_ref": [
+        6,
+        15,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "16": {
+    "mt": {
+      "literal": "and|now|Yahweh|God of|Israel|keep|for|servant of|your|David|father of|my|~Direct-object marker not separately expressed|what|you spoke|to|him|to|say|not|will be cut off|for|you|a man|from|before|face of|my|sitting|on|throne of|Israel|only|if|keep|sons of|your|~Direct-object marker not separately expressed|way of|their|to|walk|in|law of|my|as|which|you walked|before|face of|my",
+      "direct": "1:And|2:now|,|3:Yahweh|,|+:the~Supplied for English syntax|4:God of|5:Israel|,|6:keep|7:for|9:your|8:servant|10:David|,|12:my|11:father|,|14:what|15:you spoke|16:to|17:him|,|18,19:saying|:|24:A man|+:will~Supplied for English syntax|20:not|21:be cut off|22:for|23:you|25,26,27,28:from before me|,|29:sitting|30:on|+:the~Supplied for English syntax|31:throne of|32:Israel|,|33:only|34:if|37:your|36:sons|35:keep|40:their|39:way|41:to|42:walk|43:in|45:my|44:law|46,47:as|48:you walked|49,50,51:before me|.",
+      "omit": {
+        "13": "Direct-object marker not separately expressed",
+        "38": "Direct-object marker not separately expressed"
+      },
+      "transliteration": "wə|ʿattāh|YHWH|ʾĕlōhê|yiśrāʾēl|šəmōr|lə|ʿaḇdə|ḵā|dāwîḏ|ʾāḇî|y|ʾēṯ|ʾăšer|dibbartā|ll|ô|lē|ʾmōr|lōʾ|yikkārēṯ|lə|ḵā|ʾîš|mi|llə|p̄ānay|y|yôšēḇ|ʿal|kissēʾ|yiśrāʾēl|raq|ʾim|yišmərû|ḇāney|ḵā|ʾeṯ|darkā|m|lā|leḵeṯ|bə|ṯôrāṯî|y|ka|ʾăšer|hālaḵtā|lə|p̄ānā|y"
+    },
+    "lxx": {
+      "literal": "and|now|Lord|the|God|of Israel|keep|for the|servant|of you|the|Daueid|what|you spoke|to him|saying|not|will fail|for you|man|from|presence|sitting|on|throne of|Israel|only|if|keep|the|sons|of you|the|way|of them|to|walk|in|the|name|of me|as|you walked|before|me",
+      "direct": "1:And|2:now|,|3:Lord|,|4:the|5:God|6:of Israel|,|7:keep|8:for|10:your|9:servant|12:Daueid|13:what|14:you spoke|15:to him|,|16:saying|:|+:A~Supplied for English syntax|20:man|+:will~Supplied for English syntax|17:not|18:fail|19:for you|21:from|+:my~Supplied for English syntax|22:presence|,|23:sitting|24:on|+:the~Supplied for English syntax|25:throne of|26:Israel|,|27:only|28:if|32:your|31:sons|29:keep|35:their|34:way|36,37:to walk|38:in|41:my|40:name|42:as|43:you walked|44:before|45:me|.",
+      "omit": {
+        "11": "Article before a proper name not independently expressed",
+        "30": "Articles displaced by possessives",
+        "33": "Articles displaced by possessives",
+        "39": "Articles displaced by possessives"
+      },
+      "transliteration": "kai|nyn|Kyrie|ho|theos|Israēl|phylaxon|tōi|paidi|sou|tōi|Daueid|ho|elalēsas|autōi|legōn|Ouk|ekleipsei|soi|anēr|apo|prosōpou|kathēmenos|epi|thronou|Israēl|plēn|ean|phylaxōsin|hoi|hyioi|sou|tēn|hodon|autōn|tou|poreuesthai|en|tōi|onomati|mou|hōs|eporeuthēs|enantion|mou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "νῦν",
+          "ADV"
+        ],
+        [
+          "κύριος",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "φυλάσσω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "παῖς",
+          "N.DAT.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.2SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἐκλείπω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ],
+        [
+          "ἀνήρ",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "κάθημαι",
+          "V.PRES.MID.PTCP.NOM.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "θρόνος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "πλήν",
+          "PREP"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "φυλάσσω",
+          "V.AOR.ACT.SUBJ.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ὁδός",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "πορεύομαι",
+          "V.PRES.MID.INF"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "πορεύομαι",
+          "V.AOR.PASS.IND.2SG"
+        ],
+        [
+          "ἐναντίον",
+          "PREP"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ]
+      ],
+      "notes": [
+        "Swete gives “walk in my name” instead of the Hebrew “walk in my law.”"
+      ],
+      "source_ref": [
+        6,
+        16,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "17": {
+    "mt": {
+      "literal": "and|now|Yahweh|God of|Israel|let be confirmed|word of|your|that|you spoke|to|servant of|your|to|David",
+      "direct": "1:And|2:now|,|3:Yahweh|,|+:the~Supplied for English syntax|4:God of|5:Israel|,|+:may~Supplied for English syntax|8:your|7:word|6:be confirmed|9:that|10:you spoke|11:to|13:your|12:servant|14:to|15:David|.",
+      "omit": {},
+      "transliteration": "wə|ʿattāh|YHWH|ʾĕlōhê|yiśrāʾēl|yēʾāmēn|dəḇār|ḵā|ʾăšer|dibbartā|lə|ʿaḇdə|ḵā|lə|dāwîḏ"
+    },
+    "lxx": {
+      "literal": "and|now|Lord|the|God|of Israel|let be confirmed|indeed|the|word|of you|which|you spoke|to the|servant|of you|to the|Daueid",
+      "direct": "1:And|2:now|,|3:Lord|,|4:the|5:God|6:of Israel|,|+:may~Supplied for English syntax|11:your|10:word|7:be confirmed|8:indeed|,|12:which|13:you spoke|14:to|16:your|15:servant|17:to|18:Daueid|.",
+      "omit": {
+        "9": "Article displaced by possessive"
+      },
+      "transliteration": "kai|nyn|Kyrie|ho|theos|Israēl|pistōthētō|dē|to|oēma|sou|ho|elalēsas|tōi|paidi|sou|tōi|Daueid",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "νῦν",
+          "ADV"
+        ],
+        [
+          "κύριος",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "πιστόω",
+          "V.AOR.PASS.IMP.3SG"
+        ],
+        [
+          "δή",
+          "PARTICLE"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ῥῆμα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ὅς",
+          "PRON.REL.ACC.SG.N"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "παῖς",
+          "N.DAT.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "source_ref": [
+        6,
+        17,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "18": {
+    "mt": {
+      "literal": "for|whether|truly|will dwell|God|with|the|humanity|upon|the|earth|look|heavens|and|heavens of|the|heavens|not|can contain|you|how much|less|the|house|the|this|that|I built",
+      "direct": "1:For|2,3:indeed|+:will~Supplied for English syntax|5:God|4:dwell|6:with|8:humanity|9:upon|10:the|11:earth|?|12:Look|,|+:the~Supplied for English syntax|13:heavens|14:and|+:the~Supplied for English syntax|15:heavens of|16:the|17:heavens|18,19:cannot contain|20:you|,|21,22:how much less|26:this|24:house|27:that|28:I built|!",
+      "omit": {
+        "7": "Generic article not independently expressed with an English collective",
+        "23": "Articles displaced by demonstrative",
+        "25": "Articles displaced by demonstrative"
+      },
+      "transliteration": "kî|ha|ʾumnām|yēšēḇ|ʾĕlōhîm|ʾeṯ|hā|ʾāḏām|ʿal|hā|ʾāreṣ|hinnēh|šāmayim|û|šəmê|ha|ššāmayim|lōʾ|yəḵalkəlû|ḵā|ʾap̄|kî|ha|bayiṯ|ha|zzeh|ʾăšer|bānîṯî"
+    },
+    "lxx": {
+      "literal": "for|whether|truly|will dwell|God|with|humans|upon|the|earth|if|the|heaven|and|the|heaven|of the|heaven|not|will suffice|for you|and|what|the|house|this|which|I built",
+      "direct": "1:For|2,3:truly|+:will~Supplied for English syntax|5:God|4:dwell|6:with|7:humans|8:upon|9:the|10:earth|?|11:If|12:the|13:heaven|14:and|15:the|16:heaven|17:of the|18:heaven|+:will~Supplied for English syntax|19:not|20:suffice|21:for you|,|22:and|23:what|+:of~Supplied for English syntax|26:this|25:house|27:which|28:I built|?",
+      "omit": {
+        "24": "Article displaced by demonstrative"
+      },
+      "transliteration": "oti|ei|alēthōs|katoikēsei|theos|meta|anthrōpōn|epi|tēs|gēs|ei|ho|ouranos|kai|ho|ouranos|tou|ouranou|ouk|arkesousin|soi|kai|tis|ho|oikos|houtos|hon|oikodomēsa",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "εἰ",
+          "CONJ"
+        ],
+        [
+          "ἀληθῶς",
+          "ADV"
+        ],
+        [
+          "κατοικέω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "μετά",
+          "PREP"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "εἰ",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "οὐρανός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "οὐρανός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οὐρανός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἀρκέω",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τις",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.SG.M"
+        ],
+        [
+          "οἰκοδομέω",
+          "V.AOR.ACT.IND.1SG"
+        ]
+      ],
+      "source_ref": [
+        6,
+        18,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "19": {
+    "mt": {
+      "literal": "and|turn|to|prayer of|servant of|your|and|to|plea of|his|Yahweh|God of|my|to|hear|to|the|cry|and|to|the|prayer|that|servant of|your|prays|before|face of|your",
+      "direct": "1:Yet|2:turn|3:to|+:the~Supplied for English syntax|4:prayer of|6:your|5:servant|7:and|8:to|10:his|9:plea|,|11:Yahweh|,|13:my|12:God|,|14:to|15:hear|16:to|17:the|18:cry|19:and|20:to|21:the|22:prayer|23:that|25:your|24:servant|26:prays|27,28,29:before you|,",
+      "omit": {},
+      "transliteration": "û|p̄ānîṯā|ʾel|təp̄illaṯ|ʿaḇdə|ḵā|wə|ʾel|təḥinnāṯ|ô|YHWH|ʾĕlōhā|y|li|šəmōaʿ|ʾel|hā|rinnā|wə|ʾel|ha|təp̄illāh|ʾăšer|ʿaḇdə|ḵā|miṯpallēl|lə|p̄āne|ḵā"
+    },
+    "lxx": {
+      "literal": "and|look|upon|the|prayer|of servant|of you|and|upon|the|plea|of me|Lord|the|God|to|hear|the|plea|and|the|prayer|before|you|today",
+      "direct": "1:Yet|2:look|3:upon|4:the|5:prayer|7:of your|6:servant|8:and|9:upon|12:my|11:plea|,|13:Lord|,|14:the|15:God|,|16,17:to hear|18:the|19:plea|20:and|21:the|22:prayer|23:before|24:you|25:today|,",
+      "omit": {
+        "10": "Article displaced by possessive"
+      },
+      "transliteration": "kai|epiblepsēi|epi|tēn|proseuchēn|saidos|sou|kai|epi|tēn|deēsin|mou|Kyrie|ho|theos|tou|epakousai|tēs|deēseōs|kai|tēs|proseuchēs|enantion|sou|sēmeron",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιβλέπω",
+          "V.AOR.ACT.SUBJ.2SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "προσευχή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "παῖς",
+          "N.GEN.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "δέησις",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "κύριος",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἐπακούω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "δέησις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "προσευχή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἐναντίον",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "σήμερον",
+          "ADV"
+        ]
+      ],
+      "notes": [
+        "Greek gives “my plea” and adds “today”; the Hebrew gives “his plea” and identifies the God addressed as “my God.”"
+      ],
+      "source_ref": [
+        6,
+        19,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "20": {
+    "mt": {
+      "literal": "to|be|eyes of|your|open|toward|the|house|the|this|day|and|night|toward|the|place|where|you said|to|put|name of|your|there|to|hear|to|the|prayer|that|prays|servant of|your|toward|the|place|the|this",
+      "direct": "1:so that|4:your|3:eyes|2:may be|5:open|6:toward|10:this|8:house|11:day|12:and|13:night|,|14:toward|15:the|16:place|17:where|18:you said|19:to|20:put|22:your|21:name|23:there|,|24:to|25:hear|26:to|27:the|28:prayer|29:that|32:your|31:servant|30:prays|33:toward|37:this|35:place|.",
+      "omit": {
+        "7": "Articles displaced by demonstratives",
+        "9": "Articles displaced by demonstratives",
+        "34": "Articles displaced by demonstratives",
+        "36": "Articles displaced by demonstratives"
+      },
+      "transliteration": "li|hyôṯ|ʿênê|ḵā|p̄əṯuḥôṯ|ʾel|ha|bayiṯ|ha|zzeh|yômām|wā|laylā|ʾel|ha|mmāqôm|ʾăšer|ʾāmartā|lā|śûm|šim|ḵā|šām|li|šəmôaʿ|ʾel|ha|təp̄illāh|ʾăšer|yiṯpallēl|ʿaḇdə|ḵā|ʾel|ha|mmāqôm|ha|zzeh"
+    },
+    "lxx": {
+      "literal": "so that|be|eyes|of you|opened|upon|the|house|this|day|and|night|toward|the|place|this|which|you said|to be called|the|name|of you|there|to|hear|the|prayer|which|the|servant|of you|prays|toward|the|place|this",
+      "direct": "1:so that|4:your|3:eyes|2:may be|5:opened|6:upon|9:this|8:house|10:by day|11:and|12:by night|,|13:toward|16:this|15:place|17:which|18:you said|22:your|21:name|19:to be called|23:there|,|24,25:to hear|26:the|27:prayer|28:which|31:your|30:servant|32:prays|33:toward|36:this|35:place|.",
+      "omit": {
+        "7": "Articles displaced by demonstratives",
+        "14": "Articles displaced by demonstratives",
+        "34": "Articles displaced by demonstratives",
+        "20": "Articles displaced by possessives",
+        "29": "Articles displaced by possessives"
+      },
+      "transliteration": "tou|einai|ophthalmous|sou|aneōigmenous|epi|ton|oikon|touton|hēmeras|kai|nyktos|eis|ton|topon|touton|hon|eipas|epiklēthēnai|to|onoma|sou|ekei|tou|akousai|tēs|proseuchēs|hēs|ho|pais|sou|proseuchetai|eis|ton|topon|touton",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.INF"
+        ],
+        [
+          "ὀφθαλμός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἀνοίγω",
+          "V.PERF.PASS.PTCP.ACC.PL.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.M"
+        ],
+        [
+          "ἡμέρα",
+          "N.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "νύξ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "τόπος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.SG.M"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.2SG"
+        ],
+        [
+          "ἐπικαλέω",
+          "V.AOR.PASS.INF"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἐκεῖ",
+          "ADV"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἀκούω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "προσευχή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὅς",
+          "REL.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "παῖς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "προσεύχομαι",
+          "V.PRES.MID.IND.3SG"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "τόπος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        20,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "21": {
+    "mt": {
+      "literal": "and|hear|to|pleas of|servant of|your|and|people of|your|Israel|that|they will pray|toward|the|place|the|this|and|you|hear|from|place of|dwelling of|your|from|the|heavens|and|hear|and|forgive",
+      "direct": "1:And|2:hear|3:to|+:the~Supplied for English syntax|4:pleas of|6:your|5:servant|7:and|9:your|8:people|10:Israel|,|11:that|12:they will pray|13:toward|17:this|15:place|,|18:and|19:you|20:hear|21:from|+:the~Supplied for English syntax|22:place of|24:your|23:dwelling|,|25:from|26:the|27:heavens|;|28:and|29:hear|30:and|31:forgive|.",
+      "omit": {
+        "14": "Articles displaced by demonstrative",
+        "16": "Articles displaced by demonstrative"
+      },
+      "transliteration": "wə|šāmaʿtā|ʾel|taḥănûnê|ʿaḇdə|ḵā|wə|ʿamm|ḵā|yiśrāʾēl|ʾăšer|yiṯpalləlû|ʾel|ha|mmāqôm|ha|zzeh|wə|ʾattā|tišmaʿ|mi|məqôm|šiḇt|ḵā|min|ha|ššāmayim|wə|šāmaʿtā|wə|sālaḥtā"
+    },
+    "lxx": {
+      "literal": "and|hear|the|plea|of the|servant|of you|and|people of|Israel|which|might|they pray|toward|the|place|this|and|you|hear attentively|in|the|place|of the|habitation|of you|from|the|heaven|and|hear|and|gracious|you will be",
+      "direct": "1:And|2:hear|3:the|4:plea|7:of your|6:servant|8:and|+:the~Supplied for English syntax|9:people of|10:Israel|,|11:which|12,13:they might pray|14:toward|17:this|16:place|;|18:and|19:you|20:hear attentively|21:in|22:the|23:place|24:of|26:your|25:dwelling|,|27:from|28:the|29:heaven|,|30:and|31:hear|32:and|34:be|33:gracious|.",
+      "omit": {
+        "5": "Article displaced by possessive",
+        "15": "Article displaced by demonstrative"
+      },
+      "transliteration": "kai|akousēi|tēs|deēseōs|tou|paidos|sou|kai|laou|Israēl|a|an|proseuxōntai|eis|ton|topon|touton|kai|sy|eisakousēi|en|tōi|topōi|tēs|katoikēseōs|sou|ek|tou|ouranou|kai|akousēi|kai|hileōs|esēi",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀκούω",
+          "V.AOR.ACT.SBJV.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "δέησις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "παῖς",
+          "N.GEN.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ὅς",
+          "PRON.REL.ACC.PL.N"
+        ],
+        [
+          "ἄν",
+          "PARTICLE"
+        ],
+        [
+          "προσεύχομαι",
+          "V.AOR.MID.SUBJ.3PL"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "τόπος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "σύ",
+          "PRON.NOM.SG.2"
+        ],
+        [
+          "εἰσακούω",
+          "V.FUT.MID.IND.2SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "τόπος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "κατοίκησις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οὐρανός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀκούω",
+          "V.AOR.ACT.SBJV.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἵλεως",
+          "FRAGMENT"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.2SG"
+        ]
+      ],
+      "notes": [
+        "Swete closes with “be gracious,” not an explicit verb “forgive.”"
+      ],
+      "source_ref": [
+        6,
+        21,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "22": {
+    "mt": {
+      "literal": "if|sins|a man|against|neighbor of|his|and|he imposes|on|him|oath|to|put under oath|him|and|comes|oath|before|face of|altar of|your|in the|house|the|this",
+      "direct": "1:If|3:a man|2:sins|4:against|6:his|5:neighbor|7:and|8:he imposes|11:oath|9:on|10:him|12:to|13:put under oath|14:him|,|15:and|17:oath|16:comes|18,19:before|21:your|20:altar|22:in|25:this|23:house|,",
+      "omit": {
+        "24": "Article displaced by demonstrative"
+      },
+      "transliteration": "ʾim|yeḥĕṭāʾ|ʾîš|lə|rēʿē|hû|wə|nāśāʾ|ḇ|ô|ʾālāh|lə|haʾălōṯ|ô|û|ḇāʾ|ʾālāh|li|p̄ənê|mizbaḥă|ḵā|ba|bayiṯ|ha|zzeh"
+    },
+    "lxx": {
+      "literal": "if|sins|a man|against the|neighbor|of him|and|he takes|upon|himself|a curse|to|curse|him|and|comes|and|swears an oath|before|the|altar|in|the|house|this",
+      "direct": "1:If|3:a man|2:sins|4:against|6:his|5:neighbor|7:and|8:he takes|11:a curse|9:upon|10:himself|12,13:to put under oath|14:him|,|15:and|16:comes|17:and|18:swears an oath|19:before|20:the|21:altar|22:in|25:this|24:house|,",
+      "omit": {
+        "23": "Article displaced by demonstrative"
+      },
+      "transliteration": "ean|hamartēi|anēr|tōi|plēsion|autou|kai|labēi|epʼ|auton|aran|tou|arasthai|auton|kai|elthēi|kai|arasētai|katenanti|tou|thysiastēriou|en|tōi|oikōi|toutōi",
+      "morphology": [
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "ἁμαρτάνω",
+          "V.AOR.ACT.SUBJ.3SG"
+        ],
+        [
+          "ἀνήρ",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "πλησίον",
+          "N.ACC.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαμβάνω",
+          "V.AOR.ACT.SBJV.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "ἀρά",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἀράομαι",
+          "V.PRES.MID.INF"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἔρχομαι",
+          "V.AOR.ACT.SBJV.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀράομαι",
+          "V.AOR.MID.SUBJ.3SG"
+        ],
+        [
+          "κατέναντι",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "θυσιαστήριον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "οἶκος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "οὗτος",
+          "DEM.DAT.SG.N"
+        ]
+      ],
+      "notes": [
+        "Greek has an explicit verb for swearing the oath before the altar and no possessive “your” there."
+      ],
+      "source_ref": [
+        6,
+        22,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "23": {
+    "mt": {
+      "literal": "then|you|hear|from|the|heavens|and|act|and|judge|~Direct-object marker not separately expressed|servants of|your|to|return|to|wicked person|to|put|way of|his|upon|head of|his|and|to|vindicate|righteous person|to|give|to|him|according to|righteousness of|his",
+      "direct": "1:Then|2:you|3:hear|4:from|5:the|6:heavens|7:and|8:act|9:and|10:judge|13:your|12:servants|,|14:to|15:repay|+:the~Supplied for English syntax|17:wicked person|16:by|18,19:putting|21:his|20:way|22:upon|24:his|23:head|,|25:and|26:to|27:vindicate|+:the~Supplied for English syntax|28:righteous person|29:to|30:give|31:to|32:him|33:according to|35:his|34:righteousness|.",
+      "omit": {
+        "11": "Direct-object marker not separately expressed"
+      },
+      "transliteration": "wə|ʾattā|tišmaʿ|min|ha|ššāmayim|wə|ʿāśîṯā|wə|šāp̄aṭtā|ʾeṯ|ʿăḇāḏe|ḵā|lə|hāšîḇ|lə|rāšāʿ|lā|ṯēṯ|darkk|ô|bə|rōš|ô|û|lə|haṣdîq|ṣaddîq|lā|ṯeṯ|l|ô|kə|ṣidqāt|ô"
+    },
+    "lxx": {
+      "literal": "then|you|hear attentively|from|the|heaven|of the|heaven|and|you act|and|you judge|the|servants|of you|to|repay|to the|lawless|and|to repay|ways|of him|upon|head|of him|to|justify|a righteous one|to|repay|him|according to|the|righteousness|of him",
+      "direct": "1:Then|2:you|3:hear attentively|4:from|5:the|6:heaven|7:of the|8:heaven|,|9:and|10:you act|11:and|12:you judge|15:your|14:servants|,|16,17:to repay|18:to the|19:lawless|20:and|21:to repay|23:his|22:ways|24:upon|26:his|25:head|,|27,28:to vindicate|29:a righteous one|30,31:to repay|32:him|33:according to|36:his|35:righteousness|.",
+      "omit": {
+        "13": "Articles displaced by possessives",
+        "34": "Articles displaced by possessives"
+      },
+      "transliteration": "kai|sy|eisakousēi|ek|tou|ouranou|tou|ouranou|kai|poiēseis|kai|krineis|tous|doulous|sou|tou|apodounai|tōi|anomōi|kai|apodounai|hodous|autou|eis|kephalēn|autou|tou|dikaiōsai|dikaion|tou|apodounai|autōi|kata|tēn|dikaiosynēn|autou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "σύ",
+          "PRON.NOM.SG.2"
+        ],
+        [
+          "εἰσακούω",
+          "V.FUT.MID.IND.2SG"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οὐρανός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οὐρανός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ποιέω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κρίνω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "δοῦλος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἀποδίδωμι",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ἄνομος",
+          "ADJ.DAT.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀποδίδωμι",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ὁδός",
+          "N.ACC.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "κεφαλή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "δικαιόω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "δίκαιος",
+          "ADJ.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἀποδίδωμι",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "δικαιοσύνη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "Swete explicitly repeats heaven: “from the heaven of heaven.”"
+      ],
+      "source_ref": [
+        6,
+        23,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "24": {
+    "mt": {
+      "literal": "and|if|is struck|people of|your|Israel|before|face of|enemy|because|they sin|against|you|and|they turn back|and|they acknowledge|~Direct-object marker not separately expressed|name of|your|and|they pray|and|they plead|before|face of|your|in the|house|the|this",
+      "direct": "1:And|2:if|5:your|4:people|6:Israel|3:is struck|7,8:before|+:an~Supplied for English syntax|9:enemy|10:because|11:they sin|12:against|13:you|,|14:and|15:they turn back|16:and|17:they acknowledge|20:your|19:name|,|21:and|22:they pray|23:and|24:they plead|25,26,27:before you|28:in|31:this|29:house|,",
+      "omit": {
+        "30": "Article displaced by demonstrative",
+        "18": "Direct-object marker not separately expressed"
+      },
+      "transliteration": "wə|ʾim|yinnāḡēp̄|ʿamm|ḵā|yiśrāʾēl|li|p̄ənê|ʾôyēḇ|kî|yeḥeṭʾû|lā|ḵ|wə|šāḇû|wə|hôḏû|ʾeṯ|šəme|ḵā|wə|hiṯpalləlû|wə|hiṯḥannənû|lə|p̄āne|ḵā|ba|bayiṯ|ha|zzeh"
+    },
+    "lxx": {
+      "literal": "and|if|is shattered|the|people|of you|Israel|before|the|enemy|if|they sin|against you|and|they return|and|they confess|to the|name|of you|and|they pray|and|they implore|before|you|in|the|house|this",
+      "direct": "1:And|2:if|6:your|5:people|7:Israel|3:is shattered|8:before|9:the|10:enemy|11:if|12:they sin|13:against you|,|14:and|15:they return|16:and|17:they confess|18:to|20:your|19:name|,|21:and|22:they pray|23:and|24:they implore|25:before|26:you|27:in|30:this|29:house|,",
+      "omit": {
+        "4": "Article displaced by possessive",
+        "28": "Article displaced by demonstrative"
+      },
+      "transliteration": "kai|ean|thrausthēi|ho|laos|sou|Israēl|katenanti|tou|echthrou|ean|hamartōsin|soi|kai|epistrepsōsin|kai|exomologēsontai|tōi|onomati|sou|kai|proseuxontai|kai|deēthōsin|enantion|sou|en|tōi|oikōi|toutōi",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "θραύω",
+          "V.AOR.PASS.SUBJ.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "λαός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "κατέναντι",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἐχθρός",
+          "ADJ.GEN.SG.M"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "ἁμαρτάνω",
+          "V.AOR.ACT.SUBJ.3PL"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιστρέφω",
+          "V.AOR.ACT.SUBJ.3PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐξομολογέω",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "προσεύχομαι",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δέομαι",
+          "V.AOR.PASS.SUBJ.3PL"
+        ],
+        [
+          "ἐναντίον",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "οἶκος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "οὗτος",
+          "DEM.DAT.SG.N"
+        ]
+      ],
+      "source_ref": [
+        6,
+        24,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "25": {
+    "mt": {
+      "literal": "then|you|hear|from|the|heavens|and|forgive|the|sin of|people of|your|Israel|and|bring back|them|to|the|land|that|you gave|to|them|and|to|fathers of|their",
+      "direct": "1:Then|2:you|3:hear|4:from|5:the|6:heavens|,|7:and|8:forgive|9:the|10:sin of|12:your|11:people|13:Israel|,|14:and|15:bring|16:them|15:back|17:to|18:the|19:land|20:that|21:you gave|22:to|23:them|24:and|25:to|27:their|26:fathers|.",
+      "omit": {},
+      "transliteration": "wə|ʾattā|tišmaʿ|min|ha|ššāmayim|wə|sālaḥtā|lə|ḥaṭṭaʾṯ|ʿamm|ḵā|yiśrāʾēl|wa|hăšêḇôṯā|m|ʾel|hā|ʾăḏāmā|ʾăšer|nāṯattā|lā|hem|wə|la|ʾăḇōṯê|hem"
+    },
+    "lxx": {
+      "literal": "then|you|hear attentively|from|the|heaven|and|gracious|you will be|to the|sins|of people|of you|Israel|and|you will bring back|them|to|the|land|which|you gave|to them|and|to the|fathers|of them",
+      "direct": "1:Then|2:you|3:hear attentively|4:from|5:the|6:heaven|,|7:and|9:be|8:gracious|10:to the|11:sins|13:of your|12:people|14:Israel|,|15:and|16:bring|17:them|16:back|18:to|19:the|20:land|21:which|22:you gave|23:to them|24:and|25:to|27:their|26:fathers|.",
+      "omit": {},
+      "transliteration": "kai|sy|eisakousēi|ek|tou|ouranou|kai|hileōs|esēi|tais|hamartiais|laou|sou|Israēl|kai|apostrepseis|autous|eis|tēn|gēn|hēn|edōkas|autois|kai|tois|patrasin|autōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "σύ",
+          "PRON.NOM.SG.2"
+        ],
+        [
+          "εἰσακούω",
+          "V.FUT.MID.IND.2SG"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οὐρανός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἵλεως",
+          "FRAGMENT"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.F"
+        ],
+        [
+          "ἁμαρτία",
+          "N.DAT.PL.F"
+        ],
+        [
+          "λαός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀποστρέφω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "εἰμί",
+          "V.IMPF.ACT.IND.3SG"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IND.2SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "πατήρ",
+          "N.DAT.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "notes": [
+        "Greek asks to be gracious to the sins; Hebrew expressly says forgive the sin."
+      ],
+      "source_ref": [
+        6,
+        25,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "26": {
+    "mt": {
+      "literal": "when|are shut up|the|heavens|and|not|there is|rain|because|they sin|against|you|and|they pray|toward|the|place|the|this|and|they acknowledge|~Direct-object marker not separately expressed|name of|your|from|sin of|their|they turn|please|because|you afflict|them",
+      "direct": "1:When|3:the|4:heavens|2:are shut up|5:and|6,7:there is no|8:rain|9:because|10:they sin|11:against|12:you|,|13:and|14:they pray|15:toward|19:this|17:place|,|20:and|21:they acknowledge|24:your|23:name|,|+:and~Supplied for English syntax|28,29:they turn|25:from|27:their|26:sin|30:because|31:you afflict|32:them|,",
+      "omit": {
+        "16": "Articles displaced by demonstrative",
+        "18": "Articles displaced by demonstrative",
+        "22": "Direct-object marker not separately expressed"
+      },
+      "transliteration": "bə|hēʿāṣēr|ha|ššāmayim|wə|lōʾ|yihye|māṭār|kî|yeḥeṭʾû|lā|ḵ|wə|hiṯpalləlû|ʾel|ha|mmāqôm|ha|zzeh|wə|hôḏû|ʾeṯ|šəme|ḵā|mē|ḥaṭṭāʾṯā|m|yəšûḇû|n|kî|ṯaʿănē|m"
+    },
+    "lxx": {
+      "literal": "when|the act|being shut up|the|heaven|and|not|there comes|rain|because|they will sin|against you|and|they will pray|toward|the|place|this|and|they will praise|the|name|of you|and|from|the|sins|of them|they will turn|because|you will humble|them",
+      "direct": "1,2:When|4:the|5:heaven|+:is~Supplied for English syntax|3:shut up|6:and|7,8:there is no|9:rain|10:because|11:they sin|12:against you|,|13:and|14:they pray|15:toward|18:this|17:place|,|19:and|20:they praise|23:your|22:name|,|24:and|29:they turn|25:from|28:their|27:sins|30:because|31:you humble|32:them|,",
+      "omit": {
+        "16": "Article displaced by demonstrative",
+        "21": "Articles displaced by possessives",
+        "26": "Articles displaced by possessives"
+      },
+      "transliteration": "en|tōi|syschethēnai|ton|ouranon|kai|mē|genesthai|hyeton|hoti|hamartēsontai|soi|kai|proseuxontai|eis|ton|topon|touton|kai|ainesousin|to|onoma|sou|kai|apo|tōn|hamartiōn|autōn|epistrepsousin|hoti|tapeinōseis|autous",
+      "morphology": [
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "συνέχω",
+          "V.AOR.PASS.INF"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οὐρανός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.INF"
+        ],
+        [
+          "ὑετός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἁμαρτάνω",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "προσεύχομαι",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "τόπος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "αἰνέω",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἁμαρτία",
+          "N.GEN.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἐπιστρέφω",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ταπεινόω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        26,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "27": {
+    "mt": {
+      "literal": "then|you|hear|the|heavens|and|forgive|the|sin of|servants of|your|and|people of|your|Israel|because|you teach|them|to|the|way|the|good|which|they should walk|in|it|and|give|rain|upon|land of|your|that|you gave|to|people of|your|for|inheritance",
+      "direct": "1:Then|2:you|3:hear|+:from~Supplied for English syntax|4:the|5:heavens|6:and|7:forgive|8:the|9:sin of|11:your|10:servants|12:and|14:your|13:people|15:Israel|,|16:because|17:you teach|18:them|19:to|20:the|23:good|21:way|26:in|24,27:which|25:they should walk|,|28:and|29:give|30:rain|31:upon|33:your|32:land|34:that|35:you gave|36:to|38:your|37:people|39:for|+:an~Supplied for English syntax|40:inheritance|.",
+      "omit": {
+        "22": "Repeated attributive article"
+      },
+      "transliteration": "wə|ʾattā|tišmaʿ|ha|ššāmayim|wə|sālaḥtā|lə|ḥaṭṭaʾṯ|ʿăḇāḏe|ḵā|wə|ʿamm|ḵā|yiśrāʾēl|kî|ṯôrē|m|ʾel|ha|dereḵ|ha|ṭôḇāh|ʾăšer|yēləḵû|ḇā|h|wə|nāṯattā|māṭār|ʿal|ʾarṣə|ḵā|ʾăšer|nāṯattā|lə|ʿamm|ḵā|lə|naḥălāh",
+      "notes": [
+        "The Hebrew omits the explicit “from” before heavens here. English supplies it as required by the recurring construction."
+      ]
+    },
+    "lxx": {
+      "literal": "then|you|hear attentively|from|the|heaven|and|gracious|you will be|to the|sins|of the|servants|of you|and|of the|people|of you|Israel|because|you will make known|to them|the|way|the|good|in|which|they will walk|in|it|and|you will give|rain|over|the|land|of you|which|you gave|to the|people|of you|as|inheritance",
+      "direct": "1:Then|2:you|3:hear attentively|4:from|5:the|6:heaven|,|7:and|9:be|8:gracious|10:to the|11:sins|14:of your|13:servants|15:and|18:of your|17:people|19:Israel|,|20:because|21:you will make known|22:to them|23:the|26:good|24:way|27,30:in|28,31:which|29:they will walk|,|32:and|33:give|34:rain|35:over|38:your|37:land|39:which|40:you gave|41:to|43:your|42:people|44:as|+:an~Supplied for English syntax|45:inheritance|.",
+      "omit": {
+        "12": "Articles displaced by possessives",
+        "16": "Articles displaced by possessives",
+        "36": "Articles displaced by possessives",
+        "25": "Repeated attributive article"
+      },
+      "transliteration": "kai|sy|eisakousēi|ek|tou|ouranou|kai|ileaōs|esēi|tais|hamartiais|tōn|paidōn|sou|kai|tou|laou|sou|Israēl|hoti|dēlōseis|autois|tēn|hodon|tēn|agathēn|en|ē|poreusontai|en|autēi|kai|dōseis|hyeton|epi|tēn|gēn|sou|hēn|edōkas|tōi|laōi|sou|eis|klēronomian",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "σύ",
+          "PRON.NOM.SG.2"
+        ],
+        [
+          "εἰσακούω",
+          "V.FUT.MID.IND.2SG"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οὐρανός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἵλεως",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.F"
+        ],
+        [
+          "ἁμαρτία",
+          "N.DAT.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "παῖς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "λαός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "δηλόω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ὁδός",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἀγαθός",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὅς",
+          "PRON.REL.DAT.SG.F"
+        ],
+        [
+          "πορεύομαι",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δίδωμι",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "ὑετός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "εἰμί",
+          "V.IMPF.ACT.IND.3SG"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IND.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "λαός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "κληρονομία",
+          "N.ACC.SG.F"
+        ]
+      ],
+      "source_ref": [
+        6,
+        27,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "28": {
+    "mt": {
+      "literal": "famine|if|there is|in the|land|pestilence|if|there is|blight|and|mildew|locust|and|devourer|if|there is|if|besiege|against|him|enemies of|his|in|land of|gates of|his|any|plague|and|any|sickness",
+      "direct": "2:If|3:there is|1:famine|4:in the|5:land|,|7:if|8:there is|6:pestilence|,|15:if|16:there is|9:blight|10:and|11:mildew|,|12:locust|13:and|14:devourer|,|17:if|22:his|21:enemies|18:besiege|19,20:him|23:in|+:the~Supplied for English syntax|24:land of|26:his|25:gates|,|+:or~Supplied for English syntax|27:any|28:plague|29:and|30:any|31:sickness|,",
+      "omit": {},
+      "transliteration": "rāʿāḇ|kî|yihye|ḇā|ʾāreṣ|deḇer|kî|yihye|šiddāp̄ôn|wə|yērāqôn|ʾarbeh|wə|ḥāsîl|kî|yihye|kî|yāṣar|l|ô|ʾôyəḇāy|w|bə|ʾereṣ|šəʿārāy|w|kol|neḡaʿ|wə|ḵol|maḥălāh"
+    },
+    "lxx": {
+      "literal": "famine|if|there comes|upon|the|land|death|if|there comes|upon|the|land|wind blight|and|yellowing|locust|and|devouring locust|if|there comes|if|oppresses|him|the|enemy|before|the|cities|of them|according to|every|blow|and|every|distress",
+      "direct": "2:If|3:there comes|1:famine|4:upon|5:the|6:land|,|8:if|9:there comes|7:death|10:upon|11:the|12:land|,|19:if|20:there comes|13:wind blight|14:and|15:yellowing|,|16:locust|17:and|18:devouring locust|,|21:if|24:the|25:enemy|22:oppresses|23:him|26:before|29:their|28:cities|,|30:in|31:every|32:blow|33:and|34:every|35:distress|,",
+      "omit": {
+        "27": "Article displaced by possessive"
+      },
+      "transliteration": "limos|ean|genētai|epi|tēs|gēs|thanatos|ean|genētai|epi|tēs|gēs|anemophthoria|kai|ikteros|akris|kai|brouchos|ean|genētai|ean|thlipsēi|auton|ho|echthros|katenanti|tōn|poleōn|autōn|kata|pasan|plēgēn|kai|pan|ponon",
+      "morphology": [
+        [
+          "λιμός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.SUBJ.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "θάνατος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.SUBJ.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἀνεμοφθορία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἴκτερος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἀκρίς",
+          "N.NOM.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "βροῦχος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.SUBJ.3SG"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "θλίβω",
+          "V.AOR.ACT.SUBJ.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἐχθρός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "κατέναντι",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "πόλις",
+          "N.GEN.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "πληγή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "πόνος",
+          "N.ACC.SG.M"
+        ]
+      ],
+      "notes": [
+        "Greek gives “death” where Hebrew has pestilence, and locates the enemy in front of their cities."
+      ],
+      "source_ref": [
+        6,
+        28,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "29": {
+    "mt": {
+      "literal": "every|prayer|every|plea|that|there is|for|any|the|human|and|for|all|people of|your|Israel|who|know|each person|affliction of|his|and|pain of|his|and|he spreads|palms of|his|toward|the|house|the|this",
+      "direct": "1:Every|2:prayer|,|3:every|4:plea|5:that|6:there is|7:from|8:any|10:person|11:and|12:from|13:all|15:your|14:people|16:Israel|,|17:who|18:know|,|19:each person|,|21:his|20:affliction|22:and|24:his|23:pain|,|25:and|26:he spreads|28:his|27:hands|29:toward|33:this|31:house|,",
+      "omit": {
+        "9": "Generic article not independently expressed",
+        "30": "Articles displaced by demonstrative",
+        "32": "Articles displaced by demonstrative"
+      },
+      "transliteration": "kol|təp̄illāh|ḵol|təḥinnâ|ʾăšer|yihye|lə|ḵol|hā|ʾāḏām|û|lə|ḵol|ʿamm|ḵā|yiśrāʾēl|ʾăšer|yēḏʿû|ʾîš|niḡʿ|ô|û|maḵʾôḇ|ô|û|p̄āraś|kappāy|w|ʾel|ha|bayiṯ|ha|zzeh"
+    },
+    "lxx": {
+      "literal": "and|every|prayer|and|every|plea|which|if|there arises|to a person|and|to all|people|of you|Israel|if|knows|a person|the|affliction|of him|and|the|infirmity|of him|and|spreads out|the|hands|of him|toward|the|house|this",
+      "direct": "1:and|2:every|3:prayer|4:and|5:every|6:plea|7:which|8:if|9:there arises|10:to a person|11:and|12:to all|14:your|13:people|15:Israel|,|16:if|18:a person|17:knows|21:his|20:affliction|22:and|25:his|24:infirmity|26:and|27:spreads out|30:his|29:hands|31:toward|34:this|33:house|,",
+      "omit": {
+        "19": "Articles displaced by possessives",
+        "23": "Articles displaced by possessives",
+        "28": "Articles displaced by possessives",
+        "32": "Article displaced by demonstrative"
+      },
+      "transliteration": "kai|pasa|proseuchē|kai|pasa|deēsis|hē|ean|genētai|anthrōpōi|kai|panti|laōi|sou|Israēl|ean|gnōi|anthrōpos|tēn|haphēn|autou|kai|tēn|malakian|autou|kai|diapetasēi|tas|cheiras|autou|eis|ton|oikon|touton",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "προσευχή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "δέησις",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.SUBJ.3SG"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.DAT.SG.M"
+        ],
+        [
+          "λαός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "γινώσκω",
+          "V.AOR.ACT.SUBJ.3SG"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἁφή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "μαλακία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "διαπετάννυμι",
+          "V.AOR.ACT.SUBJ.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "χείρ",
+          "N.ACC.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        29,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "30": {
+    "mt": {
+      "literal": "then|you|hear|from|the|heavens|established place of|dwelling of|your|and|forgive|and|give|to the|person|according to|all|ways of|his|whose|you know|~Direct-object marker not separately expressed|heart of|his|because|you|for|alone|your|know|~Direct-object marker not separately expressed|heart of|sons of|the|humanity",
+      "direct": "1:Then|2:you|3:hear|4:from|5:the|6:heavens|,|+:the~Supplied for English syntax|7:established place of|9:your|8:dwelling|,|10:and|11:forgive|12:and|13:give|14:to the|15:person|16:according to|17:all|19:his|18:ways|,|20,24:whose|23:heart|21:you know|,|25:because|26:you|27,28,29:alone|30:know|+:the~Supplied for English syntax|32:heart of|33:sons of|35:humanity|.",
+      "omit": {
+        "34": "Generic article with humanity not individually expressed",
+        "22": "Direct-object marker not separately expressed",
+        "31": "Direct-object marker not separately expressed"
+      },
+      "transliteration": "wə|ʾattā|tišmaʿ|min|ha|ššāmayim|məḵôn|šiḇte|ḵā|wə|sālaḥtā|wə|nāṯattā|lā|ʾîš|kə|ḵol|dərāḵāy|w|ʾăšer|tēḏaʿ|ʾeṯ|ləḇāḇ|ô|kî|ʾattā|lə|ḇaddə|ḵā|yāḏaʿtā|ʾeṯ|ləḇaḇ|bənê|hā|ʾāḏām"
+    },
+    "lxx": {
+      "literal": "then|you|hear attentively|from|the|heaven|from|ready|dwelling place|of you|and|you will heal|and|you will give|to a man|according to|the|ways|of him|as|might|you know|the|heart|of him|because|alone|you know|the|heart|of sons|of humanity",
+      "direct": "1:Then|2:you|3:hear attentively|4:from|5:the|6:heaven|,|7:from|10:your|8:ready|9:dwelling place|,|11:and|12:heal|13:and|14:give|15:to a man|16:according to|19:his|18:ways|20,21:as|22:you know|25:his|24:heart|,|26:because|27:alone|28:you know|29:the|30:heart|31:of sons|32:of humanity|.",
+      "omit": {
+        "17": "Articles displaced by possessives",
+        "23": "Articles displaced by possessives"
+      },
+      "transliteration": "kai|sy|eisakousēi|ek|tou|ouranou|ex|hetoimou|katoikētēriou|sou|kai|iasēi|kai|dōseis|andri|kata|tas|hodous|autou|hōs|an|gnōis|tēn|kardian|autou|hoti|monos|ginōskeis|tēn|kardian|hyiōn|anthrōpaōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "σύ",
+          "PRON.NOM.SG.2"
+        ],
+        [
+          "εἰσακούω",
+          "V.FUT.MID.IND.2SG"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οὐρανός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ἕτοιμος",
+          "ADJ.GEN.SG.M"
+        ],
+        [
+          "κατοικητήριον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἰάομαι",
+          "V.FUT.MID.IND.2SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δίδωμι",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "ἀνήρ",
+          "N.DAT.SG.M"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "ὁδός",
+          "N.ACC.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "ἄν",
+          "PARTICLE"
+        ],
+        [
+          "γινώσκω",
+          "V.AOR.ACT.SUBJ.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "καρδία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "μόνος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "γινώσκω",
+          "V.PRES.ACT.IND.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "καρδία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.GEN.PL.M"
+        ]
+      ],
+      "notes": [
+        "Swete says “heal”; Hebrew asks that God forgive."
+      ],
+      "source_ref": [
+        6,
+        30,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "31": {
+    "mt": {
+      "literal": "so that|they may fear|you|to|walk|in|ways of|your|all|the|days|that|they|are living|upon|face of|the|land|that|you gave|to the|fathers of|our",
+      "direct": "1:so that|2:they may fear|3:you|4:to|5:walk|6:in|8:your|7:ways|9:all|10:the|11:days|12:that|13:they|14:live|15,16:on|17:the|18:land|19:that|20:you gave|21:to|23:our|22:fathers|.",
+      "omit": {},
+      "transliteration": "ləmaʿan|yîrəʾû|ḵā|lā|leḵeṯ|bi|ḏərāḵe|ḵā|kol|ha|yyāmîm|ʾăšer|hēm|ḥayyîm|ʿal|pənê|hā|ʾăḏāmā|ʾăšer|nāṯattā|la|ʾăḇōṯê|nū"
+    },
+    "lxx": {
+      "literal": "so that|they may fear|all|ways|of you|all|the|days|that|they|live|upon|face of|the|land|which|you gave|to the|fathers|of us",
+      "direct": "1:so that|2:they may fear|3:all|5:your|4:ways|6:all|7:the|8:days|9:that|10:they|11:live|12,13:on|14:the|15:land|16:which|17:you gave|18:to|20:our|19:fathers|.",
+      "omit": {},
+      "transliteration": "hopōs|phobōntai|pasas|hodous|sou|pasas|tas|hēmeras|as|autoi|zōsin|epi|prosōpou|tēs|gēs|hēs|edōkas|tois|patrasin|hēmōn",
+      "morphology": [
+        [
+          "ὅπως",
+          "CONJ"
+        ],
+        [
+          "φοβέομαι",
+          "V.PRES.MID.SUBJ.3PL"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.F"
+        ],
+        [
+          "ὁδός",
+          "N.ACC.PL.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.NOM.PL.M"
+        ],
+        [
+          "ζάω",
+          "V.PRES.ACT.IND.3PL"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὅς",
+          "REL.GEN.SG.F"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IND.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "πατήρ",
+          "N.DAT.PL.M"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.GEN.PL.1"
+        ]
+      ],
+      "notes": [
+        "Greek makes “all your ways” the object of fear instead of separately stating the Hebrew walk in those ways."
+      ],
+      "source_ref": [
+        6,
+        31,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "32": {
+    "mt": {
+      "literal": "and|also|concerning|the|foreigner|who|not|from|people of|your|Israel|he is|and|comes|from|land|distant|because of|name of|your|the|great|and|hand of|your|the|strong|and|arm of|your|the|outstretched|and|they come|and|they pray|toward|the|house|the|this",
+      "direct": "1:And|2:also|3:concerning|4:the|5:foreigner|6:who|12:is|7:not|8:from|10:your|9:people|11:Israel|13:and|14:comes|15:from|+:a~Supplied for English syntax|17:distant|16:land|18:because of|20:your|22:great|19:name|23:and|25:your|27:strong|24:hand|28:and|30:your|32:outstretched|29:arm|,|33:and|34:they come|35:and|36:they pray|37:toward|41:this|39:house|,",
+      "omit": {
+        "21": "Articles displaced by possessives",
+        "26": "Articles displaced by possessives",
+        "31": "Articles displaced by possessives",
+        "38": "Articles displaced by demonstrative",
+        "40": "Articles displaced by demonstrative"
+      },
+      "transliteration": "wə|ḡam|ʾel|ha|nnāḵərî|ʾăšer|lōʾ|mē|ʿamm|ḵā|yiśrāʾēl|hûʾ|û|ḇāʾ|mē|ʾereṣ|rəḥôqāh|ləmaʿan|šim|ḵā|ha|gāḏôl|wə|yāḏə|ḵā|ha|ḥăzāqâ|û|zərôʿă|ḵā|ha|nnəṭûyāh|û|ḇāʾû|wə|hiṯpalləlû|ʾel|ha|bayiṯ|ha|zzeh",
+      "notes": [
+        "The Hebrew moves from a singular foreigner to plural “they come” and “they pray.”"
+      ]
+    },
+    "lxx": {
+      "literal": "and|every|foreigner|who|not|from|the|people|of Israel|is|he|and|comes|from|land|afar|because of|the|name|of you|the|great|and|the|hand|of you|the|strong|and|the|arm|of you|the|high|and|they come|and|they pray|toward|the|place|this",
+      "direct": "1:And|2:every|3:foreigner|4,11:who|10:is|5:not|6:from|7:the|8:people|9:of Israel|12:and|13:comes|14:from|+:a~Supplied for English syntax|16:distant|15:land|17:because of|20:your|22:great|19:name|23:and|26:your|28:strong|25:hand|29:and|32:your|34:raised|31:arm|,|35:and|36:they come|37:and|38:they pray|39:toward|42:this|41:place|,",
+      "omit": {
+        "18": "Articles displaced by possessives or attributive order",
+        "21": "Articles displaced by possessives or attributive order",
+        "24": "Articles displaced by possessives or attributive order",
+        "27": "Articles displaced by possessives or attributive order",
+        "30": "Articles displaced by possessives or attributive order",
+        "33": "Articles displaced by possessives or attributive order",
+        "40": "Article displaced by demonstrative"
+      },
+      "transliteration": "kai|pas|allotrios|hos|ouk|ek|tou|laou|Israēl|estin|autos|kai|elthēi|ek|gēs|makrothen|dia|to|onoma|sou|to|mega|kai|tēn|cheira|sou|tēn|krataian|kai|ton|brachiona|sou|ton|hypsēlon|kai|elthōsin|kai|proseuxōntai|eis|ton|topon|touton",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ἀλλότριος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.NOM.SG.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "λαός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἔρχομαι",
+          "V.AOR.ACT.SBJV.3SG"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "μακρόθεν",
+          "ADV"
+        ],
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "μέγας",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "χείρ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "κραταιός",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "βραχίων",
+          "N.ACC.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "ὑψηλός",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἔρχομαι",
+          "V.AOR.ACT.SBJV.3PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "προσεύχομαι",
+          "V.AOR.MID.SUBJ.3PL"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "τόπος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.M"
+        ]
+      ],
+      "notes": [
+        "As in the Hebrew, singular changes to plural. Swete ends “this place,” compared with Hebrew “this house”; the exact word division in the Greek plural verb is rejoined."
+      ],
+      "source_ref": [
+        6,
+        32,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "33": {
+    "mt": {
+      "literal": "then|you|hear|from|the|heavens|from|established place of|dwelling of|your|and|do|according to|all|that|calls|to|you|the|foreigner|so that|may know|all|peoples of|the|earth|~Direct-object marker not separately expressed|name of|your|and|to|fear|~Direct-object marker linked to its suffix|you|as|people of|your|Israel|and|to|know|that|name of|your|is called|over|the|house|the|this|which|I built",
+      "direct": "1:Then|2:you|3:hear|4:from|5:the|6:heavens|,|7:from|+:the~Supplied for English syntax|8:established place of|10:your|9:dwelling|,|11:and|12:do|13:according to|14:all|15:that|19:the|20:foreigner|16:calls|17:to|18:you|,|21:so that|23:all|+:the~Supplied for English syntax|24:peoples of|25:the|26:earth|22:may know|29:your|28:name|30:and|31,32:may fear|34:you|35:as|37:your|36:people|38:Israel|,|39:and|40,41:may know|42:that|44:your|43:name|45:is called|46:over|50:this|48:house|51:which|52:I built|.",
+      "omit": {
+        "33": "Direct-object marker not independently expressed",
+        "47": "Articles displaced by demonstrative",
+        "49": "Articles displaced by demonstrative",
+        "27": "Direct-object marker not separately expressed"
+      },
+      "transliteration": "wə|ʾattā|tišmaʿ|min|ha|ššāmayim|mi|məḵôn|šiḇte|ḵā|wə|ʿāśîṯā|kə|ḵol|ʾăšer|yiqrāʾ|ʾēley|ḵā|ha|nnāḵərî|ləmaʿan|yēḏʿû|ḵol|ʿammê|hā|ʾāreṣ|ʾeṯ|šəme|ḵā|û|lə|yirʾāh|ʾōṯə|ḵā|kə|ʿamm|ḵā|yiśrāʾēl|wə|lā|ḏaʿaṯ|kî|šim|ḵā|niqrāʾ|ʿal|ha|bayiṯ|ha|zzeh|ʾăšer|bānîṯî"
+    },
+    "lxx": {
+      "literal": "then|hear attentively|from|the|heaven|from|ready|dwelling place|of you|and|you will do|according to|all things|whatever|if|calls upon|you|the|foreigner|so that|may know|all|the|peoples|of the|earth|the|name|of you|and|to|fear|you|as|the|people|of you|Israel|and|to|know|that|has been called|the|name|of you|upon|the|house|this|which|I built",
+      "direct": "1:Then|2:hear attentively|3:from|4:the|5:heaven|,|6:from|9:your|7:ready|8:dwelling place|,|10:and|11:do|12:according to|13:all things|14,15:whatever|18:the|19:foreigner|16:calls upon|17:you|,|20:so that|22:all|23:the|24:peoples|25:of the|26:earth|21:may know|29:your|28:name|30:and|31,32:may fear|33:you|34:as|37:your|36:people|38:Israel|39:and|40,41:may know|42:that|46:your|45:name|43:has been called|47:upon|50:this|49:house|51:which|52:I built|.",
+      "omit": {
+        "27": "Articles displaced by possessives",
+        "35": "Articles displaced by possessives",
+        "44": "Articles displaced by possessives",
+        "48": "Article displaced by demonstrative"
+      },
+      "transliteration": "kai|eisakousēi|ek|tou|ouranou|ex|hetoimou|katoikētēriou|sou|kai|poiēseis|kata|panta|hosa|ean|epikalesētai|se|ho|allotrios|hopōs|gnōsin|pantes|hoi|laoi|tēs|gēs|to|onoma|sou|kai|tou|phobeisthai|se|hōs|ho|laos|sou|Israēl|kai|tou|gnōnai|hoti|epikeklētai|to|onoma|sou|epi|ton|oikon|touton|hon|oikodomēsa",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰσακούω",
+          "V.FUT.MID.IND.2SG"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οὐρανός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ἕτοιμος",
+          "ADJ.GEN.SG.M"
+        ],
+        [
+          "κατοικητήριον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ποιέω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ὅσος",
+          "PRON.ACC.PL.N"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "ἐπικαλέομαι",
+          "V.AOR.MID.SUBJ.3SG"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἀλλότριος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ὅπως",
+          "CONJ"
+        ],
+        [
+          "γινώσκω",
+          "V.AOR.ACT.SBJV.3PL"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "λαός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "φοβέομαι",
+          "V.PRES.MID.INF"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "λαός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "γινώσκω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἐπικαλέω",
+          "V.PERF.PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.SG.M"
+        ],
+        [
+          "οἰκοδομέω",
+          "V.AOR.ACT.IND.1SG"
+        ]
+      ],
+      "source_ref": [
+        6,
+        33,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "34": {
+    "mt": {
+      "literal": "when|goes out|people of|your|for the|battle|against|enemies of|its|on the|way|that|you send|them|and|they pray|to|you|toward|the|city|the|this|which|you chose|in|it|and|the|house|that|I built|for|name of|your",
+      "direct": "1:When|4:your|3:people|2:goes out|5:for the|6:battle|7:against|9:its|8:enemies|10:on the|11:way|12:that|13:you send|14:them|,|15:and|16:they pray|17:to|18:you|19:toward|23:this|21:city|24:which|25,26,27:you chose|28:and|29:the|30:house|31:that|32:I built|33:for|35:your|34:name|,",
+      "omit": {
+        "20": "Articles displaced by demonstrative",
+        "22": "Articles displaced by demonstrative"
+      },
+      "transliteration": "kî|yēṣēʾ|ʿamm|ḵā|la|mmilḥāmāh|ʿal|ʾôyəḇāy|w|ba|dereḵ|ʾăšer|tišlāḥē|m|wə|hiṯpalləlû|ʾēley|ḵā|dereḵ|hā|ʿîr|ha|zzōʾṯ|ʾăšer|bāḥartā|bā|h|wə|ha|bayiṯ|ʾăšer|bānîṯî|li|šəme|ḵā"
+    },
+    "lxx": {
+      "literal": "if|and|goes out|the|people|of you|into|battle|against|the|enemies|of them|on|way|which|you will send|them|and|they will pray|to|you|according to|the|way|of the|city|this|which|you chose|in|it|and|of house|that|I built|for the|name|of you",
+      "direct": "2:And|1:if|6:your|5:people|3:go|7:into|8:battle|9:against|12:their|11:enemies|13:on|+:the~Supplied for English syntax|14:way|15:which|16:you send|17:them|,|18:and|19:they pray|20:to|21:you|22,23,24:toward|27:this|26:city|28:which|29:you chose|30,31:for yourself|32:and|33:the house|34:that|35:I built|36:for|38:your|37:name|,",
+      "omit": {
+        "4": "Articles displaced by possessives",
+        "10": "Articles displaced by possessives",
+        "25": "Article displaced by demonstrative"
+      },
+      "transliteration": "eon|de|exelthēi|ho|laos|sou|eis|polemon|epi|tous|echthrous|autou|en|hodōi|ē|aposteleis|autous|kai|proseuxontai|pros|se|kata|tēn|hodon|tēs|poleōs|tautēs|hēn|exelexō|en|autēi|kai|oikou|hou|oikodomēka|tōi|onomati|sou",
+      "morphology": [
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "ἐξέρχομαι",
+          "V.AOR.ACT.SUBJ.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "λαός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "πόλεμος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "ἐχθρός",
+          "ADJ.ACC.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁδός",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ὅς",
+          "PRON.REL.DAT.SG.F"
+        ],
+        [
+          "ἀποστέλλω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "προσεύχομαι",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ὁδός",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "πόλις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "οὗτος",
+          "DEM.GEN.SG.F"
+        ],
+        [
+          "εἰμί",
+          "V.IMPF.ACT.IND.3SG"
+        ],
+        [
+          "ἐκλέγομαι",
+          "V.AOR.MID.IND.2SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "οἰκοδομέω",
+          "V.PERF.ACT.IND.1SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "source_ref": [
+        6,
+        34,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "35": {
+    "mt": {
+      "literal": "then|hear|from|the|heavens|~Direct-object marker not separately expressed|prayer of|their|and|~Direct-object marker not separately expressed|plea of|their|and|do|justice of|their",
+      "direct": "1:then|2:hear|3:from|4:the|5:heavens|8:their|7:prayer|9:and|12:their|11:plea|13:and|14:do|16:them|15:justice|.",
+      "omit": {
+        "6": "Direct-object marker not separately expressed",
+        "10": "Direct-object marker not separately expressed"
+      },
+      "transliteration": "wə|šāmaʿtā|min|ha|ššāmayim|ʾeṯ|təp̄illāṯā|m|wə|ʾeṯ|təḥinnāṯā|m|wə|ʿāśîṯā|mišpāṭā|m"
+    },
+    "lxx": {
+      "literal": "then|hear|from|the|heaven|the|plea|of them|and|the|prayer|of them|and|do|the|justice|of them",
+      "direct": "1:then|2:hear|3:from|4:the|5:heaven|8:their|7:plea|9:and|12:their|11:prayer|13:and|14:do|17:them|16:justice|.",
+      "omit": {
+        "6": "Articles displaced by possessives and idiomatic placement",
+        "10": "Articles displaced by possessives and idiomatic placement",
+        "15": "Articles displaced by possessives and idiomatic placement"
+      },
+      "transliteration": "kai|akousēi|ek|tou|ouranou|tēs|deēseōs|autōn|kai|tēs|proseuchēs|autōn|kai|poiēseis|to|dikaiōma|autōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀκούω",
+          "V.AOR.ACT.SBJV.3SG"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οὐρανός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "δέησις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "προσευχή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ποιέω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "δικαίωμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        35,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "36": {
+    "mt": {
+      "literal": "when|they sin|against|you|for|there is no|human|who|not|sins|and|you are angry|with|them|and|you give|them|before|face of|enemy|and|take captive|them|captors of|their|to|land|far|or|near",
+      "direct": "1:When|2:they sin|3:against|4:you|,|5:for|6:there is no|7:human|8:who|9,10:does not sin|,|11:and|12:you are angry|13:with|14:them|15:and|16:you give|17:them|18,19:over to|+:an~Supplied for English syntax|20:enemy|,|21:and|25:their|24:captors|22:take captive|23:them|26:to|+:a~Supplied for English syntax|28:far|27:land|29:or|30:near|,",
+      "omit": {},
+      "transliteration": "kî|yeḥeṭʾû|lā|ḵ|kî|ʾên|ʾāḏām|ʾăšer|lōʾ|yeḥĕṭāʾ|wə|ʾānap̄tā|ḇā|m|û|nəṯattā|m|li|p̄ənê|ʾôyēḇ|wə|šāḇû|m|šôḇê|hem|ʾel|ʾereṣ|rəḥôqāh|ʾô|qərôḇā"
+    },
+    "lxx": {
+      "literal": "when|they will sin|against you|for|not|there will be|human|who|not|will sin|and|you will strike|them|and|you will hand over|them|according to|face of|enemies|and|will take captive|the ones|taking captive|them|into|land of|enemies|into|land|far|or|near",
+      "direct": "1:When|2:they sin|3:against you|,|4:for|5,6:there is no|7:human|8:who|9,10:does not sin|,|11:and|12:you strike|13:them|14:and|15:hand over|16:them|17,18:before|+:their~Supplied for English syntax|19:enemies|,|20:and|22,23:the captors|21:take|24:them|21:captive|25:into|+:the~Supplied for English syntax|26:land of|27:enemies|,|28:into|+:a~Supplied for English syntax|29:land|30:far|31:or|32:near|,",
+      "omit": {},
+      "transliteration": "hoti|hamartēsontai|soi|hoti|ouk|estai|anthrōpos|os|ouch|hamartēsetai|kai|pataxeis|autous|kai|paradōseis|autous|kata|prosōpon|echthrōn|kai|aichmalōteusousin|hoi|aichmalōteuontes|autous|eis|gēn|echthrōn|eis|gēn|makran|hē|engys",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἁμαρτάνω",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὅς",
+          "PRON.REL.NOM.SG.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἁμαρτάνω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πατάσσω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "παραδίδωμι",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἐχθρός",
+          "N.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "αἰχμαλωτεύω",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "αἰχμαλωτεύω",
+          "V.PRES.ACT.PTCP.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "γῆ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐχθρός",
+          "N.GEN.PL.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "γῆ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "μακράν",
+          "ADV"
+        ],
+        [
+          "ἤ",
+          "CONJ"
+        ],
+        [
+          "ἐγγύς",
+          "ADV"
+        ]
+      ],
+      "notes": [
+        "Swete says God will strike them and names the land of enemies; Hebrew uses anger and gives the remote or nearby land without that extra genitive."
+      ],
+      "source_ref": [
+        6,
+        36,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "37": {
+    "mt": {
+      "literal": "and|they bring back|to|heart of|their|in the|land|where|they were captive|there|and|they turn|and|they implore|to|you|in|land of|captivity of|their|to|say|we have sinned|we have acted perversely|and|we have done wrong",
+      "direct": "1:and|2:they take it|3:to|5:their|4:heart|6:in the|7:land|8:where|10:there|9:they were captive|,|11:and|12:they turn|13:and|14:they implore|15:to|16:you|17:in|+:the~Supplied for English syntax|18:land of|20:their|19:captivity|,|21,22:saying|:|23:We have sinned|,|24:we have acted perversely|25:and|26:we have done wrong|,",
+      "omit": {},
+      "transliteration": "wə|hēšîḇû|ʾel|ləḇāḇā|m|bā|ʾāreṣ|ʾăšer|nišbû|šām|wə|šāḇû|wə|hiṯḥannənû|ʾēley|ḵā|bə|ʾereṣ|šiḇyā|m|lē|ʾmōr|ḥāṭāʾnû|heʿĕwînû|wə|rāšāʿnû",
+      "notes": [
+        "The confession is first-person plural in Hebrew."
+      ]
+    },
+    "lxx": {
+      "literal": "and|they return|heart|of them|in|the|land|of them|where|were transferred|there|and|indeed|they return|and|they plead|with you|in|the|captivity|of them|saying|we sinned|we acted unjustly|we broke the law",
+      "direct": "1:and|2:they return|4:their|3:heart|5:in|8:their|7:land|9:where|+:they~Supplied for English syntax|10:were transferred|11:to there|,|12:and|13:indeed|14:they return|15:and|16:they plead|17:with you|18:in|21:their|20:captivity|,|22:saying|:|23:We sinned|,|24:we acted unjustly|,|25:we broke the law|,",
+      "omit": {
+        "6": "Articles displaced by possessives",
+        "19": "Articles displaced by possessives"
+      },
+      "transliteration": "kai|epistrepsōsin|kardian|autōn|en|tēi|gē|autōn|hou|metēchthēsan|ekei|kai|ge|epistrepsōsin|kai|deēthōsin|sou|en|tēi|aichmalōsiai|autōn|legontes|Imartomen|hēdikēsamen|ēnomēsamen",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιστρέφω",
+          "V.AOR.ACT.SUBJ.3PL"
+        ],
+        [
+          "καρδία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.DAT.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "μετάγω",
+          "V.AOR.PASS.IND.3PL"
+        ],
+        [
+          "ἐκεῖ",
+          "ADV"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γε",
+          "PARTICLE"
+        ],
+        [
+          "ἐπιστρέφω",
+          "V.AOR.ACT.SUBJ.3PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δέομαι",
+          "V.AOR.PASS.SUBJ.3PL"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "αἰχμαλωσία",
+          "N.DAT.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NPM"
+        ],
+        [
+          "ἁμαρτάνω",
+          "V.AOR.ACT.IND.1PL"
+        ],
+        [
+          "ἀδικέω",
+          "V.AOR.ACT.IND.1PL"
+        ],
+        [
+          "ἀνομέω",
+          "V.AOR.ACT.IND.1PL"
+        ]
+      ],
+      "source_ref": [
+        6,
+        37,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "38": {
+    "mt": {
+      "literal": "and|they turn|to|you|with|all|heart of|their|and|with|all|soul of|their|in|land of|captivity of|their|where|took captive|~Direct-object marker linked to its suffix|them|and|they pray|toward|land of|their|which|you gave|to the|fathers of|their|and|the|city|which|you chose|and|toward the|house|that|I built|for|name of|your",
+      "direct": "1:and|2:they turn|3:to|4:you|5:with|6:all|8:their|7:heart|9:and|10:with|11:all|13:their|12:soul|14:in|+:the~Supplied for English syntax|15:land of|17:their|16:captivity|18:where|19:took captive|21:them|,|22:and|23:they pray|24:toward|26:their|25:land|27:which|28:you gave|29:to|31:their|30:fathers|,|32:and|33:the|34:city|35:which|36:you chose|,|37:and|38:toward the|39:house|40:that|41:I built|42:for|44:your|43:name|,",
+      "omit": {
+        "20": "Direct-object marker not independently expressed"
+      },
+      "transliteration": "wə|šāḇû|ʾēley|ḵā|bə|ḵol|libbā|m|û|ḇə|ḵol|nap̄šā|m|bə|ʾereṣ|šiḇyā|m|ʾăšer|šāḇû|ʾōṯā|m|wə|hiṯpalləlû|dereḵ|ʾarṣā|m|ʾăšer|nāṯattā|la|ʾăḇôṯā|m|wə|hā|ʿîr|ʾăšer|bāḥartā|wə|la|bayiṯ|ʾăšer|bānîṯî|li|šəme|ḵā"
+    },
+    "lxx": {
+      "literal": "and|they return|to|you|with|whole|heart|and|with|whole|soul|of them|in|land of|those who took captive|them|and|they pray|toward|land|of them|which|you gave|to the|fathers|of them|and|of the|city|which|you chose|and|of the|house|which|I built|for the|name|of you",
+      "direct": "1:and|2:they return|3:to|4:you|5:with|6:whole|7:heart|8:and|9:with|10:whole|12:their|11:soul|13:in|+:the~Supplied for English syntax|14:land of|15:those who took captive|16:them|,|17:and|18:they pray|19:toward|21:their|20:land|22:which|23:you gave|24:to|26:their|25:fathers|,|27:and|28:the|29:city|30:which|31:you chose|,|32:and|33:the|34:house|35:which|36:I built|37:for|39:your|38:name|,",
+      "omit": {},
+      "transliteration": "kai|epistrepsōsin|pros|se|en|holēi|kardiai|kai|en|holēi|psychēi|autōn|en|gēi|aichmalōteusantōn|autous|kai|proseuxontai|hodon|gēs|autōn|hēs|edōkas|tois|patrasin|autōn|kai|tēs|poleōs|hēs|exelexō|kai|tou|hoikou|hou|ōikodomēsa|tōi|onomati|sou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιστρέφω",
+          "V.AOR.ACT.SUBJ.3PL"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὅλος",
+          "ADJ.DAT.SG.F"
+        ],
+        [
+          "καρδία",
+          "N.DAT.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὅλος",
+          "ADJ.DAT.SG.F"
+        ],
+        [
+          "ψυχή",
+          "N.DAT.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "γῆ",
+          "N.DAT.SG.F"
+        ],
+        [
+          "αἰχμαλωτεύω",
+          "V.AOR.ACT.PTCP.GEN.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "προσεύχομαι",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "ὁδός",
+          "N.ACC.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ὅς",
+          "REL.GEN.SG.F"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IND.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "πατήρ",
+          "N.DAT.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "πόλις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὅς",
+          "REL.GEN.SG.F"
+        ],
+        [
+          "ἐκλέγομαι",
+          "V.AOR.MID.IND.2SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "οἰκοδομέω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "source_ref": [
+        6,
+        38,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "39": {
+    "mt": {
+      "literal": "then|hear|from|the|heavens|from|established place of|dwelling of|your|~Direct-object marker not separately expressed|prayer of|their|and|~Direct-object marker not separately expressed|pleas of|their|and|do|justice of|their|and|forgive|to|people of|your|who|have sinned|against|you",
+      "direct": "1:then|2:hear|3:from|4:the|5:heavens|,|6:from|+:the~Supplied for English syntax|7:established place of|9:your|8:dwelling|,|12:their|11:prayer|13:and|16:their|15:pleas|,|17:and|18:do|20:them|19:justice|,|21:and|22,23:forgive|25:your|24:people|26:who|27:have sinned|28:against|29:you|.",
+      "omit": {
+        "10": "Direct-object marker not separately expressed",
+        "14": "Direct-object marker not separately expressed"
+      },
+      "transliteration": "wə|šāmaʿtā|min|ha|ššāmayim|mi|məḵôn|šiḇt|ḵā|ʾeṯ|təp̄illāṯā|m|wə|ʾeṯ|təḥinnōṯê|hem|wə|ʿāśîṯā|mišpāṭā|m|wə|sālaḥtā|lə|ʿamm|ḵā|ʾăšer|ḥāṭəʾû|lā|ḵ"
+    },
+    "lxx": {
+      "literal": "then|hear|from|the|heaven|from|ready|dwelling place|of you|the|prayer|of them|and|the|plea|of them|and|do|judgments|and|gracious|you will be|to the|people|the ones|who sinned|against you",
+      "direct": "1:then|2:hear|3:from|4:the|5:heaven|,|6:from|9:your|7:ready|8:dwelling place|,|12:their|11:prayer|13:and|16:their|15:plea|,|17:and|18:do|19:judgments|,|20:and|22:be|21:gracious|23:to the|24:people|25,26:who have sinned|27:against you|.",
+      "omit": {
+        "10": "Articles displaced by possessives",
+        "14": "Articles displaced by possessives"
+      },
+      "transliteration": "kai|akousēi|ek|tou|ouranou|ex|hetoimou|katoikētēriou|sou|tēs|proseuchēs|autōn|kai|tēs|deēseōs|autōn|kai|poiēseis|krimata|kai|hileōs|esēi|tōi|laōi|tōi|hamartonti|soi",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀκούω",
+          "V.AOR.ACT.SBJV.3SG"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οὐρανός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ἕτοιμος",
+          "ADJ.GEN.SG.M"
+        ],
+        [
+          "κατοικητήριον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "προσευχή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "δέησις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ποιέω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "κρίμα",
+          "N.ACC.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἵλεως",
+          "FRAGMENT"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "λαός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ἁμαρτάνω",
+          "V.AOR.ACT.PTCP.DAT.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ]
+      ],
+      "notes": [
+        "Swete uses “be gracious” rather than an explicit forgiveness verb at this point."
+      ],
+      "source_ref": [
+        6,
+        39,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "40": {
+    "mt": {
+      "literal": "now|God of|my|let be|please|eyes of|your|open|and|ears of|your|attentive|to|prayer of|the|place|the|this",
+      "direct": "1:Now|,|3:my|2:God|,|5:please|4:let|7:your|6:eyes|4:be|8:open|9:and|11:your|10:ears|12:attentive|13:to|+:the~Supplied for English syntax|14:prayer of|18:this|16:place|.",
+      "omit": {
+        "15": "Articles displaced by demonstrative",
+        "17": "Articles displaced by demonstrative"
+      },
+      "transliteration": "ʿattāh|ʾĕlōhay|y|yihyû|nāʾ|ʿênê|ḵā|pəṯuḥôṯ|wə|ʾoznê|ḵā|qaššuḇôṯ|li|ṯəp̄illaṯ|ha|mmāqôm|ha|zzeh"
+    },
+    "lxx": {
+      "literal": "now|Lord|let be|indeed|the|eyes|of you|open|and|the|ears|of you|attentive|to|the|plea|of the|place|this",
+      "direct": "1:Now|,|2:Lord|,|4:indeed|3:let|7:your|6:eyes|3:be|8:open|9:and|12:your|11:ears|13:attentive|14:to|15:the|16:plea|17:of|19:this|18:place|.",
+      "omit": {
+        "5": "Articles displaced by possessives",
+        "10": "Articles displaced by possessives"
+      },
+      "transliteration": "nyn|Kyrie|estōsan|dē|hoi|ophthalmoi|sou|aneōigmenoi|kai|ta|ōta|sou|epēkoa|eis|tēn|deēsin|tou|topou|toutou",
+      "morphology": [
+        [
+          "νῦν",
+          "ADV"
+        ],
+        [
+          "κύριος",
+          "N.VOC.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IMP.3PL"
+        ],
+        [
+          "δή",
+          "PARTICLE"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ὀφθαλμός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἀνοίγω",
+          "V.PERF.PASS.PTCP.NOM.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "οὖς",
+          "N.ACC.PL.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἐπήκοος",
+          "ADJ.NOM.PL.N"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "δέησις",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "τόπος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "οὗτος",
+          "DEM.GEN.SG.N"
+        ]
+      ],
+      "source_ref": [
+        6,
+        40,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "41": {
+    "mt": {
+      "literal": "and|now|arise|please|Yahweh|God|to|rest of|your|you|and|ark of|strength of|your|priests of|your|Yahweh|God|let them put on|salvation|and|faithful ones of|your|let them rejoice|in the|good",
+      "direct": "1:And|2:now|3,4:arise|,|5:Yahweh|6:God|,|7:to|9:your|8:rest|,|10:you|11:and|+:the~Supplied for English syntax|12:ark of|14:your|13:strength|.|19:Let|16:your|15:priests|,|17:Yahweh|18:God|,|19:put on|20:salvation|,|21:and|24:let|23:your|22:faithful ones|24:rejoice|25:in the|26:good|.",
+      "omit": {},
+      "transliteration": "wə|ʿattāh|qûmā|h|YHWH|ʾĕlōhîm|lə|nûḥe|ḵā|ʾattā|wa|ʾărôn|ʿuzze|ḵā|kōhănê|ḵā|YHWH|ʾĕlōhîm|yilbəšû|təšûʿā|wa|ḥăsîḏê|ḵā|yiśməḥû|ḇa|ṭṭôḇ"
+    },
+    "lxx": {
+      "literal": "and|now|arise|Lord|the|God|to|the|resting place|of you|you|and|the|ark|of the|strength|of you|priests|of you|Lord|the|God|may they put on|salvation|and|the|sons|of you|let them rejoice|in|good things",
+      "direct": "1:And|2:now|3:arise|,|4:Lord|,|5:the|6:God|,|7:to|10:your|9:resting place|,|11:you|12:and|13:the|14:ark|17:of your|16:strength|.|23:May|19:your|18:priests|,|20:Lord|,|21:the|22:God|,|23:put on|24:salvation|,|25:and|29:let|28:your|27:sons|29:rejoice|30:in|31:good things|.",
+      "omit": {
+        "8": "Articles displaced by possessives",
+        "15": "Articles displaced by possessives",
+        "26": "Articles displaced by possessives"
+      },
+      "transliteration": "kai|nyn|anastēthi|Kyrie|ho|theos|eis|tēn|katapausin|sou|sy|kai|hē|kibōtos|tēs|ischyos|sou|hiereis|sou|Kyrie|ho|theos|endysainto|saotērian|kai|hoi|hyioi|sou|euphranthētōsan|en|agathois",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "νῦν",
+          "ADV"
+        ],
+        [
+          "ἀνίστημι",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "κύριος",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "κατάπαυσις",
+          "N.ACC.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "σύ",
+          "PRON.NOM.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "κιβωτός",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ἰσχύς",
+          "N.GEN.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.PL.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "κύριος",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐνδύω",
+          "V.AOR.MID.OPT.3PL"
+        ],
+        [
+          "σωτηρία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "εὐφραίνω",
+          "V.AOR.PASS.IMP.3PL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ἀγαθός",
+          "ADJ.DAT.PL.N"
+        ]
+      ],
+      "notes": [
+        "Greek has sons, unlike the Hebrew faithful ones."
+      ],
+      "source_ref": [
+        6,
+        41,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  },
+  "42": {
+    "mt": {
+      "literal": "Yahweh|God|do not|turn away|face of|anointed ones of|your|remember|please|for|steadfast kindnesses of|David|servant of|your",
+      "direct": "1:Yahweh|2:God|,|3:do not|4:turn away|+:the~Supplied for English syntax|5:face of|7:your|6:anointed ones|;|8,9:remember|10,11:the steadfast kindnesses of|12:David|,|14:your|13:servant|.",
+      "omit": {},
+      "transliteration": "YHWH|ʾĕlōhîm|ʾal|tāšēḇ|pənê|məšîḥê|ḵā|zāḵərā|h|lə|ḥasḏê|dāwîḏ|ʿaḇdə|ḵā",
+      "notes": [
+        "Hebrew presents the anointed ones as a plural form. The shorter Greek asks not to turn away your own face."
+      ]
+    },
+    "lxx": {
+      "literal": "Lord|the|God|do not|turn away|the|face|of you|remember|the|mercies|of Daueid|the|servant|of you",
+      "direct": "1:Lord|,|2:the|3:God|,|4:do not|5:turn away|8:your|7:face|;|9:remember|10:the|11:mercies|12:of Daueid|,|15:your|14:servant|.",
+      "omit": {
+        "6": "Articles displaced by possessives",
+        "13": "Articles displaced by possessives"
+      },
+      "transliteration": "Kyrie|ho|theos|mē|apostrepsēis|to|prosōpon|sou|mnēsthēti|ta|eleē|Daueid|tou|doulou|sou",
+      "morphology": [
+        [
+          "κύριος",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἀποστρέφω",
+          "V.AOR.ACT.SBJV.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "μιμνῄσκω",
+          "V.AOR.PASS.IMP.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἔλεος",
+          "N.ACC.PL.N"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "δοῦλος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "notes": [
+        "The Greek asks the Lord not to turn away his own face. It does not have the Hebrew phrase “your anointed ones.”"
+      ],
+      "source_ref": [
+        6,
+        42,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding native passages preserve witness-specific wording, names, and source scope."
+  }
+}

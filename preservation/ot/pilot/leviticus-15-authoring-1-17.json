@@ -1,0 +1,1962 @@
+{
+  "1": {
+    "mt": {
+      "transliteration": "wa|yəḏabbēr|YHWH|ʾel|mōšeh|wə|ʾel|ʾahărōn|lē|ʾmōr",
+      "literal": "and|spoke|Yahweh|to|Moses|and|to|Aaron|to|say",
+      "direct": "1:And|3:Yahweh|2:spoke|4:to|5:Moses|6:and|7:to|8:Aaron|,|9,10:saying|:",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "Kai|elalēsen|kyrios|pros|Mōysēn|legōn|kai|Aarōn",
+      "literal": "and|spoke|the Lord|to|Moses|saying|and|Aaron",
+      "direct": "1:And|3:the Lord|2:spoke|4:to|5:Moses|7:and|8:Aaron|,|6:saying|:",
+      "omit": {},
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "Μωυσῆν",
+          "PROPN"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἀαρών",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "Pinned Greek places saying before and Aaron. The literal English keeps the sequence; direct English moves saying after both names."
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "transliteration": "dabbərû|ʾel|bənê|yiśrāʾēl|wa|ʾămartem|ʾălē|hem|ʾîš|ʾîš|kî|yihye|zāḇ|mi|bəśār|ô|zôḇ|ô|ṭāmēʾ|hûʾ",
+      "literal": "speak|to|sons of|Israel|and|you shall say|to|them|man|man|when|there is|discharging|from|flesh|his|discharge|his|unclean|it is",
+      "direct": "1:Speak|2:to|+:the~English syntax|3:sons of|4:Israel|5:and|6:you shall say|7:to|8:them|:|11:When|9,10:any man|12:has|+:a~English syntax|13:discharge|14:from|16:his|15:flesh|,|18:his|17:discharge|20:is|19:unclean|.",
+      "omit": {},
+      "notes": [
+        "Flesh is retained rather than substituting an anatomical diagnosis. The doubled man is distributive."
+      ]
+    },
+    "lxx": {
+      "transliteration": "Lalēson|tois|hyiois|Israēl|kai|ereis|autois|Andri|andri|hōi|ean|genētai|rhysis|ek|tou|sōmatos|autou|hē|rhysis|autou|akathartos|estin",
+      "literal": "speak|to the|sons|of Israel|and|you shall say|to them|to man|to man|to whom|if|arises|discharge|from|the|body|his|the|discharge|his|unclean|it is",
+      "direct": "1:Speak|2:to the|3:sons|4:of Israel|5:and|6:you shall say|7:to them|:|11:If|+:a~English indefinite article|13:discharge|12:arises|14:from|8,9,10:any man’s|16:body|,|22:he is|21:unclean|+:on account of~English relation needed for the masculine predicate|20:his|19:discharge|.",
+      "omit": {
+        "15": "Article absorbed by English possessive",
+        "18": "Article absorbed by English possessive",
+        "17": "Greek resumptive possessive expressed by any man’s"
+      },
+      "morphology": [
+        [
+          "λαλέω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "ἀνήρ",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἀνήρ",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.DAT.SG.M"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.SUBJ.3SG"
+        ],
+        [
+          "ῥύσις",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.N"
+        ],
+        [
+          "σῶμα",
+          "N.GEN.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ῥύσις",
+          "N.NOM.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἀκάθαρτος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ]
+      ],
+      "notes": [
+        "The Greek switches to singular instructions and has a masculine predicate alongside the feminine discharge noun."
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "transliteration": "wə|zōʾṯ|tihye|ṭumʾāṯ|ô|bə|zôḇ|ô|rār|bəśār|ô|ʾeṯ|zôḇ|ô|ʾô|heḥtîm|bəśār|ô|mi|zôḇ|ô|ṭumʾāṯ|ô|hîʾ",
+      "literal": "and|this|shall be|uncleanness|his|in|discharge|his|flows|flesh|his|~Direct-object marker|discharge|his|or|has stopped up|flesh|his|from|discharge|his|uncleanness|his|it is",
+      "direct": "1:And|2:this|3:shall be|5:his|4:uncleanness|6:in|8:his|7:discharge|:|+:whether~English syntax|11:his|10:flesh|9:flows|+:with~English syntax|14:his|13:discharge|15:or|18:his|17:flesh|16:is stopped up|19:against|21:his|20:discharge|,|24:it is|23:his|22:uncleanness|.",
+      "omit": {
+        "12": "Direct-object marker"
+      },
+      "notes": [
+        "Hebrew contrasts active flow with blockage. The Greek wording and repetitions differ."
+      ]
+    },
+    "lxx": {
+      "transliteration": "kai|houtos|ho|nomos|tēs|akatharsias|autou|rheōn|gonon|ek|sōmatos|autou|ek|tēs|rhyseōs|hēs|synestēken|to|sōma|autou|dia|tēs|rhyseōs|hautē|hē|akatharsia|autou|en|autōi|pasai|hai|hēmerai|rhyseōs|sōmatos|autou|hēi|synestēken|to|sōma|autou|dia|tēs|rhyseōs|akatharsia|autou|estin",
+      "literal": "and|this|the|law|of the|uncleanness|his|flowing|seed|out of|body|his|from|the|discharge|which|has closed up|the|body|his|through|the|discharge|this|the|uncleanness|his|in|him|all|the|days|of discharge|of body|his|in which|has closed up|the|body|his|through|the|discharge|uncleanness|his|it is",
+      "direct": "1:And|2:this|+:is~English copula|3:the|4:law|5:of|7:his|6:uncleanness|:|+:when he is~English construction for the participle|8:discharging|9:seed|10:out of|12:his|11:body|13:from|14:the|15:discharge|,|16:in which|20:his|19:body|17:has closed up|21:through|22:the|23:discharge|,|24:this|+:is~English copula|27:his|26:uncleanness|28:in|29:him|30:all|31:the|32:days|33:of discharge|+:from~English genitive relation|35:his|34:body|,|36:in which|40:his|39:body|37:has closed up|41:through|42:the|43:discharge|;|46:it is|45:his|44:uncleanness|.",
+      "omit": {
+        "18": "Article absorbed by English possessive",
+        "25": "Article absorbed by English possessive",
+        "38": "Article absorbed by English possessive"
+      },
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "νόμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ἀκαθαρσία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ῥέω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "γόνος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "σῶμα",
+          "N.GEN.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ῥύσις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὅς",
+          "REL.GEN.SG.F"
+        ],
+        [
+          "συνίστημι",
+          "V.PERF.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "σῶμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ῥύσις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ἀκαθαρσία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.N"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ῥύσις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "σῶμα",
+          "N.GEN.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.DAT.SG.F"
+        ],
+        [
+          "συνίστημι",
+          "V.PERF.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "σῶμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ῥύσις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἀκαθαρσία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ]
+      ],
+      "notes": [
+        "Greek explicitly mentions seed and repeats the body and closure clause; no corresponding Hebrew words are imported."
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "transliteration": "kol|ha|miškāḇ|ʾăšer|yiškaḇ|ʿālāy|w|ha|zāḇ|yiṭmāʾ|wə|ḵol|ha|kəlî|ʾăšer|yēšēḇ|ʿālāy|w|yiṭmāʾ",
+      "literal": "every|the|bed|which|lies|on|it|the|one who discharges|shall be unclean|and|every|the|article|which|sits|on|it|shall be unclean",
+      "direct": "1:Every|3:bed|4:on which|8:the|9:one who discharges|5:lies|10:shall be unclean|11:and|12:every|14:article|15:on which|+:he~English syntax|16:sits|19:shall be unclean|.",
+      "omit": {
+        "2": "English every replaces the Hebrew definiteness",
+        "6": "Preposition and resumptive pronoun represented by on which",
+        "7": "Preposition and resumptive pronoun represented by on which",
+        "13": "English every replaces the Hebrew definiteness",
+        "17": "Preposition and resumptive pronoun represented by on which",
+        "18": "Preposition and resumptive pronoun represented by on which"
+      }
+    },
+    "lxx": {
+      "transliteration": "pasa|koitē|eph|hē|ean|koimēthēi|ep|autēs|ho|gonorryēs|akathartos|estin|kai|pan|skeuos|eph|ho|ean|kathisēi|ep|auto|ho|gonorryēs|akatharton|estai",
+      "literal": "every|bed|on|which|~Conditional particle|may lie down|on|it|the|one with a seminal discharge|unclean|it is|and|every|article|on|which|~Conditional particle|may sit|on|it|the|one with a seminal discharge|unclean|it shall be",
+      "direct": "1:Every|2:bed|3,4:on which|9:the|10:one with a seminal discharge|6:may lie down|12:is|11:unclean|13:and|14:every|15:article|16,17:on which|22:the|23:one with a seminal discharge|19:may sit|25:shall be|24:unclean|.",
+      "omit": {
+        "5": "Conditional particle",
+        "7": "Resumptive phrase has no separate English equivalent",
+        "8": "Resumptive phrase has no separate English equivalent",
+        "18": "Conditional particle",
+        "20": "Resumptive phrase has no separate English equivalent",
+        "21": "Resumptive phrase has no separate English equivalent"
+      },
+      "morphology": [
+        [
+          "πᾶς",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "κοίτη",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὅς",
+          "REL.DAT.SG.F"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "κοιμάομαι",
+          "V.AOR.PASS.SUBJ.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "γονορρυής",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ἀκάθαρτος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "σκεῦος",
+          "N.NOM-ACC.SG.N"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.SG.N"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "καθίζω",
+          "V.AOR.ACT.SUBJ.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "γονορρυής",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ἀκάθαρτος",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ]
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "transliteration": "wə|ʾîš|ʾăšer|yiggaʿ|bə|miškāḇ|ô|yəḵabbēs|bəḡāḏāy|w|wə|rāḥaṣ|ba|mmayim|wə|ṭāmēʾ|ʿaḏ|hā|ʿereḇ",
+      "literal": "and|man|who|touches|on|bed|his|shall wash|garments|his|and|shall bathe|in the|water|and|shall be unclean|until|the|evening",
+      "direct": "1:And|+:a~English syntax|2:man|3:who|4:touches|7:his|6:bed|8:shall wash|10:his|9:garments|11:and|12:shall bathe|13:in the|14:water|15:and|16:shall be unclean|17:until|18:the|19:evening|.",
+      "omit": {
+        "5": "Hebrew touch takes a preposition that English does not use"
+      }
+    },
+    "lxx": {
+      "transliteration": "kai|anthrōpos|hos|an|hapsētai|tēs|koitēs|autou|plynei|ta|himatia|autou|kai|lousetai|hydati|kai|akathartos|estai|heōs|hesperas",
+      "literal": "and|person|who|~Modal particle|touches|the|bed|his|shall wash|the|clothes|his|and|shall bathe|with water|and|unclean|he shall be|until|evening",
+      "direct": "1:And|+:a~English syntax|2:person|3:who|5:touches|8:his|7:bed|9:shall wash|12:his|11:clothes|13:and|14:shall bathe|15:with water|,|16:and|18:he shall be|17:unclean|19:until|20:evening|.",
+      "omit": {
+        "4": "Modal particle",
+        "6": "Article absorbed by English possessive",
+        "10": "Article absorbed by English possessive"
+      },
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.NOM.SG.M"
+        ],
+        [
+          "ἄν",
+          "PARTICLE"
+        ],
+        [
+          "ἅπτω",
+          "V.AOR.MID.SUBJ.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "κοίτη",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "πλύνω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἱμάτιον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λούω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὕδωρ",
+          "N.DAT.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀκάθαρτος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἕως",
+          "CONJ"
+        ],
+        [
+          "ἑσπέρα",
+          "N.GEN.SG.F"
+        ]
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "transliteration": "wə|ha|yyōšēḇ|ʿal|ha|kəlî|ʾăšer|yēšēḇ|ʿālāy|w|ha|zāḇ|yəḵabbēs|bəḡāḏāy|w|wə|rāḥaṣ|ba|mmayim|wə|ṭāmēʾ|ʿaḏ|hā|ʿereḇ",
+      "literal": "and|the|one who sits|on|the|article|which|sits|on|it|the|one who discharges|shall wash|garments|his|and|shall bathe|in the|water|and|shall be unclean|until|the|evening",
+      "direct": "1:And|2:the|3:one who sits|4:on|5:the|6:article|7:on which|11:the|12:one who discharges|8:sits|13:shall wash|15:his|14:garments|16:and|17:shall bathe|18:in the|19:water|20:and|21:shall be unclean|22:until|23:the|24:evening|.",
+      "omit": {
+        "9": "Preposition and resumptive pronoun represented by on which",
+        "10": "Preposition and resumptive pronoun represented by on which"
+      }
+    },
+    "lxx": {
+      "transliteration": "kai|ho|kathēmenos|epi|tou|skeuous|eph|ho|ean|kathisē|ho|gonorryēs|plynei|ta|himatia|autou|kai|lousetai|hydati|kai|akathartos|estai|heōs|hesperas",
+      "literal": "and|the|one sitting|on|the|article|on|which|~Conditional particle|sits|the|one with a seminal discharge|shall wash|the|clothes|his|and|shall bathe|with water|and|unclean|he shall be|until|evening",
+      "direct": "1:And|2:the|3:one sitting|4:on|5:the|6:article|7,8:on which|11:the|12:one with a seminal discharge|10:sits|13:shall wash|16:his|15:clothes|17:and|18:shall bathe|19:with water|,|20:and|22:he shall be|21:unclean|23:until|24:evening|.",
+      "omit": {
+        "9": "Conditional particle",
+        "14": "Article absorbed by English possessive"
+      },
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "κάθημαι",
+          "V.PRES.MID.PTCP.NOM.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.N"
+        ],
+        [
+          "σκεῦος",
+          "N.GEN.SG.N"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.SG.N"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "καθίζω",
+          "V.AOR.ACT.SUBJ.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "γονορρυής",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "πλύνω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἱμάτιον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λούω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὕδωρ",
+          "N.DAT.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀκάθαρτος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἕως",
+          "CONJ"
+        ],
+        [
+          "ἑσπέρα",
+          "N.GEN.SG.F"
+        ]
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "transliteration": "wə|ha|nnōḡēaʿ|bi|ḇəśar|ha|zāḇ|yəḵabbēs|bəḡāḏāy|w|wə|rāḥaṣ|ba|mmayim|wə|ṭāmēʾ|ʿaḏ|hā|ʿereḇ",
+      "literal": "and|the|one who touches|on|flesh of|the|one who discharges|shall wash|garments|his|and|shall bathe|in the|water|and|shall be unclean|until|the|evening",
+      "direct": "1:And|2:the|3:one who touches|+:the~English syntax|5:flesh of|6:the|7:one who discharges|8:shall wash|10:his|9:garments|11:and|12:shall bathe|13:in the|14:water|15:and|16:shall be unclean|17:until|18:the|19:evening|.",
+      "omit": {
+        "4": "Hebrew touch takes a preposition that English does not use"
+      }
+    },
+    "lxx": {
+      "transliteration": "kai|ho|haptomenos|chrōtos|tou|gonorryous|plynei|ta|himatia|kai|lousetai|hydati|kai|akathartos|estai|heōs|hesperas",
+      "literal": "and|the|one touching|flesh|of the|one with a seminal discharge|shall wash|the|clothes|and|shall bathe|with water|and|unclean|he shall be|until|evening",
+      "direct": "1:And|2:the|3:one touching|+:the~English syntax|4:flesh|5:of the|6:one with a seminal discharge|7:shall wash|8:the|9:clothes|10:and|11:shall bathe|12:with water|,|13:and|15:he shall be|14:unclean|16:until|17:evening|.",
+      "omit": {},
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἅπτω",
+          "V.PRES.MID.PTCP.NOM.SG.M"
+        ],
+        [
+          "χρώς",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "γονορρυής",
+          "ADJ.GEN.SG.M"
+        ],
+        [
+          "πλύνω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἱμάτιον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λούω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὕδωρ",
+          "N.DAT.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀκάθαρτος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἕως",
+          "CONJ"
+        ],
+        [
+          "ἑσπέρα",
+          "N.GEN.SG.F"
+        ]
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "transliteration": "wə|ḵî|yārōq|ha|zāḇ|ba|ṭāhôr|wə|kibbes|bəḡāḏāy|w|wə|rāḥaṣ|ba|mmayim|wə|ṭāmēʾ|ʿaḏ|hā|ʿereḇ",
+      "literal": "and|when|spits|the|one who discharges|on the|clean person|and|shall wash|garments|his|and|shall bathe|in the|water|and|shall be unclean|until|the|evening",
+      "direct": "1:And|2:if|4:the|5:one who discharges|3:spits|6:on the|7:clean person|,|8:then|+:the clean person~English subject understood from the condition|9:shall wash|11:his|10:garments|12:and|13:shall bathe|14:in the|15:water|16:and|17:shall be unclean|18:until|19:the|20:evening|.",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "ean|de|prossielisēi|ho|gonorryēs|epi|ton|katharon|plynei|ta|himatia|kai|lousetai|hydati|kai|akathartos|estai|heōs|hesperas",
+      "literal": "if|but|spits|the|one with a seminal discharge|onto|the|clean person|shall wash|the|clothes|and|shall bathe|with water|and|unclean|he shall be|until|evening",
+      "direct": "2:But|1:if|4:the|5:one with a seminal discharge|3:spits|6:onto|7:the|8:clean person|,|+:that person~English subject understood from the Greek condition|9:shall wash|10:the|11:clothes|12:and|13:shall bathe|14:with water|,|15:and|17:he shall be|16:unclean|18:until|19:evening|.",
+      "omit": {},
+      "morphology": [
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "προσσιαλίζω",
+          "V.AOR.ACT.SUBJ.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "γονορρυής",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "καθαρός",
+          "ADJ.ACC.SG.M"
+        ],
+        [
+          "πλύνω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἱμάτιον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λούω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὕδωρ",
+          "N.DAT.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀκάθαρτος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἕως",
+          "CONJ"
+        ],
+        [
+          "ἑσπέρα",
+          "N.GEN.SG.F"
+        ]
+      ]
+    }
+  },
+  "9": {
+    "mt": {
+      "transliteration": "wə|ḵol|ha|merkāḇ|ʾăšer|yirkaḇ|ʿālāy|w|ha|zāḇ|yiṭmāʾ",
+      "literal": "and|every|the|riding seat|which|rides|on|it|the|one who discharges|shall be unclean",
+      "direct": "1:And|2:every|4:riding seat|5:on which|9:the|10:one who discharges|6:rides|11:shall be unclean|.",
+      "omit": {
+        "3": "English every replaces the Hebrew definiteness",
+        "7": "Preposition and resumptive pronoun represented by on which",
+        "8": "Preposition and resumptive pronoun represented by on which"
+      }
+    },
+    "lxx": {
+      "transliteration": "kai|pan|episagma|onou|eph|ho|an|epibēi|ep|auto|ho|gonorryēs|akatharton|histai|heōs|hesperas",
+      "literal": "and|every|saddle|of a donkey|on|which|~Modal particle|mounts|on|it|the|one with a seminal discharge|unclean|stands|until|evening",
+      "direct": "1:And|2:every|3:saddle|4:of a donkey|5,6:on which|11:the|12:one with a seminal discharge|8:mounts|14:remains|13:unclean|15:until|16:evening|.",
+      "omit": {
+        "7": "Modal particle",
+        "9": "Resumptive phrase has no separate English equivalent",
+        "10": "Resumptive phrase has no separate English equivalent"
+      },
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "ἐπίσαγμα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "ὄνος",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.SG.N"
+        ],
+        [
+          "ἄν",
+          "PARTICLE"
+        ],
+        [
+          "ἐπιβαίνω",
+          "V.AOR.ACT.SUBJ.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "γονορρυής",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ἀκάθαρτος",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "ἵστημι",
+          "FRAGMENT"
+        ],
+        [
+          "ἕως",
+          "CONJ"
+        ],
+        [
+          "ἑσπέρα",
+          "N.GEN.SG.F"
+        ]
+      ],
+      "notes": [
+        "Greek adds donkey and until evening, with the irregular pinned form ἱστᾶι rendered contextually."
+      ]
+    }
+  },
+  "10": {
+    "mt": {
+      "transliteration": "wə|ḵol|ha|nnōḡēaʿ|bə|ḵol|ʾăšer|yihye|taḥtāy|w|yiṭmāʾ|ʿaḏ|hā|ʿereḇ|wə|ha|nôśēʾ|ʾôṯā|m|yəḵabbēs|bəḡāḏāy|w|wə|rāḥaṣ|ba|mmayim|wə|ṭāmēʾ|ʿaḏ|hā|ʿereḇ",
+      "literal": "and|everyone|the|one who touches|on|anything|which|is|under|him|shall be unclean|until|the|evening|and|the|one who carries|~Direct-object marker|them|shall wash|garments|his|and|shall bathe|in the|water|and|shall be unclean|until|the|evening",
+      "direct": "1:And|2:everyone|4:touching|6:anything|7:which|8:is|9:under|10:him|11:shall be unclean|12:until|13:the|14:evening|.|15:And|16:the|17:one who carries|19:them|20:shall wash|22:his|21:garments|23:and|24:shall bathe|25:in the|26:water|27:and|28:shall be unclean|29:until|30:the|31:evening|.",
+      "omit": {
+        "3": "Article introducing a participle is not separately expressed after everyone",
+        "5": "Hebrew touch takes a preposition that English does not use",
+        "18": "Direct-object marker"
+      }
+    },
+    "lxx": {
+      "transliteration": "kai|pas|ho|haptomenos|hosa|ean|ē|hypokatō|autou|akathartos|estai|heōs|hesperas|kai|ho|airōn|auta|plynei|ta|himatia|autou|ka|lousetai|hydati|kai|akathartos|estai|heōs|hesperas",
+      "literal": "and|everyone|the|one touching|whatever|~Conditional particle|is|under|him|unclean|he shall be|until|evening|and|the|one carrying|them|shall wash|the|clothes|his|and|shall bathe|with water|and|unclean|he shall be|until|evening",
+      "direct": "1:And|2:everyone|4:touching|5:whatever|7:is|8:under|9:him|11:shall be|10:unclean|12:until|13:evening|.|14:And|15:the|16:one carrying|17:them|18:shall wash|21:his|20:clothes|22:and|23:shall bathe|24:with water|,|25:and|27:he shall be|26:unclean|28:until|29:evening|.",
+      "omit": {
+        "3": "Article introducing the participle not separately expressed after everyone",
+        "6": "Conditional particle",
+        "19": "Article absorbed by English possessive"
+      },
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἅπτω",
+          "V.PRES.MID.PTCP.NOM.SG.M"
+        ],
+        [
+          "ὅσος",
+          "PRON.ACC.PL.N"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.SBJV.3SG"
+        ],
+        [
+          "ὑποκάτω",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἀκάθαρτος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἕως",
+          "CONJ"
+        ],
+        [
+          "ἑσπέρα",
+          "N.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "αἴρω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.N"
+        ],
+        [
+          "πλύνω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἱμάτιον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "FRAGMENT"
+        ],
+        [
+          "λούω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὕδωρ",
+          "N.DAT.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀκάθαρτος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἕως",
+          "CONJ"
+        ],
+        [
+          "ἑσπέρα",
+          "N.GEN.SG.F"
+        ]
+      ]
+    }
+  },
+  "11": {
+    "mt": {
+      "transliteration": "wə|ḵol|ʾăšer|yiggaʿ|b|ô|ha|zāḇ|wə|yāḏāy|w|lōʾ|šāṭap̄|ba|mmāyim|wə|kibbes|bəḡāḏāy|w|wə|rāḥaṣ|ba|mmayim|wə|ṭāmēʾ|ʿaḏ|hā|ʿereḇ",
+      "literal": "and|anyone|whom|touches|on|him|the|one who discharges|and|hands|his|not|has rinsed|in the|water|and|shall wash|garments|his|and|shall bathe|in the|water|and|shall be unclean|until|the|evening",
+      "direct": "1:And|2:anyone|3:whom|7:the|8:one who discharges|4:touches|9:when|11:his|10:hands|12,13:have not been rinsed|14:in the|15:water|,|16:then|17:shall wash|19:his|18:garments|20:and|21:shall bathe|22:in the|23:water|24:and|25:shall be unclean|26:until|27:the|28:evening|.",
+      "omit": {
+        "5": "Hebrew resumptive pronoun and its preposition are represented by whom",
+        "6": "Hebrew resumptive pronoun and its preposition are represented by whom"
+      }
+    },
+    "lxx": {
+      "transliteration": "kai|hosōn|ean|hapsētai|ho|gonorryēs|kai|tas|cheiras|ou|neniptai|plynei|ta|himatia|ka|lousetai|to|sōma|hydati|kai|akathartos|estai|heōs|hesperas",
+      "literal": "and|whomever|~Conditional particle|touches|the|one with a seminal discharge|and|the|hands|not|has washed|shall wash|the|clothes|and|shall bathe|the|body|with water|and|unclean|he shall be|until|evening",
+      "direct": "1:And|2:whoever|5:the|6:one with a seminal discharge|4:touches|7:when|8:the|9:hands|+:have~English syntax|10:not|11:been rinsed|,|12:shall wash|13:the|14:clothes|15:and|16:shall bathe|17:the|18:body|19:with water|,|20:and|22:he shall be|21:unclean|23:until|24:evening|.",
+      "omit": {
+        "3": "Conditional particle"
+      },
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὅσος",
+          "REL.GEN.PL.M"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "ἅπτω",
+          "V.AOR.MID.SUBJ.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "γονορρυής",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "χείρ",
+          "N.ACC.PL.F"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "νίπτω",
+          "V.PERF.MID-PASS.IND.3SG"
+        ],
+        [
+          "πλύνω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἱμάτιον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "καί",
+          "FRAGMENT"
+        ],
+        [
+          "λούω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "σῶμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὕδωρ",
+          "N.DAT.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀκάθαρτος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἕως",
+          "CONJ"
+        ],
+        [
+          "ἑσπέρα",
+          "N.GEN.SG.F"
+        ]
+      ]
+    }
+  },
+  "12": {
+    "mt": {
+      "transliteration": "û|ḵəlî|ḥereś|ʾăšer|yiggaʿ|b|ô|ha|zāḇ|yiššāḇēr|wə|ḵol|kəlî|ʿēṣ|yiššāṭēp̄|ba|mmāyim",
+      "literal": "and|vessel of|earthenware|which|touches|on|it|the|one who discharges|shall be broken|and|every|vessel of|wood|shall be rinsed|in the|water",
+      "direct": "1:And|+:an~English syntax|3:earthenware|2:vessel|4:which|8:the|9:one who discharges|5:touches|10:shall be broken|11:and|12:every|14:wooden|13:vessel|15:shall be rinsed|16:in the|17:water|.",
+      "omit": {
+        "6": "Hebrew resumptive pronoun and its preposition are represented by the relative clause",
+        "7": "Hebrew resumptive pronoun and its preposition are represented by the relative clause"
+      }
+    },
+    "lxx": {
+      "transliteration": "kai|skeuos|ostrakinon|hou|an|hapsētai|ho|gonorryēs|syntribēsetai|ka|skeuos|xylinon|niphēsetai|hydati|kai|katharon|histai",
+      "literal": "and|vessel|earthenware|which|~Modal particle|touches|the|one with a seminal discharge|shall be broken|and|vessel|wooden|shall be rinsed|with water|and|clean|stands",
+      "direct": "1:And|+:an~English syntax|3:earthenware|2:vessel|4:which|7:the|8:one with a seminal discharge|6:touches|9:shall be broken|,|10:and|+:a~English syntax|12:wooden|11:vessel|13:shall be rinsed|14:with water|15:and|17:shall remain|16:clean|.",
+      "omit": {
+        "5": "Modal particle"
+      },
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "σκεῦος",
+          "N.NOM-ACC.SG.N"
+        ],
+        [
+          "ὀστράκινος",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἄν",
+          "PARTICLE"
+        ],
+        [
+          "ἅπτω",
+          "V.AOR.MID.SUBJ.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "γονορρυής",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "συντρίβω",
+          "V.FUT.PASS.IND.3SG"
+        ],
+        [
+          "καί",
+          "FRAGMENT"
+        ],
+        [
+          "σκεῦος",
+          "N.NOM-ACC.SG.N"
+        ],
+        [
+          "ξύλινος",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "νίπτω",
+          "V.FUT.PASS.IND.3SG"
+        ],
+        [
+          "ὕδωρ",
+          "N.DAT.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καθαρός",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "ἵστημι",
+          "FRAGMENT"
+        ]
+      ],
+      "notes": [
+        "Greek adds the result that the wooden vessel is clean after rinsing."
+      ]
+    }
+  },
+  "13": {
+    "mt": {
+      "transliteration": "wə|ḵî|yiṭhar|ha|zāḇ|mi|zôḇ|ô|wə|sāp̄ar|l|ô|šiḇʿaṯ|yāmîm|lə|ṭohŏrāṯ|ô|wə|kibbes|bəḡāḏāy|w|wə|rāḥaṣ|bəśār|ô|bə|mayim|ḥayyîm|wə|ṭāhēr",
+      "literal": "and|when|is clean|the|one who discharges|from|discharge|his|and|he shall count|for|himself|seven|days|for|cleansing|his|and|he shall wash|garments|his|and|he shall bathe|flesh|his|in|water|living|and|he shall be clean",
+      "direct": "1:And|2:when|4:the|5:one who discharges|3:is clean|6:from|8:his|7:discharge|,|9:then|10:he shall count|11:for|12:himself|13:seven|14:days|15:for|17:his|16:cleansing|.|18:And|19:he shall wash|21:his|20:garments|22:and|23:he shall bathe|25:his|24:flesh|26:in|28:running|27:water|,|29:and|30:he shall be clean|.",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "ean|de|katharisthēi|ho|gonorryēs|ek|tēs|rhyseōs|autou|kai|exarithmēsetai|autōi|hepta|hēmeras|eis|ton|katharismon|kai|plynei|ta|himatia|autou|kai|lousetai|to|sōma|hydati|kai|katharos|estai",
+      "literal": "if|but|is cleansed|the|one with a seminal discharge|from|the|discharge|his|and|he shall count out|for himself|seven|days|for|the|cleansing|and|he shall wash|the|clothes|his|and|he shall bathe|the|body|with water|and|clean|he shall be",
+      "direct": "2:But|1:if|4:the|5:one with a seminal discharge|3:is cleansed|6:from|9:his|8:discharge|,|10:then|11:he shall count out|12:for himself|13:seven|14:days|15:for|16:the|17:cleansing|.|18:And|19:he shall wash|22:his|21:clothes|23:and|24:he shall bathe|25:the|26:body|27:with water|,|28:and|30:he shall be|29:clean|.",
+      "omit": {
+        "7": "Article absorbed by English possessive",
+        "20": "Article absorbed by English possessive"
+      },
+      "morphology": [
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "καθαρίζω",
+          "V.AOR.PASS.SUBJ.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "γονορρυής",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ῥύσις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐξαριθμέω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.N"
+        ],
+        [
+          "ἑπτά",
+          "NUM"
+        ],
+        [
+          "ἡμέρα",
+          "N.ACC.PL.F"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "καθαρισμός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πλύνω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἱμάτιον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λούω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "σῶμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὕδωρ",
+          "N.DAT.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καθαρός",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ]
+      ],
+      "notes": [
+        "Greek has water without the MT qualification living or running."
+      ]
+    }
+  },
+  "14": {
+    "mt": {
+      "transliteration": "û|ḇa|yyôm|ha|šəmînî|yiqqaḥ|l|ô|šətê|ṯōrîm|ʾô|šənê|bənê|yônāh|û|ḇāʾ|li|p̄ənê|YHWH|ʾel|peṯaḥ|ʾōhel|môʿēḏ|û|nəṯānā|m|ʾel|ha|kōhēn",
+      "literal": "and|on the|day|the|eighth|he shall take|for|himself|two|turtledoves|or|two|young of|pigeon|and|he shall come|to|face of|Yahweh|to|entrance of|tent of|meeting|and|he shall give|them|to|the|priest",
+      "direct": "1:And|2:on the|5:eighth|3:day|6:he shall take|7:for|8:himself|9:two|10:turtledoves|11:or|12:two|13:young|14:pigeons|15:and|16:he shall come|17,18:before|19:Yahweh|20:to|+:the~English syntax|21:entrance of|+:the~English syntax|22:tent of|23:meeting|.|24:And|25:he shall give|26:them|27:to|28:the|29:priest|.",
+      "omit": {
+        "4": "Attributive article not repeated in English"
+      }
+    },
+    "lxx": {
+      "transliteration": "kai|tēi|hēmerai|tēi|ogdoē|lēmpsetai|heautōi|dyo|trygonas|ē|dyo|nossous|peristerōn|ka|oisei|auta|enanti|kyriou|epi|tas|thyras|tēs|skēnēs|tou|martyriou|kai|dōsei|auta|tōi|hierei",
+      "literal": "and|on the|day|the|eighth|he shall take|for himself|two|turtledoves|or|two|young|of pigeons|and|he shall bring|them|before|the Lord|to|the|doors|of the|tent|of the|testimony|and|he shall give|them|to the|priest",
+      "direct": "1:And|2:on the|5:eighth|3:day|6:he shall take|7:for himself|8:two|9:turtledoves|10:or|11:two|12:young|13:pigeons|14:and|15:he shall bring|16:them|17:before|18:the Lord|19:to|20:the|21:doors|22:of the|23:tent|24:of|25:testimony|.|26:And|27:he shall give|28:them|29:to the|30:priest|.",
+      "omit": {
+        "4": "Attributive article not repeated in English"
+      },
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ὄγδοος",
+          "ADJ.DAT.SG.F"
+        ],
+        [
+          "λαμβάνω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἑαυτοῦ",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "δύο",
+          "NUM"
+        ],
+        [
+          "τρυγών",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ἤ",
+          "CONJ"
+        ],
+        [
+          "δύο",
+          "NUM"
+        ],
+        [
+          "νοσσός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "περιστερά",
+          "N.GEN.PL.F"
+        ],
+        [
+          "καί",
+          "FRAGMENT"
+        ],
+        [
+          "φέρω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.N"
+        ],
+        [
+          "ἔναντι",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "θύρα",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "σκηνή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.N"
+        ],
+        [
+          "μαρτύριον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δίδωμι",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.DAT.SG.M"
+        ]
+      ]
+    }
+  },
+  "15": {
+    "mt": {
+      "transliteration": "wə|ʿāśā|ʾōṯā|m|ha|kōhēn|ʾeḥāḏ|ḥaṭṭāʾṯ|wə|hā|ʾeḥāḏ|ʿōlāh|wə|kipper|ʿālāy|w|ha|kōhēn|li|p̄ənê|YHWH|mi|zôḇ|ô",
+      "literal": "and|shall offer|~Direct-object marker|them|the|priest|one|sin offering|and|the|one|burnt offering|and|shall make atonement|for|him|the|priest|to|face of|Yahweh|from|discharge|his",
+      "direct": "1:And|5:the|6:priest|2:shall offer|4:them|,|7:one|+:as a~English syntax|8:sin offering|9:and|10:the|11:one|+:as a~English syntax|12:burnt offering|.|13:And|17:the|18:priest|14:shall make atonement|15:for|16:him|19,20:before|21:Yahweh|22:from|24:his|23:discharge|.",
+      "omit": {
+        "3": "Direct-object marker"
+      }
+    },
+    "lxx": {
+      "transliteration": "kai|poiēsei|auta|ho|hiereus|mian|peri|hamartias|ka|mian|eis|holokautōma|kai|exilasetai|peri|autou|ho|hiereus|enanti|Kyriou|apo|tēs|rhyseōs|autou",
+      "literal": "and|shall offer|them|the|priest|one|for|sin|and|one|for|whole burnt offering|and|shall make atonement|for|him|the|priest|before|the Lord|from|the|discharge|his",
+      "direct": "1:And|4:the|5:priest|2:shall offer|3:them|,|6:one|7:for|8:sin|9:and|10:one|11:for|+:a~English syntax|12:whole burnt offering|.|13:And|17:the|18:priest|14:shall make atonement|15:for|16:him|19:before|20:the Lord|21:from|24:his|23:discharge|.",
+      "omit": {
+        "22": "Article absorbed by English possessive"
+      },
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ποιέω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "εἷς",
+          "NUM.ACC.SG.F"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "ἁμαρτία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "FRAGMENT"
+        ],
+        [
+          "εἷς",
+          "NUM.ACC.SG.F"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁλοκαύτωμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐξιλάσκομαι",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἔναντι",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ῥύσις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ]
+    }
+  },
+  "16": {
+    "mt": {
+      "transliteration": "wə|ʾîš|kî|ṯēṣēʾ|mimme|nnû|šiḵḇaṯ|zāraʿ|wə|rāḥaṣ|ba|mmayim|ʾeṯ|kol|bəśār|ô|wə|ṭāmēʾ|ʿaḏ|hā|ʿereḇ",
+      "literal": "and|man|when|goes out|from|him|emission of|seed|and|he shall bathe|in the|water|~Direct-object marker|all|flesh|his|and|shall be unclean|until|the|evening",
+      "direct": "1:And|3:if|+:an~English indefinite article|7:emission of|8:seed|4:goes out|5:from|+:a~English syntax|2:man|,|9:then|10:he shall bathe|14:all|16,6:his|15:flesh|11:in the|12:water|,|17:and|18:shall be unclean|19:until|20:the|21:evening|.",
+      "omit": {
+        "13": "Direct-object marker"
+      }
+    },
+    "lxx": {
+      "transliteration": "Kai|anthrōpos|hōi|ean|exelthēi|ex|autou|koitē|spermatos|kai|lousetai|hydati|pan|to|sōma|autou|kai|akathartos|estai|heōs|hesperas",
+      "literal": "and|person|from whom|~Conditional particle|goes out|from|him|emission of|seed|and|he shall bathe|with water|all|the|body|his|and|unclean|he shall be|until|evening",
+      "direct": "1:And|4:if|+:an~English indefinite article|8:emission of|9:seed|5:goes out|3:from|+:a~English indefinite article|2:person|,|10:then|11:he shall bathe|13:all|16:his|15:body|12:with water|,|17:and|19:he shall be|18:unclean|20:until|21:evening|.",
+      "omit": {
+        "6": "Resumptive from him represented in English by from whom",
+        "7": "Resumptive from him represented in English by from whom",
+        "14": "Article absorbed by English possessive"
+      },
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.DAT.SG.M"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "ἐξέρχομαι",
+          "V.AOR.ACT.SUBJ.3SG"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "κοίτη",
+          "N.DAT.SG.F"
+        ],
+        [
+          "σπέρμα",
+          "N.GEN.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λούω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὕδωρ",
+          "N.DAT.SG.N"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "σῶμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀκάθαρτος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἕως",
+          "CONJ"
+        ],
+        [
+          "ἑσπέρα",
+          "N.GEN.SG.F"
+        ]
+      ]
+    }
+  },
+  "17": {
+    "mt": {
+      "transliteration": "wə|ḵol|bbeḡeḏ|wə|ḵol|ʿôr|ʾăšer|yihye|ʿālāy|w|šiḵḇaṯ|zāraʿ|wə|kubbas|ba|mmayim|wə|ṭāmēʾ|ʿaḏ|hā|ʿereḇ",
+      "literal": "and|every|garment|and|every|piece of leather|which|has|on|it|emission of|seed|and|shall be washed|in the|water|and|shall be unclean|until|the|evening",
+      "direct": "1:And|2:every|3:garment|4:and|5:every|6:piece of leather|7:on which|8:there is|+:an~English syntax|11:emission of|12:seed|13:then|14:shall be washed|15:in the|16:water|,|17:and|18:shall be unclean|19:until|20:the|21:evening|.",
+      "omit": {
+        "9": "Resumptive preposition and pronoun represented by on which",
+        "10": "Resumptive preposition and pronoun represented by on which"
+      }
+    },
+    "lxx": {
+      "transliteration": "kai|pan|himation|ka|pan|derma|eph|ho|ean|ēi|ep|auto|koitē|spermatos|kai|plythēsetai|hydati|ka|akatharton|estai|heōs|hesperas",
+      "literal": "and|every|garment|and|every|piece of leather|on|which|~Conditional particle|is|on|it|emission of|seed|and|shall be washed|with water|and|unclean|it shall be|until|evening",
+      "direct": "1:And|2:every|3:garment|4:and|5:every|6:piece of leather|7,8:on which|10:there is|+:an~English syntax|13:emission of|14:seed|15:then|16:shall be washed|17:with water|,|18:and|20:it shall be|19:unclean|21:until|22:evening|.",
+      "omit": {
+        "9": "Conditional particle",
+        "11": "Resumptive on it represented by on which",
+        "12": "Resumptive on it represented by on which"
+      },
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "ἱμάτιον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "FRAGMENT"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "δέρμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὅς",
+          "REL.NOM.SG.N"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.SUBJ.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.N"
+        ],
+        [
+          "κοίτη",
+          "N.DAT.SG.F"
+        ],
+        [
+          "σπέρμα",
+          "N.GEN.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πλύνω",
+          "V.FUT.PASS.IND.3SG"
+        ],
+        [
+          "ὕδωρ",
+          "N.DAT.SG.N"
+        ],
+        [
+          "καί",
+          "FRAGMENT"
+        ],
+        [
+          "ἀκάθαρτος",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἕως",
+          "CONJ"
+        ],
+        [
+          "ἑσπέρα",
+          "N.GEN.SG.F"
+        ]
+      ]
+    }
+  }
+}

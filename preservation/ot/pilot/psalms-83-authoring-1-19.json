@@ -1,0 +1,1308 @@
+{
+  "1": {
+    "mt": {
+      "literal": "a song|a psalm|of|Asaph",
+      "direct": "1:A song|.|2:A psalm|3:of|4:Asaph|.",
+      "omit": {},
+      "transliteration": "šîr|mizmôr|lə|ʾāsāp"
+    },
+    "lxx": {
+      "literal": "a song|of a psalm|for|Asaph",
+      "direct": "1:A song|2:of a psalm|3:for|4:Asaph|.",
+      "omit": {},
+      "transliteration": "Ōdē|psalmou|tōi|Asaph",
+      "morphology": [
+        [
+          "ᾠδή",
+          "N-NSF"
+        ],
+        [
+          "ψαλμός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἀσὰφ",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "source_ref": [
+        82,
+        1,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "God|not|silence|to|you|not|be silent|and|not|be still|God",
+      "direct": "1:God|,|+:let there be~Supplied for English syntax|2:no|3:silence|4:from|5:you|.|+:Do~Supplied for English syntax|6:not|7:be silent|8,9:or|10:still|,|11:God|.",
+      "omit": {},
+      "transliteration": "ʾĕlōhîm|ʾal|dŏmî|lā|ḵ|ʾal|teḥĕraš|wə|ʾal|tišqōṭ|ʾēl",
+      "notes": [
+        "The Hebrew starts with a threefold plea for God not to stay silent or still. Swete opens with “Who will be like you?” and then asks God not to be silent or quiet."
+      ]
+    },
+    "lxx": {
+      "literal": "the|God|who|will be like|you|not|be silent|nor|be quiet|the|God",
+      "direct": "1,2:God|,|3:who|4:will be like|5:you|?|+:Do~Supplied for English syntax|6:not|7:be silent|8:or|9:be quiet|,|10,11:God|.",
+      "omit": {},
+      "transliteration": "Ho|theos|tis|homoiōthēsetai|soi|mē|sigēsēis|mēde|katapraunēis|ho|theos",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "τις",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "ὁμοιόω",
+          "V-FPI-3S"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "σιγάω",
+          "V-AAS-2S"
+        ],
+        [
+          "μηδέ",
+          "CONJ"
+        ],
+        [
+          "καταπραΰνω",
+          "V-AAS-2S"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ]
+      ],
+      "notes": [
+        "The Hebrew starts with a threefold plea for God not to stay silent or still. Swete opens with “Who will be like you?” and then asks God not to be silent or quiet."
+      ],
+      "source_ref": [
+        82,
+        2,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "for|look|enemies of|your|are in tumult|∅|and|haters of|your|have lifted|head",
+      "direct": "1:For|2:look|,|4:your|3:enemies|5:are in tumult|,|7:and|9:your|8:haters|10:have lifted|+:their~Supplied for English syntax|11:heads|.",
+      "omit": {
+        "6": "Extended ending without a separate English word."
+      },
+      "transliteration": "kî|hinnēh|ʾôyəḇe|ḵā|yehĕmāyû|n|û|məśanʾê|ḵā|nāśəʾû|rōʾš"
+    },
+    "lxx": {
+      "literal": "for|look|the|enemies|your|made a noise|and|the ones|hating|you|lifted|a head",
+      "direct": "1:For|2:look|,|3,5:your|4:enemies|6:made a noise|,|7:and|8:those|9:who hate|10:you|11:lifted|+:their~Supplied for English syntax|12:heads|.",
+      "omit": {},
+      "transliteration": "hoti|idou|hoi|echthroi|sou|ēchēsan|kai|hoi|misountes|se|ēran|kephalēn",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἰδού",
+          "FRAGMENT"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἐχθρός",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἠχέω",
+          "V-AAI-3P"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "μισέω",
+          "V.PRES.ACT.PTCP.NOM.PL.M"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "αἴρω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "κεφαλή",
+          "N.ACC.SG.F"
+        ]
+      ],
+      "source_ref": [
+        82,
+        3,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "against|people of|your|they craft|secret counsel|and|they consult|against|hidden ones of|your",
+      "direct": "1:Against|3:your|2:people|4:they craft|5:secret counsel|,|6:and|7:they consult|8:against|10:your|9:hidden ones|.",
+      "omit": {},
+      "transliteration": "ʿal|ʿamm|ḵā|yaʿărîmû|sôḏ|wə|yiṯyāʿăṣû|ʿal|ṣəp̄ûne|ḵā"
+    },
+    "lxx": {
+      "literal": "against|the|people|your|they schemed deceitfully|a plan|and|they took counsel|against|the|holy ones|your",
+      "direct": "1:Against|2,4:your|3:people|5:they deceitfully devised|6:a plan|,|7:and|8:they took counsel|9:against|10,12:your|11:holy ones|.",
+      "omit": {},
+      "transliteration": "epi|ton|laon|sou|katepanourgeusanto|gnōmēn|kai|ebouleusanto|kata|tōn|hagiōn|sou",
+      "morphology": [
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "λαός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καταπανουργεύομαι",
+          "V-AMI-3P"
+        ],
+        [
+          "γνώμη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "βουλεύομαι",
+          "V.AOR.MID.IND.3PL"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἅγιος",
+          "ADJ.GEN.PL.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "source_ref": [
+        82,
+        4,
+        null
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "they said|come|and|let us cut off|them|from|a nation|and|not|may it be remembered|name of|Israel|again",
+      "direct": "1:They said|,|“|2:Come|3:and|4:let us cut|5:them|4:off|6:as|7:a nation|,|8:and|+:let~Supplied for English syntax|+:the~Supplied for English syntax|11:name of|12:Israel|10:be|9:no|13:longer|10:remembered|.|”",
+      "omit": {},
+      "transliteration": "ʾāmərû|ləḵû|wə|naḵḥîḏē|m|mi|ggôy|wə|lōʾ|yizzāḵēr|šēm|yiśrāʾēl|ʿôḏ"
+    },
+    "lxx": {
+      "literal": "they said|come|and|let us exterminate|them|from|a nation|and|not|not|will be remembered|the|name|of Israel|again",
+      "direct": "1:They said|,|“|2:Come|3:and|4:let us exterminate|5:them|6:as|7:a nation|,|8:and|12:the|13:name|14:of Israel|11:will|9,10:no|15:longer|11:be remembered|.|”",
+      "omit": {},
+      "transliteration": "eipan|Deute|kai|exolethreusōmen|autous|ex|ethnous|kai|ou|mē|mnēsthēi|to|onoma|Israēl|eti",
+      "morphology": [
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "δεῦτε",
+          "INTERJ"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐξολεθρεύω",
+          "V-AAS-1P"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ἔθνος",
+          "N.GEN.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "μιμνῄσκομαι",
+          "V-APS-3S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ἔτι",
+          "ADV"
+        ]
+      ],
+      "source_ref": [
+        82,
+        5,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "for|they consulted|heart|together|against|you|covenant|they cut",
+      "direct": "1:For|2:they consulted|4:together|+:with one~Supplied for English syntax|3:heart|;|8:they made|+:a~Supplied for English syntax|7:covenant|5:against|6:you|:",
+      "omit": {},
+      "transliteration": "kî|nôʿăṣû|lēḇ|yaḥdāw|ʿālê|ḵā|bərîṯ|yiḵrōṯû"
+    },
+    "lxx": {
+      "literal": "for|they consulted|in|agreement|upon|the|same|against|you|a covenant|they made",
+      "direct": "1:For|2:they consulted|3:in|4:agreement|5,6,7:together|;|11:they made|10:a covenant|8:against|9:you|:",
+      "omit": {},
+      "transliteration": "hoti|ebouleusanto|en|homonoiai|epi|to|auto|kata|sou|diathēkēn|diethento",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "βουλεύομαι",
+          "V.AOR.MID.IND.3PL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁμόνοια",
+          "N-DSF"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.N"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "διαθήκη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "διατίθημι",
+          "V.AOR.MID.IND.3PL"
+        ]
+      ],
+      "source_ref": [
+        82,
+        6,
+        null
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "tents of|Edom|and|Ishmaelites|Moab|and|Hagrites",
+      "direct": "+:the~Supplied for English syntax|1:tents of|2:Edom|3:and|+:the~Supplied for English syntax|4:Ishmaelites|,|5:Moab|6:and|+:the~Supplied for English syntax|7:Hagrites|,",
+      "omit": {},
+      "transliteration": "ʾoholê|ʾĕḏôm|wə|yišməʿēʾlîm|môʾāḇ|wə|haḡrîm"
+    },
+    "lxx": {
+      "literal": "the|tents|of the|Edomites|and|the|Ishmaelites|Moab|and|the|Hagrites",
+      "direct": "1:the|2:tents|3:of the|4:Edomites|5:and|6:the|7:Ishmaelites|,|8:Moab|9:and|10:the|11:Hagrites|,",
+      "omit": {},
+      "transliteration": "ta|skēnōmata|tōn|Idoumaiōn|kai|hoi|Ismaēleitai|Mōab|kai|hoi|Angarēnoi",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "σκήνωμα",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "Ἰδουμαῖος",
+          "N.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "Ἰσμαηλίτης",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Μωὰβ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "Ἀγγαρηνός",
+          "N-NPM"
+        ]
+      ],
+      "source_ref": [
+        82,
+        7,
+        null
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "Gebal|and|Ammon|and|Amalek|Philistia|with|inhabitants of|Tyre",
+      "direct": "1:Gebal|2:and|3:Ammon|4:and|5:Amalek|,|6:Philistia|7:with|+:the~Supplied for English syntax|8:inhabitants of|9:Tyre|.",
+      "omit": {},
+      "transliteration": "gəḇāl|wə|ʿammôn|wa|ʿămālēq|pəlešeṯ|ʿim|yōšəḇê|ṣôr"
+    },
+    "lxx": {
+      "literal": "Naibal|and|Ammon|and|Amalek|and|foreigners|with|the ones|inhabiting|Tyre",
+      "direct": "1:Naibal|2:and|3:Ammon|4:and|5:Amalek|,|6:and|7:foreigners|8:with|9:those|10:inhabiting|11:Tyre|.",
+      "omit": {},
+      "transliteration": "Naibal|kai|Ammōn|kai|Amalēk|kai|allophyloi|meta|tōn|katoikountōn|Tyron",
+      "morphology": [
+        [
+          "Ναιβάλ",
+          "N-PRI"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἀμμών",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἀμαλὴκ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀλλόφυλος",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "μετά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "κατοικέω",
+          "V.PRES.ACT.PTCP.GEN.PL.M"
+        ],
+        [
+          "βούτυρον",
+          "FRAGMENT"
+        ]
+      ],
+      "notes": [
+        "Swete names Naibal where Hebrew has Gebal, and has “foreigners” for the Hebrew place name Philistia."
+      ],
+      "source_ref": [
+        82,
+        8,
+        null
+      ]
+    }
+  },
+  "9": {
+    "mt": {
+      "literal": "also|Assyria|joined|with|them|they became|an arm|for|sons of|Lot|Selah",
+      "direct": "1:Also|2:Assyria|3:joined|4:with|5:them|;|6:they became|7:an arm|8:for|+:the~Supplied for English syntax|9:sons of|10:Lot|.|11:Selah|.",
+      "omit": {},
+      "transliteration": "gam|ʾaššûr|nilwâ|ʿimmā|m|hāyû|zərôaʿ|li|ḇənê|lôṭ|selā"
+    },
+    "lxx": {
+      "literal": "and|indeed|also|Assyria|joined|with|them|they became|for|support|to the|sons|of Lot|interlude",
+      "direct": "1,2,3:For even|4:Assyria|5:joined|6:with|7:them|;|8:they came|9:as|10:support|11:for the|12:sons|13:of Lot|.|14:Interlude|.",
+      "omit": {},
+      "transliteration": "kai|gar|kai|Assour|synparegeneto|metʼ|autōn|egenēthēsan|eis|antilēmpsin|tois|hyiois|Lōt|diapsalma",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γάρ",
+          "CONJ"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἀσσούρ",
+          "PROPN"
+        ],
+        [
+          "συμπαραγίνομαι",
+          "V-AMI-3S"
+        ],
+        [
+          "μετά",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.PASS.IND.3PL"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἀντίλημψις",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "υἱός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "Λὼτ",
+          "PROPN"
+        ],
+        [
+          "διάψαλμα",
+          "N.NOM.SG.N"
+        ]
+      ],
+      "source_ref": [
+        82,
+        9,
+        null
+      ]
+    }
+  },
+  "10": {
+    "mt": {
+      "literal": "do|to|them|as|Midian|as|Sisera|as|Jabin|at|torrent of|Kishon",
+      "direct": "1:Do|2:to|3:them|4:as|+:to~Supplied for English syntax|5:Midian|,|6:as|+:to~Supplied for English syntax|7:Sisera|,|8:as|+:to~Supplied for English syntax|9:Jabin|10:at|+:the~Supplied for English syntax|11:torrent of|12:Kishon|,",
+      "omit": {},
+      "transliteration": "ʿăśēh|lā|hem|kə|miḏyān|kə|sîsərāʾ|ḵə|yāḇîn|bə|naḥal|qîšôn"
+    },
+    "lxx": {
+      "literal": "do|to them|as|to the|Midian|and|to the|Sisera|as|the|Jabin|at|the|torrent|of Kishon",
+      "direct": "1:Do|2:to them|3:as|4:to|5:Midian|6:and|7:to|8:Sisera|,|9:as|10,11:Jabin|12:at|13:the|14:torrent|15:of Kishon|,",
+      "omit": {},
+      "transliteration": "poiēson|autois|hōs|tēi|Madiam|kai|tōi|Seisara|hōs|ho|Iabein|en|tōi|cheimarrōi|Keisōn",
+      "morphology": [
+        [
+          "ποιέω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "Μαδιὰμ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Σεισαρά",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Ἰαβείν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "χείμαρρος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "Κεισών",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "source_ref": [
+        82,
+        10,
+        null
+      ]
+    }
+  },
+  "11": {
+    "mt": {
+      "literal": "they were destroyed|at|En|Dor|they became|dung|for the|ground",
+      "direct": "1:they were destroyed|2:at|3,4:En-dor|;|5:they became|6:dung|7:for the|8:ground|.",
+      "omit": {},
+      "transliteration": "nišməḏû|ḇə|ʿên|dōʾr|hāyû|dōmen|lā|ʾăḏāmā"
+    },
+    "lxx": {
+      "literal": "they were destroyed|at|En-dor|they became|like|dung|for the|ground",
+      "direct": "1:they were destroyed|2:at|3:En-dor|;|4:they became|5:like|6:dung|7:for the|8:ground|.",
+      "omit": {},
+      "transliteration": "exolethreuthēsan|en|Aendōr|egenēthēsan|hōs|kopros|tēi|gēi",
+      "morphology": [
+        [
+          "ἐξολεθρεύω",
+          "V-API-3P"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "Ἀενδώρ",
+          "N-PRI"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.PASS.IND.3PL"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "κόπρος",
+          "N-NSF"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.DAT.SG.F"
+        ]
+      ],
+      "source_ref": [
+        82,
+        11,
+        null
+      ]
+    }
+  },
+  "12": {
+    "mt": {
+      "literal": "make|them|nobles of|their|like|Oreb|and|like|Zeeb|and|like|Zebah|and|like|Zalmunna|all|princes of|their",
+      "direct": "1:Make|2,4:their|3:nobles|5:like|6:Oreb|7:and|8:like|9:Zeeb|,|10:and|16:all|18:their|17:princes|11:like|12:Zebah|13:and|14:like|15:Zalmunna|,",
+      "omit": {},
+      "transliteration": "šîṯē|mô|nəḏîḇē|mô|kə|ʿōrēḇ|wə|ḵi|zəʾēḇ|û|ḵə|zeḇaḥ|û|ḵə|ṣalmunnāʿ|kol|nəsîḵē|mô"
+    },
+    "lxx": {
+      "literal": "make|the|rulers|their|like|the|Oreb|and|Zeeb|and|Zebah|and|Zalmunna|all|the|rulers|their",
+      "direct": "1:Make|2,4:their|3:rulers|5:like|6,7:Oreb|8:and|9:Zeeb|10:and|11:Zebah|12:and|13:Zalmunna|,|14:all|15,17:their|16:rulers|,",
+      "omit": {},
+      "transliteration": "thou|tous|archontas|autōn|hōs|ton|Ōrēb|kai|Zēb|kai|Sebee|kai|Selmana|pantas|tous|archontas|autōn",
+      "morphology": [
+        [
+          "ὑάκινθος",
+          "FRAGMENT"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "ἄρχων",
+          "N.ACC.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "Ὠρήβ",
+          "N-PRI"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ζήβ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Σέβεε",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Σελμανά",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "ἄρχων",
+          "N.ACC.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "source_ref": [
+        82,
+        12,
+        null
+      ]
+    }
+  },
+  "13": {
+    "mt": {
+      "literal": "who|said|let us possess|for|ourselves|∅|dwelling places of|God",
+      "direct": "1:who|2:said|,|“|3:Let us possess|4:for|5:ourselves|+:the~Supplied for English syntax|7:dwelling places of|8:God|.|”",
+      "omit": {
+        "6": "Object marker has no separate English word."
+      },
+      "transliteration": "ʾăšer|ʾāmərû|nîrăšâ|llā|nū|ʾēṯ|nəʾôṯ|ʾĕlōhîm",
+      "notes": [
+        "Hebrew speaks of taking possession of the dwelling places of God. Swete names the altar of God."
+      ]
+    },
+    "lxx": {
+      "literal": "who|said|let us inherit|for ourselves|the|altar|of the|God",
+      "direct": "1:who|2:said|,|“|3:Let us inherit|5:the|6:altar|7:of|8:God|4:for ourselves|.|”",
+      "omit": {},
+      "transliteration": "hoitines|eipan|Klēronomēsōmen|heautois|to|thysiastērion|tou|theou",
+      "morphology": [
+        [
+          "ὅστις",
+          "REL.NOM.PL.M"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "κληρονομέω",
+          "V.AOR.ACT.SBJV.1PL"
+        ],
+        [
+          "ἑαυτοῦ",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "θυσιαστήριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "θεός",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "Hebrew speaks of taking possession of the dwelling places of God. Swete names the altar of God."
+      ],
+      "source_ref": [
+        82,
+        13,
+        null
+      ]
+    }
+  },
+  "14": {
+    "mt": {
+      "literal": "God of|my|make|them|like the|whirling thing|like|stubble|before|face of|wind",
+      "direct": "2:My|1:God|,|3:make|4:them|5:like a|6:whirling thing|,|7:like|8:stubble|9,10:before|+:the~Supplied for English syntax|11:wind|.",
+      "omit": {},
+      "transliteration": "ʾĕlōhay|y|šîṯē|mô|ḵa|galgal|kə|qaš|li|p̄ənê|rûaḥ"
+    },
+    "lxx": {
+      "literal": "the|God|my|make|them|like|a wheel|like|stubble|before|face|of wind",
+      "direct": "1,3:My|2:God|,|4:make|5:them|6:like|7:a wheel|,|8:like|9:stubble|10,11:before|+:the~Supplied for English syntax|12:wind|.",
+      "omit": {},
+      "transliteration": "ho|theos|mou|thou|autous|hōs|trochon|hōs|kalamēn|kata|prosōpou|anemou",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ὑάκινθος",
+          "FRAGMENT"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "τροχός",
+          "N-ASM"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "καλάμη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "N-ASN"
+        ],
+        [
+          "ἄνεμος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        82,
+        14,
+        null
+      ]
+    }
+  },
+  "15": {
+    "mt": {
+      "literal": "like|fire|burns|forest|and|like|flame|sets ablaze|mountains",
+      "direct": "1:As|2:fire|3:burns|+:a~Supplied for English syntax|4:forest|,|5:and|6:as|+:a~Supplied for English syntax|7:flame|8:sets ablaze|+:the~Supplied for English syntax|9:mountains|,",
+      "omit": {},
+      "transliteration": "kə|ʾēš|tivʿar|yāʿar|û|ḵə|lehāḇāh|təlahēṭ|hārîm"
+    },
+    "lxx": {
+      "literal": "like|fire|which|will burn through|a thicket|as|if|a flame|might burn down|mountains",
+      "direct": "1:Like|2:fire|3:which|4:will burn through|5:a thicket|,|6:as|7:if|8:a flame|9:might burn down|10:mountains|,",
+      "omit": {},
+      "transliteration": "hōsei|pyr|ho|diaphlexei|drymon|hōs|ei|phlox|katakausai|orē",
+      "morphology": [
+        [
+          "ὡσεί",
+          "CONJ"
+        ],
+        [
+          "πῦρ",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "διαφλέγω",
+          "V-FAI-3S"
+        ],
+        [
+          "δρυμός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "εἰ",
+          "CONJ"
+        ],
+        [
+          "φλόξ",
+          "N.NOM.SG.F"
+        ],
+        [
+          "κατακαίω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ὄρος",
+          "N.ACC.PL.N"
+        ]
+      ],
+      "source_ref": [
+        82,
+        15,
+        null
+      ]
+    }
+  },
+  "16": {
+    "mt": {
+      "literal": "so|may you pursue|them|with|storm of|your|and|with|tempest of|your|may you terrify|them",
+      "direct": "1:so|2:pursue|3:them|4:with|6:your|5:storm|,|7:and|11:terrify|12:them|8:with|10:your|9:tempest|.",
+      "omit": {},
+      "transliteration": "kēn|tirdəp̄ē|m|bə|saʿăre|ḵā|û|ḇə|sûp̄āṯ|ḵā|ṯəḇahălē|m"
+    },
+    "lxx": {
+      "literal": "so|you will pursue|them|with|the|storm|your|and|in|the|anger|your|you will trouble|them",
+      "direct": "1:so|2:you will pursue|3:them|4:with|5,7:your|6:storm|,|8:and|13:you will trouble|14:them|9:in|10,12:your|11:anger|.",
+      "omit": {},
+      "transliteration": "houtōs|katadiōxeis|autous|en|tēi|kataigidi|sou|kai|en|tēi|orgēi|sou|taraxeis|autous",
+      "morphology": [
+        [
+          "οὕτως",
+          "ADV"
+        ],
+        [
+          "καταδιώκω",
+          "V-FAI-2S"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "καταιγίς",
+          "N-DSF"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ὀργή",
+          "N.DAT.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ταράσσω",
+          "V-FAI-2S"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ]
+      ],
+      "source_ref": [
+        82,
+        16,
+        null
+      ]
+    }
+  },
+  "17": {
+    "mt": {
+      "literal": "fill|faces of|their|disgrace|and|may they seek|name of|your|Yahweh",
+      "direct": "1:Fill|3:their|2:faces|+:with~Supplied for English syntax|4:disgrace|,|5:and|6:may they seek|8:your|7:name|,|9:Yahweh|.",
+      "omit": {},
+      "transliteration": "mallēʾ|p̄ənê|hem|qālôn|wi|yḇaqqəšû|šim|ḵā|YHWH"
+    },
+    "lxx": {
+      "literal": "fill|the|faces|their|with disgrace|and|they will seek|the|name|your|Lord",
+      "direct": "1:Fill|2,4:their|3:faces|5:with disgrace|,|6:and|7:they will seek|8,10:your|9:name|,|11:Lord|.",
+      "omit": {},
+      "transliteration": "plērōson|ta|prosōpa|autōn|atimias|kai|zētēsousin|to|onoma|sou|Kyrie",
+      "morphology": [
+        [
+          "πληρόω",
+          "V-AAM-2S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "πρόσωπον",
+          "N.NOM.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἀτιμία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ζητέω",
+          "V-FAI-3P"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "κύριος",
+          "N.VOC.SG.M"
+        ]
+      ],
+      "source_ref": [
+        82,
+        17,
+        null
+      ]
+    }
+  },
+  "18": {
+    "mt": {
+      "literal": "may they be ashamed|and|may they be dismayed|until|forever|and|may they be abashed|and|may they perish",
+      "direct": "1:May they be ashamed|2:and|3:be dismayed|4,5:forever|;|6:and|7:may they be abashed|8:and|9:may they perish|.",
+      "omit": {},
+      "transliteration": "yēḇōšû|wə|yibbāhălû|ʿădê|ʿaḏ|wə|yaḥpərû|wə|yōʾḇēḏû"
+    },
+    "lxx": {
+      "literal": "let them be ashamed|and|let them be troubled|unto|the|age|of the|age|and|let them be abashed|and|let them perish",
+      "direct": "1:Let them be ashamed|2:and|3:be troubled|4:unto|5:the|6:age|7:of the|8:age|;|9:and|10:let them be abashed|11:and|12:let them perish|.",
+      "omit": {},
+      "transliteration": "aischynthētōsan|kai|tarachthētōsan|eis|ton|aiōna|tou|aiōnos|kai|entrapētōsan|kai|apolesthōsan",
+      "morphology": [
+        [
+          "αἰσχύνω",
+          "V.AOR.PASS.IMP.3PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ταράσσω",
+          "V-APM-3P"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "αἰών",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "αἰών",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐντρέπω",
+          "V-APM-3P"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀπόλλυμι",
+          "V-AMM-3P"
+        ]
+      ],
+      "source_ref": [
+        82,
+        18,
+        null
+      ]
+    }
+  },
+  "19": {
+    "mt": {
+      "literal": "and|may they know|that|you|name of|your|Yahweh|for|alone|you|Most High|over|all|the|earth",
+      "direct": "1:And|2:may they know|3:that|4:you|8,9,10:alone|,|6:whose|5:name|+:is~Supplied for English syntax|7:Yahweh|,|+:are~Supplied for English syntax|11:Most High|12:over|13:all|14:the|15:earth|.",
+      "omit": {},
+      "transliteration": "wə|yēḏʿû|kî|ʾattā|šim|ḵā|YHWH|lə|badde|ḵā|ʿelyôn|ʿal|kol|hā|ʾāreṣ"
+    },
+    "lxx": {
+      "literal": "and|let them know|that|name|to you|Lord|you|alone|are|Most High|over|all|the|earth",
+      "direct": "1:And|2:let them know|3:that|7:you|8:alone|,|5:whose|4:name|+:is~Supplied for English syntax|6:Lord|,|9:are|10:Most High|11:over|12:all|13:the|14:earth|.",
+      "omit": {},
+      "transliteration": "kai|gnōtōsan|hoti|onoma|soi|Kyrios|sy|monos|ei|Hypsistos|epi|pasan|tēn|gēn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γινώσκω",
+          "V.AOR.ACT.IMPV.3PL"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ὄνομα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.NOM.SG.2"
+        ],
+        [
+          "μόνος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "εἰ",
+          "CONJ"
+        ],
+        [
+          "ὕψιστος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.ACC.SG.F"
+        ]
+      ],
+      "source_ref": [
+        82,
+        19,
+        null
+      ]
+    }
+  }
+}

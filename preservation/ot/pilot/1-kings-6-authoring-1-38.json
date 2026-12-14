@@ -1,0 +1,3445 @@
+{
+  "1": {
+    "mt": {
+      "literal": "and|it happened|in|eighty|year|and|four|hundred|year|from|going out of|sons of|Israel|from|land of|Egypt|in the|year|the|fourth|in|month of|Ziv|it|the|month|the|second|of|reigning|Solomon|over|Israel|and|he built|the|house|for|Yahweh",
+      "direct": "1:And|2:it happened|3:in|+:the~Supplied for English syntax|7,8:four hundredth|6:and|4:eightieth|5,9:year|10:after|+:the~Supplied for English syntax|12:sons of|13:Israel|11:came out|14:from|+:the~Supplied for English syntax|15:land of|16:Egypt|,|17:in the|20:fourth|18:year|21:in|+:the~Supplied for English syntax|22:month of|23:Ziv|,|24:that is|25:the|28:second|26:month|,|29:of|+:the~Supplied for English syntax|30:reign of|31:Solomon|32:over|33:Israel|,|34:that|35:he built|36:the|37:house|38:for|39:Yahweh|.",
+      "omit": {
+        "19": "attributive articles not repeated",
+        "27": "attributive articles not repeated"
+      },
+      "transliteration": "wa|yəhî|ḇi|šəmônîm|šānā|wə|ʾarbaʿ|mēʾôṯ|šānā|lə|ṣēʾṯ|bənê|yiśrāʾēl|mē|ʾereṣ|miṣrayim|ba|ššānāh|hā|rəvîʿît|bə|ḥōḏeš|ziw|hûʾ|ha|ḥōḏeš|ha|ššēnî|li|məlōḵ|šəlōmō|ʿal|yiśrāʾēl|wa|yyiḇen|ha|bayiṯ|la|yəhwāh",
+      "notes": [
+        "The Hebrew date is 480 years after the exodus. The Greek date begins in native 5:17 and reads 440 years."
+      ]
+    },
+    "lxx": {
+      "literal": "year|of the|exodus|of sons|of Israel|from|Egypt|in the|year|the|fourth|in|month|the|second|of reigning|of the|king|Salomon|over|Israel",
+      "direct": "1:year|2:of the|3:exodus|+:of the~Supplied for English syntax|4:sons|5:of Israel|6:from|7:Egypt|,|8:in the|11:fourth|9:year|,|12:in|14:the|15:second|13:month|16:of the reign|17:of the|18:king|19:Salomon|20:over|21:Israel|.",
+      "omit": {
+        "10": "attributive article not repeated"
+      },
+      "transliteration": "etei|tēs|exodou|hyiōn|Israēl|ex|Aigyptou|tōi|etei|tōi|tetartōi|en|mēni|tōi|deuterōi|basileuontos|tou|basileōs|Salōmōn|epi|Israēl",
+      "morphology": [
+        [
+          "ἔτος",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ἔξοδος",
+          "N.GEN.SG.F"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "Αἰγύπτου",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ἔτος",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "τέταρτος",
+          "ADJ.DAT.SG.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "μήν",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "δεύτερος",
+          "ADJ.DAT.SG.M"
+        ],
+        [
+          "βασιλεύω",
+          "V.PRES.ACT.PTCP.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Σαλωμών",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "This continues the date begun in Swete 5:17. The leading VI is a source mark, not part of the running Greek."
+      ]
+    },
+    "lxx_continuations": [
+      {
+        "literal": "and|they raise|stones|great|costly|for|the|foundation|of the|house|and|stones|unhewn",
+        "direct": "1:And|2:they lift|4:great|5:costly|3:stones|6:for|7:the|8:foundation|9:of the|10:house|11:and|13:unhewn|12:stones|.",
+        "omit": {},
+        "transliteration": "kai|airousin|lithous|megalous|timious|eis|ton|themelion|tou|oikou|kai|lithous|apelekētous",
+        "morphology": [
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "αἴρω",
+            "V.PRES.ACT.IND.3PL"
+          ],
+          [
+            "λίθος",
+            "N.ACC.PL.M"
+          ],
+          [
+            "μέγας",
+            "ADJ.ACC.PL.M"
+          ],
+          [
+            "τίμιος",
+            "ADJ.ACC.PL.M"
+          ],
+          [
+            "εἰς",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.SG.M"
+          ],
+          [
+            "θεμέλιος",
+            "N.ACC.SG.M"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.SG.M"
+          ],
+          [
+            "οἶκος",
+            "N.GEN.SG.M"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "λίθος",
+            "N.ACC.PL.M"
+          ],
+          [
+            "ἀπελέκητος",
+            "ADJ.ACC.PL.M"
+          ]
+        ],
+        "notes": [
+          "Greek specifies unhewn stones where the earlier corresponding Hebrew 5:31 says hewn stones."
+        ],
+        "source_ref": [
+          6,
+          2,
+          null
+        ]
+      },
+      {
+        "literal": "and|hewed|the|sons|of Salomon|and|the|sons|of Cheiram|and|they laid|them",
+        "direct": "1:And|3:the|4:sons|5:of Salomon|6:and|7:the|8:sons|9:of Cheiram|2:hewed|+:the stones~Supplied for English syntax|10:and|11:they laid|12:them|.",
+        "omit": {},
+        "transliteration": "kai|epelekēsan|hoi|hyioi|Salōmōn|kai|hoi|hyioi|Cheiram|kai|ebalan|autous",
+        "morphology": [
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "πελεκάω",
+            "V.AOR.ACT.IND.3PL"
+          ],
+          [
+            "ὁ",
+            "ART.NOM.PL.M"
+          ],
+          [
+            "υἱός",
+            "N.NOM.PL.M"
+          ],
+          [
+            "Σαλωμών",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ὁ",
+            "ART.NOM.PL.M"
+          ],
+          [
+            "υἱός",
+            "N.NOM.PL.M"
+          ],
+          [
+            "Χειράμ",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "βάλλω",
+            "V.AOR.ACT.IND.3PL"
+          ],
+          [
+            "αὐτός",
+            "PRON.ACC.PL.M"
+          ]
+        ],
+        "notes": [
+          "The Greek speaks of sons rather than Hebrew builders at 5:32."
+        ],
+        "source_ref": [
+          6,
+          3,
+          null
+        ]
+      },
+      {
+        "literal": "in|the|year|the|fourth|he laid the foundation|the|house|of Lord|in|month|Neiso|and|the|second|month",
+        "direct": "1:In|2:the|5:fourth|3:year|,|6:he laid the foundation|+:of~Supplied for English syntax|7:the|8:house|9:of the Lord|,|10:in|+:the~Supplied for English syntax|11:month|12:Neiso|,|13:and|14:the|15:second|16:month|.",
+        "omit": {
+          "4": "attributive article not repeated"
+        },
+        "transliteration": "en|tōi|etei|tōi|tetartōi|ethemeliōsen|ton|hoikon|Kyriou|en|mēni|Neisōi|kai|tōi|deuterōi|mēni",
+        "morphology": [
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.DAT.SG.N"
+          ],
+          [
+            "ἔτος",
+            "N.DAT.SG.N"
+          ],
+          [
+            "ὁ",
+            "ART.DAT.SG.N"
+          ],
+          [
+            "τέταρτος",
+            "ADJ.DAT.SG.N"
+          ],
+          [
+            "θεμελιόω",
+            "V.AOR.ACT.IND.3SG"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.SG.M"
+          ],
+          [
+            "οἶκος",
+            "N.ACC.SG.M"
+          ],
+          [
+            "κύριος",
+            "N.GEN.SG.M"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "μήν",
+            "N.DAT.SG.M"
+          ],
+          [
+            "Νεισώ",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ὁ",
+            "ART.DAT.SG.N"
+          ],
+          [
+            "δεύτερος",
+            "ADJ.DAT.SG.M"
+          ],
+          [
+            "μήν",
+            "N.DAT.SG.M"
+          ]
+        ],
+        "notes": [
+          "The foundation notice appears here in Swete, earlier than the related Hebrew 6:37."
+        ],
+        "source_ref": [
+          6,
+          4,
+          null
+        ]
+      },
+      {
+        "literal": "in|eleventh|year|in|month|Baad|this|the|month|the|eighth|was completed|the|house|according to|every|matter|its|and|according to|every|specification|its",
+        "direct": "1:In|+:the~Supplied for English syntax|2:eleventh|3:year|,|4:in|+:the~Supplied for English syntax|5:month|6:Baad|,|7:that is|8:the|11:eighth|9:month|,|13:the|14:house|12:was completed|15:according to|16:every|17:detail|18:of it|19:and|20:according to|21:every|22:specification|23:of it|.",
+        "omit": {
+          "10": "attributive article not repeated"
+        },
+        "transliteration": "en|hendekatōi|eniautōi|en|mēni|Baad|houtos|ho|mēn|ho|hogdoos|synetelesthē|ho|oikos|eis|panta|logon|autou|kai|eis|pasan|diataxin|autou",
+        "morphology": [
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "ἑνδέκατος",
+            "ADJ.DAT.SG.M"
+          ],
+          [
+            "ἐνιαυτός",
+            "N.DAT.SG.M"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "μήν",
+            "N.DAT.SG.M"
+          ],
+          [
+            "Βαάδ",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "οὗτος",
+            "DEM.NOM.SG.M"
+          ],
+          [
+            "ὁ",
+            "ART.NOM.SG.M"
+          ],
+          [
+            "μήν",
+            "PARTICLE"
+          ],
+          [
+            "ὁ",
+            "ART.NOM.SG.M"
+          ],
+          [
+            "ὄγδοος",
+            "ADJ.NOM.SG.M"
+          ],
+          [
+            "συντελέω",
+            "V.AOR.PASS.IND.3SG"
+          ],
+          [
+            "ὁ",
+            "ART.NOM.SG.M"
+          ],
+          [
+            "οἶκος",
+            "N.NOM.SG.M"
+          ],
+          [
+            "εἰς",
+            "PREP"
+          ],
+          [
+            "πᾶς",
+            "ADJ.ACC.PL.N"
+          ],
+          [
+            "λόγος",
+            "N.ACC.SG.M"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.SG.M"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "εἰς",
+            "PREP"
+          ],
+          [
+            "πᾶς",
+            "ADJ.ACC.SG.F"
+          ],
+          [
+            "διάταξις",
+            "N.ACC.SG.F"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.SG.M"
+          ]
+        ],
+        "notes": [
+          "Greek has Baad rather than Hebrew Bul, and the completion date occurs here before the dimensions."
+        ],
+        "source_ref": [
+          6,
+          5,
+          null
+        ]
+      }
+    ],
+    "mapping_relation": "partial",
+    "mapping_provenance": "Native Greek 6:1 continues the 440-year date in 5:17, then 6:2–5 report quarrying and building dates in a different position. Their Hebrew parallels occur at 5:31–32 and 6:37–38."
+  },
+  "2": {
+    "mt": {
+      "literal": "and|the|house|which|built|the|king|Solomon|for|Yahweh|sixty|cubits|length of|its|and|twenty|width of|its|and|thirty|cubits|height of|its",
+      "direct": "1:And|2:the|3:house|4:which|6:the|7:king|8:Solomon|5:built|9:for|10:Yahweh|+:was~Supplied for English syntax|11:sixty|12:cubits|+:in~Supplied for English syntax|14:its|13:length|,|15:and|16:twenty|+:in~Supplied for English syntax|18:its|17:width|,|19:and|20:thirty|21:cubits|+:in~Supplied for English syntax|23:its|22:height|.",
+      "omit": {},
+      "transliteration": "wə|ha|bayiṯ|ʾăšer|bānāh|ha|mmeleḵ|šəlōmō|la|yəhwāh|šiššîm|ʾammā|ʾorkə|ô|wə|ʿeśrîm|roḥbə|ô|û|šəlōšîm|ʾammā|qômāṯ|ô"
+    },
+    "lxx": {
+      "literal": "and|the|house|which|built|the|king|for the|Lord|forty|length|its|and|twenty|in|cubit|width|its|and|five|and|twenty|in|cubit|the|height|its",
+      "direct": "1:And|2:the|3:house|4:which|6:the|7:king|5:built|8:for the|9:Lord|+:was~Supplied for English syntax|10:forty|+:cubits in~Supplied for English syntax|12:its|11:length|,|13:and|14:twenty|16:cubits|15:in|18:its|17:width|,|19:and|22:twenty|21:and|20:five|24:cubits|23:in|27:its|26:height|.",
+      "omit": {
+        "25": "possessive replaces article"
+      },
+      "transliteration": "kai|o|oikos|hon|ōikodomēsen|ho|basileus|tōi|kyriōi|tesserakonta|mēkos|autou|kai|eikosi|en|pēchei|platos|autou|kai|pente|kai|eikosi|en|pēchei|to|hypsos|autou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.SG.M"
+        ],
+        [
+          "οἰκοδομέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "τεσσεράκοντα",
+          "NUM"
+        ],
+        [
+          "μῆκος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἴκοσι",
+          "NUM"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "πῆχυς",
+          "N.DAT.SG.M"
+        ],
+        [
+          "πλάτος",
+          "N.NOM.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πέντε",
+          "NUM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἴκοσι",
+          "NUM"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "πῆχυς",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὕψος",
+          "N.NOM.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "Swete gives forty cubits in length and twenty-five in height; Hebrew gives sixty and thirty respectively."
+      ],
+      "source_ref": [
+        6,
+        6,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "and|the|porch|upon|face of|main hall of|the|house|twenty|cubits|length of|its|upon|face of|width of|the|house|ten|in the|cubits|width of|its|upon|face of|the|house",
+      "direct": "1:And|2:the|3:porch|4,5:in front of|+:the~Supplied for English syntax|6:main hall of|7:the|8:house|,|12:its|11:length|+:was~Supplied for English syntax|9:twenty|10:cubits|13,14:across|+:the~Supplied for English syntax|15:width of|16:the|17:house|,|+:and~Supplied for English syntax|22:its|21:width|+:was~Supplied for English syntax|18:ten|19,20:cubits|23,24:in front of|25:the|26:house|.",
+      "omit": {},
+      "transliteration": "wə|hā|ʾûlām|ʿal|pənê|hêḵal|ha|bayiṯ|ʿeśrîm|ʾammā|ʾorkə|ô|ʿal|pənê|rōḥaḇ|ha|bāyiṯ|ʿeśer|bā|ʾammā|roḥbə|ô|ʿal|pənê|ha|bāyiṯ"
+    },
+    "lxx": {
+      "literal": "and|the|porch|before|face|of the|temple|twenty|in|cubit|length|its|across|the|width|of the|house|before|face|of the|house",
+      "direct": "1:And|2:the|3:porch|4,5:in front of|6:the|7:temple|,|12:its|11:length|+:was~Supplied for English syntax|8:twenty|9,10:cubits|13:across|14:the|15:width|16:of the|17:house|,|18,19:in front of|20:the|21:house|.",
+      "omit": {},
+      "transliteration": "kai|to|ailam|kata|prosōpon|tou|naou|eikosi|en|kēchei|mēkos|autou|eis|to|platos|tou|oikou|kata|prosōpon|tou|oikou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "Αἰλὰμ",
+          "PROPN"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ναός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "εἴκοσι",
+          "NUM"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "πῆχυς",
+          "N.DAT.SG.M"
+        ],
+        [
+          "μῆκος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πλάτος",
+          "N.NOM.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "Swete gives the length only; Hebrew adds the ten-cubit width. The unusual κήχει is understood as πήχει."
+      ],
+      "source_ref": [
+        6,
+        7,
+        null
+      ]
+    },
+    "lxx_continuations": [
+      {
+        "literal": "and|he built|the|house|and|he completed|it",
+        "direct": "1:And|2:he built|3:the|4:house|5:and|6:he completed|7:it|.",
+        "omit": {},
+        "transliteration": "kai|ōikodomēsen|ton|oikon|kai|synetelesen|auton",
+        "morphology": [
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "οἰκοδομέω",
+            "V.AOR.ACT.IND.3SG"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.SG.M"
+          ],
+          [
+            "οἶκος",
+            "N.ACC.SG.M"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "συντελέω",
+            "V.AOR.ACT.IND.3SG"
+          ],
+          [
+            "αὐτός",
+            "PRON.ACC.SG.M"
+          ]
+        ],
+        "notes": [
+          "This Greek completion formula also occurs later at native Greek 6:14."
+        ],
+        "source_ref": [
+          6,
+          8,
+          null
+        ]
+      }
+    ],
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek gives the porch length and follows it with an independent completion line not present at this point in the Hebrew."
+  },
+  "4": {
+    "mt": {
+      "literal": "and|he made|for the|house|windows of|frames|closed",
+      "direct": "1:And|2:he made|3:for the|4:house|5:windows|+:with~Supplied for English syntax|7:closed|6:frames|.",
+      "omit": {},
+      "transliteration": "wa|yyaʿaś|la|bāyiṯ|ḥallônê|šəqup̄îm|ʾăṭumîm",
+      "notes": [
+        "The window terms describe framed or recessed openings with a form of closure; the precise construction is uncertain."
+      ]
+    },
+    "lxx": {
+      "literal": "and|he made|for the|house|windows|looking out|covered",
+      "direct": "1:And|2:he made|3:for the|4:house|7:covered|5:windows|6:that looked out|.",
+      "omit": {},
+      "transliteration": "kai|epoiēsen|tōi|oikōi|thyridas|parakyptomenas|karyptas",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "οἶκος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "θυρίς",
+          "N.ACC.PL.F"
+        ],
+        [
+          "παρακύπτω",
+          "V.PRES.MID.PTCP.ACC.PL.F"
+        ],
+        [
+          "κρυπτός",
+          "ADJ.ACC.PL.F"
+        ]
+      ],
+      "notes": [
+        "The opening verb and the difficult last adjective are retained without assigning a precise window construction."
+      ],
+      "source_ref": [
+        6,
+        9,
+        null
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "and|he built|against|wall of|the|house|a side structure|around|against|walls of|the|house|around|for the|main hall|and|for the|inner sanctuary|and|he made|side chambers|around",
+      "direct": "1:And|2:he built|7:a side structure|8:around|3:against|+:the~Supplied for English syntax|4:wall of|5:the|6:house|,|9:against|10:walls of|11:the|12:house|13:around|14:for the|15:main hall|16:and|17:for the|18:inner sanctuary|,|19:and|20:he made|21:side chambers|22:around|.",
+      "omit": {},
+      "transliteration": "wa|yyiḇen|ʿal|qîr|ha|bayiṯ|yāṣûaʿ|sāḇîḇ|ʾeṯ|qîrôṯ|ha|bayiṯ|sāḇîḇ|la|hêḵāl|wə|la|dəḇîr|wa|yyaʿaś|ṣəlāʿôṯ|sāḇîḇ",
+      "notes": [
+        "The side structure has separately preserved written and oral forms."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "and|he set|upon|it|a wall|of the|house|beams|around|for the|main hall|and|for the|inner sanctuary",
+      "direct": "1:And|2:he set|5:a wall|6:of the|7:house|3:upon|4:it|,|8:beams|9:around|10:for the|11:main hall|12:and|13:for the|14:inner sanctuary|.",
+      "omit": {},
+      "transliteration": "kai|edōken|ep᾿|auton|toichon|tou|oikou|melathra|kaklothen|tōi|naōi|kai|tōi|dabeir",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "τοῖχος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "μέλαθρον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "κυκλόθεν",
+          "ADV"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ναός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Δαβείρ",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "notes": [
+        "The Greek wall and beams wording is difficult; the English does not import the Hebrew technical term for side structure."
+      ],
+      "source_ref": [
+        6,
+        10,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "the|side structure|the|lower|five|in the|cubits|width of|its|and|the|middle|six|in the|cubits|width of|its|and|the|third|seven|in the|cubits|width of|its|because|setbacks|he set|for the|house|around|outside|toward|so as|not|to hold|in|walls of|the|house",
+      "direct": "1:The|4:lower|2:side structure|+:was~Supplied for English syntax|5:five|6,7:cubits|9:in its|8:width|,|10:and|11:the|12:middle|+:one was~Supplied for English syntax|13:six|14,15:cubits|17:in its|16:width|,|18:and|19:the|20:third|+:was~Supplied for English syntax|21:seven|22,23:cubits|25:in its|24:width|,|26:because|28:he set|27:setbacks|29:for the|30:house|31:around|32,33:outside|,|34:so as|35:not to|36:take hold|37:in|+:the~Supplied for English syntax|38:walls of|39:the|40:house|.",
+      "omit": {
+        "3": "attributive article not repeated"
+      },
+      "transliteration": "h|yāṣûaʿ|ha|taḥtōnā|ḥāmēš|bā|ʾammā|rāḥbā|h|wə|ha|tîḵōnā|šēš|bā|ʾammā|rāḥbā|h|wə|ha|šəlîšîṯ|šeḇaʿ|bā|ʾammā|rāḥbā|h|kî|miḡrāʿôṯ|nāṯan|la|bayiṯ|sāḇîḇ|ḥûṣā|h|lə|ḇiltî|ʾăḥōz|bə|qîrôṯ|ha|bāyiṯ",
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "the|side chamber|the|lower|five|cubits|in|cubit|the|width|its|and|the|middle|six|and|the|third|seven|in|cubit|the|width|its|because|a space|he gave|for the|house|around|outside|of the|house|so that|not|it might take hold|of the|walls|of the|house",
+      "direct": "1:The|4:lower|2:side chamber|+:was~Supplied for English syntax|5:five|6,7,8:cubits in|11:its|10:width|,|12:and|13:the|14:middle|+:was~Supplied for English syntax|15:six|+:cubits~Supplied for English syntax|,|16:and|17:the|18:third|+:was~Supplied for English syntax|19:seven|20,21:cubits in|24:its|23:width|,|25:because|27:he gave|26:a space|28:for the|29:house|30:around|31:outside|32:of the|33:house|,|34:so that|36:it might|35:not|36:take hold|37:of the|38:walls|39:of the|40:house|.",
+      "omit": {
+        "3": "attributive article not repeated",
+        "9": "possessives replace articles",
+        "22": "possessives replace articles"
+      },
+      "transliteration": "hē|pleura|hē|hypokatō|pente|pēcheōn|en|pēchei|to|platos|autēs|kai|to|meson|ex|kai|hē|tritē|hepta|en|pēchei|to|platos|autēs|hoti|diastēma|edōken|tōi|oikōi|kyklothen|exōthen|tou|oikou|hopōs|mē|epilambanōtai|tōn|toichōn|tou|oikou",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "πλευρά",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ὑποκάτω",
+          "PREP"
+        ],
+        [
+          "πέντε",
+          "NUM"
+        ],
+        [
+          "πῆχυς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "πῆχυς",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πλάτος",
+          "N.NOM.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "μέσος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "τρίτος",
+          "ADJ.DAT.SG.F"
+        ],
+        [
+          "ἑπτά",
+          "NUM"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "πῆχυς",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πλάτος",
+          "N.NOM.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "διάστημα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "οἶκος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "κυκλόθεν",
+          "ADV"
+        ],
+        [
+          "ἔξωθεν",
+          "ADV"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὅπως",
+          "CONJ"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἐπιλαμβάνομαι",
+          "V.PRES.MID.SUBJ.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "τοῖχος",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        11,
+        null
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "and|the|house|in|being built of|its|stone|complete|quarry|was built|and|hammers|and|the|axe|any|tool of|iron|not|was heard|in the|house|in|being built of|its",
+      "direct": "1:And|2:the|3:house|,|4:when|6:it|5:was being built|,|10:was built|+:of~Supplied for English syntax|8:finished|7:stone|+:from the~Supplied for English syntax|9:quarry|,|11:and|12:hammers|13:and|14:the|15:axe|+:or~Supplied for English syntax|16:any|17:tool of|18:iron|19,20:were not heard|21:in the|22:house|23:when|25:it|24:was being built|.",
+      "omit": {},
+      "transliteration": "wə|ha|bayiṯ|bə|hibbānōṯ|ô|ʾeḇen|šəlēmāh|massāʿ|niḇnā|û|maqqāḇôṯ|wə|ha|garzen|kol|kəlî|ḇarzel|lōʾ|nišmaʿ|ba|bayiṯ|bə|hibbānōṯ|ô",
+      "notes": [
+        "The Hebrew may mean whole stone or stone already dressed at the quarry; no tools were heard at the building site."
+      ]
+    },
+    "lxx": {
+      "literal": "and|the|house|in|the act of|being built|it|with stones|rough cut|unworked|was built|and|hammer|and|axe|and|every|tool|iron|not|was heard|in|the|house|in|the act of|being built|it",
+      "direct": "1:And|2:the|3:house|,|4,5:when|7:it|6:was being built|,|11:was built|8:with|10:unworked|9:rough cut|8:stones|,|12:and|+:a~Supplied for English syntax|13:hammer|14:and|+:an~Supplied for English syntax|15:axe|16:or|17:any|19:iron|18:tool|20,21:was not heard|22:in|23:the|24:house|25,26:when|28:it|27:was being built|.",
+      "omit": {},
+      "transliteration": "kai|ho|oikos|en|tōi|oikodomeisthai|auton|lithois|akrotomois|argois|ōikodomēthē|kai|sphyra|kai|pelekths|kai|pan|skeuos|sidēroun|ouk|ēkousthē|en|tōi|oitōi|en|tōi|oikodomeisthai|auton",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "οἰκοδομέω",
+          "V.PRES.PASS.INF"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "λίθος",
+          "N.DAT.PL.M"
+        ],
+        [
+          "ἀκρότομος",
+          "ADJ.DAT.PL.M"
+        ],
+        [
+          "ἀργός",
+          "ADJ.DAT.PL.M"
+        ],
+        [
+          "οἰκοδομέω",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "σφῦρα",
+          "N.NOM.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πέλεκυς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "σκεῦος",
+          "N.NOM-ACC.SG.N"
+        ],
+        [
+          "σιδηροῦς",
+          "ADJ.ACC.SG.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἀκούω",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "οἶκος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "οἰκοδομέω",
+          "V.PRES.PASS.INF"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ]
+      ],
+      "notes": [
+        "Greek describes the stones as rough-cut and unworked; Hebrew speaks of completed quarry stone. Pinned lexical anomalies in axe and house are interpreted in context."
+      ],
+      "source_ref": [
+        6,
+        12,
+        null
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "entrance of|the|side chamber|the|middle|to|shoulder of|the|house|the|right|and|by|spiral stairs|they went up|to|the|middle|and|from|the|middle|to|the|third ones",
+      "direct": "+:The~Supplied for English syntax|1:entrance of|2:the|5:middle|3:side chamber|+:was~Supplied for English syntax|6:on|+:the~Supplied for English syntax|11:right|7:side of|8:the|9:house|,|12:and|15:they went up|+:by~Supplied for English syntax|14:spiral stairs|13:to|16:the|18:middle|17:level|19:and|20:from|21:the|22:middle|23:to|24:the|25:third level|.",
+      "omit": {
+        "4": "attributive articles not repeated",
+        "10": "attributive articles not repeated"
+      },
+      "transliteration": "peṯaḥ|ha|ṣṣēlāʿ|ha|tîḵōnā|ʾel|keṯep̄|ha|bayiṯ|ha|yəmānîṯ|û|ḇə|lûllîm|yaʿălû|ʿal|ha|tîḵōnā|û|min|ha|tîḵōnā|ʾel|ha|šəlišîm",
+      "notes": [
+        "Hebrew has the middle side chamber; the Greek explicitly has the lower one."
+      ]
+    },
+    "lxx": {
+      "literal": "and|the|entrance|of the|side chamber|the one|below|under|the|shoulder|of the|house|the|right|and|spiral|ascent|to|the|middle|and|from|the|middle|to|the|third story rooms",
+      "direct": "1:And|2:the|3:entrance|4:of the|7:lower|5:side chamber|+:was~Supplied for English syntax|8:under|9:the|14:right|10:shoulder|11:of the|12:house|,|15:and|+:a~Supplied for English syntax|16:spiral|17:ascent|+:went~Supplied for English syntax|18:to|19:the|20:middle|21:and|22:from|23:the|24:middle|25:to|26:the|27:third story rooms|.",
+      "omit": {
+        "6": "attributive articles not repeated",
+        "13": "attributive articles not repeated"
+      },
+      "transliteration": "kai|ho|pylōn|tēs|pleuras|tēs|hypokatōthen|hypo|tēn|ōmian|tou|oikou|tēn|dexian|kai|heliktē|anabasis|eis|to|meson|kai|ek|tēs|mesēs|epi|ta|triōopha",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "πύλη",
+          "N.GEN.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "πλευρά",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ὑποκάτωθεν",
+          "PREP"
+        ],
+        [
+          "ὑπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ὠμία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "δεξιός",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἑλικτός",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "ἀνάβασις",
+          "N.NOM.SG.F"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "μέσος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "μέσος",
+          "ADJ.GEN.SG.F"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "τριώροφος",
+          "ADJ.ACC.PL.N"
+        ]
+      ],
+      "source_ref": [
+        6,
+        13,
+        null
+      ]
+    }
+  },
+  "9": {
+    "mt": {
+      "literal": "and|he built|~object marker|the|house|and|he completed|it|and|he roofed|~object marker|the|house|beams|and|rows|with the|cedars",
+      "direct": "1:And|2:he built|4:the|5:house|6:and|7:he completed|8:it|,|9:and|10:he roofed|12:the|13:house|+:with~Supplied for English syntax|14:beams|15:and|16:rows|17:of|18:cedars|.",
+      "omit": {
+        "3": "object marker",
+        "11": "object marker"
+      },
+      "transliteration": "wa|yyiḇen|ʾeṯ|ha|bayiṯ|wa|yəḵallē|hû|wa|yispōn|ʾeṯ|ha|bayiṯ|gēḇîm|û|śəḏērōṯ|bā|ʾărāzîm"
+    },
+    "lxx": {
+      "literal": "and|he built|the|house|and|he completed|it",
+      "direct": "1:And|2:he built|3:the|4:house|5:and|6:he completed|7:it|.",
+      "omit": {},
+      "transliteration": "kai|ōikodomēsen|ton|oikon|kai|synetelesen|auton",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οἰκοδομέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "συντελέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ]
+      ],
+      "notes": [
+        "This is the second occurrence of the completion formula; the Greek does not repeat the Hebrew line about the roof here."
+      ],
+      "source_ref": [
+        6,
+        14,
+        null
+      ]
+    }
+  },
+  "10": {
+    "mt": {
+      "literal": "and|he built|~object marker|the|side structure|against|all|the|house|five|cubits|height of|its|and|it held|~object marker|the|house|with the|timbers of|cedars",
+      "direct": "1:And|2:he built|4:the|5:side structure|6:against|7:all|8:the|9:house|;|13:its|12:height|+:was~Supplied for English syntax|10:five|11:cubits|,|14:and|15:it held|17:the|18:house|19:by|20:timbers of|21:cedars|.",
+      "omit": {
+        "3": "object marker",
+        "16": "object marker"
+      },
+      "transliteration": "wa|yyiḇen|ʾeṯ|h|yāṣûaʿ|ʿal|kol|ha|bayiṯ|ḥāmēš|ʾammôṯ|qômāṯ|ô|wa|yeʾĕḥōz|ʾeṯ|ha|bayiṯ|ba|ʿăṣê|ʾărāzîm",
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "and|he built|the|joints|through|all|the|house|five|in|cubit|the|height|its|and|he fastened|the|joint|with|timbers|cedar",
+      "direct": "1:And|2:he built|3:the|4:joints|5:throughout|6:all|7:the|8:house|,|9:five|10,11:cubits in|14:its|13:height|,|15:and|16:he fastened|17:the|18:joint|19:with|21:cedar|20:timbers|.",
+      "omit": {
+        "12": "possessive replaces article"
+      },
+      "transliteration": "kai|ōikodomēsen|tous|endesmous|di|holou|tou|oikou|pente|en|pēchei|to|hypsos|autou|kai|syneschen|ton|syndesmon|en|xylois|kedrinois",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οἰκοδομέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "ἔνδεσμος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "ὅλος",
+          "ADJ.GEN.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "πέντε",
+          "NUM"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "πῆχυς",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὕψος",
+          "N.NOM.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "συνέχω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "σύνδεσμος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ξύλον",
+          "N.DAT.PL.N"
+        ],
+        [
+          "κέδρινος",
+          "ADJ.DAT.PL.N"
+        ]
+      ],
+      "notes": [
+        "Greek shifts from plural joints to singular joint; the Hebrew speaks of the side structure."
+      ],
+      "source_ref": [
+        6,
+        15,
+        null
+      ]
+    }
+  },
+  "11": {
+    "mt": {
+      "literal": "and|came|word of|Yahweh|to|Solomon|to|say",
+      "direct": "1:And|+:the~Supplied for English syntax|3:word of|4:Yahweh|2:came|5:to|6:Solomon|,|7,8:saying|:",
+      "omit": {},
+      "transliteration": "wa|yəhî|dəḇar|YHWH|ʾel|šəlōmō|lē|ʾmōr"
+    },
+    "mt_through": 14,
+    "mapping_relation": "unmatched",
+    "mapping_provenance": "The divine address in Hebrew 6:11–13 is not in this Greek passage. Hebrew repeats the completion summary at 6:14; the Greek completion notices are already present at native 6:8 and 6:14 without repeating this placement."
+  },
+  "12": {
+    "mt": {
+      "literal": "the|house|the|this|which|you|are building|if|you walk|in|statutes of|my|and|~object marker|judgments of|my|you do|and|you keep|~object marker|all|commandments of|my|to|walk|in the|them|and|I will establish|~object marker|word of|my|with|you|which|I spoke|to|David|father of|your",
+      "direct": "4:This|2:house|5:which|6:you|7:are building|:|8:if|9:you walk|10:in|12:my|11:statutes|13:and|17:you do|16:my|15:judgments|18:and|19:you keep|21:all|23:my|22:commandments|24:to|25:walk|26:in|27:them|,|28:then|29:I will establish|32:my|31:word|33:with|34:you|35:which|36:I spoke|37:to|38:David|,|40:your|39:father|,",
+      "omit": {
+        "1": "articles not repeated with demonstrative",
+        "3": "articles not repeated with demonstrative",
+        "14": "object marker",
+        "20": "object marker",
+        "30": "object marker"
+      },
+      "transliteration": "ha|bayiṯ|ha|zzeh|ʾăšer|ʾattā|ḇōne|ʾim|tēlēḵ|bə|ḥuqqōṯa|y|wə|ʾeṯ|mišppāṭa|y|taʿăśe|wə|šāmartā|ʾeṯ|kol|miṣwōṯay|y|lā|leḵeṯ|bā|hem|wa|hăqimōṯî|ʾeṯ|dəḇāri|y|ʾittā|ḵ|ʾăšer|dibbartî|ʾel|dāwiḏ|ʾāḇî|ḵā"
+    }
+  },
+  "13": {
+    "mt": {
+      "literal": "and|I will dwell|in|midst of|sons of|Israel|and|not|I will forsake|~object marker|people of|my|Israel",
+      "direct": "1:and|2:I will dwell|3,4:among|+:the~Supplied for English syntax|5:sons of|6:Israel|,|7:and|9:I will|8:not|9:forsake|12:my|11:people|13:Israel|.",
+      "omit": {
+        "10": "object marker"
+      },
+      "transliteration": "wə|šāḵantî|bə|ṯôḵ|bənê|yiśrāʾēl|wə|lōʾ|ʾeʿĕzōḇ|ʾeṯ|ʿammî|y|yiśrāʾēl"
+    }
+  },
+  "14": {
+    "mt": {
+      "literal": "and|built|Solomon|~object marker|the|house|and|he completed|it",
+      "direct": "1:And|3:Solomon|2:built|5:the|6:house|7:and|8:he completed|9:it|.",
+      "omit": {
+        "4": "object marker"
+      },
+      "transliteration": "wa|yyiḇen|šəlōmō|ʾeṯ|ha|bayiṯ|wa|yəḵallē|hû"
+    }
+  },
+  "15": {
+    "mt": {
+      "literal": "and|he built|~object marker|walls of|the|house|from|house|toward|with|panels of|cedars|from|floor of|the|house|to|sides of|the|ceiling|he covered|wood|from|inside|and|he covered|~object marker|floor of|the|house|with|panels of|cypress",
+      "direct": "1:And|2:he built|+:the~Supplied for English syntax|4:walls of|5:the|6:house|7,8,9:inside|10:with|11:panels of|12:cedars|;|13:from|+:the~Supplied for English syntax|14:floor of|15:the|16:house|17:to|+:the~Supplied for English syntax|18:sides of|19:the|20:ceiling|21:he covered|+:them with~Supplied for English syntax|22:wood|23,24:inside|,|25:and|26:he covered|+:the~Supplied for English syntax|28:floor of|29:the|30:house|31:with|32:panels of|33:cypress|.",
+      "omit": {
+        "3": "object marker",
+        "27": "object marker"
+      },
+      "transliteration": "wa|yyiḇen|ʾeṯ|qîrôṯ|ha|bayiṯ|mi|bayṯā|h|bə|ṣalʿôṯ|ʾărāzîm|mi|qarqaʿ|ha|bayiṯ|ʿaḏ|qîrôṯ|ha|sippun|ṣippāh|ʿēṣ|mi|bāyiṯ|wa|yəṣap̄|ʾeṯ|qarqaʿ|ha|bayiṯ|bə|ṣalʿôṯ|bərôšîm",
+      "notes": [
+        "The precise wood species rendered cypress is uncertain; Greek describes other materials explicitly."
+      ]
+    },
+    "lxx": {
+      "literal": "and|he built|the|walls|of the|house|with|timbers|cedar|from|the|floor|of the|house|and|as far as|the|beams|and|as far as|the|walls|he shaped|fitting|timbers|inside|and|he covered|the|inside|of the|house|with|panels|pine",
+      "direct": "1:And|2:he built|3:the|4:walls|5:of the|6:house|7:with|9:cedar|8:timbers|10:from|11:the|12:floor|13:of the|14:house|15:and|16:as far as|17:the|18:beams|19:and|20:as far as|21:the|22:walls|;|23:he shaped|26:the interior|,|24:fitting|25:timbers|+:together~Supplied for English syntax|,|27:and|28:he covered|29:the|30:inside|31:of the|32:house|33:with|35:pine|34:panels|.",
+      "omit": {},
+      "transliteration": "kai|ōikodomēsen|tous|toichous|tou|oikou|dia|xylōn|kedrinōn|apo|tou|edaphous|tou|oikou|kai|heōs|tōn|dokōn|kai|heōs|tōn|toichōn|ekoilostathmēsen|synechomenos|xylois|esōthen|kai|perieschen|to|esō|tou|oikou|en|pleurais|peukinais",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οἰκοδομέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "τοῖχος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "ξύλον",
+          "N.GEN.PL.N"
+        ],
+        [
+          "κέδρινος",
+          "ADJ.GEN.PL.N"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἔδαφος",
+          "N.GEN.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "δοκός",
+          "N.GEN.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "τοῖχος",
+          "N.GEN.PL.M"
+        ],
+        [
+          "κοιλοσταθμέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "συνέχω",
+          "V.PRES.MID-PASS.PTCP.NOM.SG.M"
+        ],
+        [
+          "ξύλον",
+          "N.DAT.PL.N"
+        ],
+        [
+          "ἔσωθεν",
+          "ADV"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "περιέχω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἔσω",
+          "ADV"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "πλευρά",
+          "N.DAT.PL.F"
+        ],
+        [
+          "πεύκινος",
+          "ADJ.DAT.PL.F"
+        ]
+      ],
+      "notes": [
+        "The unusual verb for shaping or lining the interior is rendered generally. Swete says pine panels on the inside; Hebrew specifies cypress panels on the floor."
+      ],
+      "source_ref": [
+        6,
+        16,
+        null
+      ]
+    }
+  },
+  "16": {
+    "mt": {
+      "literal": "and|he built|~object marker|twenty|cubits|from|recesses of|the|house|with|panels of|cedars|from|the|floor|as far as|the|walls|and|he built|for|it|from|inside|as|an inner sanctuary|as|holy place of|the|holy places",
+      "direct": "1:And|2:he built|4:twenty|5:cubits|6:from|+:the~Supplied for English syntax|7:recesses of|8:the|9:house|10:with|11:panels of|12:cedars|,|13:from|14:the|15:floor|16:as far as|17:the|18:walls|,|19:and|20:he built|21:for|22:it|23,24:within|25:as|26:an inner sanctuary|,|27:as|+:the~Supplied for English syntax|28:holy place of|29:the|30:holy places|.",
+      "omit": {
+        "3": "object marker"
+      },
+      "transliteration": "wa|yyiḇen|ʾeṯ|ʿeśrîm|ʾammā|ma|yarkəṯê|ha|bayiṯ|bə|ṣalʿôṯ|ʾărāzîm|min|ha|qarqaʿ|ʿaḏ|ha|qîrôṯ|wa|yyiḇen|l|ô|mi|bayiṯ|li|ḏəḇîr|lə|qōḏeš|ha|qŏḏāšîm",
+      "notes": [
+        "The separately exported oral reading supplies the rear parts, and the Hebrew says walls, not beams, at the end of the first span."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "and|he built|the|twenty|cubits|from|edge|of the|wall|the|side|the|one|from|the|floor|as far as|the|beams|and|he made|from|the|inner sanctuary|into|the|holy place|of the|holy places",
+      "direct": "1:And|2:he built|3:the|4:twenty|5:cubits|6:from|+:the~Supplied for English syntax|7:edge|8:of the|9:wall|,|10:the|13:one|11:side|14:from|15:the|16:floor|17:as far as|18:the|19:beams|,|20:and|21:he made|22:from|23:the|24:inner sanctuary|25:into|26:the|27:holy place|28:of the|29:holy places|.",
+      "omit": {
+        "12": "attributive article not repeated"
+      },
+      "transliteration": "kai|ōikodomēsen|tous|eikosi|pēcheis|ap᾿|akrou|tou|toichou|to|pleuron|to|hen|apo|tou|edaphous|heōs|tōn|dokōn|kai|epoiēsen|ek|tou|dabeir|eis|to|hagion|tōn|agiōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οἰκοδομέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "εἴκοσι",
+          "NUM"
+        ],
+        [
+          "πῆχυς",
+          "N.ACC.PL.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ἄκρον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "τοῖχος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πλευρόν",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἔδαφος",
+          "N.GEN.SG.N"
+        ],
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "δοκός",
+          "N.GEN.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "Δαβείρ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἅγιος",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἅγιος",
+          "ADJ.GEN.PL.N"
+        ]
+      ],
+      "notes": [
+        "Greek has beams where Hebrew has walls, and construes the following clause with from the inner sanctuary."
+      ],
+      "source_ref": [
+        6,
+        17,
+        null
+      ]
+    }
+  },
+  "17": {
+    "mt": {
+      "literal": "and|forty|in the|cubits|was|the|house|it|the|main hall|to|face of|it",
+      "direct": "1:And|6:the|7:house|8:itself|5:was|2:forty|3,4:cubits|,|+:that is~Supplied for English syntax|9:the|10:main hall|11,12:in front of|13:it|.",
+      "omit": {},
+      "transliteration": "wə|ʾarbāʿîm|bā|ʾammā|hāyā|ha|bāyiṯ|hûʾ|ha|hêḵāl|li|p̄ənā|y"
+    },
+    "lxx": {
+      "literal": "and|forty|cubits|was|the|main hall|before|face|of the|inner sanctuary|in|midst|of the|house|inside|to place|there|the|ark|of covenant|of Lord",
+      "direct": "1:And|5:the|6:main hall|4:was|2:forty|3:cubits|7,8:in front of|9:the|10:inner sanctuary|,|11:in|+:the~Supplied for English syntax|12:midst|13:of the|14:house|15:inside|,|16:to place|17:there|18:the|19:ark|+:of the~Supplied for English syntax|20:covenant|21:of the Lord|.",
+      "omit": {},
+      "transliteration": "kai|tesserakonta|pēchōn|ēn|ho|naos|kata|prosōpon|tou|dabeir|en|mesōi|tou|oikou|esōthen|dounai|ekei|tēn|kibōt]n|diathēkēs|Kyriou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τεσσεράκοντα",
+          "NUM"
+        ],
+        [
+          "πῆχυς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "εἰμί",
+          "V.IMPF.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Ναός",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "Δαβείρ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "μέσος",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἔσωθεν",
+          "ADV"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ἐκεῖ",
+          "ADV"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "κιβωτός",
+          "N.ACC.SG.F"
+        ],
+        [
+          "διαθήκη",
+          "N.GEN.SG.F"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        18,
+        null
+      ]
+    },
+    "mt_through": 19,
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek 6:18 gives the hall length and the ark purpose together; the intervening Hebrew description of carved cedar has no Greek counterpart in this placement."
+  },
+  "18": {
+    "mt": {
+      "literal": "and|cedar|for|the|house|inside|carving of|gourds|and|openings of|flowers|the|all|cedar|there was no|stone|seen",
+      "direct": "1:And|+:the~Supplied for English syntax|2:cedar|3:for|4:the|5:house|6:inside|+:had~Supplied for English syntax|7:carving of|8:gourds|9:and|10:open|11:flowers|.|12:The|13:whole|+:was~Supplied for English syntax|14:cedar|;|15:No|16:stone|17:was seen|.",
+      "omit": {},
+      "transliteration": "wə|ʾerez|ʾel|ha|bayiṯ|pənîmāh|miqlaʿaṯ|pəqāʿîm|û|p̄əṭûrê|ṣiṣṣîm|ha|kkōl|ʾerez|ʾên|ʾeḇen|nirʾâ",
+      "notes": [
+        "The carved forms are traditionally understood as gourds and open flowers."
+      ]
+    }
+  },
+  "19": {
+    "mt": {
+      "literal": "and|an inner sanctuary|in|midst of|the|house|from|within|he prepared|to|place|there|~object marker|ark of|covenant of|Yahweh",
+      "direct": "1:And|9:he prepared|2:an inner sanctuary|3:in|+:the~Supplied for English syntax|4:midst of|5:the|6:house|7,8:within|10:to|11:place|12:there|+:the~Supplied for English syntax|14:ark of|+:the~Supplied for English syntax|15:covenant of|16:Yahweh|.",
+      "omit": {
+        "13": "object marker"
+      },
+      "transliteration": "û|ḏəḇîr|bə|ṯôḵ|ha|bayiṯ|mi|pənîmāh|hēḵîn|lə|ṯittēn|šām|ʾeṯ|ʾărôn|bərîṯ|YHWH"
+    }
+  },
+  "20": {
+    "mt": {
+      "literal": "and|to|face of|the|inner sanctuary|twenty|cubits|length|and|twenty|cubits|width|and|twenty|cubits|height of|its|and|he overlaid|it|gold|pure|and|he overlaid|an altar|cedar",
+      "direct": "1:And|2,3:within|4:the|5:inner sanctuary|+:it was~Supplied for English syntax|6:twenty|7:cubits|+:in~Supplied for English syntax|8:length|9:and|10:twenty|11:cubits|+:in~Supplied for English syntax|12:width|13:and|14:twenty|15:cubits|+:in~Supplied for English syntax|17:its|16:height|,|18:and|19:he overlaid|20:it|+:with~Supplied for English syntax|22:pure|21:gold|,|23:and|24:he overlaid|25:an altar|+:with~Supplied for English syntax|26:cedar|.",
+      "omit": {},
+      "transliteration": "wə|li|p̄ənê|ha|dəḇîr|ʿeśrîm|ʾammā|ʾōreḵ|wə|ʿeśrîm|ʾammā|rōḥaḇ|wə|ʿeśrîm|ʾammā|qômāṯ|ô|wa|yəṣappē|hû|zāhāḇ|sāḡûr|wa|yəṣap̄|mizbēaḥ|ʾārez",
+      "notes": [
+        "The expression literally says before the inner sanctuary, but the dimensions are commonly understood as those of the inner chamber."
+      ]
+    },
+    "lxx": {
+      "literal": "twenty|cubits|length|and|twenty|cubits|width|and|twenty|cubits|the|height|its",
+      "direct": "1:twenty|2:cubits|+:in~Supplied for English syntax|3:length|,|4:and|5:twenty|6:cubits|+:in~Supplied for English syntax|7:width|,|8:and|9:twenty|10:cubits|+:in~Supplied for English syntax|13:its|12:height|.",
+      "omit": {
+        "11": "possessive replaces article"
+      },
+      "transliteration": "eikosi|pēcheis|mēkos|kai|eikosi|pēcheis|platos|kai|eikosi|pēcheis|to|hypsos|autou",
+      "morphology": [
+        [
+          "εἴκοσι",
+          "NUM"
+        ],
+        [
+          "πῆχυς",
+          "N.ACC.PL.M"
+        ],
+        [
+          "μῆκος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἴκοσι",
+          "NUM"
+        ],
+        [
+          "πῆχυς",
+          "N.ACC.PL.M"
+        ],
+        [
+          "πλάτος",
+          "N.NOM.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἴκοσι",
+          "NUM"
+        ],
+        [
+          "πῆχυς",
+          "N.ACC.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὕψος",
+          "N.NOM.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        19,
+        null
+      ]
+    },
+    "lxx_continuations": [
+      {
+        "literal": "and|he overlaid|it|with gold|refined|and|he made|an altar|before|face|of the|inner sanctuary|and|he overlaid|it|with gold",
+        "direct": "1:And|2:he overlaid|3:it|5:with refined|4:gold|,|6:and|7:he made|8:an altar|9,10:before|11:the|12:inner sanctuary|,|13:and|14:he overlaid|15:it|16:with gold|.",
+        "omit": {},
+        "transliteration": "kai|perieschen|auton|chrysiōi|synkekleismenōi|kai|epoiēsen|thysiastērion|kata|prosōpon|tou|dabeir|kai|perieschen|auton|chrysiōi",
+        "morphology": [
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "περιέχω",
+            "V.AOR.ACT.IND.3SG"
+          ],
+          [
+            "αὐτός",
+            "PRON.ACC.SG.M"
+          ],
+          [
+            "χρυσίον",
+            "N.DAT.SG.N"
+          ],
+          [
+            "συγκλείω",
+            "V.PERF.PASS.PTCP.DAT.SG.N"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ποιέω",
+            "V.AOR.ACT.IND.3SG"
+          ],
+          [
+            "θυσιαστήριον",
+            "N.ACC.SG.N"
+          ],
+          [
+            "κατά",
+            "PREP"
+          ],
+          [
+            "πρόσωπον",
+            "N.ACC.SG.N"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.SG.M"
+          ],
+          [
+            "Δαβείρ",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "περιέχω",
+            "V.AOR.ACT.IND.3SG"
+          ],
+          [
+            "αὐτός",
+            "PRON.ACC.SG.M"
+          ],
+          [
+            "χρυσίον",
+            "N.DAT.SG.N"
+          ]
+        ],
+        "notes": [
+          "Greek says he made and gilded the altar; Hebrew also mentions cedar and golden chains."
+        ]
+      }
+    ],
+    "mt_through": 21,
+    "mapping_relation": "partial",
+    "mapping_provenance": "Both give the inner measurements and the gold overlay. The Hebrew alone here gives cedar overlay and chains; the Greek has its own altar-making and gilding wording."
+  },
+  "21": {
+    "mt": {
+      "literal": "and|overlaid|Solomon|~object marker|the|house|from|inside|gold|pure|and|he passed|with|chains|of gold|to|face of|the|inner sanctuary|and|he overlaid|it|gold",
+      "direct": "1:And|3:Solomon|2:overlaid|5:the|6:house|7,8:inside|+:with~Supplied for English syntax|10:pure|9:gold|;|11:and|12:he stretched|13,14:chains|15:of gold|16,17:before|18:the|19:inner sanctuary|,|20:and|21:he overlaid|22:it|+:with~Supplied for English syntax|23:gold|.",
+      "omit": {
+        "4": "object marker"
+      },
+      "transliteration": "wa|yəṣap̄|šəlōmō|ʾeṯ|ha|bayiṯ|mi|pənîmāh|zāhāḇ|sāḡûr|wa|yəʿabbēr|ḇ|rəṯîqôṯ|zāhāḇ|li|p̄ənê|ha|dəḇîr|wa|yəṣappē|hû|zāhāḇ",
+      "notes": [
+        "The chains have separate written and oral forms. The last object pronoun does not have an explicit repeated noun."
+      ],
+      "export_readings": true
+    }
+  },
+  "22": {
+    "mt": {
+      "literal": "and|~object marker|all|the|house|he overlaid|gold|until|completion of|all|the|house|and|all|the|altar|which|for the|inner sanctuary|he overlaid|gold",
+      "direct": "1:And|6:he overlaid|3:all|4:the|5:house|+:with~Supplied for English syntax|7:gold|8:until|+:the~Supplied for English syntax|9:completion of|10:all|11:the|12:house|,|13:and|20:he overlaid|14:all|15:the|16:altar|17:which|+:was~Supplied for English syntax|18:for the|19:inner sanctuary|+:with~Supplied for English syntax|21:gold|.",
+      "omit": {
+        "2": "object marker"
+      },
+      "transliteration": "wə|ʾeṯ|kol|ha|bayiṯ|ṣippāh|zāhāḇ|ʿaḏ|tōm|kol|ha|bāyiṯ|wə|ḵol|ha|mmizbēaḥ|ʾăšer|la|dəḇîr|ṣippāh|zāhāḇ"
+    },
+    "lxx": {
+      "literal": "and|whole|the|house|he overlaid|with gold|until|completion|of all|of the|house",
+      "direct": "1:And|5:he overlaid|3:the|2:whole|4:house|6:with gold|7:until|+:the~Supplied for English syntax|8:completion|9:of all|10:of the|11:house|.",
+      "omit": {},
+      "transliteration": "kai|holon|ton|oikon|perieschen|chrysiōi|heōs|synteleias|pantos|tou|oikou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὅλος",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "περιέχω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "χρυσίον",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "συντέλεια",
+          "N.GEN.SG.F"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        21,
+        null
+      ]
+    }
+  },
+  "23": {
+    "mt": {
+      "literal": "and|he made|in the|inner sanctuary|two|cherubim|wood of|oil|ten|cubits|height of|its",
+      "direct": "1:And|2:he made|3:in the|4:inner sanctuary|5:two|6:cherubim|+:of~Supplied for English syntax|8:oil-tree|7:wood|,|9:ten|10:cubits|+:in~Supplied for English syntax|12:their|11:height|.",
+      "omit": {},
+      "transliteration": "wa|yyaʿaś|ba|dəḇîr|šənê|ḵərûḇîm|ʿăṣê|šāmen|ʿeśer|ʾammôṯ|qômāṯ|ô",
+      "notes": [
+        "Oil tree is traditionally identified here as olive; the more general Hebrew designation is retained. The singular height is distributive in context."
+      ]
+    },
+    "lxx": {
+      "literal": "and|he made|in|the|inner sanctuary|two|cherubim|ten|cubits|-cubits|size|measured",
+      "direct": "1:And|2:he made|3:in|4:the|5:inner sanctuary|6:two|7:cherubim|,|8:ten|9:cubits|+:in~Supplied for English syntax|12:measured|11:size|.",
+      "omit": {
+        "10": "duplicated fragment of the preceding cubit word"
+      },
+      "transliteration": "kai|epoiēsen|en|tōi|dabeir|dyo|cheroubein|deka|pēcheōn|cheōn|megethos|estathmōmenon",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Δαβείρ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "δύο",
+          "NUM"
+        ],
+        [
+          "χερουβίμ",
+          "PROPER.INDECL"
+        ],
+        [
+          "δέκα",
+          "NUM"
+        ],
+        [
+          "πῆχυς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "πῆχυς",
+          "FRAG"
+        ],
+        [
+          "μέγεθος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "σταθμόω",
+          "V.PERF.PASS.PTCP.ACC.SG.N"
+        ]
+      ],
+      "notes": [
+        "The repeated fragment χεων is kept in the source and literal layers. Greek does not name the wood here."
+      ],
+      "source_ref": [
+        6,
+        22,
+        null
+      ]
+    }
+  },
+  "24": {
+    "mt": {
+      "literal": "and|five|cubits|wing of|the|cherub|the|one|and|five|cubits|wing of|the|cherub|the|second|ten|cubits|from|tips of|wings of|its|and|to|tips of|wings of|its",
+      "direct": "1:And|+:the~Supplied for English syntax|4:wing of|5:the|8:one|6:cherub|+:was~Supplied for English syntax|2:five|3:cubits|,|9:and|+:the~Supplied for English syntax|12:wing of|13:the|16:second|14:cherub|+:was~Supplied for English syntax|10:five|11:cubits|;|17:ten|18:cubits|19:from|+:the~Supplied for English syntax|20:tips of|22:its|21:wings|23:and|24:to|+:the~Supplied for English syntax|25:tips of|27:its|26:wings|.",
+      "omit": {
+        "7": "attributive articles not repeated",
+        "15": "attributive articles not repeated"
+      },
+      "transliteration": "wə|ḥāmēš|ʾammôṯ|kənap̄|ha|kərûḇ|hā|ʾeḥāṯ|wə|ḥāmēš|ʾammôṯ|kənap̄|ha|kərûḇ|ha|ššēnîṯ|ʿeśer|ʾammôṯ|mi|qəṣôṯ|kənāp̄āy|w|wə|ʿaḏ|qəṣôṯ|kənāp̄āy|w",
+      "notes": [
+        "Hebrew repeats “cherub” in the two wing descriptions and uses singular possessives in the span."
+      ]
+    },
+    "lxx": {
+      "literal": "and|five|cubits|wing|its|the|second|but|in|cubit|ten|from|part|of wing|its",
+      "direct": "1:And|5:its|4:wing|+:was~Supplied for English syntax|2:five|3:cubits|,|8:but|6:the|7:second|+:was~Supplied for English syntax|11:ten|9,10:cubits|12:from|+:the~Supplied for English syntax|13:part|+:of~Supplied for English syntax|15:its|14:wing|.",
+      "omit": {},
+      "transliteration": "kai|pente|pēcheōn|pterygion|autou|to|deuteron|de|en|pēchei|deka|apo|merous|pterygiou|autou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πέντε",
+          "NUM"
+        ],
+        [
+          "πῆχυς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "πτερύγιον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "δεύτερος",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "πῆχυς",
+          "N.DAT.SG.M"
+        ],
+        [
+          "δέκα",
+          "NUM"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "μέρος",
+          "N.GEN.SG.N"
+        ],
+        [
+          "πτερύγιον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "The difficult Greek measures are not rewritten to match the two five-cubit Hebrew wings."
+      ],
+      "source_ref": [
+        6,
+        23,
+        null
+      ]
+    }
+  },
+  "25": {
+    "mt": {
+      "literal": "and|ten|in the|cubits|the|cherub|the|second|measure|one|and|shape|one|for|two|the|cherubim",
+      "direct": "1:And|5:the|8:second|6:cherub|+:was~Supplied for English syntax|2:ten|3,4:cubits|;|14:for|15:both|16:the|17:cherubim|+:there was~Supplied for English syntax|10:one|9:measure|11:and|13:one|12:shape|.",
+      "omit": {
+        "7": "attributive article not repeated"
+      },
+      "transliteration": "wə|ʿeśer|bā|ʾammā|ha|kərûḇ|ha|ššēnî|middāh|ʾaḥaṯ|wə|qeṣeḇ|ʾeḥāḏ|li|šənê|ha|kəruḇîm"
+    },
+    "lxx": {
+      "literal": "thus|for the|cherub|the|second|in|measure|one|completion|one|for both|completion|one",
+      "direct": "1:Thus|2:for the|5:second|3:cherub|,|6:in|8:one|7:measure|,|10:one|9:completion|11:for both|,|13:one|12:completion|.",
+      "omit": {
+        "4": "attributive article not repeated"
+      },
+      "transliteration": "houtōs|tōi|cherous|tōi|deuterōi|en|metrōi|heni|synteleia|mia|amphoterois|synteleia|mia",
+      "morphology": [
+        [
+          "οὕτως",
+          "ADV"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "χερουβίν",
+          "N.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "δεύτερος",
+          "ADJ.DAT.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "μέτρον",
+          "N.DAT.SG.N"
+        ],
+        [
+          "εἷς",
+          "NUM.DAT.SG.N"
+        ],
+        [
+          "συντέλεια",
+          "N.NOM.SG.F"
+        ],
+        [
+          "μία",
+          "NUM"
+        ],
+        [
+          "ἀμφότερος",
+          "ADJ.DAT.PL.M"
+        ],
+        [
+          "συντέλεια",
+          "N.NOM.SG.F"
+        ],
+        [
+          "μία",
+          "NUM"
+        ]
+      ],
+      "notes": [
+        "The pinned χεροὺς is understood as the cherub. Both occurrences of “one completion” are retained."
+      ],
+      "source_ref": [
+        6,
+        24,
+        null
+      ]
+    }
+  },
+  "26": {
+    "mt": {
+      "literal": "height of|the|cherub|the|one|ten|in the|cubits|and|so|the|cherub|the|second",
+      "direct": "+:The~Supplied for English syntax|1:height of|2:the|5:one|3:cherub|+:was~Supplied for English syntax|6:ten|7,8:cubits|,|9:and|10:so|11:the|14:second|12:cherub|.",
+      "omit": {
+        "4": "attributive articles not repeated",
+        "13": "attributive articles not repeated"
+      },
+      "transliteration": "qômaṯ|ha|kərûḇ|hā|ʾeḥāḏ|ʿeśer|bā|ʾammā|wə|ḵēn|ha|kərûḇ|ha|ššēnî"
+    },
+    "lxx": {
+      "literal": "and|the|height|of the|cherub|in|cubit|and|thus|the|cherub|the|second",
+      "direct": "1:And|2:the|3:height|4:of the|5:cherub|+:was~Supplied for English syntax|6:in|7:cubits|,|8:and|9:thus|10:the|13:second|11:cherub|.",
+      "omit": {
+        "12": "attributive article not repeated"
+      },
+      "transliteration": "kai|to|hypsos|tou|cheroubein|en|pēei|kai|houtōs|to|cheroubein|to|deuteron",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὕψος",
+          "N.NOM.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "χερουβίμ",
+          "PROPER.INDECL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "πῆχυς",
+          "N.DAT.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὕτως",
+          "ADV"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "χερουβίμ",
+          "PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "δεύτερος",
+          "ADJ.NOM.SG.N"
+        ]
+      ],
+      "notes": [
+        "Swete’s pinned line supplies no numeral for height here; ten is not imported from the Hebrew."
+      ],
+      "source_ref": [
+        6,
+        25,
+        null
+      ]
+    }
+  },
+  "27": {
+    "mt": {
+      "literal": "and|he placed|~object marker|the|cherubim|in|midst of|the|house|the|inner|and|they spread|~object marker|wings of|the|cherubim|and|touched|wing of|the|one|against the|wall|and|wing of|the|cherub|the|second|was touching|against the|wall|the|second|and|wings of|their|toward|midst of|the|house|were touching|wing|to|wing",
+      "direct": "1:And|2:he placed|4:the|5:cherubim|6:in|+:the~Supplied for English syntax|7:midst of|8:the|11:inner|9:house|,|12:and|13:they spread|+:the~Supplied for English syntax|15:wings of|16:the|17:cherubim|.|18:And|+:the~Supplied for English syntax|20:wing of|21:the|22:one|19:touched|23:against the|24:wall|25:and|+:the~Supplied for English syntax|26:wing of|27:the|30:second|28:cherub|31:was touching|32:against the|35:second|33:wall|,|36:and|38:their|37:wings|39:toward|+:the~Supplied for English syntax|40:midst of|41:the|42:house|43:were touching|44:wing|45:to|46:wing|.",
+      "omit": {
+        "10": "attributive articles not repeated",
+        "29": "attributive articles not repeated",
+        "34": "attributive articles not repeated",
+        "3": "object marker",
+        "14": "object marker"
+      },
+      "transliteration": "wa|yyittēn|ʾeṯ|ha|kərûḇîm|bə|ṯôḵ|ha|bayiṯ|ha|pənîmî|wa|yip̄rəśû|ʾeṯ|kanp̄ê|ha|kəruḇîm|wa|tiggaʿ|kənap̄|hā|ʾeḥāḏ|ba|qîr|û|ḵənap̄|ha|kərûḇ|ha|ššēnî|nōḡaʿaṯ|ba|qîr|ha|ššēnî|wə|ḵanp̄ê|hem|ʾel|tôḵ|ha|bayiṯ|nōḡəʿōṯ|kānāp̄|ʾel|kānāp̄"
+    },
+    "lxx": {
+      "literal": "and|both|cherubim|in|midst|of the|house|the|innermost|and|he spread out|the|wings|their|and|touched|wing|one|the|wall|and|wing|touched|the|wall|the|second|the|wings|its|the ones|in|midst|of the|house|touched|wing|wing",
+      "direct": "1:And|2:both|3:cherubim|+:were~Supplied for English syntax|4:in|+:the~Supplied for English syntax|5:midst|6:of the|9:innermost|7:house|;|10:and|11:he spread out|14:their|13:wings|.|15:And|18:one|17:wing|16:touched|19:the|20:wall|21:and|+:a~Supplied for English syntax|22:wing|23:touched|24:the|27:second|25:wall|;|30:its|29:wings|31:that were|32:in|+:the~Supplied for English syntax|33:midst|34:of the|35:house|36:touched|37:wing|38:to wing|.",
+      "omit": {
+        "8": "attributive articles not repeated",
+        "26": "attributive articles not repeated",
+        "12": "possessives replace articles",
+        "28": "possessives replace articles"
+      },
+      "transliteration": "kai|amphotera|cheroubein|en|mesōi|tou|oikou|tou|esōtatou|kai|diepetasen|tas|pterygas|autōn|kai|hēpteto|pteryx|mia|tou|toichou|kai|pteryx|hēupteto|tou|toichou|tou|deuterou|hai|pteryges|autou|hai|en|mesō|tou|oikou|hēptonto|pteryx|pterygos",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀμφότερος",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "χερουβίμ",
+          "PROPER.INDECL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "μέσος",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἔσω",
+          "ADJ.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "διαπετάννυμι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "πτέρυξ",
+          "N.ACC.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἅπτομαι",
+          "V.IMPF.MID.IND.3SG"
+        ],
+        [
+          "πτέρυξ",
+          "N.NOM.SG.F"
+        ],
+        [
+          "μία",
+          "NUM"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "τοῖχος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πτέρυξ",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἅπτομαι",
+          "V.IMPF.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "τοῖχος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "δεύτερος",
+          "ADJ.GEN.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "πτέρυξ",
+          "N.NOM.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "μέσος",
+          "ADJ.DAT.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἅπτομαι",
+          "V.IMPF.MID.IND.3PL"
+        ],
+        [
+          "πτέρυξ",
+          "N.NOM.SG.F"
+        ],
+        [
+          "πτέρυξ",
+          "N.GEN.SG.F"
+        ]
+      ],
+      "notes": [
+        "The final “its wings” represents the singular Greek αὐτοῦ, after earlier “their wings”."
+      ],
+      "source_ref": [
+        6,
+        26,
+        null
+      ]
+    }
+  },
+  "28": {
+    "mt": {
+      "literal": "and|he overlaid|~object marker|the|cherubim|gold",
+      "direct": "1:And|2:he overlaid|4:the|5:cherubim|+:with~Supplied for English syntax|6:gold|.",
+      "omit": {
+        "3": "object marker"
+      },
+      "transliteration": "wa|yəṣap̄|ʾeṯ|ha|kərûḇîm|zāhāḇ"
+    },
+    "lxx": {
+      "literal": "and|he overlaid|the|cherubim|with gold",
+      "direct": "1:And|2:he overlaid|3:the|4:cherubim|5:with gold|.",
+      "omit": {},
+      "transliteration": "kai|perieschen|ta|cheroubein|chrysiōi",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "περιέχω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "χερουβίμ",
+          "PROPER.INDECL"
+        ],
+        [
+          "χρυσίον",
+          "N.DAT.SG.N"
+        ]
+      ],
+      "source_ref": [
+        6,
+        27,
+        null
+      ]
+    }
+  },
+  "29": {
+    "mt": {
+      "literal": "and|~object marker|all|walls of|the|house|all around|he carved|engravings of|carvings|cherubim|and|palm trees|and|open forms of|flowers|from|to|inside|and|to the|outside",
+      "direct": "1:And|8:he carved|9,10:engravings|+:of~Supplied for English syntax|11:cherubim|12:and|13:palm trees|14:and|15:open|16:flowers|+:on~Supplied for English syntax|3:all|+:the~Supplied for English syntax|4:walls of|5:the|6:house|7:all around|,|17,18:both|19:inside|20:and|21,22:outside|.",
+      "omit": {
+        "2": "object marker"
+      },
+      "transliteration": "wə|ʾēṯ|kol|qîrôṯ|ha|bayiṯ|mēsaḇ|qālaʿ|pittûḥê|miqləʿôṯ|kərûḇîm|wə|ṯimmōrōṯ|û|p̄əṭûrê|ṣiṣṣîm|mi|llî|p̄ənîm|wə|la|ḥîṣôn"
+    },
+    "lxx": {
+      "literal": "all|the|walls|of the|house|around|carved forms|he inscribed|with a stylus|cherubim|and|palms|in the|interior|and|in the|exterior",
+      "direct": "8:He inscribed|7:carved forms|+:on~Supplied for English syntax|1:all|2:the|3:walls|4:of the|5:house|6:around|9:with a stylus|:|10:cherubim|11:and|12:palms|13:in the|14:interior|15:and|16:in the|17:exterior|.",
+      "omit": {},
+      "transliteration": "pantas|tous|toichous|tou|oikou|kyklōi|ekkolapta|egrapsen|graphidi|cheroubein|kai|phoinikes|tōi|esōterōi|kai|tōi|exōterōi",
+      "morphology": [
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "τοῖχος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "κύκλῳ",
+          "ADV"
+        ],
+        [
+          "ἐκκολαπτός",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "γράφω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "γραφίς",
+          "N.DAT.SG.F"
+        ],
+        [
+          "χερουβίμ",
+          "PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "φοῖνιξ",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ἔσω",
+          "ADJ.DAT.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ἔξω",
+          "ADJ.DAT.SG.M"
+        ]
+      ],
+      "notes": [
+        "Greek names the engraving tool and lists cherubim and palms, without the separate Hebrew flowers here."
+      ],
+      "source_ref": [
+        6,
+        28,
+        null
+      ]
+    }
+  },
+  "30": {
+    "mt": {
+      "literal": "and|~object marker|floor of|the|house|he overlaid|gold|to|inside|and|to the|outside",
+      "direct": "1:And|6:he overlaid|+:the~Supplied for English syntax|3:floor of|4:the|5:house|+:with~Supplied for English syntax|7:gold|8:both|9:inside|10:and|11,12:outside|.",
+      "omit": {
+        "2": "object marker"
+      },
+      "transliteration": "wə|ʾeṯ|qarqaʿ|ha|bayiṯ|ṣippāh|zāhāḇ|li|p̄ənîmā|wə|la|ḥîṣôn"
+    },
+    "lxx": {
+      "literal": "and|the|floor|of the|house|he overlaid|with gold|of the|innermost|and|of the|outermost",
+      "direct": "1:And|6:he overlaid|2:the|3:floor|4:of the|5:house|7:with gold|,|8:of the|9:innermost|10:and|11:of the|12:outermost|.",
+      "omit": {},
+      "transliteration": "kai|to|edaphos|tou|oikou|perieschen|chrysiōi|tou|esōtatou|kai|tou|exōtatou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἔδαφος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "περιέχω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "χρυσίον",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἔσω",
+          "ADJ.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἔξω",
+          "ADJ.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        29,
+        null
+      ]
+    }
+  },
+  "31": {
+    "mt": {
+      "literal": "and|~object marker|entrance of|the|inner sanctuary|he made|doors|wood of|oil|the|lintel|doorposts|a fifth",
+      "direct": "1:And|+:for the~Supplied for English syntax|3:entrance of|4:the|5:inner sanctuary|,|6:he made|7:doors|+:of~Supplied for English syntax|9:oil-tree|8:wood|;|10:the|11:lintel|+:and~Supplied for English syntax|12:doorposts|+:made~Supplied for English syntax|13:a fifth|.",
+      "omit": {
+        "2": "object marker"
+      },
+      "transliteration": "wə|ʾēṯ|peṯaḥ|ha|dəḇîr|ʿāśā|dalṯôṯ|ʿăṣê|šāmen|hā|ʾayil|məzûzôṯ|ḥămišîṯ",
+      "notes": [
+        "The exact geometry expressed by “a fifth” is uncertain; it may describe size or a five-sided frame."
+      ]
+    },
+    "lxx": {
+      "literal": "and|for the|doorway|of the|inner sanctuary|he made|doors|wooden|of juniper",
+      "direct": "1:And|6:he made|9:juniper|8:wood|7:doors|2:for the|3:doorway|4:of the|5:inner sanctuary|.",
+      "omit": {},
+      "transliteration": "kai|tōi|thyrōmati|tou|dybeir|epoiēsen|thyras|xylinōn|arkeuthinōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "θύρωμα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "δαβείρ",
+          "N.INDECL"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "θύρα",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ξύλινος",
+          "ADJ.GEN.PL.F"
+        ],
+        [
+          "ἀρκεύθινος",
+          "ADJ.GEN.PL.F"
+        ]
+      ],
+      "notes": [
+        "Greek gives juniper wood. Hebrew names the oil tree wood."
+      ],
+      "source_ref": [
+        6,
+        30,
+        null
+      ]
+    },
+    "lxx_continuations": [
+      {
+        "literal": "porticoes|fourfold",
+        "direct": "1:porticoes|2:fourfold|.",
+        "omit": {},
+        "transliteration": "stoai|tetraplōs",
+        "morphology": [
+          [
+            "στοά",
+            "N.NOM.PL.F"
+          ],
+          [
+            "τετραπλῶς",
+            "ADV"
+          ]
+        ],
+        "notes": [
+          "The short Greek fragment does not specify what relationship the fourfold porticoes have to the doors."
+        ]
+      }
+    ],
+    "mt_through": 33,
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek has the inner door material and a fragment about porticoes. The Hebrew also details the doorposts and overlay at this point; the grouped passage preserves the original divisions."
+  },
+  "32": {
+    "mt": {
+      "literal": "and|two|doors|wood of|oil|and|he carved|on|them|carvings of|cherubim|and|palm trees|and|open forms of|flowers|and|he covered|gold|and|he brought down|upon|the|cherubim|and|upon|the|palm trees|~object marker|the|gold",
+      "direct": "1:And|+:there were~Supplied for English syntax|2:two|3:doors|+:of~Supplied for English syntax|5:oil-tree|4:wood|,|6:and|7:he carved|8:on|9:them|10:carvings of|11:cherubim|12:and|13:palm trees|14:and|15:open|16:flowers|,|17:and|18:he covered|+:them with~Supplied for English syntax|19:gold|;|20:and|21:he applied|30:the|31:gold|22:upon|23:the|24:cherubim|25:and|26:upon|27:the|28:palm trees|.",
+      "omit": {
+        "29": "object marker"
+      },
+      "transliteration": "û|šətê|dalṯôṯ|ʿăṣê|šemen|wə|qālaʿ|ʿălê|hem|miqləʿôṯ|kərûḇîm|wə|ṯimmōrôṯ|û|p̄əṭûrê|ṣiṣṣîm|wə|ṣippāh|zāhāḇ|wa|yāreḏ|ʿal|ha|kərûḇîm|wə|ʿal|ha|timmōrôṯ|ʾeṯ|ha|zzāhāḇ"
+    }
+  },
+  "33": {
+    "mt": {
+      "literal": "and|so|he made|for|entrance of|the|main hall|doorposts|wood of|oil|from|with|a fourth",
+      "direct": "1:And|2:so|3:he made|8:doorposts|+:of~Supplied for English syntax|10:oil-tree|9:wood|4:for|+:the~Supplied for English syntax|5:entrance of|6:the|7:main hall|,|11,12:of|13:a fourth|.",
+      "omit": {},
+      "transliteration": "wə|ḵēn|ʿāśā|lə|p̄eṯaḥ|ha|hêḵāl|məzûzôṯ|ʿăṣê|šāmen|mē|ʾēṯ|rəḇîʿîṯ",
+      "notes": [
+        "The final Hebrew expression literally says from a fourth; it is uncertain whether this refers to a quarter or a four-sided shape."
+      ]
+    }
+  },
+  "34": {
+    "mt": {
+      "literal": "and|two|doors|wood of|cypress|two|leaves|the|door|the|one|folding|and|two|leaves|the|door|the|second|folding",
+      "direct": "1:And|+:there were~Supplied for English syntax|2:two|3:doors|+:of~Supplied for English syntax|4:wood of|5:cypress|:|6:two|7:leaves|+:of~Supplied for English syntax|8:the|11:one|9:door|+:were~Supplied for English syntax|12:folding|,|13:and|14:two|15:leaves|+:of~Supplied for English syntax|16:the|19:second|17:door|+:were~Supplied for English syntax|20:folding|.",
+      "omit": {
+        "10": "attributive articles not repeated",
+        "18": "attributive articles not repeated"
+      },
+      "transliteration": "û|šətê|ḏalṯôṯ|ʿăṣê|ḇərôšîm|šənê|ṣəlāʿîm|ha|deleṯ|hā|ʾaḥaṯ|gəlîlîm|û|šənê|qəlāʿîm|ha|deleṯ|ha|ššēnîṯ|gəlîlîm"
+    },
+    "lxx": {
+      "literal": "in|both|the|doors|wood|pine|two|folds|and|the|door|the|one|and|pivots|their|and|two|folds|the|door|the|second|turning",
+      "direct": "1:In|2:both|3:the|4:doors|+:was~Supplied for English syntax|6:pine|5:wood|:|7:two|8:folds|9:for|10:the|13:one|11:door|14:and|16:their|15:pivots|,|17:and|18:two|19:folds|+:for~Supplied for English syntax|20:the|23:second|21:door|,|24:turning|.",
+      "omit": {
+        "12": "attributive articles not repeated",
+        "22": "attributive articles not repeated"
+      },
+      "transliteration": "en|amphoterais|tais|thyrais|xyla|peukina|dyo|ptychai|kai|hē|thyra|hē|mia|kai|stropheis|autōn|kai|dyo|piychai|hē|thyra|hē|Deutera|strephomena",
+      "morphology": [
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ἀμφότερος",
+          "ADJ.DAT.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.F"
+        ],
+        [
+          "θύρα",
+          "N.DAT.PL.F"
+        ],
+        [
+          "ξύλον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "πεύκινος",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "δύο",
+          "NUM"
+        ],
+        [
+          "πτυχή",
+          "N.NOM.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "θύρα",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "μία",
+          "NUM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "στροφεύς",
+          "N.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δύο",
+          "NUM"
+        ],
+        [
+          "πτυχή",
+          "N.NOM.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "θύρα",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "δεύτερος",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "στρέφω",
+          "V.PRES.MID.PTCP.NOM.PL.N"
+        ]
+      ],
+      "notes": [
+        "The Greek uses pine and explicitly mentions pivots. The final turning word is retained without assigning a new subject."
+      ],
+      "source_ref": [
+        6,
+        32,
+        null
+      ]
+    }
+  },
+  "35": {
+    "mt": {
+      "literal": "and|he carved|cherubim|and|palm trees|and|open forms of|flowers|and|he overlaid|gold|fitted|upon|the|carving",
+      "direct": "1:And|2:he carved|3:cherubim|4:and|5:palm trees|6:and|7:open|8:flowers|,|9:and|10:he overlaid|+:them with~Supplied for English syntax|11:gold|12:fitted|13:upon|14:the|15:carving|.",
+      "omit": {},
+      "transliteration": "wə|qālaʿ|kərûḇîm|wə|ṯimmōrôṯ|û|p̄əṭurê|ṣiṣṣîm|wə|ṣippāh|zāhāḇ|məyuššār|ʿal|ha|məḥuqqe"
+    },
+    "lxx": {
+      "literal": "carved|cherubim|and|palms|and|spread out|petals|and|overlaid|with gold|brought down|on|the|impression",
+      "direct": "1:carved|2:cherubim|3:and|4:palms|5:and|6:spread out|7:petals|,|8:and|9:overlaid|10:with gold|11:brought down|12:on|13:the|14:impression|.",
+      "omit": {},
+      "transliteration": "ekkekolammena|cheroubein|kai|phoinikes|kai|diapepetasmena|petala|kai|periechomena|chrysiōi|katagomenōi|epi|tēn|ektypōsin",
+      "morphology": [
+        [
+          "ἐκκολάπτω",
+          "V.PERF.PASS.PTCP.NOM.PL.N"
+        ],
+        [
+          "χερουβίμ",
+          "PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "φοῖνιξ",
+          "N.NOM.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "διαπετάννυμι",
+          "V.PERF.PASS.PTCP.NOM.PL.N"
+        ],
+        [
+          "πέταλον",
+          "N.NOM.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "περιέχω",
+          "V.PRES.PASS.PTCP.NOM.PL.N"
+        ],
+        [
+          "χρυσίον",
+          "N.DAT.SG.N"
+        ],
+        [
+          "κατάγω",
+          "V.PRES.PASS.PTCP.DAT.SG.N"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἐκτύπωσις",
+          "N.ACC.SG.F"
+        ]
+      ],
+      "source_ref": [
+        6,
+        33,
+        null
+      ]
+    }
+  },
+  "36": {
+    "mt": {
+      "literal": "and|he built|~object marker|the|court|the|inner|three|courses of|hewn stone|and|a course of|cut wood of|cedars",
+      "direct": "1:And|2:he built|4:the|7:inner|5:court|+:with~Supplied for English syntax|8:three|9:courses of|10:hewn stone|11:and|12:a course of|13:cut wood of|14:cedars|.",
+      "omit": {
+        "6": "attributive article not repeated",
+        "3": "object marker"
+      },
+      "transliteration": "wa|yyiḇen|ʾeṯ|he|ḥāṣēr|ha|pənîmîṯ|šəlōšāh|ṭûrê|ḡāzîṯ|wə|ṭûr|kəruṯōṯ|ʾărāzîm"
+    },
+    "lxx": {
+      "literal": "and|he built|the|court|the|innermost|three|rows|of unhewn stones|and|a row|of worked|cedar|around|and|he buil-|-t|a curtain|of the|court|of the|porch|of the|house|the one|before|fa-|-ce|of the|temple",
+      "direct": "1:And|2:he built|3:the|6:innermost|4:court|+:with~Supplied for English syntax|7:three|8:rows|9:of unhewn stones|10:and|11:a row|12:of worked|13:cedar|14:around|,|15:and|16,17:he made|18:a curtain|19:of the|20:court|21:of the|22:porch|23:of the|24:house|25:that was|26,27,28:in front of|29:the|30:temple|.",
+      "omit": {
+        "5": "attributive article not repeated"
+      },
+      "transliteration": "kai|ōikodomēsen|tēn|aulēn|tēn|esōtatēn|treis|stichous|apelekētōn|kai|stichos|kateirgasmenēs|kethrou|kyklothen|kai|ōi|kodomēse|katapetasma|tēs|aulēs|tou|ailam|tou|oikou|tou|kata|p|rosōpon|tou|naou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οἰκοδομέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "αὐλή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἔσω",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "τρεῖς",
+          "NUM.NOM.PL.F"
+        ],
+        [
+          "στίχος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "ἀπελέκητος",
+          "ADJ.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "στίχος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "κατεργάζομαι",
+          "V.PERF.PASS.PTCP.GEN.SG.F"
+        ],
+        [
+          "κέδρος",
+          "N.GEN.SG.F"
+        ],
+        [
+          "κυκλόθεν",
+          "ADV"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οἰκοδομέω",
+          "FRAG"
+        ],
+        [
+          "οἰκοδομέω",
+          "FRAG"
+        ],
+        [
+          "καταπέτασμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "αὐλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "Αἰλὰμ",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "FRAG"
+        ],
+        [
+          "πρόσωπον",
+          "FRAG"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ναός",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "The Greek calls the stones unhewn and adds a curtain at the porch. The source divides the verb “built” and the word “face” into two pieces each."
+      ],
+      "source_ref": [
+        6,
+        34,
+        null
+      ]
+    }
+  },
+  "37": {
+    "mt": {
+      "literal": "in the|year|the|fourth|was founded|house of|Yahweh|in|month of|Ziv",
+      "direct": "1:In the|4:fourth|2:year|+:the~Supplied for English syntax|6:house of|7:Yahweh|5:was founded|8:in|+:the~Supplied for English syntax|9:month of|10:Ziv|.",
+      "omit": {
+        "3": "attributive article not repeated"
+      },
+      "transliteration": "ba|ššānāh|hā|rəvîʿît|yussad|bêṯ|YHWH|bə|yeraḥ|ziw"
+    },
+    "mt_through": 38,
+    "mapping_relation": "unmatched",
+    "mapping_provenance": "The foundation and completion notices are earlier in the Greek, at native 6:4–5, where they are retained in source order."
+  },
+  "38": {
+    "mt": {
+      "literal": "and|in the|year|the|one|ten|in|month of|Bul|it|the|month|the|eighth|was completed|the|house|according to|all|details of|its|and|according to|all|specification of|its|and|he built|it|seven|years",
+      "direct": "1:And|2:in the|5,6:eleventh|3:year|,|7:in|+:the~Supplied for English syntax|8:month of|9:Bul|,|10:that is|11:the|14:eighth|12:month|,|16:the|17:house|15:was completed|18:according to|19:all|21:its|20:details|22:and|23:according to|24:all|26:its|25:specifications|.|27:And|28:he built|29:it|+:in~Supplied for English syntax|30:seven|31:years|.",
+      "omit": {
+        "4": "attributive articles not repeated",
+        "13": "attributive articles not repeated"
+      },
+      "transliteration": "û|ḇa|ššānāh|hā|ʾaḥaṯ|ʿeśrē|bə|yeraḥ|bûl|hûʾ|ha|ḥōḏeš|ha|šəmînî|kālāh|ha|bayiṯ|lə|ḵol|dəḇārāy|w|û|lə|ḵol|mšpṭ|w|wa|yiḇnē|hû|šeḇaʿ|šānîm",
+      "export_readings": true
+    }
+  }
+}

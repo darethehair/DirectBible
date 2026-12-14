@@ -1,0 +1,185 @@
+name: Pilot audit and preview
+on:
+  push:
+    branches: [main, 'audit/preview-infrastructure']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    outputs:
+      browser_changed: ${{ steps.word-ui.outputs.changed }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch pinned sources
+        run: python tools/fetch_pilot_sources.py /tmp/dgt-sources
+      - name: Check and assemble an eligible incremental release
+        id: incremental
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRIOR_COMMIT: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          mkdir -p preview
+          if [[ "$PRIOR_COMMIT" =~ ^[0-9a-f]{40}$ ]] &&
+             git diff --name-only --diff-filter=A "$PRIOR_COMMIT" "$GITHUB_SHA" -- pilot/release-scope/ | grep -q . &&
+             bash tools/verified_predecessor.sh "$GITHUB_REPOSITORY" "$PRIOR_COMMIT" "$RUNNER_TEMP/dgt-prior" &&
+             python tools/verify_incremental_release.py "$PRIOR_COMMIT" "$GITHUB_SHA" /tmp/dgt-sources "$RUNNER_TEMP/dgt-prior" preview/corpus "$RUNNER_TEMP/dgt-incremental"; then
+            echo "passed=yes" >> "$GITHUB_OUTPUT"
+          else
+            # Remove only unpublished partial output; run the original full gate.
+            rm -rf -- preview/corpus
+            echo "passed=no" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Full release verification and fallback
+        if: steps.incremental.outputs.passed != 'yes'
+        run: |
+          python tools/build_first_verse.py /tmp/dgt-sources pilot/demo/verse.json --chapter-batch
+          python tools/verify_genesis_baseline.py pilot/demo/verse.json
+          python tools/split_preview_corpus.py pilot/demo/verse.json preview/corpus
+          node --check pilot/demo/corpus.mjs
+          node pilot/demo/corpus.test.mjs
+          node --check pilot/demo/reader.mjs
+          node --check pilot/demo/sw.js
+          node --check pilot/demo/offline.js
+          node pilot/demo/highlight.test.mjs preview/corpus/index.json
+          python tools/audit_pilot.py pilot/demo/verse.json
+          python tools/build_first_verse.py /tmp/dgt-sources /tmp/repeat.json --chapter-batch
+          cmp pilot/demo/verse.json /tmp/repeat.json
+      - name: Seal the verified build for exact-commit reuse
+        env:
+          FAST_PASSED: ${{ steps.incremental.outputs.passed }}
+        run: |
+          mode=full
+          if [[ "$FAST_PASSED" == yes ]]; then mode=incremental; fi
+          python tools/release_certificate.py seal "$GITHUB_SHA" preview/corpus/index.json preview/release-verification.json --mode "$mode"
+      - name: Cache pinned dictionary derivatives
+        id: ot-lexicons
+        uses: actions/cache@v4
+        with:
+          path: .ot-lexicon-cache
+          key: ot-lexicon-${{ hashFiles('tools/build_ot_lexicon.py') }}
+      - name: Build pinned OT dictionaries
+        if: steps.ot-lexicons.outputs.cache-hit != 'true'
+        run: python tools/build_ot_lexicon.py .ot-lexicon-cache
+      - name: Package experimental preview
+        run: |
+          mkdir -p preview
+          cp .ot-lexicon-cache/ot-lexicon-*.json preview/
+          cp pilot/demo/lexicon.mjs preview/
+          node --check preview/lexicon.mjs
+          cp -r pilot/demo/manuscript-engine preview/
+          python tools/build_leningrad_index.py preview/manuscript-engine/data
+          node --check preview/manuscript-engine/leningrad.mjs
+          node --check preview/manuscript-engine/viewer.mjs
+          node pilot/demo/manuscript-engine/alexandrinus.test.mjs
+          rm preview/manuscript-engine/alexandrinus.test.mjs preview/manuscript-engine/alexandrinus-estimates.mjs
+          cp pilot/demo/index.html pilot/demo/reader.mjs pilot/demo/highlight.mjs pilot/demo/version-check.js pilot/demo/offline.js pilot/demo/sw.js pilot/demo/manifest.webmanifest pilot/demo/icon.svg pilot/demo/corpus.mjs preview/
+          python - <<'PY'
+          import os, json
+          from pathlib import Path
+          p = Path("preview/index.html")
+          html = p.read_text(encoding="utf-8")
+          sha = os.environ["GITHUB_SHA"]
+          worker = Path("preview/sw.js")
+          parts = json.loads(Path("preview/corpus/index.json").read_text(encoding="utf-8"))["parts"]
+          files = ["corpus/index.json", *["corpus/" + part["file"] for group in parts.values() for part in group]]
+          marker_files = "/* DGT_CORPUS_FILES */[]"
+          worker_code = worker.read_text(encoding="utf-8")
+          assert worker_code.count(marker_files) == 1
+          worker.write_text(worker_code.replace("__DGT_DEPLOYMENT__", sha).replace(marker_files, json.dumps(files)), encoding="utf-8")
+          version = f"v0.{os.environ['GITHUB_RUN_NUMBER']} · {sha[:7]}"
+          marker = "<h1>DGTBible-OT</h1>"
+          assert marker in html, "Missing version header"
+          html = html.replace(marker, f'<h1>DGTBible-OT <a class="badge" style="font-family:system-ui,sans-serif;vertical-align:middle;text-decoration:none" title="Exact deployed commit" href="https://github.com/darethehair/DGTBible-OT/commit/{sha}">{version}</a></h1>', 1)
+          html = html.replace("__DGT_DEPLOYMENT__", sha)
+          p.write_text(html, encoding="utf-8")
+          Path("preview/version.json").write_text(json.dumps({"commit":sha,"version":version}), encoding="utf-8")
+          PY
+          cp sources/pilot-lock.json preview/
+          cp pilot/README.md preview/README.md
+          cp docs/SOURCE-PINS.md preview/SOURCE-PINS.md
+          cp docs/OT-MANUSCRIPTS.md preview/OT-MANUSCRIPTS.md
+          cp docs/OT-LEXICONS.md preview/OT-LEXICONS.md
+          printf '%s\n' 'Experimental draft; not certified. Greek adapted data CC BY-SA 4.0; Hebrew annotations CC BY 4.0. See pilot-lock.json and SOURCE-PINS.md for attribution.' > preview/NOTICE.txt
+      - name: Check whether word interaction changed
+        id: word-ui
+        env:
+          BEFORE: ${{ github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          base="${BASE:-$BEFORE}"
+          if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          elif ! git diff --quiet "$base" HEAD -- pilot/demo/reader.mjs pilot/demo/index.html pilot/demo/sw.js pilot/demo/offline.js pilot/demo/corpus.mjs pilot/demo/lexicon.mjs tools/build_ot_lexicon.py tools/test_quick_word_browser.cjs tools/test_offline_browser.cjs tools/test_ot_lexicon_browser.cjs tools/test_manuscript_range_browser.cjs pilot/demo/manuscript-engine/engine.mjs pilot/demo/manuscript-engine/viewer.mjs pilot/demo/manuscript-engine/leningrad.mjs pilot/demo/manuscript-engine/alexandrinus.mjs .github/workflows/pilot-audit.yml; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Test changed word interaction in browser
+        if: steps.word-ui.outputs.changed == 'true'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/dgt-browser" playwright@1.57.0
+          "$RUNNER_TEMP/dgt-browser/node_modules/.bin/playwright" install --with-deps chromium
+          python -m http.server 8765 --directory preview > "$RUNNER_TEMP/ot-browser.log" 2>&1 &
+          NODE_PATH="$RUNNER_TEMP/dgt-browser/node_modules" node tools/test_quick_word_browser.cjs
+          NODE_PATH="$RUNNER_TEMP/dgt-browser/node_modules" node tools/test_ot_lexicon_browser.cjs
+          NODE_PATH="$RUNNER_TEMP/dgt-browser/node_modules" node tools/test_manuscript_range_browser.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: experimental-ot-preview
+          path: preview/
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: preview/
+  offline-resilience:
+    # Independent audit; do not hold translation deployment on experimental
+    # browser tests. Translation-only pushes need not repeat the unchanged UI test.
+    needs: audit
+    if: needs.audit.outputs.browser_changed == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: experimental-ot-preview
+          path: preview/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify real offline startup and recovery
+        run: |
+          npm install --prefix "$RUNNER_TEMP/dgt-offline-browser" playwright@1.57.0
+          "$RUNNER_TEMP/dgt-offline-browser/node_modules/.bin/playwright" install --with-deps chromium
+          NODE_PATH="$RUNNER_TEMP/dgt-offline-browser/node_modules" node tools/test_offline_browser.cjs
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: audit
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: ot-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy audited experimental preview
+        id: deployment
+        uses: actions/deploy-pages@v4

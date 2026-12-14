@@ -1,0 +1,66 @@
+{
+ "15":{
+  "mt":{
+   "transliteration":"wa|yyiqqaḥ|YHWH|ʾĕlōhîm|ʾeṯ|hā|ʾāḏām|wa|yyanniḥē|hû|ḇə|ḡan|ʿēḏen|lə|ʿoḇḏā|h|û|lə|šomrā|h",
+   "literal":"And|took|LORD|God|~Direct-object marker|the|human|and|settled|him|in|garden of|Eden|to|work|it|and|to|guard|it",
+   "direct":"1:And|3:the LORD|4:God|2:took|6:the|7:human|8:and|9:settled|10:him|11:in|+:the~English article for the construct noun|12:garden of|13:Eden|14:to|15:work|16:it|17:and|18:to|19:guard|20:it|.",
+   "omit":{"5":"Direct-object marker"}
+  },
+  "lxx":{
+   "morphology":[["καί","CONJ"],["λαμβάνω","V.AOR.ACT.IND.3SG"],["κύριος","N.NOM.SG.M"],["ὁ","ART.NOM.SG.M"],["θεός","N.NOM.SG.M"],["ὁ","ART.ACC.SG.M"],["ἄνθρωπος","N.ACC.SG.M"],["ὅς","REL.ACC.SG.M"],["πλάσσω","V.AOR.ACT.IND.3SG"],["καί","CONJ"],["τίθημι","V.AOR.MID.IND.3SG"],["αὐτός","PRON.ACC.SG.M"],["ἐν","PREP"],["ὁ","ART.DAT.SG.M"],["παράδεισος","N.DAT.SG.M"],["ἐργάζομαι","V.PRES.MID.INF"],["αὐτός","PRON.ACC.SG.M"],["καί","CONJ"],["φυλάσσω","V.PRES.ACT.INF"]],
+   "transliteration":"kai|elaben|kyrios|ho|theos|ton|anthrōpon|hon|eplasen|kai|etheto|auton|en|tōi|paradeisōi|ergazesthai|auton|kai|phylassein",
+   "literal":"And|took|Lord|the|God|the|human|whom|he formed|and|placed|him|in|the|park|to work|it|and|to guard",
+   "direct":"1:And|3:the Lord|5:God|2:took|6:the|7:human|8:whom|9:he had formed|10:and|11:placed|12:him|13:in|14:the|15:park|16:to work|17:it|18:and|19:to guard|.",
+   "omit":{"4":"Article before God unexpressed in English"},
+   "notes":["Swete adds whom he had formed and does not repeat a separate object after to guard."]
+  }
+ },
+ "16":{
+  "mt":{
+   "transliteration":"wa|yəṣaw|YHWH|ʾĕlōhîm|ʿal|hā|ʾāḏām|lē|ʾmōr|mi|kkol|ʿēṣ|ha|ggān|ʾāḵōl|tōʾḵēl",
+   "literal":"And|commanded|LORD|God|upon|the|human|to|say|from|every|tree of|the|garden|eating|you may eat",
+   "direct":"1:And|3:the LORD|4:God|2:commanded|6:the|7:human|,|9:saying|,|“|16:You may eat|15:freely|10:from|11:every|12:tree of|13:the|14:garden|,",
+   "omit":{"5":"Preposition of Hebrew command construction unexpressed with the English direct object","8":"Hebrew infinitive prefix is unexpressed in saying"}
+  },
+  "lxx":{
+   "morphology":[["καί","CONJ"],["ἐντέλλομαι","V.AOR.MID.IND.3SG"],["κύριος","N.NOM.SG.M"],["ὁ","ART.NOM.SG.M"],["θεός","N.NOM.SG.M"],["ὁ","ART.DAT.SG.M"],["Ἀδάμ","PROPN"],["λέγω","V.PRES.ACT.PTCP.NOM.SG.M"],["ἀπό","PREP"],["πᾶς","ADJ.GEN.SG.N"],["ξύλον","N.GEN.SG.N"],["ὁ","ART.GEN.SG.N"],["ἐν","PREP"],["ὁ","ART.DAT.SG.M"],["παράδεισος","N.DAT.SG.M"],["βρῶσις","N.DAT.SG.F"],["ἐσθίω","V.FUT.MID.IND.2SG"]],
+   "transliteration":"kai|eneteilato|Kyrios|ho|theos|tōi|Adam|legōn|Apo|pantos|xylou|tou|en|tōi|paradeisōi|brōsei|phagēi",
+   "literal":"And|commanded|Lord|the|God|to the|Adam|saying|from|every|tree|the one|in|the|park|with eating|you shall eat",
+   "direct":"1:And|3:the Lord|5:God|2:commanded|7:Adam|,|8:saying|,|“|17:You may eat|16:freely|9:from|10:every|11:tree|13:in|14:the|15:park|,",
+   "omit":{"4":"Article before God unexpressed in English","6":"Greek dative article before personal name unexpressed in English","12":"Repeated article introduces the modifying phrase"},
+   "notes":["The opening permission addresses Adam using singular forms. The following Greek prohibition switches to plural."]
+  }
+ },
+ "17":{
+  "mt":{
+   "transliteration":"û|mē|ʿēṣ|ha|daʿaṯ|ṭôḇ|wā|rāʿ|lōʾ|ṯōʾḵal|mimme|nnû|kî|bə|yôm|ʾăḵol|ḵā|mimme|nnû|môṯ|tāmûṯ",
+   "literal":"and|from|tree of|the|knowledge of|good|and|evil|not|you shall eat|from|it|because|in|day|eating|your|from|it|dying|you shall die",
+   "direct":"1:but|2:from|+:the~English article for the construct noun|3:tree of|5:knowledge of|6:good|7:and|8:evil|10:you shall|9:not|10:eat|11:from|12:it|,|13:for|14:on|+:the~English article for the construct noun|15:day|17:you|16:eat|18:from|19:it|21:you shall|20:surely|21:die|.”",
+   "omit":{"4":"Hebrew article before knowledge unexpressed in the English tree name"}
+  },
+  "lxx":{
+   "morphology":[["ἀπό","PREP"],["δέ","CONJ"],["ὁ","ART.GEN.SG.N"],["ξύλον","N.GEN.SG.N"],["ὁ","ART.GEN.SG.N"],["γινώσκω","V.PRES.ACT.INF"],["καλός","ADJ.ACC.SG.N"],["καί","CONJ"],["πονηρός","ADJ.ACC.SG.N"],["οὐ","PARTICLE.NEG"],["ἐσθίω","V.FUT.MID.IND.2PL"],["ἀπό","PREP"],["αὐτός","PRON.GEN.SG.N"],["ὅς","REL.DAT.SG.F"],["δέ","CONJ"],["ἄν","PARTICLE"],["ἡμέρα","N.DAT.SG.F"],["ἐσθίω","V.AOR.ACT.SBJV.2PL"],["ἀπό","PREP"],["αὐτός","PRON.GEN.SG.N"],["θάνατος","N.DAT.SG.M"],["ἀποθνῄσκω","V.FUT.MID.IND.2PL"]],
+   "transliteration":"apo|de|tou|xylou|tou|ginōskein|kalon|kai|ponēron|ou|phagesthe|apʼ|autou|hēi|dʼ|an|hēmerāi|phagēsthe|apʼ|autou|thanatōi|apothaneisthe",
+   "literal":"from|but|the|tree|of the|knowing|good|and|evil|not|you all shall eat|from|it|on which|now|ever|day|you all eat|from|it|with death|you all shall die",
+   "direct":"2:but|1:from|3:the|4:tree|5:of|6:knowing|7:good|8:and|9:evil|11:you all shall|10:not|11:eat|12:from|13:it|.|15:Now|14:on|+:the~English article in the temporal clause|17:day|18:you all eat|19:from|20:it|,|22:you all shall|21:surely|22:die|.”",
+   "omit":{"16":"Greek indefiniteness particle is absorbed in the English temporal construction"},
+   "notes":["The prohibition and consequence use Greek plural forms, shown as you all to distinguish them from the singular invitation in 2:16."]
+  }
+ },
+ "18":{
+  "mt":{
+   "transliteration":"wa|yyōʾmer|YHWH|ʾĕlōhîm|lōʾ|ṭôḇ|hĕyôṯ|hā|ʾāḏām|lə|ḇadd|ô|ʾeʿĕśeh|ll|ô|ʿēzer|kə|neḡd|ô",
+   "literal":"And|said|LORD|God|not|good|being of|the|human|by|aloneness|his|I will make|for|him|helper|as|corresponding to|him",
+   "direct":"1:And|3:the LORD|4:God|2:said|,|“|+:It is~English introductory subject and copula|5:not|6:good|+:for~English marks the subject of the infinitive|8:the|9:human|7:to be|10:by|11:himself|.|13:I will make|14:for|15:him|+:a~English indefinite article|16:helper|17,18:corresponding to|19:him|.”",
+   "omit":{"12":"Hebrew possessive suffix is absorbed in English himself"},
+   "notes":["The Hebrew makes the helper corresponding to the human. The singular divine speech differs from Swete's plural."]
+  },
+  "lxx":{
+   "morphology":[["καί","CONJ"],["λέγω","V.AOR.ACT.IND.3SG"],["κύριος","N.NOM.SG.M"],["ὁ","ART.NOM.SG.M"],["θεός","N.NOM.SG.M"],["οὐ","PARTICLE.NEG"],["καλός","ADJ.NOM.SG.N"],["εἰμί","V.PRES.ACT.INF"],["ὁ","ART.ACC.SG.M"],["ἄνθρωπος","N.ACC.SG.M"],["μόνος","ADJ.ACC.SG.M"],["ποιέω","V.AOR.ACT.SBJV.1PL"],["αὐτός","PRON.DAT.SG.M"],["βοηθός","N.ACC.SG.M"],["κατά","PREP"],["αὐτός","PRON.ACC.SG.M"]],
+   "transliteration":"Kai|eipen|Kyrios|ho|theos|Ou|kalon|einai|ton|anthrōpon|monon|poiēsōmen|autōi|boēthon|katʼ|auton",
+   "literal":"And|said|Lord|the|God|not|good|to be|the|human|alone|let us make|for him|helper|according to|him",
+   "direct":"1:And|3:the Lord|5:God|2:said|,|“|+:It is~English introductory subject and copula|6:not|7:good|+:for~English marks the subject of the infinitive|9:the|10:human|8:to be|11:alone|.|12:Let us make|13:for him|+:a~English indefinite article|14:helper|15:corresponding to|16:him|.”",
+   "omit":{"4":"Article before God unexpressed in English"}
+  }
+ }
+}

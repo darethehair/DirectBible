@@ -1,0 +1,576 @@
+{
+  "1": {
+    "mt": {
+      "literal": "praise|Yah|praise|servants of|Yahweh|praise|∅|name of|Yahweh",
+      "direct": "1:Praise|2:Yah|!|3:Praise|,|4:servants of|5:Yahweh|,|6:praise|+:the~Supplied for English syntax|8:name of|9:Yahweh|.",
+      "omit": {
+        "7": "Direct object marker has no independent English word."
+      },
+      "transliteration": "haləlû|yāh|haləlû|ʿaḇḏê|YHWH|haləlû|ʾeṯ|šēm|YHWH",
+      "notes": [
+        "Hebrew puts “Praise Yah” at the beginning and end. Swete puts Hallelujah in an unnumbered opening heading and has no corresponding closing cry."
+      ]
+    },
+    "lxx": {
+      "literal": "praise|servants|the Lord|praise|the|name|his",
+      "direct": "2:Servants|,|1:praise|3:the Lord|;|4:praise|5,7:his|6:name|.",
+      "omit": {},
+      "transliteration": "Aineite|paides|Kyrion|aineite|to|onoma|autou",
+      "morphology": [
+        [
+          "αἰνέω",
+          "V.PRES.ACT.IMP.2PL"
+        ],
+        [
+          "παῖς",
+          "N.NOM.PL.M"
+        ],
+        [
+          "κύριος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "αἰνέω",
+          "V.PRES.ACT.IMP.2PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "Hebrew puts “Praise Yah” at the beginning and end. Swete puts Hallelujah in an unnumbered opening heading and has no corresponding closing cry."
+      ],
+      "source_ref": [
+        112,
+        1,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "let be|name of|Yahweh|blessed|from|now|and|until|ever",
+      "direct": "1:Let|+:the~Supplied for English syntax|2:name of|3:Yahweh|1:be|4:blessed|5:from|6:now|7:and|8,9:forever|.",
+      "omit": {},
+      "transliteration": "yəhî|šēm|YHWH|məvōrāk|mē|ʿattāh|wə|ʿaḏ|ʿôlām"
+    },
+    "lxx": {
+      "literal": "may be|the|name|of the Lord|blessed|from|the|now|and|until|the|age",
+      "direct": "1:May|2:the|3:name|4:of the Lord|1:be|5:blessed|6:from|7,8:now|9:and|10,11,12:forever|.",
+      "omit": {},
+      "transliteration": "eiē|to|onoma|Kyriou|eulogēmenon|apo|tou|nyn|kai|heōs|tou|aiōnos",
+      "morphology": [
+        [
+          "εἰμί",
+          "V.PRES.ACT.OPT.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "εὐλογέω",
+          "V.PERF.PASS.PTCP.NOM.SG.N"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "νῦν",
+          "ADV"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "αἰών",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        112,
+        2,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "from|rising of|sun|until|setting of|its|is praised|name of|Yahweh",
+      "direct": "1:From|+:the~Supplied for English syntax|2:rising of|+:the~Supplied for English syntax|3:sun|4:to|6:its|5:setting|,|+:the~Supplied for English syntax|8:name of|9:Yahweh|7:is praised|.",
+      "omit": {},
+      "transliteration": "mi|mmizraḥ|šemeš|ʿaḏ|məḇôʾ|ô|məhullāl|šēm|YHWH"
+    },
+    "lxx": {
+      "literal": "from|risings|of the sun|as far as|settings|is praised|the|name|of the Lord",
+      "direct": "1:From|+:the~Supplied for English syntax|2:rising|3:of the sun|4:to|+:its~Supplied for English syntax|5:setting|,|7:the|8:name|9:of the Lord|6:is praised|.",
+      "omit": {},
+      "transliteration": "apo|anatolōn|hēliou|mechri|dysmōn|aineitai|to|onoma|Kyriou",
+      "morphology": [
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ἀνατολή",
+          "N.GEN.PL.F"
+        ],
+        [
+          "Ἡλίου",
+          "PROPN"
+        ],
+        [
+          "μέχρι",
+          "CONJ"
+        ],
+        [
+          "δυσμή",
+          "N.GEN.PL.F"
+        ],
+        [
+          "αἰνέω",
+          "V-PPI-3S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "The Greek uses the plural words “risings” and “settings” in this expression, conveyed idiomatically in the direct line."
+      ],
+      "source_ref": [
+        112,
+        3,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "high|above|all|nations|Yahweh|above|the|heavens|glory of|his",
+      "direct": "5:Yahweh|+:is~Supplied for English syntax|1:high|2:above|3:all|4:nations|;|10:his|9:glory|+:is~Supplied for English syntax|6:above|7:the|8:heavens|.",
+      "omit": {},
+      "transliteration": "rām|ʿal|kol|gôyim|YHWH|ʿal|ha|ššāmayim|kəḇôḏ|ô"
+    },
+    "lxx": {
+      "literal": "high|above|all|the|nations|the|Lord|above|the|heavens|the|glory|his",
+      "direct": "6:The|7:Lord|+:is~Supplied for English syntax|1:high|2:above|3:all|4:the|5:nations|;|11,13:his|12:glory|+:is~Supplied for English syntax|8:above|9:the|10:heavens|.",
+      "omit": {},
+      "transliteration": "hypsēlos|epi|panta|to|ethnē|ho|kyrios|epi|tous|ouranous|hē|doxa|autou",
+      "morphology": [
+        [
+          "ὑψηλός",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἔθνος",
+          "N.NOM.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "οὐρανός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "δόξα",
+          "N.NOM.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        112,
+        4,
+        null
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "who|like|Yahweh|God of|our|the one|making high|to|sit",
+      "direct": "1:Who|+:is~Supplied for English syntax|2:like|3:Yahweh|,|5:our|4:God|,|6:who|8,9:sits|7:on high|,",
+      "omit": {},
+      "transliteration": "mî|ka|yəhwāh|ʾĕlōhê|nū|ha|magbîhî|lā|šāḇeṯ",
+      "notes": [
+        "Hebrew contrasts the one who sits high with the one who stoops to look: “in the heavens and on the earth” locates his gaze. Greek says he dwells in the heights and looks upon the lowly things in heaven and on earth."
+      ]
+    },
+    "lxx": {
+      "literal": "who|like|Lord|the|God|our|the one|in|high places|dwelling",
+      "direct": "1:Who|+:is~Supplied for English syntax|2:like|+:the~Supplied for English syntax|3:Lord|,|4,6:our|5:God|,|7:the one|10:dwelling|8:in|9:the heights|,",
+      "omit": {},
+      "transliteration": "tis|hōs|Kyrios|ho|theos|hēmōn|ho|en|hypsēlois|katoikōn",
+      "morphology": [
+        [
+          "τις",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.GEN.PL.1"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὑψηλός",
+          "ADJ.DAT.PL.N"
+        ],
+        [
+          "κατοικέω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ]
+      ],
+      "notes": [
+        "Hebrew contrasts the one who sits high with the one who stoops to look: “in the heavens and on the earth” locates his gaze. Greek says he dwells in the heights and looks upon the lowly things in heaven and on earth."
+      ],
+      "source_ref": [
+        112,
+        5,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "the one|making low|to|look|in the|heavens|and|on the|earth",
+      "direct": "1:who|2:stoops|3:to|4:look|5:in the|6:heavens|7:and|8:on the|9:earth|?",
+      "omit": {},
+      "transliteration": "ha|mašpîlî|li|rəʾôṯ|ba|ššāmayim|û|ḇā|ʾāreṣ",
+      "notes": [
+        "Hebrew contrasts the one who sits high with the one who stoops to look: “in the heavens and on the earth” locates his gaze. Greek says he dwells in the heights and looks upon the lowly things in heaven and on earth."
+      ]
+    },
+    "lxx": {
+      "literal": "and|the|lowly things|looking upon|in|the|heaven|and|in|the|earth",
+      "direct": "1:and|4:looking upon|2:the|3:lowly things|5:in|6:the|7:heaven|8:and|9:on|10:the|11:earth|?",
+      "omit": {},
+      "transliteration": "kai|ta|tapeina|ephorōn|en|tōi|ouranōi|kai|en|tēi|gēi",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ταπεινός",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ἐφοράω",
+          "V-PAP-NSM"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "οὐρανός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.DAT.SG.F"
+        ]
+      ],
+      "notes": [
+        "Hebrew contrasts the one who sits high with the one who stoops to look: “in the heavens and on the earth” locates his gaze. Greek says he dwells in the heights and looks upon the lowly things in heaven and on earth."
+      ],
+      "source_ref": [
+        112,
+        6,
+        null
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "raising|from|dust|a poor one|from|a rubbish heap|he lifts up|a needy one",
+      "direct": "+:He is~Supplied for English syntax|1:raising|4:a poor person|2:from|+:the~Supplied for English syntax|3:dust|;|7:he lifts up|8:a needy person|5:from|6:a rubbish heap|,",
+      "omit": {},
+      "transliteration": "məqîmî|mē|ʿāp̄ār|dāl|mē|ʾašpōṯ|yārîm|ʾeḇyôn"
+    },
+    "lxx": {
+      "literal": "the one|raising|from|earth|a poor one|and|from|a dung heap|lifting up|a needy one",
+      "direct": "+:He is~Supplied for English syntax|1:the one|2:raising|5:a poor person|3:from|+:the~Supplied for English syntax|4:earth|6:and|9:lifting up|10:a needy person|7:from|8:a dung heap|,",
+      "omit": {},
+      "transliteration": "ho|egeirōn|apo|gēs|ptōchon|kai|apo|koprias|anypsōn|penēta",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἐγείρω",
+          "V-PAP-NSM"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "πτωχός",
+          "ADJ.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "κοπρία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἀνυψόω",
+          "V-PAP-NSM"
+        ],
+        [
+          "πένης",
+          "N.ACC.SG.M"
+        ]
+      ],
+      "source_ref": [
+        112,
+        7,
+        null
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "in order|to seat|with|nobles|with|nobles of|people of|his",
+      "direct": "1:in order|2:to seat|+:him~Supplied for English syntax|3:with|4:nobles|,|5:with|+:the~Supplied for English syntax|6:nobles of|8:his|7:people|.",
+      "omit": {},
+      "transliteration": "lə|hôšîḇî|ʿim|nəḏîḇîm|ʿim|nədîvê|ʿamm|ô"
+    },
+    "lxx": {
+      "literal": "in order|to seat|him|with|rulers|with|rulers|of a people|his",
+      "direct": "1:in order|2:to seat|3:him|4:with|5:rulers|,|6:with|+:the~Supplied for English syntax|7:rulers|8:of|9:his|8:people|.",
+      "omit": {},
+      "transliteration": "tou|kathisai|auton|meta|archontōn|meta|archontōn|laou|autou",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "καθίζω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "μετά",
+          "PREP"
+        ],
+        [
+          "ἄρχων",
+          "N.GEN.PL.M"
+        ],
+        [
+          "μετά",
+          "PREP"
+        ],
+        [
+          "ἄρχων",
+          "N.GEN.PL.M"
+        ],
+        [
+          "λαός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        112,
+        8,
+        null
+      ]
+    }
+  },
+  "9": {
+    "mt": {
+      "literal": "settling|a barren woman|of the|house|a mother of|the|children|joyful|praise|Yah",
+      "direct": "+:He is~Supplied for English syntax|1:settling|2:a barren woman|3:in the|4:house|+:as~Supplied for English syntax|8:a joyful|5:mother of|6,7:children|.|9:Praise|10:Yah|!",
+      "omit": {},
+      "transliteration": "môšîḇî|ʿăqereṯ|ha|bayiṯ|ʾēm|ha|bānîm|śəmēḥāh|haləlû|yāh",
+      "notes": [
+        "Hebrew puts “Praise Yah” at the beginning and end. Swete puts Hallelujah in an unnumbered opening heading and has no corresponding closing cry. The Hebrew feminine singular “joyful” agrees with “mother.” The Greek genitive plural participle agrees with “children,” so they are the ones rejoicing in this witness."
+      ]
+    },
+    "lxx": {
+      "literal": "the one|settling|a barren woman|in|a house|a mother|of children|rejoicing",
+      "direct": "+:He is~Supplied for English syntax|1:the one|2:settling|3:a barren woman|4:in|5:a house|+:as~Supplied for English syntax|6:a mother|7:of|8:rejoicing|7:children|.",
+      "omit": {},
+      "transliteration": "ho|katoikizōn|steiran|en|oikōi|mētera|teknōn|euphrainomenōn",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "κατοικίζω",
+          "V-PAP-NSM"
+        ],
+        [
+          "στεῖρα",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "οἶκος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "μήτηρ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "τέκνον",
+          "N.GEN.PL.N"
+        ],
+        [
+          "εὐφραίνω",
+          "V-PMP-GPM"
+        ]
+      ],
+      "notes": [
+        "Hebrew puts “Praise Yah” at the beginning and end. Swete puts Hallelujah in an unnumbered opening heading and has no corresponding closing cry. The Hebrew feminine singular “joyful” agrees with “mother.” The Greek genitive plural participle agrees with “children,” so they are the ones rejoicing in this witness."
+      ],
+      "source_ref": [
+        112,
+        9,
+        null
+      ]
+    }
+  }
+}

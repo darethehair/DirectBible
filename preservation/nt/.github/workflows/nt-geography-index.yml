@@ -1,0 +1,56 @@
+name: Compile NT geography candidate index
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build-nt-geography.py'
+      - 'scripts/audit-nt-geography-associations.py'
+      - 'scripts/review-nt-geography.py'
+      - 'scripts/build-nt-atlas-context.py'
+      - 'scripts/build-nt-atlas-relief.py'
+      - 'geography/**'
+      - '.github/workflows/nt-geography-index.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install numpy==2.2.6 pillow==11.3.0
+      - run: python3 scripts/build-nt-geography.py --self-test
+      - run: |
+          set -o pipefail
+          python3 scripts/build-nt-geography.py | tee geography-stats.txt
+          test -s geography/generated/nt-index.json
+          test -s geography-stats.txt
+          python3 scripts/review-nt-geography.py --publish --print-queue
+          python3 scripts/build-nt-atlas-context.py
+          python3 scripts/build-nt-atlas-relief.py
+          node --check geography/atlas.mjs
+          node geography/test-nt-atlas.mjs
+      - name: Test actual reader and atlas in Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/dgt-browser" playwright@1.57.0
+          "$RUNNER_TEMP/dgt-browser/node_modules/.bin/playwright" install --with-deps chromium
+          python3 -m http.server 8765 > "$RUNNER_TEMP/dgt-server.log" 2>&1 &
+          NODE_PATH="$RUNNER_TEMP/dgt-browser/node_modules" node geography/browser-test.cjs
+      - run: |
+          echo '### Source-derived NT geography coverage' >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          cat geography-stats.txt >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nt-geography-candidates
+          path: |
+            geography/generated/nt-index.json
+            geography/generated/association-review.json
+            geography/generated/context.json
+            geography/generated/relief.png
+            geography-stats.txt
+          if-no-files-found: error

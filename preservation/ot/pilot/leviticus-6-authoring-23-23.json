@@ -1,0 +1,136 @@
+{
+  "23": {
+    "mt": {
+      "transliteration": "wə|ḵol|ḥaṭṭāʾṯ|ʾăšer|yûḇāʾ|mi|dāmā|h|ʾel|ʾōhel|môʿēḏ|lə|ḵappēr|ba|qōḏeš|lōʾ|tēʾāḵēl|bā|ʾēš|tiśśārēp̄",
+      "literal": "and|every|sin offering|which|is brought|from|blood|its|to|tent of|meeting|to|make atonement|in the|sanctuary|not|shall be eaten|in the|fire|shall be burned",
+      "direct": "1:And|2:every|3:sin offering|6:from|4,8:whose|7:blood|+:some~Partitive force of Hebrew מִן|5:is brought|9:to|10:the tent of|11:meeting|12:to|13:make atonement|14:in the|15:sanctuary|,|17:shall|16:not|17:be eaten|;|20:it shall be burned|18:in the|19:fire|.",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "kai|panta|ta|peri|tēs|hamartias|ōn|ean|eisenechthēi|apo|tou|haimatos|autōn|eis|tēn|skēnēn|tou|martyriou|exilasasthai|en|tōi|hagiōi|ou|brōthēsetai|en|pyri|katakauthēsetai",
+      "literal": "and|all|the|concerning|the|sin|of which|~Conditional particle|is brought in|from|the|blood|their|into|the|tent|of the|testimony|to make atonement|in|the|holy place|not|will be eaten|in|fire|will be burned up",
+      "direct": "1:And|2:all|3:the things|4:for|5:the|6:sin|10:from|7,13:whose|12:blood|+:some~Partitive force of Greek ἀπό|9:is brought in|14:into|15:the|16:tent|17:of the|18:testimony|19:to make atonement|20:in|21:the|22:holy place|,|24:will|23:not|24:be eaten|;|27:they will be burned up|25:in|26:fire|.",
+      "omit": {
+        "8": "Conditional particle",
+        "11": "Article absorbed by possessive"
+      },
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ἁμαρτία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὅς",
+          "REL.GEN.PL.N"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "εἰσφέρω",
+          "V.AOR.PASS.SUBJ.3SG"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.N"
+        ],
+        [
+          "αἷμα",
+          "N.GEN.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.N"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "σκηνή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.N"
+        ],
+        [
+          "μαρτύριον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "ἐξιλάσκομαι",
+          "V.AOR.MID.INF"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ἅγιος",
+          "ADJ.DAT.SG.N"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "βιβρώσκω",
+          "V.FUT.PASS.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "πῦρ",
+          "N.DAT.SG.N"
+        ],
+        [
+          "κατακαίω",
+          "V.FUT.PASS.IND.3SG"
+        ]
+      ],
+      "source_ref": [
+        6,
+        30,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "MT 6:23 corresponds to native Swete 6:30. Greek has plural offerings, with singular verbs governing a neuter plural."
+  }
+}

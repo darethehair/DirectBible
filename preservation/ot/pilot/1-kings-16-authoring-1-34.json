@@ -1,0 +1,4617 @@
+{
+  "1": {
+    "mt": {
+      "literal": "and|came|word of|Yahweh|to|Jehu|son of|Hanani|against|Baasha|to|say",
+      "direct": "1:And|+:the~Supplied for English syntax|3:word of|4:Yahweh|2:came|5:to|6:Jehu|,|7:son of|8:Hanani|,|9:against|10:Baasha|,|11,12:saying|:",
+      "omit": {},
+      "transliteration": "wa|yəhî|dəḇar|YHWH|ʾel|yēhûʾ|ḇen|ḥănānî|ʿal|baʿšā|lē|ʾmōr",
+      "notes": [
+        "Swete’s numbered 16:1 contains only XVI. The corresponding introduction is at native Greek 15:34."
+      ]
+    },
+    "mapping_relation": "unmatched",
+    "mapping_provenance": "Greek 16:1 has a heading only; the Jehu oracle introduction is retained at native Greek 15:34."
+  },
+  "2": {
+    "mt": {
+      "literal": "because|which|I raised|you|from|the|dust|and|I made|you|a ruler|over|people of|my|Israel|and|you walked|in|way of|Jeroboam|and|you made sin|~object marker|people of|my|Israel|to|provoke|me|by|sins of|their",
+      "direct": "1,2:Because|3:I raised|4:you|5:from|6:the|7:dust|8:and|9:I made|10:you|11:a ruler|12:over|14:my|13:people|,|15:Israel|,|16:yet|17:you walked|18:in|+:the~Supplied for English syntax|19:way of|20:Jeroboam|21:and|22:you made|25:my|24:people|,|26:Israel|,|22:sin|27:to|28:provoke|29:me|30:by|32:their|31:sins|,",
+      "omit": {
+        "23": "object marker"
+      },
+      "transliteration": "yaʿan|ʾăšer|hărîmōṯî|ḵā|min|he|ʿāp̄ār|wā|ʾetten|ḵā|nāḡîḏ|ʿal|ʿammî|y|yiśrāʾēl|wa|tēleḵ|bə|dereḵ|yāroḇʿām|wa|taḥăṭiʾ|ʾeṯ|ʿammî|y|yiśrāʾēl|lə|haḵʿîs|nî|bə|ḥaṭṭōʾṯā|m"
+    },
+    "lxx": {
+      "literal": "because of|which|I raised|you|from|the|ground|and|I made|you|a ruler|over|the|people|of me|Israel|and|you walked|in|the|way|of Ieroboam|and|you made sin|the|people|of me|the|Israel|for the|to provoke|me|with|the|vanities|of them",
+      "direct": "1,2:Because|3:I raised|4:you|5:from|6:the|7:ground|8:and|9:I made|10:you|11:a ruler|12:over|15:my|14:people|,|16:Israel|,|17:yet|18:you walked|19:in|20:the|21:way|22:of Ieroboam|23:and|24:you made|27:my|26:people|,|29:Israel|,|24:sin|30,31:to provoke|32:me|33:with|36:their|35:vanities|,",
+      "omit": {
+        "13": "possessive replaces article",
+        "25": "possessive replaces article",
+        "34": "possessive replaces article",
+        "28": "article with proper name"
+      },
+      "transliteration": "Anth|hōn|hypsōsa|se|apo|tēs|gēs|kai|edōka|se|hēgoumenon|epi|ton|laon|mou|Israēl|kai|eporeuthēs|en|tēi|hodōi|Ieroboam|kai|exēmatres|ton|laon|mou|ton|Israēl|tou|parorgisai|me|en|tois|mataiois|autōn",
+      "morphology": [
+        [
+          "ἀντί",
+          "PREP"
+        ],
+        [
+          "ὅς",
+          "REL.GEN.PL.N"
+        ],
+        [
+          "ὑψόω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "ἡγέομαι",
+          "V.PRES.MID.PTCP.ACC.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "λαός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πορεύομαι",
+          "V.AOR.PASS.IND.2SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ὁδός",
+          "N.DAT.SG.F"
+        ],
+        [
+          "Ἰεροβοάμ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐξαμαρτάνω",
+          "V.AOR.ACT.IND.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "λαός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "παροργίζω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "μάταιος",
+          "ADJ.DAT.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "look|me|clearing away|after|Baasha|and|after|house of|his|and|I will make|~object marker|house of|your|like|house of|Jeroboam|son of|Nebat",
+      "direct": "1:Look|,|2:I am|3:clearing away|4:all that remains of|5:Baasha|6:and|7:all that remains of|9:his|8:house|,|10:and|11:I will make|14:your|13:house|15:like|+:the~Supplied for English syntax|16:house of|17:Jeroboam|,|18:son of|19:Nebat|.",
+      "omit": {
+        "12": "object marker"
+      },
+      "transliteration": "hin|nî|maḇʿîr|ʾaḥărê|ḇaʿšā|wə|ʾaḥărê|ḇêṯ|ô|wə|nāṯattî|ʾeṯ|bêṯə|ḵā|kə|ḇêṯ|yāroḇʿām|ben|nəḇāṭ"
+    },
+    "lxx": {
+      "literal": "look|I|I raise up|after|Baasa|and|after|the|house|of him|and|I will make|the|house|of him|like|the|house|of Ieroboam|son|of Nabath",
+      "direct": "1:Look|,|2:I|3:am raising up|+:trouble~Supplied for English syntax|4:after|5:Baasa|6:and|7:after|10:his|9:house|,|11:and|12:I will make|15:his|14:house|16:like|17:the|18:house|19:of Ieroboam|,|20:son|21:of Nabath|.",
+      "omit": {
+        "8": "possessive replaces article",
+        "13": "possessive replaces article"
+      },
+      "transliteration": "idou|egō|exegeirō|opisō|Baasa|kai|opisthen|tou|oisou|autou|kai|dōsō|ton|oikon|autou|hōs|ton|oikon|Ieroboam|hyiou|Nabath",
+      "morphology": [
+        [
+          "ἰδού",
+          "FRAGMENT"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "ἐξεγείρω",
+          "V.PRES.ACT.IND.1SG"
+        ],
+        [
+          "ὀπίσω",
+          "ADV"
+        ],
+        [
+          "Βαασά",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὄπισθεν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δίδωμι",
+          "V.FUT.ACT.IND.1SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "Ἰεροβοάμ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ναβάθ",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "notes": [
+        "Greek says “raise up after”; the object is not explicit and differs from Hebrew clearing away."
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "the one|dying|of|Baasha|in the|city|will eat|the|dogs|and|the one|dying|of|him|in the|field|will eat|birds of|the|heavens",
+      "direct": "8:The|9:dogs|7:will eat|1,2:whoever dies|3:of|4:Baasha|5:in the|6:city|,|10:and|18:the birds of|19:the|20:heavens|17:will eat|11,12:whoever dies|13,14:of his|15:in the|16:field|.",
+      "omit": {},
+      "transliteration": "ha|mēṯ|lə|ḇaʿšā|bā|ʿîr|yōʾḵəlû|ha|kəlāḇîm|wə|ha|mēṯ|l|ô|ba|śśāḏeh|yōʾḵəlû|ʿôp̄|ha|ššāmayim"
+    },
+    "lxx": {
+      "literal": "the|dead one|of the|Baasa|in|the|city|will devour|him|the|dogs|and|the|dead one|of him|in|the|field|will devour|him|the|birds|of the|heaven",
+      "direct": "10:The|11:dogs|8:will devour|1,2:whoever dies|3:of|4:Baasa|5:in|6:the|7:city|,|12:and|21:the|22:birds|23:of the|24:heaven|19:will devour|13,14:whoever dies|15:of his|16:in|17:the|18:field|.",
+      "omit": {
+        "9": "resumptive objects represented by the fronted noun phrases",
+        "20": "resumptive objects represented by the fronted noun phrases"
+      },
+      "transliteration": "ton|tethnēkota|tou|Baasa|en|tēi|polei|kataphagontai|auton|hoi|kynes|kai|ton|tethnēkota|autou|en|tōi|pediōi|kataphagontai|auton|ta|peteina|tou|ouranou",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "θνῄσκω",
+          "V.PERF.ACT.PTCP.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "Βαασά",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "πόλις",
+          "N.DAT.SG.F"
+        ],
+        [
+          "κατεσθίω",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "κύων",
+          "N.NOM.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "θνῄσκω",
+          "V.PERF.ACT.PTCP.ACC.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "πεδίον",
+          "N.DAT.SG.N"
+        ],
+        [
+          "κατεσθίω",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "πετεινόν",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οὐρανός",
+          "N.GEN.SG.M"
+        ]
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "and|rest of|acts of|Baasha|and|which|he did|and|might of|his|~Hebrew interrogative particle|not|they|written|in|book of|words of|the|days|for|kings of|Israel",
+      "direct": "1:And|+:the~Supplied for English syntax|2:rest of|+:the~Supplied for English syntax|3:acts of|4:Baasha|5:and|6:what|7:he did|8:and|10:his|9:might|,|11:are|13:they|12:not|14:written|15:in|+:the~Supplied for English syntax|16:book of|17:records of|18:the|19:days|20:for|+:the~Supplied for English syntax|21:kings of|22:Israel|?",
+      "omit": {},
+      "transliteration": "wə|yeṯer|diḇrê|ḇaʿšā|wa|ʾăšer|ʿāśā|û|gəḇûrāṯ|ô|hă|lōʾ|hēm|kəṯûḇîm|ʿal|sēp̄er|diḇrê|ha|yyāmîm|lə|malḵê|yiśrāʾēl"
+    },
+    "lxx": {
+      "literal": "and|the|rest|of the|acts|of Baasa|and|all|which|he did|and|the|exploits|of him|not|look|these things|written|in|a book|of acts|of the|days|of the|kings|of Israel",
+      "direct": "1:And|2:the|3:rest|4:of the|5:acts|6:of Baasa|7:and|8:all|9:that|10:he did|11:and|14:his|13:exploits|,|16:look|,|+:are~Supplied for English syntax|17:these things|15:not|18:written|19:in|20:a book|21:of records|22:of the|23:days|24:of the|25:kings|26:of Israel|?",
+      "omit": {
+        "12": "possessive replaces article"
+      },
+      "transliteration": "kai|ta|loipa|tōn|logōn|Baasa|kai|panta|ha|epoiēsen|kai|hai|dynasteiai|autou|ouk|ikou|tauta|gegrammena|en|bibliōi|logōn|tōn|hēmerōn|tōn|basileōn|Israēl",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "λοιπός",
+          "ADJ.NOM.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "λόγος",
+          "N.GEN.PL.M"
+        ],
+        [
+          "Βαασά",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.PL.N"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "δυναστεία",
+          "N.DAT.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἰδού",
+          "INJ"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.PL.N"
+        ],
+        [
+          "γράφω",
+          "V.PERF.PASS.PTCP.ACC.PL.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "βιβλίον",
+          "N.DAT.SG.N"
+        ],
+        [
+          "λόγος",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἡμέρα",
+          "N.GEN.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ]
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "and|lay down|Baasha|with|fathers of|his|and|he was buried|in|Tirzah|and|reigned|Elah|son of|his|instead of|him",
+      "direct": "1:And|3:Baasha|2:lay down|4:with|6:his|5:fathers|7:and|8:he was buried|9:in|10:Tirzah|.|11:And|13:Elah|,|15:his|14:son|,|12:reigned|16:instead of|17:him|.",
+      "omit": {},
+      "transliteration": "wa|yyiškaḇ|baʿšā|ʿim|ʾăḇōṯāy|w|wa|yyiqqāḇēr|bə|tirṣāh|wa|yyimlōḵ|ʾēlāh|ḇən|ô|taḥtāy|w"
+    },
+    "lxx": {
+      "literal": "and|fell asleep|Baasa|with|the|fathers|of him|and|is buried|in|Thersa|and|reigns|~second part of divided verb|Elaan|son|of him|instead of|him|in|the|twentieth|year|of king|Asa",
+      "direct": "1:And|3:Baasa|2:fell asleep|4:with|7:his|6:fathers|8:and|9:is buried|10:in|11:Thersa|.|12:And|15:Elaan|,|17:his|16:son|,|13,14:reigns|18:instead of|19:him|20:in|21:the|22:twentieth|23:year|24:of king|25:Asa|.",
+      "omit": {
+        "5": "possessive replaces article"
+      },
+      "transliteration": "kai|ekoimēthē|baasa|meta|tōn|paterōn|autou|kai|thaptetai|en|Thersa|kai|basi|leuei|Ēlaan|hyios|autou|ant|autou|en|tōi|eikostōi|etei|baseleōs|Asa",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κοιμάω",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "Βαασά",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "μετά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "πατήρ",
+          "N.GEN.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "θάπτω",
+          "V.PRES.PASS.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "Θερσά",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "βασιλεύω",
+          "FRAG"
+        ],
+        [
+          "Λευεὶ",
+          "PROPN"
+        ],
+        [
+          "Ἠλαάν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἀντί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "εἰκοστός",
+          "ADJ.DAT.SG.N"
+        ],
+        [
+          "ἔτος",
+          "N.DAT.SG.N"
+        ],
+        [
+          "βασιλεύς",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἀσά",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "notes": [
+        "Greek places a twentieth-year reference here."
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "and|also|by|hand of|Jehu|son of|Hanani|the|prophet|word of|Yahweh|came|to|Baasha|and|to|house of|his|and|over|all|the|evil|which|he did|in|eyes of|Yahweh|to|provoke|him|by|deeds of|hands of|his|to|be|like|house of|Jeroboam|and|because of|which|he struck|~object marker|him",
+      "direct": "1:And|2:also|+:the~Supplied for English syntax|10:word of|11:Yahweh|12:came|3,4:through|5:Jehu|,|6:son of|7:Hanani|,|8:the|9:prophet|,|13:to|14:Baasha|15:and|16:to|18:his|17:house|,|19:and|20:concerning|21:all|22:the|23:evil|24:which|25:he did|26:in|+:the~Supplied for English syntax|27:eyes of|28:Yahweh|,|29:to|30:provoke|31:him|32:by|+:the~Supplied for English syntax|33:deeds of|35:his|34:hands|,|36:to|37:be|38:like|+:the~Supplied for English syntax|39:house of|40:Jeroboam|,|41:and|42,43:because|44:he struck|46:him|.",
+      "omit": {
+        "45": "object marker"
+      },
+      "transliteration": "wə|ḡam|bə|yaḏ|yēhûʾ|ḇen|ḥănānî|ha|nāḇîʾ|dəḇar|YHWH|hāyā|ʾel|baʿšā|wə|ʾel|bêṯ|ô|wə|ʿal|kol|hā|rāʿāh|ʾăšer|ʿāśā|bə|ʿênê|YHWH|lə|haḵʿîs|ô|bə|maʿăśēh|yāḏāy|w|li|hyôṯ|kə|ḇêṯ|yāroḇʿām|wə|ʿal|ʾăšer|hikkāh|ʾōṯ|ô"
+    },
+    "lxx": {
+      "literal": "and|by|hand|of Ieou|of Ananei|spoke|Lord|against|Baasa|and|against|the|house|of him|all|the|evil|which|he did|before|Lord|for the|to provoke|him|with|the|deeds|of the|hands|of him|for the|to be|like|the|house|of Ieroboam|and|on account of|the|to strike|him",
+      "direct": "1:And|+:the~Supplied for English syntax|7:Lord|6:spoke|2,3:through|4:Ieou|5:of Ananei|8:against|9:Baasa|10:and|11:against|14:his|13:house|,|+:concerning~Supplied for English syntax|15:all|16:the|17:evil|18:which|19:he did|20:before|+:the~Supplied for English syntax|21:Lord|,|22,23:to provoke|24:him|25:with|26:the|27:deeds|28:of|30:his|29:hands|,|31,32:to be|33:like|34:the|35:house|36:of Ieroboam|37:and|38:on account of|39,40:striking|41:him|.",
+      "omit": {
+        "12": "possessive replaces article"
+      },
+      "transliteration": "kai|en|cheiri|Eiou|Hananei|elalēsen|Kyrios|epi|Baasa|kai|epi|ton|oikon|autou|pasan|tēn|kakian|hēn|epoiēsen|enōpion|Kyriou|tou|paroryisai|auton|en|tois|ergois|tōn|cheirōn|autou|tou|einai|kata|ton|oikon|Ieroboam|kai|hyper|tou|pataxai|auton",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "χείρ",
+          "N.DAT.SG.F"
+        ],
+        [
+          "Εἰού",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "Ἁνανεῖ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Βαασά",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "κακία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "εἰμί",
+          "V.IMPF.ACT.IND.3SG"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐνώπιον",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "παροργίζω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "ἔργον",
+          "N.DAT.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "χείρ",
+          "N.GEN.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.INF"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "Ἰεροβοάμ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὑπέρ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "πατάσσω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ]
+      ],
+      "notes": [
+        "The Greek gives the name Ananei without the explicit son-of wording here."
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "in|year of|twenty|and|six|year|of|Asa|king of|Judah|reigned|Elah|son of|Baasha|over|Israel|in|Tirzah|two years",
+      "direct": "1:In|3,4,5:the twenty-sixth|2,6:year|7:of|8:Asa|,|9:king of|10:Judah|,|12:Elah|,|13:son of|14:Baasha|,|11:reigned|15:over|16:Israel|17:in|18:Tirzah|+:for~Supplied for English syntax|19:two years|.",
+      "omit": {},
+      "transliteration": "bi|šnaṯ|ʿeśrîm|wā|šēš|šānā|lə|ʾāsā|meleḵ|yəhûḏāh|mālaḵ|ʾēlāh|ḇen|baʿšā|ʿal|yiśrāʾēl|bə|tirṣāh|šənāṯayim"
+    },
+    "lxx": {
+      "literal": "and|Ela|son|of Baasa|reigned|over|Israel|two|years|in|Thersa",
+      "direct": "1:And|2:Ela|,|3:son|4:of Baasa|,|5:reigned|6:over|7:Israel|8:two|9:years|10:in|11:Thersa|.",
+      "omit": {},
+      "transliteration": "Kai|Ēla|hyios|Baasa|ebasileusen|epi|Israēl|dyo|etē|en|thersa",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἠλά",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Βαασά",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "βασιλεύω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "δύο",
+          "NUM"
+        ],
+        [
+          "ἔτος",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "Θερσά",
+          "PN.INDECL"
+        ]
+      ]
+    }
+  },
+  "9": {
+    "mt": {
+      "literal": "and|conspired|against|him|servant of|his|Zimri|commander of|half of|the|chariots|and|he|in|Tirzah|drinking|drunk|house of|Arza|who|over|the|house|in|Tirzah",
+      "direct": "1:And|6:his|5:servant|,|7:Zimri|,|8:commander of|9:half of|10:the|11:chariots|,|2:conspired|3:against|4:him|,|12:while|13:he|+:was~Supplied for English syntax|14:in|15:Tirzah|16:drinking|17:until drunk|+:in~Supplied for English syntax|+:the~Supplied for English syntax|18:house of|19:Arza|,|20:who|+:was~Supplied for English syntax|21:over|22:the|23:house|24:in|25:Tirzah|.",
+      "omit": {},
+      "transliteration": "wa|yyiqšōr|ʿālāy|w|ʿaḇd|ô|zimrî|śar|maḥăṣîṯ|hā|rāḵeḇ|wə|hûʾ|ḇə|tirṣāh|šōṯe|šikkôr|bêṯ|ʾarṣā|ʾăšer|ʿal|ha|bayiṯ|bə|tirṣāh"
+    },
+    "lxx": {
+      "literal": "and|he banded together|against|him|Zambrei|the|commander|of the|half|of the|cavalry|and|he|was|in|Thersa|drinking|getting drunk|in|the|house|of Osa|the|steward|in|Thersa",
+      "direct": "1:And|5:Zambrei|,|6:the|7:commander|8:of the|9:half|10:of the|11:cavalry|,|2:conspired|3:against|4:him|,|12:while|13:he|14:was|15:in|16:Thersa|,|17:drinking|18:himself drunk|19:in|20:the|21:house|22:of Osa|,|23:the|24:steward|25:in|26:Thersa|.",
+      "omit": {},
+      "transliteration": "kai|synestrepsen|ep|auton|Zambrei|ho|archōn|tēs|hēmisous|tēs|hippou|kai|autos|ēn|en|Thersa|pinōn|methyōn|en|tōi|oikōi|Ōsa|tou|oikonomou|en|Thersa",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "συστρέφω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "Ζαμβρεί",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἄρχων",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ἥμισυς",
+          "ADJ.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ἵππος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "αὐτός",
+          "PRON.NOM.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.IMPF.ACT.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "Θερσά",
+          "PN.INDECL"
+        ],
+        [
+          "πίνω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "μεθύω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "οἶκος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "Ὠσά",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἰκονόμος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "Θερσά",
+          "PN.INDECL"
+        ]
+      ]
+    }
+  },
+  "10": {
+    "mt": {
+      "literal": "and|entered|Zimri|and|he struck|him|and|he killed|him|in|year of|twenty|and|seven|of|Asa|king of|Judah|and|he reigned|instead of|him",
+      "direct": "1:And|3:Zimri|2:entered|4:and|5:he struck|6:him|7:and|8:he killed|9:him|10:in|12,13,14:the twenty-seventh|11:year|15:of|16:Asa|,|17:king of|18:Judah|,|19:and|20:he reigned|21:instead of|22:him|.",
+      "omit": {},
+      "transliteration": "wa|yyāḇōʾ|zimrî|wa|yyakkē|hû|wa|yəmîṯē|hû|bi|šnaṯ|ʿeśrîm|wā|šeḇaʿ|lə|ʾāsā|meleḵ|yəhûḏāh|wa|yyimlōḵ|taḥtāy|w"
+    },
+    "lxx": {
+      "literal": "and|entered|Zambrei|and|he struck|him|and|he killed|him|and|he reigned|instead of|him",
+      "direct": "1:And|3:Zambrei|2:entered|4:and|5:he struck|6:him|7:and|8:he killed|9:him|,|10:and|11:he reigned|12:instead of|13:him|.",
+      "omit": {},
+      "transliteration": "kai|eisēlthen|Zambrei|kai|epataxen|auton|kai|ethanatōsen|auton|kai|ebasileusen|ant|autou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰσέρχομαι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ζαμβρεί",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πατάσσω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "θανατόω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "βασιλεύω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἀντί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ]
+    }
+  },
+  "11": {
+    "mt": {
+      "literal": "and|it happened|when|reigning of|his|as|sitting of|his|on|throne of|his|he struck|~object marker|all|house of|Baasha|not|he left|of|him|one urinating|against|a wall|and|kinsmen of|his|and|friends of|his",
+      "direct": "1:And|2:it happened|3:when|5:he|4:began to reign|,|6:as soon as|8:he|7:sat|9:on|11:his|10:throne|,|12:he struck|14:all|+:the~Supplied for English syntax|15:house of|16:Baasha|.|18:He left|17:no one|19,20:of his|21:who urinated|22:against|23:a wall|,|24:nor|26:his|25:kinsmen|27:nor|29:his|28:friends|.",
+      "omit": {
+        "13": "object marker"
+      },
+      "transliteration": "wa|yəhî|ḇə|māləḵ|ô|kə|šiḇt|ô|ʿal|kisʾ|ô|hikkāh|ʾeṯ|kol|bêṯ|baʿšā|lōʾ|hišʾîr|l|ô|maštîn|bə|qîr|wə|ḡōʾălāy|w|wə|rēʿē|hû"
+    },
+    "lxx": {
+      "literal": "and|it happened|in|the|to reign|him|in|the|to sit|him|upon|the|throne|of him|and|he struck|whole|the|house|of Baasa",
+      "direct": "1:And|2:it happened|3,4:when|6:he|5:began to reign|,|7,8:when|10:he|9:sat|11:upon|14:his|13:throne|,|15:then|16:he struck|18:the|17:whole|19:house|20:of Baasa|,",
+      "omit": {
+        "12": "possessive replaces article"
+      },
+      "transliteration": "kai|egenēthē|en|tōi|basileusai|auton|en|tōi|kathisai|auton|epi|tou|thronou|autou|kai|e’pataxen|holon|ton|oikou|Baasa",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "βασιλεύω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "καθίζω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "θρόνος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πατάσσω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὅλος",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Βαασά",
+          "N.PROPER.INDECL"
+        ]
+      ]
+    }
+  },
+  "12": {
+    "mt": {
+      "literal": "and|destroyed|Zimri|~object marker|all|house of|Baasha|according to|word of|Yahweh|which|he spoke|to|Baasha|by|hand of|Jehu|the|prophet",
+      "direct": "1:And|3:Zimri|2:destroyed|5:all|+:the~Supplied for English syntax|6:house of|7:Baasha|8:according to|+:the~Supplied for English syntax|9:word of|10:Yahweh|11:which|12:he spoke|13:to|14:Baasha|15,16:through|17:Jehu|,|18:the|19:prophet|,",
+      "omit": {
+        "4": "object marker"
+      },
+      "transliteration": "wa|yyašmēḏ|zimrî|ʾēṯ|kol|bêṯ|baʿšā|ki|dəḇar|YHWH|ʾăšer|dibbēr|ʾel|baʿšā|bə|yaḏ|yēhûʾ|ha|nāḇîʾ"
+    },
+    "lxx": {
+      "literal": "according to|the|word|which|spoke|Lord|against|the|house|of Baasa|and|to|Ieou|the|prophet",
+      "direct": "1:according to|2:the|3:word|4:which|+:the~Supplied for English syntax|6:Lord|5:spoke|7:against|8:the|9:house|10:of Baasa|11:and|12:to|13:Ieou|,|14:the|15:prophet|,",
+      "omit": {},
+      "transliteration": "kata|to|rhēma|ho|elalēsen|Kyrios|epi|ton|oikon|baasa|kai|pros|Eiou|ton|prophētēn",
+      "morphology": [
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ῥῆμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "Βαασά",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "Εἰού",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "προφήτης",
+          "N.ACC.SG.M"
+        ]
+      ]
+    }
+  },
+  "13": {
+    "mt": {
+      "literal": "because of|all|sins of|Baasha|and|sins of|Elah|son of|his|which|they sinned|and|which|they made sin|~object marker|Israel|to|provoke|~object marker|Yahweh|God of|Israel|with|vanities of|their",
+      "direct": "1:because of|2:all|+:the~Supplied for English syntax|3:sins of|4:Baasha|5:and|+:the~Supplied for English syntax|6:sins of|7:Elah|,|9:his|8:son|,|10:which|11:they committed|12:and|13:by which|14:they made|16:Israel|14:sin|,|17:to|18:provoke|20:Yahweh|,|+:the~Supplied for English syntax|21:God of|22:Israel|,|23:with|25:their|24:vanities|.",
+      "omit": {
+        "15": "object marker",
+        "19": "object marker"
+      },
+      "transliteration": "ʾel|kol|ḥaṭṭōʾôṯ|baʿšā|wə|ḥaṭṭōʾôṯ|ʾēlāh|ḇən|ô|ʾăšer|ḥāṭəʾû|wa|ʾăšer|heḥĕṭîʾû|ʾeṯ|yiśrāʾēl|lə|haḵʿîs|ʾeṯ|YHWH|ʾĕlōhê|yiśrāʾēl|bə|haḇlê|hem"
+    },
+    "lxx": {
+      "literal": "concerning|all|sins|of Baasa|and|Ela|the|son|of him|how|he made sin|the|Israel|for the|to provoke|Lord|the|God|of Israel|with|the|vanities|of them",
+      "direct": "1:concerning|2:all|+:the~Supplied for English syntax|3:sins|4:of Baasa|5:and|6:Ela|,|9:his|8:son|,|10:how|11:he made|13:Israel|11:sin|,|14,15:to provoke|+:the~Supplied for English syntax|16:Lord|,|17:the|18:God|19:of Israel|,|20:with|23:their|22:vanities|.",
+      "omit": {
+        "7": "possessive replaces article",
+        "21": "possessive replaces article",
+        "12": "article with proper name"
+      },
+      "transliteration": "peri|pasōn|hamartiōn|baasa|kai|Ēla|tou|hyiou|autou|hōs|exēmarten|ton|Israēl|tou|parorgisai|Kyrion|ton|theon|Israēl|en|tois|mataiois|autōn",
+      "morphology": [
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.PL.F"
+        ],
+        [
+          "ἁμαρτία",
+          "N.GEN.PL.F"
+        ],
+        [
+          "Βαασά",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἠλά",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "ἐξαμαρτάνω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "παροργίζω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "κύριος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "θεός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "μάταιος",
+          "ADJ.DAT.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ]
+    }
+  },
+  "14": {
+    "mt": {
+      "literal": "and|rest of|acts of|Elah|and|all|which|he did|~Hebrew interrogative particle|not|they|written|in|book of|words of|the|days|for|kings of|Israel",
+      "direct": "1:And|+:the~Supplied for English syntax|2:rest of|+:the~Supplied for English syntax|3:acts of|4:Elah|5:and|6:all|7:that|8:he did|,|9:are|11:they|10:not|12:written|13:in|+:the~Supplied for English syntax|14:book of|15:records of|16:the|17:days|18:for|+:the~Supplied for English syntax|19:kings of|20:Israel|?",
+      "omit": {},
+      "transliteration": "wə|yeṯer|diḇrê|ʾēlāh|wə|ḵol|ʾăšer|ʿāśā|hă|lôʾ|hēm|kəṯûḇîm|ʿal|sēp̄er|diḇrê|ha|yyāmîm|lə|malḵê|yiśrāʾēl"
+    },
+    "lxx": {
+      "literal": "and|the|rest|of the|acts|of Ela|which|he did|not|look|these things|written|in|a book|of acts|of the|days|of the|kings|of Israel",
+      "direct": "1:And|2:the|3:rest|4:of the|5:acts|6:of Ela|7:which|8:he did|,|10:look|,|+:are~Supplied for English syntax|11:these things|9:not|12:written|13:in|14:a book|15:of records|16:of the|17:days|18:of the|19:kings|20:of Israel|?",
+      "omit": {},
+      "transliteration": "kai|ta|loipa|tōn|logōn|Ēla|ha|epoiēsen|ouk|ikou|tauta|gegrammena|en|bibliōi|logōn|tōn|hēmerōn|tōn|basileōn|Israēl",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "λοιπός",
+          "ADJ.NOM.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "λόγος",
+          "N.GEN.PL.M"
+        ],
+        [
+          "Ἠλά",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.PL.N"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἰδού",
+          "INJ"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.PL.N"
+        ],
+        [
+          "γράφω",
+          "V.PERF.PASS.PTCP.ACC.PL.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "βιβλίον",
+          "N.DAT.SG.N"
+        ],
+        [
+          "λόγος",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἡμέρα",
+          "N.GEN.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ]
+      ]
+    }
+  },
+  "15": {
+    "mt": {
+      "literal": "in|year of|twenty|and|seven|year|of|Asa|king of|Judah|reigned|Zimri|seven|days|in|Tirzah|and|the|people|were encamped|against|Gibbethon|which|to the|Philistines",
+      "direct": "1:In|3,4,5:the twenty-seventh|2,6:year|7:of|8:Asa|,|9:king of|10:Judah|,|12:Zimri|11:reigned|13:seven|14:days|15:in|16:Tirzah|.|17:And|18:the|19:people|20:were encamped|21:against|22:Gibbethon|,|23:which|+:belonged~Supplied for English syntax|24:to the|25:Philistines|.",
+      "omit": {},
+      "transliteration": "bi|šnaṯ|ʿeśrîm|wā|šeḇaʿ|šānā|lə|ʾāsā|meleḵ|yəhûḏāh|mālaḵ|zimrî|šiḇʿaṯ|yāmîm|bə|tirṣāh|wə|hā|ʿām|ḥōnîm|ʿal|gibbəṯôn|ʾăšer|la|pəlištîm"
+    },
+    "lxx": {
+      "literal": "and|Zambrei|reigned|seven|years|in|Thersa|and|the|camp|of Israel|against|Gabaon|the one|of the|foreigners",
+      "direct": "1:And|2:Zambrei|3:reigned|4:seven|5:years|6:in|7:Thersa|.|8:And|9:the|10:camp|11:of Israel|+:was~Supplied for English syntax|12:against|13:Gabaon|,|14:which belonged|15:to the|16:foreigners|.",
+      "omit": {},
+      "transliteration": "Kai|Zambrei|ebasileusen|hepta|etē|en|Thersa|kai|hē|parembolē|Israēl|epi|Gabaōn|tēn|tōn|allophylōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ζαμβρεί",
+          "PN.INDECL"
+        ],
+        [
+          "βασιλεύω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἑπτά",
+          "NUM"
+        ],
+        [
+          "ἔτος",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "Θερσά",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "παρεμβολή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Γαβαών",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἀλλόφυλος",
+          "N.GEN.PL.M"
+        ]
+      ],
+      "notes": [
+        "Pinned Greek gives seven years; Hebrew gives seven days."
+      ]
+    }
+  },
+  "16": {
+    "mt": {
+      "literal": "and|heard|the|people|the ones|encamped|to|say|conspired|Zimri|and|also|he struck|~object marker|the|king|and|they made king|all|Israel|~object marker|Omri|commander of|army|over|Israel|on the|day|the|that|in the|camp",
+      "direct": "1:And|3:the|4:people|5:who|6:were encamped|2:heard|7,8:saying|:|10:Zimri|9:has conspired|11:and|12:also|13:has struck|15:the|16:king|.|17:And|19:all|20:Israel|18:made|22:Omri|18:king|,|+:the~Supplied for English syntax|23:commander of|+:the~Supplied for English syntax|24:army|,|25:over|26:Israel|27:on|30:that|28:day|31:in the|32:camp|.",
+      "omit": {
+        "29": "article not repeated with demonstrative",
+        "14": "object marker",
+        "21": "object marker"
+      },
+      "transliteration": "wa|yyišmaʿ|hā|ʿām|ha|ḥōnîm|lē|ʾmōr|qāšar|zimrî|wə|ḡam|hikkāh|ʾeṯ|ha|mmeleḵ|wa|yamlîḵû|ḵol|yiśrāʾēl|ʾeṯ|ʿomrî|śar|ṣāḇāʾ|ʿal|yiśrāʾēl|ba|yyôm|ha|hûʾ|ba|mmaḥăneh"
+    },
+    "lxx": {
+      "literal": "and|heard|the|people|in|the|camp|as they said|conspired|Zambrei|and|he struck|the|king|and|they made king|in|Israel|~second part of divided name|the|Zambrei|the one|commanding|the|army|over|Israel|in|the|day|that|in|the|camp",
+      "direct": "1:And|3:the|4:people|5:in|6:the|7:camp|2:heard|8:as they said|:|10:Zambrei|9:has conspired|11:and|12:he has struck|13:the|14:king|.|15:And|16:they made|21:Zambrei|16:king|17:in|18,19:Israel|,|22:the one|23:commanding|24:the|25:army|,|26:over|27:Israel|28:on|31:that|30:day|32:in|33:the|34:camp|.",
+      "omit": {
+        "20": "article with proper name",
+        "29": "article not repeated with demonstrative"
+      },
+      "transliteration": "kai|ēkousen|ho|laos|en|tēi|parembolēi|legontōn|Synestraphē|Zambrei|kai|epaisen|ton|basilea|kai|ebasileusan|en|I|sraēl|ton|Zambrei|ton|hēgoumenon|tēs|strateias|epi|Israēl|en|tēi|hēmerai|ekeinēi|en|tēi|parembolēi",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀκούω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "λαός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "παρεμβολή",
+          "N.DAT.SG.F"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.GEN.PL.M"
+        ],
+        [
+          "συστρέφω",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "Ζαμβρεί",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "παίω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "βασιλεύω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "καί",
+          "FRAGMENT"
+        ],
+        [
+          "Ἰσραήλ",
+          "FRAG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "Ζαμβρεί",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "ἡγέομαι",
+          "V.PRES.MID.PTCP.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "στρατεία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἐκεῖνος",
+          "DEM.DAT.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "παρεμβολή",
+          "N.DAT.SG.F"
+        ]
+      ],
+      "notes": [
+        "The pinned Greek names Zambrei in the appointment rather than Hebrew Omri."
+      ]
+    }
+  },
+  "17": {
+    "mt": {
+      "literal": "and|went up|Omri|and|all|Israel|with|him|from|Gibbethon|and|they besieged|against|Tirzah",
+      "direct": "1:And|3:Omri|2:went up|4:and|5:all|6:Israel|7:with|8:him|9:from|10:Gibbethon|,|11:and|12,13:they besieged|14:Tirzah|.",
+      "omit": {},
+      "transliteration": "wa|yyaʿăle|ʿomrî|wə|ḵol|yiśrāʾēl|ʿimm|ô|mi|gibbəṯôn|wa|yāṣurû|ʿal|tirṣâ"
+    },
+    "lxx": {
+      "literal": "and|went up|Zathberi|and|all|Israel|with|him|in|Gabathon|and|they besieged|against|Therso",
+      "direct": "1:And|3:Zathberi|2:went up|4:and|5:all|6:Israel|7:with|8:him|9:in|10:Gabathon|11:and|12,13:they besieged|14:Therso|.",
+      "omit": {},
+      "transliteration": "kai|anebē|Zathberi|kai|pas|Israēl|met|autou|en|Gabathōn|kai|periekaisan|epi|therso",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀναβαίνω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ζαθβερί",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "μετά",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "Γαβαθών",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "περικάθημαι",
+          "V.AOR.MID.IND.3PL"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Θερσό",
+          "N.PROPER.INDECL"
+        ]
+      ]
+    }
+  },
+  "18": {
+    "mt": {
+      "literal": "and|it happened|when|saw|Zimri|that|had been captured|the|city|and|he entered|into|citadel of|house of|the|king|and|he burned|over|him|~object marker|house of|a king|with the|fire|and|he died",
+      "direct": "1:And|2:it happened|3:when|5:Zimri|4:saw|6:that|8:the|9:city|7:had been captured|,|10:then|11:he entered|12:into|+:the~Supplied for English syntax|13:citadel of|+:the~Supplied for English syntax|14:house of|15:the|16:king|,|17:and|18:he burned|+:the~Supplied for English syntax|22:house of|23:the king|19:over|20:him|24:with|25:fire|.|26:And|27:he died|.",
+      "omit": {
+        "21": "object marker"
+      },
+      "transliteration": "wa|yəhî|ki|rəʾôṯ|zimrî|kî|nilkəḏā|hā|ʿîr|wa|yyāḇōʾ|ʾel|ʾarmôn|bêṯ|ha|mmeleḵ|wa|yiśrōp̄|ʿālāy|w|ʾeṯ|bêṯ|meleḵ|bā|ʾēš|wa|yyāmōṯ"
+    },
+    "lxx": {
+      "literal": "and|it happened|when|saw|Zambei|that|had been captured|of him|the|city|and|they go|into|cavern|of the|house|of the|king|and|set on fire|the|king|upon|it|the|house|of the|king|and|he died",
+      "direct": "1:And|2:it happened|3:when|5:Zambei|4:saw|6:that|8:his|10:city|7:had been captured|,|11:then|12:they go|13:into|+:the~Supplied for English syntax|14:cavern|15:of the|16:house|17:of the|18:king|,|19:and|21:the|22:king|20:set|25:the|26:house|27:of the|28:king|20:on fire|23:upon|24:it|.|29:And|30:he died|.",
+      "omit": {
+        "9": "possessive replaces article"
+      },
+      "transliteration": "kai|egeēthē|hōs|eiden|zambei|hoti|prokateilēmptai|autou|hē|polis|kai|poreuontai|eis|antron|tou|oikou|tou|basileōs|kai|enepyrisen|ho|basileus|ep|auto|ton|oikon|tou|basilōs|kai|apethanen",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "ὁράω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ζαμβεί",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "προκαταλαμβάνω",
+          "V.PERF.PASS.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "πόλις",
+          "N.NOM.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πορεύομαι",
+          "V.PRES.MID.IND.3PL"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἄντρον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐμπυρίζω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀποθνῄσκω",
+          "V.AOR.ACT.IND.3SG"
+        ]
+      ],
+      "notes": [
+        "The source shifts to plural “they go” and uses king as subject of setting the fire."
+      ]
+    }
+  },
+  "19": {
+    "mt": {
+      "literal": "because of|sin of|his|which|he sinned|to|do|the|evil|in|eyes of|Yahweh|to|walk|in|way of|Jeroboam|and|in|sin of|his|which|he did|to|make sin|~object marker|Israel",
+      "direct": "1:because of|3:his|2:sin|4:which|5:he committed|,|6:by|7:doing|8:the|9:evil|10:in|+:the~Supplied for English syntax|11:eyes of|12:Yahweh|,|13:by|14:walking|15:in|+:the~Supplied for English syntax|16:way of|17:Jeroboam|,|18:and|19:in|21:his|20:sin|22:which|23:he committed|24:to|25:make|27:Israel|25:sin|.",
+      "omit": {
+        "26": "object marker"
+      },
+      "transliteration": "ʿal|ḥaṭṭāʾṯ|w|ʾăšer|ḥāṭāʾ|la|ʿăśôṯ|hā|raʿ|bə|ʿênê|YHWH|lā|leḵeṯ|bə|dereḵ|yāroḇʿām|û|ḇə|ḥaṭṭāʾṯ|ô|ʾăšer|ʿāśā|lə|haḥăṭîʾ|ʾeṯ|yiśrāʾēl",
+      "notes": [
+        "The written form of the first sin is singular; the oral reading there is plural."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "because of|the|sins|of him|which|he did|for the|to do|the|evil|before|Lord|to walk|in|way|of Ieroboam|son|of Nabat|and|in|the|sins|of him|how|he made sin|the|Israel",
+      "direct": "1:because of|4:his|3:sins|5:which|6:he committed|,|7,8:doing|9:the|10:evil|11:before|+:the~Supplied for English syntax|12:Lord|,|13:walking|14:in|+:the~Supplied for English syntax|15:way|16:of Ieroboam|,|17:son|18:of Nabat|,|19:and|20:in|23:his|22:sins|,|24:how|25:he made|27:Israel|25:sin|.",
+      "omit": {
+        "2": "possessive replaces article",
+        "21": "possessive replaces article",
+        "26": "article with proper name"
+      },
+      "transliteration": "hyper|tōn|amartiōn|autou|ōn|epoiēsen|tou|poiēsai|to|ponēron|enōpion|Kyriou|poreuthēnai|en|hodōi|Ieroboam|hyiou|Nabat|kai|en|tais|hamabtiais|autou|ōs|exēmarten|ton|Israēl",
+      "morphology": [
+        [
+          "ὑπέρ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἁμαρτία",
+          "N.GEN.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.GEN.PL.N"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πονηρός",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "ἐνώπιον",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "πορεύομαι",
+          "V.AOR.PASS.INF"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁδός",
+          "N.DAT.SG.F"
+        ],
+        [
+          "Ἰεροβοάμ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ναβάτ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.F"
+        ],
+        [
+          "ἁμαρτία",
+          "N.DAT.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "ἐξαμαρτάνω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ]
+      ]
+    }
+  },
+  "20": {
+    "mt": {
+      "literal": "and|rest of|acts of|Zimri|and|conspiracy of|his|which|he conspired|~Hebrew interrogative particle|not|they|written|in|book of|words of|the|days|for|kings of|Israel",
+      "direct": "1:And|+:the~Supplied for English syntax|2:rest of|+:the~Supplied for English syntax|3:acts of|4:Zimri|5:and|7:his|6:conspiracy|8:which|9:he carried out|,|10:are|12:they|11:not|13:written|14:in|+:the~Supplied for English syntax|15:book of|16:records of|17:the|18:days|19:for|+:the~Supplied for English syntax|20:kings of|21:Israel|?",
+      "omit": {},
+      "transliteration": "wə|yeṯer|diḇrê|zimrî|wə|qišrô|ô|ʾăšer|qāšar|hă|lōʾ|hēm|kəṯûḇîm|ʿal|sēp̄er|diḇrê|ha|yyāmîm|lə|malḵê|yiśrāʾēl"
+    },
+    "lxx": {
+      "literal": "and|the|rest|of the|acts|of Zambrei|and|the|conspiracies|of him|which|he conspired|not|look|these things|written|in|a book|of acts|of the|days|of the|kings|of Israel",
+      "direct": "1:And|2:the|3:rest|4:of the|5:acts|6:of Zambrei|7:and|10:his|9:conspiracies|11:which|12:he made|,|14:look|,|+:are~Supplied for English syntax|15:these things|13:not|16:written|17:in|18:a book|19:of records|20:of the|21:days|22:of the|23:kings|24:of Israel|?",
+      "omit": {
+        "8": "possessive replaces article"
+      },
+      "transliteration": "kai|ta|loipa|tōn|logōn|zambrei|kai|tas|synapseis|autou|has|synēpsen|ouk|idou|tauta|gegrammena|en|bibliōi|logōn|tōn|hēmerōn|tōn|basileōn|Israēl",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "λοιπός",
+          "ADJ.NOM.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "λόγος",
+          "N.GEN.PL.M"
+        ],
+        [
+          "Ζαμβρεί",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "συνάπτω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.PL.F"
+        ],
+        [
+          "συνάπτω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἰδού",
+          "FRAGMENT"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.PL.N"
+        ],
+        [
+          "γράφω",
+          "V.PERF.PASS.PTCP.ACC.PL.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "βιβλίον",
+          "N.DAT.SG.N"
+        ],
+        [
+          "λόγος",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἡμέρα",
+          "N.GEN.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ]
+      ]
+    }
+  },
+  "21": {
+    "mt": {
+      "literal": "then|was divided|the|people of|Israel|into|half|half of|the|people|was|after|Tibni|son of|Ginath|to|make king|him|and|the|half|after|Omri",
+      "direct": "1:Then|3:the|4:people of|5:Israel|2:were divided|6:into|7:halves|.|8:Half of|9:the|10:people|11:went|12:after|13:Tibni|,|14:son of|15:Ginath|,|16:to|17:make|18:him|17:king|,|19:and|20:the|21:other half|+:went~Supplied for English syntax|22:after|23:Omri|.",
+      "omit": {},
+      "transliteration": "ʾāz|yēḥālēq|hā|ʿām|yiśrāʾēl|la|ḥēṣî|ḥăṣî|hā|ʿām|hāyā|ʾaḥărê|ṯiḇnî|ḇen|gînaṯ|lə|hamlîḵ|ô|wə|ha|ḥăṣî|ʾaḥărê|ʿomrî"
+    },
+    "lxx": {
+      "literal": "then|is divided|the|people|of Israel|half|of the|people|comes|after|Thamnei|son|of Gonath|for the|to enthrone|him|and|the|half|of the|people|comes|after|Zambrei",
+      "direct": "1:Then|3:the|4:people|5:of Israel|2:is divided|.|6:Half|7:of the|8:people|9:went|10:after|11:Thamnei|,|12:son|13:of Gonath|,|14,15:to make|16:him|15:king|,|17:and|18:the|19:other half|20:of the|21:people|22:went|23:after|24:Zambrei|.",
+      "omit": {},
+      "transliteration": "tote|merizetai|ho|laos|Israēl|hēmisy|tou|laou|ginetai|opisō|thamnei|hyiou|Gōnath|tou|basileusai|auton|kai|to|hēmisy|tou|laou|ginetai|opisō|Zambrei",
+      "morphology": [
+        [
+          "τότε",
+          "ADV"
+        ],
+        [
+          "μερίζω",
+          "V.PRES.PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "λαός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ἥμισυς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "λαός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "γίνομαι",
+          "V.PRES.MID.IND.3SG"
+        ],
+        [
+          "ὀπίσω",
+          "ADV"
+        ],
+        [
+          "Θαμνεί",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Γωνάθ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "βασιλεύω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἥμισυς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "λαός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "γίνομαι",
+          "V.PRES.MID.IND.3SG"
+        ],
+        [
+          "ὀπίσω",
+          "ADV"
+        ],
+        [
+          "Ζαμβρεί",
+          "PN.INDECL"
+        ]
+      ]
+    }
+  },
+  "22": {
+    "mt": {
+      "literal": "and|prevailed|the|people|who|after|Omri|~object marker|the|people|who|after|Tibni|son of|Ginath|and|died|Tibni|and|reigned|Omri",
+      "direct": "1:And|3:the|4:people|5:who|+:were~Supplied for English syntax|6:after|7:Omri|2:prevailed over|9:the|10:people|11:who|+:were~Supplied for English syntax|12:after|13:Tibni|,|14:son of|15:Ginath|.|16:And|18:Tibni|17:died|19:and|21:Omri|20:reigned|.",
+      "omit": {
+        "8": "object marker"
+      },
+      "transliteration": "wa|yyeḥĕzaq|hā|ʿām|ʾăšer|ʾaḥărê|ʿomrî|ʾeṯ|hā|ʿām|ʾăšer|ʾaḥărê|tiḇnî|ḇen|gînaṯ|wa|yyāmāṯ|tiḇnî|wa|yyimlōḵ|ʿomrî"
+    },
+    "lxx": {
+      "literal": "and|was defeated|the|people|the ones|being|after|Thamnei|son|of Gonath|and|died|Thamnei|and|Ioram|the|brother|of him|in|the|time|that|and|reigned|Zambrei|after|Thamnei",
+      "direct": "1:And|3:the|4:people|5:who|6:were|7:after|8:Thamnei|,|9:son|10:of Gonath|,|2:were defeated|.|11:And|13:Thamnei|14:and|15:Ioram|,|18:his|17:brother|,|12:died|19:at|22:that|21:time|.|23:And|25:Zambrei|24:reigned|26:after|27:Thamnei|.",
+      "omit": {
+        "16": "possessive replaces article",
+        "20": "article not repeated with demonstrative"
+      },
+      "transliteration": "kai|hēttēthē|ho|laos|ho|hōn|opisō|thamnei|yiou|Gōnath|kai|apethanen|thamnei|kai|Iōram|ho|adelphos|autou|en|tōi|kairōi|ekeinōi|kai|ebasileusen|Zambrei|meta|thamnei",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἡττάομαι",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "λαός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.GEN.PL.N"
+        ],
+        [
+          "ὀπίσω",
+          "ADV"
+        ],
+        [
+          "Θαμνεί",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Γωνάθ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀποθνῄσκω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Θαμνεί",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἰωράμ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἀδελφός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "καιρός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἐκεῖνος",
+          "DEM.DAT.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "βασιλεύω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ζαμβρεί",
+          "PN.INDECL"
+        ],
+        [
+          "μετά",
+          "PREP"
+        ],
+        [
+          "Θαμνεί",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "notes": [
+        "Greek adds the death of Ioram and continues to say Zambrei instead of Omri."
+      ]
+    }
+  },
+  "23": {
+    "mt": {
+      "literal": "in|year of|thirty|and|one|year|of|Asa|king of|Judah|reigned|Omri|over|Israel|two|ten|year|in|Tirzah|he reigned|six|years",
+      "direct": "1:In|3,4,5:the thirty-first|2,6:year|7:of|8:Asa|,|9:king of|10:Judah|,|12:Omri|11:reigned|13:over|14:Israel|+:for~Supplied for English syntax|15,16:twelve|17:years|.|18:In|19:Tirzah|20:he reigned|21:six|22:years|.",
+      "omit": {},
+      "transliteration": "bi|šnaṯ|šəlōšîm|wə|ʾaḥaṯ|šānā|lə|ʾāsā|meleḵ|yəhûḏāh|mālaḵ|ʿomrî|ʿal|yiśrāʾēl|šətêm|ʿeśrē|šānā|bə|tirṣāh|mālaḵ|šēš|šānîm"
+    },
+    "lxx": {
+      "literal": "in|the|year|the|thirtieth|and|first|of the|king|Asa|reigns|Zambrei|over|Israel|twelve|years|in|Thersa|reigns|six|years",
+      "direct": "1:In|2:the|5,6,7:thirty-first|3:year|8:of the|9:king|10:Asa|,|12:Zambrei|11:reigns|13:over|14:Israel|+:for~Supplied for English syntax|15:twelve|16:years|.|17:In|18:Thersa|+:he~Supplied for English syntax|19:reigns|20:six|21:years|.",
+      "omit": {
+        "4": "attributive article not repeated"
+      },
+      "transliteration": "en|tōi|etei|tōi|triakostōi|kai|prōtōi|tou|basileōs|Asa|basileuei|Zambrei|epi|Israēl|dōdeka|etē|en|thersa|basileuei|ex|etē",
+      "morphology": [
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ἔτος",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "τριακοστός",
+          "ADJ.DAT.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πρῶτος",
+          "ADJ.DAT.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἀσά",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "βασιλεύω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "Ζαμβρεί",
+          "PN.INDECL"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "δώδεκα",
+          "NUM"
+        ],
+        [
+          "ἔτος",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "Θερσά",
+          "PN.INDECL"
+        ],
+        [
+          "βασιλεύω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ἔτος",
+          "N.ACC.PL.N"
+        ]
+      ]
+    }
+  },
+  "24": {
+    "mt": {
+      "literal": "and|he bought|~object marker|the|hill|Samaria|from|with|Shemer|for|two talents|silver|and|he built|~object marker|the|hill|and|he called|~object marker|name of|the|city|which|he built|after|name of|Shemer|owner of|the|hill|Samaria",
+      "direct": "1:And|2:he bought|4:the|5:hill|6:Samaria|7,8:from|9:Shemer|10:for|11:two talents|+:of~Supplied for English syntax|12:silver|,|13:and|14:he built|+:on~Supplied for English syntax|16:the|17:hill|.|18:And|19:he called|21:the name of|22:the|23:city|24:which|25:he built|32:Samaria|,|26:after|+:the~Supplied for English syntax|27:name of|28:Shemer|,|+:the~Supplied for English syntax|29:owner of|30:the|31:hill|.",
+      "omit": {
+        "3": "object marker",
+        "15": "object marker",
+        "20": "object marker"
+      },
+      "transliteration": "wa|yyiqen|ʾeṯ|hā|hār|šōmərôn|mē|ʾeṯ|šemer|bə|ḵikkərayim|kāsep̄|wa|yyiḇen|ʾeṯ|hā|hār|wa|yyiqrāʾ|ʾeṯ|šēm|hā|ʿîr|ʾăšer|bānāh|ʿal|šēm|šemer|ʾăḏōnê|hā|hār|šōmərôn"
+    },
+    "lxx": {
+      "literal": "and|acquired|Zambrei|the|hill|the|Semeron|from|Semer|the|owner|of the|hill|for|two|talents|of silver|and|he built|the|hill|and|they named|the|name|of the|hill|which|they built|upon|the|name|of Sarer|the|owner|of the|hill|Saemeron",
+      "direct": "1:And|3:Zambrei|2:acquired|4:the|5:hill|7:Semeron|8:from|9:Semer|,|10:the|11:owner|12:of the|13:hill|,|14:for|15:two|16:talents|17:of silver|,|18:and|19:he built|+:on~Supplied for English syntax|20:the|21:hill|.|22:And|23:they gave|26:the|27:hill|28:which|29:they built|24:the|25:name|38:Saemeron|,|30:after|31:the|32:name|33:of Sarer|,|34:the|35:owner|36:of the|37:hill|.",
+      "omit": {
+        "6": "attributive article not repeated"
+      },
+      "transliteration": "kai|ektēsato|Zambrei|to|oros|to|Semerōn|para|Semēr|tou|kyriou|tou|orous|en|dyo|talantōn|argyriou|kai|ōikodomēsen|to|oros|kai|epekalesan|to|onoma|tou|orous|ou|ōikodomēsan|epi|tōi|honomati|Sarēr|tou|kyriou|tou|orous|Saemērōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κτάομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "Ζαμβρεί",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὄρος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "Σεμερών",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "παρά",
+          "PREP"
+        ],
+        [
+          "Σέμηρ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ὄρος",
+          "N.GEN.SG.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "δύο",
+          "NUM"
+        ],
+        [
+          "τάλαντον",
+          "N.GEN.PL.N"
+        ],
+        [
+          "ἀργύριον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οἰκοδομέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὄρος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπικαλέω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ὄρος",
+          "N.GEN.SG.N"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "οἰκοδομέω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "Σάρηρ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ὄρος",
+          "N.GEN.SG.N"
+        ],
+        [
+          "Σαεμηρών",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "notes": [
+        "Greek uses Semer and Sarer in different positions and gives two spellings of the mountain name."
+      ]
+    }
+  },
+  "25": {
+    "mt": {
+      "literal": "and|did|Omri|the|evil|in|eyes of|Yahweh|and|he did worse|than|all|who|to|face of|him",
+      "direct": "1:And|3:Omri|2:did|4:the|5:evil|6:in|+:the~Supplied for English syntax|7:eyes of|8:Yahweh|,|9:and|10:he did worse|11:than|12:all|13:who|+:were~Supplied for English syntax|14,15,16:before him|.",
+      "omit": {},
+      "transliteration": "wa|yyaʿăśeh|ʿomrî|hā|raʿ|bə|ʿênê|YHWH|wa|yyāraʿ|mi|kkōl|ʾăšer|lə|p̄ānāy|w"
+    },
+    "lxx": {
+      "literal": "and|did|Sambrei|the|evil|before|Lord|he did worse|than|all|the ones|tasting|before|him",
+      "direct": "1:And|3:Sambrei|2:did|4:the|5:evil|6:before|+:the~Supplied for English syntax|7:Lord|;|8:he did worse|9:than|10:all|11:those|12:tasting|13:before|14:him|.",
+      "omit": {},
+      "transliteration": "kai|epoiēsen|Sambrei|to|ponēron|enōpion|Kyriou|eponēreusato|hyper|paantas|tous|geuomenous|emprosthen|autou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Σαμβρεί",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πονηρός",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "ἐνώπιον",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "πονηρεύομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "ὑπέρ",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "γεύομαι",
+          "V.PRES.MID.PTCP.ACC.PL.M"
+        ],
+        [
+          "ἔμπροσθεν",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "The pinned participle means “tasting,” an irregular reading in the context."
+      ]
+    }
+  },
+  "26": {
+    "mt": {
+      "literal": "and|he walked|in|all|way of|Jeroboam|son of|Nebat|and|in|sins of|his|by which|he made sin|~object marker|Israel|to|provoke|~object marker|Yahweh|God of|Israel|with|vanities of|their",
+      "direct": "1:And|2:he walked|3:in|4:all|+:the~Supplied for English syntax|5:way of|6:Jeroboam|,|7:son of|8:Nebat|,|9:and|10:in|12:his|11:sins|13:by which|14:he made|16:Israel|14:sin|,|17:to|18:provoke|20:Yahweh|,|+:the~Supplied for English syntax|21:God of|22:Israel|,|23:with|25:their|24:vanities|.",
+      "omit": {
+        "15": "object marker",
+        "19": "object marker"
+      },
+      "transliteration": "wa|yyēleḵ|bə|ḵol|dereḵ|yāroḇʿām|ben|nəḇāṭ|wə|ḇə|ḥaṭṭōʾṯāy|w|ʾăšer|heḥĕṭîʾ|ʾeṯ|yiśrāʾēl|lə|haḵʿîs|ʾeṯ|YHWH|ʾĕlōhê|yiśrāʾēl|bə|haḇlê|hem",
+      "notes": [
+        "The written form is plural; the oral reading is singular."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "and|he walked|in|all|way|of Ieroboam|son|of Nabat|and|in|the|sins|of him|by which|he made sin|the|Israel|for the|to provoke|with|the|vanities|of them",
+      "direct": "1:And|2:he walked|3:in|4:all|+:the~Supplied for English syntax|5:way|6:of Ieroboam|,|7:son|8:of Nabat|,|9:and|10:in|13:his|12:sins|14:by which|15:he made|17:Israel|15:sin|,|18,19:to provoke|20:with|23:their|22:vanities|.",
+      "omit": {
+        "11": "possessive replaces article",
+        "21": "possessive replaces article",
+        "16": "article with proper name"
+      },
+      "transliteration": "kai|eporeuthē|en|pasēi|odōi|Ieroboam|yiou|Nabat|kai|en|tais|hamartiais|autou|ais|exēmarten|ton|Israēl|tou|parorgisai|en|tois|mataiois|autōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πορεύομαι",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.DAT.SG.F"
+        ],
+        [
+          "ὁδός",
+          "N.DAT.SG.F"
+        ],
+        [
+          "Ἰεροβοάμ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ναβάτ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.F"
+        ],
+        [
+          "ἁμαρτία",
+          "N.DAT.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.DAT.PL.F"
+        ],
+        [
+          "ἐξαμαρτάνω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "παροργίζω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "μάταιος",
+          "ADJ.DAT.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "notes": [
+        "There is no expressed object of provoke in the pinned Greek."
+      ]
+    }
+  },
+  "27": {
+    "mt": {
+      "literal": "and|rest of|acts of|Omri|which|he did|and|might of|his|which|he did|~Hebrew interrogative particle|not|they|written|in|book of|words of|the|days|for|kings of|Israel",
+      "direct": "1:And|+:the~Supplied for English syntax|2:rest of|+:the~Supplied for English syntax|3:acts of|4:Omri|5:which|6:he did|7:and|9:his|8:might|10:which|11:he displayed|,|12:are|14:they|13:not|15:written|16:in|+:the~Supplied for English syntax|17:book of|18:records of|19:the|20:days|21:for|+:the~Supplied for English syntax|22:kings of|23:Israel|?",
+      "omit": {},
+      "transliteration": "wə|yeṯer|diḇrê|ʿomrî|ʾăšer|ʿāśā|û|gəḇûrāṯ|ô|ʾăšer|ʿāśā|hă|lōʾ|hēm|kəṯûḇîm|ʿal|sēp̄er|diḇrê|ha|yyāmîm|lə|malḵê|yiśrāʾēl"
+    },
+    "lxx": {
+      "literal": "and|the|rest|of the|acts|of Zambrei|and|all|which|he did|and|the|might|of him|not|look|these things|written|in|a book|of acts|of the|days|of kings|of Israel",
+      "direct": "1:And|2:the|3:rest|4:of the|5:acts|6:of Zambrei|7:and|8:all|9:that|10:he did|11:and|14:his|13:might|,|16:look|,|+:are~Supplied for English syntax|17:these things|15:not|18:written|19:in|20:a book|21:of records|22:of the|23:days|24:of kings|25:of Israel|?",
+      "omit": {
+        "12": "possessive replaces article"
+      },
+      "transliteration": "kai|ta|loipa|tōn|logōn|Zambrei|kai|panta|ha|epoiēsen|kai|hē|ddynasteia|autou|ouk|idou|tauta|gegrammena|en|bibliōi|logōn|tōn|hēmerōn|basileōn|Israēl",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "λοιπός",
+          "ADJ.NOM.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "λόγος",
+          "N.GEN.PL.M"
+        ],
+        [
+          "Ζαμβρεί",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.PL.N"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "δυναστεία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἰδού",
+          "FRAGMENT"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.PL.N"
+        ],
+        [
+          "γράφω",
+          "V.PERF.PASS.PTCP.ACC.PL.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "βιβλίον",
+          "N.DAT.SG.N"
+        ],
+        [
+          "λόγος",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἡμέρα",
+          "N.GEN.PL.F"
+        ],
+        [
+          "βασιλεύς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ]
+      ]
+    }
+  },
+  "28": {
+    "mt": {
+      "literal": "and|lay down|Omri|with|fathers of|his|and|he was buried|in|Samaria|and|reigned|Ahab|son of|his|instead of|him",
+      "direct": "1:And|3:Omri|2:lay down|4:with|6:his|5:fathers|7:and|8:he was buried|9:in|10:Samaria|.|11:And|13:Ahab|,|15:his|14:son|,|12:reigned|16:instead of|17:him|.",
+      "omit": {},
+      "transliteration": "wa|yyiškaḇ|ʿomrî|ʿim|ʾăḇōṯāy|w|wa|yyiqqāḇēr|bə|šōmərôn|wa|yyimlōḵ|ʾaḥʾāḇ|bən|ô|taḥtāy|w"
+    },
+    "lxx": {
+      "literal": "and|fell asleep|Zambrei|of the|fathers|of him|and|is buried|in|Samareia|and|reigns|Achaab|son|of him|instead of|him",
+      "direct": "1:And|3:Zambrei|2:fell asleep|+:with~Supplied for English syntax|6:his|5:fathers|7:and|8:is buried|9:in|10:Samareia|.|11:And|13:Achaab|,|15:his|14:son|,|12:reigns|16:instead of|17:him|.",
+      "omit": {
+        "4": "possessive replaces article"
+      },
+      "transliteration": "kai|ekoimēthē|Zambrei|tōn|paterōn|autou|kai|Thaptetai|en|Samareiai|kai|basileuei|Achaab|hoios|autou|ant|autou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κοιμάω",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "Ζαμβρεί",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "πατήρ",
+          "N.GEN.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "θάπτω",
+          "V.PRES.PASS.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "Σαμάρεια",
+          "N.PROPER.DAT.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "βασιλεύω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "Ἀχαάβ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "οἷος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἀντί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ]
+    },
+    "lxx_continuations": [
+      {
+        "literal": "and|in|the|year|the|eleventh|year|of the|Zambrei|reigns|Iosaphath|son|of Asa|reigns|of years|thirty|and|five|in|the|reign|of him|and|twenty|five|years|he reigns|in|Ierousleem|and|name|of the|mother|of him|Gabouza|daughter|of Seleei",
+        "direct": "1:And|2:in|3:the|6:eleventh|4,7:year|8:of|9:Zambrei|,|11:Iosaphath|,|12:son|13:of Asa|,|10:reigns|.|14:He reigns|+:at~Supplied for English syntax|+:the age of~Supplied for English syntax|16:thirty|17:and|18:five|15:years|19:in|22:his|21:reign|,|23:and|27:he reigns|24,25:twenty-five|26:years|28:in|29:Ierousleem|.|30:And|+:the~Supplied for English syntax|31:name|34:of his|33:mother|+:was~Supplied for English syntax|35:Gabouza|,|36:daughter|37:of Seleei|.",
+        "omit": {
+          "5": "attributive article not repeated",
+          "20": "possessive replaces article",
+          "32": "possessive replaces article"
+        },
+        "transliteration": "Kai|en|tōi|eniautōi|tōi|hendekatōi|etei|tou|Zambrei|basleuei|Iōsaphath|hyios|Hasa|basileuei|etōn|triakonta|kai|pente|en|tēi|basileiai|autou|kai|eikosi|pente|etē|basileuei|en|Ierouslēm|kai|onoma|tēs|mētros|autou|Gabouza|thygatēr|Seleei",
+        "morphology": [
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.DAT.SG.N"
+          ],
+          [
+            "ἐνιαυτός",
+            "N.DAT.SG.M"
+          ],
+          [
+            "ὁ",
+            "ART.DAT.SG.N"
+          ],
+          [
+            "ἑνδέκατος",
+            "ADJ.DAT.SG.M"
+          ],
+          [
+            "ἔτος",
+            "N.DAT.SG.N"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.SG.M"
+          ],
+          [
+            "Ζαμβρεί",
+            "PN.INDECL"
+          ],
+          [
+            "βασιλεύω",
+            "V.PRES.ACT.IND.3SG"
+          ],
+          [
+            "Ἰωσαφάθ",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "υἱός",
+            "N.NOM.SG.M"
+          ],
+          [
+            "Ἀσά",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "βασιλεύω",
+            "V.PRES.ACT.IND.3SG"
+          ],
+          [
+            "ἔτος",
+            "N.GEN.PL.N"
+          ],
+          [
+            "τριάκοντα",
+            "NUM"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "πέντε",
+            "NUM"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.DAT.SG.F"
+          ],
+          [
+            "βασιλεία",
+            "N.DAT.SG.F"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.SG.M"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "εἴκοσι",
+            "NUM"
+          ],
+          [
+            "πέντε",
+            "NUM"
+          ],
+          [
+            "ἔτος",
+            "N.ACC.PL.N"
+          ],
+          [
+            "βασιλεύω",
+            "V.PRES.ACT.IND.3SG"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "Ἰερουσαλήμ",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ὄνομα",
+            "N.NOM.SG.N"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.SG.F"
+          ],
+          [
+            "μήτηρ",
+            "N.GEN.SG.F"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.SG.M"
+          ],
+          [
+            "Γαβουζά",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "θυγάτηρ",
+            "N.NOM.SG.F"
+          ],
+          [
+            "Σελεεί",
+            "N.PROPER.INDECL"
+          ]
+        ],
+        "notes": [
+          "The alternate Jehoshaphat notice belongs here at its native reference and differs from the later Hebrew account."
+        ],
+        "source_ref": [
+          16,
+          "28a",
+          null
+        ]
+      },
+      {
+        "literal": "and|he walked|in|the|way|of Asa|the|father|of him|and|not|he turned aside|from|it|for the|to do|the|right|before|Lord|except|the|high places|not|they removed|they sacrificed|in|the|high places|and|they burned incense",
+        "direct": "1:And|2:he walked|3:in|4:the|5:way|6:of Asa|,|9:his|8:father|,|10:and|12:he did|11:not|12:turn aside|13:from|14:it|15,16:while doing|17,18:what was right|19:before|+:the~Supplied for English syntax|20:Lord|.|21:However|,|25:they did|24:not|25:remove|22:the|23:high places|;|26:they sacrificed|27:in|28:the|29:high places|30:and|31:they burned incense|.",
+        "omit": {
+          "7": "possessive replaces article"
+        },
+        "transliteration": "kai|eporeuthē|en|tēi|hodōi|Asa|tou|patros|autou|kai|ouk|exeklinen|ap|autēs|tou|poiein|to|euthes|enōpion|Kyriou|plēn|tōn|hypsēlōn|ouk|exēran|ethyon|en|tois|hypsēlois|kai|ethymiōn",
+        "morphology": [
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "πορεύομαι",
+            "V.AOR.PASS.IND.3SG"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.DAT.SG.F"
+          ],
+          [
+            "ὁδός",
+            "N.DAT.SG.F"
+          ],
+          [
+            "Ἀσά",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.SG.M"
+          ],
+          [
+            "πατήρ",
+            "N.GEN.SG.M"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.SG.M"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "οὐ",
+            "PARTICLE"
+          ],
+          [
+            "ἐκκλίνω",
+            "V.AOR.ACT.IND.3SG"
+          ],
+          [
+            "ἀπό",
+            "PREP"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.SG.F"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.SG.M"
+          ],
+          [
+            "ποιέω",
+            "V.PRES.ACT.INF"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.SG.N"
+          ],
+          [
+            "εὐθύς",
+            "ADJ.ACC.SG.N"
+          ],
+          [
+            "ἐνώπιον",
+            "PREP"
+          ],
+          [
+            "κύριος",
+            "N.GEN.SG.M"
+          ],
+          [
+            "πλήν",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.PL.M"
+          ],
+          [
+            "ὑψηλός",
+            "ADJ.GEN.PL.N"
+          ],
+          [
+            "οὐ",
+            "PARTICLE"
+          ],
+          [
+            "ἐξαίρω",
+            "V.AOR.ACT.IND.3PL"
+          ],
+          [
+            "θύω",
+            "V.IMPF.ACT.IND.3PL"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.DAT.PL.N"
+          ],
+          [
+            "ὑψηλός",
+            "ADJ.DAT.PL.N"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "θυμιάω",
+            "V.IMPF.ACT.IND.3PL"
+          ]
+        ],
+        "source_ref": [
+          16,
+          "28b",
+          null
+        ]
+      },
+      {
+        "literal": "and|what|arranged|Iosaphath|and|all|power|that|he performed|and|whom|he fought|not|look|these things|written|in|a book|of acts|of the|days|of the|kings|of Iouda",
+        "direct": "1:And|2:what|4:Iosaphath|3:arranged|5:and|6:all|+:the~Supplied for English syntax|7:power|8:that|9:he exercised|10:and|11:whom|12:he fought|,|14:look|,|+:are~Supplied for English syntax|15:these things|13:not|16:written|17:in|18:a book|19:of records|20:of the|21:days|22:of the|23:kings|24:of Iouda|?",
+        "omit": {},
+        "transliteration": "kai|ha|synetheto|Iōsaphath|kai|pasa|dynasteia|hēn|epoiēsen|kai|hous|epolemēsen|ouk|idou|tauta|gegrammena|en|bibliōi|logōn|tōn|ēmerōn|tōn|basileōn|Iouda",
+        "morphology": [
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ὅς",
+            "REL.ACC.PL.N"
+          ],
+          [
+            "συντίθημι",
+            "V.AOR.MID.IND.3SG"
+          ],
+          [
+            "Ἰωσαφάθ",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "πᾶς",
+            "ADJ.NOM.SG.F"
+          ],
+          [
+            "δυναστεία",
+            "N.NOM.SG.F"
+          ],
+          [
+            "εἰμί",
+            "V.IMPF.ACT.IND.3SG"
+          ],
+          [
+            "ποιέω",
+            "V.AOR.ACT.IND.3SG"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ὅς",
+            "REL.ACC.PL.M"
+          ],
+          [
+            "πολεμέω",
+            "V.AOR.ACT.IND.3SG"
+          ],
+          [
+            "οὐ",
+            "PARTICLE"
+          ],
+          [
+            "ἰδού",
+            "FRAGMENT"
+          ],
+          [
+            "οὗτος",
+            "DEM.NOM.PL.N"
+          ],
+          [
+            "γράφω",
+            "V.PERF.PASS.PTCP.ACC.PL.N"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "βιβλίον",
+            "N.DAT.SG.N"
+          ],
+          [
+            "λόγος",
+            "N.GEN.PL.M"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.PL.M"
+          ],
+          [
+            "ἡμέρα",
+            "N.GEN.PL.F"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.PL.M"
+          ],
+          [
+            "βασιλεύς",
+            "N.GEN.PL.M"
+          ],
+          [
+            "Ἰούδα",
+            "PROPN"
+          ]
+        ],
+        "source_ref": [
+          16,
+          "28c",
+          null
+        ]
+      },
+      {
+        "literal": "and|the|rest|of the|entanglements|which|they made|in|the|days|of Asa|the|father|of him|he removed|from|the|land",
+        "direct": "1:And|15:he removed|2:the|3:rest|4:of the|5:entanglements|6:which|7:they made|8:in|9:the|10:days|11:of Asa|,|14:his|13:father|,|16:from|17:the|18:land|.",
+        "omit": {
+          "12": "possessive replaces article"
+        },
+        "transliteration": "kai|ta|loipa|tōn|symplokōn|has|epethento|en|tais|hēmerais|Asa|tou|patros|autou|exēren|apo|tēs|gēs",
+        "morphology": [
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.PL.N"
+          ],
+          [
+            "λοιπός",
+            "ADJ.NOM.PL.N"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.PL.M"
+          ],
+          [
+            "συμπλοκή",
+            "N.GEN.PL.F"
+          ],
+          [
+            "ὅς",
+            "REL.ACC.PL.F"
+          ],
+          [
+            "ἐπιτίθημι",
+            "V.AOR.MID.IND.3PL"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.DAT.PL.F"
+          ],
+          [
+            "ἡμέρα",
+            "N.DAT.PL.F"
+          ],
+          [
+            "Ἀσά",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.SG.M"
+          ],
+          [
+            "πατήρ",
+            "N.GEN.SG.M"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.SG.M"
+          ],
+          [
+            "ἐξαίρω",
+            "V.AOR.ACT.IND.3SG"
+          ],
+          [
+            "ἀπό",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.SG.F"
+          ],
+          [
+            "γῆ",
+            "N.GEN.SG.F"
+          ]
+        ],
+        "notes": [
+          "The Greek term can mean entanglements or connections; the Hebrew parallel elsewhere is not substituted."
+        ],
+        "source_ref": [
+          16,
+          "28d",
+          null
+        ]
+      },
+      {
+        "literal": "and|king|not|there was|in|Syria|Naseib|the|king",
+        "direct": "1:And|4:there was|3:no|2:king|5:in|6:Syria|.|7:Naseib|,|8:the|9:king|,",
+        "omit": {},
+        "transliteration": "kai|basileus|ouk|ēn|en|Syriai|naseib|ho|basileus",
+        "morphology": [
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "βασιλεύς",
+            "N.NOM.SG.M"
+          ],
+          [
+            "οὐ",
+            "PARTICLE"
+          ],
+          [
+            "εἰμί",
+            "V.IMPF.ACT.IND.3SG"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "Συρία",
+            "N.DAT.SG.F"
+          ],
+          [
+            "Νασείβ",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "ὁ",
+            "ART.NOM.SG.M"
+          ],
+          [
+            "βασιλεύς",
+            "N.NOM.SG.M"
+          ]
+        ],
+        "notes": [
+          "The pinned phrase after Syria is irregular and continues into the next verse; Naseib is left as a form in the source."
+        ],
+        "source_ref": [
+          16,
+          "28e",
+          null
+        ]
+      },
+      {
+        "literal": "he made|a ship|to|Tharseis|to go|to|Sopheir|to go|for|the|gold|and|not|it went|because|was broken|the|ship|in|Gasion|Gaber",
+        "direct": "1:made|2:a ship|3:to|4:Tharseis|5:to go|6:to|7:Sopheir|,|8:to go|9:for|10:the|11:gold|,|12:and|14:it did|13:not|14:go|15:because|17:the|18:ship|16:was broken|19:at|20:Gasion|21:Gaber|.",
+        "omit": {},
+        "transliteration": "epoiēsen|naun|eis|tharseis|poreuesthai|eis|Sōpheir|poreusthai|epi|to|chrysion|kai|ouk|eporeuthē|hoti|synetribē|hē|naus|en|Gasiōn|Gaber",
+        "morphology": [
+          [
+            "ποιέω",
+            "V.AOR.ACT.IND.3SG"
+          ],
+          [
+            "ναῦς",
+            "N.ACC.SG.F"
+          ],
+          [
+            "εἰς",
+            "PREP"
+          ],
+          [
+            "Θαρσείς",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "πορεύομαι",
+            "V.PRES.MID.INF"
+          ],
+          [
+            "εἰς",
+            "PREP"
+          ],
+          [
+            "Σωφείρ",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "πορεύομαι",
+            "V.PRES.MID.INF"
+          ],
+          [
+            "ἐπί",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.SG.N"
+          ],
+          [
+            "χρυσίον",
+            "N.ACC.SG.N"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "οὐ",
+            "PARTICLE"
+          ],
+          [
+            "πορεύομαι",
+            "V.AOR.PASS.IND.3SG"
+          ],
+          [
+            "ὅτι",
+            "CONJ"
+          ],
+          [
+            "συντρίβω",
+            "V.AOR.PASS.IND.3SG"
+          ],
+          [
+            "ὁ",
+            "ART.NOM.SG.F"
+          ],
+          [
+            "ναῦς",
+            "N.ACC.PL.F"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "Γασιών",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "Γάβερ",
+            "PN.INDECL"
+          ]
+        ],
+        "source_ref": [
+          16,
+          "28f",
+          null
+        ]
+      },
+      {
+        "literal": "then|said|king|of Israel|to|Iosaphath|I will send|the|servants|of you|and|the|servants|of me|in|the|ship|and|not|wanted|Iosaphath",
+        "direct": "1:Then|+:the~Supplied for English syntax|3:king|4:of Israel|2:said|5:to|6:Iosaphath|:|7:I will send|10:your|9:servants|11:and|14:my|13:servants|15:in|16:the|17:ship|.|18:And|21:Iosaphath|20:did|19:not|20:want|+:that~Supplied for English syntax|.",
+        "omit": {
+          "8": "possessive replaces article",
+          "12": "possessive replaces article"
+        },
+        "transliteration": "tote|eipen|basileus|Israēl|pros|Iōsaphath|Exapostelō|tous|paidas|sou|kai|ta|paidaria|mou|en|tēi|nēē|kai|ouk|ebouleto|Iōsaphath",
+        "morphology": [
+          [
+            "τότε",
+            "ADV"
+          ],
+          [
+            "λέγω",
+            "V.AOR.ACT.IND.3SG"
+          ],
+          [
+            "βασιλεύς",
+            "N.NOM.SG.M"
+          ],
+          [
+            "Ἰσραὴλ",
+            "PROPN"
+          ],
+          [
+            "πρός",
+            "PREP"
+          ],
+          [
+            "Ἰωσαφάθ",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "ἐξαποστέλλω",
+            "V.FUT.ACT.IND.1SG"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.PL.M"
+          ],
+          [
+            "παῖς",
+            "N.ACC.PL.M"
+          ],
+          [
+            "σύ",
+            "PRON.GEN.SG.2"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.PL.N"
+          ],
+          [
+            "παιδάριον",
+            "N.NOM.PL.N"
+          ],
+          [
+            "ἐγώ",
+            "PRON.GEN.SG.1"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.DAT.SG.F"
+          ],
+          [
+            "ναῦς",
+            "N.DAT.SG.F"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "οὐ",
+            "PARTICLE"
+          ],
+          [
+            "βούλομαι",
+            "V.IMPF.MID.IND.3SG"
+          ],
+          [
+            "Ἰωσαφάθ",
+            "N.PROPER.INDECL"
+          ]
+        ],
+        "source_ref": [
+          16,
+          "28g",
+          null
+        ]
+      },
+      {
+        "literal": "and|fell asleep|Iosaphath|with|the|fathers|of him|in|city|of Daueid|and|reigned|Ioram|son|of him|instead of|him",
+        "direct": "1:And|3:Iosaphath|2:fell asleep|4:with|7:his|6:fathers|8:in|+:the~Supplied for English syntax|9:city|10:of Daueid|.|11:And|13:Ioram|,|15:his|14:son|,|12:reigned|16:instead of|17:him|.",
+        "omit": {
+          "5": "possessive replaces article"
+        },
+        "transliteration": "kai|ekoimēthē|Iōsaphath|meta|tōn|paterōn|autou|en|polei|Daueid|kai|ebasileusen|Iōram|hyios|autou|ant|autou",
+        "morphology": [
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "κοιμάω",
+            "V.AOR.PASS.IND.3SG"
+          ],
+          [
+            "Ἰωσαφάθ",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "μετά",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.PL.M"
+          ],
+          [
+            "πατήρ",
+            "N.GEN.PL.M"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.SG.M"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "πόλις",
+            "N.DAT.SG.F"
+          ],
+          [
+            "Δαυείδ",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "βασιλεύω",
+            "V.AOR.ACT.IND.3SG"
+          ],
+          [
+            "Ἰωράμ",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "υἱός",
+            "N.NOM.SG.M"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.SG.M"
+          ],
+          [
+            "ἀντί",
+            "PREP"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.SG.M"
+          ]
+        ],
+        "source_ref": [
+          16,
+          "28h",
+          null
+        ]
+      }
+    ],
+    "mapping_relation": "partial",
+    "mapping_provenance": "The death and succession wording differs; the additional native Greek 16:28a–h notices concern Iosaphath and are retained here, partly parallel to Hebrew chapter 22."
+  },
+  "29": {
+    "mt": {
+      "literal": "and|Ahab|son of|Omri|reigned|over|Israel|in|year of|thirty|and|eight|year|of|Asa|king of|Judah|and|reigned|Ahab|son of|Omri|over|Israel|in|Samaria|twenty|and|two|year",
+      "direct": "1:And|2:Ahab|,|3:son of|4:Omri|,|5:became king|6:over|7:Israel|8:in|10,11,12:the thirty-eighth|9,13:year|14:of|15:Asa|,|16:king of|17:Judah|.|18:And|20:Ahab|,|21:son of|22:Omri|,|19:reigned|23:over|24:Israel|25:in|26:Samaria|+:for~Supplied for English syntax|27:twenty|28:and|29:two|30:years|.",
+      "omit": {},
+      "transliteration": "wə|ʾaḥʾāḇ|ben|ʿomrî|mālaḵ|ʿal|yiśrāʾēl|bi|šnaṯ|šəlōšîm|û|šəmōne|šānā|lə|ʾāsā|meleḵ|yəhûḏāh|wa|yyimlōḵ|ʾaḥʾāḇ|ben|ʿomrî|ʿal|yiśrāʾēl|bə|šōmərôn|ʿeśrîm|û|šətayim|šānā"
+    },
+    "lxx": {
+      "literal": "in|year|second|of the|Iosaphath|reigns|Achaab|son|of Zambrei|he reigned|over|Israel|in|Samareia|twenty|and|two|years",
+      "direct": "1:In|+:the~Supplied for English syntax|3:second|2:year|4:of|5:Iosaphath|,|7:Achaab|,|8:son|9:of Zambrei|,|6:reigns|.|10:He reigned|11:over|12:Israel|13:in|14:Samareia|+:for~Supplied for English syntax|15:twenty|16:and|17:two|18:years|.",
+      "omit": {},
+      "transliteration": "En|etei|deuterōi|tōi|Iōsaphath|basileuei|Achaab|hyios|Zambrei|ebasileusen|epi|Israēl|en|Samareiai|eikosi|kai|dyo|etē",
+      "morphology": [
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ἔτος",
+          "N.DAT.SG.N"
+        ],
+        [
+          "δεύτερος",
+          "ADJ.DAT.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἰωσαφάθ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "βασιλεύω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "Ἀχαάβ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ζαμβρεί",
+          "PN.INDECL"
+        ],
+        [
+          "βασιλεύω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "Σαμάρεια",
+          "N.PROPER.DAT.SG.F"
+        ],
+        [
+          "εἴκοσι",
+          "NUM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δύο",
+          "NUM"
+        ],
+        [
+          "ἔτος",
+          "N.ACC.PL.N"
+        ]
+      ]
+    }
+  },
+  "30": {
+    "mt": {
+      "literal": "and|did|Ahab|son of|Omri|the|evil|in|eyes of|Yahweh|more than|all|who|to|face of|him",
+      "direct": "1:And|3:Ahab|,|4:son of|5:Omri|,|2:did|6:the|7:evil|8:in|+:the~Supplied for English syntax|9:eyes of|10:Yahweh|11:more than|12:all|13:who|+:were~Supplied for English syntax|14,15,16:before him|.",
+      "omit": {},
+      "transliteration": "wa|yyaʿaś|ʾaḥʾāḇ|ben|ʿomrî|hā|raʿ|bə|ʿênê|YHWH|mi|kkōl|ʾăšer|lə|p̄ānāy|w"
+    },
+    "lxx": {
+      "literal": "and|did|Achaab|the|evil|before|Lord|he did worse|than|all|the ones|before|him",
+      "direct": "1:And|3:Achaab|2:did|4:the|5:evil|6:before|+:the~Supplied for English syntax|7:Lord|;|8:he did worse|9:than|10:all|11:who were|12:before|13:him|.",
+      "omit": {},
+      "transliteration": "kai|epoiēsen|Achaab|to|ponēron|enōpion|Kyriou|eponēreusato|hyper|pantas|tous|emprosthen|autou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ἀχαάβ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πονηρός",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "ἐνώπιον",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "πονηρεύομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "ὑπέρ",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "ἔμπροσθεν",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ]
+    }
+  },
+  "31": {
+    "mt": {
+      "literal": "and|it happened|~Hebrew interrogative particle|a small thing|going of|his|in|sins of|Jeroboam|son of|Nebat|and|he took|a wife|~object marker|Jezebel|daughter of|Ethbaal|king of|Sidonians|and|he went|and|he served|~object marker|the|Baal|and|he bowed down|to|him",
+      "direct": "1:And|2:it was|3:as if|+:it were~Supplied for English syntax|4:a small thing|5:for|6:him|5:to walk|7:in|+:the~Supplied for English syntax|8:sins of|9:Jeroboam|,|10:son of|11:Nebat|;|12:then|13:he took|16:Jezebel|+:as~Supplied for English syntax|14:a wife|,|17:daughter of|18:Ethbaal|,|19:king of|+:the~Supplied for English syntax|20:Sidonians|,|21:and|22:he went|23:and|24:he served|27:Baal|28:and|29:he bowed down|30:to|31:him|.",
+      "omit": {
+        "26": "article with proper name",
+        "15": "object marker",
+        "25": "object marker"
+      },
+      "transliteration": "wa|yəhî|hă|nāqēl|leḵt|ô|bə|ḥaṭṭōʾôṯ|yāroḇʿām|ben|nəḇāṭ|wa|yyiqqaḥ|ʾiššāh|ʾeṯ|ʾîzeḇel|baṯ|ʾeṯbaʿal|meleḵ|ṣîḏōnîm|wa|yyēleḵ|wa|yyaʿăḇōḏ|ʾeṯ|ha|baʿal|wa|yyištaḥū|l|ô"
+    },
+    "lxx": {
+      "literal": "and|not|it was|for him|enough|for the|to walk|in|the|sins|of Ieroboam|son|of Nabat|and|he took|as wife|the|Iezabel|daughter|of Iethebaal|king|of Sidonians|and|he went|and|he served|to the|Baal|and|he bowed down|to him",
+      "direct": "1:And|3:it was|2:not|5:enough|4:for him|6,7:to walk|8:in|9:the|10:sins|11:of Ieroboam|,|12:son|13:of Nabat|,|14:so|15:he took|18:Iezabel|16:as wife|,|19:daughter|20:of Iethebaal|,|21:king|22:of the Sidonians|,|23:and|24:he went|25:and|26:he served|28:Baal|29:and|30:he bowed down|31:to him|.",
+      "omit": {
+        "17": "articles with proper names",
+        "27": "articles with proper names"
+      },
+      "transliteration": "kai|ouk|ēn|autōi|hikanon|tou|poreuesthai|en|tais|hamartiais|Ieroboam|hyiou|Nabat|kai|elaben|gynaika|tēn|Iezabel|thygatera|Iethebaal|basileōs|Sidōniōn|kai|eporeuthē|kai|edouleusen|tōi|Baal|kai|prosekynēsen|autōi",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εἰμί",
+          "V.IMPF.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "ἱκανός",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "πορεύομαι",
+          "V.PRES.MID.INF"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.F"
+        ],
+        [
+          "ἁμαρτία",
+          "N.DAT.PL.F"
+        ],
+        [
+          "Ἰεροβοάμ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ναβάτ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαμβάνω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "γυνή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Ἰεζάβελ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "θυγάτηρ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "Ἰεθεβάαλ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "βασιλεύς",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Σιδώνιος",
+          "N.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πορεύομαι",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δουλεύω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Βάαλ",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "προσκυνέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ]
+      ]
+    }
+  },
+  "32": {
+    "mt": {
+      "literal": "and|he raised|an altar|for the|Baal|house of|the|Baal|which|he built|in|Samaria",
+      "direct": "1:And|2:he raised|3:an altar|4:for|5:Baal|+:in~Supplied for English syntax|+:the~Supplied for English syntax|6:house of|8:Baal|9:which|10:he built|11:in|12:Samaria|.",
+      "omit": {
+        "7": "article with proper name"
+      },
+      "transliteration": "wa|yyāqem|mizbēaḥ|la|bāʿal|bêṯ|ha|baʿal|ʾăšer|bānāh|bə|šōmərôn"
+    },
+    "lxx": {
+      "literal": "and|he set up|an altar|for the|Baal|in|house|of the|offenses|of him|which|he built|in|Samareia",
+      "direct": "1:And|2:he set up|3:an altar|4:for|5:Baal|6:in|+:the~Supplied for English syntax|7:house|8:of|10:his|9:offenses|11:which|12:he built|13:in|14:Samareia|.",
+      "omit": {},
+      "transliteration": "kai|estēsen|thysiastērion|tōi|Baal|en|oikōi|tōn|prosochthismatōn|autou|hon|ōikodomēsen|en|Samareiai",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἵστημι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "θυσιαστήριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Βάαλ",
+          "PN.INDECL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "οἶκος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "προσόχθισμα",
+          "N.GEN.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.SG.M"
+        ],
+        [
+          "οἰκοδομέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "Σαμάρεια",
+          "N.PROPER.DAT.SG.F"
+        ]
+      ]
+    }
+  },
+  "33": {
+    "mt": {
+      "literal": "and|made|Ahab|~object marker|the|Asherah pole|and|added|Ahab|to|do|to|provoke|~object marker|Yahweh|God of|Israel|more than|all|kings of|Israel|who|were|to|face of|him",
+      "direct": "1:And|3:Ahab|2:made|5:the|6:Asherah pole|.|7:And|9:Ahab|8:did still more|10,11:things|12:to|13:provoke|15:Yahweh|,|+:the~Supplied for English syntax|16:God of|17:Israel|,|18:more than|19:all|+:the~Supplied for English syntax|20:kings of|21:Israel|22:who|23:were|24,25,26:before him|.",
+      "omit": {
+        "4": "object marker",
+        "14": "object marker"
+      },
+      "transliteration": "wa|yyaʿaś|ʾaḥʾāḇ|ʾeṯ|hā|ʾăšērāh|wa|yyôsep|ʾaḥʾāḇ|la|ʿăśôṯ|lə|haḵʿîs|ʾeṯ|YHWH|ʾĕlōhê|yiśrāʾēl|mi|kol|malḵê|yiśrāʾēl|ʾăšer|hāyû|lə|p̄ānāy|w"
+    },
+    "lxx": {
+      "literal": "and|made|Achaab|a grove|and|he added|Achaab|for the|to do|provocations|for the|to provoke|the|soul|of him|for the|to be destroyed|he did harm|more than|all|the|kings|of Israel|the ones|having been|before|him",
+      "direct": "1:And|3:Achaab|2:made|4:a grove|.|5:And|7:Achaab|6:went on|8,9:to make|10:provocations|11,12:provoking|15:his|14:soul|16,17:so as to be destroyed|;|18:he did harm|19:more than|20:all|21:the|22:kings|23:of Israel|24:who|25:were|26:before|27:him|.",
+      "omit": {
+        "13": "possessive replaces article"
+      },
+      "transliteration": "kai|epoiēsen|Achaab|alsos|kai|prosethēken|Achaab|tou|poiēsai|parorgismata|tou|parorgisai|tēn|psychēn|autou|tou|exolothreuthēnai|ekakopoiēsen|hēper|pantas|tous|basileis|Israēl|tous|genomenous|emprosthen|autou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ἀχαάβ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἄλσος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "προστίθημι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ἀχαάβ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "παρόργισμα",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "παροργίζω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ψυχή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἐξολοθρεύω",
+          "V.AOR.PASS.INF"
+        ],
+        [
+          "κακοποιέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὑπέρ",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.PTCP.ACC.PL.M"
+        ],
+        [
+          "ἔμπροσθεν",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "The Greek clause on the soul and destruction is awkward; it does not explicitly name the one whose soul is provoked."
+      ]
+    }
+  },
+  "34": {
+    "mt": {
+      "literal": "in|days of|his|built|Hiel|Beth|the El-ite|~object marker|Jericho|with|Abiram|firstborn of|his|he founded|it|and|with|Segib|youngest of|his|he set up|doors of|its|according to|word of|Yahweh|which|he spoke|by|hand of|Joshua|son of|Nun",
+      "direct": "1:In|3:his|2:days|5:Hiel|,|6,7:the Bethelite|,|4:rebuilt|9:Jericho|.|10:At the cost of|11:Abiram|,|13:his|12:firstborn|,|14:he founded|15:it|,|16:and|17:at the cost of|18:Segib|,|20:his|19:youngest|,|21:he set up|23:its|22:doors|,|24:according to|+:the~Supplied for English syntax|25:word of|26:Yahweh|27:which|28:he spoke|29,30:through|31:Joshua|,|32:son of|33:Nun|.",
+      "omit": {
+        "8": "object marker"
+      },
+      "transliteration": "bə|yāmāy|w|bānāh|ḥîʾēl|bêṯ|hāʾĕlî|ʾeṯ|yərîḥō|ba|ʾăvîrām|bəḵōr|ô|yissəḏā|h|wə|ḇə|śəgîḇ|ṣəʿîr|ô|hiṣṣîḇ|dəlāṯê|hā|ki|dəḇar|YHWH|ʾăšer|dibbēr|bə|yaḏ|yəhôšuaʿ|bin|nûn",
+      "notes": [
+        "The written name has yod; its oral counterpart has waw and reads Segub."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "built|Acheiel|the|Baitheleite|the|Iericho|in|the|Abeiron|the|firstborn|of him|he founded|it|and|with the|Zegoub|the|younger|of him|he set up|doors|of it|according to|the|word|of the Lord|which|he spoke|by|hand|of Iesous|son|of Naue",
+      "direct": "2:Acheiel|,|3:the|4:Baitheleite|,|1:rebuilt|6:Iericho|.|7,8:At the cost of|9:Abeiron|,|12:his|11:firstborn|,|13:he founded|14:it|;|15:and|16:at the cost of|17:Zegoub|,|20:his|19:younger|,|21:he set up|23:its|22:doors|,|24:according to|25:the|26:word|27:of the Lord|28:which|29:he spoke|30,31:through|32:Iesous|,|33:son|34:of Naue|.",
+      "omit": {
+        "5": "article with proper name",
+        "10": "possessive replaces article",
+        "18": "possessive replaces article"
+      },
+      "transliteration": "Ōkodomēsen|Acheiēl|ho|Baithēleitēs|tēn|Iereichō|en|tōi|Abeirōn|tōi|prōtotokōi|autou|ethemeliōsen|autēn|kai|tōi|Zegoub|tōi|neōterōi|autou|epestēsen|thyras|autēs|kata|to|rēma|Kytiou|ho|elalēsen|en|cheiri|Iēsou|hyiou|Nauē",
+      "morphology": [
+        [
+          "οἰκοδομέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ἀχειήλ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Βαιθηλείτης",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Ἰερειχώ",
+          "PN.INDECL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἀβειρών",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "πρωτότοκος",
+          "ADJ.DAT.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "θεμελιόω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ζεγούβ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "νέος",
+          "ADJ.COMP.DAT.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐφίστημι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "θύρα",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ῥῆμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "χείρ",
+          "N.DAT.SG.F"
+        ],
+        [
+          "Ἰησοῦς",
+          "N.DAT.SG.M"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ναυῆ",
+          "PROPN.INDECL"
+        ]
+      ]
+    }
+  }
+}

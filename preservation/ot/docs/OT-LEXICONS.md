@@ -1,0 +1,7 @@
+# OT dictionaries
+
+Source: [STEP Bible](https://www.stepbible.org/), based on Tyndale House, Cambridge; [STEPBible-Data](https://github.com/STEPBible/STEPBible-Data) revision 5de0a47f35f0fc13dfe1430d104e5db8a4285f9c. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). TBESH blob df4dabb25973ed2df6fbdae0345b8cb446711e2f; TBESG blob d61029c1f7aaaa629d272aa4bc2ba14678ede0de. Build verifies the exact Git blobs. No upstream raw file is mirrored.
+
+TBESH explicitly says that the longer Online Bible definitions require separate permission. We exclude the Meaning column entirely and retain only STEPBible's headwords, transliterations and short Tyndale-authored glosses. TBESG full definitions are included as plain text, with formatting tags removed. Hebrew lookup uses OSHB extended Strong identity, never uStrong or dStrong fallback. Greek uses the complete normalized lemma headword; accent-insensitive candidates are clearly labeled and no lemma match is recorded as a certified source Strong's ID. Multiple senses are shown separately. Bible Hub links are external optional references. Both dictionaries are cached offline and the generated data are reused across chapter builds. No translation or alignment files change.
+
+STEP Bible word study links use its documented `q=version=...|strong=...` URL API, with OHB for Hebrew/Aramaic and LXX (Rahlfs, not our Swete edition) for Greek dictionary candidates. Links open in a separate tab; source attribution is separate. No Greek occurrence identity is inferred from the link.

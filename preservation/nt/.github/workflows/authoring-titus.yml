@@ -1,0 +1,60 @@
+name: Build pinned Titus DGT batch
+on:
+  push:
+    paths:
+      - 'scripts/extract-stepbible-titus.mjs'
+      - 'scripts/build-titus.py'
+      - 'scripts/audit-titus.py'
+      - 'scripts/epistle_common.py'
+      - 'scripts/alignment_repair.py'
+      - 'data/authoring/titus-*-dgt.tsv'
+  workflow_dispatch:
+    inputs:
+      start_chapter:
+        required: true
+        default: '1'
+      end_chapter:
+        required: true
+        default: '3'
+permissions:
+  contents: write
+  actions: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      START_CHAPTER: ${{ github.event.inputs.start_chapter || '1' }}
+      END_CHAPTER: ${{ github.event.inputs.end_chapter || '3' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract pinned SBLGNT and TAGNT
+        run: node scripts/extract-stepbible-titus.mjs
+      - name: Build Titus range
+        run: python scripts/preserve-certification.py python scripts/build-titus.py
+      - name: Apply reviewed alignment quality overrides
+        run: python scripts/preserve-certification.py python scripts/apply-quality-overrides.py
+      - name: Audit Titus range
+        run: python scripts/audit-titus.py
+      - name: Commit clean generated Titus range
+        id: publish-authoring
+        run: |
+          git config user.name "DGTBible authoring bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/titus/*.json data/sources/step-titus-*.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate QA-clean Titus $START_CHAPTER-$END_CHAPTER batch"
+            for attempt in 1 2 3; do
+              if git pull --rebase origin main && python scripts/preserve-certification.py --check && git push; then
+                echo "pushed=true" >> "$GITHUB_OUTPUT"
+                break
+              fi
+              if [ "$attempt" = 3 ]; then exit 1; fi
+              sleep 2
+            done
+          fi
+
+      - name: Dispatch Pages deployment
+        if: steps.publish-authoring.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

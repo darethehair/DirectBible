@@ -1,0 +1,452 @@
+{
+  "1": {
+    "mt": {
+      "literal": "a song|the|ascents|to|Yahweh|in the|distress|∅|to|me|I called|and|he answered|me",
+      "direct": "1:A song|+:of~Supplied for English syntax|2,3:ascents|.|6:In|9,10:my|7:distress|11:I called|4:to|5:Yahweh|,|12:and|13:he answered|14:me|.",
+      "omit": {
+        "8": "Extended noun ending has no independent English word."
+      },
+      "transliteration": "šîr|ha|mmaʿălôṯ|ʾel|YHWH|ba|ṣṣārāṯā|h|llî|y|qārāʾṯî|wa|yaʿănē|nî",
+      "notes": [
+        "This is the first of the fifteen Songs of Ascents (Hebrew Psalms 120–134). Swete prints its corresponding title unnumbered before Greek Psalm 119:1."
+      ]
+    },
+    "lxx": {
+      "literal": "to|Lord|in|the|being distressed|me|I cried|and|he listened",
+      "direct": "3,4:When|6:I|+:was~Supplied for English syntax|5:distressed|,|7:I cried|1:to|+:the~Supplied for English syntax|2:Lord|,|8:and|9:he listened|+:to me~Supplied for English syntax|.",
+      "omit": {},
+      "transliteration": "Pros|Kyrion|en|tōi|thlibesthai|me|ekekraxa|kai|eisēkousen",
+      "morphology": [
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "θλίβω",
+          "V.PRES.MID-PASS.INF"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "κράζω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰσακούω",
+          "V.AOR.ACT.IND.3SG"
+        ]
+      ],
+      "notes": [
+        "This is the first of the fifteen Songs of Ascents (Hebrew Psalms 120–134). Swete prints its corresponding title unnumbered before Greek Psalm 119:1. The pinned Greek ends at “he listened”; the English complement “to me” is supplied."
+      ],
+      "source_ref": [
+        119,
+        1,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "Yahweh|rescue|∅|soul of|my|from|lip of|falsehood|from|tongue of|deceit",
+      "direct": "1:Yahweh|,|2:rescue|5:my|4:soul|6:from|+:a~Supplied for English syntax|8:false|7:lip|,|9:from|+:a~Supplied for English syntax|11:deceitful|10:tongue|.",
+      "omit": {
+        "3": "Extended imperative ending has no independent English word."
+      },
+      "transliteration": "YHWH|haṣṣîlā|h|nap̄šî|y|mi|śśəp̄aṯ|šeqer|mi|llāšôn|rəmiyyā"
+    },
+    "lxx": {
+      "literal": "Lord|rescue|the|soul|my|from|lips|unjust|and|from|tongue|deceitful",
+      "direct": "1:Lord|,|2:rescue|3,5:my|4:soul|6:from|8:unjust|7:lips|9:and|10:from|+:a~Supplied for English syntax|12:deceitful|11:tongue|.",
+      "omit": {},
+      "transliteration": "Kyrie|rhysai|tēn|psychēn|mou|apo|cheileōn|adikōn|kai|apo|glōssēs|dolias",
+      "morphology": [
+        [
+          "κύριος",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ῥύομαι",
+          "V.AOR.MID.IMP.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ψυχή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "χεῖλος",
+          "N.GEN.PL.N"
+        ],
+        [
+          "ἄδικος",
+          "ADJ.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "γλῶσσα",
+          "N.GEN.SG.F"
+        ],
+        [
+          "δόλιος",
+          "A-GSF"
+        ]
+      ],
+      "source_ref": [
+        119,
+        2,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "what|will he give|to|you|and|what|will he add|to|you|tongue of|deceit",
+      "direct": "1:What|2:will he give|3:to|4:you|,|5:and|6:what|7:will he add|8:to|9:you|,|11:deceitful|10:tongue|?",
+      "omit": {},
+      "transliteration": "mah|yyittēn|lə|ḵā|û|mah|yyōsîp̄|lā|ḵ|lāšôn|rəmiyyā",
+      "notes": [
+        "The pinned Swete places the question and the answer together at Greek 119:3, corresponding to Hebrew 120:3–4. The Hebrew question can address the tongue directly."
+      ]
+    },
+    "lxx": {
+      "literal": "what|might be given|to you|and|what|might be added|to you|against|a tongue|deceitful|the|arrows|of the|strong one|sharpened|with|the|coals|the|of the desert",
+      "direct": "1:What|2:might be given|3:to you|,|4:and|5:what|6:might be added|7:to you|8:against|+:a~Supplied for English syntax|10:deceitful|9:tongue|?|15:Sharp|12:arrows|13:of|14:a warrior|16:with|17:the|18:coals|19,20:of the desert|.",
+      "omit": {
+        "11": "Unexpected singular article before plural arrows; no separate English article in this answer."
+      },
+      "transliteration": "ti|dotheiē|soi|kai|ti|prostetheiē|soi|pros|glōssan|dolian|to|belē|tou|dynatou|ēkonēmena|syn|tois|anthraxin|tois|erēmikois",
+      "morphology": [
+        [
+          "τίς",
+          "FRAGMENT"
+        ],
+        [
+          "δίδωμι",
+          "V-APO-3S"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τίς",
+          "FRAGMENT"
+        ],
+        [
+          "προστίθημι",
+          "V-APO-3S"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "γλῶσσα",
+          "N.ACC.SG.F"
+        ],
+        [
+          "δόλιος",
+          "A-ASF"
+        ],
+        [
+          "ὁ",
+          "T-NSN"
+        ],
+        [
+          "βέλος",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "δυνατός",
+          "ADJ.GEN.SG.M"
+        ],
+        [
+          "ἀκονάω",
+          "V-RPP-NPN"
+        ],
+        [
+          "σύν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "ἄνθραξ",
+          "N-DPM"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "ἐρημικός",
+          "A-DPM"
+        ]
+      ],
+      "notes": [
+        "The pinned Swete places the question and the answer together at Greek 119:3, corresponding to Hebrew 120:3–4. Greek says “against a deceitful tongue” and describes the coals as desert coals, not explicitly broom coals."
+      ],
+      "source_ref": [
+        119,
+        3,
+        null
+      ]
+    },
+    "mt_through": 4,
+    "mapping_relation": "span",
+    "mapping_provenance": "Greek 119:3 contains both the question and the arrow-and-coal answer, corresponding to Hebrew 120:3–4; the pinned Greek has no separate 119:4."
+  },
+  "4": {
+    "mt": {
+      "literal": "arrows of|a mighty one|sharpened|with|coals of|broom shrubs",
+      "direct": "3:Sharp|1:arrows of|2:a warrior|4:with|5:coals of|6:broom shrubs|.",
+      "omit": {},
+      "transliteration": "ḥiṣṣê|ḡibbôr|šənûnîm|ʿim|gaḥălê|rəṯāmîm",
+      "notes": [
+        "The pinned Swete places the question and the answer together at Greek 119:3, corresponding to Hebrew 120:3–4."
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "woe|to|me|for|I sojourned|Meshech|I dwelt|among|tents of|Kedar",
+      "direct": "1:Woe|2:to|3:me|,|4:for|5:I sojourned|+:in~Supplied for English syntax|6:Meshech|;|7:I dwelt|8:among|+:the~Supplied for English syntax|9:tents of|10:Kedar|.",
+      "omit": {},
+      "transliteration": "ʾôyāh|li|y|kî|ḡartî|mešeḵ|šāḵantî|ʿim|ʾoholê|qēḏār",
+      "notes": [
+        "Hebrew puts the speaker in Meshech and among Kedar’s tents. Swete speaks of a sojourn prolonged and mentions Kedar but not Meshech."
+      ]
+    },
+    "lxx": {
+      "literal": "woe to me|for|the|sojourn|my|was prolonged|I encamped|with|the|tents|of Kedar",
+      "direct": "1:Woe to me|,|2:for|3,5:my|4:sojourn|6:was prolonged|;|7:I encamped|8:among|9:the|10:tents|11:of Kedar|.",
+      "omit": {},
+      "transliteration": "oimoi|hoti|hē|paroikia|mou|emakrynthē|kateskēōnsa|meta|tōn|skēōnmatōn|Kēdar",
+      "morphology": [
+        [
+          "οἴμοι",
+          "INJ"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "παροικία",
+          "N-NSF"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "μακρύνω",
+          "V-API-3S"
+        ],
+        [
+          "κατασκηνόω",
+          "V-AAI-1S"
+        ],
+        [
+          "μετά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "σκήνωμα",
+          "N-GPN"
+        ],
+        [
+          "Κηδὰρ",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "Hebrew puts the speaker in Meshech and among Kedar’s tents. Swete speaks of a sojourn prolonged and mentions Kedar but not Meshech. The pinned spellings of “I encamped” and “tents” are retained."
+      ],
+      "source_ref": [
+        119,
+        5,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "a long time|dwelt|for|her|soul of|my|with|one hating|peace",
+      "direct": "6:My|5:soul|2:dwelt|1:a long time|7:with|8:a hater of|9:peace|.",
+      "omit": {
+        "3": "The reflexive dative is idiomatic and adds no separate participant.",
+        "4": "The reflexive dative is idiomatic and adds no separate participant."
+      },
+      "transliteration": "rabbaṯ|šāḵənāh|llā|h|nap̄šî|y|ʿim|śônēʾ|šālôm"
+    },
+    "lxx": {
+      "literal": "for a long time|sojourned|the|soul|my|among|the ones|hating|the|peace",
+      "direct": "3,5:My|4:soul|2:sojourned|1:for a long time|6:among|7:those|8:who hate|9,10:peace|.",
+      "omit": {},
+      "transliteration": "polla|parōikēsen|hē|psychē|mou|meta|tōn|misountōn|tēn|eirēnēn",
+      "morphology": [
+        [
+          "πολύς",
+          "ADJ.NOM.PL.N"
+        ],
+        [
+          "παροικέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ψυχή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "μετά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "μισέω",
+          "V.PRES.ACT.PTCP.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "εἰρήνη",
+          "N.ACC.SG.F"
+        ]
+      ],
+      "source_ref": [
+        119,
+        6,
+        null
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "I|peace|and|when|I speak|they|for the|war",
+      "direct": "1:I|+:am for~Supplied for English syntax|2:peace|,|3:but|4:when|5:I speak|,|6:they|+:are~Supplied for English syntax|7:for|8:war|.",
+      "omit": {},
+      "transliteration": "ʾănî|šālôm|wə|ḵî|ʾăḏabbēr|hēmmā|la|mmilḥāmāh"
+    },
+    "lxx": {
+      "literal": "I was|peaceable|when|I spoke|to them|they fought|me|without cause",
+      "direct": "1:I was|2:peaceable|;|3:when|4:I spoke|5:to them|,|6:they fought|7:me|8:without cause|.",
+      "omit": {},
+      "transliteration": "ēmēn|eirēnikos|hotan|elaloun|autois|epolemoun|me|dōrean",
+      "morphology": [
+        [
+          "εἰμί",
+          "V.IMPF.MID.IND.1SG"
+        ],
+        [
+          "εἰρηνικός",
+          "A-NSM"
+        ],
+        [
+          "ὅταν",
+          "CONJ"
+        ],
+        [
+          "λαλέω",
+          "V.IMPF.ACT.IND.1SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "πολεμέω",
+          "V.IMPF.ACT.IND.3PL"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "δωρεάν",
+          "ADV"
+        ]
+      ],
+      "notes": [
+        "Swete adds “without cause” and states that they fought the speaker; Hebrew describes them as being for war."
+      ],
+      "source_ref": [
+        119,
+        7,
+        null
+      ]
+    }
+  }
+}

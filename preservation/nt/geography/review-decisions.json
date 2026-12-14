@@ -1,0 +1,2854 @@
+{
+  "schema": 1,
+  "source": "SBLGNT Greek checked directly against protected chapter records",
+  "decisions": [
+    {
+      "ref": "acts.19.40",
+      "place": "Rome",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Greek has no name for Rome; accusation and commotion are described without a named authority."
+    },
+    {
+      "ref": "acts.19.21",
+      "place": "Rome",
+      "decision": "accept",
+      "greek": "Ῥώμην",
+      "reason": "Explicit destination in Paul's stated intention."
+    },
+    {
+      "ref": "acts.28.16",
+      "place": "Rome",
+      "decision": "accept",
+      "greek": "Ῥώμην",
+      "reason": "Explicit destination of entry."
+    },
+    {
+      "ref": "revelation.1.11",
+      "place": "Ephesus",
+      "decision": "accept",
+      "greek": "Ἔφεσον",
+      "reason": "Explicitly named recipient city."
+    },
+    {
+      "ref": "revelation.2.1",
+      "place": "Ephesus",
+      "decision": "accept",
+      "greek": "Ἐφέσῳ",
+      "reason": "Explicitly named city of the assembly."
+    },
+    {
+      "ref": "revelation.1.11",
+      "place": "Smyrna",
+      "decision": "accept",
+      "greek": "Σμύρναν",
+      "reason": "Explicitly named recipient city."
+    },
+    {
+      "ref": "revelation.2.8",
+      "place": "Smyrna",
+      "decision": "accept",
+      "greek": "Σμύρνῃ",
+      "reason": "Explicitly named city of the assembly."
+    },
+    {
+      "ref": "revelation.1.11",
+      "place": "Pergamum",
+      "decision": "accept",
+      "greek": "Πέργαμον",
+      "reason": "Explicitly named recipient city."
+    },
+    {
+      "ref": "revelation.2.12",
+      "place": "Pergamum",
+      "decision": "accept",
+      "greek": "Περγάμῳ",
+      "reason": "Explicitly named city of the assembly."
+    },
+    {
+      "ref": "revelation.1.11",
+      "place": "Thyatira",
+      "decision": "accept",
+      "greek": "Θυάτειρα",
+      "reason": "Explicitly named recipient city."
+    },
+    {
+      "ref": "revelation.2.18",
+      "place": "Thyatira",
+      "decision": "accept",
+      "greek": "Θυατείροις",
+      "reason": "Explicitly named city of the assembly."
+    },
+    {
+      "ref": "revelation.1.11",
+      "place": "Sardis",
+      "decision": "accept",
+      "greek": "Σάρδεις",
+      "reason": "Explicitly named recipient city."
+    },
+    {
+      "ref": "revelation.3.1",
+      "place": "Sardis",
+      "decision": "accept",
+      "greek": "Σάρδεσιν",
+      "reason": "Explicitly named city of the assembly."
+    },
+    {
+      "ref": "revelation.1.11",
+      "place": "Philadelphia",
+      "decision": "accept",
+      "greek": "Φιλαδέλφειαν",
+      "reason": "Explicitly named recipient city."
+    },
+    {
+      "ref": "revelation.3.7",
+      "place": "Philadelphia",
+      "decision": "accept",
+      "greek": "Φιλαδελφείᾳ",
+      "reason": "Explicitly named city of the assembly."
+    },
+    {
+      "ref": "revelation.1.11",
+      "place": "Laodicea",
+      "decision": "accept",
+      "greek": "Λαοδίκειαν",
+      "reason": "Explicitly named recipient city."
+    },
+    {
+      "ref": "revelation.3.14",
+      "place": "Laodicea",
+      "decision": "accept",
+      "greek": "Λαοδικείᾳ",
+      "reason": "Explicitly named city of the assembly."
+    },
+    {
+      "ref": "revelation.1.11",
+      "place": "Asia",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "The pinned SBLGNT text names seven recipient cities but does not explicitly name Asia in this verse; the regional name occurs in 1:4."
+    },
+    {
+      "ref": "acts.18.11",
+      "place": "Corinth",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Checked against the pinned SBLGNT verse: this geographical name is not explicit; the association is contextual, indirect, or from another textual tradition."
+    },
+    {
+      "ref": "acts.18.12",
+      "place": "Corinth",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Checked against the pinned SBLGNT verse: this geographical name is not explicit; the association is contextual, indirect, or from another textual tradition."
+    },
+    {
+      "ref": "acts.18.18",
+      "place": "Corinth",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Checked against the pinned SBLGNT verse: this geographical name is not explicit; the association is contextual, indirect, or from another textual tradition."
+    },
+    {
+      "ref": "acts.18.22",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Checked against the pinned SBLGNT verse: this geographical name is not explicit; the association is contextual, indirect, or from another textual tradition."
+    },
+    {
+      "ref": "acts.18.23",
+      "place": "Antioch",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Checked against the pinned SBLGNT verse: this geographical name is not explicit; the association is contextual, indirect, or from another textual tradition."
+    },
+    {
+      "ref": "acts.18.24",
+      "place": "Egypt",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Checked against the pinned SBLGNT verse: this geographical name is not explicit; the association is contextual, indirect, or from another textual tradition."
+    },
+    {
+      "ref": "acts.18.27",
+      "place": "Ephesus",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Checked against the pinned SBLGNT verse: this geographical name is not explicit; the association is contextual, indirect, or from another textual tradition."
+    },
+    {
+      "ref": "acts.19.23",
+      "place": "Ephesus",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Checked against the pinned SBLGNT verse: this geographical name is not explicit; the association is contextual, indirect, or from another textual tradition."
+    },
+    {
+      "ref": "acts.20.15",
+      "place": "Trogyllium",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Checked against the pinned SBLGNT verse: this geographical name is not explicit; the association is contextual, indirect, or from another textual tradition."
+    },
+    {
+      "ref": "acts.20.6",
+      "place": "Macedonia",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Checked against the pinned SBLGNT verse: this geographical name is not explicit; the association is contextual, indirect, or from another textual tradition."
+    },
+    {
+      "ref": "acts.24.1",
+      "place": "Caesarea",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Checked against the pinned SBLGNT verse: this geographical name is not explicit; the association is contextual, indirect, or from another textual tradition."
+    },
+    {
+      "ref": "acts.24.17",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Checked against the pinned SBLGNT verse: this geographical name is not explicit; the association is contextual, indirect, or from another textual tradition."
+    },
+    {
+      "ref": "acts.24.18",
+      "place": "Asia",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Checked against the pinned SBLGNT verse: this geographical name is not explicit; the association is contextual, indirect, or from another textual tradition."
+    },
+    {
+      "ref": "acts.25.24",
+      "place": "Caesarea",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Checked against the pinned SBLGNT verse: this geographical name is not explicit; the association is contextual, indirect, or from another textual tradition."
+    },
+    {
+      "ref": "acts.25.25",
+      "place": "Rome",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Checked against the pinned SBLGNT verse: this geographical name is not explicit; the association is contextual, indirect, or from another textual tradition."
+    },
+    {
+      "ref": "acts.25.27",
+      "place": "Rome",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Checked against the pinned SBLGNT verse: this geographical name is not explicit; the association is contextual, indirect, or from another textual tradition."
+    },
+    {
+      "ref": "acts.28.15",
+      "place": "Rome",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Checked against the pinned SBLGNT verse: this geographical name is not explicit; the association is contextual, indirect, or from another textual tradition."
+    },
+    {
+      "ref": "acts.28.30",
+      "place": "Rome",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Checked against the pinned SBLGNT verse: this geographical name is not explicit; the association is contextual, indirect, or from another textual tradition."
+    },
+    {
+      "ref": "acts.27.8",
+      "place": "Crete",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Checked against the pinned SBLGNT verse: this geographical name is not explicit; the association is contextual, indirect, or from another textual tradition."
+    },
+    {
+      "ref": "acts.27.12",
+      "place": "Fair Havens",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Checked against the pinned SBLGNT verse: this geographical name is not explicit; the association is contextual, indirect, or from another textual tradition."
+    },
+    {
+      "ref": "acts.27.14",
+      "place": "Crete",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Checked against the pinned SBLGNT verse: this geographical name is not explicit; the association is contextual, indirect, or from another textual tradition."
+    },
+    {
+      "ref": "acts.14.21",
+      "place": "Derbe",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association only."
+    },
+    {
+      "ref": "acts.14.26",
+      "place": "Attalia",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association only."
+    },
+    {
+      "ref": "acts.14.27",
+      "place": "Antioch",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association only."
+    },
+    {
+      "ref": "acts.15.1",
+      "place": "Antioch",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association only."
+    },
+    {
+      "ref": "acts.15.3",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association only."
+    },
+    {
+      "ref": "acts.15.22",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association only."
+    },
+    {
+      "ref": "acts.15.23",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association only."
+    },
+    {
+      "ref": "acts.15.33",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association only."
+    },
+    {
+      "ref": "acts.11.29",
+      "place": "Antioch",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association only."
+    },
+    {
+      "ref": "acts.11.30",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association only."
+    },
+    {
+      "ref": "acts.16.9",
+      "place": "Greece",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association only."
+    },
+    {
+      "ref": "acts.17.11",
+      "place": "Berea",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association only."
+    },
+    {
+      "ref": "acts.17.14",
+      "place": "Berea",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association only."
+    },
+    {
+      "ref": "acts.17.15",
+      "place": "Berea",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association only."
+    },
+    {
+      "ref": "acts.17.33",
+      "place": "Areopagus",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association only."
+    },
+    {
+      "ref": "acts.21.18",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association only."
+    },
+    {
+      "ref": "acts.22.3",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association only."
+    },
+    {
+      "ref": "acts.22.12",
+      "place": "Damascus",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association only."
+    },
+    {
+      "ref": "acts.23.32",
+      "place": "Caesarea",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association only."
+    },
+    {
+      "ref": "acts.16.9",
+      "place": "Macedonia",
+      "decision": "accept",
+      "greek": "Μακεδονίαν",
+      "reason": "Explicit destination of the request to cross over, distinct from the demonym Μακεδών."
+    },
+    {
+      "ref": "john.3.22",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association or textual variant only."
+    },
+    {
+      "ref": "john.4.20",
+      "place": "Mount Gerizim",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association or textual variant only."
+    },
+    {
+      "ref": "john.4.47",
+      "place": "Capernaum",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association or textual variant only."
+    },
+    {
+      "ref": "john.7.3",
+      "place": "Galilee",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association or textual variant only."
+    },
+    {
+      "ref": "john.11.17",
+      "place": "Bethany",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association or textual variant only."
+    },
+    {
+      "ref": "john.12.20",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association or textual variant only."
+    },
+    {
+      "ref": "mark.6.1",
+      "place": "Nazareth",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association or textual variant only."
+    },
+    {
+      "ref": "mark.6.11",
+      "place": "Sodom",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association or textual variant only."
+    },
+    {
+      "ref": "mark.6.11",
+      "place": "Gomorrah",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association or textual variant only."
+    },
+    {
+      "ref": "mark.7.24",
+      "place": "Sidon",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association or textual variant only."
+    },
+    {
+      "ref": "mark.7.24",
+      "place": "Galilee",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association or textual variant only."
+    },
+    {
+      "ref": "mark.8.27",
+      "place": "Galilee",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association or textual variant only."
+    },
+    {
+      "ref": "mark.10.1",
+      "place": "Capernaum",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association or textual variant only."
+    },
+    {
+      "ref": "mark.10.17",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association or textual variant only."
+    },
+    {
+      "ref": "mark.14.13",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Pinned SBLGNT verse does not explicitly name this place; contextual association or textual variant only."
+    },
+    {
+      "ref": "john.4.47",
+      "place": "Judea",
+      "decision": "accept",
+      "greek": "Ἰουδαίας",
+      "reason": "Explicit geographic region in travel description."
+    },
+    {
+      "ref": "john.4.54",
+      "place": "Judea",
+      "decision": "accept",
+      "greek": "Ἰουδαίας",
+      "reason": "Explicit geographic region in travel description."
+    },
+    {
+      "ref": "1corinthians.16.1",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed pinned SBLGNT: location is not explicitly named; contextual reference, demonym, descriptive designation, or textual variant."
+    },
+    {
+      "ref": "1thessalonians.1.7",
+      "place": "Greece",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed pinned SBLGNT: location is not explicitly named; contextual reference, demonym, descriptive designation, or textual variant."
+    },
+    {
+      "ref": "2corinthians.10.14",
+      "place": "Corinth",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed pinned SBLGNT: location is not explicitly named; contextual reference, demonym, descriptive designation, or textual variant."
+    },
+    {
+      "ref": "2corinthians.8.19",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed pinned SBLGNT: location is not explicitly named; contextual reference, demonym, descriptive designation, or textual variant."
+    },
+    {
+      "ref": "2corinthians.8.4",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed pinned SBLGNT: location is not explicitly named; contextual reference, demonym, descriptive designation, or textual variant."
+    },
+    {
+      "ref": "2corinthians.9.1",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed pinned SBLGNT: location is not explicitly named; contextual reference, demonym, descriptive designation, or textual variant."
+    },
+    {
+      "ref": "2corinthians.9.12",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed pinned SBLGNT: location is not explicitly named; contextual reference, demonym, descriptive designation, or textual variant."
+    },
+    {
+      "ref": "2peter.2.7",
+      "place": "Sodom",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed pinned SBLGNT: location is not explicitly named; contextual reference, demonym, descriptive designation, or textual variant."
+    },
+    {
+      "ref": "acts.1.13",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed pinned SBLGNT: location is not explicitly named; contextual reference, demonym, descriptive designation, or textual variant."
+    },
+    {
+      "ref": "acts.18.21",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed pinned SBLGNT: location is not explicitly named; contextual reference, demonym, descriptive designation, or textual variant."
+    },
+    {
+      "ref": "acts.4.36",
+      "place": "Cyprus",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed pinned SBLGNT: location is not explicitly named; contextual reference, demonym, descriptive designation, or textual variant."
+    },
+    {
+      "ref": "acts.7.14",
+      "place": "Egypt",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed pinned SBLGNT: location is not explicitly named; contextual reference, demonym, descriptive designation, or textual variant."
+    },
+    {
+      "ref": "acts.7.19",
+      "place": "Nile",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed pinned SBLGNT: location is not explicitly named; contextual reference, demonym, descriptive designation, or textual variant."
+    },
+    {
+      "ref": "hebrews.11.22",
+      "place": "Egypt",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed pinned SBLGNT: location is not explicitly named; contextual reference, demonym, descriptive designation, or textual variant."
+    },
+    {
+      "ref": "hebrews.12.18",
+      "place": "Mount Sinai",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed pinned SBLGNT: location is not explicitly named; contextual reference, demonym, descriptive designation, or textual variant."
+    },
+    {
+      "ref": "hebrews.12.26",
+      "place": "Mount Sinai",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed pinned SBLGNT: location is not explicitly named; contextual reference, demonym, descriptive designation, or textual variant."
+    },
+    {
+      "ref": "luke.10.38",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed pinned SBLGNT: location is not explicitly named; contextual reference, demonym, descriptive designation, or textual variant."
+    },
+    {
+      "ref": "luke.19.41",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed pinned SBLGNT: location is not explicitly named; contextual reference, demonym, descriptive designation, or textual variant."
+    },
+    {
+      "ref": "luke.2.11",
+      "place": "Bethlehem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed pinned SBLGNT: location is not explicitly named; contextual reference, demonym, descriptive designation, or textual variant."
+    },
+    {
+      "ref": "luke.2.42",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed pinned SBLGNT: location is not explicitly named; contextual reference, demonym, descriptive designation, or textual variant."
+    },
+    {
+      "ref": "luke.2.43",
+      "place": "Nazareth",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed pinned SBLGNT: location is not explicitly named; contextual reference, demonym, descriptive designation, or textual variant."
+    },
+    {
+      "ref": "luke.21.21",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed pinned SBLGNT: location is not explicitly named; contextual reference, demonym, descriptive designation, or textual variant."
+    },
+    {
+      "ref": "1thessalonians.2.14",
+      "place": "Judea",
+      "decision": "accept",
+      "greek": "Ἰουδαίᾳ",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "2corinthians.1.16",
+      "place": "Macedonia",
+      "decision": "accept",
+      "greek": "Μακεδονίαν",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "acts.1.12",
+      "place": "Mount of Olives",
+      "decision": "accept",
+      "greek": "Ἐλαιῶνος",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "acts.1.19",
+      "place": "Akeldama",
+      "decision": "accept",
+      "greek": "Ἁκελδαμάχ",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "acts.10.37",
+      "place": "Judea",
+      "decision": "accept",
+      "greek": "Ἰουδαίας",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "acts.10.39",
+      "place": "Jerusalem",
+      "decision": "accept",
+      "greek": "Ἰερουσαλήμ",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "acts.11.26",
+      "place": "Antioch",
+      "decision": "accept",
+      "greek": "Ἀντιόχειαν",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "acts.2.5",
+      "place": "Jerusalem",
+      "decision": "accept",
+      "greek": "Ἰερουσαλὴμ",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "acts.21.11",
+      "place": "Jerusalem",
+      "decision": "accept",
+      "greek": "Ἰερουσαλὴμ",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "acts.25.15",
+      "place": "Jerusalem",
+      "decision": "accept",
+      "greek": "Ἱεροσόλυμα",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "acts.25.24",
+      "place": "Jerusalem",
+      "decision": "accept",
+      "greek": "Ἱεροσολύμοις",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "acts.25.7",
+      "place": "Jerusalem",
+      "decision": "accept",
+      "greek": "Ἱεροσολύμων",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "acts.25.9",
+      "place": "Jerusalem",
+      "decision": "accept",
+      "greek": "Ἱεροσόλυμα",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "acts.26.4",
+      "place": "Jerusalem",
+      "decision": "accept",
+      "greek": "Ἱεροσολύμοις",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "acts.28.17",
+      "place": "Jerusalem",
+      "decision": "accept",
+      "greek": "Ἱεροσολύμων",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "acts.3.10",
+      "place": "Beautiful Gate",
+      "decision": "accept",
+      "greek": "Ὡραίᾳ",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "acts.4.5",
+      "place": "Jerusalem",
+      "decision": "accept",
+      "greek": "Ἰερουσαλήμ",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "acts.7.10",
+      "place": "Egypt",
+      "decision": "accept",
+      "greek": "Αἰγύπτου",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "acts.7.30",
+      "place": "Mount Sinai",
+      "decision": "accept",
+      "greek": "Σινᾶ",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "acts.7.34",
+      "place": "Egypt",
+      "decision": "accept",
+      "greek": "Αἰγύπτῳ",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "acts.7.38",
+      "place": "Mount Sinai",
+      "decision": "accept",
+      "greek": "Σινᾶ",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "acts.9.31",
+      "place": "Judea",
+      "decision": "accept",
+      "greek": "Ἰουδαίας",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "colossians.4.16",
+      "place": "Laodicea",
+      "decision": "accept",
+      "greek": "Λαοδικείας",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "galatians.4.24",
+      "place": "Mount Sinai",
+      "decision": "accept",
+      "greek": "Σινᾶ",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "galatians.4.25",
+      "place": "Mount Sinai",
+      "decision": "accept",
+      "greek": "Σινᾶ",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "john.1.19",
+      "place": "Jerusalem",
+      "decision": "accept",
+      "greek": "Ἱεροσολύμων",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "john.11.55",
+      "place": "Jerusalem",
+      "decision": "accept",
+      "greek": "Ἱεροσόλυμα",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "john.19.13",
+      "place": "Gabbatha",
+      "decision": "accept",
+      "greek": "Γαββαθα",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "john.19.17",
+      "place": "Golgotha",
+      "decision": "accept",
+      "greek": "Γολγοθα",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "john.2.13",
+      "place": "Jerusalem",
+      "decision": "accept",
+      "greek": "Ἱεροσόλυμα",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "john.21.1",
+      "place": "Sea of Galilee",
+      "decision": "accept",
+      "greek": "Τιβεριάδος",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "john.4.3",
+      "place": "Judea",
+      "decision": "accept",
+      "greek": "Ἰουδαίαν",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "john.4.45",
+      "place": "Galilee",
+      "decision": "accept",
+      "greek": "Γαλιλαίαν",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "john.5.1",
+      "place": "Jerusalem",
+      "decision": "accept",
+      "greek": "Ἱεροσόλυμα",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "john.6.1",
+      "place": "Sea of Galilee",
+      "decision": "accept",
+      "greek": "Γαλιλαίας",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "john.7.1",
+      "place": "Judea",
+      "decision": "accept",
+      "greek": "Ἰουδαίᾳ",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "john.8.1",
+      "place": "Mount of Olives",
+      "decision": "accept",
+      "greek": "Ἐλαιῶν",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "john.9.7",
+      "place": "Siloam",
+      "decision": "accept",
+      "greek": "Σιλωάμ",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "luke.19.29",
+      "place": "Mount of Olives",
+      "decision": "accept",
+      "greek": "Ἐλαιῶν",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "luke.19.37",
+      "place": "Mount of Olives",
+      "decision": "accept",
+      "greek": "Ἐλαιῶν",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "luke.2.4",
+      "place": "Judea",
+      "decision": "accept",
+      "greek": "Ἰουδαίαν",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "luke.21.37",
+      "place": "Mount of Olives",
+      "decision": "accept",
+      "greek": "Ἐλαιῶν",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "luke.22.39",
+      "place": "Mount of Olives",
+      "decision": "accept",
+      "greek": "Ἐλαιῶν",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "luke.23.5",
+      "place": "Judea",
+      "decision": "accept",
+      "greek": "Ἰουδαίας",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "luke.3.1",
+      "place": "Judea",
+      "decision": "accept",
+      "greek": "Ἰουδαίας",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "luke.5.1",
+      "place": "Gennesaret",
+      "decision": "accept",
+      "greek": "Γεννησαρέτ",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "luke.5.17",
+      "place": "Judea",
+      "decision": "accept",
+      "greek": "Ἰουδαίας",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "luke.8.26",
+      "place": "Gerasa",
+      "decision": "accept",
+      "greek": "Γερασηνῶν",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "luke.8.37",
+      "place": "Gerasa",
+      "decision": "accept",
+      "greek": "Γερασηνῶν",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "mark.1.16",
+      "place": "Sea of Galilee",
+      "decision": "accept",
+      "greek": "Γαλιλαίας",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "mark.1.5",
+      "place": "Jordan",
+      "decision": "accept",
+      "greek": "Ἰορδάνῃ",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "mark.11.1",
+      "place": "Mount of Olives",
+      "decision": "accept",
+      "greek": "Ἐλαιῶν",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "mark.13.3",
+      "place": "Mount of Olives",
+      "decision": "accept",
+      "greek": "Ἐλαιῶν",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "mark.14.26",
+      "place": "Mount of Olives",
+      "decision": "accept",
+      "greek": "Ἐλαιῶν",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "mark.15.22",
+      "place": "Golgotha",
+      "decision": "accept",
+      "greek": "Γολγοθᾶν",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "mark.3.7",
+      "place": "Judea",
+      "decision": "accept",
+      "greek": "Ἰουδαίας",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "mark.5.1",
+      "place": "Gerasa",
+      "decision": "accept",
+      "greek": "Γερασηνῶν",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "mark.7.31",
+      "place": "Sea of Galilee",
+      "decision": "accept",
+      "greek": "Γαλιλαίας",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "matthew.15.29",
+      "place": "Sea of Galilee",
+      "decision": "accept",
+      "greek": "Γαλιλαίας",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "matthew.19.1",
+      "place": "Judea",
+      "decision": "accept",
+      "greek": "Ἰουδαίας",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "matthew.2.22",
+      "place": "Judea",
+      "decision": "accept",
+      "greek": "Ἰουδαίας",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "matthew.2.23",
+      "place": "Nazareth",
+      "decision": "accept",
+      "greek": "Ναζαρέτ",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "matthew.21.1",
+      "place": "Mount of Olives",
+      "decision": "accept",
+      "greek": "Ἐλαιῶν",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "matthew.24.3",
+      "place": "Mount of Olives",
+      "decision": "accept",
+      "greek": "Ἐλαιῶν",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "matthew.26.30",
+      "place": "Mount of Olives",
+      "decision": "accept",
+      "greek": "Ἐλαιῶν",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "matthew.27.33",
+      "place": "Golgotha",
+      "decision": "accept",
+      "greek": "Γολγοθᾶ",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "matthew.3.6",
+      "place": "Jordan",
+      "decision": "accept",
+      "greek": "Ἰορδάνῃ",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "matthew.4.18",
+      "place": "Sea of Galilee",
+      "decision": "accept",
+      "greek": "Γαλιλαίας",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "matthew.4.25",
+      "place": "Judea",
+      "decision": "accept",
+      "greek": "Ἰουδαίας",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "matthew.8.28",
+      "place": "Gadara",
+      "decision": "accept",
+      "greek": "Γαδαρηνῶν",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "revelation.14.1",
+      "place": "Mount Zion",
+      "decision": "accept",
+      "greek": "Σιών",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "revelation.16.12",
+      "place": "Euphrates",
+      "decision": "accept",
+      "greek": "Εὐφράτην",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "revelation.9.14",
+      "place": "Euphrates",
+      "decision": "accept",
+      "greek": "Εὐφράτῃ",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "romans.11.26",
+      "place": "Zion",
+      "decision": "accept",
+      "greek": "Σιὼν",
+      "reason": "Explicit geographical expression confirmed in consolidated pinned SBLGNT verse evidence; coordinate identification remains independent."
+    },
+    {
+      "ref": "john.4.9",
+      "place": "Samaria",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed consolidated SBLGNT verse: contextual inference, population designation, generic direction or textual variant, not an explicit named geographical reference."
+    },
+    {
+      "ref": "luke.13.2",
+      "place": "Galilee",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed consolidated SBLGNT verse: contextual inference, population designation, generic direction or textual variant, not an explicit named geographical reference."
+    },
+    {
+      "ref": "luke.22.10",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed consolidated SBLGNT verse: contextual inference, population designation, generic direction or textual variant, not an explicit named geographical reference."
+    },
+    {
+      "ref": "luke.23.19",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed consolidated SBLGNT verse: contextual inference, population designation, generic direction or textual variant, not an explicit named geographical reference."
+    },
+    {
+      "ref": "luke.23.5",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed consolidated SBLGNT verse: contextual inference, population designation, generic direction or textual variant, not an explicit named geographical reference."
+    },
+    {
+      "ref": "luke.23.50",
+      "place": "Arimathea",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed consolidated SBLGNT verse: contextual inference, population designation, generic direction or textual variant, not an explicit named geographical reference."
+    },
+    {
+      "ref": "luke.23.7",
+      "place": "Galilee",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed consolidated SBLGNT verse: contextual inference, population designation, generic direction or textual variant, not an explicit named geographical reference."
+    },
+    {
+      "ref": "luke.24.28",
+      "place": "Emmaus",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed consolidated SBLGNT verse: contextual inference, population designation, generic direction or textual variant, not an explicit named geographical reference."
+    },
+    {
+      "ref": "luke.24.35",
+      "place": "Emmaus",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed consolidated SBLGNT verse: contextual inference, population designation, generic direction or textual variant, not an explicit named geographical reference."
+    },
+    {
+      "ref": "luke.24.49",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed consolidated SBLGNT verse: contextual inference, population designation, generic direction or textual variant, not an explicit named geographical reference."
+    },
+    {
+      "ref": "luke.3.19",
+      "place": "Galilee",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed consolidated SBLGNT verse: contextual inference, population designation, generic direction or textual variant, not an explicit named geographical reference."
+    },
+    {
+      "ref": "luke.9.7",
+      "place": "Galilee",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed consolidated SBLGNT verse: contextual inference, population designation, generic direction or textual variant, not an explicit named geographical reference."
+    },
+    {
+      "ref": "mark.16.12",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed consolidated SBLGNT verse: contextual inference, population designation, generic direction or textual variant, not an explicit named geographical reference."
+    },
+    {
+      "ref": "matthew.11.1",
+      "place": "Galilee",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed consolidated SBLGNT verse: contextual inference, population designation, generic direction or textual variant, not an explicit named geographical reference."
+    },
+    {
+      "ref": "matthew.13.54",
+      "place": "Nazareth",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed consolidated SBLGNT verse: contextual inference, population designation, generic direction or textual variant, not an explicit named geographical reference."
+    },
+    {
+      "ref": "matthew.14.1",
+      "place": "Galilee",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed consolidated SBLGNT verse: contextual inference, population designation, generic direction or textual variant, not an explicit named geographical reference."
+    },
+    {
+      "ref": "matthew.15.21",
+      "place": "Galilee",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed consolidated SBLGNT verse: contextual inference, population designation, generic direction or textual variant, not an explicit named geographical reference."
+    },
+    {
+      "ref": "matthew.2.9",
+      "place": "Bethlehem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed consolidated SBLGNT verse: contextual inference, population designation, generic direction or textual variant, not an explicit named geographical reference."
+    },
+    {
+      "ref": "matthew.21.18",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed consolidated SBLGNT verse: contextual inference, population designation, generic direction or textual variant, not an explicit named geographical reference."
+    },
+    {
+      "ref": "matthew.27.53",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed consolidated SBLGNT verse: contextual inference, population designation, generic direction or textual variant, not an explicit named geographical reference."
+    },
+    {
+      "ref": "matthew.4.13",
+      "place": "Galilee",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed consolidated SBLGNT verse: contextual inference, population designation, generic direction or textual variant, not an explicit named geographical reference."
+    },
+    {
+      "ref": "matthew.4.5",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed consolidated SBLGNT verse: contextual inference, population designation, generic direction or textual variant, not an explicit named geographical reference."
+    },
+    {
+      "ref": "matthew.9.1",
+      "place": "Sea of Galilee",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed consolidated SBLGNT verse: contextual inference, population designation, generic direction or textual variant, not an explicit named geographical reference."
+    },
+    {
+      "ref": "revelation.11.8",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed consolidated SBLGNT verse: contextual inference, population designation, generic direction or textual variant, not an explicit named geographical reference."
+    },
+    {
+      "ref": "revelation.16.12",
+      "place": "East",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed consolidated SBLGNT verse: contextual inference, population designation, generic direction or textual variant, not an explicit named geographical reference."
+    },
+    {
+      "ref": "romans.15.24",
+      "place": "Rome",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed consolidated SBLGNT verse: contextual inference, population designation, generic direction or textual variant, not an explicit named geographical reference."
+    },
+    {
+      "ref": "romans.15.27",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Reviewed consolidated SBLGNT verse: contextual inference, population designation, generic direction or textual variant, not an explicit named geographical reference."
+    },
+    {
+      "ref": "1corinthians.16.5",
+      "place": "Macedonia",
+      "decision": "accept",
+      "greek": "Μακεδονίαν",
+      "occurrences": 2,
+      "reason": "Repeated explicit place name in reviewed Greek text."
+    },
+    {
+      "ref": "acts.1.12",
+      "place": "Jerusalem",
+      "decision": "accept",
+      "greek": "Ἰερουσαλὴμ",
+      "occurrences": 2,
+      "reason": "Repeated explicit place name in reviewed Greek text."
+    },
+    {
+      "ref": "acts.7.16",
+      "place": "Shechem",
+      "decision": "accept",
+      "greek": "Συχὲμ",
+      "occurrences": 2,
+      "reason": "Repeated explicit place name in reviewed Greek text."
+    },
+    {
+      "ref": "john.7.52",
+      "place": "Galilee",
+      "decision": "accept",
+      "greek": "Γαλιλαίας",
+      "occurrences": 2,
+      "reason": "Repeated explicit place name in reviewed Greek text."
+    },
+    {
+      "ref": "luke.13.34",
+      "place": "Jerusalem",
+      "decision": "accept",
+      "greek": "Ἰερουσαλὴμ",
+      "occurrences": 2,
+      "reason": "Repeated explicit place name in reviewed Greek text."
+    },
+    {
+      "ref": "mark.10.46",
+      "place": "Jericho",
+      "decision": "accept",
+      "greek": "Ἰεριχώ",
+      "occurrences": 2,
+      "reason": "Repeated explicit place name in reviewed Greek text."
+    },
+    {
+      "ref": "matthew.1.17",
+      "place": "Babylon",
+      "decision": "accept",
+      "greek": "Βαβυλῶνος",
+      "occurrences": 2,
+      "reason": "Repeated explicit place name in reviewed Greek text."
+    },
+    {
+      "ref": "matthew.23.37",
+      "place": "Jerusalem",
+      "decision": "accept",
+      "greek": "Ἰερουσαλὴμ",
+      "occurrences": 2,
+      "reason": "Repeated explicit place name in reviewed Greek text."
+    },
+    {
+      "ref": "acts.8.27",
+      "place": "Ethiopia",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Ethnonyms, not explicit country name."
+    },
+    {
+      "ref": "hebrews.10.19",
+      "place": "Most Holy Place",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Heavenly sanctuary access, not a terrestrial mapped site."
+    },
+    {
+      "ref": "hebrews.10.20",
+      "place": "Most Holy Place",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Curtain imagery, not explicit named geographical site."
+    },
+    {
+      "ref": "hebrews.12.22",
+      "place": "Jerusalem",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Explicitly heavenly Jerusalem, not terrestrial coordinates."
+    },
+    {
+      "ref": "hebrews.12.22",
+      "place": "Mount Zion",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Heavenly gathering in context; terrestrial coordinates inappropriate."
+    },
+    {
+      "ref": "hebrews.13.11",
+      "place": "Holy Place",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Generic sanctuary interior in ritual description."
+    },
+    {
+      "ref": "hebrews.9.12",
+      "place": "Holy Place",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Christ's sanctuary entrance, not a terrestrial geographical site."
+    },
+    {
+      "ref": "hebrews.9.25",
+      "place": "Holy Place",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Generic ritual sanctuary interior, not named site."
+    },
+    {
+      "ref": "hebrews.9.7",
+      "place": "Most Holy Place",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Second compartment of tabernacle, not named geographical site."
+    },
+    {
+      "ref": "hebrews.9.8",
+      "place": "Holy Place",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Generic sanctuary interior, not named geographical site."
+    },
+    {
+      "ref": "luke.1.21",
+      "place": "Holy Place",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Temple interior, not explicit specific named compartment."
+    },
+    {
+      "ref": "luke.1.22",
+      "place": "Holy Place",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Temple interior, not explicit specific named compartment."
+    },
+    {
+      "ref": "luke.1.9",
+      "place": "Holy Place",
+      "decision": "exclude",
+      "greek": null,
+      "reason": "Temple interior, not explicit specific named compartment."
+    },
+    {
+      "ref": "luke.23.51",
+      "place": "Arimathea",
+      "decision": "add",
+      "greek": "Ἁριμαθαίας",
+      "reason": "Explicit geographical name discovered by reverse TAGNT audit."
+    },
+    {
+      "ref": "acts.24.19",
+      "place": "Asia",
+      "decision": "add",
+      "greek": "Ἀσίας",
+      "reason": "Explicit geographical name discovered by reverse TAGNT audit."
+    },
+    {
+      "ref": "1corinthians.1.2",
+      "place": "Corinth",
+      "greek": "Κορίνθῳ",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "1corinthians.16.1",
+      "place": "Galatia",
+      "greek": "Γαλατίας",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "1corinthians.16.15",
+      "place": "Achaia",
+      "greek": "Ἀχαΐας",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "1peter.1.1",
+      "place": "Cappadocia",
+      "greek": "Καππαδοκίας",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "1peter.1.1",
+      "place": "Bithynia",
+      "greek": "Βιθυνίας",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "1peter.1.1",
+      "place": "Pontus",
+      "greek": "Πόντου",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "1peter.2.6",
+      "place": "Zion",
+      "greek": "Σιὼν",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "1thessalonians.2.2",
+      "place": "Philippi",
+      "greek": "Φιλίπποις",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "1thessalonians.3.1",
+      "place": "Athens",
+      "greek": "Ἀθήναις",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "2corinthians.11.32",
+      "place": "Damascus",
+      "greek": "Δαμασκῷ",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "2corinthians.2.12",
+      "place": "Troas",
+      "greek": "Τρῳάδα",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "2peter.2.6",
+      "place": "Sodom",
+      "greek": "Σοδόμων",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "2peter.2.6",
+      "place": "Gomorrah",
+      "greek": "Γομόρρας",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "2timothy.3.11",
+      "place": "Iconium",
+      "greek": "Ἰκονίῳ",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "2timothy.3.11",
+      "place": "Lystra",
+      "greek": "Λύστροις",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "2timothy.4.10",
+      "place": "Dalmatia",
+      "greek": "Δαλματίαν",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "2timothy.4.10",
+      "place": "Thessalonica",
+      "greek": "Θεσσαλονίκην",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "2timothy.4.20",
+      "place": "Miletus",
+      "greek": "Μιλήτῳ",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.1.8",
+      "place": "Samaria",
+      "greek": "Σαμαρείᾳ",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.10.1",
+      "place": "Caesarea",
+      "greek": "Καισαρείᾳ",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.10.23",
+      "place": "Joppa",
+      "greek": "Ἰόππης",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.11.19",
+      "place": "Cyprus",
+      "greek": "Κύπρου",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.11.19",
+      "place": "Phoenicia",
+      "greek": "Φοινίκης",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.11.25",
+      "place": "Tarsus",
+      "greek": "Ταρσὸν",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.13.13",
+      "place": "Paphos",
+      "greek": "Πάφου",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.13.13",
+      "place": "Pamphylia",
+      "greek": "Παμφυλίας",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.13.13",
+      "place": "Perga",
+      "greek": "Πέργην",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.13.14",
+      "place": "Pisidia",
+      "greek": "Πισιδίαν",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.13.19",
+      "place": "Canaan",
+      "greek": "Χανάαν",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.13.4",
+      "place": "Seleucia",
+      "greek": "Σελεύκειαν",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.13.5",
+      "place": "Salamis",
+      "greek": "Σαλαμῖνι",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.14.20",
+      "place": "Derbe",
+      "greek": "Δέρβην",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.14.25",
+      "place": "Attalia",
+      "greek": "Ἀττάλειαν",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.14.6",
+      "place": "Lycaonia",
+      "greek": "Λυκαονίας",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.15.23",
+      "place": "Syria",
+      "greek": "Συρίαν",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.15.23",
+      "place": "Cilicia",
+      "greek": "Κιλικίαν",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.16.11",
+      "place": "Samothrace",
+      "greek": "Σαμοθρᾴκην",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.16.6",
+      "place": "Phrygia",
+      "greek": "Φρυγίαν",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.16.7",
+      "place": "Mysia",
+      "greek": "Μυσίαν",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.17.1",
+      "place": "Amphipolis",
+      "greek": "Ἀμφίπολιν",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.17.1",
+      "place": "Apollonia",
+      "greek": "Ἀπολλωνίαν",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.17.10",
+      "place": "Berea",
+      "greek": "Βέροιαν",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.18.18",
+      "place": "Cenchreae",
+      "greek": "Κεγχρεαῖς",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.18.2",
+      "place": "Italy",
+      "greek": "Ἰταλίας",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.2.10",
+      "place": "Cyrene",
+      "greek": "Κυρήνην",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.2.10",
+      "place": "Libya",
+      "greek": "Λιβύης",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.2.9",
+      "place": "Mesopotamia",
+      "greek": "Μεσοποταμίαν",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.20.13",
+      "place": "Assos",
+      "greek": "Ἆσσον",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.20.14",
+      "place": "Mitylene",
+      "greek": "Μιτυλήνην",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.20.15",
+      "place": "Chios",
+      "greek": "Χίου",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.20.15",
+      "place": "Samos",
+      "greek": "Σάμον",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.20.2",
+      "place": "Greece",
+      "greek": "Ἑλλάδα",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.21.1",
+      "place": "Cos",
+      "greek": "Κῶ",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.21.1",
+      "place": "Rhodes",
+      "greek": "Ῥόδον",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.21.1",
+      "place": "Patara",
+      "greek": "Πάταρα",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.21.3",
+      "place": "Tyre",
+      "greek": "Τύρον",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.21.7",
+      "place": "Ptolemais",
+      "greek": "Πτολεμαΐδα",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.27.12",
+      "place": "Crete",
+      "greek": "Κρήτης",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.27.12",
+      "place": "Phoenix",
+      "greek": "Φοίνικα",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.27.16",
+      "place": "Cauda",
+      "greek": "Καῦδα",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.27.17",
+      "place": "Syrtis",
+      "greek": "Σύρτιν",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.27.27",
+      "place": "Adriatic Sea",
+      "greek": "Ἀδρίᾳ",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.27.3",
+      "place": "Sidon",
+      "greek": "Σιδῶνα",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.27.5",
+      "place": "Lycia",
+      "greek": "Λυκίας",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.27.5",
+      "place": "Myra",
+      "greek": "Μύρα",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.27.7",
+      "place": "Salmone",
+      "greek": "Σαλμώνην",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.27.7",
+      "place": "Cnidus",
+      "greek": "Κνίδον",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.27.8",
+      "place": "Lasea",
+      "greek": "Λασαία",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.28.1",
+      "place": "Malta",
+      "greek": "Μελίτη",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.28.12",
+      "place": "Syracuse",
+      "greek": "Συρακούσας",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.28.13",
+      "place": "Puteoli",
+      "greek": "Ποτιόλους",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.28.13",
+      "place": "Rhegium",
+      "greek": "Ῥήγιον",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.7.2",
+      "place": "Haran",
+      "greek": "Χαρράν",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.7.29",
+      "place": "Midian",
+      "greek": "Μαδιάμ",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.8.26",
+      "place": "Gaza",
+      "greek": "Γάζαν",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.8.40",
+      "place": "Ashdod",
+      "greek": "Ἄζωτον",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.9.11",
+      "place": "Straight Street",
+      "greek": "Εὐθεῖαν",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.9.32",
+      "place": "Lod",
+      "greek": "Λύδδα",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "acts.9.35",
+      "place": "Sharon",
+      "greek": "Σαρῶνα",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "colossians.1.2",
+      "place": "Colossae",
+      "greek": "Κολοσσαῖς",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "colossians.4.13",
+      "place": "Hierapolis",
+      "greek": "Ἱεραπόλει",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "galatians.1.17",
+      "place": "Arabia",
+      "greek": "Ἀραβίαν",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "hebrews.11.30",
+      "place": "Jericho",
+      "greek": "Ἰεριχὼ",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "hebrews.7.1",
+      "place": "Salem",
+      "greek": "Σαλήμ",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "john.1.28",
+      "place": "Bethany",
+      "greek": "Βηθανίᾳ",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "john.1.44",
+      "place": "Bethsaida",
+      "greek": "Βηθσαϊδά",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "john.11.1",
+      "place": "Bethany",
+      "greek": "Βηθανίας",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "john.11.54",
+      "place": "Ephraim",
+      "greek": "Ἐφραὶμ",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "john.18.1",
+      "place": "Kidron",
+      "greek": "Κεδρὼν",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "john.2.1",
+      "place": "Cana",
+      "greek": "Κανὰ",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "john.3.23",
+      "place": "Aenon",
+      "greek": "Αἰνὼν",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "john.3.23",
+      "place": "Salim",
+      "greek": "Σαλείμ",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "john.4.46",
+      "place": "Capernaum",
+      "greek": "Καφαρναούμ",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "john.4.5",
+      "place": "Sychar",
+      "greek": "Συχὰρ",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "john.6.23",
+      "place": "Tiberias",
+      "greek": "Τιβεριάδος",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "john.7.42",
+      "place": "Bethlehem",
+      "greek": "Βηθλέεμ",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "luke.10.13",
+      "place": "Chorazin",
+      "greek": "Χοραζίν",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "luke.19.29",
+      "place": "Bethphage",
+      "greek": "Βηθφαγὴ",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "luke.23.33",
+      "place": "Golgotha",
+      "greek": "Κρανίον",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "luke.24.13",
+      "place": "Emmaus",
+      "greek": "Ἐμμαοῦς",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "luke.3.1",
+      "place": "Abilene",
+      "greek": "Ἀβιληνῆς",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "luke.4.26",
+      "place": "Zarephath",
+      "greek": "Σάρεπτα",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "luke.7.11",
+      "place": "Nain",
+      "greek": "Ναΐν",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "mark.14.32",
+      "place": "Gethsemane",
+      "greek": "Γεθσημανί",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "mark.5.20",
+      "place": "Decapolis",
+      "greek": "Δεκαπόλει",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "mark.8.10",
+      "place": "Dalmanutha",
+      "greek": "Δαλμανουθά",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "matthew.15.39",
+      "place": "Magadan",
+      "greek": "Μαγαδάν",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "matthew.2.18",
+      "place": "Ramah",
+      "greek": "Ῥαμὰ",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "revelation.1.9",
+      "place": "Patmos",
+      "greek": "Πάτμῳ",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "revelation.16.16",
+      "place": "Armageddon",
+      "greek": "Ἁρμαγεδών",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "romans.15.19",
+      "place": "Illyricum",
+      "greek": "Ἰλλυρικοῦ",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "romans.15.24",
+      "place": "Spain",
+      "greek": "Σπανίαν",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "titus.3.12",
+      "place": "Nicopolis",
+      "greek": "Νικόπολιν",
+      "decision": "accept",
+      "reason": "Explicit lexical place name confirmed in the consolidated Greek evidence; used as an independent lexical cross-check seed."
+    },
+    {
+      "ref": "2timothy.3.11",
+      "place": "Antioch 2",
+      "greek": "Ἀντιοχείᾳ",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "acts.10.39",
+      "place": "Judea 1",
+      "greek": "χώρᾳ τῶν Ἰουδαίων",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "acts.12.25",
+      "place": "Jerusalem",
+      "greek": "Ἰερουσαλὴμ",
+      "decision": "accept",
+      "reason": "SBLGNT explicitly names Jerusalem; current English omits it. Translation discrepancy requires separate correction."
+    },
+    {
+      "ref": "acts.13.14",
+      "place": "Antioch 2",
+      "greek": "Ἀντιόχειαν",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "acts.14.21",
+      "place": "Antioch 2",
+      "greek": "Ἀντιόχειαν",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "acts.14.19",
+      "place": "Antioch 2",
+      "greek": "Ἀντιοχείας",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "acts.15.4",
+      "place": "Jerusalem",
+      "greek": "Ἱεροσόλυμα",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "acts.16.11",
+      "place": "Neapolis",
+      "greek": "Νέαν Πόλιν",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "acts.16.6",
+      "place": "Galatia",
+      "greek": "Γαλατικὴν χώραν",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "acts.18.23",
+      "place": "Galatia",
+      "greek": "Γαλατικὴν χώραν",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "acts.17.19",
+      "place": "Areopagus",
+      "greek": "Ἄρειον Πάγον",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "acts.17.22",
+      "place": "Areopagus",
+      "greek": "Ἀρείου Πάγου",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "acts.18.2",
+      "place": "Pontus",
+      "greek": "Ποντικὸν",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "acts.23.31",
+      "place": "Aphek 2",
+      "greek": "Ἀντιπατρίδα",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "acts.27.8",
+      "place": "Fair Havens",
+      "greek": "Καλοὺς Λιμένας",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "acts.28.15",
+      "place": "Forum of Appius",
+      "greek": "Ἀππίου Φόρου",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "acts.28.15",
+      "place": "Three Taverns",
+      "greek": "Τριῶν Ταβερνῶν",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "acts.7.36",
+      "place": "Red Sea 1",
+      "greek": "Ἐρυθρᾷ Θαλάσσῃ",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "acts.7.4",
+      "place": "Chaldea",
+      "greek": "γῆς Χαλδαίων",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "hebrews.11.29",
+      "place": "Red Sea 1",
+      "greek": "Ἐρυθρὰν Θάλασσαν",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "john.1.45",
+      "place": "Nazareth",
+      "greek": "Ναζαρέτ",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "john.11.18",
+      "place": "Bethany 1",
+      "greek": "Βηθανία",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "john.12.1",
+      "place": "Bethany 1",
+      "greek": "Βηθανίαν",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "luke.19.29",
+      "place": "Bethany 1",
+      "greek": "Βηθανίαν",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "luke.24.50",
+      "place": "Bethany 1",
+      "greek": "Βηθανίαν",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "mark.11.1",
+      "place": "Bethany 1",
+      "greek": "Βηθανίαν",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "mark.11.11",
+      "place": "Bethany 1",
+      "greek": "Βηθανίαν",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "matthew.21.17",
+      "place": "Bethany 1",
+      "greek": "Βηθανίαν",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "john.2.11",
+      "place": "Cana",
+      "greek": "Κανὰ",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "john.2.11",
+      "place": "Galilee 1",
+      "greek": "Γαλιλαίας",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "john.2.12",
+      "place": "Capernaum",
+      "greek": "Καφαρναοὺμ",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "john.3.22",
+      "place": "Judea 1",
+      "greek": "Ἰουδαίαν γῆν",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "john.4.20",
+      "place": "Jerusalem",
+      "greek": "Ἱεροσολύμοις",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "john.5.2",
+      "place": "Bethesda",
+      "greek": "Βηθεσδά",
+      "decision": "accept",
+      "reason": "Greek pool name explicitly present; current English spelling differs."
+    },
+    {
+      "ref": "john.5.2",
+      "place": "Sheep Gate",
+      "greek": "προβατικῇ",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "luke.1.39",
+      "place": "Judea 1",
+      "greek": "πόλιν Ἰούδα",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "luke.10.30",
+      "place": "Jericho 2",
+      "greek": "Ἰεριχὼ",
+      "decision": "accept",
+      "reason": "Explicit place name; retain source's qualified site identification, not archaeological certainty."
+    },
+    {
+      "ref": "luke.18.35",
+      "place": "Jericho 2",
+      "greek": "Ἰεριχὼ",
+      "decision": "accept",
+      "reason": "Explicit place name; retain source's qualified site identification, not archaeological certainty."
+    },
+    {
+      "ref": "luke.19.1",
+      "place": "Jericho 2",
+      "greek": "Ἰεριχώ",
+      "decision": "accept",
+      "reason": "Explicit place name; retain source's qualified site identification, not archaeological certainty."
+    },
+    {
+      "ref": "luke.3.1",
+      "place": "Trachonitis",
+      "greek": "Τραχωνίτιδος",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "luke.3.1",
+      "place": "Ituraea",
+      "greek": "Ἰτουραίας",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "luke.4.26",
+      "place": "Sidon",
+      "greek": "Σιδωνίας",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "luke.9.10",
+      "place": "Bethsaida 2",
+      "greek": "Βηθσαϊδά",
+      "decision": "accept",
+      "reason": "Explicit place name; retain source's qualified site identification, not archaeological certainty."
+    },
+    {
+      "ref": "mark.6.45",
+      "place": "Bethsaida 2",
+      "greek": "Βηθσαϊδάν",
+      "decision": "accept",
+      "reason": "Explicit place name; retain source's qualified site identification, not archaeological certainty."
+    },
+    {
+      "ref": "mark.8.22",
+      "place": "Bethsaida 2",
+      "greek": "Βηθσαϊδάν",
+      "decision": "accept",
+      "reason": "Explicit place name; retain source's qualified site identification, not archaeological certainty."
+    },
+    {
+      "ref": "mark.11.12",
+      "place": "Bethany 1",
+      "greek": "Βηθανίας",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "mark.14.3",
+      "place": "Bethany 1",
+      "greek": "Βηθανίᾳ",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "matthew.26.6",
+      "place": "Bethany 1",
+      "greek": "Βηθανίᾳ",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "mark.3.8",
+      "place": "Idumea",
+      "greek": "Ἰδουμαίας",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "mark.8.27",
+      "place": "Caesarea Philippi",
+      "greek": "Καισαρείας τῆς Φιλίππου",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "matthew.16.13",
+      "place": "Caesarea Philippi",
+      "greek": "Καισαρείας τῆς Φιλίππου",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "matthew.20.29",
+      "place": "Jericho 2",
+      "greek": "Ἰεριχὼ",
+      "decision": "accept",
+      "reason": "Explicit place name; retain source's qualified site identification, not archaeological certainty."
+    },
+    {
+      "ref": "matthew.27.8",
+      "place": "Akeldama",
+      "greek": "Ἀγρὸς Αἵματος",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "romans.9.33",
+      "place": "Zion",
+      "greek": "Σιὼν",
+      "decision": "accept",
+      "reason": "Contextual Greek review of explicit named place or geographical phrase."
+    },
+    {
+      "ref": "luke.23.51",
+      "place": "Judea 1",
+      "decision": "exclude",
+      "reason": "City of the Jews; Arimathea is the named place, not Judea."
+    },
+    {
+      "ref": "acts.12.20",
+      "place": "Sidon",
+      "decision": "exclude",
+      "reason": "Sidonians denotes people."
+    },
+    {
+      "ref": "acts.2.14",
+      "place": "Judea 1",
+      "decision": "exclude",
+      "reason": "Judeans or Jews denotes people."
+    },
+    {
+      "ref": "acts.3.11",
+      "place": "Solomon’s Portico",
+      "decision": "exclude",
+      "reason": "Named structure within the temple complex, not a distinct terrestrial atlas location."
+    },
+    {
+      "ref": "acts.3.2",
+      "place": "Beautiful Gate",
+      "decision": "exclude",
+      "reason": "Temple gate, not a distinct terrestrial atlas location."
+    },
+    {
+      "ref": "acts.5.12",
+      "place": "Solomon’s Portico",
+      "decision": "exclude",
+      "reason": "Named structure within the temple complex, not a distinct terrestrial atlas location."
+    },
+    {
+      "ref": "acts.8.25",
+      "place": "Samaria 2",
+      "decision": "exclude",
+      "reason": "Villages of the Samaritans; region name not explicitly stated."
+    },
+    {
+      "ref": "hebrews.9.2",
+      "place": "Holy Place 2",
+      "decision": "exclude",
+      "reason": "Tabernacle interior."
+    },
+    {
+      "ref": "hebrews.9.3",
+      "place": "Most Holy Place 2",
+      "decision": "exclude",
+      "reason": "Tabernacle interior."
+    },
+    {
+      "ref": "john.10.23",
+      "place": "Solomon’s Portico",
+      "decision": "exclude",
+      "reason": "Named structure within the temple complex."
+    },
+    {
+      "ref": "john.11.54",
+      "place": "Judea 1",
+      "decision": "exclude",
+      "reason": "Among the Jews; not Judea."
+    },
+    {
+      "ref": "john.11.8",
+      "place": "Judea 1",
+      "decision": "exclude",
+      "reason": "Jews are people."
+    },
+    {
+      "ref": "john.12.15",
+      "place": "Zion",
+      "decision": "exclude",
+      "reason": "Daughter of Zion addresses inhabitants poetically."
+    },
+    {
+      "ref": "matthew.21.5",
+      "place": "Zion",
+      "decision": "exclude",
+      "reason": "Daughter of Zion addresses inhabitants poetically."
+    },
+    {
+      "ref": "matthew.24.15",
+      "place": "Holy Place 2",
+      "decision": "exclude",
+      "reason": "Unspecified holy place, not a named terrestrial location."
+    },
+    {
+      "ref": "matthew.4.12",
+      "place": "Judea 1",
+      "decision": "exclude",
+      "reason": "Greek explicitly names Galilee, not Judea."
+    },
+    {
+      "ref": "john.12.21",
+      "place": "Bethsaida 1",
+      "greek": "Βηθσαϊδά",
+      "decision": "accept",
+      "reason": "Explicit Bethsaida place name; source candidate site retained with geographic uncertainty, not asserted as archaeological certainty."
+    },
+    {
+      "ref": "luke.10.13",
+      "place": "Bethsaida 1",
+      "greek": "Βηθσαϊδά",
+      "decision": "accept",
+      "reason": "Explicit Bethsaida place name; source candidate site retained with geographic uncertainty, not asserted as archaeological certainty."
+    },
+    {
+      "ref": "matthew.11.21",
+      "place": "Bethsaida 1",
+      "greek": "Βηθσαϊδά",
+      "decision": "accept",
+      "reason": "Explicit Bethsaida place name; source candidate site retained with geographic uncertainty, not asserted as archaeological certainty."
+    }
+  ]
+}

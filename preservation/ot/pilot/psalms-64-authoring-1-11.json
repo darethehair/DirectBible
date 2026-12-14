@@ -1,0 +1,730 @@
+{
+  "1": {
+    "mt": {
+      "literal": "for the|director|a psalm|of|David",
+      "direct": "1:For the|2:director|.|3:A psalm|4:of|5:David|.",
+      "omit": {},
+      "transliteration": "la|mənaṣṣēaḥ|mizmôr|lə|ḏāwiḏ"
+    },
+    "lxx": {
+      "literal": "for|the|end|a psalm|for the|David",
+      "direct": "1:For|2:the|3:end|.|4:A psalm|5:for|6:David|.",
+      "omit": {},
+      "transliteration": "Bis|to|telos|psalmos|tōi|Daueid",
+      "morphology": [
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "τέλος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ψαλμός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "notes": [
+        "The pinned mixed-script Bἰς is visible as written and understood as the usual heading preposition."
+      ],
+      "source_ref": [
+        63,
+        1,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "hear|God|voice of|my|in|complaint of|my|from|terror of|an enemy|guard|life of|my",
+      "direct": "1:Hear|,|2:God|,|4:my|3:voice|5:in|7:my|6:complaint|;|11:guard|13:my|12:life|8:from|+:the~Supplied for English syntax|9:terror of|10:an enemy|.",
+      "omit": {},
+      "transliteration": "šəmaʿ|ʾĕlōhîm|qôlî|y|ḇə|śîḥi|y|mi|paḥaḏ|ʾôyēḇ|tiṣṣōr|ḥayyā|y"
+    },
+    "lxx": {
+      "literal": "listen to|the|God|the|prayer|my|in|the|imploring|me|toward|you|from|fear|of an enemy|deliver|the|soul|my",
+      "direct": "1:Listen to|4,6:my|5:prayer|,|2,3:God|,|7,8:when|10:I|9:plead|11:with|12:you|;|16:deliver|17,19:my|18:soul|13:from|+:the~Supplied for English syntax|14:fear|15:of an enemy|.",
+      "omit": {},
+      "transliteration": "Eisakouson|ho|theos|tēs|proseuchēs|mou|en|tōi|deesthai|me|pros|se|apo|phobou|echthrou|exelou|tēn|psychēn|mou",
+      "morphology": [
+        [
+          "εἰσακούω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "προσευχή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "δέομαι",
+          "V.PRES.MID.INF"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "φοβέομαι",
+          "V.PRES.MID.IMP.2SG"
+        ],
+        [
+          "ἐχθρός",
+          "ADJ.GEN.SG.M"
+        ],
+        [
+          "ἐξαιρέω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ψυχή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ]
+      ],
+      "source_ref": [
+        63,
+        2,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "hide|me|from|secret counsel of|evildoers|from|tumult of|workers of|wrong",
+      "direct": "1:Hide|2:me|3:from|+:the~Supplied for English syntax|4:secret counsel of|5:evildoers|,|6:from|+:the~Supplied for English syntax|7:tumult of|8:workers of|9:wrong|.",
+      "omit": {},
+      "transliteration": "tastîrē|nî|mi|sôḏ|mərēʿîm|mē|riḡšaṯ|pōʿălê|ʾāwen",
+      "notes": [
+        "The corresponding Greek is reported in the apparatus after native 63:10, but is absent from the running text of the pinned Swete witness."
+      ]
+    },
+    "mapping_relation": "unmatched",
+    "mapping_provenance": "The pinned Swete running text skips Greek 63:3; the corresponding Greek is reported in the apparatus as an addition in other witnesses."
+  },
+  "4": {
+    "mt": {
+      "literal": "who|sharpened|like a|sword|tongue of|their|they drew|arrow of|their|a word|bitter",
+      "direct": "1:Who|2:sharpened|6:their|5:tongue|3:like a|4:sword|,|7:they drew|9:their|8:arrow|,|+:a~Supplied for English syntax|11:bitter|10:word|,",
+      "omit": {},
+      "transliteration": "ʾăšer|šānənû|ḵa|ḥereḇ|ləšônā|m|dārəḵû|ḥiṣṣā|m|ddāḇār|mār"
+    },
+    "lxx": {
+      "literal": "who|sharpened|like|a sword|the|tongues|their|they stretched|a bow|a thing|bitter",
+      "direct": "1:Who|2:sharpened|5,7:their|6:tongues|3:like|4:a sword|,|8:they stretched|9:a bow|,|+:a~Supplied for English syntax|11:bitter|10:thing|,",
+      "omit": {},
+      "transliteration": "hoitines|ēkonēsan|hōs|rhomphaian|tas|glōssas|autōn|eneteinan|toxon|pragma|pikron",
+      "morphology": [
+        [
+          "ὅστις",
+          "REL.NOM.PL.M"
+        ],
+        [
+          "ἀκονάω",
+          "V-AAI-3P"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "ῥομφαία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "γλῶσσα",
+          "N.ACC.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἐντείνω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "τόξον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "πρᾶγμα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "πικρός",
+          "ADJ.NOM.SG.N"
+        ]
+      ],
+      "notes": [
+        "Greek calls the implement a bow (τόξον); Hebrew names the arrow and calls it a bitter word."
+      ],
+      "source_ref": [
+        63,
+        4,
+        null
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "to|shoot|in the|hiding places|a blameless one|suddenly|they shoot|him|and|not|they fear",
+      "direct": "1:to|2:shoot|3:from the|4:hiding places|+:at~Supplied for English syntax|5:a blameless one|.|6:Suddenly|7:they shoot|8:him|,|9:and|11:they do|10:not|11:fear|.",
+      "omit": {},
+      "transliteration": "li|yərôṯ|ba|mistārîm|tām|pitʾōm|yōru|hû|wə|lōʾ|yîrəʾû"
+    },
+    "lxx": {
+      "literal": "of the|to shoot down|in|secret places|a blameless one|suddenly|they will shoot down|him|and|not|they will fear",
+      "direct": "1,2:to shoot|3:from|4:secret places|+:at~Supplied for English syntax|5:a blameless one|.|6:Suddenly|7:they will shoot|8:him|7:down|,|9:and|11:they will|10:not|11:fear|.",
+      "omit": {},
+      "transliteration": "tou|katatoxeusai|en|apokryphois|amōmon|exapina|katatoxeusousin|auton|kai|ou|phobēthēsontai",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "κατατοξεύω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ἀπόκρυφος",
+          "ADJ.DAT.PL.N"
+        ],
+        [
+          "ἄμωμος",
+          "ADJ.ACC.SG.M"
+        ],
+        [
+          "ἐξάπινα",
+          "ADV"
+        ],
+        [
+          "κατατοξεύω",
+          "V-FAI-3P"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "φοβέομαι",
+          "V.FUT.PASS.IND.3PL"
+        ]
+      ],
+      "source_ref": [
+        63,
+        5,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "they strengthen|for|them|a matter|evil|they recount|to|hide|snares|they say|who|will see|for|them",
+      "direct": "1:They strengthen|2,3:for themselves|+:an~Supplied for English syntax|5:evil|4:matter|.|6:They discuss|7,8:hiding|9:snares|.|10:They say|,|“|11:Who|12:will see|13,14:them|?|”",
+      "omit": {},
+      "transliteration": "yəḥazzəqû|lā|mô|ddāḇār|rāʿ|yəsappərû|li|ṭəmôn|môqəšîm|ʾāmərû|mî|yirʾeh|llā|mô"
+    },
+    "lxx": {
+      "literal": "they strengthened|for themselves|a word|evil|they discussed|of the|to hide|snares|they said|who|will see|them",
+      "direct": "1:They strengthened|2:for themselves|+:an~Supplied for English syntax|4:evil|3:word|.|5:They discussed|6,7:hiding|8:snares|.|9:They said|,|“|10:Who|11:will see|12:them|?|”",
+      "omit": {},
+      "transliteration": "ekrataiōsan|heautois|logon|ponēron|diēgēsanto|tou|krypsai|pagidas|eipan|Tis|opsetai|autous",
+      "morphology": [
+        [
+          "κραταιόω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ἑαυτοῦ",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "λόγος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "πονηρός",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "διηγέομαι",
+          "V.AOR.MID.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "κρύπτω",
+          "V-AAN"
+        ],
+        [
+          "παγίς",
+          "N.ACC.PL.F"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "τίς",
+          "I-NSM"
+        ],
+        [
+          "ὁράω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ]
+      ],
+      "notes": [
+        "The pinned question starts Τἰς with an irregular breathing; it is retained and understood as “who.”"
+      ],
+      "source_ref": [
+        63,
+        6,
+        null
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "they search out|wrong deeds|we have finished|a search|searched out|and|inward part of|a man|and|heart|deep",
+      "direct": "1:They search out|2:wrong deeds|.|“|3:We have finished|+:a~Supplied for English syntax|5:thorough|4:search|.|”|6:And|+:the~Supplied for English syntax|7:inward part of|8:a man|9:and|+:the~Supplied for English syntax|10:heart|+:are~Supplied for English syntax|11:deep|.",
+      "omit": {},
+      "transliteration": "yaḥpəśû|ʿôlōṯ|tamnû|ḥēp̄eś|məḥuppāś|wə|qereḇ|ʾîš|wə|lēḇ|ʿāmōq",
+      "notes": [
+        "The sudden first-person plural “we have finished” is embedded as speech. The search noun and its participle are both kept."
+      ]
+    },
+    "lxx": {
+      "literal": "they searched out|lawlessness|they failed|searching out|he will search out|will approach|a person|and|a heart|deep",
+      "direct": "1:They searched out|2:lawlessness|;|3:they failed|+:while~Supplied for English syntax|4:searching out|.|5:He will search out|.|7:A person|6:will approach|8:and|+:a~Supplied for English syntax|10:deep|9:heart|,",
+      "omit": {},
+      "transliteration": "exēraunēsan|anomian|exelipon|exeraunōntes|exeraunēsei|proseleusetai|anthrōpos|kai|kardia|batheia",
+      "morphology": [
+        [
+          "ἐξεραυνάω",
+          "V-AAI-3P"
+        ],
+        [
+          "ἀνομία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐκλείπω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ἐξεραυνάω",
+          "V-PAP-NPM"
+        ],
+        [
+          "ἐξεραυνάω",
+          "V-FAI-3S"
+        ],
+        [
+          "προσέρχομαι",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καρδία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "βαθύς",
+          "A-NSF"
+        ]
+      ],
+      "notes": [
+        "The pinned Greek turns from plural searching to a singular future. The difficult sequence is retained rather than given the Hebrew first-person wording."
+      ],
+      "source_ref": [
+        63,
+        7,
+        null
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "and|he shot|them|God|an arrow|suddenly|they were|wounds of|their",
+      "direct": "1:But|4:God|2:shot|3:them|+:with~Supplied for English syntax|5:an arrow|.|6:Suddenly|9:their|8:wounds|7:came|.",
+      "omit": {},
+      "transliteration": "wa|yōrē|m|ʾĕlōhîm|ḥēṣ|piṯʾōm|hāyû|makkôṯā|m"
+    },
+    "lxx": {
+      "literal": "and|will be exalted|the|God|an arrow|of infants|became|the|wounds|their",
+      "direct": "1:and|3,4:God|2:will be exalted|.|8,10:Their|9:wounds|7:became|5:an arrow|6:of infants|.",
+      "omit": {},
+      "transliteration": "kai|hypsōthēsetai|ho|theos|belos|nēpiōn|egenēthēsan|hai|plēgai|autōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὑψόω",
+          "V.FUT.PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "βέλος",
+          "N.NOM.SG.N"
+        ],
+        [
+          "νήπιος",
+          "ADJ.GEN.PL.M"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.PASS.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "πληγή",
+          "N-NPF"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "notes": [
+        "The Greek says God will be exalted and describes the wounds as an arrow of infants. The Hebrew describes God shooting them and their sudden wounds."
+      ],
+      "source_ref": [
+        63,
+        8,
+        null
+      ]
+    }
+  },
+  "9": {
+    "mt": {
+      "literal": "and|they made stumble|him|upon|them|tongue of|their|they will shake|all|seeing|at|them",
+      "direct": "1:And|2:they made|3:him|2:stumble|;|7:their|6:tongue|+:was~Supplied for English syntax|4:against|5:them|.|9:All|10:who look|11:at|12:them|8:will shake|.",
+      "omit": {},
+      "transliteration": "wa|yaḵšîlû|hû|ʿāley|mô|ləšônā|m|yiṯnōḏăḏû|kol|rōʾēh|ḇā|m",
+      "notes": [
+        "The object of “made stumble” is singular. The turn against them and their tongue remain explicit without identifying the singular referent."
+      ]
+    },
+    "lxx": {
+      "literal": "and|made nothing of|him|the|tongues|their|were troubled|all|the ones|looking on|them",
+      "direct": "1:And|4,6:their|5:tongues|2:made nothing of|3:him|.|8:All|9:who|10:looked on|11:them|7:were troubled|.",
+      "omit": {},
+      "transliteration": "kai|exouthenēsan|auton|hai|glōssai|autōn|etarachthēsan|pantes|hoi|theōrountes|autous",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐξουθενέω",
+          "V-AAI-3P"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "γλῶσσα",
+          "N.NOM.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ταράσσω",
+          "V.AOR.PASS.IND.3PL"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "θεωρέω",
+          "V.PRES.ACT.PTCP.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ]
+      ],
+      "source_ref": [
+        63,
+        9,
+        null
+      ]
+    }
+  },
+  "10": {
+    "mt": {
+      "literal": "and|they were afraid|all|humankind|and|they declared|work of|God|and|deed of|his|they understood",
+      "direct": "1:And|3:all|4:humankind|2:were afraid|,|5:and|6:they declared|+:the~Supplied for English syntax|7:work of|8:God|,|9:and|12:they understood|11:his|10:deed|.",
+      "omit": {},
+      "transliteration": "wa|yyîrəʾū|kol|ʾāḏām|wa|yyaggîḏû|pōʿal|ʾĕlōhîm|û|maʿăśēh|hû|hiśkîlû"
+    },
+    "lxx": {
+      "literal": "and|was afraid|every|human|and|they announced|the|works|of the|God|and|the|deeds|his|they understood",
+      "direct": "1:And|3:every|4:human|2:were afraid|,|5:and|6:they announced|7:the|8:works|9:of|10:God|,|11:and|15:they understood|12,14:his|13:deeds|.",
+      "omit": {},
+      "transliteration": "kai|ephobēthē|pas|anthrōpos|kai|anēngeilan|ta|erga|tou|theou|kai|ta|poiēmata|autou|synēkan",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "φοβέω",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀναγγέλλω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἔργον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "θεός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ποίημα",
+          "N.NOM.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "συνίημι",
+          "V.AOR.ACT.IND.3PL"
+        ]
+      ],
+      "source_ref": [
+        63,
+        10,
+        null
+      ]
+    }
+  },
+  "11": {
+    "mt": {
+      "literal": "will rejoice|a righteous one|in|Yahweh|and|will take refuge|in|him|and|will boast|all|upright ones of|heart",
+      "direct": "+:The~Supplied for English syntax|2:righteous one|1:will rejoice|3:in|4:Yahweh|5:and|6:will take refuge|7:in|8:him|,|9:and|11:all|12:who are upright in|13:heart|10:will boast|.",
+      "omit": {},
+      "transliteration": "yiśmaḥ|ṣaddîq|ba|yəhwāh|wə|ḥāsâ|ḇ|ô|wə|yiṯhalləlû|kol|yišrê|lēḇ"
+    },
+    "lxx": {
+      "literal": "will rejoice|a righteous one|in|the|Lord|and|will hope|upon|him|and|will be praised|all|the ones|upright|in the|heart",
+      "direct": "+:The~Supplied for English syntax|2:righteous one|1:will rejoice|3:in|4:the|5:Lord|6:and|7:will hope|8:in|9:him|,|10:and|12:all|13:who are|14:upright|15:in|16:heart|11:will be praised|.",
+      "omit": {},
+      "transliteration": "euphranthēsetai|dikaios|epi|tōi|kyriōi|kai|elpiei|epʼ|auton|kai|epainesthēsontai|pantes|hoi|eutheis|tēi|kardiai",
+      "morphology": [
+        [
+          "εὐφραίνω",
+          "V.FUT.PASS.IND.3SG"
+        ],
+        [
+          "δίκαιος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐλπίζω",
+          "V-FAI-3S"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπαινέω",
+          "V-FPI-3P"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "εὐθύς",
+          "ADJ.ACC.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "καρδία",
+          "N.DAT.SG.F"
+        ]
+      ],
+      "source_ref": [
+        63,
+        11,
+        null
+      ]
+    }
+  }
+}

@@ -1,0 +1,731 @@
+{
+  "1": {
+    "mt": {
+      "literal": "by|rivers of|Babylon|there|we sat|indeed|we wept|at|remembering of|our|[direct object]|Zion",
+      "direct": "1:By|2:the rivers|+:of~Supplied for English syntax|3:Babylon|,|4:there|5:we sat|,|6:and indeed|7:we wept|8:when|10:we|9:remembered|12:Zion|.",
+      "omit": {
+        "11": "Hebrew direct-object marker has no separate English word"
+      },
+      "transliteration": "ʿal|nahărôt|bāḇel|šām|yāšaḇnû|gam|bāḵînû|bə|zāḵərē|nū|ʾeṯ|ṣiyyôn",
+      "notes": [
+        "Hebrew Psalm 137 has no David attribution here. The pinned Greek places “For David” in an unnumbered heading before its Psalm 136:1."
+      ]
+    },
+    "lxx": {
+      "literal": "by|the|rivers|of Babylon|there|we sat|and|we wept|in|the|remembering|us|of|Zion",
+      "direct": "1:By|2:the|3:rivers|4:of Babylon|,|5:there|6:we sat|7:and|8:we wept|9,10:when|12:we|11:remembered|14:Zion|.",
+      "omit": {
+        "13": "The Greek remembrance verb takes a genitive object; no separate preposition in English"
+      },
+      "transliteration": "Epi|tōn|potamōn|Babylōnos|ekei|ekathisamen|kai|eklausamen|en|tōi|mnēsthēnai|hēmas|tēs|Siōn",
+      "morphology": [
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ποταμός",
+          "N.GEN.PL.M"
+        ],
+        [
+          "Βαβυλών",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἐκεῖ",
+          "ADV"
+        ],
+        [
+          "καθίζω",
+          "V.AOR.ACT.IND.1PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κλαίω",
+          "V-AAI-1P"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "μιμνῄσκομαι",
+          "V.AOR.PASS.INF"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.ACC.PL.1"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "Σιών",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "Hebrew Psalm 137 has no David attribution here. The pinned Greek places “For David” in an unnumbered heading before its Psalm 136:1."
+      ],
+      "source_ref": [
+        136,
+        1,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "upon|willows|in|midst of|her|we hung|lyres of|our",
+      "direct": "1:On|+:the~Supplied for English syntax|2:willows|3:in|5:its|4:midst|6:we hung|8:our|7:lyres|.",
+      "omit": {},
+      "transliteration": "ʿal|ʿărāḇîm|bə|ṯôḵā|h|tālînû|kinnōrôṯē|nū",
+      "notes": [
+        "Hebrew names an instrument of the lyre family; Swete uses the wider word “instruments.” Hebrew ʿaravim can denote willows or poplars; Greek has willows."
+      ]
+    },
+    "lxx": {
+      "literal": "upon|the|willows|in|midst|her|we hung|the|instruments|our",
+      "direct": "1:On|2:the|3:willows|4:in|6:its|5:midst|7:we hung|8,10:our|9:instruments|.",
+      "omit": {},
+      "transliteration": "epi|tais|iteais|en|mesōi|autēs|ekremasamen|ta|organa|hēmōn",
+      "morphology": [
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.F"
+        ],
+        [
+          "ἰτέα",
+          "N-DPF"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "μέσος",
+          "N.DAT.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "κρεμάννυμι",
+          "V-AAI-1P"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὄργανον",
+          "N.NOM.PL.N"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.GEN.PL.1"
+        ]
+      ],
+      "notes": [
+        "Hebrew names an instrument of the lyre family; Swete uses the wider word “instruments.” Hebrew ʿaravim can denote willows or poplars; Greek has willows."
+      ],
+      "source_ref": [
+        136,
+        2,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "for|there|they asked|us|captors of|our|words of|song|and|tormentors of|our|mirth|sing|to|us|from|a song of|Zion",
+      "direct": "1:For|2:there|6:our|5:captors|3:asked|4:us|+:for~Supplied for English syntax|7:the words|+:of~Supplied for English syntax|8:a song|,|9:and|11:our|10:tormentors|+:for~Supplied for English syntax|12:mirth|:|13:Sing|14:to|15:us|16:one of|17:the songs|+:of~Supplied for English syntax|18:Zion|.",
+      "omit": {},
+      "transliteration": "kî|šām|šəʾēlû|nū|šôḇê|nū|diḇrê|šîr|wə|ṯôlālē|nū|śimḥāh|šîrû|lā|nū|mi|šîr|ṣiyyôn",
+      "notes": [
+        "Hebrew separately names “our tormentors” and their demand for mirth. Swete speaks of those who led the exiles away and contains no separate word for mirth; the quoted demand follows immediately."
+      ]
+    },
+    "lxx": {
+      "literal": "for|there|they asked|us|the ones|having taken captive|us|words|of songs|and|the ones|having led away|us|sing a hymn|for us|from|the|songs|Zion",
+      "direct": "1:For|2:there|5,6:those who took|7:us|6:captive|3:asked|4:us|+:for~Supplied for English syntax|8:words|9:of songs|,|10:and|11,12:those who led|13:us|12:away|:|14:Sing a hymn|15:for us|16:from|17:the|18:songs|+:of~Supplied for English syntax|19:Zion|.",
+      "omit": {},
+      "transliteration": "hoti|ekei|ērōtēsan|hēmas|hoi|aichmalōteusantes|hēmas|logous|ōidōn|kai|oi|apagagontes|hēmas|Hymnēsate|hēmin|ek|tōn|ōidōn|Siōn",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἐκεῖ",
+          "ADV"
+        ],
+        [
+          "ἐρωτάω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.ACC.PL.1"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "αἰχμαλωτεύω",
+          "V-AAP-NPM"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.ACC.PL.1"
+        ],
+        [
+          "λόγος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "ᾠδή",
+          "N.GEN.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "T-NPM"
+        ],
+        [
+          "ἀπάγω",
+          "V-2AAP-NPM"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.ACC.PL.1"
+        ],
+        [
+          "ὑμνέω",
+          "V.AOR.ACT.IMP.2PL"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.DAT.PL"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ᾠδή",
+          "N.GEN.PL.F"
+        ],
+        [
+          "Σιών",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "Hebrew separately names “our tormentors” and their demand for mirth. Swete speaks of those who led the exiles away and contains no separate word for mirth; the quoted demand follows immediately."
+      ],
+      "source_ref": [
+        136,
+        3,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "how|shall we sing|[direct object]|song of|Yahweh|upon|soil of|foreignness",
+      "direct": "1:How|2:shall we sing|4:the song|+:of~Supplied for English syntax|5:Yahweh|6:upon|8:foreign|7:soil|?",
+      "omit": {
+        "3": "Hebrew direct-object marker has no separate English word"
+      },
+      "transliteration": "ʾêḵ|nāšîr|ʾeṯ|šîr|YHWH|ʿal|ʾaḏmaṯ|nēḵār"
+    },
+    "lxx": {
+      "literal": "how|shall we sing|the|song|of the Lord|upon|land|foreign",
+      "direct": "1:How|2:shall we sing|3:the|4:song|5:of the Lord|6:on|8:foreign|7:soil|?",
+      "omit": {},
+      "transliteration": "pōs|aisōmen|tēn|ōidēn|Kyriou|epi|gēs|allotrias",
+      "morphology": [
+        [
+          "πῶς",
+          "ADV"
+        ],
+        [
+          "ᾄδω",
+          "V.AOR.ACT.SUBJ.1PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ᾠδή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἀλλότριος",
+          "ADJ.ACC.PL.F"
+        ]
+      ],
+      "source_ref": [
+        136,
+        4,
+        null
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "if|I forget|you|Jerusalem|may it forget|right hand of|my",
+      "direct": "1:If|2:I forget|3:you|,|4:Jerusalem|,|5:may|7:my|6:right hand|5:forget|.",
+      "omit": {},
+      "transliteration": "ʾim|ʾeškaḥē|ḵ|yərûšālayim|tiškaḥ|yəmînî|y",
+      "notes": [
+        "Hebrew asks that the speaker’s right hand forget, without stating what it forgets. The Greek has a passive optative, “may my right hand be forgotten.” Swete’s first verb is spelled ἐπλάθωμαί in the pinned text and is understood in context as “I forget.”"
+      ]
+    },
+    "lxx": {
+      "literal": "if|I forget|you|Jerusalem|may it be forgotten|the|right hand|my",
+      "direct": "1:If|2:I forget|3:you|,|4:Jerusalem|,|5:may|6,8:my|7:right hand|5:be forgotten|.",
+      "omit": {},
+      "transliteration": "ean|eplathōmai|sou|Ierousalēm|epilēstheiē|hē|dexia|mou",
+      "morphology": [
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "ἐπιλανθάνομαι",
+          "V-2AMS-1S"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "Ἰερουσαλήμ",
+          "PROPN"
+        ],
+        [
+          "ἐπιλανθάνομαι",
+          "V-APO-3S"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "δεξιός",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ]
+      ],
+      "notes": [
+        "Hebrew asks that the speaker’s right hand forget, without stating what it forgets. The Greek has a passive optative, “may my right hand be forgotten.” Swete’s first verb is spelled ἐπλάθωμαί in the pinned text and is understood in context as “I forget.”"
+      ],
+      "source_ref": [
+        136,
+        5,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "may it cling|tongue of|my|to|palate of|my|if|not|I remember|you|if|not|I raise|[direct object]|Jerusalem|above|head of|joy of|my",
+      "direct": "1:May|3:my|2:tongue|1:cling|4:to|6:my|5:palate|7:if|9:I do|8:not|9:remember|10:you|,|11:if|13:I do|12:not|13:raise|15:Jerusalem|16:above|19:my|17:greatest|18:joy|.",
+      "omit": {
+        "14": "Hebrew direct-object marker has no separate English word"
+      },
+      "transliteration": "tiḏbaq|ləšôni|y|lə|ḥikkî|y|ʾim|lōʾ|ʾezkərē|ḵî|ʾim|lōʾ|ʾaʿăleh|ʾeṯ|yərûšālayim|ʿal|rōš|śimḥāṯî|y",
+      "notes": [
+        "Hebrew names the roof of the mouth; Greek names the throat. Both single out Jerusalem as the chief joy."
+      ]
+    },
+    "lxx": {
+      "literal": "may it cling|the|tongue|my|to the|throat|my|if|not|you|I remember|if|not|I set first|the|Jerusalem|in|beginning|of the|joy|my",
+      "direct": "1:May|2,4:my|3:tongue|1:cling|5:to|7:my|6:throat|8:if|11:I do|9:not|11:remember|10:you|,|12:if|14:I do|13:not|14:set|15,16:Jerusalem|17:at|18:the head|19:of|21:my|20:joy|.",
+      "omit": {},
+      "transliteration": "kollētheiē|hē|glōssa|mou|tōi|laryngi|mou|ean|mē|sou|mnēsthō|ean|mē|proanataxōmai|tēn|Ierousalēm|en|archēi|tēs|euphrosynēs|mou",
+      "morphology": [
+        [
+          "κολλάω",
+          "V-APO-3S"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "γλῶσσα",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "λάρυγξ",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "μιμνῄσκομαι",
+          "V.AOR.PASS.SUBJ.1SG"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "προανατάσσω",
+          "V-AMS-1S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Ἰερουσαλήμ",
+          "PROPN"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ἀρχή",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "εὐφροσύνη",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ]
+      ],
+      "notes": [
+        "Hebrew names the roof of the mouth; Greek names the throat. Both single out Jerusalem as the chief joy."
+      ],
+      "source_ref": [
+        136,
+        6,
+        null
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "remember|Yahweh|against|sons of|Edom|[direct object]|day of|Jerusalem|the ones|saying|lay bare|lay bare|to|the|foundation|in|her",
+      "direct": "1:Remember|,|2:Yahweh|,|7:the day|+:of~Supplied for English syntax|8:Jerusalem|,|3:to the charge of|4:the sons|+:of~Supplied for English syntax|5:Edom|;|9,10:they said|:|11:Lay it bare|!|12:Lay it bare|13:down to|14:the|15:foundation|16,17:within it|!",
+      "omit": {
+        "6": "Hebrew direct-object marker has no separate English word"
+      },
+      "transliteration": "zəḵōr|YHWH|li|ḇənê|ʾĕḏôm|ʾēṯ|yôm|yərûšālayim|hā|ʾōmərîm|ʿārû|ʿārû|ʿaḏ|ha|yəsôḏ|bā|h",
+      "notes": [
+        "Both witnesses repeat the command about Jerusalem. Hebrew calls for laying it bare; Swete uses “empty out.” The repeated imperatives keep separate links."
+      ]
+    },
+    "lxx": {
+      "literal": "remember|Lord|of the|sons|of Edom|the|day|Jerusalem|the ones|saying|empty out|empty out|until|the|foundation|in|her",
+      "direct": "1:Remember|,|2:Lord|,|3:the|4:sons|5:of Edom|+:on~Supplied for English syntax|6:the|7:day|+:of~Supplied for English syntax|8:Jerusalem|;|9,10:they said|:|11:Empty it out|!|12:Empty it out|13:down to|14:the|15:foundation|16:in|17:it|!",
+      "omit": {},
+      "transliteration": "mnēsthēti|Kyrie|tōn|hyiōn|Edōm|tēn|hēmeran|Ierousalēm|tōn|legontōn|Ekkenoute|ekkenoute|heōs|ho|themelios|en|autēi",
+      "morphology": [
+        [
+          "μιμνῄσκω",
+          "V.AOR.PASS.IMP.2SG"
+        ],
+        [
+          "κύριος",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἐδώμ",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.ACC.SG.F"
+        ],
+        [
+          "Ἰερουσαλήμ",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.GEN.PL.M"
+        ],
+        [
+          "ἐκκενόω",
+          "V-PAM-2P"
+        ],
+        [
+          "ἐκκενόω",
+          "V-PAM-2P"
+        ],
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεμέλιος",
+          "N-NSM"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.F"
+        ]
+      ],
+      "notes": [
+        "Both witnesses repeat the command about Jerusalem. Hebrew calls for laying it bare; Swete uses “empty out.” The repeated imperatives keep separate links."
+      ],
+      "source_ref": [
+        136,
+        7,
+        null
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "daughter of|Babylon|the|devastated|happy|who|will repay|to|you|[direct object]|dealing of|your|which|you dealt|to|us",
+      "direct": "4:Devastated|1:daughter|+:of~Supplied for English syntax|2:Babylon|,|5:happy|+:is~Supplied for English syntax|6:the one who|7:will pay|8,9:you|7:back|+:for~Supplied for English syntax|3,12:the|11:treatment|13:that|14:you meted out|15:to|16:us|.",
+      "omit": {
+        "10": "Hebrew direct-object marker has no separate English word"
+      },
+      "transliteration": "baṯ|bāḇel|ha|ššəḏûḏāh|ʾašrê|še|yəšallem|lā|ḵ|ʾeṯ|gəmûlē|ḵ|še|gāmalt|lā|nū",
+      "notes": [
+        "The Hebrew uses a passive form of “devastate” of Babylon’s daughter; Swete says “wretched.” The speaker uses the language of reciprocal payment for what Babylon did to the exiles."
+      ]
+    },
+    "lxx": {
+      "literal": "daughter|of Babylon|the|wretched|happy|who|will repay|to you|the|recompense|your|you repaid|to us",
+      "direct": "4:Wretched|1,3:daughter|2:of Babylon|,|5:happy|+:is~Supplied for English syntax|6:the one who|7:will pay|8:you|7:back|+:for~Supplied for English syntax|9,11:the|10:treatment|+:that~Supplied for English syntax|12:you meted out|13:to us|.",
+      "omit": {},
+      "transliteration": "thygatēr|Babylōnos|hē|talaipōros|makarios|hos|antapodōsei|soi|to|antapodoma|sou|antapedōkas|hēmin",
+      "morphology": [
+        [
+          "θυγάτηρ",
+          "N.NOM.SG.F"
+        ],
+        [
+          "Βαβυλών",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ταλαίπωρος",
+          "A-NSF"
+        ],
+        [
+          "μακάριος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.NOM.SG.M"
+        ],
+        [
+          "ἀνταποδίδωμι",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἀνταπόδομα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἀνταποδίδωμι",
+          "V.AOR.ACT.IND.2SG"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.DAT.PL"
+        ]
+      ],
+      "notes": [
+        "The Hebrew uses a passive form of “devastate” of Babylon’s daughter; Swete says “wretched.” The speaker uses the language of reciprocal payment for what Babylon did to the exiles."
+      ],
+      "source_ref": [
+        136,
+        8,
+        null
+      ]
+    }
+  },
+  "9": {
+    "mt": {
+      "literal": "happy|who|will seize|and|will dash|[direct object]|little children of|your|against|the|rock",
+      "direct": "1:Happy|+:is~Supplied for English syntax|2:the one who|3:will seize|4:and|5:dash|8:your|7:little children|9:against|10:the|11:rock|.",
+      "omit": {
+        "6": "Hebrew direct-object marker has no separate English word"
+      },
+      "transliteration": "ʾašrê|še|yyōʾḥēz|wə|nippēṣ|ʾeṯ|ʿōlālayi|ḵ|ʾel|ha|ssālaʿ"
+    },
+    "lxx": {
+      "literal": "happy|who|will seize|and|will dash to the ground|the|infants|your|against|the|rock",
+      "direct": "1:Happy|+:is~Supplied for English syntax|2:the one who|3:will seize|4:and|5:dash|6,8:your|7:infants|9:against|10:the|11:rock|.",
+      "omit": {},
+      "transliteration": "makarios|hos|kratēsei|kai|edaphiei|ta|nēpia|sou|pros|tēn|petran",
+      "morphology": [
+        [
+          "μακάριος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.NOM.SG.M"
+        ],
+        [
+          "κρατέω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐδαφίζω",
+          "V-FAI-3S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "νήπιος",
+          "A.ACC.PL.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "πέτρα",
+          "N.ACC.SG.F"
+        ]
+      ],
+      "source_ref": [
+        136,
+        9,
+        null
+      ]
+    }
+  }
+}

@@ -1,0 +1,3028 @@
+{
+  "1": {
+    "mt": {
+      "literal": "and|spoke|Yahweh|to|Moses|to|say",
+      "direct": "1:And|3:Yahweh|2:spoke|4:to|5:Moses|,|6,7:saying|:",
+      "omit": {},
+      "transliteration": "wa|yəḏabbēr|YHWH|ʾel|mōšeh|lē|ʾmōr"
+    },
+    "lxx": {
+      "literal": "and|said|the Lord|to|Moses",
+      "direct": "1:And|3:the Lord|2:said|4:to|5:Moses|:",
+      "omit": {},
+      "transliteration": "Kai|eipen|kyrios|pros|Mōysēn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "Μωυσῆν",
+          "PROPN"
+        ]
+      ],
+      "source_ref": [
+        16,
+        36,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "say|to|Eleazar|son of|Aaron|the|priest|and|let him lift|~Direct-object marker|the|firepans|from|midst of|the|burning|and|~Direct-object marker|the|fire|scatter|away|because|they are holy",
+      "direct": "1:Say|2:to|3:Eleazar|,|+:the~Supplied for English syntax|4:son of|5:Aaron|6:the|7:priest|,|8:and|9:let him lift|11:the|12:firepans|13:from|+:the~Supplied for English syntax|14:midst of|15:the|16:burning|,|17:and|21:scatter|19:the|20:fire|22:away|,|23:because|24:they are holy|.",
+      "omit": {
+        "10": "Direct-object marker",
+        "18": "Direct-object marker"
+      },
+      "transliteration": "ʾĕmōr|ʾel|ʾelʿāzār|ben|ʾahărōn|ha|kōhēn|wə|yārēm|ʾeṯ|ha|maḥtōṯ|mi|bên|ha|śśərēp̄āh|wə|ʾeṯ|hā|ʾēš|zərēh|hālʾāh|kî|qādēšû"
+    },
+    "lxx": {
+      "literal": "and|to|Eleazar|the|son of|Aaron|the|priest|take up|the|firepans|the|bronze|from|midst of|the|ones burned up|and|the|fire|the|foreign|this|scatter|there|because|they consecrated|the|firepans|of the|sinners|these|with|the|lives|their",
+      "direct": "1:And|2:to|3:Eleazar|,|4:the|5:son of|6:Aaron|7:the|8:priest|:|9:Take up|10:the|13:bronze|11:firepans|14:from|+:the~Supplied for English syntax|15:midst of|16:the|17:ones burned up|,|18:and|24:scatter|23:this|22:foreign|20:fire|25:there|,|26:because|27:they consecrated|28:the|29:firepans|30:of|32:these|31:sinners|33:at the cost of|36:their|35:lives|.",
+      "omit": {
+        "12": "Adjective article absorbed by the English preceding article",
+        "19": "Articles absorbed by this",
+        "21": "Articles absorbed by this",
+        "34": "Article absorbed by the possessive"
+      },
+      "transliteration": "kai|pros|Eleazar|ton|hyion|Aarōn|ton|hierea|Anelesthe|ta|pyreia|ta|chalka|ek|mesou|tōn|katakekaumenōn|kai|to|pyr|to|allotrion|touto|speiron|ekei|hoti|hēgiasan|ta|pyreia|tōn|hamartōlōn|toutōn|en|tais|psychais|autōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "Ἐλεαζὰρ",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "υἱός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "Ἀαρὼν",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἀναιρέω",
+          "V.AOR.MID.IMP.2PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "πυρεῖον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "χαλκοῦς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "μέσος",
+          "N.GEN.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "κατακαίω",
+          "V.PERF.PASS.PTCP.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πῦρ",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἀλλότριος",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.N"
+        ],
+        [
+          "σπείρω",
+          "V.PRES.ACT.PTCP.ACC.SG.N"
+        ],
+        [
+          "ἐκεῖ",
+          "ADV"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἁγιάζω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "πυρεῖον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἁμαρτωλός",
+          "ADJ.GEN.PL.M"
+        ],
+        [
+          "οὗτος",
+          "DEM.GEN.PL.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.F"
+        ],
+        [
+          "ψυχή",
+          "N.DAT.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "notes": [
+        "Swete calls the fire foreign and moves the description of the sinners’ firepans into this verse."
+      ],
+      "source_ref": [
+        16,
+        37,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "~Direct-object marker|firepans of|the|sinners|the|these|with|lives|their|and|they shall make|~Direct-object marker|them|hammered|plates|a covering|for the|altar|because|they presented|them|to|face of|Yahweh|and|they became holy|and|they shall be|as|a sign|for|sons of|Israel",
+      "direct": "2:As for the firepans of|6:these|4:sinners|7:at the cost of|9:their|8:lives|,|10:then|11:they shall make|13:them|14:hammered|15:plates|+:as~Supplied for English syntax|16:a covering|17:for the|18:altar|,|19:because|20:they presented|21:them|22,23:before|24:Yahweh|25:and|26:they became holy|.|27:And|28:they shall be|29:as|30:a sign|31:for|+:the~Supplied for English syntax|32:sons of|33:Israel|.",
+      "omit": {
+        "3": "Articles absorbed by these",
+        "5": "Articles absorbed by these",
+        "1": "Direct-object marker",
+        "12": "Direct-object marker"
+      },
+      "transliteration": "ʾēṯ|maḥtôt|ha|ḥaṭṭāʾîm|hā|ʾēlle|bə|napšōtā|m|wə|ʿāśû|ʾōṯā|m|riqquʿê|paḥîm|ṣippûy|la|mmizbēaḥ|kî|hiqrîvu|m|li|p̄ənê|YHWH|wa|yyiqdāšû|wə|yihyû|lə|ʾôṯ|li|ḇənê|yiśrāʾēl"
+    },
+    "lxx": {
+      "literal": "and|make|them|plates|hammered|a covering|for the|altar|because|they were presented|before|the Lord|and|were consecrated|and|became|as|a sign|for the|sons of|Israel",
+      "direct": "1:And|2:make|3:them|5:hammered|4:plates|+:as~Supplied for English syntax|6:a covering|7:for the|8:altar|,|9:because|10:they were presented|11:before|12:the Lord|13:and|14:were consecrated|.|15:And|16:they became|17:as|18:a sign|19:for the|20:sons of|21:Israel|.",
+      "omit": {},
+      "transliteration": "kai|poiēson|auta|lepidas|elatas|perithema|tōi|thysiastēriōi|hoti|prosēnechthēsan|enanti|kyriou|kai|hēgiasthēsan|kai|egenonto|eis|sēmeion|tois|hyiois|Israēl",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.N"
+        ],
+        [
+          "λεπίς",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ἐλατός",
+          "ADJ.ACC.PL.F"
+        ],
+        [
+          "περίθεμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "θυσιαστήριον",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "προσφέρω",
+          "V.AOR.PASS.IND.3PL"
+        ],
+        [
+          "ἔναντι",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἁγιάζω",
+          "V.AOR.PASS.IND.3PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3PL"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "σημεῖον",
+          "N.NOM.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "υἱός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ]
+      ],
+      "source_ref": [
+        16,
+        38,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "and|took|Eleazar|the|priest|~Direct-object marker|the firepans of|the|bronze|which|presented|the|ones burned up|and|they hammered|them|a covering|for the|altar",
+      "direct": "1:And|3:Eleazar|4:the|5:priest|2:took|8:the|9:bronze|7:firepans|10:which|12:the|13:ones burned up|11:presented|14:and|15:they hammered|16:them|+:as~Supplied for English syntax|17:a covering|18:for the|19:altar|.",
+      "omit": {
+        "6": "Direct-object marker"
+      },
+      "transliteration": "wa|yyiqqaḥ|ʾelʿāzār|ha|kōhēn|ʾēṯ|maḥtôt|ha|nnəḥōšeṯ|ʾăšer|hiqrîḇû|ha|śśərupîm|wa|yəraqqəʿû|m|ṣippûy|la|mmizbēaḥ"
+    },
+    "lxx": {
+      "literal": "and|took|Eleazar|son of|Aaron|of the|priest|the|firepans|the|bronze|which they presented|the|ones burned up|and|put on|them|a covering|for the|altar",
+      "direct": "1:And|3:Eleazar|,|+:the~Supplied for English syntax|4:son of|5:Aaron|6:the|7:priest|,|2:took|8:the|11:bronze|9:firepans|12:which|13:the|14:ones burned up|12:presented|15:and|16:applied|17:them|+:as~Supplied for English syntax|18:a covering|19:for the|20:altar|.",
+      "omit": {
+        "10": "Adjective article absorbed by the English preceding article"
+      },
+      "transliteration": "kai|elaben|Eleazar|hyios|Aarōn|tou|hiereōs|ta|pyreia|ta|chalka|hosaprosēnenkan|hoi|katakekaumenoi|kai|prosethēkan|auta|perithema|tōi|thysiastēriōi",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαμβάνω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ἐλεαζὰρ",
+          "PROPN"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἀαρὼν",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "πυρεῖον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "χαλκοῦς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ὅσος+προσφέρω",
+          "FRAG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "κατακαίω",
+          "V.PERF.PASS.PTCP.NOM.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "προστίθημι",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.N"
+        ],
+        [
+          "περίθεμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "θυσιαστήριον",
+          "N.DAT.SG.N"
+        ]
+      ],
+      "notes": [
+        "The relative and the presentation verb are fused in the pinned Greek."
+      ],
+      "source_ref": [
+        16,
+        39,
+        null
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "a reminder|for|sons of|Israel|in order|that|not|may draw near|a man|an outsider|who|not|from|offspring of|Aaron|he|to|burn as an offering|incense|to|face of|Yahweh|and|not|he shall become|like|Korah|and|like|congregation|his|as|which|spoke|Yahweh|by|hand of|Moses|to|him",
+      "direct": "1:A reminder|2:for|+:the~Supplied for English syntax|3:sons of|4:Israel|,|5,6:so that|7:no|9,10:outsider|8:may draw near|,|11:who|12,13:is not from|14:offspring of|15:Aaron|,|17:to|18:burn|19:incense|20,21:before|22:Yahweh|,|23:and so|25:he may|24:not|25:become|26:like|27:Korah|28:and|29:like|31:his|30:congregation|,|32,33:as|35:Yahweh|34:spoke|36,37:through|38:Moses|39:to|40:him|.",
+      "omit": {
+        "16": "Resumptive subject absorbed by the English who"
+      },
+      "transliteration": "zikkārôn|li|ḇənê|yiśrāʾēl|ləmaʿan|ʾăšer|lōʾ|yiqraḇ|ʾîš|zār|ʾăšer|lōʾ|mi|zzeraʿ|ʾahărōn|hûʾ|lə|haqṭîr|qəṭōreṯ|li|p̄ənê|YHWH|wə|lōʾ|yihye|ḵə|qōraḥ|wə|ḵa|ʿădāt|ô|ka|ʾăšer|dibbēr|YHWH|bə|yaḏ|mōšeh|l|ô"
+    },
+    "lxx": {
+      "literal": "burned up|for the|sons of|Israel|so that|~Conditional particle|not|may draw near|no one|foreign|who|not|is|from|the|offspring|of Aaron|to put on|incense|before|the Lord|and|not|shall become|like|Kore|and|the|gathering|his|as|spoke|the Lord|by|hand of|Moses|to him",
+      "direct": "2:For the|3:sons of|4:Israel|,|5:so that|7,9:no|10:outsider|8:may draw near|11:who|13:is|12:not|14:from|15:the|16:offspring|17:of Aaron|18:to put on|19:incense|20:before|21:the Lord|,|22:and so|24:he may|23:not|24:become|25:like|26:Kore|27:and|30:his|29:gathering|,|31:as|33:the Lord|32:spoke|34,35:through|36:Moses|37:to him|.",
+      "omit": {
+        "1": "Stranded reprise of the preceding verse’s burned men",
+        "28": "Article absorbed by the possessive",
+        "6": "Conditional particle"
+      },
+      "transliteration": "katakekaumenoi|tois|hyiois|Israēl|hopōs|an|mē|proselthēi|mētheis|allogenēs|hos|ouk|estin|ek|tou|spermatos|Aarōn|epitheinai|thymiama|enanti|kyriou|kai|ouk|estai|hōsper|kore|kai|hē|episystasis|autou|katha|elalēsen|kyrios|en|cheiri|Mōysē|autōi",
+      "morphology": [
+        [
+          "κατακαίω",
+          "V.PERF.PASS.PTCP.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "υἱός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ὅπως",
+          "CONJ"
+        ],
+        [
+          "ἄν",
+          "PARTICLE"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "προσέρχομαι",
+          "V.AOR.ACT.SUBJ.3SG"
+        ],
+        [
+          "μηδείς",
+          "PRON.NOM.SG.M"
+        ],
+        [
+          "ἀλλογενής",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.NOM.SG.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.N"
+        ],
+        [
+          "σπέρμα",
+          "N.GEN.SG.N"
+        ],
+        [
+          "Ἀαρὼν",
+          "PROPN"
+        ],
+        [
+          "ἐπιτίθημι",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "θυμίαμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἔναντι",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὥσπερ",
+          "CONJ"
+        ],
+        [
+          "κόρε",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ἐπισύστασις",
+          "N.NOM.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καθά",
+          "CONJ"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "χείρ",
+          "N.DAT.SG.F"
+        ],
+        [
+          "Μωυσῆ",
+          "PROPN"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ]
+      ],
+      "notes": [
+        "The Greek opens with a stranded “burned up,” not an explicit reminder noun."
+      ],
+      "source_ref": [
+        16,
+        40,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "and|grumbled|all|congregation of|sons of|Israel|from|the next day|against|Moses|and|against|Aaron|to|say|you|have killed|~Direct-object marker|people of|Yahweh",
+      "direct": "1:And|3:all|+:the~Supplied for English syntax|4:congregation of|+:the~Supplied for English syntax|5:sons of|6:Israel|2:grumbled|7:on|8:the next day|9:against|10:Moses|11:and|12:against|13:Aaron|,|14,15:saying|,|“|16:You|17:have killed|+:the~Supplied for English syntax|19:people of|20:Yahweh|!”",
+      "omit": {
+        "18": "Direct-object marker"
+      },
+      "transliteration": "wa|yillōnû|kol|ʿăḏaṯ|bənê|yiśrāʾēl|mi|moḥŏrāṯ|ʿal|mōšeh|wə|ʿal|ʾahărōn|lē|ʾmōr|ʾattem|hămittem|ʾeṯ|ʿam|YHWH"
+    },
+    "lxx": {
+      "literal": "and|grumbled|the|sons of|Israel|the|next day|against|Moses|and|Aaron|saying|you|killed|+|+|the|people|of the Lord",
+      "direct": "1:And|3:the|4:sons of|5:Israel|2:grumbled|6:on the|7:next day|8:against|9:Moses|10:and|11:Aaron|,|12:saying|,|“|13:You|14,15,16:killed|17:the|18:people|19:of the Lord|!”",
+      "omit": {},
+      "transliteration": "kai|egongysan|hoi|hyioi|Israēl|tēi|aurion|epi|Mōysēn|kai|Aarōn|legontes|‘Ymeis|ape|ktank|ate|ton|laon|kyriou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γογγύζω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "αὔριον",
+          "ADV"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Μωυσῆν",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἀαρὼν",
+          "PROPN"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NPM"
+        ],
+        [
+          "σύ",
+          "PRON.NOM.PL.M"
+        ],
+        [
+          "ἀποκτείνω",
+          "FRAG"
+        ],
+        [
+          "ἀποκτείνω",
+          "FRAG"
+        ],
+        [
+          "ἀποκτείνω",
+          "FRAG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "λαός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        16,
+        41,
+        null
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "and|it happened|when|gathered|the|congregation|against|Moses|and|against|Aaron|and|they turned|toward|tent of|meeting|and|look|covered|it|the|cloud|and|appeared|glory of|Yahweh",
+      "direct": "1:And|2:it happened|3:when|5:the|6:congregation|4:gathered|7:against|8:Moses|9:and|10:against|11:Aaron|,|12:that|13:they turned|14:toward|+:the~Supplied for English syntax|15:tent of|16:meeting|,|17:and|18:look|,|21:the|22:cloud|19:covered|20:it|,|23:and|+:the~Supplied for English syntax|25:glory of|26:Yahweh|24:appeared|.",
+      "omit": {},
+      "transliteration": "wa|yəhî|bə|hiqqāhēl|hā|ʿēḏāh|ʿal|mōšeh|wə|ʿal|ʾahărōn|wa|yyip̄nû|ʾel|ʾōhel|môʿēḏ|wə|hinnēh|kissāh|û|he|ʿānān|wa|yyērāʾ|kəḇôḏ|YHWH"
+    },
+    "lxx": {
+      "literal": "and|it happened|at|~Infinitive article absorbed by the temporal clause|gathering together|the|congregation|against|Moses|and|Aaron|and|they rushed|toward|the|tent|of the|testimony|and|this|covered|it|the|cloud|and|appeared|the|glory|of the Lord",
+      "direct": "1:And|2:it happened|3:when|6:the|7:congregation|5:gathered|8:against|9:Moses|10:and|11:Aaron|,|12:that|13:they rushed|14:toward|15:the|16:tent|17:of|18:testimony|,|19:and|23:the|24:cloud|21:covered|22:it|25:and|27:the|28:glory|29:of the Lord|26:appeared|.",
+      "omit": {
+        "20": "Resumptive demonstrative absorbed by the following pronoun",
+        "4": "Infinitive article absorbed by the temporal clause"
+      },
+      "transliteration": "kai|egeneto|en|tōi|episystrephesthai|tēn|synagōgēn|epi|Mōysēn|kai|Aarōn|kai|hōrmēsan|epi|tēn|skēnēn|tou|martyriou|kai|tēnde|ekalypsen|autēn|hē|nephelē|kai|ōphthē|hē|doxa|kyriou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ἐπισυστρέφομαι",
+          "V.PRES.MID.INF"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "συναγωγή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Μωυσῆν",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἀαρὼν",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁρμάω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "σκηνή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.N"
+        ],
+        [
+          "μαρτύριον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὅδε",
+          "DEM.ACC.SG.F"
+        ],
+        [
+          "καλύπτω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "νεφέλη",
+          "N.NOM.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁράω",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "δόξα",
+          "N.NOM.SG.F"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        16,
+        42,
+        null
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "and|came|Moses|and|Aaron|to|face of|tent of|meeting",
+      "direct": "1:And|3:Moses|4:and|5:Aaron|2:came|6,7:before|+:the~Supplied for English syntax|8:tent of|9:meeting|.",
+      "omit": {},
+      "transliteration": "wa|yyāḇōʾ|mōšeh|wə|ʾahărōn|ʾel|pənê|ʾōhel|môʿēḏ"
+    },
+    "lxx": {
+      "literal": "and|went in|Moses|and|Aaron|before|face of|the|tent|of the|testimony",
+      "direct": "1:And|3:Moses|4:and|5:Aaron|2:entered|6,7:in front of|8:the|9:tent|10:of|11:testimony|.",
+      "omit": {},
+      "transliteration": "kai|eisēlthen|Mōysēs|kai|Aarōn|kata|prosōpon|tēs|skēnēs|tou|martyriou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰσέρχομαι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Μωυσῆς",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἀαρὼν",
+          "PROPN"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "σκηνή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.N"
+        ],
+        [
+          "μαρτύριον",
+          "N.GEN.SG.N"
+        ]
+      ],
+      "source_ref": [
+        16,
+        43,
+        null
+      ]
+    }
+  },
+  "9": {
+    "mt": {
+      "literal": "and|spoke|Yahweh|to|Moses|to|say",
+      "direct": "1:And|3:Yahweh|2:spoke|4:to|5:Moses|,|6,7:saying|:",
+      "omit": {},
+      "transliteration": "wa|yəḏabbēr|YHWH|ʾel|mōšeh|lē|ʾmōr"
+    },
+    "lxx": {
+      "literal": "and|spoke|the Lord|to|Moses|and|Aaron|saying",
+      "direct": "1:And|3:the Lord|2:spoke|4:to|5:Moses|6:and|7:Aaron|,|8:saying|:",
+      "omit": {},
+      "transliteration": "kai|elalēsen|Kyrios|pros|Mōysēn|kai|Aarōn|legōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "Μωυσῆν",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἀαρὼν",
+          "PROPN"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ]
+      ],
+      "notes": [
+        "Swete includes Aaron explicitly as an addressee."
+      ],
+      "source_ref": [
+        16,
+        44,
+        null
+      ]
+    }
+  },
+  "10": {
+    "mt": {
+      "literal": "lift yourselves away|from|midst of|the|congregation|the|this|and|I will consume|~Direct-object marker|them|like|a moment|and|they fell|upon|faces|their",
+      "direct": "1:Move away|2,3:from among|7:this|5:congregation|8:and|9:I will consume|11:them|12,13:in a moment|.|14:And|15:they fell|16:upon|18:their|17:faces|.",
+      "omit": {
+        "4": "Articles absorbed by this",
+        "6": "Articles absorbed by this",
+        "10": "Direct-object marker"
+      },
+      "transliteration": "hērōmmû|mi|tôḵ|hā|ʿēḏāh|ha|zzōʾṯ|wa|ʾăḵalleh|ʾōṯā|m|kə|rāgaʿ|wa|yyippəlû|ʿal|pənê|hem"
+    },
+    "lxx": {
+      "literal": "give way|from|midst of|the|congregation|this|and|I will utterly consume|them|at|once|and|they fell|upon|face|their",
+      "direct": "1:Withdraw|2,3:from among|6:this|5:congregation|7:and|8:I will utterly consume|9:them|10:at|11:once|.|12:And|13:they fell|14:upon|16:their|15:faces|.",
+      "omit": {
+        "4": "Article absorbed by this"
+      },
+      "transliteration": "Ekchōrēsate|ek|mesou|tēs|synagōgēs|tautēs|kai|exanalōsō|autous|eis|hapax|kai|epesan|epi|prosōpon|autōn",
+      "morphology": [
+        [
+          "ἐκχωρέω",
+          "V.AOR.ACT.IMP.2PL"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "μέσος",
+          "N.GEN.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "συναγωγή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "οὗτος",
+          "DEM.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐξαναλίσκω",
+          "V.AOR.ACT.SUBJ.1SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἅπαξ",
+          "ADV"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πίπτω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "source_ref": [
+        16,
+        45,
+        null
+      ]
+    }
+  },
+  "11": {
+    "mt": {
+      "literal": "and|said|Moses|to|Aaron|take|~Direct-object marker|the|firepan|and|put|upon|it|fire|from|over|the|altar|and|put|incense|and|carry|quickly|to|the|congregation|and|make atonement|for|them|because|has gone out|the|wrath|from|to|face of|Yahweh|has begun|the|plague",
+      "direct": "1:And|3:Moses|2:said|4:to|5:Aaron|,|“|6:Take|8:the|9:firepan|10:and|11:put|14:fire|12:upon|13:it|15,16:from|17:the|18:altar|19:and|20:put|21:incense|+:on it~Supplied for English syntax|.|22:And|23:carry|+:it~Supplied for English syntax|24:quickly|25:to|26:the|27:congregation|28:and|29:make atonement|30:for|31:them|,|32:because|34:the|35:wrath|33:has gone out|36,37,38:from before|39:Yahweh|;|41:the|42:plague|40:has begun|.”",
+      "omit": {
+        "7": "Direct-object marker"
+      },
+      "transliteration": "wa|yyōʾmer|mōšeh|ʾel|ʾahărōn|qaḥ|ʾeṯ|ha|maḥtāh|wə|ṯen|ʿālê|hā|ʾēš|mē|ʿal|ha|mmizbēaḥ|wə|śîm|qəṭōreṯ|wə|hōlēḵ|məhērāh|ʾel|hā|ʿēḏāh|wə|kappēr|ʿălê|hem|kî|yāṣāʾ|ha|qqeṣep|mi|llî|p̄ənê|YHWH|hēḥēl|ha|nnāgep"
+    },
+    "lxx": {
+      "literal": "and|said|Moses|to|Aaron|take|the|firepan|and|put|upon|it|fire|from|the|altar|and|put|upon|it|incense|and|carry away|the|speed|into|the|camp|and|will make atonement|for|them|has gone out|for|wrath|from|face of|the Lord|it has begun|to shatter|the|people",
+      "direct": "1:And|3:Moses|2:said|4:to|5:Aaron|,|“|6:Take|7:the|8:firepan|9:and|10:put|13:fire|11:upon|12:it|14:from|15:the|16:altar|17:and|18:put|21:incense|19:upon|20:it|.|22:And|23:carry|+:it~Supplied for English syntax|23:away|24,25:quickly|26:into|27:the|28:camp|29:and|30:it will make atonement|31:for|32:them|,|34:for|35:wrath|33:has gone out|36,37:from before|38:the Lord|;|39:it has begun|40:to shatter|41:the|42:people|.”",
+      "omit": {},
+      "transliteration": "kai|eipen|Mōysēs|pros|Aarōn|Labe|to|pyreion|kai|epithes|ep|auto|pyr|apo|tou|thysiastēriou|kai|epibale|ep|auto|thymiama|kai|apenenke|to|tachos|eis|tēn|parembolēn|kai|exilasetai|peri|autōn|exēlthen|gar|orgē|apo|prosōpou|kyriou|ērktai|thrauein|ton|laon",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Μωυσῆς",
+          "PROPN"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "Ἀαρὼν",
+          "PROPN"
+        ],
+        [
+          "λαμβάνω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πυρεῖον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιτίθημι",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.N"
+        ],
+        [
+          "πῦρ",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.N"
+        ],
+        [
+          "θυσιαστήριον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιβάλλω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.N"
+        ],
+        [
+          "θυμίαμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀποφέρω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "τάχος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "παρεμβολή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐξιλάσκομαι",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἐξέρχομαι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "γάρ",
+          "CONJ"
+        ],
+        [
+          "ὀργή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἄρχω",
+          "V.PERF.MID.IND.3SG"
+        ],
+        [
+          "θραύω",
+          "V.PRES.ACT.INF"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "λαός",
+          "N.ACC.SG.M"
+        ]
+      ],
+      "notes": [
+        "The Greek describes shattering the people where the Hebrew names the plague."
+      ],
+      "source_ref": [
+        16,
+        46,
+        null
+      ]
+    }
+  },
+  "12": {
+    "mt": {
+      "literal": "and|took|Aaron|as|which|said|Moses|and|he ran|into|midst of|the|assembly|and|look|had begun|the|plague|among the|people|and|he put|~Direct-object marker|the|incense|and|he made atonement|for|the|people",
+      "direct": "1:And|3:Aaron|2:took|+:it~Supplied for English syntax|4,5:as|7:Moses|6:said|8:and|9:he ran|10:into|+:the~Supplied for English syntax|11:midst of|12:the|13:assembly|,|14:and|15:look|,|17:the|18:plague|16:had begun|19:among the|20:people|.|21:And|22:he put|24:the|25:incense|+:on it~Supplied for English syntax|26:and|27:he made atonement|28:for|29:the|30:people|.",
+      "omit": {
+        "23": "Direct-object marker"
+      },
+      "transliteration": "wa|yyiqqaḥ|ʾahărōn|ka|ʾăšer|dibbēr|mōšeh|wa|yyārāṣ|ʾel|tôk|ha|qāhāl|wə|hinnēh|hēḥēl|ha|nnegep|bā|ʿām|wa|yyittēn|ʾeṯ|ha|qqəṭōreṯ|wa|yəḵappēr|ʿal|hā|ʿām"
+    },
+    "lxx": {
+      "literal": "and|took|Aaron|just as|said|to him|Moses|and|ran|into|the|congregation|and|already|has begun|the|breaking|among|the|people|and|he laid on|the|incense|and|he made atonement|for|the|people",
+      "direct": "1:And|3:Aaron|2:took|+:it~Supplied for English syntax|4:just as|7:Moses|5:said|6:to him|8:and|9:ran|10:into|11:the|12:congregation|,|13:and|16:the|17:breaking|14:already|15:had begun|18:among|19:the|20:people|.|21:And|22:he put on|23:the|24:incense|25:and|26:he made atonement|27:for|28:the|29:people|.",
+      "omit": {},
+      "transliteration": "kai|elaben|Aarōn|kathaper|elalēsen|autōi|Mōysēs|kai|edramen|eis|tēn|synagōgēn|kai|ēdē|enērktai|hē|thrausis|en|tōi|laōi|kai|epebalen|to|thymiama|kai|exilasato|peri|tou|laou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαμβάνω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ἀαρὼν",
+          "PROPN"
+        ],
+        [
+          "καθάπερ",
+          "CONJ"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "Μωυσῆς",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τρέχω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "συναγωγή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἤδη",
+          "ADV"
+        ],
+        [
+          "ἐνάρχομαι",
+          "V.PERF.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "θραῦσις",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "λαός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιβάλλω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "θυμίαμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐξιλάσκομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "λαός",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        16,
+        47,
+        null
+      ]
+    }
+  },
+  "13": {
+    "mt": {
+      "literal": "and|stood|between|the|dead|and|between|the|living|and|was checked|the|plague",
+      "direct": "1:And|2:he stood|3:between|4:the|5:dead|6:and|7:between|8:the|9:living|,|10:and|12:the|13:plague|11:was checked|.",
+      "omit": {},
+      "transliteration": "wa|yaʿămōḏ|bên|ha|mmētîm|û|ḇên|ha|ḥayyîm|wa|tēʿāṣar|ha|mmaggēpāh"
+    },
+    "lxx": {
+      "literal": "and|stood|in|midst|of the|dead|and|of the|living|and|ceased|the|breaking|among|the|people",
+      "direct": "1:And|2:stood|3,4:between|5:the|6:dead|7:and|8:the|9:living|,|10:and|12:the|13:breaking|11:ceased|14:among|15:the|16:people|.",
+      "omit": {},
+      "transliteration": "kai|estē|ana|meson|tōn|tethnēkotōn|kai|tōn|zōntōn|kai|ekopasen|hē|thrausis|en|tōi|laōi",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἵστημι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἀνά",
+          "PREP"
+        ],
+        [
+          "μέσος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "θνῄσκω",
+          "V.PERF.ACT.PTCP.GEN.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ζάω",
+          "V.PRES.ACT.PTCP.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κοπάζω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "θραῦσις",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "λαός",
+          "N.DAT.SG.M"
+        ]
+      ],
+      "source_ref": [
+        16,
+        48,
+        null
+      ]
+    }
+  },
+  "14": {
+    "mt": {
+      "literal": "and|were|the|dead|in the|plague|four|ten|thousand|and|seven|hundred|from|to|apart|the|dead|over|matter of|Korah",
+      "direct": "1:And|3:the|4:dead|5:in the|6:plague|2:were|7,8:fourteen|9:thousand|10:and|11:seven|12:hundred|,|13,14,15:apart from|16:the|17:dead|18:over|+:the~Supplied for English syntax|19:matter of|20:Korah|.",
+      "omit": {},
+      "transliteration": "wa|yyihyû|ha|mmētîm|ba|mmaggēpāh|ʾarbāʿā|ʿāśār|ʾelep̄|û|šəḇaʿ|mēʾôṯ|mi|llə|ḇaḏ|ha|mmētîm|ʿal|dəḇar|qōraḥ"
+    },
+    "lxx": {
+      "literal": "and|were|the ones|in|the|breaking|four|and|ten|thousands|and|seven hundred|of the|dead|on account of|Kore",
+      "direct": "1:And|3:those|4:in|5:the|6:breaking|2:were|7,8,9:fourteen|10:thousand|11:and|12:seven hundred|,|+:apart from~Supplied for English syntax|13:the|14:dead|15:on account of|16:Kore|.",
+      "omit": {},
+      "transliteration": "kai|egenonto|hoi|en|tēi|thrausei|tessares|kai|deka|chiliades|kai|heptakosioi|tōn|tethnēkotōn|heneken|kore",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "θραῦσις",
+          "N.DAT.SG.F"
+        ],
+        [
+          "τέσσαρες",
+          "NUM.NOM.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δέκα",
+          "NUM"
+        ],
+        [
+          "χιλιάς",
+          "N.NOM.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἑπτακόσιοι",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "θνῄσκω",
+          "V.PERF.ACT.PTCP.GEN.PL.N"
+        ],
+        [
+          "ἕνεκα",
+          "PREP"
+        ],
+        [
+          "κόρε",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "The Greek ending is compressed; the relation to the deaths on account of Kore is supplied from the contrast."
+      ],
+      "source_ref": [
+        16,
+        49,
+        null
+      ]
+    }
+  },
+  "15": {
+    "mt": {
+      "literal": "and|returned|Aaron|to|Moses|to|entrance of|tent of|meeting|and|the|plague|was checked",
+      "direct": "1:And|3:Aaron|2:returned|4:to|5:Moses|6:to|+:the~Supplied for English syntax|7:entrance of|+:the~Supplied for English syntax|8:tent of|9:meeting|,|10:and|11:the|12:plague|13:was checked|.",
+      "omit": {},
+      "transliteration": "wa|yyāšāḇ|ʾahărōn|ʾel|mōšeh|ʾel|peṯaḥ|ʾōhel|môʿēḏ|wə|ha|mmaggēpāh|neʿĕṣārāh"
+    },
+    "lxx": {
+      "literal": "and|returned|Aaron|to|Moses|to|the|door|of the|tent|of the|testimony|and|the|breaking",
+      "direct": "1:And|3:Aaron|2:returned|4:to|5:Moses|6:to|7:the|8:door|9:of the|10:tent|11:of|12:testimony|,|13:and|14:the|15:breaking|…",
+      "omit": {},
+      "transliteration": "kai|epestrepsen|Aarōn|pros|Mōysēn|epi|tēn|thyran|tēs|skēnēs|tou|martyriou|kai|hē|thrausis",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιστρέφω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ἀαρὼν",
+          "PROPN"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "Μωυσῆν",
+          "PROPN"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "θύρα",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "σκηνή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.N"
+        ],
+        [
+          "μαρτύριον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "θραῦσις",
+          "N.NOM.SG.F"
+        ]
+      ],
+      "notes": [
+        "The Greek stops after “and the breaking”; the final stopping verb is not present. The following XVII is a nonlexical chapter heading."
+      ],
+      "source_ref": [
+        16,
+        50,
+        null
+      ]
+    }
+  },
+  "16": {
+    "mt": {
+      "literal": "and|spoke|Yahweh|to|Moses|to|say",
+      "direct": "1:And|3:Yahweh|2:spoke|4:to|5:Moses|,|6,7:saying|:",
+      "omit": {},
+      "transliteration": "wa|yəḏabbēr|YHWH|ʾel|mōšeh|lē|ʾmōr"
+    },
+    "lxx": {
+      "source_ref": [
+        17,
+        1,
+        null
+      ],
+      "literal": "",
+      "transliteration": "",
+      "direct": "",
+      "morphology": [],
+      "notes": [
+        "Pinned Swete 17:1 contains only the duplicated chapter heading XVII. There is no Greek wording parallel to the Hebrew introduction."
+      ]
+    },
+    "mapping_relation": "unmatched",
+    "mapping_provenance": "The pinned Greek native record is only the chapter heading XVII, not a translation equivalent for Hebrew 17:16."
+  },
+  "17": {
+    "mt": {
+      "literal": "speak|to|sons of|Israel|and|take|from|with|them|a staff|a staff|for|house of|a father|from|with|all|leaders|their|for|house of|fathers|their|two|ten|staffs|each man|~Direct-object marker|name|his|you shall write|upon|staff|his",
+      "direct": "1:Speak|2:to|+:the~Supplied for English syntax|3:sons of|4:Israel|5:and|6:take|7,8:from|9:them|10:a staff|11:apiece|12:for|+:each~Supplied for English syntax|13:house of|14:a father|,|15,16:from|17:all|19:their|18:leaders|20:for|+:each~Supplied for English syntax|21:house of|23:their|22:fathers|,|24,25:twelve|26:staffs|.|27:For each man|31:write|30:his|29:name|32:upon|34:his|33:staff|.",
+      "omit": {
+        "28": "Direct-object marker"
+      },
+      "transliteration": "dabbēr|ʾel|bənê|yiśrāʾēl|wə|qaḥ|mē|ʾittā|m|maṭṭeh|maṭṭeh|lə|ḇêṯ|ʾāḇ|mē|ʾēṯ|kol|nəśîʾē|hem|lə|ḇêṯ|ʾăḇōṯā|m|šənêm|ʿāśār|maṭṭôṯ|ʾîš|ʾeṯ|šəm|ô|tiktōv|ʿal|maṭṭē|hû"
+    },
+    "lxx": {
+      "literal": "speak|to the|sons of|Israel|and|take|from|them|a staff|a staff|according to|houses of|ancestral lines|from|all|the|leaders|their|according to|houses of|ancestral lines|their|twelve|staffs|and|of each|the|name|his|write upon|on|the|staff",
+      "direct": "1:Speak|2:to the|3:sons of|4:Israel|5:and|6:take|7:from|8:them|9:a staff|10:apiece|11:according to|+:the~Supplied for English syntax|12:houses of|13:ancestral lines|,|14:from|15:all|18:their|17:leaders|19:according to|+:the~Supplied for English syntax|20:houses of|22:their|21:ancestral lines|,|23:twelve|24:staffs|.|25:And|26:for each one|30:write|29:his|28:name|31:on|32:the|33:staff|.",
+      "omit": {
+        "16": "Articles absorbed by possessives",
+        "27": "Articles absorbed by possessives"
+      },
+      "transliteration": "Lalēson|tois|hyiois|Israēl|kai|labe|par|autōn|rhabdon|rhabdon|kat|oikous|patriōn|para|pantōn|tōn|archontōn|autōn|kat|oikous|patriōn|autōn|dōdeka|rhabdous|kai|hekastou|to|onoma|autou|epigrapson|epi|tēs|rhabdou",
+      "morphology": [
+        [
+          "λαλέω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "υἱός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαμβάνω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "παρά",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ῥάβδος",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ῥάβδος",
+          "N.ACC.SG.F"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "πατριά",
+          "N.GEN.PL.F"
+        ],
+        [
+          "παρά",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἄρχων",
+          "N.GEN.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "πατριά",
+          "N.GEN.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "δώδεκα",
+          "NUM"
+        ],
+        [
+          "ῥάβδος",
+          "N.ACC.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἕκαστος",
+          "ADJ.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐπιγράφω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ῥάβδος",
+          "N.GEN.SG.F"
+        ]
+      ],
+      "source_ref": [
+        17,
+        2,
+        null
+      ]
+    }
+  },
+  "18": {
+    "mt": {
+      "literal": "and|~Direct-object marker|name of|Aaron|you shall write|upon|staff of|Levi|because|a staff|one|for|head of|house of|fathers|their",
+      "direct": "1:And|5:you shall write|+:the~Supplied for English syntax|3:name of|4:Aaron|6:upon|+:the~Supplied for English syntax|7:staff of|8:Levi|,|9:because|11:one|10:staff|+:is~Supplied for English syntax|12:for|+:the~Supplied for English syntax|13:head of|+:the~Supplied for English syntax|14:house of|16:their|15:fathers|.",
+      "omit": {
+        "2": "Direct-object marker"
+      },
+      "transliteration": "wə|ʾēṯ|šēm|ʾahărōn|tiktōv|ʿal|maṭṭē|lēwî|kî|maṭṭeh|ʾeḥāḏ|lə|rōš|bêṯ|ʾăḇôṯā|m"
+    },
+    "lxx": {
+      "literal": "and|the|name|of Aaron|write|on|the|staff|of Leui|there is|for|a staff|one|according to|tribe of|house of|ancestral lines|their|they will give",
+      "direct": "1:And|5:write|2:the|3:name|4:of Aaron|6:on|7:the|8:staff|9:of Leui|,|11:for|10:there is|13:one|12:staff|14:according to|+:the~Supplied for English syntax|15:tribe of|+:the~Supplied for English syntax|16:house of|18:their|17:ancestral lines|;|19:they will give|+:it~Supplied for English syntax|.",
+      "omit": {},
+      "transliteration": "kai|to|onoma|Aarōn|epigrapson|epi|tēs|rhabdou|Leuei|estin|gar|rhabdos|mia|kata|phylēn|oikou|patriōn|autōn|dōsousin",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "Ἀαρὼν",
+          "PROPN"
+        ],
+        [
+          "ἐπιγράφω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ῥάβδος",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Λευεὶ",
+          "PROPN"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "γάρ",
+          "CONJ"
+        ],
+        [
+          "ῥάβδος",
+          "N.NOM.SG.F"
+        ],
+        [
+          "μία",
+          "NUM"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "φυλή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "πατριά",
+          "N.GEN.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "δίδωμι",
+          "V.FUT.ACT.IND.3PL"
+        ]
+      ],
+      "source_ref": [
+        17,
+        3,
+        null
+      ]
+    }
+  },
+  "19": {
+    "mt": {
+      "literal": "and|you shall lay|them|in|tent of|meeting|to|face of|the|testimony|where|I meet|with|you|there|~Directional ending",
+      "direct": "1:And|2:you shall lay|3:them|4:in|+:the~Supplied for English syntax|5:tent of|6:meeting|7,8:before|9:the|10:testimony|11:where|12:I meet|13:with|14:you|.",
+      "omit": {
+        "15": "Resumptive there absorbed by the English relative clause",
+        "16": "Directional ending"
+      },
+      "transliteration": "wə|hinnaḥtā|m|bə|ʾōhel|môʿēḏ|li|p̄ənê|hā|ʿēḏûṯ|ʾăšer|ʾiwwāʿēḏ|lā|ḵem|šāmmā|h"
+    },
+    "lxx": {
+      "literal": "and|you shall place|them|in|the|tent|of the|testimony|opposite|the|testimony|in|which|I will be known|to you|there",
+      "direct": "1:And|2:you shall place|3:them|4:in|5:the|6:tent|7:of|8:testimony|9:opposite|10:the|11:testimony|,|12,13:where|14:I will be known|15:to you|.",
+      "omit": {
+        "16": "Resumptive there is expressed by the English relative where"
+      },
+      "transliteration": "kai|thēseis|autas|en|tēi|skēnēi|tou|mnrtyriou|katenanti|tou|martyriou|en|hois|gnōsthēsomai|soi|ekei",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιτίθημι",
+          "FRAGMENT"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "σκηνή",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.N"
+        ],
+        [
+          "μαρτύριον",
+          "FRAG"
+        ],
+        [
+          "κατέναντι",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.N"
+        ],
+        [
+          "μαρτύριον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὅς",
+          "REL.DAT.PL.N"
+        ],
+        [
+          "γινώσκω",
+          "V.FUT.PASS.IND.1SG"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ],
+        [
+          "ἐκεῖ",
+          "ADV"
+        ]
+      ],
+      "notes": [
+        "The first Greek testimony word contains Latin n, and its final relative expression is plural."
+      ],
+      "source_ref": [
+        17,
+        4,
+        null
+      ]
+    }
+  },
+  "20": {
+    "mt": {
+      "literal": "and|it shall be|the|man|whom|I choose|in|him|staff|his|shall sprout|and|I will quiet|from|upon|me|~Direct-object marker|complaints of|sons of|Israel|which|they|are grumbling|against|you",
+      "direct": "1:And|2:it shall be|3:the|4:man|5:whom|6:I choose|,|10:his|9:staff|11:shall sprout|.|12:And|13:I will quiet|+:the~Supplied for English syntax|18:complaints of|+:the~Supplied for English syntax|19:sons of|20:Israel|14,15,16:against me|21:which|22:they|23:are grumbling|24:against|25:you|.",
+      "omit": {
+        "7": "Hebrew resumptive phrase expressed by whom",
+        "8": "Hebrew resumptive phrase expressed by whom",
+        "17": "Direct-object marker"
+      },
+      "transliteration": "wə|hāyā|hā|ʾîš|ʾăšer|ʾevḥar|b|ô|maṭṭē|hû|yiprāḥ|wa|hăšikkōtî|mē|ʿāla|y|ʾeṯ|təlunnôt|bənê|yiśrāʾēl|ʾăšer|hēm|mallînîm|ʿălê|ḵem"
+    },
+    "lxx": {
+      "literal": "and|it will be|the|man|whom|if|I choose|him|the|staff|his|will sprout|and|I will remove|from|me|the|grumbling|of the|sons of|Israel|which|~Unclear resumptive pronoun|they grumble|against|you",
+      "direct": "1:And|2:it will be|3:the|4:man|5:whom|7:I choose|,|11:his|10:staff|12:will sprout|.|13:And|14:I will remove|17:the|18:grumbling|19:of the|20:sons of|21:Israel|15:from|16:me|22:which|24:they grumble|25:against|26:you|.",
+      "omit": {
+        "6": "Conditional particle expressed by the indefinite English whom",
+        "8": "Resumptive object absorbed by whom",
+        "9": "Article absorbed by the possessive",
+        "23": "Unclear resumptive pronoun"
+      },
+      "transliteration": "kai|esta|ho|anthrōpos|hon|ian|eklexōmai|auton|hē|rhabdos|autou|ekblastēsei|kai|perielō|ap|emou|ton|gongysmon|tōn|hyiōn|Israēl|ha|auto|gongyzousin|eph|hymin",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "FRAG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.SG.M"
+        ],
+        [
+          "ἐάν",
+          "FRAG"
+        ],
+        [
+          "ἐκλέγομαι",
+          "V.AOR.MID.SUBJ.1SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ῥάβδος",
+          "N.NOM.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐκβλαστάνω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "περιαιρέω",
+          "V.FUT.ACT.IND.1SG"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "γογγυσμός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.GEN.PL.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.N"
+        ],
+        [
+          "γογγύζω",
+          "V.PRES.ACT.IND.3PL"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.DAT.PL.2"
+        ]
+      ],
+      "notes": [
+        "Several function words are damaged; the two directional relationships are retained."
+      ],
+      "source_ref": [
+        17,
+        5,
+        null
+      ]
+    }
+  },
+  "21": {
+    "mt": {
+      "literal": "and|spoke|Moses|to|sons of|Israel|and|gave|to|him|all|leaders|their|a staff|for|leader|one|a staff|for|leader|one|for|house of|fathers|their|two|ten|staffs|and|staff of|Aaron|in|midst of|staffs|their",
+      "direct": "1:And|3:Moses|2:spoke|4:to|+:the~Supplied for English syntax|5:sons of|6:Israel|7:and|11:all|13:their|12:leaders|8:gave|9:to|10:him|,|14:a staff|15:for|17:one|16:leader|,|18:a staff|19:for|21:one|20:leader|,|22:for|+:the~Supplied for English syntax|23:house of|25:their|24:fathers|,|26,27:twelve|28:staffs|,|29:and|+:the~Supplied for English syntax|30:staff of|31:Aaron|+:was~Supplied for English syntax|32,33:among|35:their|34:staffs|.",
+      "omit": {},
+      "transliteration": "wa|yəḏabbēr|mōšeh|ʾel|bənê|yiśrāʾēl|wa|yyittənû|ʾēlāy|w|kol|nəśîʾê|hem|maṭṭeh|lə|nāśîʾ|ʾeḥāḏ|maṭṭeh|lə|nāśîʾ|ʾeḥāḏ|lə|ḇêṯ|ʾăḇōṯā|m|šənêm|ʿāśār|maṭṭôṯ|û|maṭṭē|ʾahărōn|bə|ṯôḵ|maṭṭôtā|m"
+    },
+    "lxx": {
+      "literal": "and|spoke|Moses|to the|sons of|Israel|and|gave|to him|all|the|leaders|their|a staff|for the|leader|the|one|a staff|for|leader|according to|houses of|ancestral lines|their|twelve|staffs|and|the|staff of|Aaron|in|midst of|the|staffs|their",
+      "direct": "1:And|3:Moses|2:spoke|4:to the|5:sons of|6:Israel|7:and|10:all|13:their|12:leaders|8:gave|9:to him|,|14:a staff|15:for|18:one|16:leader|,|19:a staff|20:for|+:each~Supplied for English syntax|21:leader|,|22:according to|+:the~Supplied for English syntax|23:houses of|25:their|24:ancestral lines|,|26:twelve|27:staffs|,|28:and|29:the|30:staff of|31:Aaron|+:was~Supplied for English syntax|32,33:among|36:their|35:staffs|.",
+      "omit": {
+        "11": "Articles absorbed by the possessives",
+        "34": "Articles absorbed by the possessives",
+        "17": "Article absorbed by one"
+      },
+      "transliteration": "kai|elalēsen|Mōysēs|tois|hyiois|Israēl|kai|edōkan|autō|pantes|hoi|archontes|autōn|rhabdon|tōi|archonti|tō|heni|rhabdon|kata|archonta|kat|oikous|patriōn|autōn|ib|rhabdous|koi|hē|rhabdos|Aarōn|ana|meson|tōn|rhabdōn|autōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Μωυσῆς",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "υἱός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἄρχων",
+          "N.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ῥάβδος",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.M"
+        ],
+        [
+          "ἄρχων",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.M"
+        ],
+        [
+          "εἷς",
+          "NUM.DAT.SG.N"
+        ],
+        [
+          "ῥάβδος",
+          "N.ACC.SG.F"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ἄρχων",
+          "N.ACC.SG.M"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "πατριά",
+          "N.GEN.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "δώδεκα",
+          "NUM"
+        ],
+        [
+          "ῥάβδος",
+          "N.ACC.PL.F"
+        ],
+        [
+          "καί",
+          "FRAG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ῥάβδος",
+          "N.NOM.SG.F"
+        ],
+        [
+          "Ἀαρὼν",
+          "PROPN"
+        ],
+        [
+          "ἀνά",
+          "PREP"
+        ],
+        [
+          "μέσος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ῥάβδος",
+          "N.GEN.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "source_ref": [
+        17,
+        6,
+        null
+      ]
+    }
+  },
+  "22": {
+    "mt": {
+      "literal": "and|laid|Moses|~Direct-object marker|the|staffs|to|face of|Yahweh|in|tent of|the|testimony",
+      "direct": "1:And|3:Moses|2:laid|5:the|6:staffs|7,8:before|9:Yahweh|10:in|+:the~Supplied for English syntax|11:tent of|12:the|13:testimony|.",
+      "omit": {
+        "4": "Direct-object marker"
+      },
+      "transliteration": "wa|yyannaḥ|mōšeh|ʾeṯ|ha|mmaṭṭōt|li|p̄ənê|YHWH|bə|ʾōhel|hā|ʿēḏuṯ"
+    },
+    "lxx": {
+      "literal": "and|put away|Moses|the|staffs|before|the Lord|in|the|tent|of the|testimony",
+      "direct": "1:And|3:Moses|2:put away|4:the|5:staffs|6:before|7:the Lord|8:in|9:the|10:tent|11:of|12:testimony|.",
+      "omit": {},
+      "transliteration": "kai|apethēken|Mōysēs|tas|rhabdous|enanti|Kyriou|en|tē|skēnēi|tou|martyriou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀποτίθημι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Μωυσῆς",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "ῥάβδος",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ἔναντι",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "σκηνή",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.N"
+        ],
+        [
+          "μαρτύριον",
+          "N.GEN.SG.N"
+        ]
+      ],
+      "source_ref": [
+        17,
+        7,
+        null
+      ]
+    }
+  },
+  "23": {
+    "mt": {
+      "literal": "and|it happened|from|the next day|and|entered|Moses|into|tent of|the|testimony|and|look|had sprouted|staff of|Aaron|for|house of|Levi|and|it brought out|a bud|and|it blossomed|a blossom|and|it ripened|almonds",
+      "direct": "1:And|2:it happened|3:on|4:the next day|,|5:that|7:Moses|6:entered|8:into|+:the~Supplied for English syntax|9:tent of|10:the|11:testimony|,|12:and|13:look|,|+:the~Supplied for English syntax|15:staff of|16:Aaron|17:for|+:the~Supplied for English syntax|18:house of|19:Levi|14:had sprouted|.|20:And|21:it brought out|22:a bud|23:and|24:produced|25:a blossom|26:and|27:it ripened|28:almonds|.",
+      "omit": {},
+      "transliteration": "wa|yəhî|mi|moḥŏrāṯ|wa|yyāḇōʾ|mōšeh|ʾel|ʾōhel|hā|ʿēḏûṯ|wə|hinnēh|pāraḥ|maṭṭē|ʾahărōn|lə|ḇêṯ|lēwî|wa|yyōṣēʾ|p̄eraḥ|wa|yyāṣēṣ|ṣîṣ|wa|yyigmōl|šəqēḏîm"
+    },
+    "lxx": {
+      "literal": "and|it happened|on the|next day|that|entered|Moses|and|Aaron|into|the|tent|of the|testimony|and|look|sprouted|the|staff of|Aaron|for|house of|Leui|and|it brought forth|a shoot|and|it bloomed|flowers|and|it sprouted|nuts",
+      "direct": "1:And|2:it happened|3:on the|4:next day|,|5:that|7:Moses|8:and|9:Aaron|6:entered|10:into|11:the|12:tent|13:of|14:testimony|,|15:and|16:look|,|18:the|19:staff of|20:Aaron|21:for|+:the~Supplied for English syntax|22:house of|23:Leui|17:sprouted|.|24:And|25:it brought forth|26:a shoot|27:and|28:produced|29:flowers|30:and|31:it sprouted|32:nuts|.",
+      "omit": {},
+      "transliteration": "kai|egeneto|tēi|epaurion|ka|eisēlthen|Mōysēs|kai|Aarōn|eis|tēn|skēnēn|tou|martyriou|kai|idou|eblastēsen|hē|rhabdos|Aarōn|eis|oikon|Leuei|kai|exēnenken|blaston|ka|exēnthēsen|anthē|kai|eblastēsen|karya",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ἐπαύριον",
+          "ADV"
+        ],
+        [
+          "καί",
+          "FRAG"
+        ],
+        [
+          "εἰσέρχομαι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Μωυσῆς",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἀαρὼν",
+          "PROPN"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "σκηνή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.N"
+        ],
+        [
+          "μαρτύριον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἰδού",
+          "FRAGMENT"
+        ],
+        [
+          "βλαστάνω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ῥάβδος",
+          "N.NOM.SG.F"
+        ],
+        [
+          "Ἀαρὼν",
+          "PROPN"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "Λευεὶ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐκφέρω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "βλαστός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "FRAG"
+        ],
+        [
+          "ἐξανθέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἄνθος",
+          "N.ACC.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "βλαστάνω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κάρυον",
+          "N.ACC.PL.N"
+        ]
+      ],
+      "notes": [
+        "Swete includes Aaron entering and ends with nuts without specifying almonds."
+      ],
+      "source_ref": [
+        17,
+        8,
+        null
+      ]
+    }
+  },
+  "24": {
+    "mt": {
+      "literal": "and|brought out|Moses|~Direct-object marker|all|the|staffs|from|to|face of|Yahweh|to|all|sons of|Israel|and|they saw|and|they took|each man|staff|his",
+      "direct": "1:And|3:Moses|2:brought|5:all|6:the|7:staffs|2:out|8,9,10:from before|11:Yahweh|12:to|13:all|+:the~Supplied for English syntax|14:sons of|15:Israel|,|16:and|17:they saw|+:them~Supplied for English syntax|,|18:and|20:each man|19:took|22:his|21:staff|.",
+      "omit": {
+        "4": "Direct-object marker"
+      },
+      "transliteration": "wa|yyōṣēʾ|mōšeh|ʾeṯ|kol|ha|mmaṭṭōt|mi|llî|p̄ənê|YHWH|ʾel|kol|bənê|yiśrāʾēl|wa|yyirʾû|wa|yyiqḥû|ʾîš|maṭṭē|hû"
+    },
+    "lxx": {
+      "literal": "and|brought out|Moses|all|the|staffs|from|face of|the Lord|to|all|sons of|Israel|and|they saw|and|took|each one|the|staff|his",
+      "direct": "1:And|3:Moses|2:brought|4:all|5:the|6:staffs|2:out|7,8:from before|9:the Lord|10:to|11:all|+:the~Supplied for English syntax|12:sons of|13:Israel|,|14:and|15:they saw|+:them~Supplied for English syntax|,|16:and|18:each one|17:took|21:his|20:staff|.",
+      "omit": {
+        "19": "Article absorbed by the possessive"
+      },
+      "transliteration": "kai|exēnenken|Mōysēs|pasas|tas|rhabdous|apo|prosōpou|kyriou|pros|pantas|hyious|Israēl|kai|eidon|kai|elaben|hekastos|tēn|rhabdon|autou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐκφέρω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Μωυσῆς",
+          "PROPN"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "ῥάβδος",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁράω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαμβάνω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἕκαστος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ῥάβδος",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        17,
+        9,
+        null
+      ]
+    }
+  },
+  "25": {
+    "mt": {
+      "literal": "and|said|Yahweh|to|Moses|return|~Direct-object marker|staff of|Aaron|to|face of|the|testimony|for|keeping|as|a sign|for|sons of|rebellion|and|put an end to|grumblings|their|from|upon|me|and|not|they shall die",
+      "direct": "1:And|3:Yahweh|2:said|4:to|5:Moses|,|“|6:Return|+:the~Supplied for English syntax|8:staff of|9:Aaron|10,11:before|12:the|13:testimony|14,15:for safekeeping|16:as|17:a sign|18:for|+:the~Supplied for English syntax|19:sons of|20:rebellion|.|21:And|22:put an end to|24:their|23:grumblings|25,26,27:against me|,|28:so|29,30:they will not die|.”",
+      "omit": {
+        "7": "Direct-object marker"
+      },
+      "transliteration": "wa|yyōʾmer|YHWH|ʾel|mōšeh|hāšēḇ|ʾeṯ|maṭṭē|ʾahărōn|li|p̄ənê|hā|ʿēḏûṯ|lə|mišmereṯ|lə|ʾôṯ|li|ḇənê|merî|û|təkal|təlûnnōtā|m|mē|ʿāla|y|wə|lōʾ|yāmuṯû"
+    },
+    "lxx": {
+      "literal": "and|said|the Lord|to|Moses|put aside|the|staff of|Aaron|before|the|testimonies|for|safekeeping|a sign|for the|sons of|the|disobedient|and|let cease|the|grumbling|their|from|me|and|not|emphatic not|may they die",
+      "direct": "1:And|3:the Lord|2:said|4:to|5:Moses|,|“|6:Put aside|7:the|8:staff of|9:Aaron|10:before|11:the|12:testimonies|13:for|14:safekeeping|,|+:as~Supplied for English syntax|15:a sign|16:for the|17:sons of|18:the|19:disobedient|.|20:And|21:let|24:their|23:grumbling|21:cease|25:from|26:me|,|27:so|28,29,30:they certainly will not die|.”",
+      "omit": {
+        "22": "Article absorbed by the possessive"
+      },
+      "transliteration": "kai|eipen|kyrios|pros|Mōysēn|Apothes|tēn|rhabdon|Aarōn|enōpion|tōn|martyriōn|eis|diatērēsin|sēmeion|tois|hyiois|tōn|anēkoōn|kai|pausasthō|ho|gongysmos|autōn|ap|emou|ka|ou|mē|apothanōsin",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "Μωυσῆν",
+          "PROPN"
+        ],
+        [
+          "ἀποτίθημι",
+          "V.AOR.MID.IMP.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ῥάβδος",
+          "N.ACC.SG.F"
+        ],
+        [
+          "Ἀαρὼν",
+          "PROPN"
+        ],
+        [
+          "ἐνώπιον",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "μαρτύριον",
+          "N.GEN.PL.N"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "διατήρησις",
+          "N.ACC.SG.F"
+        ],
+        [
+          "σημεῖον",
+          "N.NOM.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "υἱός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἀνήκοος",
+          "ADJ.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "παύω",
+          "V.AOR.MID.IMP.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "γογγυσμός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "καί",
+          "FRAG"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἀποθνῄσκω",
+          "V.AOR.ACT.SUBJ.3PL"
+        ]
+      ],
+      "source_ref": [
+        17,
+        10,
+        null
+      ]
+    }
+  },
+  "26": {
+    "mt": {
+      "literal": "and|did|Moses|as|which|commanded|Yahweh|~Direct-object marker|him|thus|he did",
+      "direct": "1:And|3:Moses|2:did|+:it~Supplied for English syntax|;|4,5:as|7:Yahweh|6:commanded|9:him|,|10:thus|11:he did|.",
+      "omit": {
+        "8": "Direct-object marker"
+      },
+      "transliteration": "wa|yyaʿaś|mōšeh|ka|ʾăšer|ṣiwwāh|YHWH|ʾōṯ|ô|kēn|ʿāśā"
+    },
+    "lxx": {
+      "literal": "and|did|Moses|and|Aaron|as|commanded|the Lord|to|Moses|thus|they did",
+      "direct": "1:And|3:Moses|4:and|5:Aaron|2:did|+:it~Supplied for English syntax|;|6:as|8:the Lord|7:commanded|9,10:Moses|,|11:thus|12:they did|.",
+      "omit": {},
+      "transliteration": "kai|epoiēsen|Mōysēs|kai|Aarōn|katha|synetaxen|kyrios|tōi|Mōysēi|houtōs|epoiēsan",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Μωυσῆς",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἀαρὼν",
+          "PROPN"
+        ],
+        [
+          "καθά",
+          "CONJ"
+        ],
+        [
+          "συντάσσω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Μωυσῇ",
+          "PROPN"
+        ],
+        [
+          "οὕτως",
+          "ADV"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IND.3PL"
+        ]
+      ],
+      "notes": [
+        "Swete explicitly names Aaron and has a plural closing verb."
+      ],
+      "source_ref": [
+        17,
+        11,
+        null
+      ]
+    }
+  },
+  "27": {
+    "mt": {
+      "literal": "and|said|sons of|Israel|to|Moses|to|say|look|we are dying|we have perished|all of|us|we have perished",
+      "direct": "1:And|+:the~Supplied for English syntax|3:sons of|4:Israel|2:said|5:to|6:Moses|,|7,8:saying|,|“|9:Look|,|10:we are dying|,|11:we have perished|;|12,13:all of us|14:have perished|.",
+      "omit": {},
+      "transliteration": "wa|yyōʾmərū|bənê|yiśrāʾēl|ʾel|mōšeh|lē|ʾmōr|hēn|gāwaʿnû|ʾāvadnû|kullā|nū|ʾāvādnû"
+    },
+    "lxx": {
+      "literal": "and|said|the|sons of|Israel|to|Moses|saying|look|we are exhausted|we have perished|we are spent",
+      "direct": "1:And|3:the|4:sons of|5:Israel|2:said|6:to|7:Moses|,|8:saying|,|“|9:Look|,|10:we are exhausted|,|11:we have perished|,|12:we are spent|.",
+      "omit": {},
+      "transliteration": "Kai|eipan|ho|hyioi|Israēl|pros|Mōysēn|legontes|Idou|exanēlōmetha|apolōlamen|paranēlōmetha",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "FRAG"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "Μωυσῆν",
+          "PROPN"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NPM"
+        ],
+        [
+          "ἰδού",
+          "FRAGMENT"
+        ],
+        [
+          "ἐξαναλίσκω",
+          "V.PERF.PASS.IND.1PL"
+        ],
+        [
+          "ἀπόλλυμι",
+          "V.PERF.ACT.IND.1PL"
+        ],
+        [
+          "παραναλίσκω",
+          "V.PERF.PASS.IND.1PL"
+        ]
+      ],
+      "source_ref": [
+        17,
+        12,
+        null
+      ]
+    }
+  },
+  "28": {
+    "mt": {
+      "literal": "every|the|one drawing near|the|one drawing near|to|dwelling of|Yahweh|will die|whether|if|are we finished|to|expire",
+      "direct": "1:Everyone|2,3:who draws near|,|4,5:who draws near|6:to|+:the~Supplied for English syntax|7:dwelling of|8:Yahweh|,|9:will die|.|10,11:Are|12:we doomed|13:to|14:die|?”",
+      "omit": {},
+      "transliteration": "kkōl|ha|qārēḇ|ha|qārēḇ|ʾel|miškan|YHWH|yāmûṯ|ha|ʾim|tamnû|li|gəwōaʿ"
+    },
+    "lxx": {
+      "literal": "everyone|the|one touching|of the|tent of|the Lord|dies|dies|until|to|an end|we die",
+      "direct": "1:Everyone|2,3:who touches|4:the|5:tent of|6:the Lord|7:dies|,|8:dies|.|9:Until|10,11:the end|+:shall~Supplied for English syntax|12:we die|?”",
+      "omit": {},
+      "transliteration": "pas|ho|haptomenos|tēs|skēnēs|kyriou|apothnēskei|thnēskei|heōs|eis|telos|apothanōmen",
+      "morphology": [
+        [
+          "πᾶς",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἅπτομαι",
+          "V.PRES.MID.PTCP.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "σκηνή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἀποθνῄσκω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "θνῄσκω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "τέλος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἀποθνῄσκω",
+          "V.AOR.ACT.SUBJ.1PL"
+        ]
+      ],
+      "notes": [
+        "Swete repeats the death verb rather than repeating drawing near."
+      ],
+      "source_ref": [
+        17,
+        13,
+        null
+      ]
+    }
+  }
+}

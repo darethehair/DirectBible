@@ -1,0 +1,829 @@
+{
+  "1": {
+    "mt": {
+      "literal": "which|came|word of|Yahweh|to|Jeremiah|the|prophet|concerning|Philistines|in|before|struck|Pharaoh|[marks the object]|Gaza",
+      "direct": "3:The word of|4:Yahweh|1:that|2:came|5:to|6:Jeremiah|7:the|8:prophet|9:concerning|10:the Philistines|,|11,12:before|14:Pharaoh|13:struck|16:Gaza|:",
+      "omit": {
+        "15": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "ʾăšer|hāyā|dəḇar|YHWH|ʾel|yirməyāhû|ha|nāḇîʾ|ʾel|pəlištîm|bə|ṭerem|yakkeh|p̄arʿō|ʾeṯ|ʿazzā",
+      "notes": [
+        "The Hebrew heading names Jeremiah, Pharaoh and Gaza. Native Swete 29:1 paragraph 1 only says “Against the Philistines”; its speech formula is in a separate paragraph."
+      ]
+    },
+    "lxx": {
+      "literal": "against|the|foreigners",
+      "direct": "1:Against|2:the|3:Philistines|.",
+      "omit": {},
+      "transliteration": "Epi|tous|allophylous",
+      "morphology": [
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "ἀλλόφυλος",
+          "A-APM"
+        ]
+      ],
+      "notes": [
+        "Swete’s ethnic designation literally means foreigners or people of another tribe; the Philistines are meant in this oracle."
+      ],
+      "source_ref": [
+        29,
+        1,
+        1
+      ]
+    },
+    "mapping_provenance": "This Philistine oracle is native Swete Jeremiah 29:1–7, retaining the native paragraphs and labels."
+  },
+  "2": {
+    "mt": {
+      "literal": "thus|said|Yahweh|look|waters|are rising|from|north|and|they will become|as|a torrent|overflowing|and|they will overflow|land|and|fullness of|its|a city|and|inhabitants|in|it|and|will cry out|the|people|and|will wail|every|inhabitant of|the|land",
+      "direct": "1:Thus|2:says|3:Yahweh|:|“|4:Look|,|5:waters|6:are rising|7:from|8:the north|,|9:and|10:they will become|13:an overflowing|12:torrent|.|14:And|15:they will overflow|16:the land|17:and|19:its|18:fullness|,|20:a city|21:and|22:inhabitants|23:in|24:it|.|25:And|27:the|28:people|26:will cry out|,|29:and|31:every|32:inhabitant of|33:the|34:land|30:will wail|,",
+      "omit": {
+        "11": "English become takes the noun complement directly"
+      },
+      "transliteration": "kōh|ʾāmar|YHWH|hinnēh|mayim|ʿōlîm|mi|ṣāp̄ôn|wə|hāyû|lə|naḥal|šôṭēp̄|wə|yišṭəp̄û|ʾereṣ|û|məlôʾā|h|ʿîr|wə|yōšəḇê|ḇā|h|wə|zāʿăqû|hā|ʾāḏām|wə|hêlîl|kol|yôšēḇ|hā|ʾāreṣ"
+    },
+    "lxx": {
+      "literal": "these things|says|the Lord",
+      "direct": "1:Thus|2:says|3:the Lord|:",
+      "omit": {},
+      "transliteration": "Tade|legei|Kyrios",
+      "morphology": [
+        [
+          "ὅδε",
+          "DEM.NOM.PL.N"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ]
+      ],
+      "notes": [
+        "This formula has the pinned printed “(2)” marker immediately before Τάδε, but remains Swete 29:1 paragraph 2."
+      ],
+      "source_ref": [
+        29,
+        1,
+        2
+      ]
+    },
+    "mapping_provenance": "MT 47:2 contains the speech formula and following oracle; Swete 29:1 paragraph 2 has the formula, followed by native Swete 29:2.",
+    "lxx_continuations": [
+      {
+        "literal": "look|waters|rises|from|north|and|will be|into|torrent|overflowing|and|will flood|land|and|the|fullness of|its|a city|and|the ones|dwelling|in|it|and|will cry out|the|people|and|will shout|all|the ones|dwelling|the|land",
+        "direct": "“|1:Look|,|2:waters|3:are rising|4:from|5:the north|,|6:and|7:they will become|10:an overflowing|9:torrent|.|11:And|12:it will flood|13:the land|14:and|17:its|16:fullness|,|18:a city|19:and|20:those|21:dwelling|22:in|23:it|.|24:And|26:the|27:people|25:will cry out|,|28:and|30:all|31:those|32:inhabiting|33:the|34:land|29:will shout|,",
+        "omit": {
+          "8": "English become takes the noun complement directly",
+          "15": "English possessive replaces article"
+        },
+        "transliteration": "Idou|hydata|anabainei|apo|borra|kai|estai|eis|cheimarroun|kataklyzonta|kai|kataklysei|gēn|kai|to|plērōma|autēs|polin|kai|tous|katoikountas|en|autēi|kai|kekraxontai|hoi|anthrōpoi|kai|alalaxousin|apantes|hoi|katoikountes|tēn|gēn",
+        "morphology": [
+          [
+            "ἰδού",
+            "PRT"
+          ],
+          [
+            "ὕδωρ",
+            "N.NOM.PL.N"
+          ],
+          [
+            "ἀναβαίνω",
+            "V.PRES.ACT.IND.3SG"
+          ],
+          [
+            "ἀπό",
+            "PREP"
+          ],
+          [
+            "βορρᾶς",
+            "N.GEN.SG.M"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "εἰμί",
+            "V.FUT.MID.IND.3SG"
+          ],
+          [
+            "εἰς",
+            "PREP"
+          ],
+          [
+            "χείμαρρος",
+            "N.ACC.SG.M"
+          ],
+          [
+            "κατακλύζω",
+            "V-PAP-ASM"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "κατακλύζω",
+            "V-FAI-3S"
+          ],
+          [
+            "γῆ",
+            "N.ACC.SG.F"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.SG.N"
+          ],
+          [
+            "πλήρωμα",
+            "N.NOM.SG.N"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.SG.F"
+          ],
+          [
+            "πόλις",
+            "N-ASF"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.PL.M"
+          ],
+          [
+            "κατοικέω",
+            "V.PRES.ACT.PTCP.ACC.PL.M"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "αὐτός",
+            "PRON.DAT.SG.F"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "κράζω",
+            "V-FMI-3P"
+          ],
+          [
+            "ὁ",
+            "ART.NOM.PL.M"
+          ],
+          [
+            "ἄνθρωπος",
+            "N.NOM.PL.M"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ἀλαλάζω",
+            "V-FAI-3P"
+          ],
+          [
+            "ἅπας",
+            "ADJ.NOM.PL.M"
+          ],
+          [
+            "ὁ",
+            "ART.NOM.PL.M"
+          ],
+          [
+            "κατοικέω",
+            "V.PRES.ACT.PTCP.NPM"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.SG.F"
+          ],
+          [
+            "γῆ",
+            "N.ACC.SG.F"
+          ]
+        ],
+        "notes": [
+          "Greek begins with a singular verb with the neuter plural waters. The pinned unaccented πολιν is “a city.”"
+        ],
+        "source_ref": [
+          29,
+          2,
+          null
+        ]
+      }
+    ],
+    "mapping_relation": "span"
+  },
+  "3": {
+    "mt": {
+      "literal": "from|sound of|galloping of|hooves of|stallions of|his|from|shaking|of|chariotry of|his|rumbling of|wheels of|his|not|turned|fathers|toward|sons|from|slackness of|hands",
+      "direct": "1:at|2:the sound of|6:his|5:stallions’|4:hooves|3:galloping|,|7:at|8:the shaking|9:of|11:his|10:chariotry|,|12:the rumbling of|14:his|13:wheels|.|17:Fathers|16:did|15:not|16:turn|18:toward|+:their~English supplies the implied relationship|19:sons|,|20:because of|21:the slackness of|+:their~English supplies the implied possessor|22:hands|,",
+      "omit": {},
+      "transliteration": "mi|qqôl|šaʿăṭaṯ|parsôṯ|ʾabbîrāy|w|mē|raʿaš|lə|riḵb|ô|hămôn|galgillāy|w|lōʾ|hip̄nû|ʾāḇôṯ|ʾel|bānîm|mē|rip̄yôn|yāḏāyim",
+      "notes": [
+        "Hebrew names galloping hooves of stallions; Swete separately names the onset and the arms or fittings of the feet."
+      ]
+    },
+    "lxx": {
+      "literal": "from|sound of|onrush of|his|from|the|arms of|the|feet of|his|and|from|shaking of|the|chariots of|his|noise of|wheels of|his|not|turned back|fathers|toward|sons of|their|from|weakness of|hands of|their",
+      "direct": "1:at|2:the sound of|4:his|3:onrush|,|5:at|7:the arms of|10:his|9:feet|,|11:and|12:at|13:the shaking of|16:his|15:chariots|,|17:the noise of|19:his|18:wheels|.|22:Fathers|21:did|20:not|21:turn back|23:toward|25:their|24:sons|,|26:because of|27:the weakness of|29:their|28:hands|,",
+      "omit": {
+        "6": "English arms of phrase carries definiteness",
+        "8": "English possessives replace articles",
+        "14": "English possessives replace articles"
+      },
+      "transliteration": "apo|phōnēs|hormēs|autou|apo|tōn|hoplōn|tōn|podōn|autou|kai|apo|seismou|tōn|harmatōn|autou|ēchou|trochōn|autou|ouk|epestrepsan|pateres|ephʼ|hyious|autōn|apo|eklyseōs|cheirōn|autōn",
+      "morphology": [
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "φωνή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁρμή",
+          "N-GSF"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ὅπλον",
+          "N-GPN"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "πούς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "σεισμός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἅρμα",
+          "N-GPN"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἦχος",
+          "N-GSM"
+        ],
+        [
+          "τροχός",
+          "N.GEN.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἐπιστρέφω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "πατήρ",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "υἱός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ἔκλυσις",
+          "N-GSF"
+        ],
+        [
+          "χείρ",
+          "N.GEN.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "notes": [
+        "Swete says literally “arms of his feet” and has the pinned unaccented ἁρματων. Hebrew explicitly names the hooves of his stallions."
+      ],
+      "source_ref": [
+        29,
+        3,
+        null
+      ]
+    },
+    "mapping_provenance": "This Philistine oracle is native Swete Jeremiah 29:1–7, retaining the native paragraphs and labels."
+  },
+  "4": {
+    "mt": {
+      "literal": "because of|the|day|the one|coming|to|devastate|[marks the object]|all|Philistines|to|cut off|for|Tyre|and|for|Sidon|every|survivor|helping|for|is devastating|Yahweh|[marks the object]|Philistines|remnant of|coastland of|Caphtor",
+      "direct": "1:because of|2:the|3:day|5:that is coming|6:to|7:devastate|9:all|10:the Philistines|11:to|12:cut off|,|13:for|14:Tyre|15:and|16:for|17:Sidon|,|18:every|19:surviving|20:helper|.|21:For|23:Yahweh|22:is devastating|25:the Philistines|,|26:the remnant of|27:the coastland of|28:Caphtor|.",
+      "omit": {
+        "4": "English uses a relative clause with the participle",
+        "8": "Direct-object marker not separately expressed in English",
+        "24": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "ʿal|ha|yyôm|ha|bāʾ|li|šəḏôḏ|ʾeṯ|kol|pəlištîm|lə|haḵrîṯ|lə|ṣōr|û|lə|ṣîḏôn|kkōl|śārîd|ʿōzēr|kî|šōḏēḏ|YHWH|ʾeṯ|pəlištîm|šəʾērîṯ|ʾî|ḵap̄tôr",
+      "notes": [
+        "Hebrew cuts off Tyre and Sidon’s surviving helpers and identifies Caphtor. Swete speaks in the first person about destroying Tyre, Sidon and their helpers, and says “islands” without naming Caphtor."
+      ]
+    },
+    "lxx": {
+      "literal": "in|the|day|the one|coming upon|the|to destroy|all|the|foreigners|and|I will destroy|the|Tyre|and|the|Sidon|and|all|the|survivors of|the|help of|their|because|will utterly destroy|the Lord|the|survivors of|the|islands",
+      "direct": "1:on|2:the|3:day|5:that is coming|7:to destroy|8:all|9:the|10:Philistines|.|11:And|12:I will destroy|14:Tyre|15:and|17:Sidon|18:and|19:all|21:the survivors of|24:their|23:help|,|25:because|27:the Lord|26:will utterly destroy|29:the survivors of|30:the|31:islands|.",
+      "omit": {
+        "4": "English uses a relative clause without this article",
+        "6": "English uses an infinitive without this article",
+        "13": "English proper names take no articles",
+        "16": "English proper names take no articles",
+        "20": "English survivors of phrase carries definiteness",
+        "28": "English survivors of phrase carries definiteness",
+        "22": "English possessive replaces article"
+      },
+      "transliteration": "en|tēi|hēmerai|tēi|eperchomenēi|tou|apolesai|pantas|tous|allophylous|kai|aphaniō|tēn|Tyron|kai|tēn|Seidōna|kai|pantas|tous|kataloipous|tēs|boētheias|autōn|hoti|exolethreusei|Kyrios|tous|kataloipous|tōn|nēsōn",
+      "morphology": [
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ἐπέρχομαι",
+          "V-PMP-DSF"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἀπόλλυμι",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "ἀλλόφυλος",
+          "ADJ.ACC.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀφανίζω",
+          "V-FAI-1S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "βούτυρον",
+          "FRAGMENT"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Σιδών",
+          "N-ASF"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "κατάλοιπος",
+          "A.ACC.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "βοήθεια",
+          "N-GSF"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἐξολεθρεύω",
+          "V-FAI-3S"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "κατάλοιπος",
+          "A.ACC.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "νῆσος",
+          "N-GPF"
+        ]
+      ],
+      "notes": [
+        "The subject of “I will destroy” is first person. Greek names the islands as a group without naming Caphtor."
+      ],
+      "source_ref": [
+        29,
+        4,
+        null
+      ]
+    },
+    "mapping_provenance": "This Philistine oracle is native Swete Jeremiah 29:1–7, retaining the native paragraphs and labels."
+  },
+  "5": {
+    "mt": {
+      "literal": "has come|baldness|to|Gaza|is silenced|Ashkelon|remnant of|valley of|their|until|when|will you cut yourself",
+      "direct": "2:Baldness|1:has come|3:to|4:Gaza|;|6:Ashkelon|5:is silenced|,|7:the remnant of|9:their|8:valley|.|10,11:How long|12:will you cut yourself|?”",
+      "omit": {},
+      "transliteration": "bāʾāh|qārḥāh|ʾel|ʿazzā|niḏməṯāh|ʾašqəlôn|šəʾērîṯ|ʿimqā|m|ʿaḏ|māṯay|tiṯgôḏāḏî",
+      "notes": [
+        "Hebrew names the remnant of their valley. Swete explicitly names Enakeim and puts the cutting question in the next native verse."
+      ]
+    },
+    "lxx": {
+      "literal": "has come|baldness|upon|Gaza|was cast away|Ashkelon|and|the|survivors of|Enakeim",
+      "direct": "2:Baldness|1:has come|3:upon|4:Gaza|;|6:Ashkelon|5:was cast away|,|7:along with|8:the|9:survivors of|10:Enakeim|.",
+      "omit": {},
+      "transliteration": "hēkei|phalakrōma|epi|Gazan|aperiphē|Askalōn|kai|hoi|kataloipoi|Enakeim",
+      "morphology": [
+        [
+          "ἥκω",
+          "V.PERF.ACT.IND.3SG"
+        ],
+        [
+          "φαλάκρωμα",
+          "N-NSN"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Γάζαν",
+          "PROPN"
+        ],
+        [
+          "ἀπορρίπτω",
+          "V-API-3S"
+        ],
+        [
+          "Ἀσκάλων",
+          "N-NSF"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "κατάλοιπος",
+          "A.NOM.PL.M"
+        ],
+        [
+          "Ἐνακείμ",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "notes": [
+        "The pinned ἀπερίφη is singular; the coordinate phrase adds the survivors of Enakeim without repeating the verb."
+      ],
+      "source_ref": [
+        29,
+        5,
+        null
+      ]
+    },
+    "mapping_provenance": "The first cutting question in Swete 29:6 corresponds to the last question in MT47:5; keep the native divisions in the shared passage group.",
+    "lxx_continuations": [
+      {
+        "literal": "until|when|will you cut|the|sword of|the|Lord|until|when|not|will you be quiet|return|into|the|sheath of|your|rest|and|be lifted",
+        "direct": "1,2:How long|3:will you cut|,|+:O~English marks the address|5:sword|6:of the|7:Lord|?|8,9:How long|11:will you|10:not|11:be quiet|?|12:Return|13:into|16:your|15:sheath|;|17:rest|18:and|19:be lifted|.”",
+        "omit": {
+          "4": "English vocative takes no article",
+          "14": "English possessive replaces article"
+        },
+        "transliteration": "heōs|tinos|kopseis|hē|machaira|tou|kyriou|heōs|tinos|ouch|hēsychaseis|apokatastēthi|eis|ton|koleon|sou|anapausai|kai|eparthēti",
+        "morphology": [
+          [
+            "ἕως",
+            "PREP"
+          ],
+          [
+            "τίς",
+            "REL.GEN.SG.M"
+          ],
+          [
+            "κόπτω",
+            "V-FAI-2S"
+          ],
+          [
+            "ὁ",
+            "ART.NOM.SG.F"
+          ],
+          [
+            "μάχαιρα",
+            "N.NOM.SG.F"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.SG.M"
+          ],
+          [
+            "κύριος",
+            "N.GEN.SG.M"
+          ],
+          [
+            "ἕως",
+            "PREP"
+          ],
+          [
+            "τίς",
+            "REL.GEN.SG.M"
+          ],
+          [
+            "οὐ",
+            "PARTICLE"
+          ],
+          [
+            "ἡσυχάζω",
+            "V.FUT.ACT.IND.2SG"
+          ],
+          [
+            "ἀποκαθίστημι",
+            "V-APM-2S"
+          ],
+          [
+            "εἰς",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.SG.M"
+          ],
+          [
+            "κολεός",
+            "N-ASM"
+          ],
+          [
+            "σύ",
+            "PRON.GEN.SG.2"
+          ],
+          [
+            "ἀναπαύω",
+            "V-AMM-2S"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ἐπαίρω",
+            "V-APM-2S"
+          ]
+        ],
+        "notes": [
+          "Greek preserves two separate “how long” questions, with a nonlexical printed marker before the sword’s article. The last command is “be lifted,” not the Hebrew “be still.”"
+        ],
+        "source_ref": [
+          29,
+          6,
+          null
+        ]
+      }
+    ],
+    "mt_through": 6,
+    "mapping_relation": "span"
+  },
+  "6": {
+    "mt": {
+      "literal": "alas|sword|of|Yahweh|until|where|not|will you be quiet|gather yourself|into|sheath of|your|rest|and|be still",
+      "direct": "“|1:Alas|,|2:sword|3:of|4:Yahweh|,|5,6:how long|8:will you|7:not|8:be quiet|?|9:Gather yourself|10:into|12:your|11:sheath|;|13:rest|14:and|15:be still|!”",
+      "omit": {},
+      "transliteration": "hôy|ḥereḇ|la|yəhwāh|ʿaḏ|ʾānā|lōʾ|ṯišqōṭî|hēʾāsp̄î|ʾal|taʿrē|ḵ|hērāḡəʿî|wā|dōmmî",
+      "notes": [
+        "Hebrew ends “be still,” while Swete’s final verb literally calls for the sword to be lifted or raised."
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "how|will you be quiet|when|Yahweh|has commanded|to|her|against|Ashkelon|and|against|shore of|the|sea|there|he appointed|her",
+      "direct": "1:How|2:will you be quiet|3:when|4:Yahweh|5:has given orders|6:to|7:her|?|8:Against|9:Ashkelon|10:and|11:against|12:the shore of|13:the|14:sea|,|15:there|16:he appointed|17:her|.",
+      "omit": {},
+      "transliteration": "ʾêḵ|tišqōṭî|wa|yəhwāh|ṣiwwāh|lā|h|ʾel|ʾašqəlôn|wə|ʾel|ḥôp̄|ha|yyām|šām|yəʿāḏā|h",
+      "notes": [
+        "Hebrew switches to third-person feminine suffixes for the sword after “how will you be quiet?” Swete also uses a feminine pronoun in its command clause and adds rising against the survivors."
+      ]
+    },
+    "lxx": {
+      "literal": "how|will you be quiet|when|the Lord|commanded|her|against|the|Ashkelon|and|against|the|coastal places|against|the|survivors|to rise up",
+      "direct": "1:How|2:will you be quiet|3:when|4:the Lord|5:commanded|6:her|17:to rise up|7:against|9:Ashkelon|10:and|11:against|12:the|13:coastal places|,|14:against|15:the|16:survivors|?",
+      "omit": {
+        "8": "English proper name takes no article"
+      },
+      "transliteration": "pōs|hēsychaseis|kai|Kyrios|eneteilato|autēi|epi|tēn|Askalōna|kai|epi|tas|parathalassious|epi|tas|kataloipous|epegerthēnai",
+      "morphology": [
+        [
+          "πῶς",
+          "ADV"
+        ],
+        [
+          "ἡσυχάζω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐντέλλομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.F"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Ἀσκάλων",
+          "N.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "παραθαλάσσιος",
+          "A-APF"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "κατάλοιπος",
+          "A.ACC.PL.M"
+        ],
+        [
+          "ἐπεγείρω",
+          "V-APN"
+        ]
+      ],
+      "notes": [
+        "The Greek has an explicit group of survivors and the infinitive “to rise up” against them. Hebrew instead says that God appointed the sword there."
+      ],
+      "source_ref": [
+        29,
+        7,
+        null
+      ]
+    },
+    "mapping_provenance": "This Philistine oracle is native Swete Jeremiah 29:1–7, retaining the native paragraphs and labels."
+  }
+}

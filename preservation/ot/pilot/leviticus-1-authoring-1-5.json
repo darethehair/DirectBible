@@ -1,0 +1,562 @@
+{
+  "1": {
+    "mt": {
+      "transliteration": "wa|yyiqrāʾ|ʾel|mōšeh|wa|yəḏabbēr|YHWH|ʾēlāy|w|mē|ʾōhel|môʿēḏ|lē|ʾmōr",
+      "literal": "and|he called|to|Moses|and|spoke|Yahweh|to|him|from|tent of|meeting|to|say",
+      "direct": "1:And|2:he called|3:to|4:Moses|,|5:and|7:Yahweh|6:spoke|8:to|9:him|10:from|11:the tent of|12:meeting|,|14:saying|:",
+      "omit": {
+        "13": "English participle takes no infinitive marker"
+      }
+    },
+    "lxx": {
+      "transliteration": "Kai|anekalesen|Mōysēn|kai|elalēsen|Kyrios|autōi|ek|tēs|skēnēs|tou|martyriou|legōn",
+      "literal": "and|he called|Moses|and|spoke|the Lord|to him|from|the|tent|of the|testimony|saying",
+      "direct": "1:And|2:he called|3:Moses|,|4:and|6:the Lord|5:spoke|7:to him|8:from|9:the|10:tent|11:of the|12:testimony|,|13:saying|:",
+      "omit": {},
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀνακαλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Μωυσῆν",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "σκηνή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.N"
+        ],
+        [
+          "μαρτύριον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ]
+      ],
+      "source_ref": [
+        1,
+        1,
+        null
+      ],
+      "notes": [
+        "The pinned Greek begins with Latin-capital KAI, understood as καί."
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek has tent of testimony rather than tent of meeting."
+  },
+  "2": {
+    "mt": {
+      "transliteration": "dabbēr|ʾel|bənê|yiśrāʾēl|wə|ʾāmartā|ʾălē|hem|ʾāḏām|kî|yaqrîḇ|mi|kem|qorbān|la|YHWH|min|ha|bəhēmā|min|ha|bāqār|û|min|ha|ṣṣōʾn|taqrîḇû|ʾeṯ|qorbānə|ḵem",
+      "literal": "speak|to|sons of|Israel|and|you shall say|to|them|a person|when|brings near|from|you|an offering|to the|Yahweh|from|the|livestock|from|the|herd|and|from|the|flock|you shall bring near|~Direct object marker|offering|your",
+      "direct": "1:Speak|2:to|3:the sons of|4:Israel|5:and|6:you shall say|7:to|8:them|:|10:When|9:a person|12:from among|13:you|11:brings|14:an offering|15:to|16:Yahweh|,|17:from|18:the|19:livestock|,|20:from|21:the|22:herd|23:and|24:from|25:the|26:flock|27:you shall bring|30:your|29:offering|.",
+      "omit": {
+        "28": "Direct object marker"
+      }
+    },
+    "lxx": {
+      "transliteration": "Lalēson|tois|hyiois|Israēl|kai|ereis|pros|autous|Hanthrōpos|ex|hymōn|ean|prosagagēi|dōra|tōi|kyriōi|apo|tōn|ktēnōn|kai|apo|tōn|boōn|kai|apo|tōn|probatōn|prosoisete|ta|dōra|hymōn",
+      "literal": "speak|to the|sons|of Israel|and|you will say|to|them|a person|from|you|if|brings|gifts|to the|Lord|from|the|animals|and|from|the|cattle|and|from|the|sheep|you will bring|the|gifts|your",
+      "direct": "1:Speak|2:to the|3:sons|4:of Israel|5:and|6:you will say|7:to|8:them|:|12:If|9:a person|10:from among|11:you|13:brings|14:gifts|15:to the|16:Lord|,|17:from|18:the|19:animals|20:and|21:from|22:the|23:cattle|24:and|25:from|26:the|27:sheep|28:you will bring|31:your|30:gifts|.",
+      "omit": {
+        "29": "Article absorbed by possessive"
+      },
+      "morphology": [
+        [
+          "λαλέω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.PL.2"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "προσάγω",
+          "V.AOR.ACT.SUBJ.3SG"
+        ],
+        [
+          "δῶρον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.N"
+        ],
+        [
+          "κτῆνος",
+          "N.GEN.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "βοῦς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.N"
+        ],
+        [
+          "πρόβατον",
+          "N.GEN.PL.N"
+        ],
+        [
+          "προσφέρω",
+          "V.FUT.ACT.IND.2PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "δῶρον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.PL.2"
+        ]
+      ],
+      "source_ref": [
+        1,
+        2,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek repeats the preposition and conjunction in its list."
+  },
+  "3": {
+    "mt": {
+      "transliteration": "ʾim|ʿōlāh|qorbān|ô|min|ha|bāqār|zāḵār|tāmîm|yaqrîḇe|nnû|ʾel|peṯaḥ|ʾōhel|môʿēḏ|yaqrîḇ|ʾōṯ|ô|li|rəṣōn|ô|li|p̄ənê|YHWH",
+      "literal": "if|a burnt offering|offering|his|from|the|herd|a male|unblemished|he shall bring|it|to|entrance of|tent of|meeting|he shall bring|~Direct object marker|it|for|acceptance|his|to|face of|Yahweh",
+      "direct": "1:If|4:his|3:offering|+:is~Supplied for English syntax|2:a burnt offering|5:from|6:the|7:herd|,|10:he shall bring|11:it|+:as an~Supplied for English syntax|9:unblemished|8:male|;|12:to|13:the entrance of|14:the tent of|15:meeting|16:he shall bring|18:it|19:for|21:his|20:acceptance|22,23:before|24:Yahweh|.",
+      "omit": {
+        "17": "Direct object marker"
+      }
+    },
+    "lxx": {
+      "transliteration": "Ean|holokautōma|to|dōron|autou|ek|tōn|boōn|arsen|amōmon|prosaxei|pros|tēn|thyran|tēs|skēnēs|tou|martyriou|prosoisei|auto|dekton|autōi|enantion|Kyriou",
+      "literal": "if|a whole burnt offering|the|gift|his|from|the|cattle|a male|unblemished|he will bring|to|the|door|of the|tent|of the|testimony|he will bring|it|acceptable|to him|before|the Lord",
+      "direct": "1:If|5:his|4:gift|+:is~Supplied for English syntax|2:a whole burnt offering|6:from|7:the|8:cattle|,|11:he will bring|+:an~Supplied for English syntax|10:unblemished|9:male|;|12:to|13:the|14:door|15:of the|16:tent|17:of the|18:testimony|19:he will bring|20:it|21:acceptable|22:to him|23:before|24:the Lord|.",
+      "omit": {
+        "3": "Article absorbed by possessive"
+      },
+      "morphology": [
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "ὁλοκαύτωμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "δῶρον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "βοῦς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ἄρσην",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "ἄμωμος",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "προσάγω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "θύρα",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "σκηνή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.N"
+        ],
+        [
+          "μαρτύριον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "προσφέρω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.N"
+        ],
+        [
+          "δεκτός",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "ἐναντίον",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        1,
+        3,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "transliteration": "wə|sāmaḵ|yāḏ|ô|ʿal|rōʾš|hā|ʿōlāh|wə|nirṣāh|l|ô|lə|ḵappēr|ʿālāy|w",
+      "literal": "and|he shall lay|hand|his|on|head of|the|burnt offering|and|it shall be accepted|for|him|to|make atonement|for|him",
+      "direct": "1:And|2:he shall lay|4:his|3:hand|5:on|6:the head of|7:the|8:burnt offering|,|9:and|10:it shall be accepted|11:for|12:him|13:to|14:make atonement|15:for|16:him|.",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "kai|epithēsei|tēn|peri|autou",
+      "literal": "and|he will lay|the|concerning|him",
+      "direct": "1:And|2:he will lay|3:the|+:thing~Supplied to express the incomplete nominal phrase|4:for|5:him|.",
+      "omit": {},
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιτίθημι",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        1,
+        4,
+        null
+      ],
+      "notes": [
+        "The pinned Swete verse is incomplete (καὶ ἐπιθήσει τὴν περὶ αὐτοῦ). No missing hand, head or atonement wording is imported from other editions."
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek pinned text is fragmentary and lacks most of the Hebrew verse."
+  },
+  "5": {
+    "mt": {
+      "transliteration": "wə|šāḥaṭ|ʾeṯ|ben|ha|bāqār|li|p̄ənê|YHWH|wə|hiqrîḇû|bənê|ʾahărōn|ha|kōhănîm|ʾeṯ|ha|dām|wə|zārəqû|ʾeṯ|ha|dām|ʿal|ha|mmizbēaḥ|sāḇîḇ|ʾăšer|peṯaḥ|ʾōhel|môʿēḏ",
+      "literal": "and|he shall slaughter|~Direct object marker|son of|the|herd|to|face of|Yahweh|and|shall bring near|sons of|Aaron|the|priests|~Direct object marker|the|blood|and|shall splash|~Direct object marker|the|blood|on|the|altar|all around|which|entrance of|tent of|meeting",
+      "direct": "1:And|2:he shall slaughter|5:the|4,6:young bull|7,8:before|9:Yahweh|,|10:and|12:the sons of|13:Aaron|,|14:the|15:priests|,|11:shall bring|17:the|18:blood|19:and|20:shall splash|22:the|23:blood|24:on|25:the|26:altar|28:which|+:is at~Supplied for English syntax|29:the entrance of|30:the tent of|31:meeting|27:all around|.",
+      "omit": {
+        "3": "Direct object marker",
+        "16": "Direct object marker",
+        "21": "Direct object marker"
+      }
+    },
+    "lxx": {
+      "transliteration": "kai|sphaxousi|ton|moschon|enati|Kyriou|kai|pros|oisousin|hoi|hiereis|hoi|hyioi|Aarōn|to|haima|kai|proscheousin|to|haima|epi|to|thysiastērion|kyklōi|to|epi|tōn|thyrōn|tēs|skēnēs|tou|ma|tyriou",
+      "literal": "and|they will slaughter|the|calf|before|the Lord|and|will bring|+|the|priests|the|sons|of Aaron|the|blood|and|will pour|the|blood|on|the|altar|around|the|at|the|doors|of the|tent|of the|testimony|+",
+      "direct": "1:And|2:they will slaughter|3:the|4:calf|5:before|6:the Lord|,|7:and|10:the|11:priests|,|12:the|13:sons|14:of Aaron|,|8,9:will bring|15:the|16:blood|17:and|18:will pour|19:the|20:blood|21:on|22:the|23:altar|25:that is|26:at|27:the|28:doors|29:of the|30:tent|31:of the|32,33:testimony|24:all around|.",
+      "omit": {},
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "σφάζω",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "μόσχος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἔναντι",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "προσφέρω",
+          "FRAGMENT"
+        ],
+        [
+          "προσφέρω",
+          "FRAGMENT"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἀαρὼν",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "αἷμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "προσχέω",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "αἷμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "θυσιαστήριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "κύκλῳ",
+          "ADV"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.F"
+        ],
+        [
+          "θύρα",
+          "N.GEN.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "σκηνή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.N"
+        ],
+        [
+          "μαρτύριον",
+          "FRAGMENT"
+        ],
+        [
+          "μαρτύριον",
+          "FRAGMENT"
+        ]
+      ],
+      "source_ref": [
+        1,
+        5,
+        null
+      ],
+      "notes": [
+        "Pinned split προσ / οίσουσιν and μὰ / τυρίου each denote one word. The Greek slaughter verb is plural, unlike the MT."
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek has plural slaughter and explicitly names the calf."
+  }
+}

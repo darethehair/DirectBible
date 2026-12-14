@@ -1,0 +1,61 @@
+{
+ "17":{
+  "mt":{
+   "transliteration":"wa|yyēḏaʿ|qayin|ʾeṯ|ʾišt|ô|wa|ttahar|wa|ttēleḏ|ʾeṯ|ḥănôḵ|wa|yəhî|bōne|ʿîr|wa|yyiqrāʾ|šēm|hā|ʿîr|kə|šēm|bən|ô|ḥănôḵ",
+   "literal":"And|knew|Cain|~Direct-object marker|wife|his|and|she conceived|and|she bore|~Direct-object marker|Enoch|and|he was|building|a city|and|he called|name of|the|city|according to|name of|son|his|Enoch",
+   "direct":"1:And|3:Cain|2:knew|6:his|5:wife|,|7:and|8:she conceived|9:and|10:bore|12:Enoch|.|13:And|14:he was|15:building|+:a~English indefinite article|16:city|,|17:and|18:he called|+:the~English article for the construct noun|19:name of|20:the|21:city|26:Enoch|,|22:after|+:the~English article for the construct noun|23:name of|25:his|24:son|.",
+   "omit":{"4":"Direct-object marker","11":"Direct-object marker"}
+  },
+  "lxx":{
+   "morphology":[["καί","CONJ"],["γινώσκω","V.AOR.ACT.IND.3SG"],["Κάιν","PROPN"],["ὁ","ART.ACC.SG.F"],["γυνή","N.ACC.SG.F"],["αὐτός","PRON.GEN.SG.M"],["καί","CONJ"],["συλλαμβάνω","V.AOR.ACT.PTCP.NOM.SG.F"],["τίκτω","V.AOR.ACT.IND.3SG"],["ὁ","ART.ACC.SG.M"],["Ἑνώχ","PROPN"],["καί","CONJ"],["εἰμί","V.IMPF.ACT.IND.3SG"],["οἰκοδομέω","V.PRES.ACT.PTCP.NOM.SG.M"],["πόλις","N.ACC.SG.F"],["καί","CONJ"],["ἐπονομάζω","V.AOR.ACT.IND.3SG"],["ὁ","ART.ACC.SG.F"],["πόλις","N.ACC.SG.F"],["ἐπί","PREP"],["ὁ","ART.DAT.SG.N"],["ὄνομα","N.DAT.SG.N"],["ὁ","ART.GEN.SG.M"],["υἱός","N.GEN.SG.M"],["αὐτός","PRON.GEN.SG.M"],["Ἑνώχ","PROPN"]],
+   "transliteration":"Kai|egnō|Kain|tēn|gynaika|autou|kai|syllabousa|eteken|ton|Henōch|kai|ēn|oikodomōn|polin|kai|epōnomasen|tēn|polin|epi|tōi|onomati|tou|hyiou|autou|Enōch",
+   "literal":"And|knew|Cain|the|wife|of him|and|having conceived|she bore|the|Enoch|and|he was|building|a city|and|he named|the|city|after|the|name|of the|son|of him|Enoch",
+   "direct":"1:And|3:Cain|2:knew|6:his|5:wife|,|7:and|8:after conceiving|,|9:she bore|11:Enoch|.|12:And|13:he was|14:building|+:a~English indefinite article|15:city|,|16:and|17:he named|18:the|19:city|20:after|21:the|22:name|23:of|25:his|24:son|,|26:Enoch|.",
+   "omit":{"4":"English possessive supplies definiteness","10":"Article before a name unexpressed in English"}
+  }
+ },
+ "18":{
+  "mt":{
+   "transliteration":"wa|yyiwwālēḏ|la|ḥănôḵ|ʾeṯ|ʿîrāḏ|wə|ʿîrāḏ|yālaḏ|ʾeṯ|məḥûyāʾēl|û|məḥiyyāʾēl|yālaḏ|ʾeṯ|məṯûšāʾēl|û|məṯûšāʾēl|yālaḏ|ʾeṯ|lāmeḵ",
+   "literal":"And|was born|to|Enoch|~Object marker before the passive subject|Irad|and|Irad|fathered|~Direct-object marker|Mehujael|and|Mehijael|fathered|~Direct-object marker|Methushael|and|Methushael|fathered|~Direct-object marker|Lamech",
+   "direct":"1:And|6:Irad|2:was born|3:to|4:Enoch|,|7:and|8:Irad|9:fathered|11:Mehujael|,|12:and|13:Mehijael|14:fathered|16:Methushael|,|17:and|18:Methushael|19:fathered|21:Lamech|.",
+   "omit":{"5":"Object marker before the passive subject","10":"Direct-object marker","15":"Direct-object marker","20":"Direct-object marker"},
+   "notes":["The two successive spellings of Mehujael and Mehijael follow the Hebrew source."]
+  },
+  "lxx":{
+   "morphology":[["γίνομαι","V.AOR.PASS.IND.3SG"],["δέ","CONJ"],["ὁ","ART.DAT.SG.M"],["Ἑνώχ","PROPN"],["Γαιδάδ","PROPN"],["καί","CONJ"],["Γαιδάδ","PROPN"],["γεννάω","V.AOR.ACT.IND.3SG"],["ὁ","ART.ACC.SG.M"],["Μαιήλ","PROPN"],["καί","CONJ"],["Μαιήλ","PROPN"],["γεννάω","V.AOR.ACT.IND.3SG"],["ὁ","ART.ACC.SG.M"],["Μαθουσαλά","PROPN"],["καί","CONJ"],["Μαθουσαλά","PROPN"],["γεννάω","V.AOR.ACT.IND.3SG"],["ὁ","ART.ACC.SG.M"],["Λάμεχ","PROPN"]],
+   "transliteration":"egenēthē|de|tōi|Henōch|Gaidad|kai|Gaidad|egennēsen|ton|Maiēl|kai|Maiēl|egennēsen|ton|Mathousala|kai|Mathousala|egennēsen|ton|Lamech",
+   "literal":"was born|and|to the|Enoch|Gaidad|and|Gaidad|fathered|the|Maiel|and|Maiel|fathered|the|Mathusala|and|Mathusala|fathered|the|Lamech",
+   "direct":"2:And|5:Gaidad|1:was born|3:to|4:Enoch|,|6:and|7:Gaidad|8:fathered|10:Maiel|,|11:and|12:Maiel|13:fathered|15:Mathusala|,|16:and|17:Mathusala|18:fathered|20:Lamech|.",
+   "omit":{"9":"Article before a name unexpressed in English","14":"Article before a name unexpressed in English","19":"Article before a name unexpressed in English"}
+  }
+ },
+ "19":{
+  "mt":{
+   "transliteration":"wa|yyiqqaḥ|l|ô|lemeḵ|šətê|nāšîm|šēm|hā|ʾaḥaṯ|ʿāḏā|wə|šēm|ha|ššēnîṯ|ṣillā",
+   "literal":"And|took|for|himself|Lamech|two|wives|name of|the|one|Adah|and|name of|the|second|Zillah",
+   "direct":"1:And|5:Lamech|2:took|6:two|7:wives|3:for|4:himself|.|+:The~English article for the construct noun|8:name of|9:the|10:one|+:was~English copula in the Hebrew naming clause|11:Adah|,|12:and|+:the~English article for the construct noun|13:name of|14:the|15:second|+:was~English copula in the Hebrew naming clause|16:Zillah|."
+  },
+  "lxx":{
+   "morphology":[["καί","CONJ"],["λαμβάνω","V.AOR.ACT.IND.3SG"],["ἑαυτοῦ","PRON.DAT.SG.M"],["Λάμεχ","PROPN"],["δύο","NUM"],["γυνή","N.ACC.PL.F"],["ὄνομα","N.NOM.SG.N"],["ὁ","ART.DAT.SG.F"],["εἷς","NUM.DAT.SG.F"],["Ἀδά","PROPN"],["καί","CONJ"],["ὄνομα","N.NOM.SG.N"],["ὁ","ART.DAT.SG.F"],["δεύτερος","ADJ.DAT.SG.F"],["Σέλλα","PROPN"]],
+   "transliteration":"kai|elaben|heautōi|Lamech|dyo|gynaikas|onoma|tēi|miai|Ada|kai|onoma|tēi|deuterai|Sella",
+   "literal":"And|took|for himself|Lamech|two|wives|name|to the|one|Ada|and|name|to the|second|Sella",
+   "direct":"1:And|4:Lamech|2:took|5:two|6:wives|3:for himself|.|+:The~English definite article in the naming clause|7:name|8:of the|9:one|+:was~English copula in the naming clause|10:Ada|,|11:and|+:the~English definite article in the naming clause|12:name|13:of the|14:second|+:was~English copula in the naming clause|15:Sella|."
+  }
+ },
+ "20":{
+  "mt":{
+   "transliteration":"wa|ttēleḏ|ʿāḏā|ʾeṯ|yāḇāl|hûʾ|hāyā|ʾăḇî|yōšēḇ|ʾōhel|û|miqne",
+   "literal":"And|bore|Adah|~Direct-object marker|Jabal|he|was|father of|dweller|tent|and|livestock",
+   "direct":"1:And|3:Adah|2:bore|5:Jabal|.|6:He|7:was|+:the~English article for the construct noun|8:father of|9:those who live|+:in~English preposition for the dwelling place|10:tents|11:and|+:keep~English verb supplied for the livestock expression|12:livestock|.",
+   "omit":{"4":"Direct-object marker"}
+  },
+  "lxx":{
+   "morphology":[["καί","CONJ"],["τίκτω","V.AOR.ACT.IND.3SG"],["Ἀδά","PROPN"],["ὁ","ART.ACC.SG.M"],["Ἰωβέλ","PROPN"],["οὗτος","DEM.NOM.SG.M"],["εἰμί","V.IMPF.ACT.IND.3SG"],["ὁ","ART.NOM.SG.M"],["πατήρ","N.NOM.SG.M"],["οἰκέω","V.PRES.ACT.PTCP.GEN.PL.M"],["ἐν","PREP"],["σκηνή","N.DAT.PL.F"],["κτηνοτρόφος","N.GEN.PL.M"]],
+   "transliteration":"kai|eteken|Ada|ton|Iōbel|houtos|ēn|ho|patēr|oikountōn|en|skēnais|ktēnotrophōn",
+   "literal":"And|bore|Ada|the|Iobel|this one|was|the|father|of those dwelling|in|tents|of herders",
+   "direct":"1:And|3:Ada|2:bore|5:Iobel|.|6:He|7:was|8:the|9:father|+:of~English links the father with the genitive herders|13:herders|10:who lived|11:in|12:tents|.",
+   "omit":{"4":"Article before a name unexpressed in English"}
+  }
+ }
+}

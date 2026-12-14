@@ -1,0 +1,139 @@
+{
+  "description": "Reviewed starter identity mappings for conventional English biblical names. Candidates only; verify the entity and occurrence in context. Preserve source and transliteration; do not apply global substitutions. Not an exhaustive lexicon.",
+  "entries": [
+    {
+      "english": "David",
+      "hebrew": [
+        "דוד",
+        "דויד"
+      ],
+      "greek": [
+        "Δαυείδ",
+        "Δαυίδ",
+        "Δαβίδ"
+      ],
+      "english_variants_to_review": [
+        "Dauid",
+        "Daueid",
+        "Dawid"
+      ]
+    },
+    {
+      "english": "Absalom",
+      "hebrew": [
+        "אבשלום",
+        "אבישלום"
+      ],
+      "greek": [
+        "Ἀβεσσαλώμ"
+      ],
+      "english_variants_to_review": [
+        "Abessalom"
+      ]
+    },
+    {
+      "english": "Abraham",
+      "hebrew": [
+        "אברהם"
+      ],
+      "greek": [
+        "Ἀβραάμ"
+      ],
+      "english_variants_to_review": [
+        "Abraam"
+      ]
+    },
+    {
+      "english": "Moses",
+      "hebrew": [
+        "משה"
+      ],
+      "greek": [
+        "Μωυσῆς",
+        "Μωϋσῆς"
+      ],
+      "english_variants_to_review": [
+        "Moyses",
+        "Mouses",
+        "Moshe"
+      ]
+    },
+    {
+      "english": "Jacob",
+      "hebrew": [
+        "יעקב"
+      ],
+      "greek": [
+        "Ἰακώβ"
+      ],
+      "english_variants_to_review": [
+        "Iakob",
+        "Yaakov"
+      ]
+    },
+    {
+      "english": "Solomon",
+      "hebrew": [
+        "שלמה"
+      ],
+      "greek": [
+        "Σαλωμών",
+        "Σολομών"
+      ],
+      "english_variants_to_review": [
+        "Salomon",
+        "Shlomo"
+      ]
+    },
+    {
+      "english": "Jerusalem",
+      "hebrew": [
+        "ירושלים",
+        "ירושלם"
+      ],
+      "aramaic": [
+        "ירושלם"
+      ],
+      "greek": [
+        "Ἱερουσαλήμ",
+        "Ἱεροσόλυμα"
+      ],
+      "english_variants_to_review": [
+        "Hierousalem",
+        "Hierosolyma",
+        "Yerushalayim"
+      ]
+    },
+    {
+      "english": "Egypt",
+      "hebrew": [
+        "מצרים"
+      ],
+      "greek": [
+        "Αἴγυπτος"
+      ],
+      "english_variants_to_review": [
+        "Aigyptos",
+        "Mitsrayim"
+      ]
+    },
+    {
+      "english": "Jesus",
+      "greek": [
+        "Ἰησοῦς"
+      ],
+      "context": "Jesus of Nazareth or another individual conventionally called Jesus; not automatically Joshua."
+    },
+    {
+      "english": "Joshua",
+      "hebrew": [
+        "יהושע",
+        "ישוע"
+      ],
+      "greek": [
+        "Ἰησοῦς"
+      ],
+      "context": "Joshua son of Nun or another individual conventionally called Joshua; do not globally convert Jesus or Jeshua."
+    }
+  ]
+}

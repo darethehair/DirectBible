@@ -1,0 +1,535 @@
+{
+  "1": {
+    "mt": {
+      "literal": "for the|director|a psalm|of|David",
+      "direct": "1:For the|2:director|.|3:A psalm|4:of|5:David|.",
+      "omit": {},
+      "transliteration": "la|mənaṣṣēaḥ|mizmôr|lə|ḏāwiḏ"
+    },
+    "lxx": {
+      "literal": "for|the|end|a psalm|for|Dauid",
+      "direct": "1:For|2:the|3:end|.|4:A psalm|5:for|6:Dauid|.",
+      "omit": {},
+      "transliteration": "Eis|to|telos|psalmos|tōi|Daueid",
+      "morphology": [
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "τέλος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ψαλμός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "source_ref": [
+        12,
+        1,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "until|when|Yahweh|will you forget|me|forever|until|when|will you hide|∅|face of|your|from|me",
+      "direct": "1,2:How long|,|3:Yahweh|,|4:will you forget|5:me|?|6:Forever|?|7,8:How long|9:will you hide|12:your|11:face|13:from|14:me|?",
+      "omit": {
+        "10": "Direct-object marker is not separately expressed in English"
+      },
+      "transliteration": "ʿaḏ|ʾānā|YHWH|tiškāḥē|nî|neṣaḥ|ʿaḏ|ʾānā|tastîr|ʾeṯ|pāne|ḵā|mimme|nnî"
+    },
+    "lxx": {
+      "literal": "until|when|Lord|will you forget|me|to|the end|until|when|will you turn away|the|face|your|from|me",
+      "direct": "1,2:How long|,|3:Lord|,|4:will you forget|5:me|?|6,7:Forever|?|8,9:How long|10:will you turn away|11,13:your|12:face|14:from|15:me|?",
+      "omit": {},
+      "transliteration": "Heōs|pote|Kyrie|epilēsēi|mou|eis|telos|heōs|pote|apostrepseis|to|prosōpon|sou|apʼ|emou",
+      "morphology": [
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "ποτε",
+          "PARTICLE"
+        ],
+        [
+          "κύριος",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ἐπιλανθάνομαι",
+          "V.FUT.MID.IND.2SG"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "τέλος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "ποτε",
+          "PARTICLE"
+        ],
+        [
+          "ἀποστρέφω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ]
+      ],
+      "source_ref": [
+        12,
+        2,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "until|when|will I set|plans|in|soul of|my|sorrow|in|heart of|my|by day|until|when|will rise|enemy of|my|over|me",
+      "direct": "1,2:How long|3:will I set|4:plans|5:in|7:my|6:soul|,|8:sorrow|9:in|11:my|10:heart|12:by day|?|13,14:How long|15:will|17:my|16:enemy|15:rise|18:over|19:me|?",
+      "omit": {},
+      "transliteration": "ʿaḏ|ʾānā|ʾāšîṯ|ʿēṣôṯ|bə|nap̄šî|y|yāḡôn|bi|ləḇāḇ|y|yômām|ʿaḏ|ʾānā|yārûm|ʾōyəḇi|y|ʿālā|y"
+    },
+    "lxx": {
+      "literal": "until|when|will I set|plans|in|soul|my|pangs|in|heart|my|by day|until|when|will be lifted|the|enemy|my|over|me",
+      "direct": "1,2:How long|3:will I set|4:plans|5:in|7:my|6:soul|,|8:pangs|9:in|11:my|10:heart|12:by day|?|13,14:How long|15:will|16,18:my|17:enemy|15:be lifted|19:over|20:me|?",
+      "omit": {},
+      "transliteration": "heōs|tinos|thēsomai|boulas|en|psychēi|mou|odynas|en|kardiai|mou|hēmeras|heōs|pote|hypsōthēsetai|ho|echthros|mou|epʼ|eme",
+      "morphology": [
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "τίς",
+          "REL.GEN.SG.M"
+        ],
+        [
+          "τίθημι",
+          "V.FUT.MID.IND.1SG"
+        ],
+        [
+          "βουλή",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ψυχή",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ὀδύνη",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "καρδία",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ἡμέρα",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "ποτε",
+          "PARTICLE"
+        ],
+        [
+          "ὑψόω",
+          "V.FUT.PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἐχθρός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ]
+      ],
+      "source_ref": [
+        12,
+        3,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "look upon|∅|answer|me|Yahweh|God of|my|give light to|∅|eyes of|my|lest|I sleep|the|death",
+      "direct": "1:Look|,|3:answer|4:me|,|5:Yahweh|,|7:my|6:God|;|8:give light to|11:my|10:eyes|,|12:lest|13:I sleep|14:the|+:sleep of~Supplied for English syntax|15:death|.",
+      "omit": {
+        "2": "Imperative ending is not separately expressed in English",
+        "9": "Imperative ending is not separately expressed in English"
+      },
+      "transliteration": "habbîṭā|h|ʿănē|nî|YHWH|ʾĕlōhā|y|hāʾîrā|h|ʿênay|y|pen|ʾîšan|ha|māweṯ"
+    },
+    "lxx": {
+      "literal": "look upon|listen to|me|Lord|the|God|my|give light to|the|eyes|not|ever|I sleep|into|death",
+      "direct": "1:Look|,|2:listen to|3:me|,|4:Lord|,|5,7:my|6:God|;|8:give light to|9:the|10:eyes|,|11,12:lest|13:I sleep|14:into|15:death|.",
+      "omit": {},
+      "transliteration": "epiblepson|eisakouson|mou|Kyrie|ho|theos|mou|phōtison|tous|ophthalmous|mē|pote|hypnōsō|eis|thanaton",
+      "morphology": [
+        [
+          "ἐπιβλέπω",
+          "V.AOR.ACT.IMPV.2SG"
+        ],
+        [
+          "εἰσακούω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "κύριος",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "φωτίζω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "ὀφθαλμός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ποτε",
+          "PARTICLE"
+        ],
+        [
+          "ὑπνόω",
+          "V.FUT.ACT.IND.1SG"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "θάνατος",
+          "N.ACC.SG.M"
+        ]
+      ],
+      "notes": [
+        "Greek has the eyes without an explicit my; Hebrew has an explicit possessive suffix."
+      ],
+      "source_ref": [
+        12,
+        4,
+        null
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "lest|he says|enemy of|my|I have prevailed|and|adversaries of|my|they rejoice|when|I totter",
+      "direct": "1:Lest|4:my|3:enemy|2:say|,|“|5:I have prevailed|,|”|6:and|8:my|7:adversaries|9:rejoice|10:when|11:I totter|.",
+      "omit": {},
+      "transliteration": "pen|yōʾmar|ʾōyəḇi|y|yəḵāltî|w|ṣāra|y|yāḡîlû|kî|ʾemmôṭ"
+    },
+    "lxx": {
+      "literal": "not|ever|he should say|the|enemy|my|I prevailed|against|him|the ones|oppressing|me|will exult|if|I am shaken",
+      "direct": "1,2:Lest|4,6:my|5:enemy|3:say|,|“|7:I prevailed|8:against|9:him|.|”|10,11:Those oppressing|12:me|13:will exult|14:if|15:I am shaken|.",
+      "omit": {},
+      "transliteration": "mē|pote|eipēi|ho|echthros|mou|Ischysa|pros|auton|hoi|thlibontes|me|agalliasontai|ean|saleuthō",
+      "morphology": [
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ποτε",
+          "PARTICLE"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.SBJV.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἐχθρός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ἰσχύω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "θλίβω",
+          "V.PRES.ACT.PTCP.NOM.PL.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "ἀγαλλιάω",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "σαλεύω",
+          "V.AOR.PASS.SBJV.1SG"
+        ]
+      ],
+      "source_ref": [
+        12,
+        5,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "and|I|in|steadfast love of|your|I have trusted|will exult|heart of|my|in|deliverance of|your|I will sing|to|Yahweh|for|he dealt well|with|me",
+      "direct": "1:But|2:I|6:have trusted|3:in|5:your|4:steadfast love|;|9:my|8:heart|7:will exult|10:in|12:your|11:deliverance|.|13:I will sing|14:to|15:Yahweh|,|16:for|17:he dealt well|18:with|19:me|.",
+      "omit": {},
+      "transliteration": "wa|ʾănî|bə|ḥasdə|ḵā|ḇāṭaḥtî|yāḡēl|libbî|y|bi|yəšûʿāṯe|ḵā|ʾāšîrāh|la|yəhwāh|kî|ḡāmal|ʿālā|y"
+    },
+    "lxx": {
+      "literal": "I|but|in|the|mercy|your|I have hoped|will exult|the|heart|my|in|the|deliverance|your|I will sing|to the|Lord|the one|having done good to|me|and|I will sing praise|to the|name|of the Lord|the|Most High",
+      "direct": "2:But|1:I|7:have hoped|3:in|4,6:your|5:mercy|;|9,11:my|10:heart|8:will exult|12:in|13,15:your|14:deliverance|.|16:I will sing|17:to the|18:Lord|,|19,20:who has done good to|21:me|,|22:and|23:I will sing praise|24:to the|25:name|26:of the Lord|,|27:the|28:Most High|.",
+      "omit": {},
+      "transliteration": "egō|de|epi|tōi|eleei|sou|ēlpisa|agalliasetai|hē|kardia|mou|en|tōi|sōtēriōi|sou|aisō|tōi|kyriōi|tōi|euergetēsanti|me|kai|psalō|tōi|onomati|Kyriou|tou|hypsistou",
+      "morphology": [
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ἔλεος",
+          "N.DAT.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἐλπίζω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "ἀγαλλιάω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "καρδία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "σωτήριον",
+          "N.DAT.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ᾄδω",
+          "V.FUT.ACT.IND.1SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "εὐεργετέω",
+          "V.AOR.ACT.PTCP.DAT.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ψάλλω",
+          "V.FUT.ACT.IND.1SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ὕψιστος",
+          "ADJ.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "The final clause about singing praise to the name of the Lord Most High is explicit in Greek and absent from Hebrew 13:6."
+      ],
+      "source_ref": [
+        12,
+        6,
+        null
+      ]
+    }
+  }
+}

@@ -1,0 +1,769 @@
+{
+  "1": {
+    "mt": {
+      "literal": "and|spoke|Yahweh|to|Joshua|to|say",
+      "direct": "1:And|3:Yahweh|2:spoke|4:to|5:Joshua|6,7:saying|:",
+      "omit": {},
+      "transliteration": "wa|yəḏabbēr|YHWH|ʾel|yəhôšuaʿ|lē|ʾmōr"
+    },
+    "lxx": {
+      "literal": "and|spoke|Lord|to|Iesous|saying",
+      "direct": "1:And|+:the~Supplied for English syntax|3:Lord|2:spoke|4:to|5:Iesous|6:saying|:",
+      "omit": {},
+      "transliteration": "Kai|elalēsen|kyrios|tōi|Iēsoi|legōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἰησοῦς",
+          "N.DAT.SG.M"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ]
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "speak|to|sons of|Israel|to|say|give|for|yourselves|∅|cities of|the|refuge|which|I spoke|to|you|by|hand of|Moses",
+      "direct": "1:Speak|2:to|+:the~Supplied for English syntax|3:sons of|4:Israel|,|5,6:saying|:|7:give|8:for|9:yourselves|+:the~Supplied for English syntax|11:cities of|13:refuge|14:which|15:I spoke|16:to|17:you|18:by|+:the~Supplied for English syntax|19:hand of|20:Moses|.",
+      "omit": {
+        "12": "Article on Hebrew construct complement expressed before the whole phrase",
+        "10": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "dabbēr|ʾel|bənê|yiśrāʾēl|lē|ʾmōr|tənū|lā|ḵem|ʾeṯ|ʿārê|ha|miqlāṭ|ʾăšer|dibbartî|ʾălēy|ḵem|bə|yaḏ|mōšeh"
+    },
+    "lxx": {
+      "literal": "speak|to the|sons|of Israel|saying|give|the|cities|of the|refuges|which|I spoke|to|you|through|Moyses",
+      "direct": "1:Speak|2:to the|3:sons|4:of Israel|,|5:saying|:|6:give|7:the|8:cities|9:of|10:refuge|11:which|12:I spoke|13:to|14:you|15:through|16:Moyses|.",
+      "omit": {},
+      "transliteration": "Lalēson|tois|hyiois|Israēl|legōn|Dote|tas|poleis|tōn|phygadeutēriōn|has|eipa|pros|hymas|dia|Mōysē",
+      "morphology": [
+        [
+          "λαλέω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "υἱός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IMP.2PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "πόλις",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "φυγαδευτήριον",
+          "N.GEN.PL.N"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.PL.F"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.ACC.PL.2"
+        ],
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "Μωυσῆ",
+          "PROPN"
+        ]
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "to|flee|there|toward|one who kills|striker of|life|in|error|in|without|knowledge|and|they shall be|for|you|as|refuge|from|avenger of|the|blood",
+      "direct": "1:for|5:one who kills|,|+:one who~Supplied for English syntax|6:strikes|7:someone|8,9:by mistake|,|10,11:without|12:knowledge|,|+:to~Supplied for English syntax|2:flee|3,4:there|.|13:And|14:they shall be|15:for|16:you|17:as|+:a~Supplied for English syntax|18:refuge|19:from|+:the~Supplied for English syntax|20:avenger of|21:the|22:blood|.",
+      "omit": {},
+      "transliteration": "lā|nûs|šāmmā|h|rôṣēaḥ|makkēh|nep̄eš|bi|šəḡāḡāh|bi|ḇəlî|ḏāʿaṯ|wə|hāyû|lā|ḵem|lə|miqlāṭ|mi|gōʾēl|ha|dām",
+      "notes": [
+        "The two Hebrew expressions convey inadvertence and lack of knowledge. The refuge is from the blood-avenger."
+      ]
+    },
+    "lxx": {
+      "literal": "refuge|for the|one who struck|life|unintentionally|and|they will be|for you|the|cities|refuge|and|not|will die|the|killer|at the hand of|the|near kinsman avenging|the|blood|until|ever|he stands|before|the|assembly|for|judgment",
+      "direct": "+:a~Supplied for English syntax|1:refuge|2:for the|3:one who strikes|4:someone|5:unintentionally|.|6:And|9:the|10:cities|7:will be|8:for you|+:as a~Supplied for English syntax|11:refuge|,|12:and|15:the|16:killer|13,14:shall not die|17:at the hand of|18:the|19:near kinsman avenging|20:the|21:blood|22,23:until|24:he stands|25:before|26:the|27:assembly|28:for|29:judgment|.",
+      "omit": {},
+      "transliteration": "phygadeutērion|tōi|pataxanti|psychēn|akousiōs|kai|esontai|hymin|hai|poleis|phygadeutērion|kai|ouk|apothaneitai|ho|Phoneutēs|hypo|tou|anchisteuontos|to|haima|heōs|an|katastēi|enantion|tēs|synagōgēs|eis|krisin",
+      "morphology": [
+        [
+          "φυγαδευτήριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "πατάσσω",
+          "V.AOR.ACT.PTCP.DAT.SG.M"
+        ],
+        [
+          "ψυχή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἀκουσίως",
+          "ADV"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.DAT.PL.2"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "πόλις",
+          "N.ACC.PL.F"
+        ],
+        [
+          "φυγαδευτήριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἀποθνῄσκω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "φονευτής",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὑπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἀγχιστεύω",
+          "V.PRES.ACT.PTCP.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "αἷμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "ἄν",
+          "PARTICLE"
+        ],
+        [
+          "καθίστημι",
+          "V.AOR.ACT.SBJV.3SG"
+        ],
+        [
+          "ἐναντίον",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "συναγωγή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "κρίσις",
+          "N.ACC.SG.F"
+        ]
+      ],
+      "notes": [
+        "Swete has the assembly judgment clause here and no independent verses 4–6 in the pinned running text."
+      ]
+    },
+    "mt_through": 6,
+    "mapping_relation": "span",
+    "mapping_provenance": "MT 20:3–6 corresponds to Swete 20:3 only. Swete includes a shorter protection and judgment clause; it has no independent 20:4–6."
+  },
+  "4": {
+    "mt": {
+      "literal": "and|he shall flee|to|one|of|the|cities|the|these|and|he shall stand|entrance of|gate of|the|city|and|he shall speak|in|ears of|elders of|the|city|the|that|∅|words|his|and|they shall gather|∅|him|the|city|toward|to|them|and|they shall give|to|him|place|and|he shall live|with|them",
+      "direct": "1:And|2:he shall flee|3:to|4:one|5:of|9:these|7:cities|10:and|11:he shall stand|+:at the~Supplied for English syntax|12:entrance of|+:the~Supplied for English syntax|13:gate of|14:the|15:city|16:and|17:he shall speak|27:his|26:words|18,19:in the hearing of|+:the~Supplied for English syntax|20:elders of|24:that|22:city|.|28:And|29:they shall take|31:him|34:into|32:the|33:city|35:to|36:them|37:and|38:they shall give|39:to|40:him|+:a~Supplied for English syntax|41:place|,|42:and|43:he shall live|44:with|45:them|.",
+      "omit": {
+        "6": "Articles absorbed in these",
+        "8": "Articles absorbed in these",
+        "21": "Articles absorbed in that",
+        "23": "Articles absorbed in that",
+        "25": "Direct-object marker not separately expressed in English",
+        "30": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wə|nās|ʾel|ʾaḥaṯ|mē|he|ʿārîm|hā|ʾēlle|wə|ʿāmaḏ|peṯaḥ|šaʿar|hā|ʿîr|wə|ḏibbēr|bə|ʾoznê|ziqnê|hā|ʿîr|ha|hîʾ|ʾeṯ|dəḇārāy|w|wə|ʾāsp̄û|ʾōṯ|ô|hā|ʿîrā|h|ʾălēy|hem|wə|nāṯənû|l|ô|māqôm|wə|yāšaḇ|ʿimmā|m"
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "and|if|pursues|avenger of|the|blood|after|him|and|not|they shall hand over|∅|the|killer|into|hand|his|because|in|without|knowledge|he struck|∅|neighbor|his|and|not|hating|he|to|him|from|yesterday|day before yesterday",
+      "direct": "1:And|2:if|+:the~Supplied for English syntax|4:avenger of|5:the|6:blood|3:pursues|7:after|8:him|,|+:they shall~Supplied for English syntax|10:not|11:hand over|13:the|14:killer|15:into|17:his|16:hand|,|18:because|19,20:without|21:knowledge|22:he struck|25:his|24:neighbor|26:and|29:he|+:had~Supplied for English syntax|27:not|28:hated|30,31:him|32,33,34:previously|.",
+      "omit": {
+        "9": "Resumptive conjunction after the condition not repeated in English",
+        "12": "Direct-object marker not separately expressed in English",
+        "23": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wə|ḵî|yirdōp̄|gōʾēl|ha|dām|ʾaḥărāy|w|wə|lōʾ|yasgîrû|ʾeṯ|hā|rōṣēaḥ|bə|yāḏ|ô|kî|ḇi|ḇəlî|ḏaʿaṯ|hikkāh|ʾeṯ|rēʿē|hû|wə|lōʾ|śōnēʾ|hûʾ|l|ô|mi|təmôl|šilšôm",
+      "notes": [
+        "The end uses a Hebrew yesterday and the day before idiom, not a requirement limited to two days."
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "and|he shall live|in the|city|the|that|until|standing|his|before|face of|the|assembly|for the|judgment|until|death of|the|priest|the|great|who|will be|in the|days|the|those|then|shall return|the|killer|and|shall come|to|city|his|and|to|house|his|to|the|city|which|he fled|from|there",
+      "direct": "1:And|2:he shall live|3:in|6:that|4:city|7:until|9:he|8:stands|10,11:before|12:the|13:assembly|14:for|15:judgment|,|16:until|+:the~Supplied for English syntax|17:death of|+:the~Supplied for English syntax|21:high|19:priest|22:who|23:will be|24:in|27:those|25:days|.|28:Then|30:the|31:killer|29:shall return|32:and|33:shall come|34:to|36:his|35:city|37:and|38:to|40:his|39:house|,|41:to|42:the|43:city|44,46,47:from which|45:he had fled|.",
+      "omit": {
+        "5": "Article absorbed in that",
+        "18": "Repeated articles folded into high-priest phrase",
+        "20": "Repeated articles folded into high-priest phrase",
+        "26": "Article absorbed in those"
+      },
+      "transliteration": "wə|yāšaḇ|bā|ʿîr|ha|hîʾ|ʿaḏ|ʿāməḏ|ô|li|p̄ənê|hā|ʿēḏāh|la|mmišpāṭ|ʿaḏ|môṯ|ha|kōhēn|ha|gāḏôl|ʾăšer|yihye|ba|yyāmîm|hā|hēm|ʾāz|yāšûḇ|hā|rôṣēaḥ|û|ḇāʾ|ʾel|ʿîr|ô|wə|ʾel|bêṯ|ô|ʾel|hā|ʿîr|ʾăšer|nās|mi|ššām",
+      "notes": [
+        "Hebrew names both the assembly judgment and the death of the serving high priest."
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "and|they set apart|∅|Kedesh|in the|Galilee|in|hill country of|Naphtali|and|∅|Shechem|in|hill country of|Ephraim|and|∅|city of|Arba|it|Hebron|in|hill country of|Judah",
+      "direct": "1:And|2:they set apart|4:Kedesh|5:in|6:Galilee|7:in|+:the~Supplied for English syntax|8:hill country of|9:Naphtali|,|10:and|12:Shechem|13:in|+:the~Supplied for English syntax|14:hill country of|15:Ephraim|,|16:and|18,19:Kiriath-Arba|,|20:that is|21:Hebron|22:in|+:the~Supplied for English syntax|23:hill country of|24:Judah|.",
+      "omit": {
+        "3": "Direct-object marker not separately expressed in English",
+        "11": "Direct-object marker not separately expressed in English",
+        "17": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wa|yyaqdîšû|ʾeṯ|qeḏeš|ba|gālîl|bə|har|nap̄tālî|wə|ʾeṯ|šəḵem|bə|har|ʾep̄rāyim|wə|ʾeṯ|qiryaṯ|ʾarbaʿ|hîʾ|ḥeḇrôn|bə|har|yəhûḏāh"
+    },
+    "lxx": {
+      "literal": "and|he designated|the|Kades|in|the|Galilaia|in|the|hill country|the|Nephthalei|and|Sychem|in|the|hill country|the|Ephraim|and|the|city|Arbok|this|is|Chebron|in|the|hill country|the|Iouda",
+      "direct": "1:And|2:he designated|4:Kades|5:in|7:Galilaia|8:in|9:the|10:hill country|11:of|12:Nephthalei|,|13:and|14:Sychem|15:in|16:the|17:hill country|18:of|19:Ephraim|,|20:and|21:the|22:city|+:of~Supplied for English syntax|23:Arbok|,|24:that|25:is|26:Chebron|27:in|28:the|29:hill country|30:of|31:Iouda|.",
+      "omit": {
+        "3": "Articles absorbed into English place names",
+        "6": "Articles absorbed into English place names"
+      },
+      "transliteration": "kai|diesteilen|tēn|Kadēs|en|tēi|Galeilaiai|en|tōi|orei|tōi|Nephthalei|kai|Sychem|en|tōi|orei|tōi|Ephraim|kai|tēn|polin|Arbok|hautē|estin|chebrōn|en|tōi|orei|tōi|Ioudai",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "διαστέλλω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Καδής",
+          "PROPN"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "Γαλειλαία",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ὄρος",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Νεφθαλεί",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Συχὲμ",
+          "PROPN"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ὄρος",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἐφράιμ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "πόλις",
+          "N.ACC.SG.F"
+        ],
+        [
+          "Ἀρβόκ",
+          "PROPN"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.SG.F"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "Χεβρὼν",
+          "PROPN"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ὄρος",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἰούδᾳ",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "The Greek verb is singular; the Hebrew uses third person plural."
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "and|from|beyond|at|Jordan of|Jericho|east|toward|they gave|∅|Bezer|in the|wilderness|in the|plateau|from|tribe of|Reuben|and|∅|Ramoth|in the|Gilead|from|tribe of|Gad|and|∅|Golan|in the|Bashan|from|tribe of|Manasseh",
+      "direct": "1:And|2,3,4:beyond|+:the~Supplied for English syntax|5:Jordan|+:at~Supplied for English syntax|6:Jericho|,|7,8:eastward|,|9:they gave|11:Bezer|12:in the|13:wilderness|14:in the|15:plateau|16:from|+:the~Supplied for English syntax|17:tribe of|18:Reuben|,|19:and|21:Ramoth|22:in|23:Gilead|24:from|+:the~Supplied for English syntax|25:tribe of|26:Gad|,|27:and|29:Golan|30:in|31:Bashan|32:from|+:the~Supplied for English syntax|33:tribe of|34:Manasseh|.",
+      "omit": {
+        "10": "Direct-object marker not separately expressed in English",
+        "20": "Direct-object marker not separately expressed in English",
+        "28": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "û|mē|ʿēḇer|lə|yardēn|yərîḥô|mizrāḥ|h|nāṯənû|ʾeṯ|beṣer|ba|mmiḏbār|ba|mîšōr|mi|mmaṭṭē|rəʾûḇēn|wə|ʾeṯ|rāʾmōṯ|ba|gilʿāḏ|mi|mmaṭṭē|ḡāḏ|wə|ʾeṯ|glwn|ba|bāšān|mi|mmaṭṭē|mənaššeh",
+      "notes": [
+        "The running Hebrew spelling of Golan is unpointed; use the place name without silently repointing the source."
+      ]
+    },
+    "lxx": {
+      "literal": "and|in|the|beyond|of the|Jordan|he gave|Bosor|in|the|wilderness|in|the|plain|from|the|tribe|of Rhouben|and|Aremoth|in|the|Galaad|from|the|tribe|of Gad|and|the|Gaulon|in|the|Basanitis|from|the|tribe|of Manasse",
+      "direct": "1:And|2,3,4:on the far side|5:of the|6:Jordan|7:he gave|8:Bosor|9:in|10:the|11:wilderness|12:in|13:the|14:plain|15:from|16:the|17:tribe|18:of Rhouben|,|19:and|20:Aremoth|21:in|23:Galaad|24:from|25:the|26:tribe|27:of Gad|,|28:and|30:Gaulon|31:in|33:Basanitis|34:from|35:the|36:tribe|37:of Manasse|.",
+      "omit": {
+        "22": "Articles absorbed in English place names",
+        "29": "Articles absorbed in English place names",
+        "32": "Articles absorbed in English place names"
+      },
+      "transliteration": "kai|en|tōi|peran|tou|Iordanou|edōken|Bosor|en|tēi|erēmōi|en|tōi|pediōi|apo|tēs|phylēs|Rhoubēn|kai|Arēmōth|en|tēi|Galaad|ek|tēs|phylēs|Gad|kai|tēn|Gaulōn|en|tēi|Basaneitidi|ek|tēs|phylēs|Manassē",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "πέραν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "Ἰορδάνου",
+          "PROPN"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Βόσορ",
+          "PN.INDECL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ἔρημος",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "πεδίον",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Ῥουβὴν",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἀρημώθ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "Γαλαάδ",
+          "PROPN"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Γάδ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Γαυλών",
+          "PN.INDECL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "Βασανεῖτις",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Μανασσή",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "Swete does not have MT Jericho or eastward here."
+      ]
+    }
+  },
+  "9": {
+    "mt": {
+      "literal": "these|were|cities of|the|appointment|for|all|sons of|Israel|and|for the|sojourner|the|sojourning|in|midst|their|to|flee|there|toward|any|striker of|life|in|error|and|not|he shall die|in|hand of|avenger of|the|blood|until|standing|his|before|face of|the|assembly",
+      "direct": "1:These|2:were|+:the~Supplied for English syntax|5:designated|3:cities|6:for|7:all|+:the~Supplied for English syntax|8:sons of|9:Israel|10:and|11:for the|12:sojourner|+:who is~Supplied for English syntax|14:sojourning|15,16:among|17:them|,|+:so that~Supplied for English syntax|22:anyone|23:striking|24:someone|25,26:by mistake|+:may~Supplied for English syntax|18,19:flee|20,21:there|27:and|28:not|29:die|30:in|+:the~Supplied for English syntax|31:hands of|+:the~Supplied for English syntax|32:avenger of|33:the|34:blood|35:until|37:he|36:stands|38,39:before|40:the|41:assembly|.",
+      "omit": {
+        "4": "Article on Hebrew construct complement expressed before the whole phrase",
+        "13": "Participle article rendered as a relative clause"
+      },
+      "transliteration": "ʾēlle|hāyû|ʿārê|ha|mmûʿāḏâ|lə|ḵol|bənê|yiśrāʾēl|wə|la|gēr|ha|gār|bə|ṯôḵā|m|lā|nûs|šāmmā|h|kol|makkēh|nep̄eš|bi|šəḡāḡāh|wə|lōʾ|yāmûṯ|bə|yaḏ|gōʾēl|ha|dām|ʿaḏ|ʿāməḏ|ô|li|p̄ənê|hā|ʿēḏāh"
+    },
+    "lxx": {
+      "literal": "these|the|cities|the|designated|for the|sons|of Israel|and|for the|sojourner|the|dwelling|among|them|to take refuge|there|for every|one who strikes|life|uninten… stands|before|the|assembly|for|judgment",
+      "direct": "1:These|+:are~Supplied for English syntax|2:the|5:designated|3:cities|6:for the|7:sons|8:of Israel|9:and|10:for the|11:sojourner|+:who is~Supplied for English syntax|13:dwelling|14:among|15:them|,|+:so that~Supplied for English syntax|18:anyone|19:striking|20:someone|16:may take refuge|17:there|;|21:uninten… stands|22:before|23:the|24:assembly|25:for|26:judgment|.",
+      "omit": {
+        "4": "Repeated article absorbed into English modifier",
+        "12": "Participle article rendered as a relative clause"
+      },
+      "transliteration": "hautai|hai|poleis|hai|epiklētoi|tois|hyiois|Israēl|kai|tōi|prosēlytōi|tōi|proskeimenōi|en|autois|kataphygein|ekei|panti|paionti|psychēn|akoukatastēi|enanti|tēs|synagōgēs|eis|krisin",
+      "morphology": [
+        [
+          "οὗτος",
+          "DEM.NOM.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "πόλις",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "ἐπίκλητος",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "υἱός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "προσήλυτος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "πρόσκειμαι",
+          "V.PRES.MID.PTCP.DAT.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "καταφεύγω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ἐκεῖ",
+          "ADV"
+        ],
+        [
+          "πᾶς",
+          "ADJ.DAT.SG.M"
+        ],
+        [
+          "παίω",
+          "V.PRES.ACT.PTCP.DAT.SG.M"
+        ],
+        [
+          "ψυχή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἀκουκαταστῇ",
+          "FRAG"
+        ],
+        [
+          "ἔναντι",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "συναγωγή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "κρίσις",
+          "N.ACC.SG.F"
+        ]
+      ],
+      "notes": [
+        "The pinned form ἀκουκαταστῇ runs the beginning of an inadvertence expression into stands. The omitted section is not reconstructed from Hebrew or from Greek 20:3."
+      ]
+    }
+  }
+}

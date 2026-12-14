@@ -1,0 +1,1853 @@
+{
+  "1": {
+    "mt": {
+      "literal": "after|thus|opened|Job|~Object marker|mouth of|his|and|he cursed|~Object marker|day of|his",
+      "direct": "1:After|2:this|,|4:Job|3:opened|7:his|6:mouth|8:and|9:cursed|12:his|11:day|.",
+      "omit": {
+        "5": "Object marker",
+        "10": "Object marker"
+      },
+      "transliteration": "ʾaḥărê|ḵēn|pāṯaḥ|ʾiyyôḇ|ʾeṯ|pî|hû|wa|yəqallēl|ʾeṯ|yôm|ô"
+    },
+    "lxx": {
+      "literal": "after|this|opened|Job|the|mouth|his|and|he cursed|the|day|his",
+      "direct": "1:After|2:this|,|4:Job|3:opened|7:his|6:mouth|8:and|9:cursed|12:his|11:day|,",
+      "omit": {
+        "5": "Articles absorbed by possessives",
+        "10": "Articles absorbed by possessives"
+      },
+      "transliteration": "Meta|touto|ēnoixen|Iōb|to|stoma|autou|kai|katērasato|tēn|hēmeran|autou",
+      "morphology": [
+        [
+          "μετά",
+          "PREP"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.N"
+        ],
+        [
+          "ἀνοίγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ἰώβ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "στόμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καταράομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        3,
+        1,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "and|answered|Job|and|he said",
+      "direct": "1:And|3:Job|2:answered|4:and|5:said|,",
+      "omit": {},
+      "transliteration": "wa|yyaʿan|ʾiyyôḇ|wa|yyōʾmar"
+    },
+    "lxx": {
+      "literal": "saying",
+      "direct": "1:saying|,",
+      "omit": {},
+      "transliteration": "legōn",
+      "morphology": [
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ]
+      ],
+      "source_ref": [
+        3,
+        2,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "let perish|day|I was born|in|it|and|the|night|it said|was conceived|a man",
+      "direct": "“|1:Let|+:the~Supplied for English syntax|2:day|4,5:in which|3:I was born|1:perish|,|6:and|7:the|8:night|+:that~Supplied for English syntax|9:said|,|‘|11:A man|10:was conceived|.|’",
+      "omit": {},
+      "transliteration": "yōʾḇaḏ|yôm|ʾiwwāleḏ|b|ô|wə|ha|llaylāh|ʾāmar|hōrā|ḡāḇer"
+    },
+    "lxx": {
+      "literal": "may perish|the|day|in|which|I was born|and|the|night|that|in which|they said|look|a male",
+      "direct": "“|1:May|2:the|3:day|4:in|5:which|6:I was born|1:perish|,|7:and|10:that|9:night|11:in which|12:they said|,|‘|13:Look|,|14:a male|.|’",
+      "omit": {
+        "8": "Article absorbed by demonstrative"
+      },
+      "transliteration": "Apoloito|hē|hēmera|en|hē|egennēthēn|kai|hē|nyx|ekeinē|hēi|eipan|Idou|arsen",
+      "morphology": [
+        [
+          "ἀπόλλυμι",
+          "V.AOR.MID.OPT.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "γεννάω",
+          "V.AOR.PASS.IND.1SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "νύξ",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐκεῖνος",
+          "DEM.NOM.SG.F"
+        ],
+        [
+          "ὅς",
+          "REL.DAT.SG.F"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ἰδού",
+          "FRAGMENT"
+        ],
+        [
+          "ἄρσην",
+          "ADJ.ACC.SG.N"
+        ]
+      ],
+      "notes": [
+        "Greek explicitly has people announcing a male, while Hebrew personifies the night as speaking about his conception."
+      ],
+      "source_ref": [
+        3,
+        3,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "the|day|the|that|let it be|darkness|not|let look for|it|God|from|above|and|not|let shine|upon|it|light",
+      "direct": "4:That|2:day|5:let it be|6:darkness|;|8:let|10:God|11:from|12:above|7:not|8:look for|9:it|,|13:and|15:let|18:light|14:not|15:shine|16:upon|17:it|.",
+      "omit": {
+        "1": "Articles absorbed by the demonstrative",
+        "3": "Articles absorbed by the demonstrative"
+      },
+      "transliteration": "ha|yyôm|ha|hûʾ|yəhî|ḥōšeḵ|ʾal|yiḏrəšē|hû|ʾĕlôah|mi|māʿal|wə|ʾal|tôp̄aʿ|ʿālāy|w|nəhārā"
+    },
+    "lxx": {
+      "literal": "the|night|that|may it be|darkness|and|not|may look for|it|the|Lord|from above|nor|may come|into|it|brightness",
+      "direct": "3:That|2:night|4:may it be|5:darkness|,|6:and|8:may|10:the|11:Lord|7:not|8:look for|9:it|12:from above|,|13:nor|14:may|17:brightness|14:come|15:into|16:it|.",
+      "omit": {
+        "1": "Article absorbed by demonstrative"
+      },
+      "transliteration": "hē|nyx|ekeinē|eiē|skotos|kai|mē|anazētēsai|autēn|ho|kyrios|anōthen|mēde|elthoi|eis|autēn|phengos",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "νύξ",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐκεῖνος",
+          "DEM.NOM.SG.F"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.OPT.3SG"
+        ],
+        [
+          "σκότος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἀναζητέω",
+          "V.AOR.ACT.OPT.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἄνωθεν",
+          "ADV"
+        ],
+        [
+          "μηδέ",
+          "CONJ"
+        ],
+        [
+          "ἔρχομαι",
+          "V.AOR.ACT.OPT.3SG"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "φέγγος",
+          "N.NOM.SG.N"
+        ]
+      ],
+      "notes": [
+        "The subject is that night in Swete, but that day in Hebrew."
+      ],
+      "source_ref": [
+        3,
+        4,
+        null
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "let reclaim|it|darkness|and|shadow of death|let dwell|upon|it|a cloud|let terrify|it|blacknesses of|day",
+      "direct": "1:Let|3:darkness|4:and|5:shadow of death|1:reclaim|2:it|;|6:let|9:a cloud|6:dwell|7:upon|8:it|;|10:let|+:the~Supplied for English syntax|12:blacknesses of|+:the~Supplied for English syntax|13:day|10:terrify|11:it|.",
+      "omit": {},
+      "transliteration": "yiḡʾālu|hû|ḥōšeḵ|wə|ṣalmāweṯ|tiškān|ʿālāy|w|ʿănānā|yəḇaʿăṯu|hû|kimrîrê|yôm"
+    },
+    "lxx": {
+      "literal": "may seize|and|it|darkness|and|shadow|of death|may come|upon|it|gloom",
+      "direct": "2:And|1:may|4:darkness|5:and|6:shadow|7:of death|1:seize|3:it|;|8:may|11:gloom|8:come|9:upon|10:it|.",
+      "omit": {},
+      "transliteration": "eklaboi|de|autēn|skotos|kai|skia|thanatou|epelthoi|epʼ|autēn|gnophos",
+      "morphology": [
+        [
+          "ἐκλαμβάνω",
+          "V.AOR.ACT.OPT.3SG"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "σκότος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "σκιά",
+          "N.NOM.SG.F"
+        ],
+        [
+          "θάνατος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἐπέρχομαι",
+          "V.AOR.ACT.OPT.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "γνόφος",
+          "N.NOM.SG.M"
+        ]
+      ],
+      "source_ref": [
+        3,
+        5,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "the|night|the|that|let take|it|deep darkness|not|let it rejoice|in|days of|year|in|number of|months|not|let it come",
+      "direct": "4:That|2:night|,|5:let|7:deep darkness|5:take|6:it|.|9:Let it|8:not|9:rejoice|10:in|+:the~Supplied for English syntax|11:days of|+:the~Supplied for English syntax|12:year|,|17:let it|16:not|17:come|13:in|+:the~Supplied for English syntax|14:number of|15:months|.",
+      "omit": {
+        "1": "Articles absorbed by demonstrative",
+        "3": "Articles absorbed by demonstrative"
+      },
+      "transliteration": "ha|llaylāh|ha|hûʾ|yiqqāḥē|hû|ʾōp̄el|ʾal|yiḥaddə|bi|yəmê|šānā|bə|mispar|yərāḥîm|ʾal|yāḇōʾ",
+      "notes": [
+        "The Hebrew form can refer to not rejoicing or not being joined to the year; the direct follows the joy reading and retains the Hebrew wording."
+      ]
+    },
+    "lxx": {
+      "literal": "may be cursed|the|day|and|the|night|that|may carry off|it|darkness|not|may it be|among|days of|year|nor|may it be numbered|among|days of|months",
+      "direct": "1:May|2:the|3:day|1:be cursed|,|4:and|7:that|6:night|,|8:may|10:darkness|8:carry|9:it|8:off|.|12:May it|11:not|12:be|13:among|+:the~Supplied for English syntax|14:days of|+:the~Supplied for English syntax|15:year|,|16:nor|17:may it be numbered|18:among|+:the~Supplied for English syntax|19:days of|+:the~Supplied for English syntax|20:months|.",
+      "omit": {
+        "5": "Article absorbed by demonstrative"
+      },
+      "transliteration": "kataratheiē|hē|hēmera|kai|hē|nyx|ekeinē|apenenkaito|autēn|skotos|mē|eiē|eis|hēmeras|eniautou|mēde|arithmētheiē|eis|hēmeras|mēnōn",
+      "morphology": [
+        [
+          "καταράομαι",
+          "V.AOR.PASS.OPT.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.NOM.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "νύξ",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐκεῖνος",
+          "DEM.NOM.SG.F"
+        ],
+        [
+          "ἀποφέρω",
+          "V.AOR.MID.OPT.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "σκότος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.OPT.3SG"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἡμέρα",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἐνιαυτός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "μηδέ",
+          "CONJ"
+        ],
+        [
+          "ἀριθμέω",
+          "V.AOR.PASS.OPT.3SG"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἡμέρα",
+          "N.GEN.SG.F"
+        ],
+        [
+          "μήν",
+          "N.GEN.PL.M"
+        ]
+      ],
+      "notes": [
+        "Swete retains “May the day be cursed” in native 3:6 before the attached superscript 6 and corresponding night clause."
+      ],
+      "source_ref": [
+        3,
+        6,
+        null
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "look|the|night|the|that|let it be|barren|not|let come|a joyful cry|into|it",
+      "direct": "1:Look|,|6:let|5:that|3:night|6:be|7:barren|;|9:let|10:a joyful cry|8:not|9:come|11:into|12:it|.",
+      "omit": {
+        "2": "Articles absorbed with demonstrative",
+        "4": "Articles absorbed with demonstrative"
+      },
+      "transliteration": "hinnēh|ha|llaylāh|ha|hûʾ|yəhî|ḡalmûḏ|ʾal|tāḇōʾ|rənānā|ḇ|ô"
+    },
+    "lxx": {
+      "literal": "but|the|night|that|may be|pain|and|not|may come|upon|it|gladness|nor|joy",
+      "direct": "1:But|5:may|4:that|3:night|5:be|6:pain|,|7:and|9:may|12:gladness|8:not|9:come|10:upon|11:it|13:nor|14:joy|.",
+      "omit": {
+        "2": "Article absorbed by demonstrative"
+      },
+      "transliteration": "alla|hē|nyx|ekeinē|eiē|odynē|kai|mē|elthoi|epʼ|autēn|euphrosynē|mēde|charmonē",
+      "morphology": [
+        [
+          "ἀλλά",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "νύξ",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐκεῖνος",
+          "DEM.NOM.SG.F"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.OPT.3SG"
+        ],
+        [
+          "ὀδύνη",
+          "N.NOM.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἔρχομαι",
+          "V.AOR.ACT.OPT.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "εὐφροσύνη",
+          "N.NOM.SG.F"
+        ],
+        [
+          "μηδέ",
+          "CONJ"
+        ],
+        [
+          "χαρμονή",
+          "N.NOM.SG.F"
+        ]
+      ],
+      "notes": [
+        "Greek has pain, not Hebrew’s adjective barren."
+      ],
+      "source_ref": [
+        3,
+        7,
+        null
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "let curse|it|cursers of|day|the ones|ready|to rouse|Leviathan",
+      "direct": "1:Let|+:the~Supplied for English syntax|3:cursers of|+:the~Supplied for English syntax|4:day|1:curse|2:it|,|5:those|6:ready|7:to rouse|8:Leviathan|.",
+      "omit": {},
+      "transliteration": "yiqqəḇu|hû|ʾōrərê|yôm|hā|ʿăṯîḏîm|ʿōrēr|liwyāṯān"
+    },
+    "lxx": {
+      "literal": "but|may curse|it|the one|cursing|the|day|that|the one|about|the|great|sea creature|to master",
+      "direct": "1:But|2:may|4:the one|5:cursing|8:that|7:day|2:curse|3:it|,|9:the one|10:about|14:to master|11:the|12:great|13:sea creature|.",
+      "omit": {
+        "6": "Article absorbed by demonstrative"
+      },
+      "transliteration": "alla|katarasaito|autēn|ho|katarōmenos|tēn|hēmeran|ekeinēn|ho|mellōn|to|mega|kētos|cheirōsasthai",
+      "morphology": [
+        [
+          "ἀλλά",
+          "CONJ"
+        ],
+        [
+          "καταράομαι",
+          "V.AOR.MID.OPT.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "καταράομαι",
+          "V.PRES.MID.PTCP.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐκεῖνος",
+          "DEM.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "μέλλω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "μέγας",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "κῆτος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "χειρόομαι",
+          "V.AOR.MID.INF"
+        ]
+      ],
+      "notes": [
+        "Swete has a great sea creature and a person about to subdue it, rather than Hebrew’s plural cursers who rouse Leviathan."
+      ],
+      "source_ref": [
+        3,
+        8,
+        null
+      ]
+    }
+  },
+  "9": {
+    "mt": {
+      "literal": "let be dark|stars of|twilight of|its|let hope|for|light|and|there is none|and|not|let it see|at|eyelids of|dawn",
+      "direct": "1:Let|+:the~Supplied for English syntax|2:stars of|4:its|3:twilight|1:be dark|;|5:let it hope|6:for|7:light|8:but|9:there is none|,|10:and|12:let it|11:not|12:see|+:the~Supplied for English syntax|14:eyelids of|15:dawn|.",
+      "omit": {
+        "13": "Perception preposition absorbed by English direct object"
+      },
+      "transliteration": "yeḥšəḵû|kôḵəḇê|nišp|ô|yəqaw|lə|ʾôr|wā|ʾayin|wə|ʾal|yirʾeh|bə|ʿap̄ʿappê|šāḥar"
+    },
+    "lxx": {
+      "literal": "may be darkened|the|stars|of the|night|that|to wait|and|for|light|not|may come|and|not|may it see|the morning star|rising",
+      "direct": "1:May|2:the|3:stars|4:of|6:that|5:night|1:be darkened|;|7:let it wait|8:but|10:light|12:may|11:not|12:come|,|13:and|15:may it|14:not|15:see|16:the morning star|17:rising|.",
+      "omit": {
+        "9": "Complement introduces the expected light already expressed by the English verb"
+      },
+      "transliteration": "skotōtheiē|ta|astra|tēs|nyktos|ekeinēs|hypomeinai|kai|eis|phōtismon|mē|elthoi|kai|mē|idoi|heōsphoron|anatellonta",
+      "morphology": [
+        [
+          "σκοτόω",
+          "V.AOR.PASS.OPT.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἄστρον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "νύξ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἐκεῖνος",
+          "DEM.GEN.SG.F"
+        ],
+        [
+          "ὑπομένω",
+          "V.AOR.ACT.OPT.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "φωτισμός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἔρχομαι",
+          "V.AOR.ACT.OPT.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ὁράω",
+          "V.AOR.ACT.OPT.3SG"
+        ],
+        [
+          "ἑωσφόρος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἀνατέλλω",
+          "V.PRES.ACT.PTCP.ACC.PL.N"
+        ]
+      ],
+      "notes": [
+        "Swete has a rising morning star; Hebrew has the eyelids of dawn."
+      ],
+      "source_ref": [
+        3,
+        9,
+        null
+      ]
+    }
+  },
+  "10": {
+    "mt": {
+      "literal": "because|not|it closed|doors of|womb of|my|and|hid|trouble|from|eyes of|my",
+      "direct": "1:Because|+:it~Supplied for English syntax|+:did~Supplied for English syntax|2:not|3:close|+:the~Supplied for English syntax|4:doors of|6:my|5:womb|8:to hide|9:trouble|10:from|12:my|11:eyes|.",
+      "omit": {
+        "7": "Coordination expressed by the English purpose clause"
+      },
+      "transliteration": "kî|lōʾ|sāḡar|dalṯê|ḇiṭnî|y|wa|yastēr|ʿāmāl|mē|ʿênā|y"
+    },
+    "lxx": {
+      "literal": "because|not|it closed|gates|of womb|of mother|my|it would have removed|for|perhaps|pain|from|eyes|my",
+      "direct": "1:Because|+:it~Supplied for English syntax|+:did~Supplied for English syntax|2:not|3:close|+:the~Supplied for English syntax|4:gates|7:my|6:mother’s|5:womb|.|9:For|10:perhaps|8:that would have removed|11:pain|12:from|14:my|13:eyes|.",
+      "omit": {},
+      "transliteration": "hoti|ou|synekleisen|pylas|gastros|mētros|mou|apēllaxen|gar|an|ponon|apo|ophthalmōn|mou",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "συγκλείω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "πύλη",
+          "N.ACC.PL.F"
+        ],
+        [
+          "γαστήρ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "μήτηρ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ἀπαλλάσσω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "γάρ",
+          "CONJ"
+        ],
+        [
+          "ἄν",
+          "PARTICLE"
+        ],
+        [
+          "πόνος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὀφθαλμός",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ]
+      ],
+      "source_ref": [
+        3,
+        10,
+        null
+      ]
+    }
+  },
+  "11": {
+    "mt": {
+      "literal": "for|what|not|from|womb|did I die|from|belly|I came out|and|I gave up my breath",
+      "direct": "1,2:Why|6:did I|3:not|6:die|4:from|+:the~Supplied for English syntax|5:womb|,|9:come out|7:from|+:the~Supplied for English syntax|8:belly|10:and|11:expire|?",
+      "omit": {},
+      "transliteration": "lā|mmā|llōʾ|mē|reḥem|ʾāmûṯ|mi|beṭen|yāṣāʾṯî|wə|ʾeḡwāʿ"
+    },
+    "lxx": {
+      "literal": "because of|what|for|in|womb|not|did you die|from|womb|and|I came out|and|not|immediately|did I perish",
+      "direct": "3:For|1,2:why|7:did you|6:not|7:die|4:in|+:the~Supplied for English syntax|5:womb|?|10:And|11:I came out|8:from|+:the~Supplied for English syntax|9:womb|12:and|15:did|+:I~Supplied for English syntax|13:not|14:immediately|15:perish|?",
+      "omit": {},
+      "transliteration": "dma|ti|gar|en|koiliai|ouk|eteleutēsas|ek|gastros|de|exēlthon|kai|ouk|euthys|apōlorēn",
+      "morphology": [
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "τίς",
+          "FRAGMENT"
+        ],
+        [
+          "γάρ",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "κοιλία",
+          "N.DAT.SG.F"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "τελευτάω",
+          "V.AOR.ACT.IND.2SG"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "γαστήρ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "ἐξέρχομαι",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εὐθύς",
+          "ADV"
+        ],
+        [
+          "ἀπόλλυμι",
+          "V.AOR.MID.IND.1SG"
+        ]
+      ],
+      "notes": [
+        "Swete has second-person “you” in the first question and first-person “I” later, and retains the irregular printed forms δμὰ and ἀπωλόρην."
+      ],
+      "source_ref": [
+        3,
+        11,
+        null
+      ]
+    }
+  },
+  "12": {
+    "mt": {
+      "literal": "why|met|me|knees|and|why|breasts|that|I should suck",
+      "direct": "1:Why|+:did~Supplied for English syntax|4:knees|2:meet|3:me|?|5:And|6:why|+:were there~Supplied for English syntax|7:breasts|8:that|9:I should suck|?",
+      "omit": {},
+      "transliteration": "madduaʿ|qiddəmû|nî|ḇirkāyim|û|mah|šāḏayim|kî|ʾînāq"
+    },
+    "lxx": {
+      "literal": "for what|what|and|did meet|me|the|knees|for what|what|and|breasts|did I suckle",
+      "direct": "3:And|1,2:why|+:did~Supplied for English syntax|6:the|7:knees|4:meet|5:me|?|10:And|8,9:why|12:did I suckle|11:breasts|?",
+      "omit": {},
+      "transliteration": "hina|ti|de|synēntēsan|moi|ta|gonata|hina|ti|de|mastous|ethēlasa",
+      "morphology": [
+        [
+          "ἵνα",
+          "CONJ"
+        ],
+        [
+          "τίς",
+          "FRAGMENT"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "συναντάω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ἐγώ",
+          "PRON.DAT.SG.1"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "γόνυ",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ἵνα",
+          "CONJ"
+        ],
+        [
+          "τίς",
+          "FRAGMENT"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "μαστός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "θηλάζω",
+          "V.AOR.ACT.IND.1SG"
+        ]
+      ],
+      "source_ref": [
+        3,
+        12,
+        null
+      ]
+    }
+  },
+  "13": {
+    "mt": {
+      "literal": "for|now|I would have lain down|and|I would have been quiet|I would have slept|then|it would be rest|to|me",
+      "direct": "1:For|2:now|3:I would have lain down|4:and|5:I would have been quiet|;|6:I would have slept|,|7:then|+:there~Supplied for English syntax|8:would have been rest|9:to|10:me|.",
+      "omit": {},
+      "transliteration": "kî|ʿattāh|šāḵaḇtî|wə|ʾešqôṭ|yāšantî|ʾāz|yānûaḥ|li|y"
+    },
+    "lxx": {
+      "literal": "now|would|having lain down|I was quiet|having slept|and|I rested",
+      "direct": "1:Now|3:after lying down|,|2,4:I would be quiet|,|6:and|5:having slept|,|7:I would be at rest|.",
+      "omit": {},
+      "transliteration": "nyn|an|koimētheis|hēsychasa|hypnōsas|de|anepausamēn",
+      "morphology": [
+        [
+          "νῦν",
+          "ADV"
+        ],
+        [
+          "ἄν",
+          "PARTICLE"
+        ],
+        [
+          "κοιμάομαι",
+          "V.AOR.PASS.PTCP.NOM.SG.M"
+        ],
+        [
+          "ἡσυχάζω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "ὑπνόω",
+          "V.AOR.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "ἀναπαύω",
+          "V.AOR.MID.IND.1SG"
+        ]
+      ],
+      "source_ref": [
+        3,
+        13,
+        null
+      ]
+    }
+  },
+  "14": {
+    "mt": {
+      "literal": "with|kings|and|counselors of|earth|those|building|ruins|for|themselves",
+      "direct": "1:with|2:kings|3:and|4:counselors of|+:the~Supplied for English syntax|5:earth|,|6:who|7:built|8:ruins|9:for|10:themselves|,",
+      "omit": {},
+      "transliteration": "ʿim|məlāḵîm|wə|yōʿăṣê|ʾāreṣ|ha|bōnîm|ḥŏrāḇôṯ|lā|mô",
+      "notes": [
+        "The Hebrew speaks of building ruins for themselves; the apparent paradox is retained."
+      ]
+    },
+    "lxx": {
+      "literal": "with|kings|and counselors|of the earth|who|were exulting|over|swords",
+      "direct": "1:with|2:kings|3:and counselors|4:of the earth|,|5:who|6:were exulting|7:over|8:swords|,",
+      "omit": {},
+      "transliteration": "meta|basileōn|bouleutōn|gēs|hoi|ēgauriōnto|epi|xiphesin",
+      "morphology": [
+        [
+          "μετά",
+          "PREP"
+        ],
+        [
+          "βασιλεύς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "βουλευτής",
+          "N.GEN.PL.M"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "γαυριάω",
+          "V.IMPF.MID.IND.3PL"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ξίφος",
+          "N.DAT.PL.N"
+        ]
+      ],
+      "notes": [
+        "The Greek has exulting over swords rather than building ruins."
+      ],
+      "source_ref": [
+        3,
+        14,
+        null
+      ]
+    }
+  },
+  "15": {
+    "mt": {
+      "literal": "or|with|officials|gold|to|them|the ones|filling|houses of|their|silver",
+      "direct": "1:or|2:with|3:officials|5,6:who had|4:gold|,|7:who|8:filled|10:their|9:houses|+:with~Supplied for English syntax|11:silver|.",
+      "omit": {},
+      "transliteration": "ʾô|ʿim|śārîm|zāhāḇ|lā|hem|ha|məmalʾîm|bāttê|hem|kāsep̄"
+    },
+    "lxx": {
+      "literal": "or|with|rulers|of whom|much|the|gold|who|filled|the|houses|their|with silver",
+      "direct": "1:or|2:with|3:rulers|4:whose|7:gold|+:was~Supplied for English syntax|5:much|,|8:who|9:filled|12:their|11:houses|13:with silver|.",
+      "omit": {
+        "6": "Articles absorbed by possessives",
+        "10": "Articles absorbed by possessives"
+      },
+      "transliteration": "ē|meta|archontōn|hōn|polys|ho|chrysos|hoi|eplēsan|tous|oikous|autōn|argyriou",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "μετά",
+          "PREP"
+        ],
+        [
+          "ἄρχων",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ὅς",
+          "REL.GEN.PL.N"
+        ],
+        [
+          "πολύς",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "χρυσός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "πίμπλημι",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἀργύριον",
+          "N.GEN.SG.N"
+        ]
+      ],
+      "source_ref": [
+        3,
+        15,
+        null
+      ]
+    }
+  },
+  "16": {
+    "mt": {
+      "literal": "or|like|a miscarriage|buried|not|I would be|like|infants|not|they saw|light",
+      "direct": "1:Or|6:I would|5:not|6:exist|,|2:like|+:a~Supplied for English syntax|4:buried|3:stillborn child|,|7:like|8:infants|+:who~Supplied for English syntax|+:did~Supplied for English syntax|9:not|10:see|11:light|.",
+      "omit": {},
+      "transliteration": "ʾô|ḵə|nēp̄el|ṭāmûn|lōʾ|ʾehyeh|kə|ʿōləlîm|lōʾ|rāʾû|ʾôr"
+    },
+    "lxx": {
+      "literal": "or|just as|a miscarriage|coming out|from|womb|of a mother|or|like|infants|the ones|not|they saw|light",
+      "direct": "1:Or|2:just as|3:a miscarriage|4:coming out|5:from|+:the~Supplied for English syntax|6:womb|7:of a mother|,|8:or|9:like|10:infants|11:who|+:did~Supplied for English syntax|12:not|13:see|14:light|.",
+      "omit": {},
+      "transliteration": "ē|hōsper|ektrōma|ekporeuomenon|ek|mētras|mētros|ē|hōsper|nēpioi|hoi|ouk|eidon|phōs",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ὥσπερ",
+          "CONJ"
+        ],
+        [
+          "ἔκτρωμα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "ἐκπορεύομαι",
+          "V.PRES.MID.PTCP.NOM.SG.N"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "μήτρα",
+          "N.GEN.SG.F"
+        ],
+        [
+          "μήτηρ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ὥσπερ",
+          "CONJ"
+        ],
+        [
+          "νήπιος",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ὁράω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "φῶς",
+          "N.ACC.SG.N"
+        ]
+      ],
+      "notes": [
+        "Greek does not explicitly say buried, and describes the miscarriage coming from a mother’s womb."
+      ],
+      "source_ref": [
+        3,
+        16,
+        null
+      ]
+    }
+  },
+  "17": {
+    "mt": {
+      "literal": "there|wicked people|cease|agitation|and|there|rest|weary of|strength",
+      "direct": "1:There|+:the~Supplied for English syntax|2:wicked people|3:cease|4:agitation|,|5:and|6:there|+:the~Supplied for English syntax|8:weary|+:in~Supplied for English syntax|9:strength|7:rest|.",
+      "omit": {},
+      "transliteration": "šām|rəšāʿîm|ḥāḏəlû|rōḡez|wə|šām|yānûḥû|yəḡîʿê|ḵōaḥ"
+    },
+    "lxx": {
+      "literal": "there|ungodly people|burned out|passion|of wrath|there|rested|the weary|in the|body",
+      "direct": "1:There|+:the~Supplied for English syntax|2:ungodly people|3:burned out|+:the~Supplied for English syntax|4:passion|5:of wrath|;|6:there|8:the weary|9:in the|10:body|7:rested|.",
+      "omit": {},
+      "transliteration": "ekei|asebeis|exekausan|thymon|orgēs|ekei|anepausanto|katakopoi|tōi|sōmati",
+      "morphology": [
+        [
+          "ἐκεῖ",
+          "ADV"
+        ],
+        [
+          "ἀσεβής",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ἐκκαίω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "θυμός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὀργή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἐκεῖ",
+          "ADV"
+        ],
+        [
+          "ἀναπαύω",
+          "V.AOR.MID.IND.3PL"
+        ],
+        [
+          "κατάκοπος",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "σῶμα",
+          "N.DAT.SG.N"
+        ]
+      ],
+      "source_ref": [
+        3,
+        17,
+        null
+      ]
+    }
+  },
+  "18": {
+    "mt": {
+      "literal": "together|prisoners|are at ease|not|they hear|voice of|an oppressor",
+      "direct": "2:Prisoners|3:are at ease|1:together|;|+:they do~Supplied for English syntax|4:not|5:hear|+:the~Supplied for English syntax|6:voice of|7:an oppressor|.",
+      "omit": {},
+      "transliteration": "yaḥaḏ|ʾăsîrîm|šaʾănānû|lōʾ|šāməʿû|qōl|nōḡēś"
+    },
+    "lxx": {
+      "literal": "with one accord|and|the|everlasting ones|not|heard|voice|of a tax collector",
+      "direct": "2:And|3:the|4:everlasting ones|1:together|+:did~Supplied for English syntax|5:not|6:hear|+:the~Supplied for English syntax|7:voice|8:of a tax collector|.",
+      "omit": {},
+      "transliteration": "homothymadon|de|hoi|aiōnioi|ouk|ēkousan|phōnēn|phorologou",
+      "morphology": [
+        [
+          "ὁμοθυμαδόν",
+          "ADV"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "αἰώνιος",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἀκούω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "φωνή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "φορολόγος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "Swete has αἰώνιοι, “the everlasting ones,” rather than the Hebrew prisoners; Greek specifies a tax collector."
+      ],
+      "source_ref": [
+        3,
+        18,
+        null
+      ]
+    }
+  },
+  "19": {
+    "mt": {
+      "literal": "small|and|great|there|he is|and|a slave|free|from|master of|his",
+      "direct": "+:The~Supplied for English syntax|1:small|2:and|+:the~Supplied for English syntax|3:great|5:are|4:there|,|6:and|7:a slave|+:is~Supplied for English syntax|8:free|9:from|11:his|10:master|.",
+      "omit": {},
+      "transliteration": "qāṭōn|wə|ḡāḏôl|šām|hûʾ|wə|ʿeḇeḏ|ḥop̄šî|mē|ʾăḏōnāy|w"
+    },
+    "lxx": {
+      "literal": "small|and|great|there|is|and|a servant|fearing|the|master|his",
+      "direct": "+:The~Supplied for English syntax|1:small|2:and|+:the~Supplied for English syntax|3:great|5:are|4:there|,|6:and|7:a servant|8:fearing|11:his|10:master|.",
+      "omit": {
+        "9": "Article absorbed by possessive"
+      },
+      "transliteration": "mikros|kai|megas|ekei|estin|kai|therapōn|dedoikōs|ton|kyrion|autou",
+      "morphology": [
+        [
+          "μικρός",
+          "A.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "μέγας",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ἐκεῖ",
+          "ADV"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "θεράπων",
+          "N.NOM.SG.M"
+        ],
+        [
+          "δείδω",
+          "V.PERF.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "Greek describes a servant fearing his master; Hebrew describes a slave free from his master."
+      ],
+      "source_ref": [
+        3,
+        19,
+        null
+      ]
+    }
+  },
+  "20": {
+    "mt": {
+      "literal": "for|what|does he give|to|one in trouble|light|and|life|to|bitter of|soul",
+      "direct": "1,2:Why|3:does he give|6:light|4:to|+:the~Supplied for English syntax|5:troubled|,|7:and|8:life|9:to|+:those~Supplied for English syntax|10:bitter|+:in~Supplied for English syntax|11:soul|,",
+      "omit": {},
+      "transliteration": "lā|mmā|yittēn|lə|ʿāmēl|ʾôr|wə|ḥayyîm|lə|mārê|nāp̄eš"
+    },
+    "lxx": {
+      "literal": "for|what|for|has been given|to the ones|in|bitterness|light|life|and|to the|in|pains|souls",
+      "direct": "3:For|1,2:why|4:has|8:light|4:been given|5:to the ones|6:in|7:bitterness|,|10:and|9:life|11:to|14:souls|12:in|13:pains|,",
+      "omit": {},
+      "transliteration": "hina|ti|gar|dedotai|tois|en|pikriai|phōs|zōē|de|tais|en|odynais|psychais",
+      "morphology": [
+        [
+          "ἵνα",
+          "CONJ"
+        ],
+        [
+          "τίς",
+          "FRAGMENT"
+        ],
+        [
+          "γάρ",
+          "CONJ"
+        ],
+        [
+          "δίδωμι",
+          "V.PERF.PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "πικρία",
+          "N.DAT.SG.F"
+        ],
+        [
+          "φῶς",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ζωή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὀδύνη",
+          "N.DAT.PL.F"
+        ],
+        [
+          "ψυχή",
+          "N.DAT.PL.F"
+        ]
+      ],
+      "source_ref": [
+        3,
+        20,
+        null
+      ]
+    }
+  },
+  "21": {
+    "mt": {
+      "literal": "the ones|waiting|for the|death|and|there is not|it|and|they dig for|it|more than|hidden treasures",
+      "direct": "1:who|2:waiting|3:for|4:death|,|5:but|7:it|6:is absent|,|8:and|9:they dig for|10:it|11:more than|12:hidden treasures|,",
+      "omit": {},
+      "transliteration": "ha|məḥakkîm|la|māweṯ|wə|ʾêne|nnû|wa|yaḥpərû|hû|mi|maṭmônîm"
+    },
+    "lxx": {
+      "literal": "who|long|for the|death|and|not|they obtain|digging up|as|treasures",
+      "direct": "1:who|2:long|3:for|4:death|5:and|+:do~Supplied for English syntax|6:not|7:obtain|+:it~Supplied for English syntax|,|8:digging up|9:as|10:treasures|,",
+      "omit": {},
+      "transliteration": "hoi|omeirontai|tou|thanatou|kai|ou|tynchanousin|anoryssontes|hōsper|thēsaurous",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἱμείρομαι",
+          "V.PRES.MID.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "θάνατος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "τυγχάνω",
+          "V.PRES.ACT.IND.3PL"
+        ],
+        [
+          "ἀνορύσσω",
+          "V.PRES.ACT.PTCP.NOM.PL.M"
+        ],
+        [
+          "ὥσπερ",
+          "CONJ"
+        ],
+        [
+          "θησαυρός",
+          "N.ACC.PL.M"
+        ]
+      ],
+      "source_ref": [
+        3,
+        21,
+        null
+      ]
+    }
+  },
+  "22": {
+    "mt": {
+      "literal": "those|rejoicing|unto|exultation|they are glad|when|they find|a grave",
+      "direct": "1:who|2:rejoicing|3:to|+:the point of~Supplied for English syntax|4:exultation|;|5:they are glad|6:when|7:they find|8:a grave|,",
+      "omit": {},
+      "transliteration": "ha|śəmēḥîm|ʾĕlê|ḡîl|yāśîśû|kî|yimṣəʾû|qāḇer"
+    },
+    "lxx": {
+      "literal": "very glad|and|they become|if|they find",
+      "direct": "2:and|3:they become|1:very glad|4:if|5:they find",
+      "omit": {},
+      "transliteration": "perichareis|de|egenonto|ean|katatychōsin",
+      "morphology": [
+        [
+          "περιχαρής",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3PL"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "κατατυγχάνω",
+          "V.AOR.ACT.SUBJ.3PL"
+        ]
+      ],
+      "notes": [
+        "The direct object “death” stands at the start of Greek 3:23 and completes this clause across the verse boundary."
+      ],
+      "source_ref": [
+        3,
+        22,
+        null
+      ]
+    },
+    "mt_through": 23,
+    "mapping_relation": "span",
+    "mapping_provenance": "Greek native 3:23 begins with “death,” the object of the finding clause started in native 3:22; the corresponding Hebrew division has grave at 3:22 and light to a man at 3:23.",
+    "lxx_continuations": [
+      {
+        "literal": "death|for a man|rest|shut in|for|the|God|against|him",
+        "direct": "1:death|,|3:rest|2:for a man|;|5:for|7:God|4:shut in|8:against|9:him|.",
+        "omit": {
+          "6": "Article absorbed by divine designation"
+        },
+        "transliteration": "thanatos|andri|anapauma|synekleisen|gar|ho|theos|katʼ|autou",
+        "morphology": [
+          [
+            "θάνατος",
+            "N.NOM.SG.M"
+          ],
+          [
+            "ἀνήρ",
+            "N.DAT.SG.M"
+          ],
+          [
+            "ἀνάπαυμα",
+            "N.NOM.SG.N"
+          ],
+          [
+            "συγκλείω",
+            "V.AOR.ACT.IND.3SG"
+          ],
+          [
+            "γάρ",
+            "CONJ"
+          ],
+          [
+            "ὁ",
+            "ART.NOM.SG.M"
+          ],
+          [
+            "θεός",
+            "N.NOM.SG.M"
+          ],
+          [
+            "κατά",
+            "PREP"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.SG.M"
+          ]
+        ],
+        "notes": [
+          "The opening “death” completes the preceding verse, followed by a rest phrase. The Greek closing expression is terse without an explicit object of God’s shutting in."
+        ],
+        "source_ref": [
+          3,
+          23,
+          null
+        ]
+      }
+    ]
+  },
+  "23": {
+    "mt": {
+      "literal": "to|a man|whose|way of|his|is hidden|and|has hedged in|God|around|him",
+      "direct": "1:to|2:a man|3,5:whose|4:way|6:is hidden|7:and|9:God|8:has hedged|10:around|11:him|?",
+      "omit": {},
+      "transliteration": "lə|ḡeḇer|ʾăšer|darkk|ô|nistārā|wa|yyāseḵ|ʾĕlôah|baʿăḏ|ô"
+    }
+  },
+  "24": {
+    "mt": {
+      "literal": "for|to|face of|bread of|my|sighing of|my|comes|and|are poured out|like|water|roarings of|my",
+      "direct": "1:For|5:my|6:sighing|8:comes|2,3:before|7:my|4:bread|,|9:and|14:my|13:roarings|10:are poured out|11:like|12:water|.",
+      "omit": {},
+      "transliteration": "kî|li|p̄ənê|laḥmi|y|ʾanḥāṯî|y|ṯāḇōʾ|wa|yittəḵû|ḵa|mmayim|šaʾăḡōṯā|y"
+    },
+    "lxx": {
+      "literal": "before|for|the|food|my|a groan|comes|I weep|and|I|being constrained|by fear",
+      "direct": "2:For|6:a groan|7:comes|1:before|5:my|4:food|,|9:and|10:I|8:weep|,|11:pressed|12:by fear|.",
+      "omit": {
+        "3": "Article absorbed by possessive"
+      },
+      "transliteration": "pro|gar|tōn|sitaōn|mou|stenagmos|ēkei|dakryō|de|egō|synechomenos|phobōi",
+      "morphology": [
+        [
+          "πρό",
+          "PREP"
+        ],
+        [
+          "γάρ",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "σῖτος",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "στεναγμός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἥκω",
+          "V.PERF.ACT.IND.3SG"
+        ],
+        [
+          "δακρύω",
+          "V.PRES.ACT.IND.1SG"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "συνέχω",
+          "V.PRES.MID-PASS.PTCP.NOM.SG.M"
+        ],
+        [
+          "φόβος",
+          "N.DAT.SG.M"
+        ]
+      ],
+      "notes": [
+        "The Greek has weeping under fear rather than roarings pouring out like water."
+      ],
+      "source_ref": [
+        3,
+        24,
+        null
+      ]
+    }
+  },
+  "25": {
+    "mt": {
+      "literal": "for|a dread|I dreaded|and|it came upon|me|and|what|I feared|comes|to|me",
+      "direct": "1:For|2:a dread|3:I dreaded|4:and|5:it came upon|6:me|,|7:and|8:what|9:I feared|10:comes|11:to|12:me|.",
+      "omit": {},
+      "transliteration": "kî|p̄aḥaḏ|pāḥaḏtî|wa|yeʾĕṯāyē|nî|wa|ʾăšer|yāḡōrtî|yāḇōʾ|li|y"
+    },
+    "lxx": {
+      "literal": "a fear|for|which|I worried about|came|to me|and|what|I had feared|met|me",
+      "direct": "2:For|1:a fear|3:which|4:I worried about|5:came|6:to me|,|7:and|8:what|9:I had feared|10:met|11:me|.",
+      "omit": {},
+      "transliteration": "phobos|gar|hon|ephrontisa|ēlthen|moi|kai|hon|ededoikein|synēntēsen|moi",
+      "morphology": [
+        [
+          "φόβος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "γάρ",
+          "CONJ"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.SG.M"
+        ],
+        [
+          "φροντίζω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "ἔρχομαι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐγώ",
+          "PRON.DAT.SG.1"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.SG.M"
+        ],
+        [
+          "δείδω",
+          "V.PLUP.ACT.IND.1SG"
+        ],
+        [
+          "συναντάω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐγώ",
+          "PRON.DAT.SG.1"
+        ]
+      ],
+      "source_ref": [
+        3,
+        25,
+        null
+      ]
+    }
+  },
+  "26": {
+    "mt": {
+      "literal": "not|I have been at ease|and|not|I have been quiet|and|not|I have rested|and|came|agitation",
+      "direct": "+:I have~Supplied for English syntax|1:not|2:been at ease|3:and|+:I have~Supplied for English syntax|4:not|5:been quiet|6:and|+:I have~Supplied for English syntax|7:not|8:rested|,|9:but|11:agitation|10:came|.|”",
+      "omit": {},
+      "transliteration": "lōʾ|šālawtî|wə|lōʾ|šāqaṭtî|wə|lōʾ|nāḥtî|wa|yyāḇōʾ|rōḡez"
+    },
+    "lxx": {
+      "literal": "neither|I was at peace|nor|I was quiet|nor|I rested|came|but|to me|anger",
+      "direct": "1:Neither|2:was I at peace|3:nor|4:was I quiet|5:nor|6:did I rest|,|8:but|10:anger|7:came|9:to me|.|”",
+      "omit": {},
+      "transliteration": "oute|eirēneusa|oute|hēsychasa|oute|anepausamēn|ēlthen|de|moi|orgē",
+      "morphology": [
+        [
+          "οὔτε",
+          "CONJ"
+        ],
+        [
+          "εἰρηνεύω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "οὔτε",
+          "CONJ"
+        ],
+        [
+          "ἡσυχάζω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "οὔτε",
+          "CONJ"
+        ],
+        [
+          "ἀναπαύω",
+          "V.AOR.MID.IND.1SG"
+        ],
+        [
+          "ἔρχομαι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "ἐγώ",
+          "PRON.DAT.SG.1"
+        ],
+        [
+          "ὀργή",
+          "N.NOM.SG.F"
+        ]
+      ],
+      "source_ref": [
+        3,
+        26,
+        null
+      ]
+    }
+  }
+}

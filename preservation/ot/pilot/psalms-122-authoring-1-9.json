@@ -1,0 +1,633 @@
+{
+  "1": {
+    "mt": {
+      "literal": "a song|the|ascents|for|David|I rejoiced|at|those saying|to|me|house of|Yahweh|let us go",
+      "direct": "1:A song|+:of~Supplied for English syntax|2,3:ascents|.|4:For|5:David|.|6:I rejoiced|7:at|8:those saying|9:to|10:me|:|13:Let us go|+:to the~Supplied for English syntax|11:house of|12:Yahweh|.",
+      "omit": {},
+      "transliteration": "šîr|ha|mmaʿălôṯ|lə|ḏāwiḏ|śāmaḥtî|bə|ʾōmərîm|li|y|bêṯ|YHWH|nēlēḵ",
+      "notes": [
+        "Hebrew includes the Song of Ascents title and David attribution in verse 1. Swete places both in the unnumbered heading before Greek Psalm 121:1."
+      ]
+    },
+    "lxx": {
+      "literal": "I rejoiced|at|the ones|having said|to me|to|house|of the Lord|we shall go",
+      "direct": "1:I rejoiced|2:at|3:those|4:who said|5:to me|:|9:We shall go|6:to|+:the~Supplied for English syntax|7:house|8:of the Lord|.",
+      "omit": {},
+      "transliteration": "yphranthēn|epi|tois|eirēkosin|moi|Eis|oikon|Kyriou|poreusometha",
+      "morphology": [
+        [
+          "εὐφραίνω",
+          "V-API-1S"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "λέγω",
+          "V-RAP-DPM"
+        ],
+        [
+          "ἐγώ",
+          "PRON.DAT.SG.1"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "πορεύομαι",
+          "V.FUT.MID.IND.1PL"
+        ]
+      ],
+      "notes": [
+        "Hebrew includes the Song of Ascents title and David attribution in verse 1. Swete places both in the unnumbered heading before Greek Psalm 121:1."
+      ],
+      "source_ref": [
+        121,
+        1,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "standing|were|feet of|our|in|gates of|your|Jerusalem",
+      "direct": "4:Our|3:feet|2:were|1:standing|5:in|7:your|6:gates|,|8:Jerusalem|.",
+      "omit": {},
+      "transliteration": "ʿōməḏôṯ|hāyû|raḡlê|nū|bi|šəʿārayi|ḵ|yərûšālayim",
+      "notes": [
+        "The Hebrew addresses Jerusalem directly and places the feet in its gates. Greek speaks of the city in the third person and names its courts."
+      ]
+    },
+    "lxx": {
+      "literal": "standing|were|the|feet|our|in|the|courts|of Jerusalem",
+      "direct": "3,5:Our|4:feet|2:were|1:standing|6:in|7:the|8:courts|9:of Jerusalem|.",
+      "omit": {},
+      "transliteration": "hestōtes|ēsan|hoi|podes|hēmōn|en|tais|aulais|Ierousalēm",
+      "morphology": [
+        [
+          "ἵστημι",
+          "V.PERF.ACT.PTCP.NOM.PL.M"
+        ],
+        [
+          "εἰμί",
+          "V.IMPF.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "πούς",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.GEN.PL.1"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.F"
+        ],
+        [
+          "αὐλή",
+          "N.DAT.PL.F"
+        ],
+        [
+          "Ἰερουσαλήμ",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "Greek places the feet in the courts of Jerusalem; Hebrew addresses the city and names its gates."
+      ],
+      "source_ref": [
+        121,
+        2,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "Jerusalem|the one|built|like|a city|which|has been joined|to|itself|together",
+      "direct": "1:Jerusalem|,|2,3:built|4:as|5:a city|6,7:joined|8,9,10:closely together|!",
+      "omit": {},
+      "transliteration": "yərûšālayim|ha|bənûyāh|kə|ʿîr|še|ḥubbərāh|llā|h|yaḥdāw",
+      "notes": [
+        "Hebrew pictures the city built and joined closely together. Greek describes common participation or fellowship in it."
+      ]
+    },
+    "lxx": {
+      "literal": "Jerusalem|being built|like|a city|whose|the|participation|its|upon|the|same",
+      "direct": "1:Jerusalem|,|2:being built|3:as|4:a city|5,6,8:whose|7:fellowship|+:is~Supplied for English syntax|9,10,11:held in common|!",
+      "omit": {},
+      "transliteration": "Ierousalēm|oikodomoumenē|hōs|polis|hēs|hē|metochē|autēs|epi|to|auto",
+      "morphology": [
+        [
+          "Ἰερουσαλήμ",
+          "PROPN"
+        ],
+        [
+          "οἰκοδομέω",
+          "V-PPP-NSF"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "πόλις",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ὅς",
+          "REL.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "μετοχή",
+          "N-NSF"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.N"
+        ]
+      ],
+      "notes": [
+        "Greek’s unusual expression is literally participation “upon the same”; it emphasizes sharing in common where Hebrew has the city joined together."
+      ],
+      "source_ref": [
+        121,
+        3,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "where|there|went up|tribes|tribes of|Yah|a testimony|for|Israel|to|give thanks|to|name of|Yahweh",
+      "direct": "1,2:There|3:went up|+:the~Supplied for English syntax|4:tribes|,|+:the~Supplied for English syntax|5:tribes of|6:Yah|,|7:a testimony|8:for|9:Israel|,|10:to|11:give thanks|12:to|+:the~Supplied for English syntax|13:name of|14:Yahweh|.",
+      "omit": {},
+      "transliteration": "še|ššām|ʿālû|šəḇāṭîm|šiḇṭê|yāh|ʿēḏûṯ|lə|yiśrāʾēl|lə|hōḏôṯ|lə|šēm|YHWH"
+    },
+    "lxx": {
+      "literal": "there|for|went up|the|tribes|of the Lord|a testimony|of the|Israel|the|to give thanks|to the|name|of the Lord",
+      "direct": "2:For|1:there|3:went up|4:the|5:tribes|6:of the Lord|,|7:a testimony|8,9:of Israel|,|10,11:to give thanks|12:to the|13:name|14:of the Lord|.",
+      "omit": {},
+      "transliteration": "ekei|gar|anebēsan|hai|phylai|Kyriou|martyrion|tou|Israēl|tou|exomologēsasthai|tōi|onomati|Kyriou",
+      "morphology": [
+        [
+          "ἐκεῖ",
+          "ADV"
+        ],
+        [
+          "γάρ",
+          "CONJ"
+        ],
+        [
+          "ἀναβαίνω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "φυλή",
+          "N.NOM.PL.F"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "μαρτύριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἐξομολογέω",
+          "V-AMN"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        121,
+        4,
+        null
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "for|there|∅|sat|thrones|for|judgment|thrones|for|house of|David",
+      "direct": "1:For|2:there|5:thrones|4:were set|6:for|7:judgment|,|8:thrones|9:for|+:the~Supplied for English syntax|10:house of|11:David|.",
+      "omit": {
+        "3": "Adverbial ending adds no separate English word."
+      },
+      "transliteration": "kî|šāmmā|h|yāšəḇû|ḵisʾôṯ|lə|mišpāṭ|kisʾôṯ|lə|ḇêṯ|dāwîḏ"
+    },
+    "lxx": {
+      "literal": "because|there|sat|thrones|for|judgment|thrones|over|house|of David",
+      "direct": "1:For|2:there|4:thrones|3:were set|5:for|6:judgment|,|7:thrones|8:over|+:the~Supplied for English syntax|9:house|10:of David|.",
+      "omit": {},
+      "transliteration": "hoti|ekei|ekathisan|thronoi|eis|krisin|thronoi|epi|oikon|Daueid",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἐκεῖ",
+          "ADV"
+        ],
+        [
+          "κάθημαι",
+          "FRAGMENT"
+        ],
+        [
+          "θρόνος",
+          "N.NOM.PL.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "κρίσις",
+          "N.ACC.SG.F"
+        ],
+        [
+          "θρόνος",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "source_ref": [
+        121,
+        5,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "ask for|peace of|Jerusalem|let prosper|lovers of|you",
+      "direct": "1:Ask for|+:the~Supplied for English syntax|2:peace of|3:Jerusalem|;|4:may|5:those who love|6:you|4:prosper|.",
+      "omit": {},
+      "transliteration": "šaʾălû|šəlôm|yərûšālayim|yišlāyû|ʾōhăḇāyi|ḵ",
+      "notes": [
+        "The Hebrew sounds in Jerusalem (Yerushalayim), peace (shalom), and the wish for prosperity (yishlayu) echo one another. Greek starts with prosperity for those who love the city, then asks about what makes for its peace."
+      ]
+    },
+    "lxx": {
+      "literal": "and|prosperity|to the ones|loving|you|ask|now|the things|for|peace|for the|Jerusalem",
+      "direct": "1:And|+:may~Supplied for English syntax|2:prosperity|+:come~Supplied for English syntax|3:to those|4:who love|5:you|;|6:ask|7:now|+:about~Supplied for English syntax|8:what|9:makes for|11,12:Jerusalem’s|10:peace|.",
+      "omit": {},
+      "transliteration": "kai|euthēnia|tois|agapōsin|se|erōtēsate|dē|ta|eis|eirēnēn|tēi|Ierousalēm",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εὐθηνία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "ἀγαπάω",
+          "V.PRES.ACT.PTCP.DAT.PL.M"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "ἐρωτάω",
+          "V.AOR.ACT.IMP.2PL"
+        ],
+        [
+          "δή",
+          "PARTICLE"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "εἰρήνη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "Ἰερουσαλήμ",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "The Hebrew sounds in Jerusalem (Yerushalayim), peace (shalom), and the wish for prosperity (yishlayu) echo one another. Greek starts with prosperity for those who love the city, then asks about what makes for its peace."
+      ],
+      "source_ref": [
+        121,
+        6,
+        null
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "let be|peace|within|rampart of|your|tranquility|in|palaces of|your",
+      "direct": "1:Let there be|2:peace|3:within|5:your|4:rampart|,|6:tranquility|7:in|9:your|8:palaces|.",
+      "omit": {},
+      "transliteration": "yəhî|šālôm|bə|ḥêlē|ḵ|šalwāh|bə|ʾarmənôṯāyi|ḵ"
+    },
+    "lxx": {
+      "literal": "let be|indeed|peace|your|in|the|strength|your|and|prosperity|in|the|towered fortresses|your",
+      "direct": "2:Indeed|,|1:let|4:your|3:peace|1:be|5:in|6,8:your|7:strength|,|9:and|10:prosperity|11:in|12,14:your|13:towered fortresses|.",
+      "omit": {},
+      "transliteration": "genesthō|dē|eirēnē|sou|en|tēi|dynamei|sou|kai|euthēnia|en|tois|pyrgobaresin|sou",
+      "morphology": [
+        [
+          "γίνομαι",
+          "V.AOR.MID.IMP.3SG"
+        ],
+        [
+          "δή",
+          "PARTICLE"
+        ],
+        [
+          "εἰρήνη",
+          "N.NOM.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "δύναμις",
+          "N.DAT.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εὐθηνία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "πυργόβαρις",
+          "N-DPF"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "notes": [
+        "Greek has “strength” where the Hebrew names a rampart, and towered buildings where the Hebrew has palaces."
+      ],
+      "source_ref": [
+        121,
+        7,
+        null
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "for the sake of|brothers of|my|and|companions of|my|I will speak|now|peace|in|you",
+      "direct": "1:For the sake of|3:my|2:brothers|4:and|6:my|5:companions|,|7:I will speak|8:now|:|9:Peace|+:be~Supplied for English syntax|10:in|11:you|.",
+      "omit": {},
+      "transliteration": "ləmaʿan|ʾaḥa|y|wə|rēʿā|y|ʾăḏabbērā|nnāʾ|šālôm|bā|ḵ"
+    },
+    "lxx": {
+      "literal": "for the sake of|the|brothers|my|and|the|neighbors|my|I was speaking|but|peace|about|you",
+      "direct": "10:And|1:for the sake of|2,4:my|3:brothers|5:and|6,8:my|7:neighbors|,|9:I was speaking|11:peace|12:about|13:you|.",
+      "omit": {},
+      "transliteration": "eneka|tōn|adelphōn|mou|kai|tōn|plēsion|mou|elaloun|de|eirēnēn|peri|sou",
+      "morphology": [
+        [
+          "ἕνεκα",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἀδελφός",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "πλησίον",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "λαλέω",
+          "V.IMPF.ACT.IND.1SG"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "εἰρήνη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "notes": [
+        "The Greek recalls speaking peace concerning Jerusalem; the Hebrew gives “peace in you” as the declaration itself."
+      ],
+      "source_ref": [
+        121,
+        8,
+        null
+      ]
+    }
+  },
+  "9": {
+    "mt": {
+      "literal": "for the sake of|house of|Yahweh|God of|our|I will seek|good|for|you",
+      "direct": "1:For the sake of|+:the~Supplied for English syntax|2:house of|3:Yahweh|,|5:our|4:God|,|6:I will seek|7:good|8:for|9:you|.",
+      "omit": {},
+      "transliteration": "ləmaʿan|bêṯ|YHWH|ʾĕlōhê|nū|ʾăḇaqšāh|ṭôḇ|lā|ḵ",
+      "notes": [
+        "Hebrew explicitly seeks good for Jerusalem. The object of the Greek verb is unstated."
+      ]
+    },
+    "lxx": {
+      "literal": "for the sake of|the|house|of the Lord|the|God|our|I sought|for you",
+      "direct": "1:For the sake of|2:the|3:house|4:of the Lord|,|5,7:our|6:God|,|8:I sought|+:good~Supplied for English syntax|9:for you|.",
+      "omit": {},
+      "transliteration": "heneka|tou|oikou|Kyriou|tou|theou|hēmōn|exezētēsa|soi",
+      "morphology": [
+        [
+          "ἕνεκα",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "θεός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.GEN.PL.1"
+        ],
+        [
+          "ἐκζητέω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ]
+      ],
+      "notes": [
+        "The pinned Greek ends with “I sought for you.” “Good” is supplied to complete the English, guided by the Hebrew, not linked to a Greek occurrence."
+      ],
+      "source_ref": [
+        121,
+        9,
+        null
+      ]
+    }
+  }
+}

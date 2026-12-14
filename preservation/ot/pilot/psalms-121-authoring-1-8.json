@@ -1,0 +1,563 @@
+{
+  "1": {
+    "mt": {
+      "literal": "a song|for the|ascents|I will lift|eyes of|my|to|the|mountains|from|where|will come|help of|my",
+      "direct": "1:A song|2:for the|3:ascents|.|4:I will lift|6:my|5:eyes|7:to|8:the|9:mountains|.|10:From|11:where|12:will|14:my|13:help|12:come|?",
+      "omit": {},
+      "transliteration": "šîr|la|mmaʿălôṯ|ʾeśśāʾ|ʿênay|y|ʾel|he|hārîm|mē|ʾayin|yāḇōʾ|ʿezrî|y",
+      "notes": [
+        "Hebrew includes the Song of Ascents title in verse 1. Swete places it outside numbered Greek Psalm 120:1. The Greek lacks the possessive after “help” in the question; “my” is explicit in the answer in verse 2."
+      ]
+    },
+    "lxx": {
+      "literal": "I lifted|the|eyes|my|to|the|mountains|from where|will come|the|help",
+      "direct": "1:I lifted|2,4:my|3:eyes|5:to|6:the|7:mountains|.|8:From where|9:will|10:the|11:help|9:come|?",
+      "omit": {},
+      "transliteration": "Ēra|tous|ophthalmous|mou|eis|ta|orē|pothen|hēxei|hē|boētheia",
+      "morphology": [
+        [
+          "αἴρω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "ὀφθαλμός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὄρος",
+          "N.ACC.PL.N"
+        ],
+        [
+          "πόθεν",
+          "ADV"
+        ],
+        [
+          "ἥκω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "βοήθεια",
+          "N.NOM.SG.F"
+        ]
+      ],
+      "notes": [
+        "Hebrew includes the Song of Ascents title in verse 1. Swete places it outside numbered Greek Psalm 120:1. The Greek lacks the possessive after “help” in the question; “my” is explicit in the answer in verse 2."
+      ],
+      "source_ref": [
+        120,
+        1,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "help of|my|from|with|Yahweh|maker of|heavens|and|earth",
+      "direct": "2:My|1:help|+:comes~Supplied for English syntax|3,4:from|5:Yahweh|,|6:maker of|+:the~Supplied for English syntax|7:heavens|8:and|+:the~Supplied for English syntax|9:earth|.",
+      "omit": {},
+      "transliteration": "ʿezrî|y|mē|ʿim|YHWH|ʿōśēh|šāmayim|wā|ʾāreṣ"
+    },
+    "lxx": {
+      "literal": "the|help|my|from|the Lord|the one|who made|the|heaven|and|the|earth",
+      "direct": "1,3:My|2:help|+:comes~Supplied for English syntax|4:from|5:the Lord|,|6:the one|7:who made|8:the|9:heaven|10:and|11:the|12:earth|.",
+      "omit": {},
+      "transliteration": "hē|boētheia|mou|para|Kyriou|tou|poiēsantos|ton|ouranon|kai|tēn|gēn",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "βοήθεια",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "παρά",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.PTCP.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οὐρανός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.ACC.SG.F"
+        ]
+      ],
+      "source_ref": [
+        120,
+        2,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "not|may he give|to the|slipping|foot of|your|not|may doze|keeper of|your",
+      "direct": "2:May he|1:not|2:give|6:your|5:foot|3:over to|4:slipping|;|8:may|10:your|9:keeper|7:not|8:doze|.",
+      "omit": {},
+      "transliteration": "ʾal|yittēn|la|môṭ|raḡle|ḵā|ʾal|yānûm|šōmərə|ḵā",
+      "notes": [
+        "The Hebrew has a third-person wish “may he not give.” The pinned Greek addresses the person directly, then predicts the keeper will not doze."
+      ]
+    },
+    "lxx": {
+      "literal": "not|you should give|to|shaking|the|foot|your|nor|will doze|the one|keeping|you",
+      "direct": "1:Do not|2:give|5,7:your|6:foot|3:over to|4:shaking|;|8:nor|9:will|10,11:the one who keeps|12:you|9:doze|.",
+      "omit": {},
+      "transliteration": "mē|dōis|eis|salon|ton|poda|sou|mēde|nystaxei|ho|phylassōn|se",
+      "morphology": [
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.SUBJ.2SG"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "σάλος",
+          "N-ASM"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "πούς",
+          "N.ACC.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "μηδέ",
+          "CONJ"
+        ],
+        [
+          "νυστάζω",
+          "V-FAI-3S"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "φυλάσσω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ]
+      ],
+      "notes": [
+        "The Greek uses a second-person verb, “do not give,” where Hebrew uses a third-person wish."
+      ],
+      "source_ref": [
+        120,
+        3,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "look|not|he will doze|and|not|he will sleep|keeper of|Israel",
+      "direct": "1:Look|,|+:the~Supplied for English syntax|7:keeper of|8:Israel|3:will|2:not|3:doze|4,5:or|6:sleep|.",
+      "omit": {},
+      "transliteration": "hinnēh|lōʾ|yānûm|wə|lōʾ|yîšān|šômēr|yiśrāʾēl"
+    },
+    "lxx": {
+      "literal": "look|not|will doze|nor|awaken|the one|keeping|the|Israel",
+      "direct": "1:Look|,|6:the one|7:who keeps|8,9:Israel|3:will|2:not|3:doze|4:nor|5:awaken|.",
+      "omit": {},
+      "transliteration": "idou|ou|nystaxei|oude|exypnōsei|ho|phylassōn|ton|Israēl",
+      "morphology": [
+        [
+          "ἰδού",
+          "FRAGMENT"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "νυστάζω",
+          "V-FAI-3S"
+        ],
+        [
+          "οὐδέ",
+          "CONJ"
+        ],
+        [
+          "ἐξυπνόω",
+          "V-FAI-3S"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "φυλάσσω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "The pinned Greek reads a verb of waking (ἐξυπνώσει) rather than the verb of sleeping found in Hebrew. The unusual expression is retained."
+      ],
+      "source_ref": [
+        120,
+        4,
+        null
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "Yahweh|keeper of|your|Yahweh|shade of|your|at|hand of|right side of|your",
+      "direct": "1:Yahweh|+:is~Supplied for English syntax|3:your|2:keeper|;|4:Yahweh|+:is~Supplied for English syntax|6:your|5:shade|7:at|10:your|9:right|8:hand|.",
+      "omit": {},
+      "transliteration": "YHWH|šōmərə|ḵā|YHWH|ṣillə|ḵā|ʿal|yaḏ|yəmîne|ḵā"
+    },
+    "lxx": {
+      "literal": "Lord|will keep|you|Lord|shelter|your|over|hand|right|your",
+      "direct": "+:The~Supplied for English syntax|1:Lord|2:will keep|3:you|;|+:the~Supplied for English syntax|4:Lord|+:is~Supplied for English syntax|6:your|5:shelter|7:over|10:your|9:right|8:hand|.",
+      "omit": {},
+      "transliteration": "Kyrios|phylaxei|se|Kyrios|skepē|sou|epi|cheira|dexian|sou",
+      "morphology": [
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "φυλάσσω",
+          "V-FAI-3S"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "σκέπη",
+          "N.NOM.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "χείρ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "δεξιός",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "source_ref": [
+        120,
+        5,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "by day|the|sun|not|will strike|you|and|moon|in the|night",
+      "direct": "1:By day|2:the|3:sun|5:will|4:not|5:strike|6:you|,|7:nor|+:the~Supplied for English syntax|8:moon|9:by|10:night|.",
+      "omit": {},
+      "transliteration": "yômām|ha|ššemeš|lōʾ|yakkeh|kkā|wə|yārēaḥ|ba|llāylā"
+    },
+    "lxx": {
+      "literal": "by day|the|sun|not|will burn|you|and|the|moon|the|night",
+      "direct": "1:By day|2:the|3:sun|5:will|4:not|5:burn|6:you|,|7:nor|8:the|9:moon|10:by|11:night|.",
+      "omit": {},
+      "transliteration": "hēmeras|ho|hēlios|ouk|ekkausei|se|kai|hē|selēnē|tēn|nykta",
+      "morphology": [
+        [
+          "ἡμέρα",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἥλιος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἐκκαίω",
+          "V-FAI-3S"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "σελήνη",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "νύξ",
+          "N.ACC.SG.F"
+        ]
+      ],
+      "notes": [
+        "Greek says the sun will not scorch; Hebrew says it will not strike. The second clause borrows the first clause’s negation."
+      ],
+      "source_ref": [
+        120,
+        6,
+        null
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "Yahweh|will keep|you|from|all|evil|will keep|∅|life of|your",
+      "direct": "1:Yahweh|2:will keep|3:you|4:from|5:all|6:evil|;|7:he will keep|10:your|9:life|.",
+      "omit": {
+        "8": "Direct object marker has no independent English word."
+      },
+      "transliteration": "YHWH|yišmārə|ḵā|mi|kol|rāʿ|yišmōr|ʾeṯ|nap̄še|ḵā"
+    },
+    "lxx": {
+      "literal": "Lord|will keep|you|from|every|evil|may he keep|the|soul|your",
+      "direct": "+:The~Supplied for English syntax|1:Lord|2:will keep|3:you|4:from|5:every|6:evil|;|7:may he keep|8,10:your|9:soul|.",
+      "omit": {},
+      "transliteration": "Kyrios|phylaxei|se|apo|pantos|kakou|phylaxai|tēn|psychēn|sou",
+      "morphology": [
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "φυλάσσω",
+          "V-FAI-3S"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.SG.M"
+        ],
+        [
+          "κακός",
+          "ADJ.GEN.SG.N"
+        ],
+        [
+          "φυλάσσω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ψυχή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "notes": [
+        "Swete moves from a future statement to an optative wish; Hebrew repeats the same verb form."
+      ],
+      "source_ref": [
+        120,
+        7,
+        null
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "Yahweh|will keep|going out of|your|and|coming in of|your|from|now|and|until|ever",
+      "direct": "1:Yahweh|2:will keep|4:your|3:going out|5:and|7:your|6:coming in|8:from|9:now|10:and|11,12:forever|.",
+      "omit": {},
+      "transliteration": "YHWH|yišmār|ṣēʾṯə|ḵā|û|ḇôʾe|ḵā|mē|ʿattāh|wə|ʿaḏ|ʿôlām",
+      "notes": [
+        "Hebrew orders the pair “going out and coming in.” Swete puts “coming in” before “going out.”"
+      ]
+    },
+    "lxx": {
+      "literal": "Lord|will keep|the|coming in|your|and|the|going out|your|from|the|now|and|until|the|age",
+      "direct": "+:The~Supplied for English syntax|1:Lord|2:will keep|3,5:your|4:coming in|6:and|7,9:your|8:going out|10:from|11,12:now|13:and|14,15,16:forever|.",
+      "omit": {},
+      "transliteration": "Kyrios|phylaxei|tēn|eisodon|sou|kai|tēn|exodon|sou|apo|tou|nyn|kai|heōs|tou|aiōnos",
+      "morphology": [
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "φυλάσσω",
+          "V-FAI-3S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "εἴσοδος",
+          "N.ACC.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἔξοδος",
+          "N.ACC.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "νῦν",
+          "ADV"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "αἰών",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "Hebrew orders the pair “going out and coming in.” Swete puts “coming in” before “going out.”"
+      ],
+      "source_ref": [
+        120,
+        8,
+        null
+      ]
+    }
+  }
+}

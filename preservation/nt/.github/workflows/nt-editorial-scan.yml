@@ -1,0 +1,21 @@
+name: NT editorial wording scan
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/scan-editorial-wording.py'
+      - '.github/workflows/nt-editorial-scan.yml'
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan running text only
+        run: python3 scripts/scan-editorial-wording.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nt-editorial-scan
+          path: editorial-scan-report.json

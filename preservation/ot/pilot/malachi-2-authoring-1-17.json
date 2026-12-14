@@ -1,0 +1,2226 @@
+{
+  "1": {
+    "mt": {
+      "literal": "and|now|to|you|the|commandment|the|this|the|priests",
+      "direct": "1:And|2:now|,|8:this|6:commandment|+:is~English supplies the copula|3:to|4:you|,|9:the|10:priests|.",
+      "omit": {
+        "5": "English demonstrative replaces the two Hebrew articles",
+        "7": "English demonstrative replaces the two Hebrew articles"
+      },
+      "transliteration": "wə|ʿattāh|ʾălēy|ḵem|ha|miṣwāh|ha|zzōʾṯ|ha|kōhănîm"
+    },
+    "lxx": {
+      "literal": "and|now|the|commandment|this|to|you|the|priests",
+      "direct": "1:And|2:now|,|5:this|4:commandment|+:is~English supplies the copula|6:to|7:you|,|8:the|9:priests|.",
+      "omit": {
+        "3": "English demonstrative replaces the article"
+      },
+      "transliteration": "Kai|nyn|hē|entolē|hautē|pros|hymas|hoi|hiereis",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "νῦν",
+          "ADV"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ἐντολή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.SG.F"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.ACC.PL.2"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.PL.M"
+        ]
+      ],
+      "source_ref": [
+        2,
+        1,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "if|not|you listen|and|if|not|you set|upon|heart|to|give|glory|to|name of|my|says|Yahweh|armies|and|I will send|among|you|[marks the object]|the|curse|and|I will curse|[marks the object]|blessings of|your|and|indeed|I have cursed|it|because|not are|you|setting|upon|heart",
+      "direct": "1:If|3:you do|2:not|3:listen|,|4:and|5:if|7:you do|6:not|7:take|+:it~English specifies the implied object|8:to|9:heart|10:to|11:give|12:glory|13:to|15:my|14:name|,|16:says|17:Yahweh|18:of Armies|,|20:I will send|24:the|25:curse|21:among|22:you|,|26:and|27:I will curse|30:your|29:blessings|.|31:And|32:indeed|33:I have cursed|34:it|,|35:because|37:you are|36:not|38:taking|+:it~English specifies the implied object|39:to|40:heart|.",
+      "omit": {
+        "19": "English conditional result can stand without the Hebrew conjunction",
+        "23": "Direct-object marker not separately expressed in English",
+        "28": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "ʾim|lōʾ|ṯišməʿû|wə|ʾim|lōʾ|ṯāśîmû|ʿal|lēḇ|lā|ṯēṯ|kāvôd|li|šəmî|y|ʾāmar|YHWH|ṣəḇāʾôṯ|wə|šillaḥttî|ḇā|ḵem|ʾeṯ|ha|mməʾērāh|wə|ʾārôṯî|ʾeṯ|birḵôṯê|ḵem|wə|ḡam|ʾārôṯî|hā|kî|ʾênə|ḵem|śāmîm|ʿal|lēḇ",
+      "notes": [
+        "The second Hebrew curse uses a completed form with a singular object suffix. The Greek adds the scattering of the blessing and an explicit statement that it will not remain among the priests."
+      ]
+    },
+    "lxx": {
+      "literal": "if|not|you listen|and|if|not|you put|into|the|heart|of you|the|to give|glory|to the|name|of me|says|Lord|Almighty|and|I will send out|upon|you|the|curse|and|I will lay a curse upon|the|blessing|of you|and|I will curse|it|and|I will scatter|the|blessing|of you|and|not|it will be|among|you|because|you|not|put|into|the|heart|of you",
+      "direct": "1:If|3:you do|2:not|3:listen|,|4:and|5:if|7:you do|6:not|7:put|+:it~English supplies the understood object|8:into|11:your|10:heart|12:in order|13:to give|14:glory|15:to|17:my|16:name|,|18:says|19:the Lord|20:Almighty|,|22:I will send out|25:the|26:curse|23:upon|24:you|,|27:and|28:I will curse|31:your|30:blessing|,|32:and|33:I will curse|34:it|,|35:and|36:I will scatter|39:your|38:blessing|,|40:and|42:it will|41:not|42:be|43:among|44:you|,|45:because|46:you|48:do|47:not|48:put|+:it~English supplies the understood object|49:into|52:your|51:heart|.",
+      "omit": {
+        "9": "English possessives replace the articles",
+        "29": "English possessives replace the articles",
+        "37": "English possessives replace the articles",
+        "50": "English possessives replace the articles",
+        "21": "English marks the conditional result without a conjunction"
+      },
+      "transliteration": "ean|mē|akousēte|kai|ean|mē|hthēsthe|eis|tēn|kardian|hymōn|tou|dounai|doxan|tōi|onomati|mou|legei|Kyrios|Gantokratōr|kai|exapostelō|ephʼ|hymas|tēn|kataran|kai|epikatarasomai|tēn|eulogian|hymōn|kai|katarasomai|autēn|kai|diaskedasō|tēn|eulogian|hymōn|kai|ouk|estai|en|hymin|hoti|hymeis|ou|tithesthe|eis|tēn|kardian|hymōn",
+      "morphology": [
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἀκούω",
+          "V.AOR.ACT.SUBJ.2PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "τίθημι",
+          "V-AMS-2P"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "καρδία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "δόξα",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "παντοκράτωρ",
+          "N-NSM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐξαποστέλλω",
+          "V.FUT.ACT.IND.1SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.ACC.PL.2"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "κατάρα",
+          "N.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπικαταράομαι",
+          "V-FMI-1S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "εὐλογία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καταράομαι",
+          "V.FUT.MID.IND.1SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "διασκεδάννυμι",
+          "V.FUT.ACT.IND.1SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "εὐλογία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.DAT.PL.2"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.NOM.PL.2"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "τίθημι",
+          "V-PMI-2P"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "καρδία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ]
+      ],
+      "notes": [
+        "Pinned θἡσθε and Γαντοκράτωρ are understood as θῆσθε and Παντοκράτωρ. Greek has two distinct curse verbs and adds scattering plus the blessing’s absence."
+      ],
+      "source_ref": [
+        2,
+        2,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "behold|I|rebuking|for|you|[marks the object]|the|seed|and|I will scatter|dung|upon|faces of|your|dung of|feasts of|your|and|one will carry|[marks the object]|you|to|it",
+      "direct": "1:Look|,|2:I am|3:rebuking|7:the|8:seed|4:for|5:you|,|9:and|10:I will scatter|11:dung|12:upon|14:your|13:faces|,|15:the dung of|17:your|16:feasts|,|18:and|19:one will carry|21:you|22:to|23:it|.",
+      "omit": {
+        "6": "Direct-object marker not separately expressed in English",
+        "20": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "hin|nî|ḡōʿēr|lā|ḵem|ʾeṯ|ha|zzeraʿ|wə|zērîṯî|p̄ereš|ʿal|pənê|ḵem|pereš|ḥaggê|ḵem|wə|nāśā|ʾeṯ|ḵem|ʾēlāy|w",
+      "notes": [
+        "Hebrew rebukes the seed and leaves the last verb’s subject unspecified. Greek sets apart the shoulder and explicitly makes the speaker the one who takes the priests."
+      ]
+    },
+    "lxx": {
+      "literal": "look|I|set apart|for you|the|shoulder|and|I will scatter|dung|upon|the|faces|of you|dung|of feasts|and|I will take|you|into|the|same",
+      "direct": "1:Look|,|2:I|3:set apart|5:the|6:shoulder|4:for you|,|7:and|8:I will scatter|9:dung|10:upon|13:your|12:faces|,|14:dung|15:of feasts|,|16:and|17:I will take|18:you|19:to|20:the|21:same place|.",
+      "omit": {
+        "11": "English possessive replaces the article"
+      },
+      "transliteration": "idou|egō|aphorizō|hymin|ton|hōmon|kai|skorpiō|enystron|epi|ta|prosōpa|hymōn|enystron|heortōn|kai|lēmpsomai|hymas|eis|to|auto",
+      "morphology": [
+        [
+          "ἰδού",
+          "PRT"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "ἀφορίζω",
+          "V-PAI-1S"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.DAT.PL.2"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "ὦμος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "σκορπίζω",
+          "V-FAI-1S"
+        ],
+        [
+          "ἔνυστρον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "πρόσωπον",
+          "N.NOM.PL.N"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ],
+        [
+          "ἔνυστρον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἑορτή",
+          "N-GPF"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαμβάνω",
+          "V.FUT.MID.IND.1SG"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.ACC.PL.2"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.N"
+        ]
+      ],
+      "notes": [
+        "Greek sets apart the shoulder rather than rebuking seed. It gives the final action to the speaker, “I will take you to the same place.”"
+      ],
+      "source_ref": [
+        2,
+        3,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "and|you will know|that|I sent|to|you|[marks the object]|the|commandment|the|this|for|being|covenant of|my|with|Levi|says|Yahweh|armies",
+      "direct": "1:And|2:you will know|3:that|4:I sent|11:this|9:commandment|5:to|6:you|,|12:so that|15:my|14:covenant|13:may be|16:with|17:Levi|,|18:says|19:Yahweh|20:of Armies|.",
+      "omit": {
+        "8": "English demonstrative replaces the Hebrew articles",
+        "10": "English demonstrative replaces the Hebrew articles",
+        "7": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wi|yəḏaʿtem|kî|šillaḥttî|ʾălēy|ḵem|ʾēṯ|ha|miṣwāh|ha|zzōʾṯ|li|hyôṯ|bəriṯî|y|ʾeṯ|lēwî|ʾāmar|YHWH|ṣəḇāʾôṯ",
+      "notes": [
+        "Hebrew names Levi; Greek explicitly names the Levites."
+      ]
+    },
+    "lxx": {
+      "literal": "and|you will recognize|that|I|have sent out|to|you|the|commandment|this|the|to be|the|covenant|of me|with|the|Levites|says|Lord|Almighty",
+      "direct": "1:And|2:you will recognize|3:that|4:I|5:have sent out|10:this|9:commandment|6:to|7:you|,|11:so that|15:my|14:covenant|12:may be|16:with|17:the|18:Levites|,|19:says|20:the Lord|21:Almighty|.",
+      "omit": {
+        "8": "English demonstrative replaces the article",
+        "13": "English possessive replaces the article"
+      },
+      "transliteration": "kai|epignōsesthe|dioti|egō|exapestalka|pros|hymas|tēn|entolēn|tautēn|tou|einai|tēn|diathēkēn|mou|pros|tous|Leueitas|legei|Kyrios|Iantokratōr",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιγινώσκω",
+          "V-FMI-2P"
+        ],
+        [
+          "διότι",
+          "CONJ"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "ἐξαποστέλλω",
+          "V.PERF.ACT.IND.1SG"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.ACC.PL.2"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἐντολή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.INF"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "διαθήκη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "Λευίτης",
+          "N.ACC.PL.M"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "παντοκράτωρ",
+          "N-NSM"
+        ]
+      ],
+      "notes": [
+        "Printed Ιαντοκράτωρ is understood as Παντοκράτωρ. Greek explicitly names the Levites."
+      ],
+      "source_ref": [
+        2,
+        4,
+        null
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "covenant of|my|was|with|him|the|life|and|the|peace|and|I gave|them|to|him|fear|and|he feared|me|and|from|face of|name of|my|he was dismayed|he",
+      "direct": "2:My|1:covenant|3:was|4:with|5:him|:|6:the|7:life|8:and|9:the|10:peace|.|11:And|12:I gave|13:them|14:to|15:him|16:for reverence|,|17:and|18:he feared|19:me|;|20:and|21:before|24:my|23:name|26:he|25:stood in awe|.",
+      "omit": {
+        "22": "English before expresses the face idiom together with the preceding preposition"
+      },
+      "transliteration": "bəriṯî|y|hāyəṯāh|ʾitt|ô|ha|ḥayyîm|wə|ha|ššālôm|wā|ʾettnē|m|l|ô|môrāʾ|wa|yîrāʾ|nî|û|mi|pənê|šəmî|y|niḥaṯ|hûʾ",
+      "notes": [
+        "The Hebrew gives life and peace and uses the noun “fear”; the Greek places the giving “in fear” and ends with an infinitive of shrinking back."
+      ]
+    },
+    "lxx": {
+      "literal": "the|covenant|of me|was|with|him|of the|life|and|of the|peace|and|I gave|to him|in|fear|to fear|and|from|face|of name|of me|to shrink back|him",
+      "direct": "3:My|2:covenant|4:was|5:with|6:him|,|7:of|8:life|9:and|10:of|11:peace|,|12:and|13:I gave|+:it~English supplies the understood object|14:to him|15:in|16:fear|,|17:so that he would fear|18:and|24:he would|23:shrink back|19:from|22:my|21:name|.",
+      "omit": {
+        "1": "English possessive replaces the article",
+        "20": "English expresses “from the face of” by the preceding preposition"
+      },
+      "transliteration": "hē|diathēkē|mou|ēn|metʼ|autou|tēs|zōēs|kai|tēs|eirēnēs|kai|edōka|autōi|en|phobōi|phobeisthai|kai|apo|prosōpou|onomatos|mou|stellesthai|auton",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "διαθήκη",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "εἰμί",
+          "V.IMPF.ACT.IND.3SG"
+        ],
+        [
+          "μετά",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ζωή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "εἰρήνη",
+          "N.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "φόβος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "φοβέομαι",
+          "V.PRES.MID.INF"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.GEN.SG.N"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "στέλλω",
+          "V-PMN"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ]
+      ],
+      "notes": [
+        "The Greek infinitive στέλλεσθαι here expresses drawing or shrinking back. Its explicitly expressed subject is “him.”"
+      ],
+      "source_ref": [
+        2,
+        5,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "instruction of|truth|was|in|mouth of|his|and|injustice|not|was found|in|his lips|and|in|peace|and|in|uprightness|he walked|with|me|and|many|he turned back|from|iniquity",
+      "direct": "1:Instruction of|2:truth|3:was|4:in|6:his|5:mouth|,|7:and|8:injustice|10:was|9:not|10:found|11:on|12:his lips|.|19:He walked|20:with|21:me|14:in|15:peace|16:and|17:in|18:uprightness|,|22:and|24:he turned back|23:many|25:from|26:iniquity|.",
+      "omit": {
+        "13": "English starts a new sentence without the source conjunction"
+      },
+      "transliteration": "tôraṯ|ʾĕmeṯ|hāyəṯāh|bə|p̄î|hû|wə|ʿawlâ|lōʾ|nimṣāʾ|ḇi|śəp̄āṯāy|w|bə|šālôm|û|ḇə|mîšôr|hālaḵ|ʾittî|y|wə|rabbîm|hēšîḇ|mē|ʿāwōn"
+    },
+    "lxx": {
+      "literal": "law|of truth|was|in|the|mouth|of him|and|injustice|not|was found|in|lips|of him|in|peace|going straight|he walked|with|me|and|many|he turned back|from|injustice",
+      "direct": "1:Law|2:of truth|3:was|4:in|7:his|6:mouth|,|8:and|9:injustice|11:was|10:not|11:found|12:on|14:his|13:lips|.|18:He walked|19:with|20:me|15:in|16:peace|,|17:keeping straight|,|21:and|23:he turned back|22:many|24:from|25:injustice|.",
+      "omit": {
+        "5": "English possessive replaces the article"
+      },
+      "transliteration": "nomos|alētheias|hēn|en|tōi|stomati|autou|kai|adikia|ouch|heurethē|en|cheilesin|autou|en|eirēnēi|kateuthynōn|eporeuthē|metʼ|emou|kai|pollous|epestrepsen|apo|adikias",
+      "morphology": [
+        [
+          "νόμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἀλήθεια",
+          "N.GEN.SG.F"
+        ],
+        [
+          "εἰμί",
+          "V-IAI-3S"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "στόμα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀδικία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εὑρίσκω",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "χεῖλος",
+          "N.DAT.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "εἰρήνη",
+          "N.DAT.SG.F"
+        ],
+        [
+          "κατευθύνω",
+          "V-PAP-NSM"
+        ],
+        [
+          "πορεύομαι",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "μετά",
+          "PREP"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πολύς",
+          "ADJ.ACC.PL.M"
+        ],
+        [
+          "ἐπιστρέφω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ἀδικία",
+          "N.GEN.SG.F"
+        ]
+      ],
+      "notes": [
+        "The pinned ἣν is read in context as the verb ἦν; the diplomatic source is unchanged. Greek gives “going straight” as a participle and repeats the same injustice noun."
+      ],
+      "source_ref": [
+        2,
+        6,
+        null
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "for|lips of|a priest|should guard|knowledge|and|instruction|they should seek|from|mouth of|his|for|messenger of|Yahweh|armies|he",
+      "direct": "1:For|2:the lips of|3:a priest|4:should guard|5:knowledge|,|6:and|8:they should seek|7:instruction|9:from|11:his|10:mouth|,|12:for|16:he|+:is~English supplies the copula|13:a messenger of|14:Yahweh|15:of Armies|.",
+      "omit": {},
+      "transliteration": "kî|śip̄ṯê|ḵōhēn|yišmərû|ḏaʿaṯ|wə|ṯôrāh|yəḇaqqəšû|mi|pî|hû|kî|malʾaḵ|YHWH|ṣəḇāʾôṯ|hûʾ"
+    },
+    "lxx": {
+      "literal": "for|lips|of a priest|will guard|knowledge|and|law|they will seek|from|mouth|of him|because|messenger|of Lord|of Almighty|he is",
+      "direct": "1:For|2:the lips|3:of a priest|4:will guard|5:knowledge|,|6:and|8:they will seek|7:law|9:from|11:his|10:mouth|,|12:because|16:he is|13:a messenger|14:of the Lord|15:Almighty|.",
+      "omit": {},
+      "transliteration": "hoti|cheilē|hiereōs|phylaxetai|gnōsin|kai|nomon|ekzētēsousin|ek|stomatos|autou|dioti|angelos|Kyriou|Gantokratoros|estin",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "χεῖλος",
+          "N.NOM.PL.N"
+        ],
+        [
+          "ἱερεύς",
+          "N.GEN.SG.M"
+        ],
+        [
+          "φυλάσσω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "γινώσκω",
+          "V.AOR.ACT.SBJV.3PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "νόμος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐκζητέω",
+          "V-FAI-3P"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "στόμα",
+          "N.GEN.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "διότι",
+          "CONJ"
+        ],
+        [
+          "ἄγγελος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "παντοκράτωρ",
+          "N-GSM"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ]
+      ],
+      "notes": [
+        "Pinned Γαντοκράτορός is understood as Παντοκράτορός."
+      ],
+      "source_ref": [
+        2,
+        7,
+        null
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "and|you|have turned aside|from|the|way|you have made stumble|many|in the|instruction|you have ruined|covenant of|the|Levite|says|Yahweh|armies",
+      "direct": "1:But|2:you|3:have turned aside|4:from|5:the|6:way|;|7:you have made|8:many|7:stumble|9:in the|10:instruction|.|11:You have ruined|12:the covenant of|13:the|14:Levite|,|15:says|16:Yahweh|17:of Armies|.",
+      "omit": {},
+      "transliteration": "wə|ʾattem|sartem|min|ha|dereḵ|hiḵšaltem|rabbîm|ba|tôrāh|šiḥattem|bərîṯ|ha|llēwî|ʾāmar|YHWH|ṣəḇāʾôṯ",
+      "notes": [
+        "The Hebrew covenant formula has the article before “Levite”; Greek has the article with the name Levi. Hebrew causatively says “made many stumble”; Greek says “made many weak.”"
+      ]
+    },
+    "lxx": {
+      "literal": "you|but|turned aside|out of|the|way|and|you weakened|many|in|law|you ruined|the|covenant|of the|Levi|says|Lord|Almighty",
+      "direct": "2:But|1:you|3:turned aside|4:from|5:the|6:way|,|7:and|8:you weakened|9:many|10:in|11:the law|.|12:You ruined|13:the|14:covenant|15:of|16:Levi|,|17:says|18:the Lord|19:Almighty|.",
+      "omit": {},
+      "transliteration": "hymeis|de|exeklinate|ek|tēs|hodou|kai|ēsthenēsate|pollous|en|nomōi|diephtheirate|tēn|diathēkēn|tou|Leui|legei|Kyrios|Gantokratōr",
+      "morphology": [
+        [
+          "ὑμεῖς",
+          "PRON.NOM.PL.2"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "ἐκκλίνω",
+          "V.AOR.ACT.IND.2PL"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ὁδός",
+          "N.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀσθενέω",
+          "V-AAI-2P"
+        ],
+        [
+          "πολύς",
+          "ADJ.ACC.PL.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "νόμος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "διαφθείρω",
+          "V-AAI-2P"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "διαθήκη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "Λευί",
+          "PROPN"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "παντοκράτωρ",
+          "N-NSM"
+        ]
+      ],
+      "notes": [
+        "Greek “weakened many” differs from Hebrew “made many stumble.” The pinned divine title Γαντοκράτωρ is understood as Παντοκράτωρ."
+      ],
+      "source_ref": [
+        2,
+        8,
+        null
+      ]
+    }
+  },
+  "9": {
+    "mt": {
+      "literal": "and|also|I|made|[marks the object]|you|despised|and|lowly|to|all|the|people|according to|mouth of|which|are not|you|keeping|[marks the object]|ways of|my|and|lifting|faces|in the|instruction",
+      "direct": "1:And|3:I|2:in turn|4:made|6:you|7:despised|8:and|9:lowly|10:before|11:all|12:the|13:people|,|14,15,16:inasmuch as|18:you are|17:not|19:keeping|22:my|21:ways|23:but|24,25:showing partiality|26:in the|27:instruction|.",
+      "omit": {
+        "5": "Direct-object marker not separately expressed in English",
+        "20": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wə|ḡam|ʾănî|nāṯattî|ʾeṯ|ḵem|niḇzîm|û|šəp̄ālîm|lə|ḵol|hā|ʿām|kə|p̄î|ʾăšer|ʾênə|ḵem|šōmərîm|ʾeṯ|dərāḵa|y|wə|nōśəʾîm|pānîm|ba|tôrāh",
+      "notes": [
+        "Hebrew “lifting faces” and Greek “receiving faces” both refer to partiality in applying instruction. Hebrew has all the people; Greek has all the nations."
+      ]
+    },
+    "lxx": {
+      "literal": "and I|have made|you|held in contempt|and|cast aside|to|all|the|nations|in return for|which|you|not|guard|the|ways|of me|but|received|faces|in|law",
+      "direct": "1:And I|2:have made|3:you|4:held in contempt|5:and|6:cast aside|7:before|8:all|9:the|10:nations|,|11,12:because|13:you|15:do|14:not|15:keep|18:my|17:ways|,|19:but|20,21:were showing partiality|22:in|23:the law|.",
+      "omit": {
+        "16": "English possessive replaces the article"
+      },
+      "transliteration": "kagō|dedōka|hymas|exoudenōmenous|kai|aperrimmenous|eis|panta|ta|ethnē|anthʼ|hōn|hymeis|ou|phylassesthe|tas|hodous|mou|alla|elambanete|prosōpa|en|nomōi",
+      "morphology": [
+        [
+          "ἐγώ",
+          "PRON.NOM.SG"
+        ],
+        [
+          "δίδωμι",
+          "V.PERF.ACT.IND.1SG"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.ACC.PL.2"
+        ],
+        [
+          "ἐξουδενόω",
+          "V-RPP-APM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀπορρίπτω",
+          "V-RPP-APM"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἔθνος",
+          "N.NOM.PL.N"
+        ],
+        [
+          "ἀντί",
+          "PREP"
+        ],
+        [
+          "ὅς",
+          "REL.GEN.PL.N"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.NOM.PL.2"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "φυλάσσω",
+          "V.PRES.MID.IMP.2PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "ὁδός",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ἀλλά",
+          "CONJ"
+        ],
+        [
+          "λαμβάνω",
+          "V-IAI-2P"
+        ],
+        [
+          "πρόσωπον",
+          "N.NOM.PL.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "νόμος",
+          "N.DAT.SG.M"
+        ]
+      ],
+      "source_ref": [
+        2,
+        9,
+        null
+      ]
+    }
+  },
+  "10": {
+    "mt": {
+      "literal": "[question]|not|a father|one|to|all of|us|[question]|not|God|one|created|us|why|are we treacherous|each man|against|brother of|his|to|profane|covenant of|fathers of|our",
+      "direct": "1:Do|7:we|2:not|6:all|5:have|4:one|3:father|?|8:Did|11:one|10:God|9:not|12:create|13:us|?|14:Why|15:are we treacherous|,|16:each|17:against|19:his|18:brother|,|20:to|21:profane|22:the covenant of|24:our|23:fathers|?",
+      "omit": {},
+      "transliteration": "hă|lôʾ|ʾāḇ|ʾeḥāḏ|lə|ḵullā|nū|hă|lôʾ|ʾēl|ʾeḥāḏ|bərāʾā|nū|madduaʿ|niḇgaḏ|ʾîš|bə|ʾāḥî|w|lə|ḥallēl|bərîṯ|ʾăḇōṯê|nū",
+      "notes": [
+        "Hebrew asks about one father before one God and uses first-person plurals. Swete reverses the order and addresses the listeners in the second person."
+      ]
+    },
+    "lxx": {
+      "literal": "not [expecting yes]|God|one|created|you|not [expecting yes]|father|one|of all|of you|what|that|you abandoned|each|the|brother|of him|the|to profane|the|covenant|of the|fathers|of you",
+      "direct": "1:Did|3:one|2:God|1:not|4:create|5:you|?|6:Is|+:there~English supplies the existential subject|6:not|8:one|7:father|9:of all|10:of you|?|11,12:Why|13:did you abandon|,|14:each|,|17:his|16:brother|,|18:so as|19:to profane|20:the|21:covenant|22:of|24:your|23:fathers|?",
+      "omit": {
+        "15": "English possessive replaces the article"
+      },
+      "transliteration": "Ouchi|theos|eis|ektisen|hymas|ouchi|patēr|eis|pantōn|hymōn|ti|hoti|enkatelipete|hekastos|ton|adelphon|autou|tou|bebēlōsai|tēn|diathēkēn|tōn|paterōn|hymōn",
+      "morphology": [
+        [
+          "οὐχί",
+          "PARTICLE"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "εἷς",
+          "A-NSM"
+        ],
+        [
+          "κτίζω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.ACC.PL.2"
+        ],
+        [
+          "οὐχί",
+          "PARTICLE"
+        ],
+        [
+          "πατήρ",
+          "N.NOM.SG.M"
+        ],
+        [
+          "εἷς",
+          "A-NSM"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.PL.N"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ],
+        [
+          "τίς",
+          "I-NSN"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἐγκαταλείπω",
+          "V.AOR.ACT.IND.2PL"
+        ],
+        [
+          "ἕκαστος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "ἀδελφός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "βεβηλόω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "διαθήκη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "πατήρ",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ]
+      ],
+      "notes": [
+        "Both pinned εἰς forms are understood as numeral εἷς. Swete asks about the one God first and speaks of abandonment rather than treachery."
+      ],
+      "source_ref": [
+        2,
+        10,
+        null
+      ]
+    }
+  },
+  "11": {
+    "mt": {
+      "literal": "acted treacherously|Judah|and|an abomination|has been done|in|Israel|and|in|Jerusalem|because|has profaned|Judah|holiness of|Yahweh|which|he loved|and|has married|a daughter of|a god of|foreignness",
+      "direct": "2:Judah|1:has acted treacherously|,|3:and|4:an abomination|5:has been done|6:in|7:Israel|8:and|9:in|10:Jerusalem|,|11:because|13:Judah|12:has profaned|14:the holy thing of|15:Yahweh|16:which|17:he loved|,|18:and|19:has married|20:a daughter of|22:a foreign|21:god|.",
+      "omit": {},
+      "transliteration": "bāḡəḏāh|yəhûḏāh|wə|ṯôʿēḇâ|neʿeśṯāh|ḇə|yiśrāʾēl|û|ḇi|yərûšālāyim|kî|ḥillēl|yəhûḏāh|qōḏeš|YHWH|ʾăšer|ʾāhēḇ|û|ḇāʿal|baṯ|ʾēl|nēḵār",
+      "notes": [
+        "Hebrew describes marrying the daughter of a foreign god, while Greek speaks of devoting oneself to foreign gods. The pin does not identify the precise institution represented by Hebrew “holy thing.”"
+      ]
+    },
+    "lxx": {
+      "literal": "was abandoned|Judah|and|an abomination|occurred|in|the|Israel|and|in|Jerusalem|because|profaned|Judah|the|holy things|of the Lord|in|which|he loved|and|he devoted himself|to|gods|foreign",
+      "direct": "2:Judah|1:was abandoned|,|3:and|4:an abomination|5:occurred|6:in|8:Israel|9:and|10:in|11:Jerusalem|,|12:because|14:Judah|13:profaned|15:the|16:holy things|17:of the Lord|,|18,19:in which|+:he~English supplies the subject of the verb|20:took delight|,|21:and|22:devoted himself|23:to|25:foreign|24:gods|.",
+      "omit": {
+        "7": "English does not use the article before Israel"
+      },
+      "transliteration": "enkateliphthē|Ioudas|kai|bdelygma|egeneto|en|tōi|Israēl|kai|en|Ierousalēm|dioti|ebebēlōsen|Ioudas|ta|hagia|Kyriou|en|hois|ēgapēsen|kai|epetēdeusen|eis|theous|allotrious",
+      "morphology": [
+        [
+          "ἐγκαταλείπω",
+          "V-API-3S"
+        ],
+        [
+          "Ἰούδας",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "βδέλυγμα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "Ἰερουσαλήμ",
+          "PROPN"
+        ],
+        [
+          "διότι",
+          "CONJ"
+        ],
+        [
+          "βεβηλόω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ἰούδας",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἅγιος",
+          "ADJ.NOM.PL.N"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὅς",
+          "REL.DAT.PL.N"
+        ],
+        [
+          "ἀγαπάω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιτηδεύω",
+          "V-AAI-3S"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "θεός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "ἀλλότριος",
+          "ADJ.ACC.PL.M"
+        ]
+      ],
+      "notes": [
+        "Greek uses a passive “Judah was abandoned,” plural holy things, and devotion to foreign gods; it does not say “married a daughter.”"
+      ],
+      "source_ref": [
+        2,
+        11,
+        null
+      ]
+    }
+  },
+  "12": {
+    "mt": {
+      "literal": "may he cut off|Yahweh|for|the man|who|does|it|one awake|and|one answering|from|tents of|Jacob|and|one presenting|an offering|to|Yahweh|armies",
+      "direct": "1:May|2:Yahweh|1:cut off|8:one awake|9:and|10:one answering|3:for|4:the man|5:who|6:does|7:it|11:from|12:the tents of|13:Jacob|,|14:and|15:one presenting|16:an offering|17:to|18:Yahweh|19:of Armies|.",
+      "omit": {},
+      "transliteration": "yaḵrēṯ|YHWH|lā|ʾîš|ʾăšer|yaʿaseh|nnā|ʿēr|wə|ʿōneh|mē|ʾoholê|yaʿăqōḇ|û|maggîš|minḥā|la|yəhwāh|ṣəḇāʾôṯ",
+      "notes": [
+        "The Hebrew pair literally describes one awake and one answering; it may function as an inclusive expression. Greek instead speaks of the man being humbled and cut off from those bringing sacrifice."
+      ]
+    },
+    "lxx": {
+      "literal": "will cut off|Lord|the|man|the one|doing|these things|until|even|he is humbled|from|dwellings|of Jacob|and|from|those bringing near|a sacrifice|to the|Lord|Almighty",
+      "direct": "2:The Lord|1:will cut off|3:the|4:man|5,6:who does|7:these things|,|8:until|9:even|10:he is humbled|11:from|12:the dwellings|13:of Jacob|14:and|15:from|16:those bringing near|17:a sacrifice|18:to the|19:Lord|20:Almighty|.",
+      "omit": {},
+      "transliteration": "exolethreusei|Kyrios|ton|anthrōpon|ton|poiounta|tauta|heōs|kai|tapeinōthēi|ek|skēnōmatōI|Iakōb|kai|ek|prosagontōn|thysian|tōi|kyriōi|Iiantokratori",
+      "morphology": [
+        [
+          "ἐξολεθρεύω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "ποιέω",
+          "V.PRES.ACT.PTCP.ACC.SG.M"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.PL.N"
+        ],
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ταπεινόω",
+          "V.AOR.PASS.SUBJ.3SG"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "σκήνωμα",
+          "N-GPN"
+        ],
+        [
+          "Ἰακὼβ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "προσάγω",
+          "V-PAP-GPM"
+        ],
+        [
+          "θυσία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "παντοκράτωρ",
+          "N-DSM"
+        ]
+      ],
+      "notes": [
+        "The pinned σκηνωμάτωI and IΙαντοκράτορι are understood as σκηνωμάτων and Παντοκράτορι. Greek speaks of being humbled, not the Hebrew pair “one awake and one answering.”"
+      ],
+      "source_ref": [
+        2,
+        12,
+        null
+      ]
+    }
+  },
+  "13": {
+    "mt": {
+      "literal": "and|this|a second time|you do|covering|a tear|[marks the object]|altar of|Yahweh|weeping|and|groaning|from|there being no|still|turning|to|the|offering|and|to|take|favor|from|hand of|your",
+      "direct": "1:And|2:this|+:is what~English introduces a relative clause to express the action|4:you do|3:a second time|:|5:covering|8:the altar of|9:Yahweh|+:with~English marks the means of covering|6:tears|,|10:weeping|11:and|12:groaning|,|13:because|14,15:no longer|16:does he turn|17:to|18:the|19:offering|20:or|22:accept|+:it~English specifies the offering|23:with favor|24:from|26:your|25:hand|.",
+      "omit": {
+        "21": "English shares the governing infinitive construction",
+        "7": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wə|zōʾṯ|šēnîṯ|taʿăśū|kassôṯ|dimʿâ|ʾeṯ|mizbaḥ|YHWH|bəḵî|wa|ʾănāqāh|mē|ʾên|ʿôḏ|pənôṯ|ʾel|ha|mminḥāh|wə|lā|qaḥaṯ|rāṣôn|mi|yeḏ|ḵem"
+    },
+    "lxx": {
+      "literal": "and|these things|which|I hated|you kept doing|you covered|with tears|the|altar|of the Lord|and|with weeping|and|with groaning|from|troubles|still|worthy|to look upon|toward|a sacrifice|or|to receive|something acceptable|from|the|two hands|of you",
+      "direct": "1:And|2:these things|,|3:which|4:I hated|,|5:you kept doing|.|6:You covered|8:the|9:altar|10:of the Lord|7:with tears|11:and|12:with weeping|13:and|14:with groaning|15:from|16:troubles|.|+:Is it~English supplies the implied question predicate|17:still|18:worthy|19:to look upon|20:toward|21:a sacrifice|22:or|23:to receive|24:something acceptable|25:from|28:your|27:two hands|?",
+      "omit": {
+        "26": "English possessive replaces the article"
+      },
+      "transliteration": "kai|tauta|a|emisoun|epoieite|ekalyptete|dakrysin|to|thysiastērion|Kyriou|kai|klauthmōi|kai|stenagmōi|ek|kopōn|eti|axion|epiblepsai|eis|thysian|hē|labein|dekton|ek|tōn|cheiroin|hymōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.PL.N"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.PL.N"
+        ],
+        [
+          "μισέω",
+          "V-IAI-1S"
+        ],
+        [
+          "ποιέω",
+          "V-IAI-2P"
+        ],
+        [
+          "καλύπτω",
+          "V-IAI-2P"
+        ],
+        [
+          "δάκρυον",
+          "N.DAT.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "θυσιαστήριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κλαυθμός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "στεναγμός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "κόπος",
+          "N-GPM"
+        ],
+        [
+          "ἔτι",
+          "ADV"
+        ],
+        [
+          "ἄξιος",
+          "A-NSN"
+        ],
+        [
+          "ἐπιβλέπω",
+          "V-AAN"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "θυσία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἤ",
+          "CONJ"
+        ],
+        [
+          "λαμβάνω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "δεκτός",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "χείρ",
+          "N-GDF"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ]
+      ],
+      "notes": [
+        "The final Greek clause leaves its question predicate unexpressed. The pinned ἡ is understood contextually as disjunctive ἤ, and χειροῖν is dual."
+      ],
+      "source_ref": [
+        2,
+        13,
+        null
+      ]
+    }
+  },
+  "14": {
+    "mt": {
+      "literal": "and|you say|on account of|what|on account of|that|Yahweh|has testified|between|you|and|between|wife of|youth of|your|whom|you|have betrayed|against|her|and|she|companion of|your|and|wife of|covenant of|your",
+      "direct": "1:And|2:you say|,|3,4:Why|?|5,6:Because|7:Yahweh|8:has borne witness|9:between|10:you|11:and|13:the wife of|15:your|14:youth|,|16:whom|17:you|18:have betrayed|,|21:though|22:she|+:is~English supplies the copula|24:your|23:companion|25:and|26:the wife of|28:your|27:covenant|.",
+      "omit": {
+        "12": "English shares “between” across the pair",
+        "19": "English expresses the resumptive phrase in “whom”",
+        "20": "English expresses the resumptive phrase in “whom”"
+      },
+      "transliteration": "wa|ʾămartem|ʿal|māh|ʿal|kî|YHWH|hēʿîd|bênə|ḵā|û|ḇên|ʾēšeṯ|nəʿûrê|ḵā|ʾăšer|ʾattā|bāḡaḏtāh|bā|h|wə|hîʾ|ḥăḇerət|ḵā|wə|ʾēšeṯ|bərîṯe|ḵā",
+      "notes": [
+        "Hebrew describes betrayal; Swete says “you abandoned her.” Both explicitly retain companion and wife of your covenant."
+      ]
+    },
+    "lxx": {
+      "literal": "and|you said|on account of|what|because|Lord|has testified|between|middle|of you|and|between|middle|wife|of youth|of you|whom|you abandoned|and|she|companion|of you|and|wife|of covenant|of you",
+      "direct": "1:And|2:you said|,|3,4:Why|?|5:Because|6:the Lord|7:has testified|8,9:between|10:you|11:and|14:the wife of|16:your|15:youth|,|17:whom|18:you abandoned|,|19:though|20:she|+:is~English supplies the copula|22:your|21:companion|23:and|24:the wife|25:of|26:your covenant|.",
+      "omit": {
+        "12": "English shares the equivalent of Greek “between” across both sides",
+        "13": "English shares the equivalent of Greek “between” across both sides"
+      },
+      "transliteration": "kai|eipate|Eneken|tinos|hoti|Kyrios|diemartyrato|ana|meson|sou|kai|ana|meson|gynaikos|neotētos|sou|hēu|enkatelipes|kai|hautē|koinaōnos|sou|kai|gynē|diathēkēs|sou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.2PL"
+        ],
+        [
+          "ἕνεκα",
+          "PREP"
+        ],
+        [
+          "τίς",
+          "REL.GEN.SG.M"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "διαμαρτύρομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "ἀνά",
+          "PREP"
+        ],
+        [
+          "μέσος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀνά",
+          "PREP"
+        ],
+        [
+          "μέσος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "γυνή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "νεότης",
+          "N.GEN.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ὅς",
+          "R-ASF"
+        ],
+        [
+          "ἐγκαταλείπω",
+          "V.AOR.ACT.IND.2SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.SG.F"
+        ],
+        [
+          "κοινωνός",
+          "N-NSF"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γυνή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "διαθήκη",
+          "N.GEN.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "notes": [
+        "Pinned ἣυ and κοιναωνός are understood as ἣν and κοινωνός. The Greek explicitly says “you abandoned” rather than Hebrew “you betrayed.”"
+      ],
+      "source_ref": [
+        2,
+        14,
+        null
+      ]
+    }
+  },
+  "15": {
+    "mt": {
+      "literal": "and|not|one|made|and|a remnant of|spirit|to|him|and|what|the|one|seeking|seed of|God|and|you shall guard yourselves|in|spirit of|your|and|against|wife of|youth of|your|not|let him act treacherously",
+      "direct": "1:And|4:did|2:not|3:one|4:make|+:it~English supplies the unspecified object|?|5:And|8,9:he had|6:a remnant of|7:spirit|.|10:And|11:what|+:was~English supplies the question auxiliary|12:the|13:one|14:seeking|?|15:Offspring of|16:God|.|17:So|18:guard yourselves|19:in|21:your|20:spirit|,|22:and|27,28:let no one act treacherously|23:against|24:the wife of|26:your|25:youth|.",
+      "omit": {},
+      "transliteration": "wə|lōʾ|ʾeḥāḏ|ʿāśā|û|šəʾār|rûaḥ|l|ô|û|māh|hā|ʾeḥāḏ|məḇaqqēš|zeraʿ|ʾĕlōhîm|wə|nišmartem|bə|rûḥă|ḵem|û|ḇə|ʾēšeṯ|nəʿûrê|ḵā|ʾal|yiḇgōḏ",
+      "notes": [
+        "The Hebrew first clauses are difficult: “one,” its object, and the relation of the remaining spirit are not explicitly resolved. The rendering leaves the actor unspecified. Greek says “he did not do good,” asks what else God seeks but offspring, and forbids abandonment."
+      ]
+    },
+    "lxx": {
+      "literal": "and|not|good|he did|and|a remainder|of spirit|of him|and|you said|what|else|except|offspring|seeks|the|God|and|guard yourselves|in|the|spirit|of you|and|wife|of youth|of you|not|you should abandon",
+      "direct": "1:And|4:he did|2:not|4:do|3:good|,|5:and|6:a remainder|7:of|8:his|7:spirit|.|9:And|10:you said|,|11:What|12:else|15:does|17:God|15:seek|13:but|14:offspring|?|18:And|19:guard yourselves|20:in|23:your|22:spirit|,|24:and|28:do not|29:abandon|25:the wife of|27:your|26:youth|.",
+      "omit": {
+        "16": "English treats God as a name in this context",
+        "21": "English possessive replaces the article"
+      },
+      "transliteration": "kai|ou|kalon|epoiēsen|kai|hhyypolimma|pneumatos|autou|kai|tipate|Ti|allo|ē|sperma|ētei|ho|theos|kai|phylaxasthe|en|tōi|pneumati|hymōn|kai|gynaika|neotētos|sou|mē|enkatalipēis",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "καλός",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὑπόλιμμα",
+          "N-NSN"
+        ],
+        [
+          "πνεῦμα",
+          "N.GEN.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V-AAI-2P"
+        ],
+        [
+          "τίς",
+          "I-NSN"
+        ],
+        [
+          "ἄλλος",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "σπέρμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ζητέω",
+          "V-PAI-3S"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "φυλάσσω",
+          "V.AOR.MID.IMP.2PL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "πνεῦμα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γυνή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "νεότης",
+          "N.GEN.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἐγκαταλείπω",
+          "V.AOR.ACT.SUBJ.2SG"
+        ]
+      ],
+      "notes": [
+        "Pinned ὑὑπόλιμμα, τἴπατε, and ητεῖ are understood as ὑπόλιμμα, εἴπατε, and ζητεῖ. The verbless phrase “a remainder of his spirit” is left as a fragment rather than assigning an unstated action."
+      ],
+      "source_ref": [
+        2,
+        15,
+        null
+      ]
+    }
+  },
+  "16": {
+    "mt": {
+      "literal": "for|he hates|sending away|says|Yahweh|God of|Israel|and|covers|violence|upon|garment of|his|says|Yahweh|armies|and|you shall guard yourselves|in|spirit of|your|and|not|you shall act treacherously",
+      "direct": "1:For|2:he hates|3:sending away|,|4:says|5:Yahweh|,|6:the God of|7:Israel|,|8:and|10:violence|9:spreads|11:over|13:his|12:garment|,|14:says|15:Yahweh|16:of Armies|.|17:So|18:guard yourselves|19:in|21:your|20:spirit|22:and|23:do not|24:act treacherously|.",
+      "omit": {},
+      "transliteration": "kî|śānēʾ|šallaḥ|ʾāmar|YHWH|ʾĕlōhê|yiśrāʾēl|wə|kissāh|ḥāmās|ʿal|ləḇûš|ô|ʾāmar|YHWH|ṣəḇāʾôṯ|wə|nišmartem|bə|rûḥă|ḵem|wə|lōʾ|ṯiḇgōḏû",
+      "notes": [
+        "Hebrew uses third-person “he hates,” with debated subject and syntax; it does not literally read “I hate.” The second clause can take violence or the man as grammatical subject. Swete makes the first clause conditional and names impiety covering the addressee’s thoughts."
+      ]
+    },
+    "lxx": {
+      "literal": "but|if|having hated|you send away|says|Lord|the|God|of the|Israel|and|will cover|impiety|upon|the|thoughts|of you|says|Lord|Almighty|and|guard yourselves|in|the|spirit|of you|and|not|not|you should abandon",
+      "direct": "1:But|2:if|,|3:hating|+:her~English supplies the understood object|,|4:you send|+:her~English supplies the understood object|4:away|,|5:says|6:the Lord|7:the|8:God|9:of|10:Israel|,|11:then|13:impiety|12:will spread|14:over|17:your|16:thoughts|,|18:says|19:the Lord|20:Almighty|.|21:And|22:guard yourselves|23:in|26:your|25:spirit|,|27:and|28,29:by no means|30:abandon|+:her~English supplies the understood object|.",
+      "omit": {
+        "15": "English possessives replace the articles",
+        "24": "English possessives replace the articles"
+      },
+      "transliteration": "Alla|ean|misēsas|exaposteilēis|legei|Kyrios|ho|theos|tou|Israēl|kai|kalypsei|asebeia|epi|ta|enthymēmata|sou|legei|Kyrios|Pantokratōr|kai|phylaxasthe|en|tōi|pneumati|hymōn|kai|ou|mē|enkatalipēte",
+      "morphology": [
+        [
+          "ἀλλά",
+          "CONJ"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "μισέω",
+          "V.AOR.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "ἐξαποστέλλω",
+          "V-AAS-2S"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καλύπτω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ἀσέβεια",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἐνθύμημα",
+          "N-APN"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "παντοκράτωρ",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "φυλάσσω",
+          "V.AOR.MID.IMP.2PL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "πνεῦμα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἐγκαταλείπω",
+          "V.AOR.ACT.SBJV.2PL"
+        ]
+      ],
+      "notes": [
+        "Pinned |λλὰ is understood as Ἀλλά. Greek addresses a conditional “if, hating her, you send her away” and gives thoughts rather than the Hebrew garment."
+      ],
+      "source_ref": [
+        2,
+        16,
+        null
+      ]
+    }
+  },
+  "17": {
+    "mt": {
+      "literal": "you have wearied|Yahweh|with|words of|your|and|you say|in|what|have we wearied|in|saying|your|every|one doing|evil|good|in|eyes of|Yahweh|and|in|them|he|delights|or|where|God of|the|justice",
+      "direct": "1:You have wearied|2:Yahweh|3:with|5:your|4:words|.|6:And|7:you say|,|8,9:How|10:have we wearied|+:him~English supplies the understood object|?|11:By|12:saying|,|14,15:Everyone who does|16:evil|+:is~English supplies the copula|17:good|18:in|19:the eyes of|20:Yahweh|,|21:and|24:he|25:delights|22:in|23:them|,|26:or|27:where|+:is~English supplies the copula|28:the God of|30:justice|?",
+      "omit": {
+        "13": "English “By saying” carries the addressed subject",
+        "29": "English abstract noun does not take the source article"
+      },
+      "transliteration": "hôḡaʿtem|YHWH|bə|ḏiḇrê|ḵem|wa|ʾămartem|ba|mmā|hôḡāʿnû|be|ʾĕmār|ḵem|kol|ʿōśēh|rāʿ|ṭôḇ|bə|ʿênê|YHWH|û|ḇā|hem|hûʾ|ḥāp̄ēṣ|ʾô|ʾayyēh|ʾĕlōhê|ha|mmišpāṭ",
+      "notes": [
+        "Hebrew says “wearied” and “justice”; Greek uses the language of provoking God and asks for the God of righteousness."
+      ]
+    },
+    "lxx": {
+      "literal": "the ones|provoking|the|God|with|the|words|of you|and|you said|in|what|did we provoke|him|in|the|saying|you|everyone|doing|evil|good|before|Lord|and|in|them|he|took pleasure|and|where|is|the|God|of the|righteousness",
+      "direct": "1,2:You who provoke|4:God|5:with|8:your|7:words|,|9:and|10:you said|,|11,12:How|13:did we provoke|14:him|?|15,17:By saying|,|19:everyone|20:who does|21:evil|+:is~English supplies the copula|22:good|23:before|24:the Lord|,|25:and|28:he|29:took pleasure|26:in|27:them|,|30:and|31:where|32:is|33:the|34:God|35:of|36:righteousness|?",
+      "omit": {
+        "3": "English treats God as a name in this context",
+        "6": "English possessive replaces the article",
+        "16": "Greek infinitival article not separately expressed",
+        "18": "English carries the subject in “by saying”"
+      },
+      "transliteration": "hoi|paroxynontes|ton|theon|en|tois|logois|hymōn|kai|eipate|En|tini|parōxynamen|auton|en|tōi|legein|hymas|Pas|poiōn|ponēron|kalon|enōpion|Kyriou|kai|en|autois|autos|eudokēsen|kai|Pou|estin|ho|theos|tēs|dikaiosynēs",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "παροξύνω",
+          "V.PRES.ACT.PTCP.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "θεός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "λόγος",
+          "N.DAT.PL.M"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.2PL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "τις",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "παροξύνω",
+          "V-AAI-1P"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.INF"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.ACC.PL.2"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ποιέω",
+          "V.PRES.ACT.PTCP.NSM"
+        ],
+        [
+          "πονηρός",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "καλός",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "ἐνώπιον",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.NOM.SG.M"
+        ],
+        [
+          "εὐδοκέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ποῦ",
+          "ADV"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "δικαιοσύνη",
+          "N.GEN.SG.F"
+        ]
+      ],
+      "notes": [
+        "Greek keeps a participial address, “you who provoke God,” and ends with “righteousness,” contrasted with Hebrew “justice.”"
+      ],
+      "source_ref": [
+        2,
+        17,
+        null
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+ "22":{
+  "mt":{
+   "transliteration":"wa|yəḇāreḵ|ʾōṯā|m|ʾĕlōhîm|lē|ʾmōr|pərû|û|rəḇû|û|milʾû|ʾeṯ|ha|mmayim|ba|yyammîm|wə|hā|ʿôp̄|yireḇ|bā|ʾāreṣ",
+   "literal":"And|blessed|~Direct-object marker stem|them|God|to|say|be fruitful|and|multiply|and|fill|~Direct-object marker|the|waters|in the|seas|and|the|birds|let multiply|on the|earth",
+   "direct":"1:And|5:God|2:blessed|4:them|7:saying|,|“|8:Be fruitful|9:and|10:multiply|11:and|12:fill|14:the|15:waters|16:in the|17:seas|,|18:and|21:let|19:the|20:birds|21:multiply|22:on the|23:earth|.”",
+   "omit":{"3":"Direct-object marker stem; its pronoun suffix is rendered","6":"The Hebrew infinitive prefix is unexpressed with English saying","13":"Direct-object marker"}
+  },
+  "lxx":{
+   "morphology":[["καί","CONJ"],["εὐλογέω","V.AOR.ACT.IND.3SG"],["αὐτός","PRON.ACC.PL.N"],["ὁ","ART.NOM.SG.M"],["θεός","N.NOM.SG.M"],["λέγω","V.PRES.ACT.PTCP.NOM.SG.M"],["αὐξάνω","V.PRES.MIDPASS.IMP.2PL"],["καί","CONJ"],["πληθύνω","V.PRES.MIDPASS.IMP.2PL"],["καί","CONJ"],["πληρόω","V.AOR.ACT.IMP.2PL"],["ὁ","ART.ACC.PL.N"],["ὕδωρ","N.ACC.PL.N"],["ἐν","PREP"],["ὁ","ART.DAT.PL.F"],["θάλασσα","N.DAT.PL.F"],["καί","CONJ"],["ὁ","ART.NOM.PL.N"],["πετεινόν","N.NOM.PL.N"],["πληθύνω","V.PRES.MIDPASS.IMP.3PL"],["ἐπί","PREP"],["ὁ","ART.GEN.SG.F"],["γῆ","N.GEN.SG.F"]],
+   "transliteration":"kai|ēulogēsen|auta|ho|theos|legōn|Auxanesthe|kai|plēthynesthe|kai|plērōsate|ta|hydata|en|tais|thalassais|kai|ta|peteina|plēthynesthōsan|epi|tēs|gēs",
+   "literal":"And|blessed|them|the|God|saying|grow|and|multiply|and|fill|the|waters|in|the|seas|and|the|birds|let multiply|upon|the|earth",
+   "direct":"1:And|5:God|2:blessed|3:them|6:saying|,|“|7:Grow|8:and|9:multiply|10:and|11:fill|12:the|13:waters|14:in|15:the|16:seas|,|17:and|20:let|18:the|19:birds|20:multiply|21:upon|22:the|23:earth|.”",
+   "omit":{"4":"Article before God unexpressed in English"},
+   "notes":["The bracket spanning the end of 1:22 and the beginning of 1:23 is incomplete in the pinned transcription. See the print comparison."]
+  }
+ },
+ "23":{
+  "mt":{
+   "transliteration":"wa|yəhî|ʿereḇ|wa|yəhî|ḇōqer|yôm|ḥămîšî",
+   "literal":"And|there was|evening|and|there was|morning|day|fifth",
+   "direct":"1:And|2:there was|3:evening|,|4:and|5:there was|6:morning|—|+:the~English article before the ordinal|8:fifth|7:day|."
+  },
+  "lxx":{
+   "morphology":[["καί","CONJ"],["γίνομαι","V.AOR.MID.IND.3SG"],["ἑσπέρα","N.NOM.SG.F"],["καί","CONJ"],["γίνομαι","V.AOR.MID.IND.3SG"],["πρωί","ADV"],["ἡμέρα","N.NOM.SG.F"],["πέμπτος","ADJ.NOM.SG.F"]],
+   "transliteration":"kai|egeneto|hespera|kai|egeneto|prōi|hēmera|pemptē",
+   "literal":"And|came|evening|and|came|morning|day|fifth",
+   "direct":"1:And|3:evening|2:came|,|4:and|6:morning|5:came|—|+:the~English article before the ordinal|8:fifth|7:day|.",
+   "notes":["Restoration brackets and the digital transcription's missing breathing on the second occurrence of ἐγένετο are retained in the original layer."]
+  }
+ }
+}

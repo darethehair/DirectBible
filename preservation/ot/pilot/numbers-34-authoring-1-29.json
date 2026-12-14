@@ -1,0 +1,2292 @@
+{
+  "1": {
+    "mt": {
+      "literal": "and|spoke|Yahweh|to|Moses|to|say",
+      "direct": "1:And|3:Yahweh|2:spoke|4:to|5:Moses|,|6,7:saying|,",
+      "omit": {},
+      "transliteration": "wa|yəḏabbēr|YHWH|ʾel|mōšeh|lē|ʾmōr"
+    },
+    "lxx": {
+      "literal": "and|spoke|the Lord|to|Moses|saying|~Repeated speech word",
+      "direct": "1:And|3:the Lord|2:spoke|4:to|5:Moses|,|6:saying|,",
+      "omit": {
+        "7": "Repeated speech word"
+      },
+      "transliteration": "Kai|elalēsen|kyrios|pros|Mōysēn|legōn|legōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "Μωυσῆν",
+          "PROPN"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ]
+      ],
+      "notes": [
+        "The Greek speech participle is doubled."
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "command|~Direct-object marker|sons of|Israel|and|you shall say|to|them|when|you|are coming|into|the|land of|Canaan|this|the|land|that|shall fall|to|you|as|inheritance|land of|Canaan|according to|borders|its",
+      "direct": "“|1:Command|+:the~Supplied for English syntax|3:sons of|4:Israel|5:and|6:you shall say|7:to|8:them|,|‘|9:When|10:you|11:come|12:into|13:the|14:land of|15:Canaan|,|16:this|18:land|20:shall fall|21:to|22:you|23:as|+:an~Supplied for English syntax|24:inheritance|:|+:the~Supplied for English syntax|25:land of|26:Canaan|27:within|29:its|28:borders|.",
+      "omit": {
+        "17": "Article absorbed by this",
+        "19": "Relative construction recast as a main clause",
+        "2": "Direct-object marker"
+      },
+      "transliteration": "ṣaw|ʾeṯ|bənê|yiśrāʾēl|wə|ʾāmartā|ʾălē|hem|kî|ʾattem|bāʾîm|ʾel|hā|ʾāreṣ|kənaʿan|zōʾṯ|hā|ʾāreṣ|ʾăšer|tippōl|lā|ḵem|bə|naḥălāh|ʾereṣ|kənaʿan|li|ḡəḇulōṯê|hā"
+    },
+    "lxx": {
+      "literal": "command|to the|Israel|and|you shall say|to|them|you|are going in|into|the|land of|Chanaan|this|shall be|for you|as|the|inheritance|land of|Chanaan|with|the|boundaries|its",
+      "direct": "“|1:Command|2:the|3:Israelites|4:and|5:you shall say|6:to|7:them|,|‘|8:You|9:are going|10:into|11:the|12:land of|13:Chanaan|.|14:This|15:shall be|16:for you|17:as|18:the|19:inheritance|:|+:the~Supplied for English syntax|20:land of|21:Chanaan|22:with|25:its|24:boundaries|.",
+      "omit": {
+        "23": "Article absorbed by possessive"
+      },
+      "transliteration": "Enteilai|tois|Israēl|kai|ereis|pros|autous|Hymeis|eisporeuesthe|eis|tēn|gēn|Chanaan|hautē|estai|hymin|eis|tēn|klēronomian|gē|Chanaan|syn|tois|horiois|autēs",
+      "morphology": [
+        [
+          "ἐντέλλομαι",
+          "V.AOR.MID.IMP.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.NOM.PL.2"
+        ],
+        [
+          "εἰσπορεύομαι",
+          "V.PRES.MID.IND.2PL"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "Χανάαν",
+          "PROPN"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.SG.F"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.DAT.PL.2"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "κληρονομία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.DAT.SG.F"
+        ],
+        [
+          "Χανάαν",
+          "PROPN"
+        ],
+        [
+          "σύν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "ὅριον",
+          "N.DAT.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ],
+      "notes": [
+        "Greek names Israel without saying “sons” and has no counterpart to “falls” in this verse."
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "and|shall be|for|you|side of|south|from|wilderness of|Zin|beside|sides of|Edom|and|shall be|for|you|boundary of|south|from|end of|sea of|the|salt|east|~Directional ending",
+      "direct": "1:And|3,4:your|6:southern|5:side|2:shall run|7:from|+:the~Supplied for English syntax|8:wilderness of|9:Zin|,|10,11:alongside|12:Edom|;|13:and|15,16:your|18:southern|17:boundary|14:shall run|19:from|+:the~Supplied for English syntax|20:end of|22:the|23:Salt|21:Sea|24,25:on the east|.",
+      "omit": {},
+      "transliteration": "wə|hāyā|lā|ḵem|pəʾaṯ|neḡeḇ|mi|miḏbar|ṣin|ʿal|yəḏê|ʾĕḏôm|wə|hāyā|lā|ḵem|gəḇûl|neḡeḇ|mi|qəṣēh|yām|ha|mmelaḥ|qēḏmā|h"
+    },
+    "lxx": {
+      "literal": "and|shall be|for you|the|side|the|toward|southwest|from|wilderness of|Sein|as far as|adjoining|Edom|and|shall be|for you|the|boundaries|toward|southwest|from|part of|the|sea|the|salt|from|east",
+      "direct": "1:And|4:the|5:side|7:toward|8:southwest|2:shall run|3:for you|9:from|+:the~Supplied for English syntax|10:wilderness of|11:Sein|12:as far as|+:the place~Supplied for English syntax|13:adjoining|14:Edom|,|15:and|18:the|19:boundaries|20:toward|21:southwest|16:shall run|17:for you|22:from|+:the~Supplied for English syntax|23:part of|24:the|27:Salt|25:Sea|28:on the|29:east|.",
+      "omit": {
+        "6": "Attributive articles absorbed in English",
+        "26": "Attributive articles absorbed in English"
+      },
+      "transliteration": "kai|estai|hymin|to|klitos|to|pros|liba|apo|erēmou|Sein|heōs|echomenon|Edōm|kai|estai|hymin|ta|horia|pros|liba|apo|merous|tēs|thalassēs|tēs|halykēs|apo|anatolōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.DAT.PL.2"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "κλίτος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "λίψ",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ἔρημος",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Σεῖν",
+          "PROPER.INDECL"
+        ],
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "ἔχω",
+          "V.PRES.MID.PTCP.ACC.SG.N"
+        ],
+        [
+          "Ἐδώμ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.DAT.PL.2"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὅριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "λίψ",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "μέρος",
+          "N.GEN.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "θάλασσα",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ἁλυκός",
+          "ADJ.GEN.SG.F"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ἀνατολή",
+          "N.GEN.PL.F"
+        ]
+      ],
+      "notes": [
+        "The Greek uses the directional term southwest where the Hebrew designates the south."
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "and|shall turn|for|you|the|boundary|from|south|of|ascent of|Akrabbim|and|it shall pass|Zin|~Directional ending|and|shall be|outlets|its|on|south|of|Kadesh|Barnea|and|it shall go out|Hazar|Addar|and|it shall pass|Azmon|~Directional ending",
+      "direct": "1:And|3,4:your|6:boundary|2:shall turn|7:from|+:the~Supplied for English syntax|8:south|9:of|+:the~Supplied for English syntax|10:ascent of|11:Akrabbim|,|12:and|13:it shall pass|15:through|14:Zin|,|16:and|19:its|18:endpoint|17:shall be|20:on|+:the~Supplied for English syntax|21:south|22:of|23:Kadesh|24:Barnea|;|25:and|26:it shall go out|+:to~Supplied for English syntax|27:Hazar|28:Addar|29:and|30:it shall pass|32:through|31:Azmon|.",
+      "omit": {
+        "5": "Article absorbed by possessive"
+      },
+      "transliteration": "wə|nāsaḇ|lā|ḵem|ha|gəḇûl|mi|nneḡeḇ|lə|maʿălēh|ʿaqrabbîm|wə|ʿāḇar|ṣinnā|h|w|hāyāh|tôṣəʾōṯāy|w|mi|nneḡeḇ|lə|qāḏēš|barnēaʿ|wə|yāṣāʾ|ḥăṣar|ʾaddār|wə|ʿāḇar|ʿaṣmōnā|h"
+    },
+    "lxx": {
+      "literal": "and|shall turn round|you|the|boundaries|from|southwest|toward|ascent of|Akrabein|and|it shall pass|Ennak|and|shall be|the|outlet|its|toward|southwest|Kades|of the|Barne|and|it shall go out|to|settlement of|Arad|and|it shall pass|Asemona",
+      "direct": "1:And|4:the|5:boundaries|2:shall turn round|+:for~Supplied for English syntax|3:you|6:from|+:the~Supplied for English syntax|7:southwest|8:toward|+:the~Supplied for English syntax|9:ascent of|10:Akrabein|,|11:and|12:it shall pass|+:through~Supplied for English syntax|13:Ennak|,|14:and|18:its|17:outlet|15:shall be|19:toward|+:the~Supplied for English syntax|20:southwest|+:of~Supplied for English syntax|21:Kades|22:of|23:Barne|;|24:and|25:it shall go out|26:to|+:the~Supplied for English syntax|27:settlement of|28:Arad|29:and|30:it shall pass|+:through~Supplied for English syntax|31:Asemona|.",
+      "omit": {
+        "16": "Article absorbed by possessive"
+      },
+      "transliteration": "kai|kyklōsei|hymas|ta|horia|apo|libos|pros|anabasin|Akrabein|kai|pareleusetai|Ennak|kai|estai|hē|diexodos|autou|pros|liba|Kadēs|tou|Barnē|kai|exeleusetai|eis|epaulin|Arad|kai|pareleusetai|Asemōna",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κυκλόω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.ACC.PL.2"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὅριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "λίψ",
+          "N.GEN.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ἀνάβασις",
+          "N.ACC.SG.F"
+        ],
+        [
+          "Ἀκραβείν",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "παρέρχομαι",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "Ἐννάκ",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "διέξοδος",
+          "N.NOM.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "λίψ",
+          "N.ACC.SG.M"
+        ],
+        [
+          "Καδής",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "Βαρνή",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐξέρχομαι",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἔπαυλις",
+          "N.ACC.SG.F"
+        ],
+        [
+          "Ἄραδ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "παρέρχομαι",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "Ἀσεμῶνα",
+          "PN.INDECL"
+        ]
+      ],
+      "notes": [
+        "The Greek has Ennak and the settlement of Arad in place of Hebrew Zin and Hazar Addar."
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "and|shall turn|the|boundary|from|Azmon|wadi of|~Directional ending|Egypt|and|shall be|outlets|its|the|sea|~Directional ending",
+      "direct": "1:And|3:the|4:boundary|2:shall turn|5:from|6:Azmon|8:toward|+:the~Supplied for English syntax|7:wadi of|9:Egypt|,|10:and|13:its|12:endpoint|11:shall be|14:the|15:sea|.",
+      "omit": {
+        "16": "Directional ending"
+      },
+      "transliteration": "wə|nāsaḇ|ha|gəḇûl|mē|ʿaṣmôn|naḥlā|h|miṣrāyim|wə|hāyû|ṯôṣəʾōṯāy|w|ha|yāmmā|h"
+    },
+    "lxx": {
+      "literal": "and|shall turn round|the|boundaries|from|Asemona|wadi of|Egypt|and|shall be|the|outlet|the|sea",
+      "direct": "1:And|3:the|4:boundaries|2:shall turn round|5:from|6:Asemona|+:toward~Supplied for English syntax|+:the~Supplied for English syntax|7:wadi of|8:Egypt|,|9:and|11:the|12:outlet|10:shall be|13:the|14:sea|.",
+      "omit": {},
+      "transliteration": "kai|kyklōsei|ta|horia|apo|Asemōna|cheimarroun|Aigyptou|kai|estai|hē|diexodos|hē|thalassa",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κυκλόω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὅριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "Ἀσεμῶνα",
+          "PN.INDECL"
+        ],
+        [
+          "χείμαρρος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "Αἰγύπτου",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "διέξοδος",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "θάλασσα",
+          "N.NOM.SG.F"
+        ]
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "and|boundary of|sea|and|shall be|for|you|the|sea|the|great|and|boundary|this|will be|for|you|boundary of|sea",
+      "direct": "1:And|+:as for~Supplied for English syntax|+:the~Supplied for English syntax|3:western|2:boundary|,|8:the|11:great|9:sea|5:shall be|6:for|7:you|12:and|+:a~Supplied for English syntax|13:boundary|.|14:This|15:will be|16:for|17:you|+:a~Supplied for English syntax|19:western|18:boundary|.",
+      "omit": {
+        "4": "Hebrew linking conjunction rendered by punctuation",
+        "10": "Adjective article absorbed by preceding English article"
+      },
+      "transliteration": "û|gəḇûl|yām|wə|hāyā|lā|ḵem|ha|yyām|ha|gāḏôl|û|gəḇûl|zeh|yihye|lā|ḵem|gəḇûl|yām",
+      "notes": [
+        "The same term means sea and west; the wording gives the Great Sea as the western limit."
+      ]
+    },
+    "lxx": {
+      "literal": "and|the|boundaries|of the|sea|shall be|for you|the|sea|the|great|will delimit|this|shall be|for you|the|boundaries|of the|sea",
+      "direct": "1:And|2:the|3:boundaries|4:of the|5:sea|6:shall be|7:for you|:|8:the|11:great|9:sea|12:will delimit|+:it~Supplied for English syntax|.|13:This|14:shall be|15:for you|16:the|17:boundaries|18:of the|19:sea|.",
+      "omit": {
+        "10": "Adjective article absorbed by preceding English article"
+      },
+      "transliteration": "kai|ta|horia|tēs|thalassēs|estai|hymin|hē|thalassa|hē|megalē|horiei|touto|estai|hymin|ta|horia|tēs|thalassēs",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὅριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "θάλασσα",
+          "N.GEN.SG.F"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.DAT.PL.2"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "θάλασσα",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "μέγας",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "ὁρίζω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.N"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.DAT.PL.2"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὅριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "θάλασσα",
+          "N.GEN.SG.F"
+        ]
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "and|this|shall be|for|you|boundary of|north|from|the|sea|the|great|you shall mark out|for|yourselves|Hor|the|mountain",
+      "direct": "1:And|2:this|3:shall be|4:for|5:you|+:the~Supplied for English syntax|7:northern|6:boundary|:|8:from|9:the|12:great|10:sea|13:you shall mark out|14:for|15:yourselves|+:to~Supplied for English syntax|18:Mount|16:Hor|.",
+      "omit": {
+        "11": "Adjective article absorbed by preceding English article",
+        "17": "Article not expressed in place name"
+      },
+      "transliteration": "wə|zeh|yihye|lā|ḵem|gəḇûl|ṣāp̄ôn|min|ha|yyām|ha|ggāḏōl|təṯāʾû|lā|ḵem|hōr|hā|hār"
+    },
+    "lxx": {
+      "literal": "and|this|shall be|the|boundaries|for you|toward|north|from|the|sea|the|great|you shall measure|for you|yourselves|beside|the|mountain|the|mountain",
+      "direct": "1:And|2:this|3:shall be|6:for you|4:the|5:boundaries|7:toward|8:north|:|9:from|10:the|13:great|11:sea|14:you shall measure|15,16:for yourselves|17:beside|18:the|19:mountain|,|20:the|21:mountain|.",
+      "omit": {
+        "12": "Adjective article absorbed by preceding English article"
+      },
+      "transliteration": "kai|touto|estai|ta|horia|hymin|pros|borran|apo|tēs|thalassēs|tēs|megalēs|katametrēsete|ymin|autois|para|to|oros|to|oros",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.N"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὅριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.DAT.PL.2"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "βορρᾶς",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "θάλασσα",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "μέγας",
+          "ADJ.GEN.SG.F"
+        ],
+        [
+          "καταμετρέω",
+          "V.FUT.ACT.IND.2PL"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.DAT.PL.2"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "παρά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὄρος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὄρος",
+          "N.ACC.SG.N"
+        ]
+      ],
+      "notes": [
+        "Swete has “mountain, the mountain” in place of the name Hor; the repetition is retained."
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "from|Hor|the|mountain|you shall mark out|Lebo|Hamath|and|shall be|outlets of|the|boundary|Zedad|~Directional ending",
+      "direct": "1:From|4:Mount|2:Hor|5:you shall mark out|14:to|6:Lebo|7:Hamath|,|8:and|10:the outlet of|11:the|12:boundary|9:shall be|13:Zedad|.",
+      "omit": {
+        "3": "Article not expressed in place name"
+      },
+      "transliteration": "mē|hōr|hā|hār|təṯāʾû|ləvōʾ|ḥămāt|wə|hāyû|tôṣəʾōṯ|ha|gəḇul|ṣəḏāḏā|h"
+    },
+    "lxx": {
+      "literal": "and|from|the|mountain|the|mountain|you shall measure out|for yourselves|of those entering|into|Hemath|and|shall be|the|outlet|their|the|boundaries of|Saradak",
+      "direct": "1:And|2:from|3:the|4:mountain|,|5:the|6:mountain|,|7:you shall measure out|8:for yourselves|+:toward the approach~Supplied for English syntax|9:of those entering|10:into|11:Hemath|,|12:and|16:their|15:outlet|13:shall be|17:the|18:boundaries of|19:Saradak|.",
+      "omit": {
+        "14": "Article absorbed by possessive"
+      },
+      "transliteration": "kai|apo|tou|orous|to|oros|katametrēsete|autois|eisporeuomenōn|eis|Hemath|kai|estai|hē|diexodos|autōn|ta|horia|Saradak",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ὄρος",
+          "N.GEN.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὄρος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "καταμετρέω",
+          "V.FUT.ACT.IND.2PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "εἰσπορεύομαι",
+          "V.PRES.MID.PTCP.GEN.PL.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "Ἑμάθ",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "διέξοδος",
+          "N.NOM.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὅριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "Σαράδακ",
+          "PN.INDECL"
+        ]
+      ],
+      "notes": [
+        "The Greek repeats “mountain” and uses a participle “of those entering” into Hemath."
+      ]
+    }
+  },
+  "9": {
+    "mt": {
+      "literal": "and|shall go out|the|boundary|Ziphron|~Directional ending|and|shall be|outlets|its|Hazar|Enan|this|shall be|for|you|boundary of|north",
+      "direct": "1:And|3:the|4:boundary|2:shall go out|6:to|5:Ziphron|,|7:and|10:its|9:endpoint|8:shall be|+:at~Supplied for English syntax|11:Hazar|12:Enan|.|13:This|14:shall be|15:for|16:you|+:the~Supplied for English syntax|18:northern|17:boundary|.",
+      "omit": {},
+      "transliteration": "wə|yāṣāʾ|ha|gəḇul|zip̄rōnā|h|wə|hāyû|ṯôṣəʾōṯāy|w|ḥăṣar|ʿênān|zeh|yihye|lā|ḵem|gəḇûl|ṣāp̄ôn"
+    },
+    "lxx": {
+      "literal": "and|shall go out|the|boundaries|Dephrona|and|shall be|the|outlet|its|Harsenaeim|this|shall be|for you|boundaries|from|north",
+      "direct": "1:And|3:the|4:boundaries|2:shall go out|+:to~Supplied for English syntax|5:Dephrona|,|6:and|10:its|9:outlet|7:shall be|+:at~Supplied for English syntax|11:Harsenaeim|.|12:This|13:shall be|14:for you|+:the~Supplied for English syntax|15:boundaries|16:on the|17:north|.",
+      "omit": {
+        "8": "Article absorbed by possessive"
+      },
+      "transliteration": "kai|exeleusetai|ta|horia|Dephrōna|kai|estai|hē|diexodos|autou|Harsenaeim|touto|estai|hymin|horia|apo|borra",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐξέρχομαι",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὅριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "Δεφρῶνα",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "διέξοδος",
+          "N.NOM.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Ἁρσεναείμ",
+          "PN.INDECL"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.N"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.DAT.PL.2"
+        ],
+        [
+          "ὅριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "βορρᾶς",
+          "N.GEN.SG.M"
+        ]
+      ]
+    }
+  },
+  "10": {
+    "mt": {
+      "literal": "and|you shall mark out|for|yourselves|as|boundary of|east|~Directional ending|from|Hazar|Enan|Shepham|~Directional ending",
+      "direct": "1:And|2:you shall mark out|3:for|4:yourselves|5:as the|7,8:eastern|6:boundary|9:from|10:Hazar|11:Enan|13:to|12:Shepham|.",
+      "omit": {},
+      "transliteration": "wə|hiṯʾawwîṯem|lā|ḵem|li|gəḇûl|qēḏmā|h|mē|ḥăṣar|ʿênān|šəp̄āmā|h"
+    },
+    "lxx": {
+      "literal": "and|you shall measure out|for you|yourselves|the|boundaries|of east|from|Harsenaein|Sepphamar",
+      "direct": "1:And|2:you shall measure out|3,4:for yourselves|5:the|7:eastern|6:boundaries|8:from|9:Harsenaein|+:to~Supplied for English syntax|10:Sepphamar|.",
+      "omit": {},
+      "transliteration": "kai|katametrēsete|hymin|autois|ta|horia|anatolōn|apo|Harsenaein|Sepphamar",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καταμετρέω",
+          "V.FUT.ACT.IND.2PL"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.DAT.PL.2"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὅριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ἀνατολή",
+          "N.GEN.PL.F"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "Ἁρσεναείν",
+          "PN.INDECL"
+        ],
+        [
+          "Σεπφάμαρ",
+          "PN.INDECL"
+        ]
+      ]
+    }
+  },
+  "11": {
+    "mt": {
+      "literal": "and|shall descend|the|boundary|from|Shepham|~Directional ending|Riblah|from|east|of|Ain|and|shall descend|the|boundary|and|shall strike|against|slope of|sea of|Chinnereth|east|~Directional ending",
+      "direct": "1:And|3:the|4:boundary|2:shall descend|5:from|6:Shepham|7:to|8:Riblah|9:on the|10:east|11:of|12:Ain|.|13:And|15:the|16:boundary|14:shall descend|17:and|18:shall reach|19:against|+:the~Supplied for English syntax|20:slope of|+:the~Supplied for English syntax|21:sea of|22:Chinnereth|23,24:on the east|.",
+      "omit": {},
+      "transliteration": "wə|yāraḏ|ha|gəḇul|mi|šəp̄ām|hā|riḇlāh|mi|qqeḏem|lā|ʿāyin|wə|yāraḏ|ha|gəḇûl|û|māḥâ|ʿal|keṯep̄|yām|kinnereṯ|qēḏmā|h"
+    },
+    "lxx": {
+      "literal": "and|shall descend|the|boundaries|from|Sepphamar|Bela|from|east|toward|springs|and|shall descend|the|boundaries|Bela|upon|back of|sea of|Chenara|from|east",
+      "direct": "1:And|3:the|4:boundaries|2:shall descend|5:from|6:Sepphamar|+:to~Supplied for English syntax|7:Bela|8:on the|9:east|10:toward|+:the~Supplied for English syntax|11:springs|.|12:And|14:the|15:boundaries|13:shall descend|+:to~Supplied for English syntax|16:Bela|17:upon|+:the~Supplied for English syntax|18:back of|+:the~Supplied for English syntax|19:sea of|20:Chenara|21:on the|22:east|.",
+      "omit": {},
+      "transliteration": "kai|katabēsetai|ta|horia|apo|Sepphamar|bēla|apo|anatolōn|epi|pēgas|kai|katabēsetai|ta|dria|bēla|epi|nōtou|thalassēs|Chenara|apo|anatolōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καταβαίνω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὅριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "Σεπφάμαρ",
+          "PN.INDECL"
+        ],
+        [
+          "Βῆλά",
+          "PN.INDECL"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ἀνατολή",
+          "N.GEN.PL.F"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "πηγή",
+          "N.ACC.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καταβαίνω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὅριον",
+          "FRAG"
+        ],
+        [
+          "Βῆλά",
+          "PN.INDECL"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "νῶτον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "θάλασσα",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Χενάρα",
+          "PN.INDECL"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ἀνατολή",
+          "N.GEN.PL.F"
+        ]
+      ],
+      "notes": [
+        "Swete has springs, not a named Ain, and repeats Bela in the second boundary clause."
+      ]
+    }
+  },
+  "12": {
+    "mt": {
+      "literal": "and|shall descend|the|boundary|the|Jordan|~Directional ending|and|shall be|outlets|its|sea of|the|salt|this|shall be|for|you|the|land|according to|boundaries|its|around",
+      "direct": "1:And|3:the|4:boundary|2:shall descend|7:to|5:the|6:Jordan|,|8:and|11:its|10:endpoint|9:shall be|+:at~Supplied for English syntax|13:the|14:Salt|12:Sea|.|15:This|16:shall be|17:for|18:you|19:the|20:land|21:within|23:its|22:boundaries|24:around|.’”",
+      "omit": {},
+      "transliteration": "wə|yāraḏ|ha|gəḇûl|ha|yardēnā|h|wə|hāyû|ṯôṣəʾōṯāy|w|yām|ha|mmelaḥ|zōʾṯ|tihye|lā|ḵem|hā|ʾāreṣ|li|ḡəḇulōṯê|hā|sāḇîḇ"
+    },
+    "lxx": {
+      "literal": "and|shall descend|the|boundaries|to|the|Jordan|and|shall be|the|outlet|sea|the|salt|this|for you|shall be|the|land|and|the|boundaries|its|around",
+      "direct": "1:And|3:the|4:boundaries|2:shall descend|5:to|6:the|7:Jordan|,|8:and|10:the|11:outlet|9:shall be|14:Salt|12:Sea|.|15:This|17:shall be|16:for you|18:the|19:land|20:and|23:its|22:boundaries|24:around|.’”",
+      "omit": {
+        "13": "Adjective article absorbed by English name",
+        "21": "Article absorbed by possessive"
+      },
+      "transliteration": "kai|katabēsetai|ta|horia|epi|ton|Iordanēn|kai|estai|hē|diexodos|thalassa|hē|halykē|hautē|hymin|estai|hē|gē|kai|ta|dria|autēs|kyklō",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καταβαίνω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὅριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "Ἰορδάνην",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "διέξοδος",
+          "N.NOM.SG.F"
+        ],
+        [
+          "θάλασσα",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ἁλυκός",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.SG.F"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.DAT.PL.2"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.DAT.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὅριον",
+          "FRAG"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "κύκλος",
+          "N.DAT.SG.M"
+        ]
+      ]
+    }
+  },
+  "13": {
+    "mt": {
+      "literal": "and|commanded|Moses|~Direct-object marker|sons of|Israel|to|say|this|the|land|that|you shall inherit|~Direct-object marker|it|by|lot|that|commanded|Yahweh|to|give|to|nine of|the|tribes|and|half of|the|tribe",
+      "direct": "1:And|3:Moses|2:commanded|+:the~Supplied for English syntax|5:sons of|6:Israel|,|7,8:saying|,|“|9:This is|10:the|11:land|12:that|13:you shall inherit|16:by|17:lot|,|18:that|20:Yahweh|19:commanded|21:to|22:give|23:to|24:nine of|25:the|26:tribes|27:and|28:half of|29:the|30:tribe|.",
+      "omit": {
+        "15": "Resumptive pronoun absorbed into English relative construction",
+        "4": "Direct-object marker",
+        "14": "Direct-object marker"
+      },
+      "transliteration": "wa|yəṣaw|mōšeh|ʾeṯ|bənê|yiśrāʾēl|lē|ʾmōr|zōʾṯ|hā|ʾāreṣ|ʾăšer|tiṯnaḥălû|ʾōṯā|h|bə|ḡôrāl|ʾăšer|ṣiwwāh|YHWH|lā|ṯēṯ|lə|ṯišʿaṯ|ha|maṭṭôṯ|wa|ḥăṣî|ha|mmaṭṭeh"
+    },
+    "lxx": {
+      "literal": "and|commanded|Moses|to the|sons of|Israel|saying|this|the|land|which|you shall inherit|+|it|by|lot|which|way|ordered|the Lord|to the|Moses|to give|it|to the|nine|tribes|and|to the|half of|tribe of|Manasse",
+      "direct": "1:And|3:Moses|2:commanded|4:the|5:sons of|6:Israel|,|7:saying|,|“|8:This is|9:the|10:land|11:which|12,13:you shall inherit|15:by|16:lot|17,18:as|20:the Lord|19:ordered|21,22:Moses|23:to give|24:it|25:to the|26:nine|27:tribes|28:and|29:to the|30:half of|+:the~Supplied for English syntax|31:tribe of|32:Manasse|.",
+      "omit": {
+        "14": "Resumptive pronoun absorbed into English relative construction"
+      },
+      "transliteration": "kai|eneteilato|Mōysēs|tois|hyiois|Israēl|legōn|Hautē|hē|gē|hēn|kataklēro|nomēsete|autēn|meta|klērou|hon|tropon|synetaxen|kyrios|tōi|Mōysēi|dounai|autēn|tais|ennea|phylais|kai|tōi|hēmisei|phylēs|Manassē",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐντέλλομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "Μωυσῆς",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "υἱός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.DAT.SG.F"
+        ],
+        [
+          "εἰμί",
+          "V.IMPF.ACT.IND.3SG"
+        ],
+        [
+          "κατακληρονομέω",
+          "FRAG"
+        ],
+        [
+          "κατακληρονομέω",
+          "FRAG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "μετά",
+          "PREP"
+        ],
+        [
+          "κλῆρος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.SG.M"
+        ],
+        [
+          "τρόπος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "συντάσσω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Μωυσῇ",
+          "PROPN"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.F"
+        ],
+        [
+          "ἐννέα",
+          "NUM"
+        ],
+        [
+          "φυλή",
+          "N.DAT.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ἥμισυς",
+          "ADJ.DAT.SG.N"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Μανασσή",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "Greek names Moses and Manasse explicitly and splits the inheritance verb."
+      ]
+    }
+  },
+  "14": {
+    "mt": {
+      "literal": "for|have taken|tribe of|sons of|the|Reubenite|according to|house of|fathers|their|and|tribe of|sons of|the|Gadite|according to|house of|fathers|their|and|half of|tribe of|Manasseh|have taken|inheritance|their",
+      "direct": "1:For|+:the~Supplied for English syntax|3:tribe of|+:the~Supplied for English syntax|4:sons of|5:the|6:Reubenite|7:according to|10:their|9:ancestral|8:houses|,|11:and|+:the~Supplied for English syntax|12:tribe of|+:the~Supplied for English syntax|13:sons of|14:the|15:Gadite|16:according to|19:their|18:ancestral|17:houses|,|20:and|+:the~Supplied for English syntax|21:half of|+:the~Supplied for English syntax|22:tribe of|23:Manasseh|2,24:have taken|26:their|25:inheritance|.",
+      "omit": {},
+      "transliteration": "kî|lāqəḥû|maṭṭē|ḇənê|hā|rəʾûḇēnî|lə|ḇêṯ|ʾăḇōṯā|m|û|maṭṭē|ḇənê|ha|gāḏî|lə|ḇêṯ|ʾăḇōṯā|m|wa|ḥăṣî|maṭṭē|mənaššeh|lāqəḥû|naḥălāṯā|m"
+    },
+    "lxx": {
+      "literal": "for|received|tribe of|sons of|Rouben|and|tribe of|sons of|Gad|according to|houses|of clans|their|and|the|half of|tribe of|Manasse|received|the|allotments|their",
+      "direct": "1:For|+:the~Supplied for English syntax|3:tribe of|+:the~Supplied for English syntax|4:sons of|5:Rouben|6:and|+:the~Supplied for English syntax|7:tribe of|+:the~Supplied for English syntax|8:sons of|9:Gad|10:according to|13:their|12:ancestral|11:houses|,|14:and|15:the|16:half of|+:the~Supplied for English syntax|17:tribe of|18:Manasse|,|2,19:have received|22:their|21:allotments|.",
+      "omit": {
+        "20": "Article absorbed by possessive"
+      },
+      "transliteration": "hoti|elaben|phylē|hyiōn|Rhoubēn|kai|phylē|hyiōn|Gad|kat|oikous|patriōn|autōn|kai|to|hēmisy|phylēs|Manassē|apelabon|tous|klērous|autōn",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "λαμβάνω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "φυλή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ῥουβὴν",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "φυλή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Γάδ",
+          "PROPN"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "πατριά",
+          "N.GEN.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἥμισυς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Μανασσή",
+          "PROPN"
+        ],
+        [
+          "ἀπολαμβάνω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "κλῆρος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ]
+    }
+  },
+  "15": {
+    "mt": {
+      "literal": "two|the|tribes|and|half of|the|tribe|have taken|inheritance|their|from|across|the|Jordan of|Jericho|east|~Directional ending|eastward|~Directional ending",
+      "direct": "2:The|1:two|3:tribes|4:and|5:half of|6:the|7:tribe|8:have taken|10:their|9:inheritance|11,12:across|13:the|14:Jordan at|15:Jericho|16,17:on the east|,|18,19:toward sunrise|.”",
+      "omit": {},
+      "transliteration": "šənê|ha|maṭṭôṯ|wa|ḥăṣî|ha|mmaṭṭeh|lāqəḥû|naḥălāṯā|m|mē|ʿēḇer|lə|yardēn|yərēḥô|qēḏmā|h|mizrāḥ|h"
+    },
+    "lxx": {
+      "literal": "two|tribes|and|half of|a tribe|received|the|allotments|their|across|the|Jordan|opposite|Iereicho|from|south|toward|east",
+      "direct": "1:Two|2:tribes|3:and|4:half of|5:a tribe|6:received|9:their|8:allotments|10:across|11:the|12:Jordan|13:opposite|14:Iereicho|15:on the|16:south|,|17:toward|18:east|.”",
+      "omit": {
+        "7": "Article absorbed by possessive"
+      },
+      "transliteration": "dyo|phylai|kai|hēmisy|phylēs|elabon|tous|klērous|autōn|peran|tou|Iordanou|kata|Iereichō|apo|notou|kat|anatolas",
+      "morphology": [
+        [
+          "δύο",
+          "NUM"
+        ],
+        [
+          "φυλή",
+          "N.NOM.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἥμισυς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "λαμβάνω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "κλῆρος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "πέραν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "Ἰορδάνου",
+          "PROPN"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "Ἰερειχώ",
+          "PN.INDECL"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "νότος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ἀνατολή",
+          "N.ACC.PL.F"
+        ]
+      ],
+      "notes": [
+        "The Greek specifies “south, toward east,” rather than the two closely related Hebrew eastward terms."
+      ]
+    }
+  },
+  "16": {
+    "mt": {
+      "literal": "and|spoke|Yahweh|to|Moses|to|say",
+      "direct": "1:And|3:Yahweh|2:spoke|4:to|5:Moses|,|6,7:saying|,",
+      "omit": {},
+      "transliteration": "wa|yəḏabbēr|YHWH|ʾel|mōšeh|lē|ʾmōr"
+    },
+    "lxx": {
+      "literal": "and|spoke|the Lord|to|Moses|saying",
+      "direct": "1:And|3:the Lord|2:spoke|4:to|5:Moses|,|6:saying|,",
+      "omit": {},
+      "transliteration": "Kai|elalēsen|Kyrios|pros|Mōysēn|legōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "Μωυσῆν",
+          "PROPN"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ]
+      ]
+    }
+  },
+  "17": {
+    "mt": {
+      "literal": "these|names of|the|men|who|will allot as inheritance|for|you|~Direct-object marker|the|land|Eleazar|the|priest|and|Joshua|son of|Nun",
+      "direct": "“|1:These are|+:the~Supplied for English syntax|2:names of|3:the|4:men|5:who|6:will allot|10:the|11:land|7:for|8:you|:|12:Eleazar|13:the|14:priest|15:and|16:Joshua|,|+:the~Supplied for English syntax|17:son of|18:Nun|.",
+      "omit": {
+        "9": "Direct-object marker"
+      },
+      "transliteration": "ʾēlle|šəmôṯ|hā|ʾănāšîm|ʾăšer|yinḥălû|lā|ḵem|ʾeṯ|hā|ʾāreṣ|ʾelʿāzār|ha|kōhēn|wi|yəhôšuaʿ|bin|nûn"
+    },
+    "lxx": {
+      "literal": "these|the|names of|the|men|who|shall inherit|for you|the|land|Eleazar|the|priest|and|Iesous|the one|of|Naue",
+      "direct": "“|1:These are|2:the|3:names of|4:the|5:men|6:who|7:shall inherit|9:the|10:land|8:for you|:|11:Eleazar|12:the|13:priest|14:and|15:Iesous|,|16:the son|17:of|18:Naue|.",
+      "omit": {},
+      "transliteration": "Tauta|ta|onomata|tōn|andrōn|hoi|klēronomēsousin|hymin|tēn|gēn|Eleazar|ho|hiereus|kai|Iēsous|ho|tou|Nauē",
+      "morphology": [
+        [
+          "οὗτος",
+          "DEM.NOM.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὄνομα",
+          "N.NOM.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἀνήρ",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "κληρονομέω",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.DAT.PL.2"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "Ἐλεαζὰρ",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἰησοῦς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "Ναυῆ",
+          "PROPN.INDECL"
+        ]
+      ]
+    }
+  },
+  "18": {
+    "mt": {
+      "literal": "and|leader|one|leader|one|from|a tribe|you shall take|to|allot as inheritance|~Direct-object marker|the|land",
+      "direct": "1:And|8:you shall take|3:one|2:leader|,|5:one|4:leader|6:from|7:a tribe|,|9:to|10:allot|12:the|13:land|.",
+      "omit": {
+        "11": "Direct-object marker"
+      },
+      "transliteration": "wə|nāśîʾ|ʾeḥāḏ|nāśîʾ|ʾeḥāḏ|mi|mmaṭṭeh|tiqḥû|li|nəḥōl|ʾeṯ|hā|ʾāreṣ"
+    },
+    "lxx": {
+      "literal": "and|a leader|one|from|a tribe|you shall take|allot|for you|the|land",
+      "direct": "1:And|6:you shall take|3:one|2:leader|4:from|5:a tribe|7:to allot|9:the|10:land|8:for you|.",
+      "omit": {},
+      "transliteration": "kai|archonta|hena|ek|phylēs|lēmpsesthe|kataklērono|hymin|tēn|gēn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἄρχων",
+          "N.ACC.SG.M"
+        ],
+        [
+          "εἷς",
+          "ADJ.ACC.SG.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "λαμβάνω",
+          "V.FUT.MID.IND.2PL"
+        ],
+        [
+          [
+            "κατακληρονο",
+            "κατακληρονομέω",
+            "FRAG"
+          ],
+          [
+            "ὑμῖν",
+            "σύ",
+            "PRON.DAT.PL"
+          ]
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.ACC.SG.F"
+        ]
+      ],
+      "notes": [
+        "Swete has one phrase for the leader without the Hebrew repetition; the allotment stem and “for you” are fused."
+      ]
+    }
+  },
+  "19": {
+    "mt": {
+      "literal": "and|these|names of|the|men|for|tribe of|Judah|Caleb|son of|Jephunneh",
+      "direct": "1:And|2:these are|+:the~Supplied for English syntax|3:names of|4:the|5:men|:|6:for|+:the~Supplied for English syntax|7:tribe of|8:Judah|,|9:Caleb|,|+:the~Supplied for English syntax|10:son of|11:Jephunneh|;",
+      "omit": {},
+      "transliteration": "wə|ʾēlle|šəmôṯ|hā|ʾănāšîm|lə|maṭṭē|yəhûḏāh|kālēv|ben|yəpunneh"
+    },
+    "lxx": {
+      "literal": "and|these|the|names of|the|men|of the|tribe|+|of Iouda|Chaleb|son of|Iephonne",
+      "direct": "1:And|2:these are|3:the|4:names of|5:the|6:men|:|7:for the|8,9:tribe|10:of Iouda|,|11:Chaleb|,|+:the~Supplied for English syntax|12:son of|13:Iephonne|;",
+      "omit": {},
+      "transliteration": "kai|tauta|ta|onomata|tōn|andrōn|tēs|phy|lēs|Iouda|Chaleb|hyios|Iephonnē",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὄνομα",
+          "N.NOM.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἀνήρ",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "φυλή",
+          "FRAG"
+        ],
+        [
+          "φυλή",
+          "FRAG"
+        ],
+        [
+          "Ἰούδα",
+          "PROPN"
+        ],
+        [
+          "Χαλέβ",
+          "PROPN"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἰεφοννή",
+          "PROPN"
+        ]
+      ]
+    }
+  },
+  "20": {
+    "mt": {
+      "literal": "and|for|tribe of|sons of|Simeon|Shemuel|son of|Ammihud",
+      "direct": "1:and|2:for|+:the~Supplied for English syntax|3:tribe of|+:the~Supplied for English syntax|4:sons of|5:Simeon|,|6:Shemuel|,|+:the~Supplied for English syntax|7:son of|8:Ammihud|;",
+      "omit": {},
+      "transliteration": "û|lə|maṭṭē|bənê|šimʿôn|šəmûʾēl|ben|ʿammîhûḏ"
+    },
+    "lxx": {
+      "literal": "of the|tribe of|Symeon|Salamiel|son of|Semioud",
+      "direct": "1:for the|2:tribe of|3:Symeon|,|4:Salamiel|,|+:the~Supplied for English syntax|5:son of|6:Semioud|;",
+      "omit": {},
+      "transliteration": "tēs|phylēs|Symeōn|Salamiēl|hyios|Semioud",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Συμεὼν",
+          "PROPN"
+        ],
+        [
+          "Σαλαμιήλ",
+          "PROPN"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Σεμιούδ",
+          "PN.INDECL"
+        ]
+      ]
+    }
+  },
+  "21": {
+    "mt": {
+      "literal": "for|tribe of|Benjamin|Elidad|son of|Chislon",
+      "direct": "1:for|+:the~Supplied for English syntax|2:tribe of|3:Benjamin|,|4:Elidad|,|+:the~Supplied for English syntax|5:son of|6:Chislon|;",
+      "omit": {},
+      "transliteration": "lə|maṭṭē|ḇinyāmîn|ʾĕlîḏāḏ|ben|kislôn"
+    },
+    "lxx": {
+      "literal": "of the|tribe of|Beniamein|Eldad|son of|Chaslon",
+      "direct": "1:for the|2:tribe of|3:Beniamein|,|4:Eldad|,|+:the~Supplied for English syntax|5:son of|6:Chaslon|;",
+      "omit": {},
+      "transliteration": "tēs|phylēs|Beniamein|Eldad|hyios|Chaslōn",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Βενιαμεὶν",
+          "PROPN"
+        ],
+        [
+          "Ἐλδάδ",
+          "PROPN"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Χασλών",
+          "PN.INDECL"
+        ]
+      ]
+    }
+  },
+  "22": {
+    "mt": {
+      "literal": "and|for|tribe of|sons of|Dan|leader|Bukki|son of|Jogli",
+      "direct": "1:and|2:for|+:the~Supplied for English syntax|3:tribe of|+:the~Supplied for English syntax|4:sons of|5:Dan|,|+:the~Supplied for English syntax|6:leader|7:Bukki|,|+:the~Supplied for English syntax|8:son of|9:Jogli|;",
+      "omit": {},
+      "transliteration": "û|lə|maṭṭē|ḇənê|dān|nāśîʾ|buqqî|ben|yoḡlî"
+    },
+    "lxx": {
+      "literal": "of the|tribe of|Dan|leader|Bakcheir|son of|Eglei",
+      "direct": "1:for the|2:tribe of|3:Dan|,|+:the~Supplied for English syntax|4:leader|5:Bakcheir|,|+:the~Supplied for English syntax|6:son of|7:Eglei|;",
+      "omit": {},
+      "transliteration": "tēs|phylēs|Dan|archōn|Bakcheir|hyios|Eglei",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Δάν",
+          "PROPN"
+        ],
+        [
+          "ἄρχων",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Βακχείρ",
+          "PN.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἐγλεί",
+          "PN.INDECL"
+        ]
+      ]
+    }
+  },
+  "23": {
+    "mt": {
+      "literal": "for|sons of|Joseph|for|tribe of|sons of|Manasseh|leader|Hanniel|son of|Ephod",
+      "direct": "1:for|+:the~Supplied for English syntax|2:sons of|3:Joseph|,|4:for|+:the~Supplied for English syntax|5:tribe of|+:the~Supplied for English syntax|6:sons of|7:Manasseh|,|+:the~Supplied for English syntax|8:leader|9:Hanniel|,|+:the~Supplied for English syntax|10:son of|11:Ephod|;",
+      "omit": {},
+      "transliteration": "li|ḇənê|yôsēp̄|lə|maṭṭē|ḇənê|mənaššeh|nāśîʾ|ḥannîʾēl|ben|ʾēp̄ōḏ"
+    },
+    "lxx": {
+      "literal": "of the|sons of|Ioseph|tribe of|Anasse|leader|Aneiel|son of|Souphi",
+      "direct": "1:for the|2:sons of|3:Ioseph|,|+:for the~Supplied for English syntax|4:tribe of|5:Anasse|,|+:the~Supplied for English syntax|6:leader|7:Aneiel|,|+:the~Supplied for English syntax|8:son of|9:Souphi|;",
+      "omit": {},
+      "transliteration": "tōn|hyiōn|Iōsēph|phylēs|anassē|archōn|Aneiēl|hyios|Souphi",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἰωσὴφ",
+          "PROPN"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Μανασσῆ",
+          "FRAG"
+        ],
+        [
+          "ἄρχων",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἀνειήλ",
+          "PN.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Σουφί",
+          "PN.INDECL"
+        ]
+      ],
+      "notes": [
+        "Swete has Anasse (initial consonant absent), Aneiel and Souphi."
+      ]
+    }
+  },
+  "24": {
+    "mt": {
+      "literal": "and|for|tribe of|sons of|Ephraim|leader|Kemuel|son of|Shiphtan",
+      "direct": "1:and|2:for|+:the~Supplied for English syntax|3:tribe of|+:the~Supplied for English syntax|4:sons of|5:Ephraim|,|+:the~Supplied for English syntax|6:leader|7:Kemuel|,|+:the~Supplied for English syntax|8:son of|9:Shiphtan|;",
+      "omit": {},
+      "transliteration": "û|lə|maṭṭē|ḇənê|ʾep̄rayim|nāśîʾ|qəmûʾēl|ben|šip̄ṭān"
+    },
+    "lxx": {
+      "literal": "of the|tribe of|sons of|Ephraim|Kamouel|son of|Sabatha",
+      "direct": "1:for the|2:tribe of|+:the~Supplied for English syntax|3:sons of|4:Ephraim|,|5:Kamouel|,|+:the~Supplied for English syntax|6:son of|7:Sabatha|;",
+      "omit": {},
+      "transliteration": "tēs|phylēs|hyiōn|Ephraim|Kamouēl|hyios|Sabatha",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἐφράιμ",
+          "PROPN"
+        ],
+        [
+          "Καμουὴλ",
+          "PROPN"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Σαβαθὰ",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "Swete does not repeat the title “leader” here."
+      ]
+    }
+  },
+  "25": {
+    "mt": {
+      "literal": "and|for|tribe of|sons of|Zebulun|leader|Elizaphan|son of|Parnach",
+      "direct": "1:and|2:for|+:the~Supplied for English syntax|3:tribe of|+:the~Supplied for English syntax|4:sons of|5:Zebulun|,|+:the~Supplied for English syntax|6:leader|7:Elizaphan|,|+:the~Supplied for English syntax|8:son of|9:Parnach|;",
+      "omit": {},
+      "transliteration": "û|lə|maṭṭē|ḇənê|zəḇûlun|nāśîʾ|ʾĕlîṣāp̄ān|ben|parnāḵ"
+    },
+    "lxx": {
+      "literal": "of the|tribe of|Zaboulon|leader|Eleisaphan|son of|Pharnach",
+      "direct": "1:for the|2:tribe of|3:Zaboulon|,|+:the~Supplied for English syntax|4:leader|5:Eleisaphan|,|+:the~Supplied for English syntax|6:son of|7:Pharnach|;",
+      "omit": {},
+      "transliteration": "tēs|phylēs|Zaboulōn|archōn|Eleisaphan|hyios|Pharnach",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Ζαβουλών",
+          "PROPN"
+        ],
+        [
+          "ἄρχων",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἐλεισαφάν",
+          "PROPN"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Φαρνάχ",
+          "PN.INDECL"
+        ]
+      ]
+    }
+  },
+  "26": {
+    "mt": {
+      "literal": "and|for|tribe of|sons of|Issachar|leader|Paltiel|son of|Azzan",
+      "direct": "1:and|2:for|+:the~Supplied for English syntax|3:tribe of|+:the~Supplied for English syntax|4:sons of|5:Issachar|,|+:the~Supplied for English syntax|6:leader|7:Paltiel|,|+:the~Supplied for English syntax|8:son of|9:Azzan|;",
+      "omit": {},
+      "transliteration": "û|lə|maṭṭē|ḇənê|yiśāśḵār|nāśîʾ|palṭîʾēl|ben|ʿazzān"
+    },
+    "lxx": {
+      "literal": "of the|tribe of|sons of|Issachar|leader|Phalteiel|son of|Oza",
+      "direct": "1:for the|2:tribe of|+:the~Supplied for English syntax|3:sons of|4:Issachar|,|+:the~Supplied for English syntax|5:leader|6:Phalteiel|,|+:the~Supplied for English syntax|7:son of|8:Oza|;",
+      "omit": {},
+      "transliteration": "tēs|phylēs|hyiōn|Issachar|archōn|Phalteiēl|hyios|Oza",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἰσσαχάρ",
+          "PROPN"
+        ],
+        [
+          "ἄρχων",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Φαλτειήλ",
+          "PN.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ὀζά",
+          "PN.INDECL"
+        ]
+      ]
+    }
+  },
+  "27": {
+    "mt": {
+      "literal": "and|for|tribe of|sons of|Asher|leader|Ahihud|son of|Shelomi",
+      "direct": "1:and|2:for|+:the~Supplied for English syntax|3:tribe of|+:the~Supplied for English syntax|4:sons of|5:Asher|,|+:the~Supplied for English syntax|6:leader|7:Ahihud|,|+:the~Supplied for English syntax|8:son of|9:Shelomi|;",
+      "omit": {},
+      "transliteration": "û|lə|maṭṭē|ḇənê|ʾāšēr|nāśîʾ|ʾăḥîhûḏ|ben|šəlōmî"
+    },
+    "lxx": {
+      "literal": "of the|tribe of|sons of|Aser|leader|Achior|son of|Selemei",
+      "direct": "1:for the|2:tribe of|+:the~Supplied for English syntax|3:sons of|4:Aser|,|+:the~Supplied for English syntax|5:leader|6:Achior|,|+:the~Supplied for English syntax|7:son of|8:Selemei|;",
+      "omit": {},
+      "transliteration": "tēs|phylēs|hyiōn|Asēr|archōn|Achiōr|hyios|Selemei",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἀσήρ",
+          "PROPN"
+        ],
+        [
+          "ἄρχων",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἀχιώρ",
+          "PN.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Σελεμεί",
+          "PN.INDECL"
+        ]
+      ]
+    }
+  },
+  "28": {
+    "mt": {
+      "literal": "and|for|tribe of|sons of|Naphtali|leader|Pedahel|son of|Ammihud",
+      "direct": "1:and|2:for|+:the~Supplied for English syntax|3:tribe of|+:the~Supplied for English syntax|4:sons of|5:Naphtali|,|+:the~Supplied for English syntax|6:leader|7:Pedahel|,|+:the~Supplied for English syntax|8:son of|9:Ammihud|;",
+      "omit": {},
+      "transliteration": "û|lə|maṭṭē|ḇənê|nap̄tālî|nāśîʾ|pəḏahʾēl|ben|ʿammîhûḏ"
+    },
+    "lxx": {
+      "literal": "of the|tribe of|Nephthalei|leader|Phadael|son of|Beniameioud",
+      "direct": "1:for the|2:tribe of|3:Nephthalei|,|+:the~Supplied for English syntax|4:leader|5:Phadael|,|+:the~Supplied for English syntax|6:son of|7:Beniameioud|;",
+      "omit": {},
+      "transliteration": "tēs|phylēs|Nephthalei|archōn|Phadaēl|hyios|Beniameioud",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Νεφθαλεί",
+          "PROPN"
+        ],
+        [
+          "ἄρχων",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Φαδαήλ",
+          "PN.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Βενιαμειούδ",
+          "PN.INDECL"
+        ]
+      ],
+      "notes": [
+        "The Greek gives Beniameioud instead of Hebrew Ammihud."
+      ]
+    }
+  },
+  "29": {
+    "mt": {
+      "literal": "these|whom|commanded|Yahweh|to|give an inheritance|~Direct-object marker|sons of|Israel|in|land of|Canaan",
+      "direct": "1:These are the ones|2:whom|4:Yahweh|3:commanded|5:to|6:give an inheritance|+:to the~Supplied for English syntax|8:sons of|9:Israel|10:in|+:the~Supplied for English syntax|11:land of|12:Canaan|.”",
+      "omit": {
+        "7": "Direct-object marker"
+      },
+      "transliteration": "ʾēlle|ʾăšer|ṣiwwāh|YHWH|lə|naḥēl|ʾeṯ|bənê|yiśrāʾēl|bə|ʾereṣ|kənaʿan"
+    },
+    "lxx": {
+      "literal": "to these|commanded|the Lord|to apportion|to the|sons of|Israel|in|land of|Chanaan",
+      "direct": "3:The Lord|2:commanded|1:these men|4:to apportion|5:to the|6:sons of|7:Israel|8:in|+:the~Supplied for English syntax|9:land of|10:Chanaan|.”",
+      "omit": {},
+      "transliteration": "toutois|eneteilato|kyrios|katamerisai|tois|hyiois|Israēl|en|gē|Chanaan",
+      "morphology": [
+        [
+          "οὗτος",
+          "DEM.DAT.PL.N"
+        ],
+        [
+          "ἐντέλλομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καταμερίζω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "υἱός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "γῆ",
+          "N.DAT.SG.F"
+        ],
+        [
+          "Χανάαν",
+          "PROPN"
+        ]
+      ]
+    }
+  }
+}
