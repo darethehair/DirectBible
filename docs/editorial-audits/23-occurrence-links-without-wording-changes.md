@@ -1,0 +1,6 @@
+# Separate grammatical occurrences without changing the translation
+
+- **Swete Isaiah 36:6:** the demonstrative ταύτην alone links to “this.” The original three articles remain distinct grammatical occurrences: one belongs with “staff,” one with the reed modifier and one with “broken.” Their hover/click associations stay with the corresponding English element rather than all being attributed to “this.” Neither original wording nor either English rendering changes.
+- **John 1:34:** the first “one” in the literal “this one” now belongs to οὗτός; “Chosen One” stays linked to ἐκλεκτὸς. Literal “of” belongs to τοῦ, independently from “God.” Source text, displayed English and native occurrence identifiers do not change. This link-only change does not approve or certify separately documented inherited lexical or transliteration metadata.
+
+The original audit’s 19 strongly separated shared-target signals across 12 OT verses received targeted contextual adjudication. The repeated links examined all compress genuine grammar, such as a single English negative, the resumed preposition in a relative clause, one number phrase or two printed fragments of the same Greek word. They are not errors by count alone. Isaiah 36:6 is a separate wide-phrase signal confirmed by exact source and word-link review; broader queues are not represented as all verified.

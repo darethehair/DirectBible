@@ -24,7 +24,7 @@ def dump(obj):
 def read(path):
     return json.loads(path.read_bytes())
 
-NT_CHAPTERS=(('1corinthians',2,1),('hebrews',2,9),('romans',3,26),('2timothy',2,14))
+NT_CHAPTERS=(('1corinthians',2,1),('hebrews',2,9),('romans',3,26),('2timothy',2,14),('john',1,34))
 NT_LITERAL={
  'romans':[(0,'ἐν','in','G1722','PREP'),(1,'τῇ','the','G3588','T-DSF'),
            (2,'ἀνοχῇ','forbearance','G0463','N-DSF'),(3,'τοῦ','of','G3588','T-GSM'),(4,'θεοῦ,','God,','G2316','N-GSM-T')],
@@ -243,7 +243,7 @@ CASES={
  'mt/wlc/2Chr/32/26','lxx/swete/1Chr/12/40',
  *MORE_LINKS,*NOUN_EDGE_ADDITIONS,*RANGE_OCCURRENCES,
  'lxx/swete/Num/26/65',
- 'lxx/swete/Exod/36/38','lxx/swete/Num/13/21','lxx/swete/2Kgs/2/11',
+ 'lxx/swete/Exod/36/38','lxx/swete/Num/13/21','lxx/swete/2Kgs/2/11','lxx/swete/Isa/36/6',
 }
 
 def confirmed(v):
@@ -297,6 +297,14 @@ def confirmed(v):
         move(v,['20/1'],[29],[],[31],31,'supplied')
     elif ref=='lxx/swete/Mal/2/14':
         move(v,['25/1'],[33],['26/1'],[34,35],35)
+    elif ref=='lxx/swete/Isa/36/6':
+        demonstrative=exact_edge(v,'direct',['5/1','7/1','9/1','11/1'],[7])
+        token_words={x['id']:x['surface'] for x in v['layers']['direct']['tokens']}
+        require([token_words[tid(v,'direct',p)] for p in (7,8,9,10)]==['this','broken','reed','staff'],ref)
+        demonstrative['source_ids']=[ref+'/src/11/1']
+        for article,word,target in [('5/1','6/1',10),('7/1','8/1',9),('9/1','10/1',8)]:
+            exact_edge(v,'direct',[word],[target])
+            v['edges'].append(edge(v,'direct',[article],[target],'grammatical'))
     elif ref=='lxx/swete/Isa/40/10':
         v['edges'].remove(exact_edge(v,'direct',['2/1','3/1'],[3,4]))
         v['edges'] += [edge(v,'direct',['2/1'],[3]),edge(v,'direct',['3/1'],[4])]
@@ -378,7 +386,17 @@ def apply(base,out,pins):
         for vn in numbers:
             v=next(x for x in d['verses'] if x['v']==vn)
             old=deepcopy(v)
-            nt_verse(v,slug,prepared.get((slug,ch,vn)),spans.get((slug,ch,vn),()))
+            if (slug,ch,vn)==('john',1,34):
+                gr=v['alignment']['greek']
+                lit=v['alignment']['literal']
+                require([(gr[i]['text'],gr[i]['ids']) for i in (5,8,9,10)]==
+                        [('οὗτός',['w6']),('ἐκλεκτὸς',['w9']),('τοῦ',['w10']),('θεοῦ',['w11'])],key)
+                require([(lit[i]['text'],lit[i]['ids']) for i in (8,9,12,13,14,15)]==
+                        [('this',['w6']),('one',['w9']),('Chosen',['w9']),('One',['w9']),('of',['w11']),('God',['w11'])],key)
+                lit[9]['ids']=['w6']
+                lit[14]['ids']=['w10']
+            else:
+                nt_verse(v,slug,prepared.get((slug,ch,vn)),spans.get((slug,ch,vn),()))
             require(v['greek']==old['greek'] and v['v']==old['v'],key)
         files[key]=dump(d);manifest['nt'][key]={'input':sha(raw),'output':sha(files[key]),'verses':numbers}
     key='nt/data/hebrews/editorial-notes.json'
