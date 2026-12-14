@@ -7,6 +7,12 @@ from pathlib import Path
 from urllib.parse import urlencode,quote
 BASE=os.getenv('DIRECTBIBLE_URL','http://127.0.0.1:8785')
 CASES=[
+ ('Numbers 5:3','mt/wlc/Num/5/3','04xhx/2','2','male'),
+ ('Numbers 5:3','mt/wlc/Num/5/3','046mu/1','4','female'),
+ ('Numbers 5:3','lxx/swete/Num/5/3','2/1','2','male'),
+ ('Numbers 5:3','lxx/swete/Num/5/3','4/1','4','female'),
+ ('Numbers 26:65','lxx/swete/Num/26/65','12/1','22','remained'),
+ ('Numbers 26:65','lxx/swete/Num/26/65','16/1','21','one'),
  ('Joshua 24:31','mt/wlc/Josh/24/31','06sh6/1','21','Joshua'),
  ('Nehemiah 7:69','mt/wlc/Neh/7/69','16fPE/1','27','thirty','literal'),
  ('Nehemiah 20:33','lxx/swete/Neh/20/33','36/1','55','God'),
@@ -119,6 +125,9 @@ with sync_playwright() as w:
    if width==390: p.locator('header').first.dispatch_event('click')
    dst.dispatch_event(event,{'pointerType':'touch' if width==390 else 'mouse'})
    expect(src).to_have_class(re.compile(r'\bactive\b'))
+   if r.endswith('/Num/5/3') or r=='lxx/swete/Num/26/65':
+    expect(card.locator('.layer-direct button.active')).to_have_count(1)
+    expect(card.locator('.layer-original button.active')).to_have_count(1)
    if r=='lxx/swete/Isa/40/10':
     expect(card.locator('.layer-original button.active')).to_have_count(1)
     expect(card.locator('.layer-direct button.active')).to_have_count(1)
