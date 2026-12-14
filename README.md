@@ -26,6 +26,10 @@ Planned bidirectional OT/NT links begin with verified explicit quotations, then 
 
 Export the selected passage and chosen layers, connections, comparisons, manuscripts, maps, timelines, notes and statistics. Use appropriate original-language typography, page breaks, page numbers, source and license attribution at the end, creation date, application version and underlying Scripture revisions. Support portrait and landscape layouts and searchable text.
 
+### Native EPUB export (planned)
+
+Generate reflowable EPUB 3 editions directly from the same Scripture selection and document assembly engine as PDF export, without PDF conversion, server processing or runtime AI. Support passages, books, testaments and eventually the complete AIDBT Bible; selectable original-language and English layers, optional book introductions, chapter summaries, translation notes and indexed Scripture connections; navigable book/chapter contents, internal verse links and footnote return links. Preserve Unicode Greek, Hebrew and Aramaic, native versification, right-to-left text, source editions, licensing, Scripture revisions and modest project attribution. Validate with EPUBCheck and test in Calibre, Kobo and Kindle via Send to Kindle before claiming compatibility. EPUB is a reflowable reading edition, not a fixed double-column PDF replica.
+
 ### Connection searches
 
 In the preview from v0.2.12, enter a full book name (e.g. Matthew or Genesis), NT / New Testament, or OT / Old Testament in the normal Scripture search field to open the indexed connection list without rendering the full text. Dedicated browser verification of these broad searches remains outstanding. Candidate counts describe the current partial inventory, not exhaustive coverage.
