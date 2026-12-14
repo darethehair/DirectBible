@@ -34,7 +34,10 @@ for p,q in zip(old['parts']['verses'],new['parts']['verses'],strict=True):
   assert x['layers']['transliteration']==y['layers']['transliteration'],x['id']
 assert seen==approved,(len(seen),len(approved))
 totals['editorial OT records']=len(seen)
-for f in sorted((a/'nt/data').glob('*/*[0-9].json')):
+nt_catalog=read(a/'nt/data/books.json')['books']
+chapters=[f for book in nt_catalog for f in sorted((a/'nt/data'/book['slug']).glob('[0-9][0-9].json'))]
+assert len(chapters)==260
+for f in chapters:
  key=f.relative_to(a);dest=b/key
  if f.read_bytes()==dest.read_bytes():
   totals['unchanged NT verses']+=len(read(f)['verses'])
