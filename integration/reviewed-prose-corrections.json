@@ -1,0 +1,1003 @@
+{
+  "lxx/swete/Exod/26/27": [
+    {
+      "remove": "lxx/swete/Exod/26/27/direct/5",
+      "old": "the",
+      "keep": "lxx/swete/Exod/26/27/direct/6",
+      "kept": "the",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "lxx/swete/Exod/26/27/src/4/1"
+          ],
+          "target_ids": [
+            "lxx/swete/Exod/26/27/direct/4",
+            "lxx/swete/Exod/26/27/direct/5"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Retain the explicit article edge on the second English article."
+    }
+  ],
+  "lxx/swete/Exod/32/12": [
+    {
+      "remove": "lxx/swete/Exod/32/12/direct/42",
+      "old": "the",
+      "keep": "lxx/swete/Exod/32/12/direct/43",
+      "kept": "your",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "lxx/swete/Exod/32/12/src/33/1"
+          ],
+          "target_ids": [
+            "lxx/swete/Exod/32/12/direct/41",
+            "lxx/swete/Exod/32/12/direct/42"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "The possessive provides the determiner in English."
+    }
+  ],
+  "lxx/swete/Num/1/45": [
+    {
+      "remove": "lxx/swete/Num/1/45/direct/9",
+      "old": "of",
+      "keep": "lxx/swete/Num/1/45/direct/8",
+      "kept": "of",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "lxx/swete/Num/1/45/src/7/1"
+          ],
+          "target_ids": [
+            "lxx/swete/Num/1/45/direct/9",
+            "lxx/swete/Num/1/45/direct/10"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Retain the first construct connector and the personal name."
+    }
+  ],
+  "lxx/swete/Num/1/49": [
+    {
+      "remove": "lxx/swete/Num/1/49/direct/27",
+      "old": "of",
+      "keep": "lxx/swete/Num/1/49/direct/26",
+      "kept": "of",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "lxx/swete/Num/1/49/src/17/1"
+          ],
+          "target_ids": [
+            "lxx/swete/Num/1/49/direct/27",
+            "lxx/swete/Num/1/49/direct/28"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Retain the first construct connector and the personal name."
+    }
+  ],
+  "lxx/swete/Num/4/2": [
+    {
+      "remove": "lxx/swete/Num/4/2/direct/14",
+      "old": "of",
+      "keep": "lxx/swete/Num/4/2/direct/13",
+      "kept": "of",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "lxx/swete/Num/4/2/src/10/1"
+          ],
+          "target_ids": [
+            "lxx/swete/Num/4/2/direct/14",
+            "lxx/swete/Num/4/2/direct/15"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Retain the first construct connector and the personal name."
+    }
+  ],
+  "lxx/swete/Num/6/7": [
+    {
+      "remove": "lxx/swete/Num/6/7/direct/28",
+      "old": "the",
+      "keep": "lxx/swete/Num/6/7/direct/29",
+      "kept": "a",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": "Supplied for English syntax",
+          "relation": "supplied",
+          "source_ids": [],
+          "target_ids": [
+            "lxx/swete/Num/6/7/direct/28"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Retain the indefinite English article and the vow noun edge."
+    }
+  ],
+  "lxx/swete/Num/14/12": [
+    {
+      "remove": "lxx/swete/Num/14/12/direct/22",
+      "old": "the",
+      "keep": "lxx/swete/Num/14/12/direct/23",
+      "kept": "your",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "lxx/swete/Num/14/12/src/13/1"
+          ],
+          "target_ids": [
+            "lxx/swete/Num/14/12/direct/21",
+            "lxx/swete/Num/14/12/direct/22"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "The possessive provides the determiner in English."
+    }
+  ],
+  "lxx/swete/Num/26/18": [
+    {
+      "remove": "lxx/swete/Num/26/18/direct/6",
+      "old": "of",
+      "keep": "lxx/swete/Num/26/18/direct/5",
+      "kept": "of",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "lxx/swete/Num/26/18/src/3/1"
+          ],
+          "target_ids": [
+            "lxx/swete/Num/26/18/direct/6"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "The first connector and Judah retain independent source links."
+    }
+  ],
+  "mt/wlc/Num/33/38": [
+    {
+      "remove": "mt/wlc/Num/33/38/direct/25",
+      "old": "of",
+      "keep": "mt/wlc/Num/33/38/direct/24",
+      "kept": "of",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "mt/wlc/Num/33/38/src/04xTS/1"
+          ],
+          "target_ids": [
+            "mt/wlc/Num/33/38/direct/25"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "One connector represents the time relationship; the event and participants remain linked."
+    }
+  ],
+  "lxx/swete/Num/35/23": [
+    {
+      "remove": "lxx/swete/Num/35/23/direct/11",
+      "old": "upon",
+      "keep": "lxx/swete/Num/35/23/direct/12",
+      "kept": "upon",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "lxx/swete/Num/35/23/src/11/1",
+            "lxx/swete/Num/35/23/src/12/1"
+          ],
+          "target_ids": [
+            "lxx/swete/Num/35/23/direct/10",
+            "lxx/swete/Num/35/23/direct/11"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Retain the occurrence of the explicit Greek preposition and the verb “falls.”"
+    }
+  ],
+  "lxx/swete/Num/36/3": [
+    {
+      "remove": "lxx/swete/Num/36/3/direct/52",
+      "old": "of",
+      "keep": "lxx/swete/Num/36/3/direct/51",
+      "kept": "of",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "lxx/swete/Num/36/3/src/34/1"
+          ],
+          "target_ids": [
+            "lxx/swete/Num/36/3/direct/52"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "One English connector suffices for the genitive chain."
+    }
+  ],
+  "lxx/swete/Num/36/7": [
+    {
+      "remove": "lxx/swete/Num/36/7/direct/37",
+      "old": "of",
+      "keep": "lxx/swete/Num/36/7/direct/36",
+      "kept": "of",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "lxx/swete/Num/36/7/src/19/1"
+          ],
+          "target_ids": [
+            "lxx/swete/Num/36/7/direct/37"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "One English connector suffices for the genitive chain."
+    }
+  ],
+  "mt/wlc/Deut/21/13": [
+    {
+      "remove": "mt/wlc/Deut/21/13/direct/31",
+      "old": "of",
+      "keep": "mt/wlc/Deut/21/13/direct/30",
+      "kept": "of",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "mt/wlc/Deut/21/13/src/05AfW/1"
+          ],
+          "target_ids": [
+            "mt/wlc/Deut/21/13/direct/31",
+            "mt/wlc/Deut/21/13/direct/32"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Keep the construct connector and the noun days."
+    }
+  ],
+  "mt/wlc/Deut/34/1": [
+    {
+      "remove": "mt/wlc/Deut/34/1/direct/15",
+      "old": "the",
+      "keep": "mt/wlc/Deut/34/1/direct/14",
+      "kept": "the",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": "Supplied for English syntax",
+          "relation": "supplied",
+          "source_ids": [],
+          "target_ids": [
+            "mt/wlc/Deut/34/1/direct/15"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "The two supplied articles play the same role."
+    }
+  ],
+  "lxx/swete/Josh/1/12": [
+    {
+      "remove": "lxx/swete/Josh/1/12/direct/16",
+      "old": "of",
+      "keep": "lxx/swete/Josh/1/12/direct/15",
+      "kept": "of",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "lxx/swete/Josh/1/12/src/11/1"
+          ],
+          "target_ids": [
+            "lxx/swete/Josh/1/12/direct/16",
+            "lxx/swete/Josh/1/12/direct/17"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Preserve the first connector and the proper name."
+    }
+  ],
+  "mt/wlc/Josh/10/10": [
+    {
+      "remove": "mt/wlc/Josh/10/10/direct/25",
+      "old": "of",
+      "keep": "mt/wlc/Josh/10/10/direct/24",
+      "kept": "of",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": "Supplied for English syntax",
+          "relation": "supplied",
+          "source_ids": [],
+          "target_ids": [
+            "mt/wlc/Josh/10/10/direct/25",
+            "mt/wlc/Josh/10/10/direct/26"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Remove the redundant supplied English connector."
+    }
+  ],
+  "mt/wlc/Josh/18/13": [
+    {
+      "remove": "mt/wlc/Josh/18/13/direct/15",
+      "old": "of",
+      "keep": "mt/wlc/Josh/18/13/direct/14",
+      "kept": "of",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "mt/wlc/Josh/18/13/src/06bR3/2"
+          ],
+          "target_ids": [
+            "mt/wlc/Josh/18/13/direct/15"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Retain the construct connector and the location, without a second connector for the suffix."
+    }
+  ],
+  "mt/wlc/2Sam/19/32": [
+    {
+      "remove": "mt/wlc/2Sam/19/32/direct/18",
+      "old": "to",
+      "keep": "mt/wlc/2Sam/19/32/direct/17",
+      "kept": "to",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "mt/wlc/2Sam/19/32/src/10oKC/2"
+          ],
+          "target_ids": [
+            "mt/wlc/2Sam/19/32/direct/18",
+            "mt/wlc/2Sam/19/32/direct/19"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Retain the source preposition’s infinitival marker and the linked verb."
+    }
+  ],
+  "mt/wlc/1Kgs/7/7": [
+    {
+      "remove": "mt/wlc/1Kgs/7/7/direct/14",
+      "old": "the",
+      "keep": "mt/wlc/1Kgs/7/7/direct/15",
+      "kept": "The",
+      "revised_keep": "the",
+      "edges": [
+        {
+          "reason": "Supplied for English syntax",
+          "relation": "supplied",
+          "source_ids": [],
+          "target_ids": [
+            "mt/wlc/1Kgs/7/7/direct/14"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Change the source-linked The to lowercase while removing the duplicate supplied article instead."
+    }
+  ],
+  "mt/wlc/1Kgs/9/9": [
+    {
+      "remove": "mt/wlc/1Kgs/9/9/direct/30",
+      "old": "of",
+      "keep": "mt/wlc/1Kgs/9/9/direct/29",
+      "kept": "of",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "mt/wlc/1Kgs/9/9/src/11Exx/2"
+          ],
+          "target_ids": [
+            "mt/wlc/1Kgs/9/9/direct/30"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Retain the English preposition on the source preposition, and the separate gods noun."
+    }
+  ],
+  "lxx/swete/1Kgs/20/26": [
+    {
+      "remove": "lxx/swete/1Kgs/20/26/direct/29",
+      "old": "of",
+      "keep": "lxx/swete/1Kgs/20/26/direct/28",
+      "kept": "of",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "lxx/swete/1Kgs/20/26/src/20/1"
+          ],
+          "target_ids": [
+            "lxx/swete/1Kgs/20/26/direct/29",
+            "lxx/swete/1Kgs/20/26/direct/30"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Preserve one connector and the proper name."
+    }
+  ],
+  "lxx/swete/2Kgs/3/11": [
+    {
+      "remove": "lxx/swete/2Kgs/3/11/direct/33",
+      "old": "of",
+      "keep": "lxx/swete/2Kgs/3/11/direct/32",
+      "kept": "of",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "lxx/swete/2Kgs/3/11/src/22/1"
+          ],
+          "target_ids": [
+            "lxx/swete/2Kgs/3/11/direct/33",
+            "lxx/swete/2Kgs/3/11/direct/34"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Preserve one connector and the proper name."
+    }
+  ],
+  "lxx/swete/2Kgs/3/14": [
+    {
+      "remove": "lxx/swete/2Kgs/3/14/direct/24",
+      "old": "of",
+      "keep": "lxx/swete/2Kgs/3/14/direct/23",
+      "kept": "of",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "lxx/swete/2Kgs/3/14/src/14/1"
+          ],
+          "target_ids": [
+            "lxx/swete/2Kgs/3/14/direct/24",
+            "lxx/swete/2Kgs/3/14/direct/25"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Preserve one connector and the proper name."
+    }
+  ],
+  "mt/wlc/2Kgs/4/24": [
+    {
+      "remove": "mt/wlc/2Kgs/4/24/direct/26",
+      "old": "to",
+      "keep": "mt/wlc/2Kgs/4/24/direct/25",
+      "kept": "to",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "mt/wlc/2Kgs/4/24/src/12iaj/2"
+          ],
+          "target_ids": [
+            "mt/wlc/2Kgs/4/24/direct/26",
+            "mt/wlc/2Kgs/4/24/direct/27"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Retain “to” once and the verb mount separately."
+    }
+  ],
+  "lxx/swete/2Kgs/12/18": [
+    {
+      "remove": "lxx/swete/2Kgs/12/18/direct/22",
+      "old": "the",
+      "keep": "lxx/swete/2Kgs/12/18/direct/23",
+      "kept": "his",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "grammatical",
+          "source_ids": [
+            "lxx/swete/2Kgs/12/18/src/15/1"
+          ],
+          "target_ids": [
+            "lxx/swete/2Kgs/12/18/direct/22"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "The English possessive takes the determiner position."
+    }
+  ],
+  "mt/wlc/1Chr/11/23": [
+    {
+      "remove": "mt/wlc/1Chr/11/23/direct/11",
+      "old": "of",
+      "keep": "mt/wlc/1Chr/11/23/direct/10",
+      "kept": "of",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "mt/wlc/1Chr/11/23/src/13Lmq/1"
+          ],
+          "target_ids": [
+            "mt/wlc/1Chr/11/23/direct/11",
+            "mt/wlc/1Chr/11/23/direct/12"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "One connector keeps the stature phrase clear."
+    }
+  ],
+  "mt/wlc/2Chr/5/11": [
+    {
+      "remove": "mt/wlc/2Chr/5/11/direct/28",
+      "old": "to",
+      "keep": "mt/wlc/2Chr/5/11/direct/27",
+      "kept": "to",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "mt/wlc/2Chr/5/11/src/14J4B/2"
+          ],
+          "target_ids": [
+            "mt/wlc/2Chr/5/11/direct/28",
+            "mt/wlc/2Chr/5/11/direct/29",
+            "mt/wlc/2Chr/5/11/direct/30"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Retain the source preposition’s infinitival marker and the verb keep."
+    }
+  ],
+  "lxx/swete/2Chr/18/9": [
+    {
+      "remove": "lxx/swete/2Chr/18/9/direct/38",
+      "old": "of",
+      "keep": "lxx/swete/2Chr/18/9/direct/37",
+      "kept": "of",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "lxx/swete/2Chr/18/9/src/22/1"
+          ],
+          "target_ids": [
+            "lxx/swete/2Chr/18/9/direct/38",
+            "lxx/swete/2Chr/18/9/direct/39"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Preserve one connector and the proper name."
+    }
+  ],
+  "mt/wlc/2Chr/20/26": [
+    {
+      "remove": "mt/wlc/2Chr/20/26/direct/26",
+      "old": "of",
+      "keep": "mt/wlc/2Chr/20/26/direct/25",
+      "kept": "of",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "mt/wlc/2Chr/20/26/src/14uDV/2"
+          ],
+          "target_ids": [
+            "mt/wlc/2Chr/20/26/direct/26",
+            "mt/wlc/2Chr/20/26/direct/27"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Preserve one connector and the demonstrative that."
+    }
+  ],
+  "lxx/swete/2Chr/30/6": [
+    {
+      "remove": "lxx/swete/2Chr/30/6/direct/65",
+      "old": "of",
+      "keep": "lxx/swete/2Chr/30/6/direct/64",
+      "kept": "of",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "lxx/swete/2Chr/30/6/src/45/1"
+          ],
+          "target_ids": [
+            "lxx/swete/2Chr/30/6/direct/65",
+            "lxx/swete/2Chr/30/6/direct/66"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Preserve one connector and the proper name."
+    }
+  ],
+  "lxx/swete/Job/31/35": [
+    {
+      "remove": "lxx/swete/Job/31/35/direct/22",
+      "old": "the",
+      "keep": "lxx/swete/Job/31/35/direct/23",
+      "kept": "an",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": "Supplied for English syntax",
+          "relation": "supplied",
+          "source_ids": [],
+          "target_ids": [
+            "lxx/swete/Job/31/35/direct/22"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Remove the redundant supplied definite article."
+    }
+  ],
+  "lxx/swete/Job/36/16": [
+    {
+      "remove": "lxx/swete/Job/36/16/direct/10",
+      "old": "the",
+      "keep": "lxx/swete/Job/36/16/direct/11",
+      "kept": "a",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": "Supplied for English syntax",
+          "relation": "supplied",
+          "source_ids": [],
+          "target_ids": [
+            "lxx/swete/Job/36/16/direct/10"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Remove the redundant supplied definite article."
+    }
+  ],
+  "lxx/swete/Ps/34/10": [
+    {
+      "remove": "lxx/swete/Ps/34/10/direct/30",
+      "old": "the",
+      "keep": "lxx/swete/Ps/34/10/direct/31",
+      "kept": "a",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": "Supplied for English syntax",
+          "relation": "supplied",
+          "source_ids": [],
+          "target_ids": [
+            "lxx/swete/Ps/34/10/direct/30"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Remove the redundant supplied definite article without affecting the poor person expression."
+    }
+  ],
+  "lxx/swete/Prov/20/10": [
+    {
+      "remove": "lxx/swete/Prov/20/10/direct/19",
+      "old": "the",
+      "keep": "lxx/swete/Prov/20/10/direct/20",
+      "kept": "his",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "lxx/swete/Prov/20/10/src/10/1"
+          ],
+          "target_ids": [
+            "lxx/swete/Prov/20/10/direct/18",
+            "lxx/swete/Prov/20/10/direct/19"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "The possessive provides the determiner in English."
+    }
+  ],
+  "lxx/swete/Isa/10/14": [
+    {
+      "remove": "lxx/swete/Isa/10/14/direct/16",
+      "old": "the",
+      "keep": "lxx/swete/Isa/10/14/direct/17",
+      "kept": "my",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "lxx/swete/Isa/10/14/src/10/1"
+          ],
+          "target_ids": [
+            "lxx/swete/Isa/10/14/direct/15",
+            "lxx/swete/Isa/10/14/direct/16"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "The existing possessive provides the determiner in English."
+    }
+  ],
+  "mt/wlc/Isa/21/4": [
+    {
+      "remove": "mt/wlc/Isa/21/4/direct/14",
+      "old": "of",
+      "keep": "mt/wlc/Isa/21/4/direct/13",
+      "kept": "of",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "mt/wlc/Isa/21/4/src/23QAE/1"
+          ],
+          "target_ids": [
+            "mt/wlc/Isa/21/4/direct/14"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Preserve one connector and the expression of desire."
+    }
+  ],
+  "mt/wlc/Isa/29/6": [
+    {
+      "remove": "mt/wlc/Isa/29/6/direct/27",
+      "old": "of",
+      "keep": "mt/wlc/Isa/29/6/direct/26",
+      "kept": "of",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "mt/wlc/Isa/29/6/src/23sYs/1"
+          ],
+          "target_ids": [
+            "mt/wlc/Isa/29/6/direct/27"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Preserve one connector and the noun fire."
+    }
+  ],
+  "lxx/swete/Isa/44/5": [
+    {
+      "remove": "lxx/swete/Isa/44/5/direct/20",
+      "old": "of",
+      "keep": "lxx/swete/Isa/44/5/direct/19",
+      "kept": "of",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "lxx/swete/Isa/44/5/src/12/1"
+          ],
+          "target_ids": [
+            "lxx/swete/Isa/44/5/direct/20",
+            "lxx/swete/Isa/44/5/direct/21"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Preserve one connector and the proper name."
+    }
+  ],
+  "lxx/swete/Jer/33/19": [
+    {
+      "remove": "lxx/swete/Jer/33/19/direct/22",
+      "old": "the",
+      "keep": "lxx/swete/Jer/33/19/direct/21",
+      "kept": "the",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "lxx/swete/Jer/33/19/src/18/1"
+          ],
+          "target_ids": [
+            "lxx/swete/Jer/33/19/direct/22",
+            "lxx/swete/Jer/33/19/direct/23"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Retain the article on the explicit Greek article and the noun face."
+    }
+  ],
+  "lxx/swete/Ezek/36/5": [
+    {
+      "remove": "lxx/swete/Ezek/36/5/direct/43",
+      "old": "to",
+      "keep": "lxx/swete/Ezek/36/5/direct/42",
+      "kept": "to",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "lxx/swete/Ezek/36/5/src/36/1"
+          ],
+          "target_ids": [
+            "lxx/swete/Ezek/36/5/direct/43",
+            "lxx/swete/Ezek/36/5/direct/44"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Retain a single infinitival connector and the verb phrase “lay it waste.”"
+    }
+  ],
+  "mt/wlc/Ezek/41/21": [
+    {
+      "remove": "mt/wlc/Ezek/41/21/direct/20",
+      "old": "the",
+      "keep": "mt/wlc/Ezek/41/21/direct/21",
+      "kept": "the",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "lexical",
+          "source_ids": [
+            "mt/wlc/Ezek/41/21/src/26HKu/1"
+          ],
+          "target_ids": [
+            "mt/wlc/Ezek/41/21/direct/19",
+            "mt/wlc/Ezek/41/21/direct/20"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "Retain the article adjacent to following and the preceding “like” connective."
+    }
+  ],
+  "mt/wlc/Ezek/42/16": [
+    {
+      "remove": "mt/wlc/Ezek/42/16/direct/9",
+      "old": "the",
+      "keep": "mt/wlc/Ezek/42/16/direct/10",
+      "kept": "the",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "grammatical",
+          "source_ids": [
+            "mt/wlc/Ezek/42/16/src/26gFR/2"
+          ],
+          "target_ids": [
+            "mt/wlc/Ezek/42/16/direct/9"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "For both independently matched reed phrases, retain the explicit Hebrew article link."
+    },
+    {
+      "remove": "mt/wlc/Ezek/42/16/direct/18",
+      "old": "the",
+      "keep": "mt/wlc/Ezek/42/16/direct/19",
+      "kept": "the",
+      "revised_keep": null,
+      "edges": [
+        {
+          "reason": null,
+          "relation": "grammatical",
+          "source_ids": [
+            "mt/wlc/Ezek/42/16/src/26MkT/2"
+          ],
+          "target_ids": [
+            "mt/wlc/Ezek/42/16/direct/18"
+          ],
+          "target_layer": "direct"
+        }
+      ],
+      "reason": "For both independently matched reed phrases, retain the explicit Hebrew article link."
+    }
+  ]
+}
