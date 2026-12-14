@@ -384,6 +384,7 @@ function installConnections(){
  const verseNumbers=choice('Verse numbers',[['yes','Include'],['no','Omit']]);
  const relatedText=choice('Connection text',[['refs','References only'],['text','Include direct English']]);
  const notesOption=choice('Translation notes',[['no','Omit'],['yes','Include (NT)']]);
+ const anchorEdition=nt?null:choice('OT selection numbering',[['mt','Hebrew MT'],['lxx','Greek LXX']]);
  const orientation=choice('Orientation',[['auto','Automatic'],['portrait','Portrait'],['landscape','Landscape']]);
  const paper=choice('Paper',[['letter','Letter'],['A4','A4'],['legal','Legal']]);
  const font=choice('Text size',[['16','Normal'],['14','Small'],['19','Large']]);
@@ -444,6 +445,39 @@ function installConnections(){
  const first=parsed?+c:0,last=parsed?(end?(v&&!ev?first:+end):first):Infinity,from=v?+v:0,to=end?(v&&!ev?+end:ev?+ev:Infinity):v?+v:Infinity;
  if(last<first||(last===first&&to<from))throw Error('Invalid passage range');
  const wrapper=el('div');d.body.append(wrapper);
+ const paired=selected.length===2&&preset.value==='parallel';
+ if(paired){
+ const anchor=anchorEdition.value,byId=new Map(idx.navigation.map(n=>[n.id,n]));
+ const loadPart=async part=>{const path='ot/corpus/'+part.file;return comparisonResource(path,async()=>{const response=await fetch(path);if(!response.ok||!response.body)throw Error('Corpus part unavailable');const data=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json();if(!Array.isArray(data)||data.length!==part.count)throw Error('Incomplete corpus part');return data})};
+ const correspondence=(await Promise.all(idx.parts.correspondence.map(loadPart))).flat();
+ wrapper.append(el('p','Parallel correspondence follows the existing corpus mapping; selection uses '+anchor.toUpperCase()+' native numbering. Partial mappings and unmatched passages are identified.'));
+ let count=0;
+ for(const [name,code] of books){
+ const nav=idx.navigation.filter(x=>{const id=x.id.split('/');if(id[0]!==anchor||id[2]!==code)return false;const ch=Number(id[3]),vv=Number.parseInt(id[4],10);return ch>=first&&ch<=last&&(ch!==first||vv>=from)&&(ch!==last||vv<=to)});
+ if(!nav.length){if(!wholeOT)throw Error('No native verses for '+target);continue}
+ const wanted=new Set(nav.map(n=>n.id)),covered=new Set(),groups=[];
+ for(const mapping of correspondence){if(!Array.isArray(mapping.mt)||!Array.isArray(mapping.lxx))throw Error('Invalid correspondence record');if(!mapping[anchor].some(id=>wanted.has(id)))continue;for(const id of mapping[anchor])if(wanted.has(id))covered.add(id);groups.push(mapping)}
+ for(const n of nav)if(!covered.has(n.id))groups.push({mt:anchor==='mt'?[n.id]:[],lxx:anchor==='lxx'?[n.id]:[],relation:'unmapped'});
+ const order=new Map(nav.map((n,i)=>[n.id,i]));
+ groups.sort((a,b)=>Math.min(...a[anchor].filter(id=>wanted.has(id)).map(id=>order.get(id)))-Math.min(...b[anchor].filter(id=>wanted.has(id)).map(id=>order.get(id))));
+ const ids=new Set(groups.flatMap(g=>[...g.mt,...g.lxx])),neededBooks=new Set([...ids].map(id=>id.split('/')[2])),found=new Map();
+ for(const part of idx.parts.verses.filter(p=>neededBooks.has(p.book))){for(const verse of await loadPart(part))if(ids.has(verse.id))found.set(verse.id,verse);if(found.size===ids.size)break}
+ if(found.size!==ids.size)throw Error('Incomplete mapped Scripture data for '+name);
+ wrapper.append(el('h2',name));
+ for(const g of groups){
+ const row=el('section'),grid=el('div');grid.className='editions';row.append(grid);
+ for(const ed of ['mt','lxx']){
+ const col=el('div');col.append(el('h3',ed==='mt'?'Hebrew / Aramaic MT':'Greek LXX'));
+ if(!g[ed].length)col.append(el('p','No mapped counterpart'));
+ for(const id of g[ed]){const verse=found.get(id),n=byId.get(id);col.append(el('h4',n?.native_reference||verse.native_reference||id));const values=[verse.source_text,verse.layers.transliteration.text,verse.layers.literal.text,verse.layers.direct.text];values.forEach((value,i)=>{if(!layers[i])return;if(typeof value!=='string')throw Error('Missing layer: '+id);const p=el('p'),span=el('span',value);p.append(el('small',['Original language','Transliteration','AIDBT Literal English','AIDBT Direct English'][i]),span);if(ed==='mt'&&i===0){span.dir='rtl';p.className='original-mt'}col.append(p)})}
+ grid.append(col)}
+ const expanded=g[anchor].some(id=>!wanted.has(id));
+ if(g.relation||expanded)row.append(el('small',(g.relation?'Correspondence: '+g.relation:'')+(expanded?' · includes additional verses in the mapped group':'')+(g.provenance?' · '+g.provenance:'')));
+ wrapper.append(row);count++;
+ }
+ }
+ if(!count)throw Error('No mapped passages available');
+ }else{
  if(selected.length>1)wrapper.append(el('p','MT and LXX are printed as independent native selections, not as verse-aligned correspondences.'));
  let total=0;
  for(const [ed,,label] of selected){
@@ -470,6 +504,7 @@ function installConnections(){
  }
  }
  if(!total)throw Error('No available OT records for this selection.');
+ }
 
  }
  if(include){const section=el('div');section.append(el('h2','Scripture connections'),el('p','Existing indexed connections; editorial categories remain under review.'));
