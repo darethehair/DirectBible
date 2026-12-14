@@ -1,0 +1,32 @@
+# DirectBible integration readiness: pinned evidence and open decisions
+
+**Recommendation:** The pinned reader assets and overview data are structurally ready for private application integration and testing. Do not represent the draft translation as newly certified, the known wording or link findings as fixed, or the candidate bundle as cleared for public PDF/EPUB distribution. The application and publishing owner can use this packet without changing the original source or translation. This audit did not alter either legacy repository, deploy an app, or publish a file edition.
+
+## Exact handoff
+
+| Component | Pinned revision | Verified coverage |
+| --- | --- | --- |
+| NT reader and data | DGTBible v0.157, `6c388d2280b9b4bb6b65ea8704588d548cedbdea` | 27 books, 260 chapters, 7,939 native verses |
+| MT Hebrew and Aramaic reader data | DGTBible-OT v0.1002, `edc45dcd9c9eaa1b73f3e35df63eae6a16837652` | 39 book IDs, 929 chapters, 23,213 native records |
+| Swete / Old Greek Daniel reader data | Same pinned DGTBible-OT revision | 39 book IDs, 927 native chapter groups, 22,958 native records, 151 nonnumeric verse labels and 49 paragraph-suffixed IDs |
+| DirectBible introductions and chapter summaries | v0.2.106, `567663356d4c41121fc48ca42103981957b0827b` | Exact `integration/index.html` SHA-256 `98b611b2c937c65d4f8a90f8ef4903595093a5d12e69517c45884b37c55a5a04`: all 66 introductions, 1,189 native NT/MT chapter summaries, and 506 selected Swete range endpoints |
+
+Final handoff rehashed all **1,265 NT files** and **1,156 OT files**. Every file matches the official [reader integration build provenance from run 49185732854](https://github.com/darethehair/DirectBible/actions/runs/49185732854); repeat comparison took 1.60 seconds. DirectBible [verification run 49189092131](https://github.com/darethehair/DirectBible/actions/runs/49189092131) and [existing reader integration run 49189092122](https://github.com/darethehair/DirectBible/actions/runs/49189092122) both succeeded on the summary commit. The combined desktop/mobile browser regression likewise passed on the exact release assets. Final overview coverage JSON SHA-256 `706513bca65f6ef2c445168ab644ae33e04de542657e4dc7e842a72ae5d13cc6`.
+
+## Evidence for integration
+
+- **Keep four layers per OT witness** (native original, transliteration, literal, direct) and preserve both sets of IDs. 939,089 OT source components have explicit layer accounting, and no structural violation was detected in the complete span, target membership, supplied word and omission checks. The browser reproduced both correct and known wrong-but-structurally-valid links. [Occurrence alignment](05-ot-occurrence-alignment.md)
+- **Do not join by displayed verse number.** 22,577 correspondence rows cover all 46,171 native records once. Of the one-to-one matches, 4,639 use different native numbers. Preserve span associations, partial matches, lettered or paragraph divisions, and unmatched records, including 13 non-lexical Swete records. App/book labels and note exports should keep the original witness and qualified native reference. [Versification](07-mt-swete-versification.md) · [Review queue](correspondence-review-queue.json)
+- **English naming data is not a normalized canon.** The full title screen collected 24,927 source candidates on both English layers. It documented three current MT tetragrammaton conventions; variant naming does not automatically license replacement. Contextual title, personal name and common noun judgments are separate. [Title triage](03-title-triage.md) · [OT wording and consistency](04-ot-consistency.md)
+- **Keep metadata confidence distinct from coverage.** Readiness does not confer an independently verified parse on project-authored Swete morphology, synthetic NT positions, or known mislabels. Dictionary glosses are separate licensed resources, not morphology or exact occurrence proof. [Metadata](06-lexical-metadata.md)
+- **Keep translation notes separate from overviews and from each other across witnesses.** Pinned notes inventory: MT 6,666, Swete 11,402, NT 173. Four additional or revised notes are vetted draft evidence only. [Notes review](08-translation-notes.md)
+- **Carry attribution into any future package, including selected English-only exports where applicable.** The [edition source manifest](edition-source-manifest.json) lists primary sources separately from supplementary resources, 78 exact OT input pins, 268 auxiliary NT snapshots, source licenses as documented, attribution, and packaged reader identities. Preserve the SBLGNT and STEPBible credits; keep the OSHB text/annotation distinction and Swete digitization terms. General software licensing does not clear third-party Scripture data, notes, optional manuscript imagery, models or voices. Application/publication owners should check the precise rights for the components and use in their intended package.
+
+## Outstanding, without breaking the baseline
+
+1. **Confirmed wording:** MT Joshua 24:31 (second Joshua); MT Nehemiah 7:69 (literal quantity and note, not direct); Swete Nehemiah 20:33 (direct *house of our God*, not *service*). Maintain the affected source occurrence and review both layers before any authorized revision.
+2. **Confirmed link and metadata issues:** partial direct *God/gods* links at Swete Exodus 23:13, 2 Chronicles 28:25 and Job 6:10; a similar *covenant* lead at Malachi 2:14; confirmed false Greek lemma families and unverified NT position metadata including two title tokens still Greek in literal English. Report as findings, not corrections already applied.
+3. **Open decisions and long tail:** editorial naming policy across legacy phases; direct-prose cleanup candidates; remaining uncertain correspondence and source fragments; verification of some shared or wide associations; semantic review of the remainder of the occurrence, grammar, and note inventories. The structural audit was exhaustive, while linguistic and browser reviews here were targeted. Existing baseline verification remains intact, not superseded.
+4. **Approved protected edits:** none in this assignment. Keep a separate approved change register and rerun the respective legacy verification gates if revisions are later authorized. Cross-project publishing and deployment remain with the application/publishing workstream.
+
+No account usage meter was available; only measurable run times and input/output counts are reported. None of the findings above requires an immediate decision to continue collecting evidence.
