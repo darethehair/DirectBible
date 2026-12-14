@@ -28,7 +28,7 @@ NT_CHAPTERS=(('1corinthians',2,1),('hebrews',2,9),('romans',3,26),('2timothy',2,
 NT_LITERAL={
  'romans':[(0,'ἐν','in','G1722','PREP'),(1,'τῇ','the','G3588','T-DSF'),
            (2,'ἀνοχῇ','forbearance','G0463','N-DSF'),(3,'τοῦ','of','G3588','T-GSM'),(4,'θεοῦ,','God,','G2316','N-GSM-T')],
- '2timothy':[(5,'κυρίου,','Lord,','G2962','N-GSM')],
+ '2timothy':[(5,'κυρίου,','Lord,','G2962G','N-GSM-T')],
 }
 
 def nt_verse(v, slug):
@@ -92,11 +92,12 @@ def exact_edge(v, layer, ss, targets, relation='lexical'):
     require(len(found)==1,(v['id'],goal))
     return found[0]
 
-def move(v, ss, src_targets, old, old_targets, n, former='lexical'):
-    a=exact_edge(v,'direct',ss,src_targets)
+def move(v, ss, src_targets, old, old_targets, n, former='lexical',*,dest_relation='lexical',new_lexical=False):
+    a=exact_edge(v,'direct',ss,src_targets,dest_relation)
     b=exact_edge(v,'direct',old,old_targets,former)
     tok=tid(v,'direct',n)
-    a['target_ids'].append(tok)
+    if new_lexical:v['edges'].append(edge(v,'direct',ss,[n]))
+    else:a['target_ids'].append(tok)
     b['target_ids'].remove(tok)
     if not b['target_ids']:
         v['edges'].remove(b)
@@ -153,17 +154,59 @@ def validate_ot(v):
             require(t['kind']!='word' or ins,(v['id'],t,'unlinked'))
             require('supplied' not in ins or all(x=='supplied' for x in ins),(v['id'],t,'both supplied and linked'))
 
+MORE_LINKS={
+ 'lxx/swete/Deut/1/2':(['2/1'],[3],[],[5],5,'supplied'),
+ 'lxx/swete/1Sam/2/33':(['21/1'],[29],[],[31],31,'supplied'),
+ 'lxx/swete/Job/4/2':(['9/1'],[19],[],[21],21,'supplied'),
+ 'lxx/swete/Job/7/11':(['15/1'],[24],[],[26],26,'supplied'),
+ 'lxx/swete/Job/9/30':(['7/1'],[12],[],[14],14,'supplied'),
+ 'lxx/swete/Lev/25/16':(['22/1'],[39],['23/1'],[40,41],41),
+ 'lxx/swete/Lev/27/28':(['22/1'],[30],['23/1'],[31,32],32),
+ 'lxx/swete/Hos/10/13':(['21/1'],[27],['22/1'],[28,29],29),
+ 'lxx/swete/Deut/24/2':(['4/1'],[7],['5/1'],[8,9],9),
+ 'lxx/swete/Job/4/4':(['5/1'],[12],['7/1'],[13,14],14),
+ 'lxx/swete/Eccl/7/16':(['6/1'],[7],['7/1'],[8,9],9),
+ 'lxx/swete/Isa/5/18':(['11/1'],[20],['13/1'],[21,22,23],23),
+ 'lxx/swete/Judg/12/5':(['25/1'],[37],['23/1'],[36],36),
+ 'lxx/swete/Esth/6/10':(['25/1'],[32],['26/1'],[33,34,35],33),
+}
+NOUN_EDGE_ADDITIONS={
+ 'lxx/swete/2Sam/15/16':('11/1',['12/1'],[11,12,13],13),
+ 'lxx/swete/2Sam/15/18':('71/1',['72/1'],[89,90],90),
+ 'lxx/swete/2Chr/31/16':('22/1',['23/1'],[36,37],37),
+ 'lxx/swete/Hab/3/6':('2/1',['3/1'],[4,5],5),
+}
 CASES={
  'mt/wlc/Josh/24/31','mt/wlc/Neh/7/69','lxx/swete/Neh/20/33','lxx/swete/Exod/23/13',
  'lxx/swete/2Chr/28/25','lxx/swete/Job/6/10','lxx/swete/Mal/2/14','lxx/swete/Isa/40/10','mt/wlc/1Sam/20/25',
  'mt/wlc/Isa/47/1','mt/wlc/Isa/47/5',
  'mt/wlc/Ezek/11/20','lxx/swete/Ezek/11/20','mt/wlc/Dan/4/14','mt/wlc/Dan/4/31',
  'mt/wlc/2Chr/32/26','lxx/swete/1Chr/12/40',
+ *MORE_LINKS,*NOUN_EDGE_ADDITIONS,
+ 'lxx/swete/Exod/36/38','lxx/swete/Num/13/21','lxx/swete/2Kgs/2/11',
 }
 
 def confirmed(v):
     ref=v['id']
-    if ref=='mt/wlc/Josh/24/31':
+    if ref in MORE_LINKS:
+        move(v,*MORE_LINKS[ref])
+    elif ref in NOUN_EDGE_ADDITIONS:
+        source,old_src,old_targets,target=NOUN_EDGE_ADDITIONS[ref]
+        old=exact_edge(v,'direct',old_src,old_targets)
+        old['target_ids'].remove(tid(v,'direct',target))
+        v['edges'].append(edge(v,'direct',[source],[target]))
+    elif ref=='lxx/swete/Exod/36/38':
+        exact_edge(v,'direct',['6/1'],[15])
+        exact_edge(v,'direct',['10/1'],[13])['target_ids'].append(tid(v,'direct',15))
+    elif ref=='lxx/swete/Num/13/21':
+        move(v,['10/1'],[16],['9/1'],[15],15)
+        a=next(a for a in v['accounting'] if a['id']==ref+'/src/9/1' and a['layer']=='direct')
+        require(a['status']=='linked',a)
+        a.update(status='omitted',reason='The alternative-question particle is conveyed by the English question construction, not a separate word.')
+    elif ref=='lxx/swete/2Kgs/2/11':
+        exact_edge(v,'direct',['4/1'],[6])
+        exact_edge(v,'direct',['5/1'],[7])['target_ids'].insert(0,tid(v,'direct',6))
+    elif ref=='mt/wlc/Josh/24/31':
         orig=exact_edge(v,'direct',['06sh6/1','06Az8/1'],[21,22,23,24])
         v['edges'].remove(orig)
         v['edges'] += [edge(v,'direct',['06sh6/1'],[21]),edge(v,'direct',['06Az8/1'],[22],'grammatical')]
@@ -270,6 +313,8 @@ def apply(base,out,pins):
     metadata=read(Path(__file__).with_name('swete-metadata-corrections.json'))
     prose=read(Path(__file__).with_name('prose-duplicate-corrections.json'))
     corrected_prose=set()
+    extra_prose=read(Path(__file__).with_name('reviewed-prose-corrections.json'))
+    kept_prose=set()
     stripped_metadata=lambda t: [{**{k:v for k,v in w.items() if k not in ('morphology','components')},
         'components':[{k:v for k,v in c.items() if k not in ('morphology','lemma_id')} for c in w['components']]} for w in t]
 
@@ -318,6 +363,35 @@ def apply(base,out,pins):
                     corrected_prose.add(drop)
                 rewrite(v,'direct',fixes)
                 did_change=True
+            if ref in extra_prose:
+                if ref=='mt/wlc/Ezek/42/16':
+                    # The draft linked both source reed occurrences only to the
+                    # redundant articles, while each English reed was on measure.
+                    # Preserve the explicit article edges, and restore each reed.
+                    move(v,['26gFR/2'],[9],['26xsA/2'],[11,12],12,'lexical',dest_relation='grammatical',new_lexical=True)
+                    move(v,['26MkT/2'],[18],['26sir/2'],[20,21],21,'lexical',dest_relation='grammatical',new_lexical=True)
+                layer=v['layers']['direct']; tokens={t['id']:t for t in layer['tokens']}
+                edits={}; dropped_sources={}
+                for row in extra_prose[ref]:
+                    drop,keep=row['remove'],row['keep']
+                    require(tokens[drop]['surface']==row['old'] and tokens[keep]['surface']==row['kept'],row)
+                    actual=[e for e in v['edges'] if e['target_layer']=='direct' and drop in e['target_ids']]
+                    require(actual==row['edges'],(ref,row,'edge expectations'))
+                    for e in actual:
+                        e['target_ids'].remove(drop)
+                        for sid in e['source_ids']:
+                            dropped_sources[sid]=row['reason']
+                        if not e['target_ids']:v['edges'].remove(e)
+                    edits[drop]=(row['old'],None)
+                    if row['revised_keep'] is not None:edits[keep]=(row['kept'],row['revised_keep'])
+                    kept_prose.add(drop)
+                for sid,reason in dropped_sources.items():
+                    if any(e['target_layer']=='direct' and sid in e['source_ids'] for e in v['edges']):continue
+                    a=next(a for a in v['accounting'] if a['id']==sid and a['layer']=='direct')
+                    require(a['status']=='linked',a)
+                    a.update(status='omitted',reason=reason)
+                rewrite(v,'direct',edits)
+                did_change=True
             title=apply_names(v,rewrite,require,tally)
             if not (did_change or title): continue
             require(ref not in changed,ref)
@@ -338,6 +412,8 @@ def apply(base,out,pins):
     manifest['swete_metadata_corrections']=sorted(corrected_meta)
     require(corrected_prose=={r['remove'] for rows in prose.values() for r in rows},'incomplete duplicate-word corrections')
     manifest['removed_redundant_supplied_tokens']=sorted(corrected_prose)
+    require(kept_prose=={r['remove'] for rows in extra_prose.values() for r in rows},'incomplete reviewed prose edits')
+    manifest['corrected_prose_tokens']=sorted(kept_prose)
     require(idx['navigation']==oldidx['navigation'] and idx['parts']['correspondence']==oldidx['parts']['correspondence'],'native navigation changed')
     files[ck]=dump(idx)
     manifest['ot_index']={'input':sha(idxraw),'output':sha(files[ck])}
