@@ -401,9 +401,15 @@ function installConnections(){
  const font=choice('Text size',[['16','Normal'],['14','Small'],['19','Large']]);
  const ink=choice('Colour',[['color','Colour'],['mono','Monochrome']]);
  const spacing=choice('Spacing',[['comfortable','Comfortable'],['compact','Compact']]);
- preset.onchange=()=>{checks.forEach((c,i)=>c.checked=preset.value==='study'||i===3||(preset.value==='parallel'&&i===0));connections.checked=preset.value==='study';notesOption.value=preset.value==='study'?'yes':'no';columns.value='1';if(preset.value==='reading')ink.value='mono'};
- report.append(settings);
- const run=make('button','Preview / print'),close=make('button','Close'),status=make('p','');report.append(run,close,status);doc.body.append(report);report.addEventListener('close',()=>report.remove(),{once:true});close.onclick=()=>report.close();report.showModal();
+ preset.onchange=()=>{checks.forEach((c,i)=>c.checked=preset.value==='study'||i===3||(preset.value==='parallel'&&i===0));connections.checked=preset.value==='study';notesOption.value=preset.value==='study'?'yes':'no';columns.value=preset.value==='reading'?'2':'1';ink.value=preset.value==='reading'?'mono':'color'};
+ const presetLabel=preset.parentElement;report.insertBefore(presetLabel,options);
+ report.style.cssText+=';background:var(--paper,var(--card,#fff));color:var(--ink,inherit);border:1px solid var(--line,#888);border-radius:12px;box-sizing:border-box';
+ const formStyle=make('style','#db-publish-dialog label{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}#db-publish-dialog select,#db-publish-dialog input:not([type=checkbox]){max-width:100%;min-width:0;box-sizing:border-box}#db-publish-dialog input[aria-label="Verse reference"]{width:100%;margin:.5rem 0}#db-publish-dialog details{margin:.6rem 0;border-top:1px solid var(--line,#aaa);padding:.65rem 0}#db-publish-dialog summary{cursor:pointer;font-weight:600}#db-publish-dialog .publish-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:.65rem;padding:.7rem 0}#db-publish-dialog .publish-options label{justify-content:space-between}#db-publish-dialog .publish-options select{font-size:.9em}#db-publish-dialog .publish-actions{display:flex;gap:.6rem;position:sticky;bottom:0;background:var(--paper,var(--card,#fff));padding:.65rem 0}');report.id='db-publish-dialog';report.append(formStyle);
+ function group(title,controls,open=false){const details=make('details'),grid=make('div');details.open=open;details.append(make('summary',title));grid.className='publish-options';for(const control of controls.filter(Boolean))grid.append(control.parentElement);details.append(grid);report.append(details)}
+ group('Publication layout',[bibleEdition,anchorEdition,contentsOption,columns,disclaimer,verseNumbers],true);
+ group('Study material and notes',[notesOption,bookSummary,chapterSummary,statistics,relatedText,timelineOption,mapOption,manuscriptOption,otManuscriptOption]);
+ group('Paper and typography',[orientation,paper,font,ink,spacing,runningHeaders,pageNumbers]);
+ const run=make('button','Preview / print'),close=make('button','Close'),status=make('p','');const actions=make('div');actions.className='publish-actions';actions.append(run,close);report.append(actions,status);doc.body.append(report);report.addEventListener('close',()=>report.remove(),{once:true});close.onclick=()=>report.close();report.showModal();
  run.onclick=async()=>{
  const target=input.value.trim(),combined=/^(?:bible|whole bible|entire bible)$/i.test(target);
  const selected=combined?[[bibleEdition.value,null,bibleEdition.value==='mt'?'Hebrew/Aramaic MT':'Greek LXX']]:editionChecks.filter(x=>x[1].checked),layers=checks.map(x=>x.checked),include=connections.checked;
