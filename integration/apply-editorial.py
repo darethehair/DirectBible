@@ -747,7 +747,17 @@ OT_RECIPROCAL_EDGES={'mt/wlc/Gen/37/19': [(4, 'to', '01Poq/1', '01ps4/1', '01s1Y
  'lxx/swete/Gen/42/21': [(4, 'to', '3/1', '4/1', '6/1', '7/1')],
  'mt/wlc/Exod/25/20': [(23, 'toward', '02ngQ/1', '026FS/1', '026U7/1', '026U7/2')],
  'mt/wlc/Exod/26/3': [(7, 'to', '02v2Y/1', '02w1p/1', '02MPM/1', '02MPM/2'),
-                      (17, 'to', '02ttx/1', '02izd/1', '02GNT/1', '02GNT/2')]}
+                      (17, 'to', '02ttx/1', '02izd/1', '02GNT/1', '02GNT/2')],
+ 'mt/wlc/Gen/31/49': [(25, 'from', '01Zyo/1', '01x1j/1', '01x1j/2', '01x1j/3')],
+ 'mt/wlc/Gen/42/28': [(33, 'to', '01d6M/1', '013bX/1', '0123Z/1', '0123Z/2')],
+ 'mt/wlc/Exod/26/5': [(33, 'with', '02g1S/1', '027SA/1', '022Q5/1', '022Q5/2')],
+ 'mt/wlc/Exod/26/6': [(14, 'to', '02h9C/1', '02GDr/1', '02vF8/1', '02vF8/2')],
+ 'mt/wlc/Exod/26/17': [(10, 'to', '029MF/1', '02WTP/1', '02Fx8/1', '02Fx8/2')],
+ 'mt/wlc/Lev/26/37': [(5, 'over', '03355/1', '03Qq1/1', '03Qq1/2', '03Qq1/3')],
+ 'mt/wlc/Num/14/4': [(4, 'to', '04Ubd/1', '04oqY/1', '04HYy/1', '04HYy/2')],
+ 'mt/wlc/2Kgs/7/3': [(18, 'to', '12u1F/1', '12agt/1', '12csz/1', '12csz/2')],
+ 'mt/wlc/2Kgs/7/6': [(31, 'to', '12zHR/1', '12tip/1', '12KkZ/1', '12KkZ/2')],
+ 'mt/wlc/2Kgs/7/9': [(4, 'to', '12VM7/1', '12MLL/1', '124Gd/1', '124Gd/2')]}
 CASES={
  *OT_RECIPROCAL_EDGES,
  *OT_COMPOUND_NUMBER_LINKS,
