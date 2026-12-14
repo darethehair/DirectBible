@@ -23,14 +23,24 @@ concurrency:
   cancel-in-progress: true
 jobs:
   stage:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    runs-on: [self-hosted, Linux, X64, directbible]
+    timeout-minutes: 60
     permissions:
       actions: read
       # Only used by explicitly requested private branch staging.
       contents: write
     steps:
+      - name: Check dedicated runner resources
+        shell: bash
+        run: |
+          test "$(whoami)" = githubrunner
+          test "$(id -u)" != 0
+          test "$(df --output=avail -k /data | tail -1)" -gt 10485760
+          python3 --version
+          node --version
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: ${{ github.event_name == 'workflow_dispatch' && inputs.stage_branch && github.ref == 'refs/heads/main' }}
       - name: Verify and stage permanent DirectBible reader inputs
         run: |
           python3 preservation/verify-inputs.py
@@ -80,9 +90,6 @@ jobs:
           name: divine-name-audit
           path: divine-name-audit.json
           retention-days: 30
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
       - name: Apply approved DirectBible editorial corrections
         run: |
           cp -al integrated pinned-original
@@ -108,12 +115,15 @@ jobs:
       - name: Test native readers
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
           python3 -m http.server 8000 --bind 127.0.0.1 --directory integrated > /tmp/native-http.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           node integration/readers.test.mjs || { tail -100 /tmp/native-http.log; exit 1; }
-          python3 -m pip install playwright==1.56.0
+          python3 -m venv "$RUNNER_TEMP/directbible-playwright-$GITHUB_RUN_ID"
+          source "$RUNNER_TEMP/directbible-playwright-$GITHUB_RUN_ID/bin/activate"
+          python -m pip install playwright==1.56.0
+          python -m playwright install chromium
           DIRECTBIBLE_URL=http://127.0.0.1:8000 python3 integration/editorial-browser.py
           if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.visual_audit }}" == "true" ]]; then
             node integration/visual-audit.mjs
@@ -128,15 +138,16 @@ jobs:
           python3 integration/release.py verify integrated --revision "$GITHUB_SHA"
           # Exercise the actual full payload through the offline installer.
           python3 - <<'PY'
-          import zipfile
+          import os,zipfile
           from pathlib import Path
-          with zipfile.ZipFile('/tmp/directbible-install-test.zip','w',compression=zipfile.ZIP_STORED) as z:
+          archive=Path(os.environ['RUNNER_TEMP'])/('directbible-install-test-'+os.environ['GITHUB_RUN_ID']+'.zip')
+          with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_STORED) as z:
               for p in Path('integrated').rglob('*'):
                   if p.is_file(): z.write(p,'release/'+p.relative_to('integrated').as_posix())
           PY
-          python3 integration/release.py install /tmp/directbible-install-test --archive /tmp/directbible-install-test.zip --revision "$GITHUB_SHA"
-          python3 integration/release.py verify /tmp/directbible-install-test --revision "$GITHUB_SHA"
-          rm -rf /tmp/directbible-install-test /tmp/directbible-install-test.zip
+          python3 integration/release.py install "$RUNNER_TEMP/directbible-install-test-$GITHUB_RUN_ID" --archive "$RUNNER_TEMP/directbible-install-test-$GITHUB_RUN_ID.zip" --revision "$GITHUB_SHA"
+          python3 integration/release.py verify "$RUNNER_TEMP/directbible-install-test-$GITHUB_RUN_ID" --revision "$GITHUB_SHA"
+          rm -rf -- "$RUNNER_TEMP/directbible-install-test-$GITHUB_RUN_ID" "$RUNNER_TEMP/directbible-install-test-$GITHUB_RUN_ID.zip"
       - name: Package verified interface-only update
         run: |
           mkdir -p interface-update
