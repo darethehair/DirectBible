@@ -368,6 +368,19 @@ try {
  await frame.locator("body").getByText(/For God loved the world in this way/i).first().waitFor({timeout:120000});
  assert.deepEqual(legacyRequests,[],"Core navigation attempted to access a legacy repository");
  console.log("OT chapter, compact and LXX-anchored parallel range resume verified with legacy URLs blocked");
+ // Shared interactive statistics use the same publication counts.
+ await frame.getByRole("button",{name:"Bible statistics",exact:true}).click();
+ const stats=frame.locator("#db-statistics-dialog");
+ await stats.getByLabel("Verse reference").fill("Genesis 1:1-3");
+ await stats.getByLabel("Statistics OT tradition").selectOption("both");
+ await stats.getByRole("button",{name:"Calculate",exact:true}).click();
+ await stats.getByText("Statistics calculated.",{exact:true}).waitFor({timeout:120000});
+ assert.match(await stats.locator("#db-statistics-results tr").nth(1).innerText(),/Native verse records\s+3\s+3/);
+ await stats.getByLabel("Verse reference").fill("John 1-2");
+ await stats.getByRole("button",{name:"Calculate",exact:true}).click();
+ await stats.getByText("Statistics calculated.",{exact:true}).waitFor({timeout:120000});
+ assert.match(await stats.locator("#db-statistics-results tr").nth(1).innerText(),/Native verse records\s+76/);
+ await stats.getByRole("button",{name:"Close",exact:true}).click();
  await page.setViewportSize({width:390,height:844});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"Mobile shell horizontal overflow");
  assert.ok(await page.locator("#reader").isVisible(),"Mobile reader missing");
