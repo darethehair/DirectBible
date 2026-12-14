@@ -25,6 +25,8 @@ jobs:
   stage:
     runs-on: [self-hosted, Linux, X64, directbible]
     timeout-minutes: 60
+    env:
+      DIRECTBIBLE_EPUB_DIR: ${{ runner.temp }}/directbible-epub-${{ github.run_id }}-${{ github.run_attempt }}
     permissions:
       actions: read
       # Only used by explicitly requested private branch staging.
@@ -127,6 +129,50 @@ jobs:
           if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.visual_audit }}" == "true" ]]; then
             node integration/visual-audit.mjs
           fi
+      - name: Set up Java for EPUBCheck
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Validate actual EPUB downloads with W3C EPUBCheck
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$DIRECTBIBLE_EPUB_DIR/validator"
+          mkdir -p "$work" epubcheck-reports
+          curl --fail --location --retry 3 https://github.com/w3c/epubcheck/releases/download/v5.4.0/epubcheck-5.4.0.zip -o "$work/epubcheck.zip"
+          echo "33350c61038e71dfb3d45a76aed04bf5481e6d5500cb780f6e98db8bbd15a28c  $work/epubcheck.zip" | sha256sum -c -
+          unzip -q "$work/epubcheck.zip" -d "$work"
+          jar="$(find "$work" -name epubcheck.jar -type f -print -quit)"
+          test -n "$jar"
+          java -jar "$jar" --version
+          status=0
+          for name in John-1-2 Hebrews-2-9 Genesis-1-1-3 Bible-mt Bible-lxx; do
+            test -s "$DIRECTBIBLE_EPUB_DIR/$name.epub"
+            echo "::group::EPUBCheck $name"
+            java -Xmx2g -jar "$jar" --failonwarnings --quiet --json "epubcheck-reports/$name.json" "$DIRECTBIBLE_EPUB_DIR/$name.epub" || status=1
+            echo "::endgroup::"
+          done
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: epubcheck-reports
+          path: epubcheck-reports/
+          if-no-files-found: ignore
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: epub-reader-test-samples
+          path: |
+            ${{ env.DIRECTBIBLE_EPUB_DIR }}/John-1-2.epub
+            ${{ env.DIRECTBIBLE_EPUB_DIR }}/Hebrews-2-9.epub
+            ${{ env.DIRECTBIBLE_EPUB_DIR }}/Genesis-1-1-3.epub
+          if-no-files-found: error
+          retention-days: 14
+      - name: Clean temporary EPUB validation files
+        if: always()
+        run: rm -rf -- "$DIRECTBIBLE_EPUB_DIR"
       - name: Prepare complete verified release
         run: |
           cp reader-provenance.json integrated/

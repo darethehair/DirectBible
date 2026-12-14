@@ -1,6 +1,7 @@
 import {chromium} from "playwright";
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
+import {readFileSync,copyFileSync,mkdirSync} from "node:fs";
+import {join} from "node:path";
 import {execFileSync} from "node:child_process";
 const connections=JSON.parse(readFileSync(new URL("./index.html",import.meta.url),"utf8").match(/const scriptureConnections=(\[[^\n]+\]);/)[1]);
 const browser=await chromium.launch({headless:true});
@@ -77,6 +78,12 @@ try {
    assert.equal(data.subarray(38,58).toString(),"application/epub+zip");
    // Independently parse the actual archive, XHTML, and cross-document links.
    const output=execFileSync("python3",["integration/verify-epub.py",path],{encoding:"utf8"});
+   if(process.env.DIRECTBIBLE_EPUB_DIR){
+     const dir=process.env.DIRECTBIBLE_EPUB_DIR;
+     mkdirSync(dir,{recursive:true});
+     const name=reference.replace(/[^a-zA-Z0-9]+/g,"-")+(options["Whole Bible OT source"]?"-"+options["Whole Bible OT source"]:"")+".epub";
+     copyFileSync(path,join(dir,name));
+   }
    await dialog.getByRole("button",{name:"Close",exact:true}).click();
    return JSON.parse(output);
  }
