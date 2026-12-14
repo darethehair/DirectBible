@@ -1,0 +1,439 @@
+{
+  "6": {
+    "mt": {
+      "transliteration": "ʾēš|tāmîḏ|tûqaḏ|ʿal|ha|mmizbēaḥ|lōʾ|tiḵbeh",
+      "literal": "fire|continually|shall be kept burning|upon|the|altar|not|shall go out",
+      "direct": "1:Fire|3:shall be kept burning|2:continually|4:upon|5:the|6:altar|;|8:it shall|7:not|8:go out|.",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "kai|pyr|dia|pantos|kauthēsetai|epi|to|thysiastērion|ou|sbesthēsetai",
+      "literal": "and|fire|through|all|will burn|upon|the|altar|not|will be extinguished",
+      "direct": "1:And|2:fire|5:will burn|3,4:continually|6:upon|7:the|8:altar|;|10:it will|9:not|10:be extinguished|.",
+      "omit": {},
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πῦρ",
+          "N.ACC.SG.N"
+        ],
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.SG.N"
+        ],
+        [
+          "καίω",
+          "V.FUT.PASS.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "θυσιαστήριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "σβέννυμι",
+          "V.FUT.PASS.IND.3SG"
+        ]
+      ],
+      "source_ref": [
+        6,
+        13,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "MT 6:6 corresponds to native Swete 6:13. Both state the continual fire prohibition."
+  },
+  "7": {
+    "mt": {
+      "transliteration": "wə|zōʾṯ|tôraṯ|ha|mminḥāh|haqrēḇ|ʾōṯā|h|bənê|ʾahărōn|li|p̄ənê|YHWH|ʾel|pənê|ha|mmizbēaḥ",
+      "literal": "and|this|instruction of|the|grain offering|bring near|~Direct object marker|it|sons of|Aaron|to|face of|Yahweh|to|face of|the|altar",
+      "direct": "1:And|2:this|+:is~Supplied for English syntax|3:the instruction of|4:the|5:grain offering|:|9:the sons of|10:Aaron|6:shall bring|8:it|11,12:before|13:Yahweh|14:to|15:the front of|16:the|17:altar|.",
+      "omit": {
+        "7": "Direct object marker"
+      }
+    },
+    "lxx": {
+      "transliteration": "Houtos|ho|nomos|tēs|thysias|hēn|prosaxousin|autēn|hoi|hyioi|Aarōn|enanti|kyriou|apenanti|tou|thysiastēriou",
+      "literal": "this|the|law|of the|sacrifice|which|they will bring|it|the|sons|of Aaron|before|the Lord|opposite|the|altar",
+      "direct": "1:This|+:is~Supplied for English syntax|2:the|3:law|4:of the|5:sacrifice|6:which|9:the|10:sons|11:of Aaron|7:will bring|12:before|13:the Lord|14:opposite|15:the|16:altar|.",
+      "omit": {
+        "8": "Resumptive pronoun conveyed by relative clause"
+      },
+      "morphology": [
+        [
+          "οὗτος",
+          "DEM.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "νόμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "θυσία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.SG.F"
+        ],
+        [
+          "προσάγω",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἀαρών",
+          "PROPN"
+        ],
+        [
+          "ἔναντι",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἀπέναντι",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.N"
+        ],
+        [
+          "θυσιαστήριον",
+          "N.GEN.SG.N"
+        ]
+      ],
+      "source_ref": [
+        6,
+        14,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "MT 6:7 corresponds to native Swete 6:14. Greek calls the offering sacrifice."
+  },
+  "9": {
+    "mt": {
+      "transliteration": "wə|ha|nnôṯereṯ|mimme|nnāh|yōʾḵəlû|ʾahărōn|û|ḇānāy|w|maṣṣôṯ|tēʾāḵēl|bə|māqôm|qāḏōš|ba|ḥăṣar|ʾōhel|môʿēḏ|yōʾḵəlû|hā",
+      "literal": "and|the|remaining|from|it|shall eat|Aaron|and|sons|his|unleavened bread|shall be eaten|in|place|holy|in the|court of|tent of|meeting|shall eat|it",
+      "direct": "1:And|7:Aaron|8:and|10:his|9:sons|6:shall eat|2:the|3:remainder|4:from|5:it|.|12:It shall be eaten|11:as unleavened bread|13:in|+:a~Supplied for English syntax|15:holy|14:place|;|16:in the|17:court of|18:the tent of|19:meeting|20:they shall eat|21:it|.",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "to|de|kataleiphthen|ap᾽|autēs|edetai|Aarōn|kai|hoi|hyioi|autou|azyma|brōthēsetai|en|topōi|hagiōi|en|aulēi|tēs|skēnēs|tou|martyriou|edontai|autēn",
+      "literal": "the|but|remaining|from|it|will eat|Aaron|and|the|sons|his|unleavened|will be eaten|in|place|holy|in|court|of the|tent|of the|testimony|they will eat|it",
+      "direct": "2:But|7:Aaron|8:and|11:his|10:sons|6:will eat|1:the|3:remainder|4:from|5:it|.|13:It will be eaten|12:unleavened|14:in|+:a~Supplied for English syntax|16:holy|15:place|;|17:in|+:the~Supplied for English syntax|18:court|19:of the|20:tent|21:of the|22:testimony|23:they will eat|24:it|.",
+      "omit": {
+        "9": "Article absorbed by possessive"
+      },
+      "morphology": [
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "καταλείπω",
+          "V.AOR.PASS.PTCP.NOM.SG.N"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "ἐσθίω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "Ἀαρών",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἄζυμος",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "βιβρώσκω",
+          "V.FUT.PASS.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "τόπος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἅγιος",
+          "ADJ.DAT.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "αὐλή",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "σκηνή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.N"
+        ],
+        [
+          "μαρτύριον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "ἐσθίω",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ]
+      ],
+      "source_ref": [
+        6,
+        16,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "MT 6:9 corresponds to native Swete 6:16. Greek first eating verb singular, followed by plural."
+  },
+  "10": {
+    "mt": {
+      "transliteration": "lōʾ|ṯēʾāp̄eh|ḥāmēṣ|ḥelqā|m|nāṯattî|ʾōṯā|h|mē|ʾiššā|y|qōḏeš|qāḏāšîm|hîʾ|ka|ḥaṭṭāʾṯ|wə|ḵā|ʾāšām",
+      "literal": "not|shall be baked|leavened|portion|their|I have given|~Direct object marker|it|from|fire offerings|my|holiness of|holy things|it|as the|sin offering|and|as the|guilt offering",
+      "direct": "2:It shall|1:not|2:be baked|3:leavened|.|6:I have given|8:it|+:as~Supplied for English syntax|5:their|4:portion|9:from|11:my|10:fire offerings|.|14:It|+:is~Supplied for English syntax|12,13:most holy|,|15:as the|16:sin offering|17:and|18:as the|19:guilt offering|.",
+      "omit": {
+        "7": "Direct object marker"
+      }
+    },
+    "lxx": {
+      "transliteration": "ou|pephthēsetai|ezymōmenē|merida|autēn|edōka|autois|apo|tōn|karpōmatōn|Kyriou|hagia|hagiōn|hōsper|to|tēs|hamartias|kai|hōsper|to|tēs|plēmmelias",
+      "literal": "not|will be baked|leavened|a portion|it|I gave|to them|from|the|offerings|of the Lord|holy things|holy things|just as|the|of the|sin offering|and|just as|the|of the|transgression",
+      "direct": "2:It will|1:not|2:be baked|3:leavened|.|6:I gave|5:it|7:to them|+:as~Supplied for English syntax|4:a portion|8:from|9:the|10:offerings|11:of the Lord|.|+:It is~Supplied for English syntax|12,13:most holy|,|14:just as|15:the one|16:for|17:sin offering|18:and|19:just as|20:the one|21:for|22:transgression|.",
+      "omit": {},
+      "morphology": [
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "πέσσω",
+          "V.FUT.PASS.IND.3SG"
+        ],
+        [
+          "ζυμόω",
+          "V.PERF.PASS.PTCP.NOM.SG.F"
+        ],
+        [
+          "μερίς",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.N"
+        ],
+        [
+          "κάρπωμα",
+          "N.GEN.PL.N"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἅγιος",
+          "ADJ.NOM.PL.N"
+        ],
+        [
+          "ἅγιος",
+          "ADJ.GEN.PL.N"
+        ],
+        [
+          "ὥσπερ",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ἁμαρτία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὥσπερ",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "πλημμέλεια",
+          "N.GEN.SG.F"
+        ]
+      ],
+      "source_ref": [
+        6,
+        17,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "MT 6:10 corresponds to native Swete 6:17. Greek explicitly names the Lord's offerings instead of my offerings."
+  },
+  "12": {
+    "mt": {
+      "transliteration": "wa|yəḏabbēr|YHWH|ʾel|mōšeh|lē|ʾmōr",
+      "literal": "and|spoke|Yahweh|to|Moses|~Infinitive marker expressed by English participle|say",
+      "direct": "1:And|3:Yahweh|2:spoke|4:to|5:Moses|,|7:saying|:",
+      "omit": {
+        "6": "Infinitive marker expressed by English participle"
+      }
+    },
+    "lxx": {
+      "transliteration": "Kai|elalēsen|kyrios|pros|Mōysēn|legōn",
+      "literal": "and|spoke|the Lord|to|Moses|saying",
+      "direct": "1:And|3:the Lord|2:spoke|4:to|5:Moses|,|6:saying|:",
+      "omit": {},
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "Μωυσῆν",
+          "PROPN"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        19,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "MT 6:12 corresponds to native Swete 6:19. Same speech introduction."
+  }
+}

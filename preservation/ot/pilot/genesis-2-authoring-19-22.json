@@ -1,0 +1,60 @@
+{
+ "19":{
+  "mt":{
+   "transliteration":"wa|yyiṣer|YHWH|ʾĕlōhîm|min|hā|ʾăḏāmā|kol|ḥayyaṯ|ha|śśāḏe|wə|ʾēṯ|kol|ʿôp̄|ha|ššāmayim|wa|yyāḇēʾ|ʾel|hā|ʾāḏām|li|rəʾôṯ|ma|yyiqrāʾ|l|ô|wə|ḵol|ʾăšer|yiqrāʾ|l|ô|hā|ʾāḏām|nep̄eš|ḥayyā|hûʾ|šəm|ô",
+   "literal":"And|formed|LORD|God|from|the|ground|every|animal of|the|field|and|~Direct-object marker|every|bird of|the|heavens|and|brought|to|the|human|to|see|what|he would call|to|it|and|everything|that|would call|to|it|the|human|creature|living|it|name|its",
+   "direct":"1:And|3:the LORD|4:God|2:formed|8:every|9:animal of|10:the|11:field|12:and|14:every|15:bird of|16:the|17:heavens|5:from|6:the|7:ground|.|18:And|19:he brought|+:them~English object carried over from the preceding clause|20:to|21:the|22:human|23:to|24:see|25:what|26:he would call|28:it|.|29:And|30,31:whatever|35:the|36:human|32:called|+:a~English indefinite article|38:living|37:creature|,|39:that|+:was~English copula in the Hebrew identification clause|41:its|40:name|.",
+   "omit":{"13":"Direct-object marker","27":"Preposition unexpressed in English naming construction","33":"Preposition unexpressed in English naming construction","34":"Resumptive pronoun unexpressed with the explicit object creature"}
+  },
+  "lxx":{
+   "morphology":[["καί","CONJ"],["πλάσσω","V.AOR.ACT.IND.3SG"],["ὁ","ART.NOM.SG.M"],["θεός","N.NOM.SG.M"],["ἔτι","ADV"],["ἐκ","PREP"],["ὁ","ART.GEN.SG.F"],["γῆ","N.GEN.SG.F"],["πᾶς","ADJ.ACC.PL.N"],["ὁ","ART.ACC.PL.N"],["θηρίον","N.ACC.PL.N"],["ὁ","ART.GEN.SG.M"],["ἀγρός","N.GEN.SG.M"],["καί","CONJ"],["πᾶς","ADJ.ACC.PL.N"],["ὁ","ART.ACC.PL.N"],["πετεινόν","N.ACC.PL.N"],["ὁ","ART.GEN.SG.M"],["οὐρανός","N.GEN.SG.M"],["καί","CONJ"],["ἄγω","V.AOR.ACT.IND.3SG"],["αὐτός","PRON.ACC.PL.N"],["πρός","PREP"],["ὁ","ART.ACC.SG.M"],["Ἀδάμ","PROPN"],["ὁράω","V.AOR.ACT.INF"],["τίς","INT.ACC.SG.N"],["καλέω","V.FUT.ACT.IND.3SG"],["αὐτός","PRON.ACC.PL.N"],["καί","CONJ"],["πᾶς","ADJ.ACC.SG.N"],["ὅς","REL.ACC.SG.N"],["ἐάν","PARTICLE"],["καλέω","V.AOR.ACT.IND.3SG"],["αὐτός","PRON.ACC.SG.N"],["Ἀδάμ","PROPN"],["ψυχή","N.ACC.SG.F"],["ζάω","V.PRES.ACT.PTCP.ACC.SG.F"],["οὗτος","DEM.NOM.SG.N"],["ὄνομα","N.NOM.SG.N"],["αὐτός","PRON.GEN.SG.N"]],
+   "transliteration":"kai|eplasen|ho|theos|eti|ek|tēs|gēs|panta|to|thēria|tou|agrou|ka|panta|ta|peteina|tou|ouranou|kai|ēgagen|auta|pros|ton|Adam|idein|ti|kalesei|auta|kai|pan|ho|ean|ekalesen|auto|Adam|psychēn|zōsan|touto|onoma|autou",
+   "literal":"And|formed|the|God|further|from|the|earth|all|the|wild animals|of the|field|and|all|the|birds|of the|heaven|and|brought|them|to|the|Adam|to see|what|he would call|them|and|everything|that|ever|called|it|Adam|creature|living|this|name|its",
+   "direct":"1:And|4:God|5:further|2:formed|9:all|10:the|11:wild animals|12:of the|13:field|14:and|15:all|16:the|17:birds|18:of the|19:heaven|6:from|7:the|8:earth|.|20:And|21:he brought|22:them|23:to|25:Adam|26:to see|27:what|28:he would call|29:them|.|30:And|31,32,33:whatever|36:Adam|34:called|+:a~English indefinite article|38:living|37:creature|,|39:that|+:was~English copula in the Greek identification clause|41:its|40:name|.",
+   "omit":{"3":"Article before God unexpressed in English","24":"Article before a name unexpressed in English","35":"Resumptive pronoun unexpressed with the explicit object creature"},
+   "notes":["The pinned TEI reads τό before plural θηρία and κα in the coordination. The surface remains visible. The provisional parsing reads the determiner and conjunction in context; printed Swete p. 4 reads τὰ and καὶ."]
+  }
+ },
+ "20":{
+  "mt":{
+   "transliteration":"wa|yyiqrāʾ|hā|ʾāḏām|šēmôṯ|lə|ḵol|ha|bəhēmā|û|lə|ʿôp̄|ha|ššāmayim|û|lə|ḵol|ḥayyaṯ|ha|śśāḏe|û|lə|ʾāḏām|lōʾ|māṣāʾ|ʿēzer|kə|neḡd|ô",
+   "literal":"And|called|the|human|names|to|all|the|livestock|and|to|birds of|the|heavens|and|to|every|animal of|the|field|and|for|Adam|not|he found|helper|as|corresponding to|him",
+   "direct":"1:And|3:the|4:human|2:gave|5:names|6:to|7:all|8:the|9:livestock|,|10:and|11:to|+:the~English article for the construct noun|12:birds of|13:the|14:heavens|,|15:and|16:to|17:every|18:animal of|19:the|20:field|.|21:But|22:for|23:Adam|,|25:he found|24:no|26:helper|27,28:corresponding to|29:him|."
+  },
+  "lxx":{
+   "morphology":[["καί","CONJ"],["καλέω","V.AOR.ACT.IND.3SG"],["Ἀδάμ","PROPN"],["ὄνομα","N.ACC.PL.N"],["πᾶς","ADJ.DAT.PL.N"],["ὁ","ART.DAT.PL.N"],["κτῆνος","N.DAT.PL.N"],["καί","CONJ"],["πᾶς","ADJ.DAT.PL.N"],["ὁ","ART.DAT.PL.N"],["πετεινόν","N.DAT.PL.N"],["ὁ","ART.GEN.SG.M"],["οὐρανός","N.GEN.SG.M"],["καί","CONJ"],["πᾶς","ADJ.DAT.PL.N"],["ὁ","ART.DAT.PL.N"],["θηρίον","N.DAT.PL.N"],["ὁ","ART.GEN.SG.M"],["ἀγρός","N.GEN.SG.M"],["ὁ","ART.DAT.SG.M"],["τε","CONJ"],["Ἀδάμ","PROPN"],["οὐ","PARTICLE.NEG"],["εὑρίσκω","V.AOR.PASS.IND.3SG"],["βοηθός","N.NOM.SG.M"],["ὅμοιος","ADJ.NOM.SG.M"],["αὐτός","PRON.DAT.SG.M"]],
+   "transliteration":"kai|ekalesen|Adam|onomata|pasin|tois|ktēnesin|kai|pasi|tois|peteinois|tou|ouranou|kai|pasi|tois|thēriois|tou|agrou|tōi|te|Adam|ouch|heurethē|boēthos|homoios|autōi",
+   "literal":"And|called|Adam|names|to all|the|livestock|and|to all|the|birds|of the|heaven|and|to all|the|wild animals|of the|field|to the|and|Adam|not|was found|helper|like|him",
+   "direct":"1:And|3:Adam|2:gave|4:names|5:to all|6:the|7:livestock|,|8:and|9:to all|10:the|11:birds|12:of the|13:heaven|,|14:and|15:to all|16:the|17:wild animals|18:of the|19:field|.|21:And|23:no|25:helper|26:like|27:him|24:was found|20:for|22:Adam|."
+  }
+ },
+ "21":{
+  "mt":{
+   "transliteration":"wa|yyappēl|YHWH|ʾĕlōhîm|tardēmā|ʿal|hā|ʾāḏām|wa|yyîšān|wa|yyiqqaḥ|ʾaḥaṯ|mi|ṣṣalʿōṯā|w|wa|yyisgōr|bāśār|taḥte|nnā",
+   "literal":"And|caused to fall|LORD|God|deep sleep|upon|the|human|and|he slept|and|he took|one|from|ribs|his|and|closed|flesh|in place of|it",
+   "direct":"1:And|3:the LORD|4:God|2:caused|+:a~English indefinite article|5:deep sleep|2:to fall|6:upon|7:the|8:human|,|9:and|10:he slept|.|11:And|12:he took|13:one|14:of|16:his|15:ribs|17:and|18:closed up|19:flesh|20:in place of|21:it|."
+  },
+  "lxx":{
+   "morphology":[["καί","CONJ"],["ἐπιβάλλω","V.AOR.ACT.IND.3SG"],["ὁ","ART.NOM.SG.M"],["θεός","N.NOM.SG.M"],["ἔκστασις","N.ACC.SG.F"],["ἐπί","PREP"],["ὁ","ART.ACC.SG.M"],["Ἀδάμ","PROPN"],["καί","CONJ"],["ὑπνόω","V.AOR.ACT.IND.3SG"],["καί","CONJ"],["λαμβάνω","V.AOR.ACT.IND.3SG"],["εἷς","NUM.ACC.SG.F"],["ὁ","ART.GEN.PL.F"],["πλευρά","N.GEN.PL.F"],["αὐτός","PRON.GEN.SG.M"],["καί","CONJ"],["ἀναπληρόω","V.AOR.ACT.IND.3SG"],["σάρξ","N.ACC.SG.F"],["ἀντί","PREP"],["αὐτός","PRON.GEN.SG.F"]],
+   "transliteration":"kai|epebalen|ho|theos|ekstasin|epi|ton|Adam|kai|hypnōsen|kai|elaben|mian|tōn|pleurōn|autou|kai|aneplērōsen|sarka|antʼ|autēs",
+   "literal":"And|cast|the|God|trance|upon|the|Adam|and|he slept|and|he took|one|of the|ribs|his|and|filled up|flesh|in place of|it",
+   "direct":"1:And|4:God|2:cast|+:a~English indefinite article|5:trance|6:upon|8:Adam|,|9:and|10:he slept|.|11:And|12:he took|13:one|14:of|16:his|15:ribs|17:and|18:filled up|19:flesh|20:in place of|21:it|.",
+   "omit":{"3":"Article before God unexpressed in English","7":"Article before a name unexpressed in English"}
+  }
+ },
+ "22":{
+  "mt":{
+   "transliteration":"wa|yyiḇen|YHWH|ʾĕlōhîm|ʾeṯ|ha|ṣṣēlāʿ|ʾăšer|lāqaḥ|min|hā|ʾāḏām|lə|ʾiššā|wa|yəḇiʾe|hā|ʾel|hā|ʾāḏām",
+   "literal":"And|built|LORD|God|~Direct-object marker|the|rib|that|he took|from|the|human|into|woman|and|he brought|her|to|the|human",
+   "direct":"1:And|3:the LORD|4:God|2:built|6:the|7:rib|8:that|9:he had taken|10:from|11:the|12:human|13:into|+:a~English indefinite article|14:woman|15:and|16:brought|17:her|18:to|19:the|20:human|.",
+   "omit":{"5":"Direct-object marker"}
+  },
+  "lxx":{
+   "morphology":[["καί","CONJ"],["οἰκοδομέω","V.AOR.ACT.IND.3SG"],["κύριος","N.NOM.SG.M"],["ὁ","ART.NOM.SG.M"],["θεός","N.NOM.SG.M"],["ὁ","ART.ACC.SG.F"],["πλευρά","N.ACC.SG.F"],["ὅς","REL.ACC.SG.F"],["λαμβάνω","V.AOR.ACT.IND.3SG"],["ἀπό","PREP"],["ὁ","ART.GEN.SG.M"],["Ἀδάμ","PROPN"],["εἰς","PREP"],["γυνή","N.ACC.SG.F"],["καί","CONJ"],["ἄγω","V.AOR.ACT.IND.3SG"],["αὐτός","PRON.ACC.SG.F"],["πρός","PREP"],["ὁ","ART.ACC.SG.M"],["Ἀδάμ","PROPN"]],
+   "transliteration":"kai|ōikodomēsen|Kyrios|ho|theos|tēn|pleuran|hēn|elaben|apo|tou|Adam|eis|gynaika|kai|ēgagen|autēn|pros|ton|Adam",
+   "literal":"And|built|Lord|the|God|the|rib|that|he took|from|the|Adam|into|woman|and|he brought|her|to|the|Adam",
+   "direct":"1:And|3:the Lord|5:God|2:built|6:the|7:rib|8:that|9:he had taken|10:from|12:Adam|13:into|+:a~English indefinite article|14:woman|,|15:and|16:he brought|17:her|18:to|20:Adam|.",
+   "omit":{"4":"Article before God unexpressed in English","11":"Article before a name unexpressed in English","19":"Article before a name unexpressed in English"}
+  }
+ }
+}

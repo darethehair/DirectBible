@@ -1,0 +1,951 @@
+{
+  "1": {
+    "mt": {
+      "transliteration": "wa|yəḏabbēr|YHWH|ʾel|mōšeh|lē|ʾmōr",
+      "literal": "and|spoke|Yahweh|to|Moses|to|say",
+      "direct": "1:And|3:Yahweh|2:spoke|4:to|5:Moses|,|6,7:saying|:",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "Kai|elalēsen|kyrios|pros|Mōysēn|legōn",
+      "literal": "and|spoke|the Lord|to|Moses|saying",
+      "direct": "1:And|3:the Lord|2:spoke|4:to|5:Moses|,|6:saying|:",
+      "omit": {},
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "Μωυσῆς",
+          "PROPN"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ]
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "transliteration": "dabbēr|ʾel|bənê|yiśrāʾēl|lē|ʾmōr|ʾiššāh|kî|ṯazrîaʿ|wə|yāləḏāh|zāḵār|wə|ṭāməʾāh|šiḇʿaṯ|yāmîm|ki|yəmê|niddaṯ|dəwōṯā|h|tiṭmāʾ",
+      "literal": "speak|to|sons of|Israel|to|say|woman|when|she produces seed|and|she gives birth to|male|and|she shall be unclean|seven|days|as|days of|separation of|infirmity|her|she shall be unclean",
+      "direct": "1:Speak|2:to|+:the~English article for a definite construct chain|3:sons of|4:Israel|,|5,6:saying|:|8:When|+:a~English indefinite article|7:woman|9:conceives|10:and|11:gives birth to|+:a~English indefinite article|12:male|,|13:then|14:she shall be unclean|+:for~English duration marker|15:seven|16:days|;|17:as|+:in~English temporal syntax|+:the~English article for a definite construct chain|18:days of|19:separation|+:during~English temporal relation between the nouns|21:her|20:menstruation|,|22:she shall be unclean|.",
+      "omit": {},
+      "notes": [
+        "The causative of זרע literally uses seed language; conceives is the contextual direct rendering. Separation and infirmity are distinct source words; in context the latter refers to menstruation."
+      ]
+    },
+    "lxx": {
+      "transliteration": "Lalēson|tois|hyiois|ēl|kai|ereis|pros|autous|Gynē|hētis|ean|spermatisthēi|kai|tekēi|arsen|kai|akathartos|estai|hepta|hēmeras|kata|tas|hēmeras|tou|chōrismou|tēs|aphedrou|autēs|akathartos|estai",
+      "literal": "speak|to the|sons|~Truncated name|and|you shall say|to|them|woman|who|if|she is impregnated|and|she gives birth to|male|and|unclean|she shall be|seven|days|according to|the|days|of the|separation|of the|menstruation|her|unclean|she shall be",
+      "direct": "1:Speak|2:to the|3:sons|+:of Israel~Contextual restoration of the truncated Greek name|5:and|6:you shall say|7:to|8:them|:|11:If|+:a~English indefinite article|9:woman|12:is impregnated|13:and|14:gives birth to|+:a~English indefinite article|15:male|,|16:then|18:she shall be|17:unclean|+:for~English duration marker|19:seven|20:days|;|21:as during|22:the|23:days|24:of the|25:separation|+:during~English temporal relation between the nouns|28:her|27:menstruation|,|30:she shall be|29:unclean|.",
+      "omit": {
+        "4": "Truncated name in the pinned Greek",
+        "10": "The indefinite relative construction is recast as an if-clause in English",
+        "26": "Article absorbed by the English possessive"
+      },
+      "notes": [
+        "Only the ending ὴλ survives in the pinned text. The address to the sons of Israel occurs in full elsewhere in the same edition (e.g. 11:2); the contextual restoration is supplied and unlinked. The Greek explicitly mentions separation and menstruation."
+      ],
+      "morphology": [
+        [
+          "λαλέω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "Ἰσραήλ",
+          "FRAGMENT"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "γυνή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ὅστις",
+          "REL.NOM.SG.F"
+        ],
+        [
+          "ἐάν",
+          "PARTICLE"
+        ],
+        [
+          "σπερματίζω",
+          "V.AOR.PASS.SUBJ.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τίκτω",
+          "V.AOR.ACT.SUBJ.3SG"
+        ],
+        [
+          "ἄρσην",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀκάθαρτος",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἑπτά",
+          "NUM"
+        ],
+        [
+          "ἡμέρα",
+          "N.ACC.PL.F"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "χωρισμός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ἄφεδρος",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "ἀκάθαρτος",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ]
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "transliteration": "û|ḇa|yyôm|ha|ššəmînî|yimmôl|bəśar|ʿorlāṯ|ô",
+      "literal": "and|on the|day|the|eighth|shall be circumcised|flesh of|foreskin|his",
+      "direct": "1:And|2:on the|5:eighth|3:day|,|+:the~English article for a definite construct chain|7:flesh of|9:his|8:foreskin|6:shall be circumcised|.",
+      "omit": {
+        "4": "Article on the attributive ordinal is represented by the existing English article on day"
+      }
+    },
+    "lxx": {
+      "transliteration": "kai|tē|hēmerāi|tēi|ogdoēi|peritemei|tēn|sarka|tēs|akrobystias|autou",
+      "literal": "and|on the|day|the|eighth|he shall circumcise|the|flesh|of the|foreskin|his",
+      "direct": "1:And|2:on the|5:eighth|3:day|,|6:he shall circumcise|7:the|8:flesh|+:of~English genitive marker|11:his|10:foreskin|.",
+      "omit": {
+        "4": "Repeated attributive article has no separate English equivalent",
+        "9": "Article absorbed by the English possessive"
+      },
+      "notes": [
+        "The pinned first article is τῆ without iota subscript; its dative function is clear from the following noun. The Greek circumcision verb is active, unlike the MT passive."
+      ],
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ὄγδοος",
+          "ADJ.DAT.SG.F"
+        ],
+        [
+          "περιτέμνω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "σάρξ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ἀκροβυστία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "transliteration": "û|šəlōšîm|yôm|û|šəlōšeṯ|yāmîm|tēšēḇ|bi|ḏəmê|ṭohŏrāh|bə|ḵol|qōḏeš|lōʾ|ṯiggaʿ|wə|ʾel|ha|mmiqdāš|lōʾ|ṯāḇōʾ|ʿaḏ|məlōʾṯ|yəmê|ṭohŏrā|h",
+      "literal": "and|thirty|day|and|three|days|she shall remain|in|blood of|purification|in|any|holy thing|not|she shall touch|and|to|the|sanctuary|not|she shall come|until|fulfilling|days of|purification|her",
+      "direct": "1:And|7:she shall remain|8:in|+:the~English article for the blood|9:blood of|10:purification|+:for~English duration marker|2:thirty|3:days|4:and|5:three|6:days|.|14,15:She shall not touch|12:any|13:holy thing|16:and|20,21:she shall not come|17:into|18:the|19:sanctuary|22:until|+:the~English article for a definite construct chain|24:days of|26:her|25:purification|23:are complete|.",
+      "omit": {
+        "11": "The Hebrew verb takes a preposition; English touch takes a direct object"
+      },
+      "notes": [
+        "The MT says blood of purification and any holy thing, in contrast to the wording of the native Greek verse."
+      ]
+    },
+    "lxx": {
+      "transliteration": "kai|triakonta|hēmeras|kai|treis|kathisetai|en|haimati|akathartōi|autēs|pantos|angiou|ouch|hapsētai|kai|eis|to|hagiastērion|ouk|eiseleusetai|heōs|an|plērōthōsin|hai|hēmerai|katharseōs|autēs",
+      "literal": "and|thirty|days|and|three|she shall remain|in|blood|unclean|her|any|vessel|not|she shall touch|and|into|the|sanctuary|not|she shall go in|until|~Subjunctive particle in the until clause|are fulfilled|the|days|of purification|her",
+      "direct": "1:And|6:she shall remain|7:in|10:her|9:unclean|8:blood|+:for~English duration marker|2:thirty|3:days|4:plus|5:three|.|13,14:She shall not touch|11:any|12:vessel|,|15:and|19,20:she shall not go|16:into|17:the|18:sanctuary|21:until|24:the|25:days|+:of~English genitive marker|27:her|26:purification|23:are fulfilled|.",
+      "omit": {
+        "22": "Subjunctive particle in the until clause has no separate English equivalent"
+      },
+      "notes": [
+        "The pinned Greek has ἀγγίου, vessel, not the MT holy thing. Greek also specifies her unclean blood."
+      ],
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τριάκοντα",
+          "NUM"
+        ],
+        [
+          "ἡμέρα",
+          "N.ACC.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τρεῖς",
+          "NUM.ACC.PL.F"
+        ],
+        [
+          "καθίζω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "αἷμα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ἀκάθαρτος",
+          "ADJ.DAT.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.SG.N"
+        ],
+        [
+          "ἀγγεῖον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἅπτω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἁγιαστήριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εἰσέρχομαι",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἕως",
+          "CONJ"
+        ],
+        [
+          "ἄν",
+          "PARTICLE"
+        ],
+        [
+          "πληρόω",
+          "V.AOR.PASS.SUBJ.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.NOM.PL.F"
+        ],
+        [
+          "κάθαρσις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "transliteration": "wə|ʾim|nəqēḇāh|ṯēlēḏ|wə|ṭāməʾāh|šəḇuʿayim|kə|niddāṯā|h|wə|šiššîm|yôm|wə|šēšeṯ|yāmîm|tēšēḇ|ʿal|dəmê|ṭohŏrāh",
+      "literal": "and|if|female|she gives birth to|and|she shall be unclean|two weeks|as|separation|her|and|sixty|day|and|six|days|she shall remain|upon|blood of|purification",
+      "direct": "1:But|2:if|4:she gives birth to|+:a~English indefinite article|3:female|,|5:then|6:she shall be unclean|+:for~English duration marker|7:two weeks|,|8:as|+:in~English temporal syntax|10:her|9:separation|;|11:and|17:she shall remain|18:in|+:the~English article for the blood|19:blood of|20:purification|+:for~English duration marker|12:sixty|13:days|14:and|15:six|16:days|.",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "ean|de|thēly|tekēi|kai|akathartos|estai|dis|hepta|hēmeras|kata|tēn|aphedron|kai|hexēkonta|hēmeras|kai|hex|kathesthēsetai|en|haimati|akathartōi|autēs",
+      "literal": "if|but|female|she gives birth to|and|unclean|she shall be|twice|seven|days|according to|the|menstruation|and|sixty|days|and|six|she shall remain|in|blood|unclean|her",
+      "direct": "2:But|1:if|4:she gives birth to|+:a~English indefinite article|3:female|,|5:then|7:she shall be|6:unclean|+:for~English duration marker|8:twice|9:seven|10:days|,|11:as during|12:the|13:menstruation|;|14:and|19:she shall remain|20:in|23:her|22:unclean|21:blood|+:for~English duration marker|15:sixty|16:days|17:plus|18:six|.",
+      "omit": {},
+      "notes": [
+        "No possessive follows ἄφεδρον in the pinned running Greek; the possessive on blood is retained. Greek gives twice seven days rather than the MT two weeks."
+      ],
+      "morphology": [
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "θῆλυς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "τίκτω",
+          "V.AOR.ACT.SUBJ.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀκάθαρτος",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "δίς",
+          "ADV"
+        ],
+        [
+          "ἑπτά",
+          "NUM"
+        ],
+        [
+          "ἡμέρα",
+          "N.ACC.PL.F"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἄφεδρος",
+          "N.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἑξήκοντα",
+          "NUM"
+        ],
+        [
+          "ἡμέρα",
+          "N.ACC.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἕξ",
+          "NUM"
+        ],
+        [
+          "καθέζομαι",
+          "V.FUT.PASS.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "αἷμα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ἀκάθαρτος",
+          "ADJ.DAT.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "transliteration": "û|ḇi|məlōʾṯ|yəmê|ṭohŏrā|h|lə|ḇēn|ʾô|lə|ḇaṯ|tāḇîʾ|keḇeś|ben|šənāṯ|ô|lə|ʿōlāh|û|ḇen|yônāh|ʾô|ṯōr|lə|ḥaṭṭāʾṯ|ʾel|peṯaḥ|ʾōhel|môʿēḏ|ʾel|ha|kōhēn",
+      "literal": "and|at|fulfilling|days of|purification|her|for|son|or|for|daughter|she shall bring|lamb|son of|year|its|for|burnt offering|and|young of|pigeon|or|turtledove|for|sin offering|to|entrance of|tent of|meeting|to|the|priest",
+      "direct": "1:And|2:when|+:the~English article for a definite construct chain|4:days of|6:her|5:purification|3:are complete|,|7:for|+:a~English indefinite article|8:son|9:or|10:for|+:a~English indefinite article|11:daughter|,|12:she shall bring|+:a~English indefinite article|14,15,16:year-old|13:lamb|17:for|+:a~English indefinite article|18:burnt offering|19:and|+:a~English indefinite article|20:young|21:pigeon|22:or|+:a~English indefinite article|23:turtledove|24:for|+:a~English indefinite article|25:sin offering|,|26:to|+:the~English article for a definite construct chain|27:entrance of|+:the~English article for the tent|28:tent of|29:meeting|,|30:to|31:the|32:priest|.",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "kai|hotan|anaplērōthōsin|hai|hēmerai|katharseōs|autēs|eph|hyiōi|ē|epi|thygatri|prosoisei|amnon|eniausion|amōmon|eis|holokautōma|kai|nosson|peristeras|ē|trygona|peri|hamartias|epi|tēn|thyran|tēs|skēnēs|tou|martyriou|pros|ton|hierea",
+      "literal": "and|when|are completed|the|days|of purification|her|for|son|or|for|daughter|she shall bring|lamb|year-old|unblemished|for|whole burnt offering|and|young|of a pigeon|or|turtledove|for|sin|to|the|door|of the|tent|of the|testimony|to|the|priest",
+      "direct": "1:And|2:when|4:the|5:days|+:of~English genitive marker|7:her|6:purification|3:are complete|,|8:for|+:a~English indefinite article|9:son|10:or|11:for|+:a~English indefinite article|12:daughter|,|13:she shall bring|+:an~English indefinite article|16:unblemished|15:year-old|14:lamb|17:for|+:a~English indefinite article|18:whole burnt offering|19:and|+:a~English indefinite article|20:young|21:pigeon|22:or|+:a~English indefinite article|23:turtledove|24:for|25:sin|,|26:to|27:the|28:door|29:of the|30:tent|31:of|32:testimony|,|33:to|34:the|35:priest|.",
+      "omit": {},
+      "notes": [
+        "Greek explicitly adds unblemished and calls the tent the tent of testimony. The sacrificial idiom περὶ ἁμαρτίας is transparent here as for sin, distinct from the MT lexical term for the sin offering."
+      ],
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὅταν",
+          "CONJ"
+        ],
+        [
+          "ἀναπληρόω",
+          "V.AOR.PASS.SUBJ.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.NOM.PL.F"
+        ],
+        [
+          "κάθαρσις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "υἱός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἤ",
+          "CONJ"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "θυγάτηρ",
+          "N.DAT.SG.F"
+        ],
+        [
+          "προσφέρω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ἀμνός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐνιαύσιος",
+          "ADJ.ACC.SG.M"
+        ],
+        [
+          "ἄμωμος",
+          "ADJ.ACC.SG.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁλοκαύτωμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "νοσσός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "περιστερά",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἤ",
+          "CONJ"
+        ],
+        [
+          "τρυγών",
+          "N.ACC.SG.F"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "ἁμαρτία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "θύρα",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "σκηνή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.N"
+        ],
+        [
+          "μαρτύριον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.ACC.SG.M"
+        ]
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "transliteration": "wə|hiqrîḇ|ô|li|p̄ənê|YHWH|wə|kipper|ʿālê|hā|wə|ṭāhărāh|mi|mməqōr|dāmê|hā|zōʾṯ|tôraṯ|ha|yyōleḏeṯ|la|zzāḵār|ʾô|la|nnəqēḇāh",
+      "literal": "and|he shall bring near|it|to|face of|Yahweh|and|he shall make atonement|for|her|and|she shall be clean|from|source of|blood|her|this|instruction of|the|one giving birth|for the|male|or|for the|female",
+      "direct": "1:And|2:he shall present|3:it|4,5:before|6:Yahweh|7:and|8:make atonement|9:for|10:her|,|11:and|12:she shall be clean|13:from|+:the~English article for a definite construct chain|14:source of|16:her|15:blood|.|17:This|+:is~English copula for a verbless clause|+:the~English article for a definite construct chain|18:instruction for|19:the|+:woman~Contextual noun for the feminine participle|20:who gives birth|21:to|+:a~English indefinite article for a generic category|22:male|23:or|24:to|+:a~English indefinite article for a generic category|25:female|.",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "kai|prosoisei|enanti|kyriou|kai|exilasetai|peri|autēs|ho|hiereus|kai|kathariei|autēn|apo|tēs|pēgēs|tou|haimatos|autēs|houtos|ho|nomos|tēs|tiktousēs|arsen|ē|thēly",
+      "literal": "and|he shall bring|before|the Lord|and|he shall make atonement|for|her|the|priest|and|he shall cleanse|her|from|the|source|of the|blood|her|this|the|law|of the|one giving birth|male|or|female",
+      "direct": "1:And|+:he~English subject for the Greek third-person verb|2:shall bring|+:it~English object understood from the preceding verse|3:before|4:the Lord|,|5:and|9:the|10:priest|6:shall make atonement|7:for|8:her|11:and|12:cleanse|13:her|14:from|15:the|16:source|17:of|19:her|18:blood|.|20:This|+:is~English copula for a verbless clause|21:the|22:law|23:for the|+:woman~Contextual noun for the feminine participle|24:who gives birth to|+:a~English indefinite article|25:male|26:or|+:a~English indefinite article|27:female|.",
+      "omit": {},
+      "notes": [
+        "Greek explicitly names the priest and says he shall cleanse her; the MT speaks of her becoming clean."
+      ],
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "προσφέρω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ἔναντι",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐξιλάσκομαι",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καθαρίζω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "πηγή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.N"
+        ],
+        [
+          "αἷμα",
+          "N.GEN.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "νόμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "τίκτω",
+          "V.PRES.ACT.PTCP.GEN.SG.F"
+        ],
+        [
+          "ἄρσην",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "ἤ",
+          "CONJ"
+        ],
+        [
+          "θῆλυς",
+          "ADJ.ACC.SG.N"
+        ]
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "transliteration": "wə|ʾim|lōʾ|ṯimṣāʾ|yāḏā|h|dê|śeh|wə|lāqəḥāh|šətê|ṯōrîm|ʾô|šənê|bənê|yônāh|ʾeḥāḏ|lə|ʿōlāh|wə|ʾeḥāḏ|lə|ḥaṭṭāʾṯ|wə|kipper|ʿālê|hā|ha|kōhēn|wə|ṭāhērāh",
+      "literal": "and|if|not|can find|hand|her|enough for|a sheep|and|she shall take|two|turtledoves|or|two|young of|pigeon|one|for|burnt offering|and|one|for|sin offering|and|he shall make atonement|for|her|the|priest|and|she shall be clean",
+      "direct": "1:But|2:if|6:her|5:hand|3,4:cannot find|7:enough for|8:a sheep|,|9:then|10:she shall take|11:two|12:turtledoves|13:or|14:two|15:young|16:pigeons|,|17:one|18:for|+:a~English indefinite article|19:burnt offering|20:and|21:one|22:for|+:a~English indefinite article|23:sin offering|.|24:And|28:the|29:priest|25:shall make atonement|26:for|27:her|,|30:and|31:she shall be clean|.",
+      "omit": {},
+      "notes": [
+        "Her hand cannot find enough is the Hebrew idiom for not being able to afford the animal. שֶׂה can denote one of the small flock (sheep or goat); sheep fits the lamb specified in verse 6."
+      ]
+    },
+    "lxx": {
+      "transliteration": "ean|de|mē|heuriskēi|hē|cheir|autēs|to|hikanon|eis|amnon|kai|lēmpsetai|dyo|trygonas|ē|dyo|nossous|peri|mian|eis|holokautōma|kai|mian|peri|hamartias|kai|he|i|autēs|ho|hiereus|kai|katharisthēsetai",
+      "literal": "if|but|not|can find|the|hand|her|the|enough|for|lamb|and|she shall take|two|turtledoves|or|two|young birds|~Truncated bird name|one|for|whole burnt offering|and|one|for|sin|and|~Damaged predicate fragment|~Damaged predicate fragment|her|the|priest|and|she shall be cleansed",
+      "direct": "2:But|1:if|7:her|6:hand|3,4:cannot find|9:enough|10:for|+:a~English indefinite article|11:lamb|,|12:then|13:she shall take|14:two|15:turtledoves|16:or|17:two|18:young birds|,|20:one|21:for|+:a~English indefinite article|22:whole burnt offering|23:and|24:one|25:for|26:sin|.|27:And|31:the|32:priest|+:shall make atonement for~Contextual restoration from verse 7; the pinned clause is damaged|30:her|,|33:and|34:she shall be cleansed|.",
+      "omit": {
+        "5": "Article absorbed by the English possessive",
+        "8": "The nominalized adjective is expressed by English enough without a definite article",
+        "19": "Truncated bird name in the pinned Greek",
+        "28": "Damaged predicate fragment in the pinned Greek",
+        "29": "Damaged predicate fragment in the pinned Greek"
+      },
+      "notes": [
+        "Pinned περι- follows young birds and likely begins the same pigeon word used in 12:6; no species is added to the translation. The damaged ἑ and ὶ remain in the original and transliteration. The atonement phrase is a contextual, unlinked supply based on Greek 12:7."
+      ],
+      "morphology": [
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "εὑρίσκω",
+          "V.PRES.ACT.SUBJ.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "χείρ",
+          "N.NOM.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἱκανός",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἀμνός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαμβάνω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "δύο",
+          "NUM"
+        ],
+        [
+          "τρυγών",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ἤ",
+          "CONJ"
+        ],
+        [
+          "δύο",
+          "NUM"
+        ],
+        [
+          "νοσσός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "περιστερά",
+          "FRAGMENT"
+        ],
+        [
+          "εἷς",
+          "NUM.ACC.SG.F"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁλοκαύτωμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἷς",
+          "NUM.ACC.SG.F"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "ἁμαρτία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἑ",
+          "FRAGMENT"
+        ],
+        [
+          "ὶ",
+          "FRAGMENT"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καθαρίζω",
+          "V.FUT.PASS.IND.3SG"
+        ]
+      ]
+    }
+  }
+}

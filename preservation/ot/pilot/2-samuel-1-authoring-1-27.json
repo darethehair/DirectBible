@@ -1,0 +1,2842 @@
+{
+  "1": {
+    "mt": {
+      "literal": "and|it happened|after|death of|Saul|and|David|returned|from|striking|∅|the|Amalek|and|stayed|David|in|Ziklag|days|two",
+      "direct": "1:And|2:it happened|3:after|+:the~Supplied for English syntax|4:death of|5:Saul|,|6:and|7:David|8:returned|9:from|10:striking|12:the|13:Amalek|,|14:and|16:David|15:stayed|17:in|18:Ziklag|20:two|19:days|.",
+      "omit": {
+        "11": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wa|yəhî|ʾaḥărê|môṯ|šāʾûl|wə|ḏāwiḏ|šāḇ|mē|hakkôṯ|ʾeṯ|hā|ʿămālēq|wa|yyēšeḇ|dāwiḏ|bə|ṣiqlāg|yāmîm|šənāyim"
+    },
+    "lxx": {
+      "literal": "and|it came to pass|after|the|dying|Saoul|and|Daueid|returned|striking|the|Amalek|and|stayed|Daueid|in|Sek",
+      "direct": "1:And|2:it came to pass|3:after|6:Saoul|5:died|,|7:and|8:Daueid|9:returned|+:from~Supplied for English syntax|10:striking|12:Amalek|,|13:and|15:Daueid|14:stayed|16:in|17:Sek|…",
+      "omit": {
+        "4": "article nominalizes the infinitive, not separate in English",
+        "11": "article before name not expressed"
+      },
+      "transliteration": "Kai|egeneto|meta|to|apothanein|Saoul|kai|Daueid|anestrepsen|typtōn|ton|Amalēk|kai|ekathisen|Daueid|en|Sek",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "μετά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἀποθνῄσκω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "Σαούλ",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἀναστρέφω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "τύπτω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "Ἀμαλὴκ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κάθημαι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "Σεκ",
+          "FRAG"
+        ]
+      ],
+      "notes": [
+        "The source includes a printed Β outside the running words and breaks off at Sek, unlike the fuller transition at the end of native 1 Kingdoms 31:13."
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "and|it happened|on the|day|the|third|and|look|man|came|from|the|camp|from|with|Saul|and|clothes of|his|torn|and|earth|on|head of|his|and|it came to pass|when|coming|his|to|David|and|he fell|earth|toward|and|he bowed down",
+      "direct": "1:And|2:it happened|3:on|+:the~Supplied for English syntax|6:third|4:day|,|7:and|8:look|,|+:a~Supplied for English syntax|9:man|10:came|11:from|12:the|13:camp|14,15:from beside|16:Saul|,|17:and|19:his|18:clothes|+:were~Supplied for English syntax|20:torn|,|21:and|22:dirt|+:was~Supplied for English syntax|23:on|25:his|24:head|.|26:And|27:it came to pass|28:when|30:he|29:came|31:to|32:David|,|33:and|34:he fell|36:to|+:the~Supplied for English syntax|35:ground|37:and|38:he bowed down|.",
+      "omit": {
+        "5": "English ordinal construction uses one article"
+      },
+      "transliteration": "wa|yəhî|ba|yyôm|ha|ššəlîšî|wə|hinnēh|ʾîš|bāʾ|min|ha|mmaḥăneh|mē|ʿim|šāʾûl|û|ḇəḡāḏāy|w|qərūʿîm|wa|ʾăḏāmā|ʿal|rōš|ô|wa|yəhî|bə|ḇōʾ|ô|ʾel|dāwiḏ|wa|yyippōl|ʾarṣā|h|wa|yištaḥû"
+    },
+    "lxx": {
+      "literal": "and|it came to pass|on the|day|the|third|and|look|man|came|from|the|from|the|people|of Saoul|and|the|clothes|his|torn apart|and|dirt|upon|the|head|his|and|it came to pass|when|the|entering|him|to|Daueid|and|he fell|upon|the|earth|and|he bowed down|to him",
+      "direct": "1:And|2:it came to pass|3:on the|6:third|4:day|,|7:and|8:look|,|+:a~Supplied for English syntax|9:man|10:came|11:from|12:the|…|,|13:from|14:the|15:people|16:of Saoul|,|17:and|20:his|19:clothes|+:were~Supplied for English syntax|21:torn apart|,|22:and|23:dirt|+:was~Supplied for English syntax|24:upon|27:his|26:head|.|28:And|29:it came to pass|30:when|33:he|32:entered|34:to|35:Daueid|,|36:and|37:he fell|38:upon|39:the|40:earth|41:and|42:he bowed down|43:to him|.",
+      "omit": {
+        "5": "English ordinal construction uses one article",
+        "18": "possessives replace articles",
+        "25": "possessives replace articles",
+        "31": "article nominalizes infinitive"
+      },
+      "transliteration": "kai|egenēthē|tē|hēmerai|tēi|tritēi|kai|idou|anēr|ēlthen|ek|tē|ek|tou|laou|Saoul|kai|ta|himatia|autou|dierrōgota|kai|gē|epi|tēs|kephalēs|autou|kai|egeneto|en|tōi|eiselthein|auton|pros|Daueid|kai|epesen|epi|tēn|gēn|kai|prosekynēsen|autōi",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "τρίτος",
+          "ADJ.DAT.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἰδού",
+          "FRAGMENT"
+        ],
+        [
+          "ἀνήρ",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἔρχομαι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "λαός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Σαούλ",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἱμάτιον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "διαρρήγνυμι",
+          "V.PERF.ACT.PTCP.NOM.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γῆ",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "κεφαλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "εἰσέρχομαι",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πίπτω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "προσκυνέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ]
+      ],
+      "notes": [
+        "The first source preposition and article have no noun; Greek then says from the people of Saoul."
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "and|said|to|him|David|where|from|this|you come|and|he said|to|him|from|camp of|Israel|I escaped",
+      "direct": "1:And|5:David|2:said|3:to|4:him|:|6,7:Where|9:do you come|7:from|?|10:And|11:he said|12:to|13:him|:|17:I escaped|14:from|+:the~Supplied for English syntax|15:camp of|16:Israel|.",
+      "omit": {
+        "8": "part of the Hebrew where-from expression"
+      },
+      "transliteration": "wa|yyōʾmer|l|ô|dāwiḏ|ʾê|mi|zzeh|tāḇôʾ|wa|yyōʾmer|ʾēlāy|w|mi|maḥănēh|yiśrāʾēl|nimlaṭtî"
+    },
+    "lxx": {
+      "literal": "and|said|Daueid|from where|you|you come|and|he said|to|him|out of|the|camp|of Israel|I|I escaped safely",
+      "direct": "1:And|3:Daueid|2:said|:|4:Where|6:do|5:you|6:come|4:from|?|7:And|8:he said|9:to|10:him|:|15:I|16:escaped safely|11:out of|12:the|13:camp|14:of Israel|.",
+      "omit": {},
+      "transliteration": "kai|eipen|Daueid|Pothen|sy|paraginēi|kai|eipen|pros|auton|Ek|tēs|parembolēs|Israēl|egō|diasesōmai",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "πόθεν",
+          "ADV"
+        ],
+        [
+          "σύ",
+          "PRON.NOM.SG.2"
+        ],
+        [
+          "παραγίνομαι",
+          "V.PRES.MID.IND.2SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "παρεμβολή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "διασῴζω",
+          "V.PERF.MID-PASS.IND.1SG"
+        ]
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "and|said|to|him|David|what|was|the|matter|tell|please|to|me|and|he said|that|fled|the|people|from|the|battle|and|also|many|fell|from|the|people|and|they died|and|also|Saul|and|Jonathan|son of|his|died",
+      "direct": "1:And|5:David|2:said|3:to|4:him|:|6:What|7:was|8:the|9:matter|?|11:Please|10:tell|13:me|.|14:And|15:he said|:|16:That|18:the|19:people|17:fled|20:from|21:the|22:battle|,|23:and|24:also|25:many|27:from|28:the|29:people|26:fell|30:and|31:they died|,|32:and|33:also|34:Saul|35:and|36:Jonathan|,|38:his|37:son|,|39:died|.",
+      "omit": {
+        "12": "English tell takes the addressee directly"
+      },
+      "transliteration": "wa|yyōʾmer|ʾēlāy|w|dāwiḏ|meh|hāyā|ha|ddāḇār|haggēḏ|nāʾ|li|y|wa|yyōʾmer|ʾăšer|nās|hā|ʿām|min|ha|mmilḥāmāh|wə|ḡam|harbē|nāp̄al|min|hā|ʿām|wa|yāmuṯû|wə|ḡam|šāʾûl|wi|yəhônāṯān|bən|ô|mēṯû"
+    },
+    "lxx": {
+      "literal": "and|said|to him|Daueid|what|the|matter|this|tell|me|and|he said|that|fled|the|people|from|the|war|and|have fallen|many|from|the|people|and|they died|and|he died|also|Saoul|and|Ionathan|the|son|his|he died",
+      "direct": "1:And|4:Daueid|2:said|3:to him|:|5:What|+:is~Supplied for English syntax|8:this|7:matter|?|9:Tell|10:me|.|11:And|12:he said|:|13:That|15:the|16:people|14:fled|17:from|18:the|19:war|,|20:and|22:many|23:from|24:the|25:people|21:have fallen|26:and|27:they died|,|28:and|30:also|31:Saoul|29:died|,|32:and|33:Ionathan|,|36:his|35:son|,|37:died|.",
+      "omit": {
+        "6": "demonstrative replaces article",
+        "34": "possessive replaces article"
+      },
+      "transliteration": "kai|eipen|autōi|Daueid|tis|ho|logos|houtos|apangeilon|moi|kai|eipen|hoti|Ephygen|ho|laos|ek|tou|polemou|kai|peptōkasi|polloi|ek|tou|laou|kai|apethanon|kai|apethanen|kai|Saoul|koi|Iōnathan|ho|hyios|autou|apethanen",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "τις",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "λόγος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.SG.M"
+        ],
+        [
+          "ἀπαγγέλλω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ἐγώ",
+          "PRON.DAT.SG.1"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "φεύγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "λαός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "πόλεμος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πίπτω",
+          "V.PERF.ACT.IND.3PL"
+        ],
+        [
+          "πολύς",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "λαός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀποθνῄσκω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀποθνῄσκω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Σαούλ",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἰωναθάν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἀποθνῄσκω",
+          "V.AOR.ACT.IND.3SG"
+        ]
+      ],
+      "notes": [
+        "Swete repeats a singular dying verb around the references to Saoul and Ionathan."
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "and|said|David|to|the|young man|the one|reporting|to|him|how|did you know|that|died|Saul|and|Jonathan|son of|his",
+      "direct": "1:And|3:David|2:said|4:to|5:the|6:young man|7:who|8:was reporting|9:to|10:him|:|11:How|12:did you know|13:that|15:Saul|16:and|17:Jonathan|,|19:his|18:son|,|14:died|?",
+      "omit": {},
+      "transliteration": "wa|yyōʾmer|dāwiḏ|ʾel|ha|nnaʿar|ha|maggîd|l|ô|ʾêḵ|yāḏaʿtā|kî|mēṯ|šāʾûl|wi|yəhônāṯān|bən|ô"
+    },
+    "lxx": {
+      "literal": "and|said|Daueid|to the|young man|the one|reporting|to him|how|do you know|that|has died|Saoul|and|Ionathan|the|son|his",
+      "direct": "1:And|3:Daueid|2:said|4:to the|5:young man|6:who|7:was reporting|8:to him|:|9:How|10:do you know|11:that|13:Saoul|14:and|15:Ionathan|,|18:his|17:son|,|12:have died|?",
+      "omit": {
+        "16": "possessive replaces article"
+      },
+      "transliteration": "kai|eipen|Daueid|tōi|paidariōi|tōi|apangellonti|autōi|Pōs|oidas|hoti|tethnēken|Saoul|kai|Iōnathan|ho|hyios|autou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "παιδάριον",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ἀπαγγέλλω",
+          "V.PRES.ACT.PTCP.DAT.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "πῶς",
+          "ADV"
+        ],
+        [
+          "οἶδα",
+          "V.PERF.ACT.IND.2SG"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "θνῄσκω",
+          "V.PERF.ACT.IND.3SG"
+        ],
+        [
+          "Σαούλ",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἰωναθάν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "and|said|the|young man|the one|reporting|to|him|happening|I happened|on|mountain of|the|Gilboa|and|look|Saul|leaning|upon|spear of|his|and|look|the|chariots|and|masters of|the|horsemen|had overtaken|him",
+      "direct": "1:And|3:the|4:young man|5:who|6:was reporting|7:to|8:him|2:said|:|10:I happened|9:by chance|+:to be~Supplied for English syntax|11:on|12:Mount|14:Gilboa|,|15:and|16:look|,|17:Saul|+:was~Supplied for English syntax|18:leaning|19:upon|21:his|20:spear|,|22:and|23:look|,|24:the|25:chariots|26:and|+:the~Supplied for English syntax|27:masters of|28:the|29:horsemen|30:had overtaken|31:him|.",
+      "omit": {
+        "13": "article before place name not expressed"
+      },
+      "transliteration": "wa|yyōʾmer|ha|nnaʿar|ha|maggîd|l|ô|niqrōʾ|niqrêtî|bə|har|ha|gilbōaʿ|wə|hinnēh|šāʾûl|nišʿān|ʿal|ḥănîṯ|ô|wə|hinnēh|hā|reḵeḇ|û|ḇaʿălê|ha|pārāšîm|hidbiqû|hû"
+    },
+    "lxx": {
+      "literal": "and|said|the|young man|the one|to him|by chance|they happened upon|on|the|mountain|the one|Gelboue|and|look|Saoul|was supported|upon|the|spear|his|and|look|the|chariots|and|the|cavalry chiefs|closed with|him",
+      "direct": "1:And|3:the|4:young man|5:the one|…|6:to him|2:said|:|7:By chance|8:they happened upon|9:on|10:the|11:mountain|12:of|13:Gelboue|,|14:and|15:look|,|16:Saoul|17:was supported|18:upon|21:his|20:spear|,|22:and|23:look|,|24:the|25:chariots|26:and|27:the|28:cavalry chiefs|29:closed with|30:him|.",
+      "omit": {
+        "19": "possessive replaces article"
+      },
+      "transliteration": "kai|eipen|to|paidarion|to|autōi|Periptōmati|periepesan|en|tōi|orei|tōi|Gelboue|koi|idou|Saoul|epestērikto|epi|to|dory|autou|kai|idou|ta|harmata|kai|hoi|hipparchai|synēpsan|autōi",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "παιδάριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "περίπτωμα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "περιπίπτω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ὄρος",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Γελβοῦε",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἰδού",
+          "FRAGMENT"
+        ],
+        [
+          "Σαούλ",
+          "PN.INDECL"
+        ],
+        [
+          "ἐπιστηρίζω",
+          "V.PLUPERF.PASS.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "δόρυ",
+          "N.NOM.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἰδού",
+          "FRAGMENT"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἅρμα",
+          "N.NOM.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἱππάρχης",
+          "N.NOM.PL.M"
+        ],
+        [
+          "συνάπτω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ]
+      ],
+      "notes": [
+        "Greek has an unexplained plural they happened upon and lacks the reporting verb after the article before to him."
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "and|he turned|after|him|and|he saw|me|and|he called|to|me|and|I said|look|me",
+      "direct": "1:And|2:he turned|3:behind|4:him|5:and|6:he saw|7:me|8:and|9:he called|10:to|11:me|.|12:And|13:I said|:|14:Here|+:am~Supplied for English syntax|15:I|.",
+      "omit": {},
+      "transliteration": "wa|yip̄en|ʾaḥărāy|w|wa|yirʾē|nî|wa|yyiqrāʾ|ʾēlā|y|wā|ʾōmar|hinnē|nî"
+    },
+    "lxx": {
+      "literal": "and|he looked|toward|the|things behind|him|and|and|he called|me|and|I said|look|I",
+      "direct": "1:And|2:he looked|3,5:behind|6:him|7:and|,|8:and|9:he called|10:me|.|11:And|12:I said|:|13:Here|+:am~Supplied for English syntax|14:I|.",
+      "omit": {
+        "4": "article nominalizes behind, not independently expressed"
+      },
+      "transliteration": "kai|epeblepsen|epi|ta|opisō|autou|kai|kai|ekalesen|me|kai|eipa|Idou|egō",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιβλέπω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὀπίσω",
+          "ADV"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "ἰδού",
+          "FRAGMENT"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ]
+      ],
+      "notes": [
+        "The Greek doubles the conjunction and does not say he saw me."
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "and|said|to|me|who|you|and|I said|to|him|Amalekite|I",
+      "direct": "1:And|+:he~Supplied for English syntax|2:said|3:to|4:me|:|5:Who|+:are~Supplied for English syntax|6:you|?|7:And|8:I said|9:to|10:him|:|12:I|+:am an~Supplied for English syntax|11:Amalekite|.",
+      "omit": {},
+      "transliteration": "wa|yyōʾmer|li|y|mî|ʾattāh|w|yʾmr|ʾēlāy|w|ʿămālēqî|ʾānōḵî"
+    },
+    "lxx": {
+      "literal": "and|he said|to me|who|are|you|and|I said|Amalekite|~incomplete syllable after Amalekite|~partial repetition of Amalekite|I|am",
+      "direct": "1:And|2:he said|3:to me|:|4:Who|5:are|6:you|?|7:And|8:I said|:|12:I|13:am|+:an~Supplied for English syntax|9:Amalekite|.",
+      "omit": {
+        "10": "incomplete syllable after Amalekite",
+        "11": "partial repetition of Amalekite"
+      },
+      "transliteration": "kai|eipen|moi|tis|ei|sy|kai|eipa|Amalēkeitēs|ke|itēs|egō|eimi",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐγώ",
+          "PRON.DAT.SG.1"
+        ],
+        [
+          "τις",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "εἰ",
+          "CONJ"
+        ],
+        [
+          "σύ",
+          "PRON.NOM.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "Ἀμαληκείτης",
+          "N.NOM.SG.M"
+        ],
+        [
+          "κε",
+          "FRAG"
+        ],
+        [
+          "ἴτης",
+          "FRAG"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.1SG"
+        ]
+      ],
+      "notes": [
+        "The two source fragments after Amalekite are not silently turned into additional words."
+      ]
+    }
+  },
+  "9": {
+    "mt": {
+      "literal": "and|said|to|me|stand|please|over|me|and|put to death|me|because|has seized|me|the|anguish|for|all|yet|life of|my|in|me",
+      "direct": "1:And|+:he~Supplied for English syntax|2:said|3:to|4:me|:|6:Please|5:stand|7:over|8:me|9:and|10:kill|11:me|,|12:because|15:the|16:anguish|13:has seized|14:me|,|17:for|18:all|21:my|20:life|+:is~Supplied for English syntax|19:still|22:in|23:me|.",
+      "omit": {},
+      "transliteration": "wa|yyōʾmer|ʾēla|y|ʿămād|nāʾ|ʿāla|y|û|mōtetē|nî|kî|ʾăḥāza|nî|ha|šāvāṣ|kî|ḵol|ʿôḏ|nap̄šî|y|bi|y",
+      "notes": [
+        "The exact sense of the rare Hebrew noun rendered anguish is uncertain."
+      ]
+    },
+    "lxx": {
+      "literal": "and|he said|to|me|stand|please|of me|and|put to death|me|because|has seized|me|darkness|terrible|because|all|the|life|my|in|me",
+      "direct": "1:And|+:he~Supplied for English syntax|2:he said|3:to|4:me|:|6:Please|5:stand|+:by~Supplied for English syntax|7:me|8:and|9:kill|10:me|,|11:because|15:terrible|14:darkness|12:has seized|13:me|,|16:because|17:all|20:my|19:life|+:is~Supplied for English syntax|21:in|22:me|.",
+      "omit": {
+        "18": "possessive replaces article"
+      },
+      "transliteration": "kai|eipen|pros|me|Stēthi|dē|mou|kai|thanatōson|me|oti|kateschen|me|skotos|deinon|hoti|pasa|hē|psychē|mou|en|emoi",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "ἵστημι",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "δή",
+          "PARTICLE"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "θανατόω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "κατέχω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "σκότος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "δεινός",
+          "A.NOM.SG.N"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ψυχή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ἐγώ",
+          "PRON.DAT.SG.1"
+        ]
+      ],
+      "notes": [
+        "Greek reads terrible darkness rather than the Hebrew rare noun."
+      ]
+    }
+  },
+  "10": {
+    "mt": {
+      "literal": "and|I stood|over|him|and|I put to death|him|because|I knew|that|not|he would live|after|falling of|his|and|I took|the|crown|which|on|head of|his|and|armlet|which|on|arm of|his|and|I brought|them|to|lord of|my|here",
+      "direct": "1:And|2:I stood|3:over|4:him|5:and|6:I killed|7:him|,|8:because|9:I knew|10:that|12:he would|11:not|12:live|13:after|15:his|14:fall|.|16:And|17:I took|18:the|19:crown|20:which|+:was~Supplied for English syntax|21:on|23:his|22:head|24:and|+:the~Supplied for English syntax|25:armlet|26:which|+:was~Supplied for English syntax|27:on|29:his|28:arm|,|30:and|31:I brought|32:them|33:to|35:my|34:lord|36:here|.",
+      "omit": {},
+      "transliteration": "wā|ʾeʿĕmōd|ʿālāy|w|wa|ʾămōtetē|hû|kî|yāḏaʿtî|kî|lōʾ|yiḥye|ʾaḥărê|nipl|ô|wā|ʾeqqaḥ|ha|nēzer|ʾăšer|ʿal|rōš|ô|wə|ʾeṣʿāḏāh|ʾăšer|ʿal|zərōʿ|ô|wā|ʾăvîʾē|m|ʾel|ʾăḏōnî|y|hēnnā"
+    },
+    "lxx": {
+      "literal": "and|I stood|over|him|and|I put to death|because|I knew|that|not|he will live|after|the|falling|of him|and|I took|the|royal emblem|the one|on|the|head|his|and|the|armlet|the one|on|of the|his|and|I have brought|them|to the|lord|my|here",
+      "direct": "1:And|2:I stood|3:over|4:him|5:and|6:I killed|+:him~Supplied for English syntax|,|7:because|8:I knew|9:that|11:he would|10:not|11:live|12:after|15:his|14:fall|.|16:And|17:I took|18:the|19:royal emblem|20:that was|21:on|24:his|23:head|25:and|26:the|27:armlet|28:that was|29:on|31:his|…|,|32:and|33:I have brought|34:them|35:to|37:my|36:lord|38:here|.",
+      "omit": {
+        "13": "article nominalizes infinitive",
+        "22": "possessive replaces article",
+        "30": "article before absent noun not separate in English"
+      },
+      "transliteration": "kai|epestēn|ep|auton|kai|ethanatōsa|hoti|ēidein|hoti|ou|zēsetai|meta|to|pesein|auton|kai|elabon|to|basileion|to|epi|tēn|kephalēn|autou|kai|ton|chlidōna|ton|epi|tou|autou|kai|enēnocha|auta|tōi|kyriōi|mou|hōde",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐφίστημι",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "θανατόω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "οἶδα",
+          "V.PLUP.ACT.IND.1SG"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ζάω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "μετά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πίπτω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαμβάνω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "βασίλειος",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "κεφαλή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "χλιδών",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "φέρω",
+          "V.PERF.ACT.IND.1SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ὧδε",
+          "ADV"
+        ]
+      ],
+      "notes": [
+        "The Greek has no written object of killing and lacks the noun after his in the armlet clause."
+      ]
+    }
+  },
+  "11": {
+    "mt": {
+      "literal": "and|took hold|David|of|garments of|his|and|he tore|them|and|also|all|the|men|who|with|him",
+      "direct": "1:And|3:David|2:took hold|4:of|6:his|5:garments|7:and|8:he tore|9:them|,|10:and|11:also|12:all|13:the|14:men|15:who|+:were~Supplied for English syntax|16:with|17:him|+:did so~Supplied for English syntax|.",
+      "omit": {},
+      "transliteration": "wa|yaḥăzēq|dāwiḏ|ḇ|vgd|w|wa|yiqrāʿē|m|wə|ḡam|kol|hā|ʾănāšîm|ʾăšer|ʾitt|ô"
+    },
+    "lxx": {
+      "literal": "and|took hold|Daueid|of the|garments|his|and|he tore|them|and|all|the|men|the ones|with|him|they tore|the|garments|their",
+      "direct": "1:And|3:Daueid|2:took hold|4:of|6:his|5:garments|7:and|8:he tore|9:them|,|10:and|11:all|12:the|13:men|14:who were|15:with|16:him|17:tore|20:their|19:garments|.",
+      "omit": {
+        "18": "possessive replaces article"
+      },
+      "transliteration": "kai|ekratēsen|Daueid|tōn|himatiōn|autou|kai|dierrēxen|auta|kai|pantes|hoi|andres|hoi|met|autou|dierrēxan|ta|himatia|autōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κρατέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἱμάτιον",
+          "N.GEN.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "διαρρήγνυμι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἀνήρ",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "μετά",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "διαρρήγνυμι",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἱμάτιον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ]
+    }
+  },
+  "12": {
+    "mt": {
+      "literal": "and|they mourned|and|they wept|and|they fasted|until|the|evening|for|Saul|and|for|Jonathan|son of|his|and|for|people of|YHWH|and|for|house of|Israel|because|they fell|by the|sword",
+      "direct": "1:And|2:they mourned|3:and|4:they wept|5:and|6:they fasted|7:until|8:the|9:evening|10:for|11:Saul|12:and|13:for|14:Jonathan|,|16:his|15:son|,|17:and|18:for|+:the~Supplied for English syntax|19:people of|20:YHWH|21:and|22:for|+:the~Supplied for English syntax|23:house of|24:Israel|,|25:because|26:they fell|27:by the|28:sword|.",
+      "omit": {},
+      "transliteration": "wa|yispəḏû|wa|yyiḇkû|wa|yāṣumû|ʿaḏ|hā|ʿereḇ|ʿal|šāʾûl|wə|ʿal|yəhônāṯān|bən|ô|wə|ʿal|ʿam|YHWH|wə|ʿal|bêṯ|yiśrāʾēl|kî|nāp̄əlû|be|ḥāreḇ"
+    },
+    "lxx": {
+      "literal": "and|they mourned|and|they fasted|and|they wept|until|evening|for|Saoul|and|for|Ionathan|the|son|his|and|for|the|people|of Jouda|and|for|the|house|of Israel|because|they were struck|with|sword",
+      "direct": "1:And|2:they mourned|3:and|4:they fasted|5:and|6:they wept|7:until|8:evening|9:for|10:Saoul|11:and|12:for|13:Ionathan|,|16:his|15:son|,|17:and|18:for|19:the|20:people|21:of Jouda|22:and|23:for|24:the|25:house|26:of Israel|,|27:because|28:they were struck|29:with|+:the~Supplied for English syntax|30:sword|.",
+      "omit": {
+        "14": "possessive replaces article"
+      },
+      "transliteration": "kai|ekopsanto|kai|enēsteusan|kai|eklausan|heōs|deilēs|epi|Saoul|kai|epi|Iōnathan|ton|hyion|autou|kai|epi|ton|laon|Iouda|kai|epi|ton|oikon|Israēl|hoti|eplēgēsan|en|rhomphaiai",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κόπτομαι",
+          "V.AOR.MID.IND.3PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "νηστεύω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κλαίω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "δείλη",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Σαούλ",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Ἰωναθάν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "υἱός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "λαός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "Ἰούδα",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "πλήσσω",
+          "V.AOR.PASS.IND.3PL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ῥομφαία",
+          "N.DAT.SG.F"
+        ]
+      ],
+      "notes": [
+        "Greek reverses the order of weeping and fasting and says people of Jouda where Hebrew reads people of YHWH."
+      ]
+    }
+  },
+  "13": {
+    "mt": {
+      "literal": "and|said|David|to|the|young man|the one|reporting|to|him|where|from|this|you|and|he said|son of|man|sojourner|Amalekite|I",
+      "direct": "1:And|3:David|2:said|4:to|5:the|6:young man|7:who|8:was reporting|9:to|10:him|:|11,12:Where are|14:you|12:from|?|15:And|16:he said|:|21:I|+:am the~Supplied for English syntax|17:son of|+:an~Supplied for English syntax|20:Amalekite|18:man|,|+:a~Supplied for English syntax|19:sojourner|.",
+      "omit": {
+        "13": "part of Hebrew where-from expression not separate in English"
+      },
+      "transliteration": "wa|yyōʾmer|dāwiḏ|ʾel|ha|nnaʿar|ha|maggîd|l|ô|ʾê|mi|zzeh|ʾattāh|wa|yyōʾmer|ben|ʾîš|gēr|ʿămālēqî|ʾānōḵî"
+    },
+    "lxx": {
+      "literal": "and|said|Daueid|to the|young man|the one|reporting|to him|where from|are|you|and|he said|son of|man|resident alien|Amalekite|I|am",
+      "direct": "1:And|3:Daueid|2:said|4:to the|5:young man|6:who|7:was reporting|8:to him|:|9:Where|10:are|11:you|9:from|?|12:And|13:he said|:|18:I|19:am|+:the~Supplied for English syntax|14:son of|+:an~Supplied for English syntax|17:Amalekite|15:man|,|+:a~Supplied for English syntax|16:resident alien|.",
+      "omit": {},
+      "transliteration": "kai|eipen|Daueid|tōi|paidariōi|tōi|apangellonti|autōi|Pothen|ei|sy|kai|eipen|Hyios|andros|paroikou|Amalēkeitou|egō|eimi",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "παιδάριον",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ἀπαγγέλλω",
+          "V.PRES.ACT.PTCP.DAT.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "πόθεν",
+          "ADV"
+        ],
+        [
+          "εἰ",
+          "CONJ"
+        ],
+        [
+          "σύ",
+          "PRON.NOM.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἀνήρ",
+          "N.GEN.SG.M"
+        ],
+        [
+          "πάροικος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἀμαληκείτης",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.1SG"
+        ]
+      ]
+    }
+  },
+  "14": {
+    "mt": {
+      "literal": "and|said|to|him|David|how|not|you feared|to|send out|hand of|your|to|destroy|∅|anointed one of|YHWH",
+      "direct": "1:And|5:David|2:said|3:to|4:him|:|6:How|8:were you|7:not|8:afraid|9:to|10:stretch out|12:your|11:hand|13:to|14:destroy|+:the~Supplied for English syntax|16:anointed one of|17:YHWH|?",
+      "omit": {
+        "15": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wa|yyōʾmer|ʾēlāy|w|dāwiḏ|ʾêḵ|lōʾ|yārēʾṯā|li|šəlōaḥ|yāḏə|ḵā|lə|šaḥēṯ|ʾeṯ|mešîaḥ|YHWH"
+    },
+    "lxx": {
+      "literal": "and|said|to him|Daueid|how|not|were you afraid|to lay|hand|your|~isolated iota|the|anointed one|of Lord",
+      "direct": "1:And|4:Daueid|2:said|3:to him|:|5:How|7:were you|6:not|7:afraid|8:to lay|10:your|9:hand|+:on~Supplied for English syntax|12:the|13:anointed one|14:of the Lord|?",
+      "omit": {
+        "11": "isolated iota"
+      },
+      "transliteration": "kai|eipen|autōi|Daueid|Ēōs|ouk|ephobēthēs|epenenkein|cheira|sou|i|ton|christon|Kyriou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "πῶς",
+          "ADV"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "φοβέομαι",
+          "V.AOR.PASS.IND.2SG"
+        ],
+        [
+          "ἐπιφέρω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "χείρ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ι",
+          "FRAG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "χριστός",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "Greek spells the interrogative Ἠὼς and has an isolated iota at the point where a preposition would stand."
+      ]
+    }
+  },
+  "15": {
+    "mt": {
+      "literal": "and|called|David|to|one|from|the|young men|and|he said|come near|strike|against|him|and|he struck|him|and|he died",
+      "direct": "1:And|3:David|2:called|4:to|5:one|6:of|7:the|8:young men|9:and|10:he said|:|11:Come near|,|12:strike|14:him|.|15:And|16:he struck|17:him|18:and|19:he died|.",
+      "omit": {
+        "13": "English strike takes the object directly"
+      },
+      "transliteration": "wa|yyiqrāʾ|ḏāwiḏ|lə|ʾaḥaḏ|mē|ha|nnəʿārîm|wa|yyōʾmer|gaš|pegaʿ|b|ô|wa|yyakkē|hû|wa|yyāmōṯ"
+    },
+    "lxx": {
+      "literal": "and|called|Daueid|one|of the|young men|his|and|he said|having approached|go to meet|him|and|he struck|him|and|he died",
+      "direct": "1:And|3:Daueid|2:called|4:one|5:of|7:his|6:young men|8:and|9:he said|:|10:Come near|,|11:go to meet|12:him|.|13:And|14:he struck|15:him|16:and|17:he died|.",
+      "omit": {},
+      "transliteration": "kai|ekalesen|Daueid|hin|tōn|paidariōn|autou|kai|eipen|Proselthōn|apantēson|autō|kai|epataxen|auton|kai|apethanen",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "εἷς",
+          "A.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "παιδάριον",
+          "N.GEN.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "προσέρχομαι",
+          "V.AOR.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "ἀπαντάω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πατάσσω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀποθνῄσκω",
+          "V.AOR.ACT.IND.3SG"
+        ]
+      ]
+    }
+  },
+  "16": {
+    "mt": {
+      "literal": "and|said|to|him|David|blood of|your|upon|head of|your|because|mouth of|your|answered|against|you|to|say|I|I put to death|∅|anointed one of|YHWH",
+      "direct": "1:And|5:David|2:said|3:to|4:him|:|7:Your|6:blood|+:is~Supplied for English syntax|8:upon|10:your|9:head|,|11:because|13:your|12:mouth|14:testified|15:against|16:you|,|17,18:saying|:|19:I|20:put to death|+:the~Supplied for English syntax|22:anointed one of|23:YHWH|.",
+      "omit": {
+        "21": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wa|yyōʾmer|ʾēlāy|w|dāwiḏ|dmy|ḵ|ʿal|rōʾše|ḵā|kî|p̄î|ḵā|ʿānāh|ḇə|ḵā|lē|ʾmōr|ʾānōḵî|mōtattî|ʾeṯ|mešîaḥ|YHWH"
+    },
+    "lxx": {
+      "literal": "and|said|Daueid|to|him|the|blood|your|upon|the|head|your|because|the|mouth|your|answered|against|you|saying|that|I put to death|I put to death|the|anointed one|of Lord",
+      "direct": "1:And|3:Daueid|2:said|4:to|5:him|:|8:Your|7:blood|+:is~Supplied for English syntax|9:upon|12:your|11:head|,|13:because|16:your|15:mouth|17:testified|18:against|19:you|,|20:saying|21:that|22:I put to death|,|23:I put to death|24:the|25:anointed one|26:of the Lord|.",
+      "omit": {
+        "6": "possessives replace articles",
+        "10": "possessives replace articles",
+        "14": "possessives replace articles"
+      },
+      "transliteration": "kai|eipen|Daueid|pros|auton|To|haima|sou|epi|tēn|kephalēn|sou|hoti|to|stoma|sou|apekrithē|kata|sou|legōn|hoti|ethanatōsa|ethanatōsa|ton|christon|kyriou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "αἷμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "κεφαλή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "στόμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἀποκρίνομαι",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "θανατόω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "θανατόω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "χριστός",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "Both printed Greek killing verbs remain distinct, though the Hebrew has only one."
+      ]
+    }
+  },
+  "17": {
+    "mt": {
+      "literal": "and|lamented|David|∅|the|lament|the|this|over|Saul|and|over|Jonathan|son of|his",
+      "direct": "1:And|3:David|2:lamented|8:this|6:lament|9:over|10:Saul|11:and|12:over|13:Jonathan|,|15:his|14:son|.",
+      "omit": {
+        "5": "demonstrative replaces articles",
+        "7": "demonstrative replaces articles",
+        "4": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wa|yeqōnēn|dāwiḏ|ʾeṯ|ha|qînâ|ha|zzōʾṯ|ʿal|šāʾûl|wə|ʿal|yəhônāṯān|bən|ô"
+    },
+    "lxx": {
+      "literal": "and|lamented|Daueid|the|lament|this|over|Saoul|and|over|Ionathan|the|son|his",
+      "direct": "1:And|3:Daueid|2:lamented|6:this|5:lament|7:over|8:Saoul|9:and|10:over|11:Ionathan|,|14:his|13:son|.",
+      "omit": {
+        "4": "demonstrative replaces article",
+        "12": "possessive replaces article"
+      },
+      "transliteration": "Kai|ethrēnēsen|Daueid|ton|thrēnon|touton|epi|Saoul|kai|epi|Iōnathan|ton|hyion|autou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "θρηνέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "θρῆνος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Σαούλ",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Ἰωναθάν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "υἱός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ]
+    }
+  },
+  "18": {
+    "mt": {
+      "literal": "and|he said|to|teach|sons of|Judah|bow|look|it is written|on|book of|the|upright one",
+      "direct": "1:And|2:he said|3:to|4:teach|+:the~Supplied for English syntax|5:sons of|6:Judah|+:the~Supplied for English syntax|7:bow|.|8:Look|,|9:it is written|10:in|+:the~Supplied for English syntax|11:book of|12:the|13:upright one|.",
+      "omit": {},
+      "transliteration": "wa|yyōʾmer|lə|lammēḏ|bənê|yəhûḏāh|qāšet|hinnēh|ḵəṯûḇâ|ʿal|sēp̄er|ha|yāšār",
+      "notes": [
+        "Hebrew says bow; Greek does not contain the word."
+      ]
+    },
+    "lxx": {
+      "literal": "and|he said|of the|to teach|the|sons|of Jouda|look|it has been written|upon|book|of the|upright one",
+      "direct": "1:And|2:he said|4:to teach|5:the|6:sons|7:of Jouda|.|8:Look|,|9:it has been written|10:in|+:the~Supplied for English syntax|11:book|12:of the|13:upright one|.",
+      "omit": {
+        "3": "article nominalizes infinitive"
+      },
+      "transliteration": "kai|eipen|tou|didaxai|tous|hyious|Iouda|idou|gegraptai|epi|bibliou|tou|euthous",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "διδάσκω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "Ἰούδα",
+          "PROPN"
+        ],
+        [
+          "ἰδού",
+          "FRAGMENT"
+        ],
+        [
+          "γράφω",
+          "V.PERF.PASS.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "βιβλίον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "εὐθύς",
+          "A.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "Nothing corresponding to the Hebrew noun bow is printed."
+      ]
+    }
+  },
+  "19": {
+    "mt": {
+      "literal": "the|splendor of|Israel|upon|high places of|your|slain|how|have fallen|mighty ones",
+      "direct": "1:The|2:splendor of|3:Israel|7:slain|4:upon|6:your|5:high places|!|8:How|+:the~Supplied for English syntax|10:mighty ones|9:have fallen|!",
+      "omit": {},
+      "transliteration": "ha|ṣəḇî|yiśrāʾēl|ʿal|bāmōtê|ḵā|ḥālāl|ʾêḵ|nāp̄əlû|gibbôrîm",
+      "notes": [
+        "The initial Hebrew word can denote splendor or a gazelle; the first line has no explicit finite verb."
+      ]
+    },
+    "lxx": {
+      "literal": "set up a pillar|Israel|for|of the|dead|upon|the|high places|your|wounded ones|how|fell|mighty ones",
+      "direct": "1:Set up a pillar|,|2:Israel|,|3:for|4:the|5:dead|6:upon|9:your|8:high places|,|10:wounded ones|!|11:How|+:the~Supplied for English syntax|13:mighty ones|12:fell|!",
+      "omit": {
+        "7": "possessive replaces article"
+      },
+      "transliteration": "Stēlōson|Israēl|hyper|tōn|tithnēkotōn|epi|ta|hypsb|sou|traumatiōn|pōs|epesan|dynatoi",
+      "morphology": [
+        [
+          "στηλόω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ὑπέρ",
+          "PREP"
+        ],
+        [
+          [
+            "τῶν",
+            "ὁ",
+            "ART.GEN.PL.M"
+          ],
+          [
+            "τιθνηκότων",
+            "θνῄσκω",
+            "V.PERF.ACT.PTCP.GEN.PL.M"
+          ]
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὕψος",
+          "FRAG"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "τραυματίας",
+          "N.GEN.PL.M"
+        ],
+        [
+          "πῶς",
+          "ADV"
+        ],
+        [
+          "πίπτω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "δυνατός",
+          "ADJ.NOM.PL.M"
+        ]
+      ],
+      "notes": [
+        "Swete has an imperative and a fused article and dying form, plus the damaged high-places spelling. The direct reads the latter contextually."
+      ]
+    }
+  },
+  "20": {
+    "mt": {
+      "literal": "not|tell|in|Gath|not|announce good news|in|streets of|Ashkelon|lest|rejoice|daughters of|Philistines|lest|exult|daughters of|the|uncircumcised",
+      "direct": "2:Do|1:not|2:tell|3:in|4:Gath|;|6:do|5:not|6:announce good news|7:in|+:the~Supplied for English syntax|8:streets of|9:Ashkelon|,|10:lest|+:the~Supplied for English syntax|12:daughters of|+:the~Supplied for English syntax|13:Philistines|11:rejoice|,|14:lest|+:the~Supplied for English syntax|16:daughters of|17:the|18:uncircumcised|15:exult|.",
+      "omit": {},
+      "transliteration": "ʾal|taggîḏû|ḇə|ḡaṯ|ʾal|tevaśśerû|bə|ḥûṣōt|ʾašqəlôn|pen|tiśmaḥnâ|bənôṯ|pəlištîm|pen|taʿălōznâ|bənôṯ|hā|ʿărēlîm"
+    },
+    "lxx": {
+      "literal": "not|report|in|Geth|and|not|announce good news|in|the|streets|of Askalon|lest|ever|rejoice|daughters|of foreigners|lest|ever|exult|daughters|of the|uncircumcised",
+      "direct": "2:Do|1:not|2:report|3:in|4:Geth|,|5:and|7:do|6:not|7:announce good news|8:in|9:the|10:streets|11:of Askalon|,|12,13:lest|+:the~Supplied for English syntax|15:daughters|16:of foreigners|14:rejoice|,|17,18:lest|+:the~Supplied for English syntax|20:daughters|21:of the|22:uncircumcised|19:exult|.",
+      "omit": {},
+      "transliteration": "mē|anangeilēte|en|Geth|kai|mē|euallelisēsthe|en|tais|exodois|Askalōnos|mē|pote|euphranthōsin|thygateres|allophylōn|mē|pote|agalliasōntai|thygateres|tōn|aperitmētōn",
+      "morphology": [
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἀναγγέλλω",
+          "V.AOR.ACT.SUBJ.2PL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "Γέθ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "εὐαγγελίζω",
+          "V.AOR.MID.SUBJ.2PL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.F"
+        ],
+        [
+          "ἔξοδος",
+          "N.DAT.PL.F"
+        ],
+        [
+          "Ἀσκάλων",
+          "N.GEN.SG.F"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ποτε",
+          "PARTICLE"
+        ],
+        [
+          "εὐφραίνω",
+          "V.AOR.PASS.SUBJ.3PL"
+        ],
+        [
+          "θυγάτηρ",
+          "N.NOM.PL.F"
+        ],
+        [
+          "ἀλλόφυλος",
+          "N.GEN.PL.M"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ποτε",
+          "PARTICLE"
+        ],
+        [
+          "ἀγαλλιάω",
+          "V.AOR.MID.SUBJ.3PL"
+        ],
+        [
+          "θυγάτηρ",
+          "N.NOM.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἀπερίτμητος",
+          "ADJ.GEN.PL.M"
+        ]
+      ]
+    }
+  },
+  "21": {
+    "mt": {
+      "literal": "mountains of|in the|Gilboa|not|dew|and|not|rain|upon|you|and|fields of|contributions|because|there|was rejected|shield of|mighty men|shield of|Saul|without|anointing|with the|oil",
+      "direct": "1:Mountains|2:of|3:Gilboa|,|+:may there be~Supplied for English syntax|4:no|5:dew|6:and|7:no|8:rain|9:upon|10:you|,|11:and|12:fields of|13:contributions|.|14:For|15:there|+:the~Supplied for English syntax|17:shield of|+:the~Supplied for English syntax|18:mighty men|16:was rejected|,|+:the~Supplied for English syntax|19:shield of|20:Saul|,|21:without|22:anointing|23:with|24:oil|.",
+      "omit": {},
+      "transliteration": "hārê|ḇa|gilbōaʿ|ʾal|ṭal|wə|ʾal|māṭār|ʿălê|ḵem|û|śəḏê|terûmōt|kî|šām|nigʿal|māḡēn|gibbôrîm|māḡēn|šāʾûl|bəlî|māšîaḥ|ba|ššāmen"
+    },
+    "lxx": {
+      "literal": "mountains|the ones|in|Gelboue|not|may descend|dew|and|not|rain|upon|you|and|fields|not|may descend|dew|and|not|rain|upon|you|and|fields|of first fruits|shield|of Saoul|not|was anointed|with|oil",
+      "direct": "1:Mountains|2:that are|3:in|4:Gelboue|,|6:may|5:no|7:dew|6:descend|8:and|9:no|10:rain|11:upon|12:you|,|13:and|14:fields|.|16:May|15:no|17:dew|16:descend|18:and|19:no|20:rain|21:upon|22:you|,|23:and|24:fields|25:of first fruits|.|+:The~Supplied for English syntax|26:shield|27:of Saoul|29:was|28:not|29:anointed|30:with|31:oil|.",
+      "omit": {},
+      "transliteration": "orē|ta|en|Gelboue|mē|katabēi|drosos|kai|mē|hyetos|eph|hymas|kai|agroi|mē|katabēi|drosos|kai|mē|hyetos|eph᾿|hymas|kai|agroi|aparchōn|thyreos|Saoul|ouk|echristhē|en|elaiōi",
+      "morphology": [
+        [
+          "ὄρος",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "Γελβοῦε",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "καταβαίνω",
+          "V.AOR.ACT.SUBJ.3SG"
+        ],
+        [
+          "δρόσος",
+          "N.NOM.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ὑετός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.ACC.PL.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀγρός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "καταβαίνω",
+          "V.AOR.ACT.SUBJ.3SG"
+        ],
+        [
+          "δρόσος",
+          "N.NOM.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ὑετός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.ACC.PL.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀγρός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ἀπαρχή",
+          "N.GEN.PL.F"
+        ],
+        [
+          "θυρεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Σαούλ",
+          "PN.INDECL"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "χρίω",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ἔλαιον",
+          "N.DAT.SG.N"
+        ]
+      ],
+      "notes": [
+        "The pinned Greek repeats the dew and rain clauses, and lacks the Hebrew phrase about the shield of mighty men."
+      ]
+    }
+  },
+  "22": {
+    "mt": {
+      "literal": "from|blood of|slain|from|fat of|mighty ones|bow of|Jonathan|not|turned back|backward|and|sword of|Saul|not|returned|empty",
+      "direct": "1:From|+:the~Supplied for English syntax|2:blood of|+:the~Supplied for English syntax|3:slain|,|4:from|+:the~Supplied for English syntax|5:fat of|+:the~Supplied for English syntax|6:mighty ones|,|+:the~Supplied for English syntax|7:bow of|8:Jonathan|10:did|9:not|10:turn|11:back|,|12:and|+:the~Supplied for English syntax|13:sword of|14:Saul|16:did|15:not|16:return|17:empty|.",
+      "omit": {},
+      "transliteration": "mi|dam|ḥălālîm|mē|ḥēleḇ|gibbôrîm|qešeṯ|yəhônāṯān|lōʾ|nāśôg|ʾāḥôr|wə|ḥereḇ|šāʾûl|lōʾ|ṯāšûḇ|rêqām"
+    },
+    "lxx": {
+      "literal": "from|blood|of wounded ones|from|fat|of mighty ones|bow|of Ionathan|not|turned away|empty|toward|the|backward things|and|sword|of Saoul|not|bent back|empty",
+      "direct": "1:From|+:the~Supplied for English syntax|2:blood|3:of wounded ones|,|4:from|+:the~Supplied for English syntax|5:fat|6:of mighty ones|,|+:the~Supplied for English syntax|7:bow|8:of Ionathan|10:did|9:not|10:turn|12,14:back|11:empty|,|15:and|+:the~Supplied for English syntax|16:sword|17:of Saoul|19:did|18:not|19:turn back|20:empty|.",
+      "omit": {
+        "13": "article nominalizes the Greek expression of direction"
+      },
+      "transliteration": "aph᾿|haimatos|traumatiōn|apo|steatos|dynatōn|toxon|Iōnathan|ouk|apestraphē|kenon|eis|ta|opisō|kai|rhomphaia|Saoul|ouk|anekampsen|kenē",
+      "morphology": [
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "αἷμα",
+          "N.GEN.SG.N"
+        ],
+        [
+          "τραυματίας",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "στέαρ",
+          "N.GEN.SG.N"
+        ],
+        [
+          "δυνατός",
+          "ADJ.GEN.PL.M"
+        ],
+        [
+          "τόξον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "Ἰωναθάν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἀποστρέφω",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "κενός",
+          "ADJ.ACC.SG.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὀπίσω",
+          "ADV"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ῥομφαία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "Σαούλ",
+          "PN.INDECL"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἀνακάμπτω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κενός",
+          "ADJ.NOM.SG.F"
+        ]
+      ]
+    }
+  },
+  "23": {
+    "mt": {
+      "literal": "Saul|and|Jonathan|the ones|beloved|and|the ones|pleasant|in|lives of|their|and|in|death of|their|not|they were separated|than|eagles|were swift|than|lions|they were strong",
+      "direct": "1:Saul|2:and|3:Jonathan|,|4:the ones|5:beloved|6:and|7:the ones|8:pleasant|9:in|11:their|10:lives|,|12:and|13:in|15:their|14:death|17:they were|16:not|17:separated|.|+:They~Supplied for English syntax|20:were swifter|18:than|19:eagles|,|23:stronger|21:than|22:lions|.",
+      "omit": {},
+      "transliteration": "šāʾûl|wi|yəhônāṯān|ha|neʾĕhāvîm|wə|ha|neʿîmîm|bə|ḥayyê|hem|û|ḇə|môtā|m|lōʾ|niprādû|mi|nešārîm|qallû|mē|ʾărāyôṯ|gāvērû"
+    },
+    "lxx": {
+      "literal": "Saoul|and|Ionathan|the ones|beloved|and|lovely|not|having been separated|in|the|life|their|and|in|the|death|of these|not|above|eagles|swift|and|above|lions|became strong",
+      "direct": "1:Saoul|2:and|3:Ionathan|,|4:the ones|5:beloved|6:and|7:lovely|,|8:not|9:separated|10:in|13:their|12:life|14:and|15:in|16:the|17:death|18:of these|.|+:They were~Supplied for English syntax|19:not|22:swifter|20:than|21:eagles|,|23:and|26:became stronger|24:than|25:lions|.",
+      "omit": {
+        "11": "possessive replaces article"
+      },
+      "transliteration": "Saoul|kai|Iōnathan|hoi|ēgapēmenoi|koi|hōraioi|ou|diakechōrismenoi|en|tēi|zōēi|autōn|kai|en|tō|thanatō|houtōn|ou|hyper|aetous|kouphoi|kai|hyper|leontas|ekrataiōthēsan",
+      "morphology": [
+        [
+          "Σαούλ",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἰωναθάν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἀγαπάω",
+          "V.PERF.MID-PASS.PTCP.NOM.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὡραῖος",
+          "A.NOM.PL.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "διαχωρίζω",
+          "V.PERF.MID-PASS.PTCP.NOM.PL.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ζωή",
+          "N.DAT.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          [
+            "θανάτω",
+            "θάνατος",
+            "N.DAT.SG.M"
+          ],
+          [
+            "οὕτων",
+            "οὗτος",
+            "FRAG"
+          ]
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ὑπέρ",
+          "PREP"
+        ],
+        [
+          "ἀετός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "κοῦφος",
+          "A.NOM.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὑπέρ",
+          "PREP"
+        ],
+        [
+          "λέων",
+          "N.ACC.PL.M"
+        ],
+        [
+          "κραταιόω",
+          "V.AOR.PASS.IND.3PL"
+        ]
+      ],
+      "notes": [
+        "The fused Greek death form is damaged. The second negative is visible before the eagles, unlike the Hebrew."
+      ]
+    }
+  },
+  "24": {
+    "mt": {
+      "literal": "daughters of|Israel|over|Saul|weep|the one|clothing|you|scarlet|with|delights|the one|putting on|ornament of|gold|upon|garments of|your",
+      "direct": "1:Daughters of|2:Israel|,|5:weep|3:over|4:Saul|,|6:who|7:clothed|8:you|+:in~Supplied for English syntax|9:scarlet|10:with|11:delights|,|12:who|13:put|14:ornament of|15:gold|16:upon|18:your|17:garments|.",
+      "omit": {},
+      "transliteration": "bənôṯ|yiśrāʾēl|ʾel|šāʾûl|bekênâ|ha|malbîš|ḵem|šānî|ʿim|ʿădānîm|ha|mmaʿăleh|ʿădî|zāhāḇ|ʿal|levûš|ḵen"
+    },
+    "lxx": {
+      "literal": "daughters|of Israel|over|Saoul|weep|weep|the one|clothing|you|scarlet garments|with|adornment|your|the one|bringing up|ornament|golden|upon|the|garments",
+      "direct": "1:Daughters|2:of Israel|,|5:weep|,|6:weep|3:over|4:Saoul|,|7:who|8:clothed|9:you|+:in~Supplied for English syntax|10:scarlet garments|11:with|13:your|12:adornment|,|14:who|15:put|17:golden|16:ornament|18:upon|19:the|20:garments|.",
+      "omit": {},
+      "transliteration": "thygateres|Israēl|epi|Saoul|klausate|klausate|ton|endidyskonta|hymas|kokkina|meta|kosmou|hymōn|ton|anapheronta|kosmon|chrysoun|epi|ta|endymata",
+      "morphology": [
+        [
+          "θυγάτηρ",
+          "N.NOM.PL.F"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Σαούλ",
+          "PN.INDECL"
+        ],
+        [
+          "κλαίω",
+          "V.AOR.ACT.IMP.2PL"
+        ],
+        [
+          "κλαίω",
+          "V.AOR.ACT.IMP.2PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "ἐνδιδύσκω",
+          "V.PRES.ACT.PTCP.ACC.SG.M"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.ACC.PL.2"
+        ],
+        [
+          "κόκκινος",
+          "A.ACC.PL.N"
+        ],
+        [
+          "μετά",
+          "PREP"
+        ],
+        [
+          "κόσμος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "ἀναφέρω",
+          "V.PRES.ACT.PTCP.ACC.SG.M"
+        ],
+        [
+          "κόσμος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "χρυσοῦς",
+          "ADJ.ACC.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἔνδυμα",
+          "N.ACC.PL.N"
+        ]
+      ],
+      "notes": [
+        "The Greek has two distinct commands to weep and says your adornment."
+      ]
+    }
+  },
+  "25": {
+    "mt": {
+      "literal": "how|fell|mighty ones|in|midst of|the|battle|Jonathan|on|high places of|your|slain",
+      "direct": "1:How|+:the~Supplied for English syntax|3:mighty ones|2:fell|4,5:in the midst of|6:the|7:battle|!|8:Jonathan|12:slain|9:on|11:your|10:high places|!",
+      "omit": {},
+      "transliteration": "ʾêḵ|nāp̄əlû|gibbōrîm|bə|ṯôḵ|ha|mmilḥāmāh|yəhônāṯān|ʿal|bāmōtê|ḵā|ḥālāl"
+    },
+    "lxx": {
+      "literal": "how|fell|mighty ones|in|midst|of the|war|Ionathan|on|the|high places|your",
+      "direct": "1:How|+:the~Supplied for English syntax|3:mighty ones|2:fell|4,5:in the midst|6:of the|7:war|!|8:Ionathan|9:on|12:your|11:high places|…",
+      "omit": {
+        "10": "possessive replaces article"
+      },
+      "transliteration": "pōs|epesan|dynatoi|en|mesōi|tou|polemou|Iōnathan|epi|ta|hypsē|sou",
+      "morphology": [
+        [
+          "πῶς",
+          "ADV"
+        ],
+        [
+          "πίπτω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "δυνατός",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "μέσος",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "πόλεμος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἰωναθάν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὕψος",
+          "N.ACC.PL.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "notes": [
+        "Greek does not repeat a predicate after Ionathan here."
+      ]
+    }
+  },
+  "26": {
+    "mt": {
+      "literal": "distress|to|me|over|you|brother of|my|Jonathan|you were pleasant|to|me|very|was wonderful|love of|your|to|me|more than|love of|women",
+      "direct": "2,3:I am in|1:distress|4:over|5:you|,|7:my|6:brother|8:Jonathan|.|9:You were|12:very|9:pleasant|10:to|11:me|.|15:Your|14:love|13:was wonderful|16:to|17:me|18:more than|+:the~Supplied for English syntax|19:love of|20:women|.",
+      "omit": {},
+      "transliteration": "ṣar|li|y|ʿālê|ḵā|ʾāḥî|y|yəhônāṯān|nāʿamtā|llî|y|məʾōḏ|nipleʾātâ|ʾahăvāt|ḵā|li|y|mē|ʾahăḇaṯ|nāšîm"
+    },
+    "lxx": {
+      "literal": "I am pained|for|you|brother|my|Ionathan|was marveled at|the|love|your|to me|beyond|love|of women",
+      "direct": "1:I am pained|2:for|3:you|,|5:my|4:brother|6:Ionathan|.|10:Your|9:love|11:to me|7:was wonderful|12:beyond|+:the~Supplied for English syntax|13:love|14:of women|.",
+      "omit": {
+        "8": "possessive replaces article"
+      },
+      "transliteration": "algō|epi|soi|adelphe|mou|Iōnathan|ethaumastōthē|hē|agapēsis|sou|emoi|hyper|agapēsin|gynaikōn",
+      "morphology": [
+        [
+          "ἀλγέω",
+          "V.PRES.ACT.IND.1SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ],
+        [
+          "ἀδελφός",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "Ἰωναθάν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "θαυμαστόω",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ἀγάπησις",
+          "N.NOM.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἐγώ",
+          "PRON.DAT.SG.1"
+        ],
+        [
+          "ὑπέρ",
+          "PREP"
+        ],
+        [
+          "ἀγάπησις",
+          "N.ACC.SG.F"
+        ],
+        [
+          "γυνή",
+          "N.GEN.PL.F"
+        ]
+      ],
+      "notes": [
+        "The Greek lacks the intervening Hebrew sentence saying Jonathan was very pleasant to David."
+      ]
+    }
+  },
+  "27": {
+    "mt": {
+      "literal": "how|fell|mighty ones|and|perished|weapons of|war",
+      "direct": "1:How|+:the~Supplied for English syntax|3:mighty ones|2:fell|4:and|+:the~Supplied for English syntax|6:weapons of|7:war|5:perished|!",
+      "omit": {},
+      "transliteration": "ʾêḵ|nāp̄əlû|gibbôrîm|wa|yyōvədû|kəlê|milḥāmā"
+    },
+    "lxx": {
+      "literal": "how|fell|mighty ones|and|perished|implements|of warfare",
+      "direct": "1:How|+:the~Supplied for English syntax|3:mighty ones|2:fell|4:and|+:the~Supplied for English syntax|6:implements|7:of warfare|5:perished|!",
+      "omit": {},
+      "transliteration": "pōs|epesan|dynatoi|kai|apōlonto|skeuē|polemika",
+      "morphology": [
+        [
+          "πῶς",
+          "ADV"
+        ],
+        [
+          "πίπτω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "δυνατός",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀπόλλυμι",
+          "V.AOR.MID.IND.3PL"
+        ],
+        [
+          "σκεῦος",
+          "N.ACC.PL.N"
+        ],
+        [
+          "πολεμικός",
+          "ADJ.ACC.PL.N"
+        ]
+      ]
+    }
+  }
+}

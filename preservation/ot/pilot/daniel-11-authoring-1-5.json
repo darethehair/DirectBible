@@ -1,0 +1,630 @@
+{
+  "1": {
+    "mt": {
+      "transliteration": "wa|ʾănî|bi|šnaṯ|ʾaḥaṯ|lə|dārəyāweš|ha|mmāḏî|ʿomḏî|y|lə|maḥăzîq|û|lə|māʿôz|l|ô",
+      "literal": "and|I|in|year of|one|of|Darius|the|Mede|standing|my|to|strengthening|and|to|stronghold|for|him",
+      "direct": "1:And|2:as for me|,|3:in|+:the~Supplied for English syntax|5:first|4:year|6:of|7:Darius|8:the|9:Mede|,|11:I|10:stood|12:to|13:support|14:and|15:as|16:a stronghold|17:for|18:him|.",
+      "omit": {},
+      "notes": [
+        "The Hebrew has a construction literally 'my standing'; the direct layer expresses it as 'I stood'."
+      ]
+    },
+    "lxx": {
+      "transliteration": "Kai|en|tōi|eniautōi|tōi|prōtōi|Kyrou|tou|basileōs|eipen|moi|enischysai|kai|andrizesthai",
+      "literal": "and|in|the|year|the|first|of Cyrus|the|king|he said|to me|to be strong|and|to be courageous",
+      "direct": "1:And|2:in|3:the|6:first|4:year|7:of Cyrus|,|8:the|9:king|,|10:he said|11:to me|12:to be strong|13:and|14:to be courageous|.",
+      "omit": {
+        "5": "Greek attributive article absorbed in English"
+      },
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.M"
+        ],
+        [
+          "ἐνιαυτός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.M"
+        ],
+        [
+          "πρῶτος",
+          "ADJ.DAT.SG.M"
+        ],
+        [
+          "Κῦρος",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.GEN.SG.M"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐγώ",
+          "PRON.DAT.SG.1"
+        ],
+        [
+          "ἐνισχύω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀνδρίζομαι",
+          "V.PRES.MID.INF"
+        ]
+      ],
+      "source_ref": [
+        11,
+        1,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Old Greek has Cyrus rather than Darius and a command to the messenger rather than his support of another."
+  },
+  "2": {
+    "mt": {
+      "transliteration": "wə|ʿattāh|ʾĕmeṯ|ʾaggîḏ|lā|ḵ|hinnēh|ʿôḏ|šəlōšāh|məlāḵîm|ʿōməḏîm|lə|pāras|wə|hā|rəḇîʿî|yaʿăšîr|ʿōšer|gāḏôl|mi|kol|û|ḵə|ḥezqāṯ|ô|ḇə|ʿošr|ô|yāʿîr|ha|kkōl|ʾēṯ|malḵûṯ|yāwān",
+      "literal": "and|now|truth|I will declare|to|you|behold|still|three|kings|standing|for|Persia|and|the|fourth|will become rich|riches|great|more than|all|and|as|strength|his|in|wealth|his|he will stir up|the|all|~Direct-object marker|kingdom of|Greece",
+      "direct": "1:And|2:now|4:I will declare|3:truth|5:to|6:you|.|7:Behold|,|9:three|8:more|10:kings|11:will arise|12:for|13:Persia|,|14:and|15:the|16:fourth|17:will become rich|+:with~Supplied for English syntax|19:great|18:riches|20:more than|21:all|.|22:And|23:when|25:he|24:becomes strong|26:through|28:his|27:wealth|,|29:he will stir up|30,31:everyone|+:against~English expresses the contextual relationship to Greece|33:the kingdom of|34:Greece|.",
+      "omit": {
+        "32": "Direct-object marker"
+      },
+      "notes": [
+        "The pinned morphology marks אֵת as an object marker; 'against' expresses the difficult contextual relationship to the kingdom of Greece."
+      ]
+    },
+    "lxx": {
+      "transliteration": "Kai|nyn|ēlthon|tēn|alētheian|hypodeixai|soi|idou|treis|basileis|anthestēkasin|en|tēi|Persidi|kai|oʼ|tetartos|ploutēsei|plouton|megan|para|pantas|kai|en|tōi|katischysai|auton|en|tōi|ploutōi|autou|epanastēsetai|panti|basilei|Hellēnōn",
+      "literal": "and|now|I came|the|truth|to show|you|behold|three|kings|have taken their stand|in|the|Persia|and|the|fourth|will become rich|wealth|great|beyond|all|and|when|the|becoming strong|he|in|the|wealth|his|will rise up|every|king|of Greeks",
+      "direct": "1:And|2:now|3:I came|6:to show|7:you|4:the|5:truth|.|8:Behold|,|9:three|10:kings|11:have taken their stand|12:in|14:Persia|,|15:and|16:the|17:fourth|18:will become rich|+:with~Supplied for English syntax|20:great|19:wealth|21:beyond|22:all|.|23:And|24:when|27:he|26:becomes strong|28:through|31:his|30:wealth|,|+:he~Supplied for English syntax|32:will rise up|+:against~Supplied for English syntax|33:every|34:king|35:of the Greeks|.",
+      "omit": {
+        "13": "Greek article with place name",
+        "25": "Article introducing the infinitive",
+        "29": "Greek article absorbed by the possessive"
+      },
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "νῦν",
+          "ADV"
+        ],
+        [
+          "ἔρχομαι",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἀλήθεια",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὑποδείκνυμι",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ],
+        [
+          "ἰδού",
+          "PARTICLE"
+        ],
+        [
+          "τρεῖς",
+          "NUM.NOM.PL.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ἀνθίστημι",
+          "V.PERF.ACT.IND.3PL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "Περσίς",
+          "N.DAT.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "τέταρτος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "πλουτέω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "πλοῦτος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "μέγας",
+          "ADJ.ACC.SG.M"
+        ],
+        [
+          "παρά",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "κατισχύω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.M"
+        ],
+        [
+          "πλοῦτος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐπανίστημι",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "πᾶς",
+          "ADJ.DAT.SG.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.DAT.SG.M"
+        ],
+        [
+          "Ἕλλην",
+          "N.GEN.PL.M"
+        ]
+      ],
+      "source_ref": [
+        11,
+        2,
+        null
+      ],
+      "notes": [
+        "The pinned form ο΄ is retained; in context it functions as the article before 'fourth'."
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "The Greek describes standing in Persia and rising against every Greek king, rather than stirring up all against Greece."
+  },
+  "3": {
+    "mt": {
+      "transliteration": "wə|ʿāmaḏ|meleḵ|gibbôr|û|māšal|mimšāl|raḇ|wə|ʿāśā|ki|rəṣôn|ô",
+      "literal": "and|will arise|a king|mighty|and|will rule|dominion|great|and|will do|according to|will|his",
+      "direct": "1:And|+:a~Supplied for English syntax|4:mighty|3:king|2:will arise|,|5:and|6:will rule|+:with~Supplied for English syntax|8:great|7:dominion|,|9:and|10:will do|11:according to|13:his|12:will|.",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "kai|stēsetai|basileus|dynatos|kai|kyrieusei|kyreias|pollēs|kai|poiēsei|kathōs|an|boulētai",
+      "literal": "and|will arise|a king|mighty|and|will rule|dominion|much|and|will do|as|~Modal particle accompanying subjunctive|he wishes",
+      "direct": "1:And|+:a~Supplied for English syntax|4:mighty|3:king|2:will arise|,|5:and|6:will rule|+:with~Supplied for English syntax|8:great|7:dominion|,|9:and|10:will do|11:as|13:he wishes|.",
+      "omit": {
+        "12": "Modal particle accompanying subjunctive"
+      },
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἵστημι",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "βασιλεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "δυνατός",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κυριεύω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "κυρεία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "πολύς",
+          "ADJ.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ποιέω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "καθώς",
+          "CONJ"
+        ],
+        [
+          "ἄν",
+          "PARTICLE"
+        ],
+        [
+          "βούλομαι",
+          "V.PRES.MID.SUBJ.3SG"
+        ]
+      ],
+      "source_ref": [
+        11,
+        3,
+        null
+      ],
+      "notes": [
+        "The pinned spelling κυρείας is retained; it denotes dominion."
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "transliteration": "û|ḵə|ʿāməḏ|ô|tiššāḇēr|malḵûṯ|ô|wə|ṯēḥāṣ|lə|ʾarbaʿ|rûḥôṯ|ha|ššāmayim|wə|lōʾ|lə|ʾaḥărîṯ|ô|wə|lōʾ|ḵə|māšəl|ô|ʾăšer|māšāl|kî|tinnāṯēš|malḵûṯ|ô|wə|la|ʾăḥērîm|mi|llə|ḇaḏ|ʾēlleh",
+      "literal": "and|as|rising|his|will be broken|kingdom|his|and|will be divided|to|four|winds of|the|heavens|and|not|to|posterity|his|and|not|according to|rule|his|which|he ruled|for|will be uprooted|kingdom|his|and|to the|others|from|to|apart|these",
+      "direct": "1:And|2:as|4:he|3:rises|,|7:his|6:kingdom|5:will be broken|8:and|9:will be divided|10:to|11:four|12:winds of|13:the|14:heavens|,|15:but|16:not|17:to|19:his|18:posterity|,|20:nor|22:according to|24:his|23:rule|25:which|26:he ruled|,|27:for|30:his|29:kingdom|28:will be uprooted|31:and|+:given~Supplied for English syntax|32:to|33:others|34,35,36:besides|37:these|.",
+      "omit": {
+        "21": "Negation incorporated into 'nor'"
+      }
+    },
+    "lxx": {
+      "transliteration": "kai|en|tōi|anastēnai|auton|syntribēsetai|hē|basileia|autou|kai|meristhēsetai|eis|tous|tessaras|anemous|tou|ouranou|ou|kata|tēn|alkēn|autou|oude|kata|tēn|kyreian|autou|hēn|edynasteuse|hoti|apostathēsetai|hē|basileia|autou|kai|heterous|didaxei|tauta",
+      "literal": "and|when|the|to rise|he|will be shattered|the|kingdom|his|and|will be divided|into|the|four|winds|of the|heaven|not|according to|the|strength|his|nor|according to|the|dominion|his|which|he exercised|for|will be removed|the|kingdom|his|and|others|he will teach|these things",
+      "direct": "1:And|2:when|5:he|4:rises|,|9:his|8:kingdom|6:will be shattered|10:and|11:will be divided|12:into|13:the|14:four|15:winds|16:of the|17:heaven|,|18:not|19:according to|22:his|21:strength|23:nor|24:according to|27:his|26:dominion|28:which|29:he exercised|,|30:for|34:his|33:kingdom|31:will be removed|,|35:and|37:he will teach|36:others|38:these things|.",
+      "omit": {
+        "3": "Article introducing infinitive",
+        "7": "Article absorbed by possessive",
+        "20": "Article absorbed by possessive",
+        "25": "Article absorbed by possessive",
+        "32": "Article absorbed by possessive"
+      },
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ἀνίστημι",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "συντρίβω",
+          "V.FUT.PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "βασιλεία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "μερίζω",
+          "V.FUT.PASS.IND.3SG"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "τέσσαρες",
+          "NUM.ACC.PL.M"
+        ],
+        [
+          "ἄνεμος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οὐρανός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἀλκή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "οὐδέ",
+          "CONJ"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "κυρεία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.SG.F"
+        ],
+        [
+          "δυναστεύω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἀφίστημι",
+          "V.FUT.PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "βασιλεία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἕτερος",
+          "ADJ.ACC.PL.M"
+        ],
+        [
+          "διδάσκω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "οὗτος",
+          "PRON.ACC.PL.N"
+        ]
+      ],
+      "source_ref": [
+        11,
+        4,
+        null
+      ],
+      "notes": [
+        "The Greek text has strength rather than posterity, and ends with a clause about teaching others; the subject of that final verb is not explicit."
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "The Greek omits the reference to descendants and has a different concluding clause."
+  },
+  "5": {
+    "mt": {
+      "transliteration": "wə|yeḥĕzaq|meleḵ|ha|nneḡeḇ|û|min|śārāy|w|wə|yeḥĕzaq|ʿālāy|w|û|māšāl|mimšāl|raḇ|memšalt|ô",
+      "literal": "and|will grow strong|king of|the|south|and|from|princes|his|and|will grow strong|over|him|and|will rule|dominion|great|dominion|his",
+      "direct": "1:And|+:the~Supplied for English syntax|3:king of|4:the|5:south|2:will grow strong|,|6:and|+:one~Supplied for English syntax|7:of|9:his|8:princes|;|10:and|+:he~Supplied for English syntax|11:will become stronger|12:than|13:him|14:and|15:will rule|.|17:Great|16:dominion|+:will be~Supplied for English syntax|19:his|18:dominion|.",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "kai|enischysei|basileian|Aigyptou|kai|eis|ek|tōn|dynastōn|katischysei|auton|kai|dynasteu|sei|dynasteiai|megalēi|hē|dynasteia|autou",
+      "literal": "and|will strengthen|kingdom|of Egypt|and|one|from|the|rulers|will overpower|him|and|will rule|+|with dominion|great|the|dominion|his",
+      "direct": "1:And|+:he~Supplied for English syntax|2:will strengthen|3:the kingdom|4:of Egypt|,|5:and|6:one|7:of|8:the|9:rulers|10:will overpower|11:him|,|12:and|13,14:he will rule|+:with~Supplied for English syntax|16:great|15:dominion|,|19:his|18:dominion|.",
+      "omit": {
+        "17": "Article absorbed by English determiner or possessive"
+      },
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐνισχύω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "βασιλεία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "Αἴγυπτος",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἷς",
+          "NUM"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "δυνάστης",
+          "N.GEN.PL.M"
+        ],
+        [
+          "κατισχύω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δυναστεύω",
+          "FRAGMENT"
+        ],
+        [
+          "δυναστεύω",
+          "FRAGMENT"
+        ],
+        [
+          "δυναστεία",
+          "N.DAT.SG.F"
+        ],
+        [
+          "μέγας",
+          "ADJ.DAT.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "δυναστεία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        11,
+        5,
+        null
+      ],
+      "notes": [
+        "The pinned split δυναστεύ / σει is linked as one verb. The first clause has an implicit subject and an accusative kingdom of Egypt.",
+        "The last nominative phrase 'his dominion' is syntactically difficult; it is retained as an appended phrase."
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek names Egypt directly and has a different subject construction."
+  }
+}

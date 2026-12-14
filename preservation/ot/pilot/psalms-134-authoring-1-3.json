@@ -1,0 +1,256 @@
+{
+  "1": {
+    "mt": {
+      "literal": "a song|the|ascents|look|bless|[direct object]|Yahweh|all|servants of|Yahweh|the|standing|in|house of|Yahweh|in the|nights",
+      "direct": "1:A song|+:of~Supplied for English syntax|2,3:ascents|.|4:Look|:|5:bless|7:Yahweh|,|8:all|+:you~Supplied for English syntax|9:servants|+:of~Supplied for English syntax|10:Yahweh|,|11,12:who stand|13:in|14:the house|+:of~Supplied for English syntax|15:Yahweh|16,17:at night|.",
+      "omit": {
+        "6": "Hebrew direct-object marker has no separate English word"
+      },
+      "transliteration": "šîr|ha|mmaʿălôṯ|hinnēh|bārăḵû|ʾeṯ|YHWH|kol|ʿaḇḏê|YHWH|hā|ʿōməḏîm|bə|ḇêṯ|YHWH|ba|llêlôṯ",
+      "notes": [
+        "Hebrew includes “Song of Ascents” in verse 1 and describes the servants as standing in Yahweh’s house during the nights. Swete places the title before its numbered verse 1 and adds “in the courts of the house of our God.” Greek places the night phrase in verse 2; its position before “lift your hands” allows it to be heard with that instruction."
+      ]
+    },
+    "lxx": {
+      "literal": "look|indeed|bless|the|Lord|all|the|servants|of the Lord|the|standing|in|courts|of the house|of God|our",
+      "direct": "1:Look|2:now|:|3:bless|4:the|5:Lord|,|6:all|+:you~Supplied for English syntax|7,8:servants|9:of the Lord|,|10,11:who stand|12:in|13:the courts|14:of the house|+:of~Supplied for English syntax|16:our|15:God|.",
+      "omit": {},
+      "transliteration": "Idou|dē|eulogeite|ton|kyrion|pantes|hoi|douloi|Kyriou|hoi|hestōtes|en|aulais|oikou|theou|hēmōn",
+      "morphology": [
+        [
+          "ἰδού",
+          "FRAGMENT"
+        ],
+        [
+          "δή",
+          "PARTICLE"
+        ],
+        [
+          "εὐλογέω",
+          "V.PRES.ACT.IMP.2PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "δοῦλος",
+          "N.NOM.PL.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἵστημι",
+          "V.PERF.ACT.PTCP.NOM.PL.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "αὐλή",
+          "N.DAT.PL.F"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "θεός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.GEN.PL.1"
+        ]
+      ],
+      "notes": [
+        "Hebrew includes “Song of Ascents” in verse 1 and describes the servants as standing in Yahweh’s house during the nights. Swete places the title before its numbered verse 1 and adds “in the courts of the house of our God.” Greek places the night phrase in verse 2; its position before “lift your hands” allows it to be heard with that instruction."
+      ],
+      "source_ref": [
+        133,
+        1,
+        null
+      ]
+    },
+    "mt_through": 2,
+    "mapping_relation": "span",
+    "mapping_provenance": "reviewed: the night phrase closes Hebrew 134:1 but opens Swete 133:2; keep the two native records on each side",
+    "lxx_continuations": [
+      {
+        "literal": "in|the|nights|lift|hands|your|toward|the|holy places|and|bless|the|Lord",
+        "direct": "1,2,3:At night|4:lift|6:your|5:hands|7:toward|8:the|9:holy places|10:and|11:bless|12:the|13:Lord|.",
+        "omit": {},
+        "transliteration": "en|tais|nyxin|eparate|cheiras|hymōn|eis|ta|hagia|kai|eulogeite|ton|kyrion",
+        "morphology": [
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.DAT.PL.F"
+          ],
+          [
+            "νύξ",
+            "N-DPF"
+          ],
+          [
+            "ἐπαίρω",
+            "V-AAM-2P"
+          ],
+          [
+            "χείρ",
+            "N.ACC.PL.F"
+          ],
+          [
+            "ὑμεῖς",
+            "PRON.GEN.PL.2"
+          ],
+          [
+            "εἰς",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.PL.N"
+          ],
+          [
+            "ἅγιος",
+            "ADJ.NOM.PL.N"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "εὐλογέω",
+            "V.PRES.ACT.IMP.2PL"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.SG.M"
+          ],
+          [
+            "κύριος",
+            "N.ACC.SG.M"
+          ]
+        ],
+        "notes": [
+          "The Hebrew has only the noun “holiness” after “your hands”; its directional force is supplied in the direct English. Swete explicitly has “toward the holy places.” Its introductory night phrase corresponds to the end of Hebrew verse 1."
+        ],
+        "source_ref": [
+          133,
+          2,
+          null
+        ]
+      }
+    ]
+  },
+  "2": {
+    "mt": {
+      "literal": "lift|hands of|your|holiness|and|bless|[direct object]|Yahweh",
+      "direct": "1:Lift|3:your|2:hands|+:toward the~Supplied for English syntax|4:sanctuary|5:and|6:bless|8:Yahweh|.",
+      "omit": {
+        "7": "Hebrew direct-object marker has no separate English word"
+      },
+      "transliteration": "śəʾû|yəḏē|ḵem|qōḏeš|û|ḇārăḵû|ʾeṯ|YHWH",
+      "notes": [
+        "The Hebrew has only the noun “holiness” after “your hands”; its directional force is supplied in the direct English. Swete explicitly has “toward the holy places.” Its introductory night phrase corresponds to the end of Hebrew verse 1."
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "may he bless|you|Yahweh|from|Zion|maker of|heaven|and|earth",
+      "direct": "1:May|3:Yahweh|,|6:maker of|7:heaven|8:and|9:earth|,|1:bless|2:you|4:from|5:Zion|.",
+      "omit": {},
+      "transliteration": "yəḇāreḵə|ḵā|YHWH|mi|ṣṣîyôn|ʿōśēh|šāmayim|wā|ʾāreṣ",
+      "notes": [
+        "The servants were addressed in the plural, but the blessing in verse 3 addresses one “you” in both sources. Hebrew uses a wish (“May Yahweh bless you”); Swete has the future (“The Lord will bless you”)."
+      ]
+    },
+    "lxx": {
+      "literal": "he will bless|you|Lord|from|Zion|the|one who made|the|heaven|and|the|earth",
+      "direct": "+:The~Supplied for English syntax|3:Lord|,|6,7:the one who made|8,9:heaven|10:and|11,12:earth|,|1:will bless|2:you|4:from|5:Zion|.",
+      "omit": {},
+      "transliteration": "eulogēsei|se|Kyrios|ek|Siōn|ho|poiēsas|ton|ouranon|kai|tēn|gēn",
+      "morphology": [
+        [
+          "εὐλογέω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "Σιών",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οὐρανός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.ACC.SG.F"
+        ]
+      ],
+      "notes": [
+        "The servants were addressed in the plural, but the blessing in verse 3 addresses one “you” in both sources. Hebrew uses a wish (“May Yahweh bless you”); Swete has the future (“The Lord will bless you”)."
+      ],
+      "source_ref": [
+        133,
+        3,
+        null
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+name: Analyze Alexandrinus page ranges and estimation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/analyze_alexandrinus_estimation.mjs'
+      - '.github/workflows/alexandrinus-estimation.yml'
+permissions:
+  contents: read
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --no-package-lock playwright acorn acorn-walk
+          npx playwright install chromium
+      - run: node tools/analyze_alexandrinus_estimation.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alexandrinus-estimation-analysis
+          path: alexandrinus-estimation-analysis/

@@ -1,0 +1,32 @@
+name: Concordance validation
+on:
+  pull_request:
+  push:
+    branches: [feature/nt-concordance]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python scripts/preserve-certification.py --check
+      - run: python scripts/build-concordance.py
+      - run: python scripts/build-nt-lexicon.py
+      - run: python scripts/audit-lexical-coverage.py
+      - run: git clone --depth 1 --branch 6.12 https://github.com/morphgnt/sblgnt.git "$RUNNER_TEMP/morphgnt"
+      - run: python scripts/audit-independent-lexical-evidence.py "$RUNNER_TEMP/morphgnt"
+      - run: python scripts/audit-lexical-dictionary-evidence.py
+      - run: node --check concordance.js
+      - run: node --check app.js
+      - run: node --check sw.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: concordance-index
+          path: |
+            concordance-index.json
+            lexical-coverage-audit.json
+            lexical-independent-evidence.json
+            lexical-dictionary-evidence.json

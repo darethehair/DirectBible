@@ -1,0 +1,55 @@
+name: Live Greek NT reader test
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'live-greek.mjs'
+      - 'audio-player.js'
+      - 'narrator-registry.js'
+      - 'scripts/test-live-greek.mjs'
+      - 'scripts/live-greek-reader-smoke.cjs'
+      - '.github/workflows/live-greek-reader.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  firefox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare local runtime and Firefox
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pocket-browser" playwright@1.57.0
+          "$RUNNER_TEMP/pocket-browser/node_modules/.bin/playwright" install --with-deps firefox
+          npm pack onnxruntime-web@1.22.0 --pack-destination "$RUNNER_TEMP" --silent
+          tar -xzf "$RUNNER_TEMP/onnxruntime-web-1.22.0.tgz" -C "$RUNNER_TEMP"
+          mkdir -p pronunciation-lab/runtime
+          cp "$RUNNER_TEMP"/package/dist/ort.wasm.min.js "$RUNNER_TEMP"/package/dist/ort-wasm-simd-threaded.* pronunciation-lab/runtime/
+          node pronunciation-lab/test.mjs
+          node scripts/test-live-greek.mjs
+          node --check audio-player.js
+          node --check narrator-registry.js
+          node --check live-greek.mjs
+          node --check pronunciation-lab/engine.js
+          node --check pronunciation-lab/lab.mjs
+          node --check pronunciation-lab/pocket-core.mjs
+      - name: Start virtual PulseAudio output for real browser playback
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends pulseaudio pulseaudio-utils
+          pulseaudio --start --exit-idle-time=-1
+          pactl info
+          pactl load-module module-null-sink sink_name=dgt_test rate=48000
+          pactl set-default-sink dgt_test
+          pactl list short sinks
+      - name: Generate verses in the production reader in Firefox
+        run: |
+          python -m http.server 8765 > "$RUNNER_TEMP/pocket-server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8765/pronunciation-lab/ >/dev/null && break; sleep 1; done
+          NODE_PATH="$RUNNER_TEMP/pocket-browser/node_modules" node scripts/live-greek-reader-smoke.cjs

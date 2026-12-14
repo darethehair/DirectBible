@@ -13,9 +13,31 @@ def read(p):
 def git(root, *args):
     return subprocess.check_output(["git", "-C", str(root), *args], text=True).strip()
 
-def nt_files(root, revision):
-    if git(root, "rev-parse", "HEAD") != revision or git(root, "status", "--porcelain"):
+def verify_nt_identity(root, revision, preserved=False):
+    if preserved:
+        # A vendored source tree has the original tree identity, not its own HEAD.
+        # Bind the approved original commit to its exact tree and hash the actual
+        # working files, including modes and untracked additions, in a temp index.
+        if revision != "6c388d2280b9b4bb6b65ea8704588d548cedbdea":
+            raise ValueError("Unknown preserved NT revision")
+        import os
+        with tempfile.TemporaryDirectory() as tmp:
+            env = dict(os.environ, GIT_INDEX_FILE=str(Path(tmp)/"index"))
+            def run(*args):
+                return subprocess.check_output(["git", "-C", str(root), *args], env=env, text=True).strip()
+            top = Path(run("rev-parse", "--show-toplevel"))
+            rel = root.resolve().relative_to(top).as_posix()
+            if rel != "preservation/nt":
+                raise ValueError("Unexpected preserved NT path")
+            run("read-tree", "HEAD")
+            run("add", "-f", "-A", "--", ".")
+            if run("write-tree", "--prefix=" + rel + "/") != "f126244e97a62b800a361e3cde5a78137ba235ac":
+                raise ValueError("Preserved NT source tree identity mismatch")
+    elif git(root, "rev-parse", "HEAD") != revision or git(root, "status", "--porcelain"):
         raise ValueError("NT checkout must be clean and pinned")
+
+def nt_files(root, revision, preserved=False):
+    verify_nt_identity(root, revision, preserved)
     if not re.fullmatch(r"[0-9a-f]{40}", revision):
         raise ValueError("Use full NT commit SHA")
     paths = ["data/books.json"]
@@ -98,6 +120,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--nt",type=Path,required=True)
     p.add_argument("--nt-revision",required=True)
+    p.add_argument("--preserved-nt",action="store_true",help="Verify exact vendored NT source tree")
     p.add_argument("--ot",type=Path,required=True,help="Verified compiled OT corpus directory")
     p.add_argument("--ot-index-sha256",required=True)
     p.add_argument("--out",type=Path,required=True)
@@ -108,7 +131,7 @@ def main():
     out=a.out.resolve()
     if any(out==r or r in out.parents for r in roots):
         raise ValueError("Output must be outside both inputs")
-    nt,n=nt_files(roots[0],a.nt_revision)
+    nt,n=nt_files(roots[0],a.nt_revision,a.preserved_nt)
     ot,o=ot_files(roots[1],a.ot_index_sha256)
     out.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:

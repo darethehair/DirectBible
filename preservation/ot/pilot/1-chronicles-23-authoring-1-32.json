@@ -1,0 +1,2870 @@
+{
+  "1": {
+    "mt": {
+      "literal": "and|David|old|and|full|days|and|made king|~object marker|Solomon|son of|his|over|Israel",
+      "direct": "1:And|2:David|+:was~Supplied for English syntax|3:old|4:and|5:full|+:of~Supplied for English syntax|6:days|,|7:and|8:he made|10:Solomon|,|12:his|11:son|,|8:king|13:over|14:Israel|.",
+      "omit": {
+        "9": "object marker"
+      },
+      "transliteration": "wə|dāwîḏ|zāqēn|wə|śāḇaʿ|yāmîm|wa|yamlek|ʾeṯ|šəlōmō|ḇən|ô|ʿal|yiśrāʾēl"
+    },
+    "lxx": {
+      "literal": "and|David|old man|and|full|of days|and|made king|Salomon|the|son|of him|in place of|him|over|Israel",
+      "direct": "1:And|2:David|+:was~Supplied for English syntax|+:an~Supplied for English syntax|3:old man|4:and|5:full|6:of days|,|7:and|8:he made|9:Salomon|,|12:his|11:son|,|8:king|13,14:in his place|15:over|16:Israel|.",
+      "omit": {
+        "10": "Greek article replaced by possessive in English"
+      },
+      "transliteration": "Kai|Daueid|presbytēs|kai|plērēs|hēmerōn|kai|ebasileusen|Salōmōn|ton|hyion|autou|antʼ|autou|epi|Israēl",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "πρεσβύτης",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πλήρης",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ἡμέρα",
+          "N.GEN.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "βασιλεύω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Σαλωμών",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "υἱός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἀντί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "The Greek explicitly adds “in his place,” absent from the Hebrew."
+      ],
+      "source_ref": [
+        23,
+        1,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "2": {
+    "mt": {
+      "literal": "and|he gathered|~object marker|all|leaders of|Israel|and|the|priests|and|the|Levites",
+      "direct": "1:And|2:he gathered|4:all|+:the~Supplied for English syntax|5:leaders of|6:Israel|7:and|8:the|9:priests|10:and|11:the|12:Levites|.",
+      "omit": {
+        "3": "object marker"
+      },
+      "transliteration": "wa|yyeʾĕsōp̄|ʾeṯ|kol|śārê|yiśrāʾēl|wə|ha|kōhănîm|wə|ha|ləwiyyim"
+    },
+    "lxx": {
+      "literal": "and|he gathered|the|all|leaders|of Israel|and|the|priests|and|the|Levites",
+      "direct": "1:And|2:he gathered|4:all|3:the|5:leaders|6:of Israel|7:and|8:the|9:priests|10:and|11:the|12:Levites|.",
+      "omit": {},
+      "transliteration": "kai|synēgagen|tous|pantas|archontas|Israēl|kai|tous|hiereis|kai|tous|Leueitas",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "συνάγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.M"
+        ],
+        [
+          "ἄρχων",
+          "N.ACC.PL.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "Λευίτης",
+          "N.ACC.PL.M"
+        ]
+      ],
+      "source_ref": [
+        23,
+        2,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "and|were counted|the|Levites|from|son of|thirty|year|and|upward|toward|and|was|number of|their|by|heads of|their|for|men|thirty|and|eight|thousand",
+      "direct": "1:And|3:the|4:Levites|2:were counted|5:from|+:the age of~Supplied for English syntax|7:thirty|8:years|9:and|10,11:upward|,|12:and|15:their|14:number|16:by|18:their|17:heads|19:as|20:men|13:was|21,22,23:thirty-eight|24:thousand|.",
+      "omit": {
+        "6": "Hebrew idiom “son of” is not literal English age wording"
+      },
+      "transliteration": "wa|yissāp̄ərû|ha|ləwiyyim|mi|ben|šəlōšîm|šānā|wā|māʿlā|h|wa|yəhî|mispārā|m|lə|gulgəlōṯā|m|li|ḡəḇārîm|šəlōšîm|û|šəmônā|ʾālep̄"
+    },
+    "lxx": {
+      "literal": "and|counted|the|Levites|from|thirty years old|and|above|and|was|the|number|of them|according to|head|of them|as|men|thirty|and|eight|thousands",
+      "direct": "1:And|3:the|4:Levites|2:made a count|5:from|6:age thirty|7:and|8:above|,|9:and|13:their|12:number|14:according to|16:their|15:heads|17:as|18:men|10:was|19,20,21:thirty-eight|22:thousand|.",
+      "omit": {
+        "11": "Greek article replaced by possessive in English"
+      },
+      "transliteration": "kai|ērithmēsan|hoi|Leueitai|apo|triakontaetous|kai|epanō|kai|egeneto|ho|arithmos|autōn|kata|kephalēn|autōn|eis|andras|triakonta|kai|oktō|chiliadas",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀριθμέω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "Λευίτης",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "τριακονταετής",
+          "ADJ.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπάνω",
+          "PREP"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἀριθμός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "κεφαλή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἀνήρ",
+          "N.ACC.PL.M"
+        ],
+        [
+          "τριάκοντα",
+          "NUM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὀκτώ",
+          "NUM"
+        ],
+        [
+          "χιλιάς",
+          "N.ACC.PL.F"
+        ]
+      ],
+      "notes": [
+        "The published Greek has an active verb with the Levites, unlike the Hebrew passive."
+      ],
+      "source_ref": [
+        23,
+        3,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "4": {
+    "mt": {
+      "literal": "from|these|to|oversee|over|work of|house of|Yahweh|twenty|and|four|thousand|and|officers|and|judges|six|thousands",
+      "direct": "1:Of|2:these|,|9,10,11:twenty-four|12:thousand|+:were~Supplied for English syntax|3:to|4:oversee|5,6:the work of|+:the~Supplied for English syntax|7:house of|8:Yahweh|,|13:and|17:six|18:thousand|+:were~Supplied for English syntax|14:officers|15:and|16:judges|,",
+      "omit": {},
+      "transliteration": "mē|ʾēlle|lə|naṣṣēaḥ|ʿal|məleʾḵeṯ|bêṯ|YHWH|ʿeśrîm|wə|ʾarbāʿā|ʾālep̄|wə|šōṭərîm|wə|šōp̄əṭîm|šēšeṯ|ʾălāp̄îm"
+    },
+    "lxx": {
+      "literal": "from|the|work supervisors|over|the|works|of house|twenty|four|thousands|and|scribes|and|judges|six thousand",
+      "direct": "1:From|2:the|3:work supervisors|4:over|5:the|6:works|7:of the house|:|8,9:twenty-four|10:thousand|,|11:and|15:six thousand|+:were~Supplied for English syntax|12:scribes|13:and|14:judges|;",
+      "omit": {},
+      "transliteration": "apo|tōn|ergodiōktōn|epi|ta|erga|oikou|eikosi|tessares|chiliades|kai|grammateis|kai|kritai|hexakischilioi",
+      "morphology": [
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἐργοδιώκτης",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἔργον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "εἴκοσι",
+          "NUM"
+        ],
+        [
+          "τέσσαρες",
+          "NUM.NOM.PL.M"
+        ],
+        [
+          "χιλιάς",
+          "N.NOM.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γραμματεύς",
+          "N.NOM.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κριτής",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ἑξακισχίλιοι",
+          "ADJ.NOM.PL.M"
+        ]
+      ],
+      "source_ref": [
+        23,
+        4,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "5": {
+    "mt": {
+      "literal": "and|four|thousands|gatekeepers|and|four|thousands|ones praising|to|Yahweh|with the|instruments|that|I made|for|praising",
+      "direct": "1:and|2:four|3:thousand|+:were~Supplied for English syntax|4:gatekeepers|,|5:and|6:four|7:thousand|+:were~Supplied for English syntax|8:praising|9,10:Yahweh|11:with the|12:instruments|13:that|14:I made|15:for|16:praise|.",
+      "omit": {},
+      "transliteration": "wə|ʾarbaʿat|ʾălāp̄îm|šōʿărîm|wə|ʾarbaʿat|ʾălāp̄îm|məhalləlîm|la|yəhwāh|ba|kēlîm|ʾăšer|ʿāśîṯî|lə|hallēl",
+      "notes": [
+        "The Hebrew switches to first person in the statement about who made the instruments."
+      ]
+    },
+    "lxx": {
+      "literal": "and|four|thousands|ones praising|to the|Lord|with|the|instruments|which|he made|in order|to praise|to the|Lord",
+      "direct": "1:and|2:four|3:thousand|+:were~Supplied for English syntax|4:praising|5,6:the Lord|7:with|8:the|9:instruments|10:which|11:he made|12:to|13:praise|14,15:the Lord|.",
+      "omit": {},
+      "transliteration": "kai|tessares|chiliades|ainountes|tōi|kyriōi|en|tois|organois|hois|epoiēsen|tou|ainein|tōi|kyriōi",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τέσσαρες",
+          "NUM.NOM.PL.M"
+        ],
+        [
+          "χιλιάς",
+          "N.NOM.PL.F"
+        ],
+        [
+          "αἰνέω",
+          "V.PRES.ACT.PTCP.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "ὄργανον",
+          "N.DAT.PL.N"
+        ],
+        [
+          "ὅς",
+          "REL.DAT.PL.N"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "αἰνέω",
+          "V.PRES.ACT.INF"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.DAT.SG.M"
+        ]
+      ],
+      "notes": [
+        "Greek does not give the four thousand gatekeepers in this verse and says “he made” rather than “I made.”"
+      ],
+      "source_ref": [
+        23,
+        5,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "6": {
+    "mt": {
+      "literal": "and|divided|them|David|divisions|for|sons of|Levi|for|Gershon|Kohath|and|Merari",
+      "direct": "1:And|4:David|2:divided|3:them|+:into~Supplied for English syntax|5:divisions|6:for|+:the~Supplied for English syntax|7:sons of|8:Levi|:|9:for|10:Gershon|,|11:Kohath|,|12:and|13:Merari|.",
+      "omit": {},
+      "transliteration": "wa|yeḥallaqē|m|dāwîḏ|maḥləqôṯ|li|ḇənê|lēwî|lə|ḡērəšôn|qəhāṯ|û|mərārî"
+    },
+    "lxx": {
+      "literal": "and|divided|them|David|service divisions|for the|sons|of Levi|for the|Gedson|Kaath|Mararei",
+      "direct": "1:And|4:David|2:divided|3:them|+:into~Supplied for English syntax|5:service divisions|6:for the|7:sons|8:of Levi|:|9:for|10:Gedson|,|11:Kaath|,|12:Mararei|.",
+      "omit": {},
+      "transliteration": "kai|dieilen|autous|Daueid|ephēmerias|tois|hyiois|Leuei|tōi|Gedsōn|Kaath|Mararei",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "διαιρέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἐφημερία",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "υἱός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "Λευεὶ",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Γεδσὼν",
+          "PROPN"
+        ],
+        [
+          "καὰθ",
+          "PROPN"
+        ],
+        [
+          "Μαραρεί",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "source_ref": [
+        23,
+        6,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "7": {
+    "mt": {
+      "literal": "for the|Gershonites|Ladan|and|Shimei",
+      "direct": "1:For the|2:Gershonites|:|3:Ladan|4:and|5:Shimei|.",
+      "omit": {},
+      "transliteration": "la|gēršunnî|laʿdān|wə|šimʿî"
+    },
+    "lxx": {
+      "literal": "and|for the|Arosom|for the|Edan|and|for the|Semeei",
+      "direct": "1:And|2:for|3:Arosom|:|4:for|5:Edan|6:and|7:for|8:Semeei|.",
+      "omit": {},
+      "transliteration": "kai|tōi|arosōm|tōi|Edan|kai|tōi|Semeei",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "αροσώμ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἐδάν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Σεμεεί",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "Swete has the irregular name form αροσώμ, retained in the source and rendered independently."
+      ],
+      "source_ref": [
+        23,
+        7,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "8": {
+    "mt": {
+      "literal": "sons of|Ladan|the|chief|Jehiel|and|Zetham|and|Joel|three",
+      "direct": "1:Sons of|2:Ladan|:|5:Jehiel|3:the|4:chief|,|6:and|7:Zetham|,|8:and|9:Joel|;|10:three|.",
+      "omit": {},
+      "transliteration": "bənê|laʿdān|hā|rōʾš|yəḥîʾēl|wə|zēṯām|wə|yôʾēl|šəlōšāh"
+    },
+    "lxx": {
+      "literal": "sons|of the|Edan|the|chief|Iei|and|Sethom|and|Ioel|and|three",
+      "direct": "1:Sons|2:of|3:Edan|:|6:Iei|4:the|5:chief|,|7:and|8:Sethom|,|9:and|10:Ioel|;|11:and|12:three|+:in all~Supplied for English syntax|.",
+      "omit": {},
+      "transliteration": "hyioi|tōi|Edan|ho|archōn|Iēi|kai|Sethom|kai|Iōēl|kai|treis",
+      "morphology": [
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἐδάν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἄρχων",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἴηι",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Σεθὸμ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἰωήλ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τρεῖς",
+          "NUM.NOM.PL.F"
+        ]
+      ],
+      "source_ref": [
+        23,
+        8,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "9": {
+    "mt": {
+      "literal": "sons of|Shimei|Shelomoth|and|Haziel|and|Haran|three|these|chiefs of|the|fathers|for|Ladan",
+      "direct": "1:Sons of|2:Shimei|:|3:Shelomoth|,|4:and|5:Haziel|,|6:and|7:Haran|;|8:three|.|9:These|+:were~Supplied for English syntax|+:the~Supplied for English syntax|10:chiefs of|11:the|12:ancestral houses|13:for|14:Ladan|.",
+      "omit": {},
+      "transliteration": "bənê|šimʿî|šlwmwṯ|wa|ḥăzîʾēl|wə|hārān|šəlōšāh|ʾēlle|rāšê|hā|ʾāḇôṯ|lə|laʿdān",
+      "notes": [
+        "The written Shelomoth and oral שְׁלוֹמִית (13UFD, Shelomith) are retained separately."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "sons of|Semeei|Alotheim|and|Eieiel|and|Haidan|three|these|chiefs|of ancestral houses|of the|Edan",
+      "direct": "1:Sons of|2:Semeei|:|3:Alotheim|,|4:and|5:Eieiel|,|6:and|7:Haidan|;|8:three|.|9:These|+:were~Supplied for English syntax|+:the~Supplied for English syntax|10:chiefs|11:of ancestral houses|12:of|13:Edan|.",
+      "omit": {},
+      "transliteration": "hyioi|Semeei|Alōtheim|kai|Heieiēl|kai|Haidan|treis|houtoi|archontes|patriōn|tōn|Edan",
+      "morphology": [
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Σεμεεί",
+          "PROPN"
+        ],
+        [
+          "Ἀλωθεὶμ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Εἰειὴλ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Αἱδάν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "τρεῖς",
+          "NUM.NOM.PL.F"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.PL.M"
+        ],
+        [
+          "ἄρχων",
+          "N.NOM.PL.M"
+        ],
+        [
+          "πατριά",
+          "N.GEN.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "Ἐδάν",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "source_ref": [
+        23,
+        9,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "10": {
+    "mt": {
+      "literal": "and|sons of|Shimei|Jahath|Zina|and|Jeush|and|Beriah|these|sons of|Shimei|four",
+      "direct": "1:And|+:the~Supplied for English syntax|2:sons of|3:Shimei|:|4:Jahath|,|5:Zina|,|6:and|7:Jeush|,|8:and|9:Beriah|.|10:These|+:were~Supplied for English syntax|+:the~Supplied for English syntax|13:four|11:sons of|12:Shimei|.",
+      "omit": {},
+      "transliteration": "û|ḇənê|šimʿî|yaḥaṯ|zînāʾ|wi|yəʿûš|û|ḇərîʿâ|ʾēlle|ḇənê|šimʿî|ʾarbāʿā"
+    },
+    "lxx": {
+      "literal": "and|to the|sons|of Semeei|Ieth|and|Ziza|and|Ioas|and|Beria|these|sons of|Semeei|four",
+      "direct": "1:And|2:for the|3:sons|4:of Semeei|:|5:Ieth|,|6:and|7:Ziza|,|8:and|9:Ioas|,|10:and|11:Beria|.|12:These|+:were~Supplied for English syntax|+:the~Supplied for English syntax|15:four|13:sons of|14:Semeei|.",
+      "omit": {},
+      "transliteration": "kai|tois|hyiois|Semeei|Ieth|kai|Ziza|kai|Iōas|kai|Beria|houtoi|hyioi|Semeei|tessares",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "υἱός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "Σεμεεί",
+          "PROPN"
+        ],
+        [
+          "Ἴεθ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ζιζὰ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἰωάς",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Βεριὰ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Σεμεεί",
+          "PROPN"
+        ],
+        [
+          "τέσσαρες",
+          "NUM.NOM.PL.M"
+        ]
+      ],
+      "source_ref": [
+        23,
+        10,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "11": {
+    "mt": {
+      "literal": "and|was|Jahath|the|chief|and|Zizah|the|second|and|Jeush|and|Beriah|not|had many|sons|and|they became|for|house of|father|for|enrollment|one",
+      "direct": "1:And|3:Jahath|2:was|4:the|5:chief|6:and|7:Zizah|8:the|9:second|.|10:And|11:Jeush|12:and|13:Beriah|+:did~Supplied for English syntax|14:not|15:have many|16:sons|,|17:and|18:they became|19:as|+:an~Supplied for English syntax|21:ancestral|20:house|22:for|24:one|23:enrollment|.",
+      "omit": {},
+      "transliteration": "wa|yəhî|yaḥaṯ|hā|rōʾš|wə|zîzā|ha|ššēnî|wi|yəʿûš|û|ḇərîʿâ|lōʾ|hirbû|ḇānîm|wa|yyihyû|lə|ḇêṯ|ʾāḇ|li|pəquddā|ʾeḥāṯ",
+      "notes": [
+        "The Hebrew spellings differ between Zina in 23:10 and Zizah in 23:11."
+      ]
+    },
+    "lxx": {
+      "literal": "and|was|Tchth|the|chief|and|Siza|the|second|and|Ioas|and|Beria|not|multiplied|sons|and|became|as|house|of family|for|enrollment|one",
+      "direct": "1:And|3:Tchth|2:was|4:the|5:chief|6:and|7:Siza|8:the|9:second|.|10:And|11:Ioas|12:and|13:Beria|+:did~Supplied for English syntax|14:not|15:have many|16:sons|,|17:and|18:they became|19:as|+:an~Supplied for English syntax|21:ancestral|20:house|22:for|24:one|23:enrollment|.",
+      "omit": {},
+      "transliteration": "kai|hēn|Tchth|ho|archon|kai|Siza|ho|deuteros|kai|Iōas|kai|Beria|ouk|eplēthynen|hyious|kai|egeneto|eis|oikon|patrias|eis|episkepsin|mian",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.IMPF.ACT.IND.3SG"
+        ],
+        [
+          "Τχθ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἄρχων",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Σιζὰ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "δεύτερος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἰωάς",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Βεριὰ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "πληθύνω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "υἱός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "πατριά",
+          "N.GEN.SG.F"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἐπίσκεψις",
+          "N.ACC.SG.F"
+        ],
+        [
+          "εἷς",
+          "NUM.ACC.SG.F"
+        ]
+      ],
+      "notes": [
+        "The Greek preserves the clipped name Τχθ and the irregular ἄρχον. The Greek name form Siza here differs from Ziza in 23:10."
+      ],
+      "source_ref": [
+        23,
+        11,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "12": {
+    "mt": {
+      "literal": "sons of|Kohath|Amram|Izhar|Hebron|and|Uzziel|four",
+      "direct": "1:Sons of|2:Kohath|:|3:Amram|,|4:Izhar|,|5:Hebron|,|6:and|7:Uzziel|;|8:four|.",
+      "omit": {},
+      "transliteration": "bənê|qəhāṯ|ʿamrām|yiṣhār|ḥeḇrôn|wə|ʿuzzîʾēl|ʾarbāʿā"
+    },
+    "lxx": {
+      "literal": "sons of|Kaath|Ambram|Issaaar|Chebron|Ozeiel|four",
+      "direct": "1:Sons of|2:Kaath|:|3:Ambram|,|4:Issaaar|,|5:Chebron|,|6:Ozeiel|;|7:four|.",
+      "omit": {},
+      "transliteration": "hyioi|Kaath|Ambram|Issaaar|Chebrōn|Ozeiēl|tessares",
+      "morphology": [
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "καὰθ",
+          "PROPN"
+        ],
+        [
+          "Ἀμβρὰμ",
+          "PROPN"
+        ],
+        [
+          "Ἰσσααάρ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "Χεβρὼν",
+          "PROPN"
+        ],
+        [
+          "Ὀζειήλ",
+          "PROPN"
+        ],
+        [
+          "τέσσαρες",
+          "NUM.NOM.PL.M"
+        ]
+      ],
+      "source_ref": [
+        23,
+        12,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "13": {
+    "mt": {
+      "literal": "sons of|Amram|Aaron|and|Moses|and|was set apart|Aaron|to|consecrate|him|holy of|holies|he|and|sons of|his|until|ever|to|burn offerings|to|face of|Yahweh|to|minister to|him|and|to|bless|in|name of|his|until|ever",
+      "direct": "1:Sons of|2:Amram|:|3:Aaron|4:and|5:Moses|.|6:And|8:Aaron|7:was set apart|9,10,11:to be consecrated|+:as~Supplied for English syntax|12,13:most holy|,|14:he|15:and|17:his|16:sons|18,19:forever|,|20:to|21:burn offerings|22,23:before|24:Yahweh|,|25:to|26:minister to|27:him|,|28:and|29:to|30:bless|31:in|33:his|32:name|34,35:forever|.",
+      "omit": {},
+      "transliteration": "bənê|ʿamrām|ʾahărōn|û|mōšeh|wa|yibbāḏēl|ʾahărōn|lə|haqdiš|ô|qōḏeš|qāḏāšîm|hûʾ|û|ḇānāy|w|ʿaḏ|ʿôlām|lə|haqṭîr|li|p̄ənê|YHWH|lə|šārəṯ|ô|û|lə|ḇārēḵ|bi|šəm|ô|ʿaḏ|ʿôlām",
+      "notes": [
+        "The Hebrew has a masculine suffix after “consecrate,” and then “holy of holies”; the Greek uses a plural substantive for the most holy things."
+      ]
+    },
+    "lxx": {
+      "literal": "sons of|Ambram|Aaron|and|Moses|and|was set apart|Aaron|in order|to be consecrated|holy things|of holy things|he|and|the|sons|of him|until|an age|in order|to burn incense|before|the|Lord|to minister|and|to invoke in prayer|upon|the|name|of him|until|an age",
+      "direct": "1:Sons of|2:Ambram|:|3:Aaron|4:and|5:Moses|.|6:And|8:Aaron|7:was set apart|9:to|10:be consecrated|+:as~Supplied for English syntax|11,12:most holy|,|13:he|14:and|17:his|16:sons|18,19:forever|,|20:to|21:burn incense|22:before|23:the|24:Lord|,|+:to~Supplied for English syntax|25:minister|,|26:and|27:call in prayer|28:upon|31:his|30:name|32,33:forever|.",
+      "omit": {
+        "15": "Greek articles replaced by possessives",
+        "29": "Greek articles replaced by possessives"
+      },
+      "transliteration": "yoi|Ambram|Aarōn|kai|Mōsēs|kai|diestalē|Aarōn|tou|hagiasthēnai|hagia|hagiōn|autos|kai|hoi|hyioi|autou|heōs|aiōnos|tou|thymiin|enantion|tou|kyriou|leitourgein|kai|epeuchesthai|epi|tōi|onomati|autou|heōs|aiōnos",
+      "morphology": [
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἀμβρὰμ",
+          "PROPN"
+        ],
+        [
+          "Ἀαρὼν",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Μωσῆς",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "διαστέλλω",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "Ἀαρὼν",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἁγιάζω",
+          "V.AOR.PASS.INF"
+        ],
+        [
+          "ἅγιος",
+          "ADJ.NOM.PL.N"
+        ],
+        [
+          "ἅγιος",
+          "ADJ.GEN.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "αἰών",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "θυμιάω",
+          "V.PRES.ACT.INF"
+        ],
+        [
+          "ἐναντίον",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "λειτουργέω",
+          "V.PRES.ACT.INF"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπεύχομαι",
+          "V.PRES.MID.INF"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "αἰών",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "The Greek phrase for “most holy” is formally plural. Greek explicitly gives incense and prayer; the printed forms υοὶ and θυμιῖν are retained."
+      ],
+      "source_ref": [
+        23,
+        13,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "14": {
+    "mt": {
+      "literal": "and|Moses|man of|the|God|sons of|his|were called|upon|tribe of|the|Levi",
+      "direct": "1:And|+:as for~Supplied for English syntax|2:Moses|,|+:the~Supplied for English syntax|3:man of|5:God|,|7:his|6:sons|8:were named|9:under|+:the~Supplied for English syntax|10:tribe of|12:Levi|.",
+      "omit": {
+        "4": "Hebrew articles with God and a personal name not independently rendered",
+        "11": "Hebrew articles with God and a personal name not independently rendered"
+      },
+      "transliteration": "û|mōšeh|ʾîš|hā|ʾĕlōhîm|bānāy|w|yiqqārəʾû|ʿal|šēḇeṭ|ha|llēwî"
+    },
+    "lxx": {
+      "literal": "and|Moses|man|of the|God|sons|of him|were named|into|tribe|of the|Levi",
+      "direct": "1:And|+:as for~Supplied for English syntax|2:Moses|,|+:the~Supplied for English syntax|3:man|4:of|5:God|,|7:his|6:sons|8:were named|9:under|+:the~Supplied for English syntax|10:tribe|11:of|12:Levi|.",
+      "omit": {},
+      "transliteration": "kai|Mōysēs|anthrōpos|tou|theou|hyiri|autou|eklēthēsan|eis|phylēn|tou|Leuei",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Μωυσῆς",
+          "PROPN"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "θεός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καλέω",
+          "V.AOR.PASS.IND.3PL"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "φυλή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "Λευεὶ",
+          "PROPN"
+        ]
+      ],
+      "source_ref": [
+        23,
+        14,
+        null
+      ]
+    }
+  },
+  "15": {
+    "mt": {
+      "literal": "sons of|Moses|Gershom|and|Eliezer",
+      "direct": "1:Sons of|2:Moses|:|3:Gershom|4:and|5:Eliezer|.",
+      "omit": {},
+      "transliteration": "bənê|mōšeh|gēršōm|we|ʾĕlîʿezer"
+    },
+    "lxx": {
+      "literal": "sons of|Moses|Gersam|and|Eliezer",
+      "direct": "1:Sons of|2:Moses|:|3:Gersam|4:and|5:Eliezer|.",
+      "omit": {},
+      "transliteration": "hyioi|Mōysē|Gērsam|kai|Eliezer",
+      "morphology": [
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Μωυσῆ",
+          "PROPN"
+        ],
+        [
+          "Γηρσάμ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἐλιέζερ",
+          "PROPN"
+        ]
+      ],
+      "source_ref": [
+        23,
+        15,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "16": {
+    "mt": {
+      "literal": "sons of|Gershom|Shebuel|the|chief",
+      "direct": "1:Sons of|2:Gershom|:|3:Shebuel|4:the|5:chief|.",
+      "omit": {},
+      "transliteration": "bənê|ḡērəšôm|šəḇûʾēl|hā|rōʾš"
+    },
+    "lxx": {
+      "literal": "sons of|Gersam|Soubael|the|chief",
+      "direct": "1:Sons of|2:Gersam|:|3:Soubael|4:the|5:chief|.",
+      "omit": {},
+      "transliteration": "hyioi|Gērsam|Soubaēl|ho|archōn",
+      "morphology": [
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Γηρσάμ",
+          "PROPN"
+        ],
+        [
+          "Σουβαὴλ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἄρχων",
+          "N.NOM.SG.M"
+        ]
+      ],
+      "source_ref": [
+        23,
+        16,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "17": {
+    "mt": {
+      "literal": "and|were|sons of|Eliezer|Rehabiah|the|chief|and|not|there were|for|Eliezer|sons|other|and|sons of|Rehabiah|were numerous|to|height|upward",
+      "direct": "1:And|+:the~Supplied for English syntax|3:sons of|4:Eliezer|2:were|:|5:Rehabiah|6:the|7:chief|.|8:And|12:Eliezer|+:did~Supplied for English syntax|9:not|10:have|14:other|13:sons|,|15:but|+:the~Supplied for English syntax|16:sons of|17:Rehabiah|19,20,21:exceedingly|18:were numerous|.",
+      "omit": {
+        "11": "Hebrew possession marker not separately rendered in English"
+      },
+      "transliteration": "wa|yyihyû|ḇənê|ʾĕlîʿezer|rəḥaḇyā|hā|rōʾš|wə|lōʾ|hāyā|le|ʾĕlîʿezer|bānîm|ʾăḥērîm|û|ḇənê|rəḥaḇyā|rāḇū|lə|māʿlā|h"
+    },
+    "lxx": {
+      "literal": "and|were|sons|to the|Eliezer|Raabia|the|chief|and|not|there were|sons|other|and|sons of|Raabia|increased|to|height",
+      "direct": "1:And|+:the~Supplied for English syntax|3:sons|4:of|5:Eliezer|2:were|:|6:Raabia|7:the|8:chief|.|9:And|11:there were|10:no|13:other|12:sons|,|14:but|+:the~Supplied for English syntax|15:sons of|16:Raabia|17:increased|18,19:exceedingly|.",
+      "omit": {},
+      "transliteration": "kai|ēsan|hyioi|tōi|Eliezer|Rhaabia|ho|archōn|kai|ouk|ēsan|hyioi|heteroi|kai|yi|Rhaabia|ēuxēthēsan|eis|hypsos",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.IMPF.ACT.IND.3PL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἐλιέζερ",
+          "PROPN"
+        ],
+        [
+          "Ῥααβιὰ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἄρχων",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εἰμί",
+          "V.IMPF.ACT.IND.3PL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ἕτερος",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ῥααβιὰ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "αὐξάνω",
+          "V.AOR.PASS.IND.3PL"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὕψος",
+          "N.NOM.SG.N"
+        ]
+      ],
+      "notes": [
+        "The Greek does not repeat Eliezer’s name in the second sentence and retains the printed υὶ for sons."
+      ],
+      "source_ref": [
+        23,
+        17,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "18": {
+    "mt": {
+      "literal": "sons of|Izhar|Shelomith|the|chief",
+      "direct": "1:Sons of|2:Izhar|:|3:Shelomith|4:the|5:chief|.",
+      "omit": {},
+      "transliteration": "bənê|yiṣhār|šəlōmîṯ|hā|rōʾš"
+    },
+    "lxx": {
+      "literal": "sons of|Issaar|Salomoth|the|chief",
+      "direct": "1:Sons of|2:Issaar|:|3:Salomoth|4:the|5:chief|.",
+      "omit": {},
+      "transliteration": "hyioi|Issaar|Salōmōth|ho|rchōn",
+      "morphology": [
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἴσσααρ",
+          "PROPN"
+        ],
+        [
+          "Σαλωμὼθ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἄρχων",
+          "N.NOM.SG.M"
+        ]
+      ],
+      "source_ref": [
+        23,
+        18,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "19": {
+    "mt": {
+      "literal": "sons of|Hebron|Jeriah|the|chief|Amariah|the|second|Jahaziel|the|third|and|Jekameam|the|fourth",
+      "direct": "1:Sons of|2:Hebron|:|3:Jeriah|4:the|5:chief|,|6:Amariah|7:the|8:second|,|9:Jahaziel|10:the|11:third|,|12:and|13:Jekameam|14:the|15:fourth|.",
+      "omit": {},
+      "transliteration": "bənê|ḥeḇrôn|yəriyyāhû|hā|rōʾš|ʾămaryāh|ha|ššēnî|yaḥăzîʾēl|ha|ššəlîšî|wi|yəqamʿām|hā|rəḇîʿî"
+    },
+    "lxx": {
+      "literal": "of sons of|Chebron|Iboud|the|chief|Amadia|the|second|Phziel|the|third|Ikemias|the|fourth",
+      "direct": "1:Of the sons of|2:Chebron|:|3:Iboud|4:the|5:chief|,|6:Amadia|7:the|8:second|,|9:Phziel|10:the|11:third|,|12:Ikemias|13:the|14:fourth|.",
+      "omit": {},
+      "transliteration": "hyiōn|Chebrōn|Iboud|ho|archōn|Amadia|ho|deuteros|Phziēl|ho|tritos|Ikemias|ho|tetartos",
+      "morphology": [
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Χεβρὼν",
+          "PROPN"
+        ],
+        [
+          "Ἰβοὐδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἄρχων",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἀμαδιὰ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "δεύτερος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "Φζιὴλ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "τρίτος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "Ἰκεμίας",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "τέταρτος",
+          "ADJ.NOM.SG.M"
+        ]
+      ],
+      "source_ref": [
+        23,
+        19,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "20": {
+    "mt": {
+      "literal": "sons of|Uzziel|Micaiah|the|chief|and|Isshiah|the|second",
+      "direct": "1:Sons of|2:Uzziel|:|3:Micaiah|4:the|5:chief|,|6:and|7:Isshiah|8:the|9:second|.",
+      "omit": {},
+      "transliteration": "bənê|ʿuzzîʾēl|mîḵā|hā|rōʾš|wə|yiššiyyāh|ha|ššēnî"
+    },
+    "lxx": {
+      "literal": "sons of|Oziel|Meichas|the|chief|and|Iseia|the|second",
+      "direct": "1:Sons of|2:Oziel|:|3:Meichas|4:the|5:chief|,|6:and|7:Iseia|8:the|9:second|.",
+      "omit": {},
+      "transliteration": "hyioi|Oziēl|Meichas|ho|archōn|kai|Iseia|ho|deuteros",
+      "morphology": [
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Οζιήλ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "Μειχᾶς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἄρχων",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἰσειὰ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "δεύτερος",
+          "ADJ.NOM.SG.M"
+        ]
+      ],
+      "source_ref": [
+        23,
+        20,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "21": {
+    "mt": {
+      "literal": "sons of|Merari|Mahli|and|Mushi|sons of|Mahli|Eleazar|and|Kish",
+      "direct": "1:Sons of|2:Merari|:|3:Mahli|4:and|5:Mushi|.|6:Sons of|7:Mahli|:|8:Eleazar|9:and|10:Kish|.",
+      "omit": {},
+      "transliteration": "bənê|mərārî|maḥlî|û|mûšî|bənê|maḥlî|ʾelʿāzār|wə|qîš"
+    },
+    "lxx": {
+      "literal": "sons of|Merarei|Moolei|and|Omousei|sons of|Moel|Eleazar|and|Keis",
+      "direct": "1:Sons of|2:Merarei|:|3:Moolei|4:and|5:Omousei|.|6:Sons of|7:Moel|:|8:Eleazar|9:and|10:Keis|.",
+      "omit": {},
+      "transliteration": "hyioi|Merarei|dmoolei|kai|Omousei|hyioi|Moēl|Eleazar|kai|Keis",
+      "morphology": [
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Μεραρεί",
+          "PROPN"
+        ],
+        [
+          "dΜοολεὶ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ὀμουσεί",
+          "PROPN"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Μοήλ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "Ἐλεαζὰρ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Κείς",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "notes": [
+        "Swete prints the mixed-script dΜοολεὶ on first mention. Its second form Moel is distinct."
+      ],
+      "source_ref": [
+        23,
+        21,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "22": {
+    "mt": {
+      "literal": "and|died|Eleazar|and|not|there were|for|him|sons|except|if|daughters|and|they took|them|sons of|Kish|brothers of|their",
+      "direct": "1:And|3:Eleazar|2:died|,|4:and|7,8:he|+:did~Supplied for English syntax|5:not|6:have|9:sons|,|10,11:only|12:daughters|;|13:and|+:the~Supplied for English syntax|16:sons of|17:Kish|,|19:their|18:kinsmen|,|14:took|15:them|+:as wives~contextual sense of taking|.",
+      "omit": {},
+      "transliteration": "wa|yyāmāṯ|ʾelʿāzār|wə|lōʾ|hāyû|l|ô|bānîm|kî|ʾim|bānôṯ|wa|yiśśāʾû|m|bənê|qîš|ʾăḥê|hem"
+    },
+    "lxx": {
+      "literal": "and|died|Eleazar|and|not|there were|for him|sons|except|or|daughters|and|took|them|sons of|Keis|brothers|of them",
+      "direct": "1:And|3:Eleazar|2:died|,|4:and|7:he|+:did~Supplied for English syntax|5:not|6:have|8:sons|,|9,10:only|11:daughters|;|12:and|+:the~Supplied for English syntax|15:sons of|16:Keis|,|18:their|17:kinsmen|,|13:took|14:them|+:as wives~context of taking|.",
+      "omit": {},
+      "transliteration": "kai|apethanen|Eleazar|kai|ouk|ēsan|autōi|hyioi|all|hē|thygateres|kai|elabon|autas|hyioi|Keis|adelphoi|autōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀποθνῄσκω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ἐλεαζὰρ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εἰμί",
+          "V.IMPF.ACT.IND.3PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ἀλλά",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "θυγάτηρ",
+          "N.NOM.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαμβάνω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.F"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Κείς",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἀδελφός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "source_ref": [
+        23,
+        22,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "23": {
+    "mt": {
+      "literal": "sons of|Mushi|Mahli|and|Eder|and|Jeremoth|three",
+      "direct": "1:Sons of|2:Mushi|:|3:Mahli|,|4:and|5:Eder|,|6:and|7:Jeremoth|;|8:three|.",
+      "omit": {},
+      "transliteration": "bənê|mûšî|maḥlî|wə|ʿēḏer|wi|yrēmôṯ|šəlōšāh"
+    },
+    "lxx": {
+      "literal": "sons of|Mousei|Moolei|and|Aidath|and|Areimoth|three",
+      "direct": "1:Sons of|2:Mousei|:|3:Moolei|,|4:and|5:Aidath|,|6:and|7:Areimoth|;|8:three|.",
+      "omit": {},
+      "transliteration": "hyioi|Mousei|Moolei|kai|Aidath|kai|Areimōth|treis",
+      "morphology": [
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Μουσεί",
+          "PROPN"
+        ],
+        [
+          "Μοολεὶ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἀἰδαθ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἀρειμώθ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "τρεῖς",
+          "NUM.NOM.PL.F"
+        ]
+      ],
+      "source_ref": [
+        23,
+        23,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "24": {
+    "mt": {
+      "literal": "these|sons of|Levi|according to|house of|fathers of|their|heads of|the|fathers|according to|those enrolled of|them|in|number of|names|according to|heads of|their|doing|the|work|for the|service of|house of|Yahweh|from|son of|twenty|year|and|upward|toward",
+      "direct": "1:These|+:were~Supplied for English syntax|+:the~Supplied for English syntax|2:sons of|3:Levi|4:according to|7:their|6:ancestral|5:houses|,|+:the~Supplied for English syntax|8:heads of|9:the|10:ancestral houses|11:according to|13:their|12:enrollment|,|14,15:by number of|16:names|17:according to|19:their|18:heads|,|20:doing|21:the|22:work|23:for the|24:service of|+:the~Supplied for English syntax|25:house of|26:Yahweh|,|27:from|28:the age of|29:twenty|30:years|31:and|32,33:upward|.",
+      "omit": {},
+      "transliteration": "ʾēlle|ḇənê|lēwî|lə|ḇêṯ|ʾăḇōṯê|hem|rāšê|hā|ʾāḇôṯ|li|p̄əqûḏê|hem|bə|mispar|šēmôṯ|lə|gulgəlōṯā|m|ʿōśēh|ha|mməlāʾḵāh|la|ʿăḇōḏaṯ|bêṯ|YHWH|mi|ben|ʿeśrîm|šānā|wā|māʿlā|h"
+    },
+    "lxx": {
+      "literal": "these|sons of|Levi|according to|houses|of families|of them|chiefs|of the|families|of them|according to|the|registration|of them|according to|the|number|of names|of them|according to|head|of them|doing|the|works|of service|of house|of Lord|from|twenty years old|and|upward",
+      "direct": "1:These|+:were~Supplied for English syntax|+:the~Supplied for English syntax|2:sons of|3:Levi|4:according to|7:their|6:ancestral|5:houses|,|+:the~Supplied for English syntax|8:chiefs|11:of their|10:families|12:according to|15:their|14:registration|,|16:according to|17:the|18:number of|20:their|19:names|21:according to|23:their|22:heads|,|24:doing|25:the|26:works|27:of service|28:of the house|29:of the Lord|,|30:from|31:twenty years old|32:and|33:upward|.",
+      "omit": {
+        "9": "Greek articles replaced by possessives",
+        "13": "Greek articles replaced by possessives"
+      },
+      "transliteration": "hootoi|hyioi|Leuei|katʼ|oikous|patriōn|autōn|archontes|tōn|patriōn|autōn|kata|tēn|episkepsin|autōn|kata|ton|arithmon|anomatōn|autōn|kata|kephalēn|autōn|poiountes|ta|erga|leitourgias|oikou|Kyriou|apo|eikosaetous|kai|epanō",
+      "morphology": [
+        [
+          "οὗτος",
+          "PRON.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Λευεὶ",
+          "PROPN"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "πατριά",
+          "N.GEN.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἄρχων",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "πατριά",
+          "N.GEN.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἐπίσκεψις",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "ἀριθμός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὄνομα",
+          "N.GEN.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "κεφαλή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ποιέω",
+          "V.PRES.ACT.PTCP.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἔργον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "λειτουργία",
+          "N.ACC.PL.F"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "εἰκοσαετής",
+          "ADJ.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπάνω",
+          "PREP"
+        ]
+      ],
+      "source_ref": [
+        23,
+        24,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "25": {
+    "mt": {
+      "literal": "for|said|David|gave rest|Yahweh|God of|Israel|to|people of|his|and|he dwelt|in|Jerusalem|until|for|ever",
+      "direct": "1:For|3:David|2:said|,|“|5:Yahweh|,|6:God of|7:Israel|,|4:gave rest|8:to|10:his|9:people|,|11:and|12:he settled|13:in|14:Jerusalem|15,16,17:forever|.",
+      "omit": {},
+      "transliteration": "kî|ʾāmar|dāwîḏ|hēnîaḥ|YHWH|ʾĕlōhê|yiśrāʾēl|lə|ʿamm|ô|wa|yiškōn|bi|yrûšālayim|ʿaḏ|lə|ʿôlām"
+    },
+    "lxx": {
+      "literal": "for|said|David|gave rest|Lord|the|God|of Israel|to the|people|of him|and|he settled|in|Jerusalem|until|an age",
+      "direct": "1:For|3:David|2:said|,|“|5:The Lord|,|6:the|7:God|8:of Israel|,|4:gave rest|9:to|11:his|10:people|,|12:and|13:he settled|14:in|15:Jerusalem|16,17:forever|.",
+      "omit": {},
+      "transliteration": "hoti|eipen|Daueid|Katepausen|Kyrios|ho|theos|Israēl|tōi|laōi|autou|kai|kateskēnōsen|en|Ierousalēm|heōs|aiōnos",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καταπαύω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "λαός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κατασκηνόω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "Ἰερουσαλήμ",
+          "PROPN"
+        ],
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "αἰών",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        23,
+        25,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "26": {
+    "mt": {
+      "literal": "and|also|to the|Levites|there is no|to|carry|~object marker|the|tabernacle|and|~object marker|all|vessels of|its|for the|service of|its",
+      "direct": "1:And|2:also|3,4:the Levites|5:no longer|+:have~Supplied for English syntax|6:to|7:carry|9:the|10:tabernacle|11:and|13:all|15:its|14:vessels|16:for|18:its|17:service|.|”",
+      "omit": {
+        "8": "object marker",
+        "12": "object marker"
+      },
+      "transliteration": "wə|ḡam|la|ləwiyyim|ʾên|lā|śēʾṯ|ʾeṯ|ha|miškān|wə|ʾeṯ|kol|kēlāy|w|la|ʿăḇōḏāṯ|ô"
+    },
+    "lxx": {
+      "literal": "and|the|Levites|not|were|carrying|the|tent|and|the|all|vessels|of it|for|the|service|of it",
+      "direct": "1:And|2:the|3:Levites|5:were|4:not|6:carrying|7:the|8:tent|9:and|11:all|13:its|12:vessels|14:for|17:its|16:service|.|”",
+      "omit": {
+        "10": "Greek articles replaced by possessives",
+        "15": "Greek articles replaced by possessives"
+      },
+      "transliteration": "kai|hoi|Leueitai|ouk|ēsan|airontes|tēn|skēnēn|kai|ta|panta|skeuē|autēs|eis|tēn|leitourgian|autēs",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "Λευίτης",
+          "N.NOM.PL.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εἰμί",
+          "V.IMPF.ACT.IND.3PL"
+        ],
+        [
+          "αἴρω",
+          "V.PRES.ACT.PTCP.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "σκηνή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "σκεῦος",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "λειτουργία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ],
+      "source_ref": [
+        23,
+        26,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "27": {
+    "mt": {
+      "literal": "for|by|words of|David|the|last|they|number of|sons of|Levi|from|son of|twenty|year|and|to|upward|toward",
+      "direct": "1:For|2:by|5:the|6:last|3:words of|4:David|,|7:these|+:were~Supplied for English syntax|+:the~Supplied for English syntax|8:numbered ones|+:from the~Supplied for English syntax|9:sons of|10:Levi|,|11:from|12:the age of|13:twenty|14:years|15:and|16,17,18:upward|.",
+      "omit": {},
+      "transliteration": "kî|ḇə|ḏiḇrê|dāwîḏ|hā|ʾaḥărōnîm|hēmmā|mispar|bənê|lēwî|mi|ben|ʿeśrîm|šānā|û|lə|māʿlā|h"
+    },
+    "lxx": {
+      "literal": "for|in|the|words|of David|the|last|is|the|number|of sons|of Levi|from|twenty years old|and|upward",
+      "direct": "1:For|2:in|3:the|7:last|4:words|5:of David|8:is|9:the|10:number|11:of sons|12:of Levi|,|13:from|14:twenty years old|15:and|16:upward|.",
+      "omit": {
+        "6": "Repeated Greek attributive article not independently rendered"
+      },
+      "transliteration": "hoti|en|tois|logois|Daueid|tois|eschatois|estin|ho|arithmos|hyiōn|Leuei|apo|eikosaetous|kai|epanō",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "λόγος",
+          "N.DAT.PL.M"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "ἔσχατος",
+          "ADJ.DAT.PL.M"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἀριθμός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Λευεὶ",
+          "PROPN"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "εἰκοσαετής",
+          "ADJ.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπάνω",
+          "PREP"
+        ]
+      ],
+      "source_ref": [
+        23,
+        27,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "28": {
+    "mt": {
+      "literal": "for|station of|their|at|hand of|sons of|Aaron|for the|service of|house of|Yahweh|over|the|courts|and|over|the|chambers|and|over|cleansing of|for|all|holy things|and|work of|service of|house of|the|God",
+      "direct": "1:For|3:their|2:station|+:was~Supplied for English syntax|4,5:at the side of|+:the~Supplied for English syntax|6:sons of|7:Aaron|8:for the|9:service of|+:the~Supplied for English syntax|10:house of|11:Yahweh|,|12:over|13:the|14:courts|15:and|16:over|17:the|18:chambers|19:and|20:over|+:the~Supplied for English syntax|21:cleansing of|22,23:all|24:holy things|,|25:and|26:the duties|27:of service in|+:the~Supplied for English syntax|28:house of|30:God|,",
+      "omit": {
+        "29": "Hebrew article in the divine title not independently rendered"
+      },
+      "transliteration": "kî|maʿămāḏā|m|lə|yaḏ|bənê|ʾahărōn|la|ʿăḇōḏaṯ|bêṯ|YHWH|ʿal|ha|ḥăṣērôt|wə|ʿal|ha|ləšāḵôṯ|wə|ʿal|ṭohŏraṯ|lə|ḵol|qōḏeš|û|maʿăśēh|ʿăḇōḏaṯ|bêṯ|hā|ʾĕlōhîm"
+    },
+    "lxx": {
+      "literal": "for|he set|them|at|hand of|Aaron|in order|to minister|in|house|of Lord|over|the|courts|and|over|the|chambers|and|over|the|cleansing|of the|all|holy things|and|over|the|works|of service|of the|God",
+      "direct": "1:For|2:he set|3:them|4,5:under the hand of|6:Aaron|7:to|8:minister|9:in|+:the~Supplied for English syntax|10:house|11:of the Lord|,|12:over|13:the|14:courts|15:and|16:over|17:the|18:chambers|19:and|20:over|21:the|22:cleansing|23:of|24:all|25:holy things|,|26:and|27:over|28:the|29:works|30:of service|31:of|32:God|,",
+      "omit": {},
+      "transliteration": "hoti|estēsen|autous|epi|cheira|Aarōn|tou|leitourgein|en|oikōi|Kyriou|epi|tas|aulas|kai|epi|ta|pastophria|kai|epi|ton|katharismon|tōn|pantōn|hagiōn|kai|epi|ta|erga|leitourgias|tou|theou",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἵστημι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "χείρ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "Ἀαρὼν",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "λειτουργέω",
+          "V.PRES.ACT.INF"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "οἶκος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "αὐλή",
+          "N.ACC.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "παστοφόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "καθαρισμός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.PL.N"
+        ],
+        [
+          "ἅγιος",
+          "ADJ.GEN.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἔργον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "λειτουργία",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "θεός",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "The Greek says Aaron alone, not “sons of Aaron,” and does not repeat “house” in the final clause."
+      ],
+      "source_ref": [
+        23,
+        28,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "29": {
+    "mt": {
+      "literal": "and|for|bread of|the|arrangement|and|for|fine flour|for|grain offering|and|for|wafers of|the|unleavened breads|and|for the|pan|and|for the|mixed preparation|and|for|every|measure of volume|and|measure of size",
+      "direct": "1:and|2:for|+:the~Supplied for English syntax|3:bread|4,5:set in order|6:and|7:for|8:fine flour|9:for|+:a~Supplied for English syntax|10:grain offering|11:and|12:for|13:wafers of|15:unleavened breads|16:and|17:for the|18:pan|19:and|20:for the|21:mixed preparation|22:and|23:for|24:every|25:measure of volume|26:and|27:measure of size|,",
+      "omit": {
+        "14": "Hebrew article in the attributive description not separately expressed"
+      },
+      "transliteration": "û|lə|leḥem|ha|maʿăreḵeṯ|û|lə|sōleṯ|lə|minḥā|wə|li|rəqîqê|ha|maṣṣôṯ|wə|la|mmaḥăḇaṯ|wə|la|murbāḵeṯ|û|lə|ḵol|məśûrā|û|middāh",
+      "notes": [
+        "The last prepared food term is retained as a mixture without supplying ingredients not named here."
+      ]
+    },
+    "lxx": {
+      "literal": "for|the|loaves|of the|setting out|for|the|fine flour|of the|offering|and|for|the|cakes|the|unleavened|and|for|pan|and|for|the|kneaded mixture|and|for|every|measure",
+      "direct": "1:for|2:the|3:loaves|4,5:laid out|,|6:for|7:the|8:fine flour|9:of the|10:offering|,|11:and|12:for|13:the|16:unleavened|14:cakes|17:and|18:for|+:the~Supplied for English syntax|19:pan|20:and|21:for|22:the|23:kneaded mixture|24:and|25:for|26:every|27:measure|,",
+      "omit": {
+        "15": "Repeated Greek attributive article"
+      },
+      "transliteration": "eis|tous|artous|tēs|protheseōs|eis|tēn|semidalin|tēs|thysias|kai|eis|ta|lagana|ta|azyma|kai|eis|tēganon|kai|eis|tēn|pephyramenēn|kai|eis|pan|metron",
+      "morphology": [
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "ἄρτος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "πρόθεσις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "σεμίδαλις",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "θυσία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "λάγανον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἄζυμος",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "τήγανον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "φυράω",
+          "V.PERF.PASS.PTCP.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "μέτρον",
+          "N.NOM.SG.N"
+        ]
+      ],
+      "source_ref": [
+        23,
+        29,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "30": {
+    "mt": {
+      "literal": "and|to|stand|in the|morning|in the|morning|to|give thanks|and|to|praise|to|Yahweh|and|so|in the|evening",
+      "direct": "1:and|2:to|3:stand|4,5,6,7:every morning|8:to|9:give thanks|10:and|11:to|12:praise|13,14:Yahweh|15:and|16:so|17:in the|18:evening|,",
+      "omit": {},
+      "transliteration": "wə|la|ʿămōḏ|ba|bōqer|ba|bōqer|lə|hōḏôṯ|û|lə|hallēl|la|yəhwāh|wə|ḵēn|lā|ʿereḇ"
+    },
+    "lxx": {
+      "literal": "and|in order|to stand|in the morning|in order|to praise|to give thanks|to the|Lord|and|likewise|in the|evening",
+      "direct": "1:and|2:to|3:stand|4:in the morning|5:to|6:praise|+:and~Supplied for English syntax|7:to give thanks|8:to the|9:Lord|,|10:and|11:likewise|12:in the|13:evening|,",
+      "omit": {},
+      "transliteration": "kai|tou|stēnai|prōi|tou|ainein|exomologeisthai|tōi|kyriōi|kai|houtaōōs|to|hesperas",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἵστημι",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "πρωί",
+          "ADV"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "αἰνέω",
+          "V.PRES.ACT.INF"
+        ],
+        [
+          "ἐξομολογέω",
+          "V.PRES.MID.INF"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὕτως",
+          "ADV"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἑσπέρα",
+          "N.GEN.SG.F"
+        ]
+      ],
+      "source_ref": [
+        23,
+        30,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "31": {
+    "mt": {
+      "literal": "and|for|all|offering up|burnt offerings|to|Yahweh|on the|Sabbaths|on the|new moons|and|at the|appointed times|in|number|according to|ordinance|upon|them|continually|to|face of|Yahweh",
+      "direct": "1:and|2:for|3:all|4:offering up|5:burnt offerings|6:to|7:Yahweh|8:on the|9:Sabbaths|,|10:on the|11:new moons|,|12:and|13:at the|14:appointed times|,|15:in|+:the~Supplied for English syntax|16:number|17,18:prescribed|19:for|20:them|,|21:continually|22,23:before|24:Yahweh|.",
+      "omit": {},
+      "transliteration": "û|lə|ḵol|haʿălôṯ|ʿōlôṯ|la|yəhwāh|la|šabbāṯôṯ|le|ḥŏḏāšîm|wə|la|môʿăḏîm|bə|mispār|kə|mišpāṭ|ʿălê|hem|tāmîḏ|li|p̄ənê|YHWH"
+    },
+    "lxx": {
+      "literal": "and|at|all|the|ones offered up|whole burnt offerings|to the|Lord|on|the|Sabbaths|and|on|the|new moons|and|on|the|festivals|according to|number|according to|the|ordinance|upon|them|through|always|to the|Lord",
+      "direct": "1:and|2:at|3:all|6:whole burnt offerings|4,5:offered up|7:to the|8:Lord|9:on|10:the|11:Sabbaths|,|12:and|13:on|14:the|15:new moons|,|16:and|17:on|18:the|19:festivals|,|20:according to|+:the~Supplied for English syntax|21:number|22:according to|23:the|24:ordinance|25:for|26:them|,|27,28:continually|29:to the|30:Lord|.",
+      "omit": {},
+      "transliteration": "kai|epi|pantōn|tōn|anapheromenōn|holokautōmatōn|tōi|kyriōi|en|tois|sabbatois|kai|en|tais|neomēniais|kai|en|tais|heortais|kata|arithmon|kata|tēn|krisin|epʼ|autois|dia|pantos|tōi|kyriōi",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἀναφέρω",
+          "V.PRES.MID-PASS.PTCP.GEN.PL.N"
+        ],
+        [
+          "ὁλοκαύτωμα",
+          "N.GEN.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "σάββατον",
+          "N.DAT.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.F"
+        ],
+        [
+          "νεομηνία",
+          "N.DAT.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.F"
+        ],
+        [
+          "ἑορτή",
+          "N.DAT.PL.F"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ἀριθμός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "κρίσις",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.DAT.SG.M"
+        ]
+      ],
+      "source_ref": [
+        23,
+        31,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  },
+  "32": {
+    "mt": {
+      "literal": "and|they kept|~object marker|charge of|tent of|meeting|and|~object marker|charge of|the|holy place|and|charge of|sons of|Aaron|brothers of|their|for the|service of|house of|Yahweh",
+      "direct": "1:And|2:they kept|+:the~Supplied for English syntax|4:charge of|+:the~Supplied for English syntax|5:tent of|6:meeting|7:and|+:the~Supplied for English syntax|9:charge of|10:the|11:holy place|12:and|+:the~Supplied for English syntax|13:charge of|+:the~Supplied for English syntax|14:sons of|15:Aaron|,|17:their|16:brothers|,|18:for the|19:service of|+:the~Supplied for English syntax|20:house of|21:Yahweh|.",
+      "omit": {
+        "3": "object marker",
+        "8": "object marker"
+      },
+      "transliteration": "wə|šāmərû|ʾeṯ|mišmereṯ|ʾōhel|môʿēḏ|wə|ʾēṯ|mišmereṯ|ha|qōḏeš|û|mišmereṯ|bənê|ʾahărōn|ʾăḥê|hem|la|ʿăḇōḏaṯ|bêṯ|YHWH"
+    },
+    "lxx": {
+      "literal": "and|they shall keep|the|charges|of tent|of the|testimony|and|the|charges|of sons|of Aaron|brothers|of them|in order|to serve|in|house|of Lord",
+      "direct": "1:And|2:they shall keep|3:the|4:charges|5:of the tent|6:of the|7:testimony|8:and|9:the|10:charges|11:of the sons|12:of Aaron|,|14:their|13:brothers|,|15:to|16:serve|17:in|+:the~Supplied for English syntax|18:house|19:of the Lord|.",
+      "omit": {},
+      "transliteration": "kai|phylaxousin|tas|phylakas|skēnēs|tou|martyriou|kai|tas|phylakas|hyiōn|Aarōn|adelphōn|autōn|tou|leitourgein|en|oikōi|Kyriou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "φυλάσσω",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "φυλακή",
+          "N.ACC.PL.F"
+        ],
+        [
+          "σκηνή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "μαρτύριον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "φυλακή",
+          "N.ACC.PL.F"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἀαρὼν",
+          "PROPN"
+        ],
+        [
+          "ἀδελφός",
+          "N.GEN.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "λειτουργέω",
+          "V.PRES.ACT.INF"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "οἶκος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "Greek does not separately list the charge of the holy place present in Hebrew."
+      ],
+      "source_ref": [
+        23,
+        32,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Distinct native wording, naming, or grammatical form is retained."
+  }
+}

@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {project,extent,local,clampView,tileRange,elevation,kmPerPixel} from './geometry.mjs';
+const d=JSON.parse(readFileSync(new URL('./galilee.json',import.meta.url)));const b=extent(d.bounds);assert(b.w>0&&b.h>0);assert(d.lake.coordinates[0].length>100);assert.equal(d.places.length,4);assert.equal(d.places[1].candidates.length,4);for(const p of d.places)for(const c of p.candidates){const [x,y]=local(c.coordinates,b);assert(x>=0&&x<=b.w&&y>=0&&y<=b.h)}assert(project([35,33])[1]<project([35,32])[1]);assert.equal(elevation(128,0,0),0);assert.equal(elevation(127,255,128),-.5);assert(kmPerPixel(32.83)>0);assert.deepEqual(clampView({x:-1,y:-1,w:b.w},b),{x:0,y:0,w:b.w,h:b.h});const t=tileRange(b);assert((t.x1-t.x0+1)*(t.y1-t.y0+1)<=12);console.log('Galilee geography fixtures passed');
+
+await import('./verse-links.js');const expected={};for(const p of d.places)for(const ref of p.refs){const m=ref.match(/^(\w+) (\d+):(\d+)$/);assert(m);const key=m[1].toLowerCase()+'.'+m[2]+'.'+m[3];(expected[key]??=[]).push({id:p.id,name:p.name})}assert.deepEqual(globalThis.DgtGeographyLinks,expected);assert.equal(Object.keys(expected).length,10);assert.equal(expected['john.6.17'][0].name,'Capernaum');assert.equal(expected['john.6.23'][0].name,'Tiberias');assert.equal(expected['john.1.44'][0].name,'Bethsaida');assert(!expected['john.3.16']);console.log('Pilot verse-link fixtures passed');
+
+const {contextExtent,clampAtlas,centeredAtlas,scaleBarKm,latitudeAt}=await import('./geometry.mjs');
+const context=JSON.parse(readFileSync(new URL('./context.json',import.meta.url)));
+const outer=contextExtent([8,22,52,48],b);assert(outer.w>b.w*50);assert(outer.x<0&&outer.y<0);
+for(const group of [context.land,context.lakes]){assert(group.length>3);for(const poly of group)for(const ring of poly){assert.deepEqual(ring[0],ring.at(-1));for(const [x,y] of ring){assert(Number.isFinite(x)&&Number.isFinite(y));assert(x>=7&&x<=53&&y>=22&&y<=48)}}}
+assert(context.cities.some(c=>c.name==='Rome'));assert(context.cities.some(c=>c.name==='Jerusalem'));
+const point=local(d.places[0].candidates[0].coordinates,b);
+for(const width of [b.w/4,b.w,b.w*9,outer.w]){const v=centeredAtlas(point,width,b,outer);assert(point[0]>=v.x&&point[0]<=v.x+v.w&&point[1]>=v.y&&point[1]<=v.y+v.h);assert(v.w<=outer.w);assert(Math.abs(v.w/v.h-b.w/b.h)<1e-9)}
+assert.equal(clampAtlas({x:-1e9,y:-1e9,w:b.w},b,outer).x,outer.x);assert(scaleBarKm(outer.w,35)>scaleBarKm(b.w,35));assert(Math.abs(latitudeAt(project([35,33])[1])-33)<1e-8);console.log('Wider atlas fixtures passed');
+for(const name of ['Rome','Athens','Jerusalem','Baghdad']){const city=context.cities.find(c=>c.name===name);assert(city);const [x,y]=local(city.coordinates,b);assert(x>=outer.x&&x<=outer.x+outer.w&&y>=outer.y&&y<=outer.y+outer.h,name+' must be visible in Wide view')}

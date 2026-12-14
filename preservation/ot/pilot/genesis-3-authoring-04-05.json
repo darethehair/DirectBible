@@ -1,0 +1,32 @@
+{
+ "4":{
+  "mt":{
+   "transliteration":"wa|yyōʾmer|ha|nnāḥāš|ʾel|hā|ʾiššā|lōʾ|môṯ|təmûṯû|n",
+   "literal":"And|said|the|serpent|to|the|woman|not|dying|you all shall die|~No separate English expression for the ending n",
+   "direct":"1:And|3:the|4:serpent|2:said|5:to|6:the|7:woman|,|“|10:You all shall|9:surely|8:not|10:die|.",
+   "omit":{"11":"No separate English expression for the ending n"}
+  },
+  "lxx":{
+   "morphology":[["καί","CONJ"],["λέγω","V.AOR.ACT.IND.3SG"],["ὁ","ART.NOM.SG.M"],["ὄφις","N.NOM.SG.M"],["ὁ","ART.DAT.SG.F"],["γυνή","N.DAT.SG.F"],["οὐ","PARTICLE.NEG"],["θάνατος","N.DAT.SG.M"],["ἀποθνῄσκω","V.FUT.MID.IND.2PL"]],
+   "transliteration":"kai|eipen|ho|ophis|tēi|gynaiki|Ou|thanatōi|apothaneisthe",
+   "literal":"And|said|the|serpent|to the|woman|not|with death|you all shall die",
+   "direct":"1:And|3:the|4:serpent|2:said|5:to the|6:woman|,|“|9:You all shall|8:surely|7:not|9:die|."
+  }
+ },
+ "5":{
+  "mt":{
+   "transliteration":"kî|yōḏēaʿ|ʾĕlōhîm|kî|bə|yôm|ʾăḵol|ḵem|mimme|nnû|wə|nip̄qəḥû|ʿênê|ḵem|wi|həyîṯem|kē|ʾlōhîm|yōḏəʿê|ṭôḇ|wā|rāʿ",
+   "literal":"for|knows|God|that|on|day of|eating|your|from|it|and|will be opened|eyes|your|and|you all will be|like|God|knowing|good|and|evil",
+   "direct":"1:For|3:God|2:knows|4:that|5:on|+:the~English article for the construct noun|6:day|8:you all|7:eat|9:from|10:it|,|14:your|13:eyes|12:will be opened|,|15:and|16:you all will be|17:like|18:God|,|19:knowing|20:good|21:and|22:evil|.”",
+   "omit":{"11":"Hebrew conjunction introducing the result is unexpressed after the English temporal clause"},
+   "notes":["The second occurrence of ʾelōhîm could also be read as gods or divine beings. The Greek explicitly uses plural gods."]
+  },
+  "lxx":{
+   "morphology":[["οἶδα","V.PLUPRF.ACT.IND.3SG"],["γάρ","CONJ"],["ὁ","ART.NOM.SG.M"],["θεός","N.NOM.SG.M"],["ὅτι","CONJ"],["ἐν","PREP"],["ὅς","REL.DAT.SG.F"],["ἄν","PARTICLE"],["ἡμέρα","N.DAT.SG.F"],["ἐσθίω","V.AOR.ACT.SBJV.2PL"],["ἀπό","PREP"],["αὐτός","PRON.GEN.SG.N"],["διανοίγω","V.FUT.PASS.IND.3PL"],["σύ","PRON.GEN.2PL"],["ὁ","ART.NOM.PL.M"],["ὀφθαλμός","N.NOM.PL.M"],["καί","CONJ"],["εἰμί","V.FUT.MID.IND.2PL"],["ὡς","CONJ"],["θεός","N.NOM.PL.M"],["γινώσκω","V.PRES.ACT.PTCP.NOM.PL.M"],["καλός","ADJ.ACC.SG.N"],["καί","CONJ"],["πονηρός","ADJ.ACC.SG.N"]],
+   "transliteration":"ēidei|gar|ho|theos|hoti|en|hēi|an|hēmerai|phagēsthe|apʼ|autou|dianoichthēsontai|hymōn|hoi|ophthalmoi|kai|esesthe|hōs|theoi|ginōskontes|kalon|kai|ponēron",
+   "literal":"knew|for|the|God|that|on|which|ever|day|you all eat|from|it|will be opened|your|the|eyes|and|you all will be|like|gods|knowing|good|and|evil",
+   "direct":"2:For|4:God|1:knew|5:that|6:on|+:the~English article in the temporal clause|9:day|10:you all eat|11:from|12:it|,|14:your|16:eyes|13:will be opened|,|17:and|18:you all will be|19:like|20:gods|,|21:knowing|22:good|23:and|24:evil|.”",
+   "omit":{"3":"Article before God unexpressed in English","7":"Greek relative linkage is implicit in the English temporal construction","8":"Greek indefiniteness particle absorbed in the English temporal construction","15":"English possessive supplies definiteness"}
+  }
+ }
+}

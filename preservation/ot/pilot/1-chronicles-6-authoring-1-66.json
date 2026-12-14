@@ -1,0 +1,5562 @@
+{
+  "1": {
+    "mt": {
+      "literal": "sons of|Levi|Gershom|Kohath|and|Merari",
+      "direct": "+:The~Supplied for English syntax|1:sons of|2:Levi|:|3:Gershom|,|4:Kohath|5:and|6:Merari|.",
+      "omit": {},
+      "transliteration": "bənê|lēwî|gēršōm|qəhāṯ|û|mərārî",
+      "notes": [
+        "The Hebrew spelling is Gershom here (with m), distinct from Gershon in Hebrew 5:27."
+      ]
+    },
+    "lxx": {
+      "literal": "~duplicated opening fragment|sons of|Levi|Gedson|Kaath|and|Mararei",
+      "direct": "+:The~Supplied for English syntax|2:sons of|3:Levi|:|4:Gedson|,|5:Kaath|6:and|7:Mararei|.",
+      "omit": {
+        "1": "duplicated opening fragment"
+      },
+      "transliteration": "Yi|hioi|Leuei|Gedsōn|Kaath|kai|Mararei",
+      "morphology": [
+        [
+          "Υἰ",
+          "FRAG"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Λευεὶ",
+          "PROPN"
+        ],
+        [
+          "Γεδσὼν",
+          "PROPN"
+        ],
+        [
+          "καὰθ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Μαραρεί",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "notes": [
+        "The pinned Greek gives two separate written forms Υἰ ἱοὶ at the opening. The first is accounted for as a fragment of the genealogy word rather than translated a second time."
+      ],
+      "source_ref": [
+        6,
+        16,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Swete gives Gedson and begins with a clipped double form; Hebrew has Gershom."
+  },
+  "2": {
+    "mt": {
+      "literal": "and|these|names of|sons of|Gershom|Libni|and|Shimei",
+      "direct": "1:And|2:these|+:are~Supplied for English syntax|+:the~Supplied for English syntax|3:names of|+:the~Supplied for English syntax|4:sons of|5:Gershom|:|6:Libni|7:and|8:Shimei|.",
+      "omit": {},
+      "transliteration": "wə|ʾēlle|šəmôṯ|bənê|ḡērəšôm|liḇnî|wə|šimʿî"
+    },
+    "lxx": {
+      "literal": "and|these|the|names|of the|sons of|Gedson|Lobenei|and|Semeei",
+      "direct": "1:And|2:these|+:are~Supplied for English syntax|3:the|4:names|5:of the|6:sons of|7:Gedson|:|8:Lobenei|9:and|10:Semeei|.",
+      "omit": {},
+      "transliteration": "kai|tauta|ta|onomata|tōn|hyiōn|Gedsōn|Lobenei|kai|Semeei",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὄνομα",
+          "N.NOM.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Γεδσὼν",
+          "PROPN"
+        ],
+        [
+          "Λοβενεί",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Σεμεεί",
+          "PROPN"
+        ]
+      ],
+      "source_ref": [
+        6,
+        17,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:2 and native Swete 6:17; both source numbers are retained."
+  },
+  "3": {
+    "mt": {
+      "literal": "and|sons of|Kohath|Amram|and|Izhar|and|Hebron|and|Uzziel",
+      "direct": "1:And|+:the~Supplied for English syntax|2:sons of|3:Kohath|:|4:Amram|5:and|6:Izhar|7:and|8:Hebron|9:and|10:Uzziel|.",
+      "omit": {},
+      "transliteration": "û|ḇənê|qəhāṯ|ʿamrām|wə|yiṣhār|wə|ḥeḇrôn|wə|ʿuzzîʾēl"
+    },
+    "lxx": {
+      "literal": "sons of|Kaath|Ambram|and|Issaar|Chebron|and|Ozeiel",
+      "direct": "+:The~Supplied for English syntax|1:sons of|2:Kaath|:|3:Ambram|4:and|5:Issaar|,|6:Chebron|7:and|8:Ozeiel|.",
+      "omit": {},
+      "transliteration": "hyioi|Kaath|Ambram|kai|Issaar|Chebrōn|kai|Ozeiēl",
+      "morphology": [
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "καὰθ",
+          "PROPN"
+        ],
+        [
+          "Ἀμβρὰμ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἴσσααρ",
+          "PROPN"
+        ],
+        [
+          "Χεβρὼν",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ὀζειήλ",
+          "PROPN"
+        ]
+      ],
+      "source_ref": [
+        6,
+        18,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:3 and native Swete 6:18; both source numbers are retained."
+  },
+  "4": {
+    "mt": {
+      "literal": "sons of|Merari|Mahli|and|Mushi|and|these|families of|the|Levite|according to|fathers of|their",
+      "direct": "+:The~Supplied for English syntax|1:sons of|2:Merari|:|3:Mahli|4:and|5:Mushi|.|6:And|7:these|+:were~Supplied for English syntax|+:the~Supplied for English syntax|8:families of|9:the|10:Levites|11:according to|13:their|12:fathers|.",
+      "omit": {},
+      "transliteration": "bənê|mərārî|maḥlî|û|mušî|wə|ʾēlle|mišpəḥôṯ|ha|llēwî|la|ʾăḇôṯê|hem"
+    },
+    "lxx": {
+      "literal": "sons of|Mararei|Moolei|and|Omousei|and|these|the|clans of|the|Levi|according to|clans of|their",
+      "direct": "+:The~Supplied for English syntax|1:sons of|2:Mararei|:|3:Moolei|4:and|5:Omousei|.|6:And|7:these|+:were~Supplied for English syntax|8:the|9:clans of|11:Levi|12:according to|14:their|13:clans|.",
+      "omit": {
+        "10": "Greek article with personal name Levi not separately expressed"
+      },
+      "transliteration": "hyioi|Mararei|Moolei|kai|Omousei|kai|hautai|hai|patriai|tou|Leuei|kata|patrias|autōn",
+      "morphology": [
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Μαραρεί",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "Μοολεὶ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ὄμουσεί",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "πατριά",
+          "N.NOM.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "Λευεὶ",
+          "PROPN"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "πατριά",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        19,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:4 and native Swete 6:19; both source numbers are retained."
+  },
+  "5": {
+    "mt": {
+      "literal": "for|Gershom|Libni|son of|his|Jahath|son of|his|Zimmah|son of|his",
+      "direct": "1:For|2:Gershom|:|3:Libni|,|5:his|4:son|;|6:Jahath|,|8:his|7:son|;|9:Zimmah|,|11:his|10:son|.",
+      "omit": {},
+      "transliteration": "lə|ḡērəšôm|liḇnî|ḇən|ô|yaḥaṯ|bən|ô|zimmāh|ḇən|ô"
+    },
+    "lxx": {
+      "literal": "for|Gedson|the|Lobenei|son of|his|Jeeth|son of|his|Zemma|son of|his",
+      "direct": "1:For|2:Gedson|:|4:Lobenei|,|6:his|5:son|;|7:Jeeth|,|9:his|8:son|;|10:Zemma|,|12:his|11:son|.",
+      "omit": {
+        "3": "Greek article with personal name not separately expressed"
+      },
+      "transliteration": "ōi|Gedsōn|tōi|Lobenei|hyiōi|autou|Ieeth|hyios|autou|Zemma|hyios|autou",
+      "morphology": [
+        [
+          "ὅς",
+          "REL.DAT.SG.M"
+        ],
+        [
+          "Γεδσὼν",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          [
+            "Λοβενεὶ",
+            "Λοβενεί",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "υἱῷ",
+            "υἱός",
+            "N.DAT.SG.M"
+          ]
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Ἰέεθ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Ζεμμὰ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "Lobenei and the dative “son” are joined in the transcription; source spans distinguish the two words."
+      ],
+      "source_ref": [
+        6,
+        20,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:5 and native Swete 6:20; both source numbers are retained."
+  },
+  "6": {
+    "mt": {
+      "literal": "Joah|son of|his|Iddo|son of|his|Zerah|son of|his|Jeatherai|son of|his",
+      "direct": "1:Joah|,|3:his|2:son|;|4:Iddo|,|6:his|5:son|;|7:Zerah|,|9:his|8:son|;|10:Jeatherai|,|12:his|11:son|.",
+      "omit": {},
+      "transliteration": "yôʾāḥ|bən|ô|ʿiddô|ḇən|ô|zeraḥ|bən|ô|yəʾāṯəray|bən|ô"
+    },
+    "lxx": {
+      "literal": "Joab|son of|his|Adei|son of|his|Jaara|son of|his|Jethrei|son of|his",
+      "direct": "1:Joab|,|3:his|2:son|;|4:Adei|,|6:his|5:son|;|7:Jaara|,|9:his|8:son|;|10:Jethrei|,|12:his|11:son|.",
+      "omit": {},
+      "transliteration": "Iōab|hyios|autou|Adei|hyios|autou|Iaara|hyios|autou|Iethrei|hyios|autou",
+      "morphology": [
+        [
+          "Ἰωάβ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Ἀδεὶ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Ἰαάρα",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Ἰεθρεὶ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        21,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:6 and native Swete 6:21; both source numbers are retained."
+  },
+  "7": {
+    "mt": {
+      "literal": "sons of|Kohath|Amminadab|son of|his|Korah|son of|his|Assir|son of|his",
+      "direct": "+:The~Supplied for English syntax|1:sons of|2:Kohath|:|3:Amminadab|,|5:his|4:son|;|6:Korah|,|8:his|7:son|;|9:Assir|,|11:his|10:son|.",
+      "omit": {},
+      "transliteration": "bənê|qəhāṯ|ʿammînādāḇ|bən|ô|qōraḥ|bən|ô|ʾassîr|bən|ô"
+    },
+    "lxx": {
+      "literal": "sons of|Kaath|Ameinadab|son of|his|Kore|son of|his|Aresei|son of|his",
+      "direct": "+:The~Supplied for English syntax|1:sons of|2:Kaath|:|3:Ameinadab|,|5:his|4:son|;|6:Kore|,|8:his|7:son|;|9:Aresei|,|11:his|10:son|.",
+      "omit": {},
+      "transliteration": "hyiri|Kaath|Ameinadab|hyios|autou|Kore|hyios|autou|Aresei|hyios|autou",
+      "morphology": [
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "καὰθ",
+          "PROPN"
+        ],
+        [
+          "Ἀμειναδὰβ",
+          "PROPN"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "κόρε",
+          "PROPN"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἀρέσκω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "The pinned spelling υἱρὶ is interpreted as sons without altering the original."
+      ],
+      "source_ref": [
+        6,
+        22,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:7 and native Swete 6:22; both source numbers are retained."
+  },
+  "8": {
+    "mt": {
+      "literal": "Elkanah|son of|his|and|Ebiasaph|son of|his|and|Assir|son of|his",
+      "direct": "1:Elkanah|,|3:his|2:son|;|4:and|5:Ebiasaph|,|7:his|6:son|;|8:and|9:Assir|,|11:his|10:son|.",
+      "omit": {},
+      "transliteration": "ʾelqānāh|ḇən|ô|wə|ʾeḇyāsāp̄|bən|ô|wə|ʾassîr|bən|ô"
+    },
+    "lxx": {
+      "literal": "Elkana|and|Abiathar|son of|his|Aserei|son of|his",
+      "direct": "1:Elkana|,|2:and|3:Abiathar|,|5:his|4:son|;|6:Aserei|,|8:his|7:son|.",
+      "omit": {},
+      "transliteration": "Elkana|kai|Abiathar|hyios|autou|Aserei|hyios|autou",
+      "morphology": [
+        [
+          "Ἐλκανὰ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἀβιαθάρ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Ἀσερεὶ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        23,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "The Greek connects Elkana and Abiathar differently and has no “his son” after Elkana."
+  },
+  "9": {
+    "mt": {
+      "literal": "Tahath|son of|his|Uriel|son of|his|Uzziah|son of|his|and|Shaul|son of|his",
+      "direct": "1:Tahath|,|3:his|2:son|;|4:Uriel|,|6:his|5:son|;|7:Uzziah|,|9:his|8:son|;|10:and|11:Shaul|,|13:his|12:son|.",
+      "omit": {},
+      "transliteration": "taḥaṯ|bən|ô|ʾûrîʾēl|bən|ô|ʿuzziyyāh|ḇən|ô|wə|šāʾûl|bən|ô"
+    },
+    "lxx": {
+      "literal": "Kaath|son of|his|Oriel|son of|his|Ozeia|son of|his|Saoul|son of|his",
+      "direct": "1:Kaath|,|3:his|2:son|;|4:Oriel|,|6:his|5:son|;|7:Ozeia|,|9:his|8:son|;|10:Saoul|,|12:his|11:son|.",
+      "omit": {},
+      "transliteration": "Kaath|hyios|autou|Oriēl|hyios|autou|Ozeia|hyios|autou|Saoul|hyios|autou",
+      "morphology": [
+        [
+          "καὰθ",
+          "PROPN"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Ὀριὴλ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Οζειὰ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Σαούλ",
+          "PN.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        24,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:9 and native Swete 6:24; both source numbers are retained."
+  },
+  "10": {
+    "mt": {
+      "literal": "and|sons of|Elkanah|Amasai|and|Ahimoth",
+      "direct": "1:And|+:the~Supplied for English syntax|2:sons of|3:Elkanah|:|4:Amasai|5:and|6:Ahimoth|.",
+      "omit": {},
+      "transliteration": "û|ḇənê|ʾelqānāh|ʿămāśay|wa|ʾăḥîmôṯ"
+    },
+    "lxx": {
+      "literal": "and|sons of|Elkana|Amessei|and|Aleimoth",
+      "direct": "1:And|+:the~Supplied for English syntax|2:sons of|3:Elkana|:|4:Amessei|5:and|6:Aleimoth|.",
+      "omit": {},
+      "transliteration": "kai|hyioi|Elkana|Amessei|kai|Aleimōth",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἐλκανὰ",
+          "PROPN"
+        ],
+        [
+          "Ἀμεσσεί",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἀλειμώθ",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "source_ref": [
+        6,
+        25,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:10 and native Swete 6:25; both source numbers are retained."
+  },
+  "11": {
+    "mt": {
+      "literal": "Elkanah|son of|his|Elkanah|Zophai|son of|his|and|Nahath|son of|his",
+      "direct": "1:Elkanah|,|3:his|2:son|;|4:Elkanah|:|5:Zophai|,|7:his|6:son|,|8:and|9:Nahath|,|11:his|10:son|.",
+      "omit": {},
+      "transliteration": "ʾelqānāh|bn|w|ʾelqānāh|ṣôp̄ay|bən|ô|wə|naḥaṯ|bən|ô",
+      "notes": [
+        "The written “his son” is distinct from the oral construct בְּנֵי (13cnB, “sons of”), before the second Elkanah."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "Elkana|son of|his|Souphei|son of|his|Kainath|son of|his",
+      "direct": "1:Elkana|,|3:his|2:son|;|4:Souphei|,|6:his|5:son|;|7:Kainath|,|9:his|8:son|.",
+      "omit": {},
+      "transliteration": "Elkana|hyios|autou|Souphei|hyios|autou|Kainath|hyios|autou",
+      "morphology": [
+        [
+          "Ἐλκανὰ",
+          "PROPN"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Σουφεὶ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Καῖναθ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        26,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek omits the doubled Elkanah that surrounds a Hebrew written/oral reading."
+  },
+  "12": {
+    "mt": {
+      "literal": "Eliab|son of|his|Jeroham|son of|his|Elkanah|son of|his",
+      "direct": "1:Eliab|,|3:his|2:son|;|4:Jeroham|,|6:his|5:son|;|7:Elkanah|,|9:his|8:son|.",
+      "omit": {},
+      "transliteration": "ʾĕlîʾāḇ|bən|ô|yərōḥām|bən|ô|ʾelqānāh|ḇən|ô"
+    },
+    "lxx": {
+      "literal": "Eliab|son of|his|Idaer|son of|his|Elkana|son of|his",
+      "direct": "1:Eliab|,|3:his|2:son|;|4:Idaer|,|6:his|5:son|;|7:Elkana|,|9:his|8:son|.",
+      "omit": {},
+      "transliteration": "Eliab|hyios|autou|Idaer|hyios|autou|Elkana|hyios|autou",
+      "morphology": [
+        [
+          "Ἐλιάβ",
+          "PROPN.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Ἰδαέρ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Ἐλκανὰ",
+          "PROPN"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        27,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:12 and native Swete 6:27; both source numbers are retained."
+  },
+  "13": {
+    "mt": {
+      "literal": "and|sons of|Samuel|the|firstborn|Vashni|and|Abijah",
+      "direct": "1:And|+:the~Supplied for English syntax|2:sons of|3:Samuel|:|4:the|5:firstborn|,|6:Vashni|7:and|8:Abijah|.",
+      "omit": {},
+      "transliteration": "û|ḇənê|šəmûʾēl|ha|bəḵōr|wašnî|wa|ʾăḇiyyāh",
+      "notes": [
+        "The written form Vashni can also be understood as “and the second.” A named first son is not restored from another text."
+      ]
+    },
+    "lxx": {
+      "literal": "sons of|Samouel|the|firstborn|Sanei|and|Abia",
+      "direct": "+:The~Supplied for English syntax|1:sons of|2:Samouel|:|3:the|4:firstborn|,|5:Sanei|6:and|7:Abia|.",
+      "omit": {},
+      "transliteration": "hyioi|Samouēl|ho|prōtotokos|Sanei|kai|Abia",
+      "morphology": [
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Σαμουὴλ",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "πρωτότοκος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "Σανεὶ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἀβιά",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "source_ref": [
+        6,
+        28,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek gives Sanei; the Hebrew written form Vashni permits a different reading."
+  },
+  "14": {
+    "mt": {
+      "literal": "sons of|Merari|Mahli|Libni|son of|his|Shimei|son of|his|Uzzah|son of|his",
+      "direct": "+:The~Supplied for English syntax|1:sons of|2:Merari|:|3:Mahli|,|4:Libni|,|6:his|5:son|;|7:Shimei|,|9:his|8:son|;|10:Uzzah|,|12:his|11:son|.",
+      "omit": {},
+      "transliteration": "bənê|mərārî|maḥlî|liḇnî|ḇən|ô|šimʿî|ḇən|ô|ʿuzzā|ḇən|ô"
+    },
+    "lxx": {
+      "literal": "sons of|Lobenei|son of|his|Someei|son of|his|Oza|son of|his",
+      "direct": "+:The~Supplied for English syntax|1:sons|:|2:Lobenei|,|4:his|3:son|;|5:Someei|,|7:his|6:son|;|8:Oza|,|10:his|9:son|.",
+      "omit": {},
+      "transliteration": "hyioi|Lobenei|hyios|autou|Someei|hyios|autou|Oza|hyios|autou",
+      "morphology": [
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Λοβενεί",
+          "PROPN"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Σομεεὶ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Ὀζά",
+          "PN.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        29,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "The Greek lacks the named Merari and Mahli in this heading."
+  },
+  "15": {
+    "mt": {
+      "literal": "Shimea|son of|his|Haggiah|son of|his|Asaiah|son of|his",
+      "direct": "1:Shimea|,|3:his|2:son|;|4:Haggiah|,|6:his|5:son|;|7:Asaiah|,|9:his|8:son|.",
+      "omit": {},
+      "transliteration": "šimʿāʾ|ḇən|ô|ḥaggiyyāh|ḇən|ô|ʿăśāyâ|ḇən|ô"
+    },
+    "lxx": {
+      "literal": "Somea|son of|his|Ama|son of|his|Asaba|son of|his",
+      "direct": "1:Somea|,|3:his|2:son|;|4:Ama|,|6:his|5:son|;|7:Asaba|,|9:his|8:son|.",
+      "omit": {},
+      "transliteration": "Somea|hyios|autou|Ama|hyios|autou|Asaba|hyios|autou",
+      "morphology": [
+        [
+          "Σομεὰ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἅμα",
+          "ADV"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Ἀσαβὰ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        30,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:15 and native Swete 6:30; both source numbers are retained."
+  },
+  "16": {
+    "mt": {
+      "literal": "and|these|whom|appointed|David|over|hands of|song of|house of|Yahweh|from|resting of|the|ark",
+      "direct": "1:And|2:these|+:were~Supplied for English syntax|+:those~Supplied for English syntax|3:whom|5:David|4:appointed|6,7:in charge of|8:singing in|+:the~Supplied for English syntax|9:house of|10:Yahweh|11:from the time of|14:the ark’s|12:coming to rest|.",
+      "omit": {
+        "13": "Article replaced by the English ark’s possessive"
+      },
+      "transliteration": "wə|ʾēlle|ʾăšer|heʿĕmîḏ|dāwîḏ|ʿal|yəḏê|šîr|bêṯ|YHWH|mi|mənôaḥ|hā|ʾārôn"
+    },
+    "lxx": {
+      "literal": "and|these|whom|appointed|David|over|hands of|singers|in|house of|the Lord|in|the|resting of|the|ark",
+      "direct": "1:And|2:these|+:were~Supplied for English syntax|+:those~Supplied for English syntax|3:whom|5:David|4:appointed|6,7:in charge of|+:the~Supplied for English syntax|8:singers|9:in|+:the~Supplied for English syntax|10:house of|11:the Lord|12:at|16:the ark’s|14:resting|.",
+      "omit": {
+        "13": "Greek articles not separately expressed with the English possessive",
+        "15": "Greek articles not separately expressed with the English possessive"
+      },
+      "transliteration": "Kai|houtoi|hous|katestēsen|Daueid|epi|cheiras|aidontōn|en|oikōi|Kyriou|en|tēi|katapausei|tēs|kibōtou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.PL.M"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.PL.M"
+        ],
+        [
+          "καθίστημι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "χείρ",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ᾄδω",
+          "V.PRES.ACT.PTCP.GEN.PL.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "οἶκος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "κατάπαυσις",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "κιβωτός",
+          "N.GEN.SG.F"
+        ]
+      ],
+      "notes": [
+        "The Greek uses a participle describing singers, rather than the Hebrew noun “song.”"
+      ],
+      "source_ref": [
+        6,
+        31,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:16 and native Swete 6:31; both source numbers are retained."
+  },
+  "17": {
+    "mt": {
+      "literal": "and|they were|ministering|to|face of|dwelling of|tent of|meeting|in the|song|until|building of|Solomon|~object marker|house of|Yahweh|in|Jerusalem|and|they stood|according to|regulation of|their|at|service of|their",
+      "direct": "1:And|2:they were|3:ministering|4,5:before|+:the~Supplied for English syntax|6:dwelling of|+:the~Supplied for English syntax|7:tent of|8:meeting|9:with|10:song|11:until|13:Solomon|12:built|+:the~Supplied for English syntax|15:house of|16:Yahweh|17:in|18:Jerusalem|,|19:and|20:they stood|24:at|26:their|25:service|21:according to|23:their|22:regulations|.",
+      "omit": {
+        "14": "object marker"
+      },
+      "transliteration": "wa|yyihyû|məšārəṯîm|li|p̄ənê|miškan|ʾōhel|môʿēḏ|ba|šîr|ʿaḏ|bənôṯ|šəlōmō|ʾeṯ|bêṯ|YHWH|bi|yərûšālāyim|wa|yaʿamḏû|ḵə|mišpāṭā|m|ʿal|ʿăḇôḏāṯā|m"
+    },
+    "lxx": {
+      "literal": "and|they were|ministering|in front of|the|tent of|house of|testimony|with|instruments|until|which|built|Solomon|the|house|in|Jerusalem|and|they stood|according to|the|judgment of|their|for|the|services of|their",
+      "direct": "1:And|2:they were|3:ministering|4:in front of|5:the|6:tent of|+:the~Supplied for English syntax|7:house of|8:testimony|9:with|10:instruments|11,12:until|14:Solomon|13:built|15:the|16:house|17:in|18:Jerusalem|,|19:and|20:they stood|25:for|28:their|27:services|21:according to|24:their|23:regulation|.",
+      "omit": {
+        "22": "Greek articles not repeated in English possessive constructions",
+        "26": "Greek articles not repeated in English possessive constructions"
+      },
+      "transliteration": "kai|ēsan|leitourgountes|enantion|tēs|skēnēs|oikou|martyriou|en|organois|heōs|hou|ōikodomēsen|Salōmōn|ton|oikon|en|Ierousalēm|kai|estēsan|kata|tēn|krisin|autōn|epi|tas|leitourgias|autōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.IMPF.ACT.IND.3PL"
+        ],
+        [
+          "λειτουργέω",
+          "V.PRES.ACT.PTCP.NOM.PL.M"
+        ],
+        [
+          "ἐναντίον",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "σκηνή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "μαρτύριον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὄργανον",
+          "N.DAT.PL.N"
+        ],
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "οἰκοδομέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Σαλωμών",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "Ἰερουσαλήμ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἵστημι",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "κρίσις",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "λειτουργία",
+          "N.ACC.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "notes": [
+        "Greek mentions instruments and does not repeat “of Yahweh” after the house Solomon builds in this verse."
+      ],
+      "source_ref": [
+        6,
+        32,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek uses instruments, and does not repeat whose house Solomon built."
+  },
+  "18": {
+    "mt": {
+      "literal": "and|these|the|ones standing|and|sons of|their|from|sons of|the|Kohathite|Heman|the|singer|son of|Joel|son of|Samuel",
+      "direct": "1:And|2:these|+:were~Supplied for English syntax|3:the|4:ones who stood|+:in service~Supplied for English syntax|5:and|7:their|6:sons|.|8:From|+:the~Supplied for English syntax|9:sons of|10:the|11:Kohathite|:|12:Heman|13:the|14:singer|,|15:son of|16:Joel|,|17:son of|18:Samuel|,",
+      "omit": {},
+      "transliteration": "wə|ʾēlle|hā|ʿōməḏîm|û|ḇənê|hem|mi|bənê|ha|qəhāṯî|hêmān|ha|məšôrēr|ben|yôʾēl|ben|šəmûʾēl"
+    },
+    "lxx": {
+      "literal": "and|these|the|ones standing|and|the|sons of|their|from|the|sons of|the|Kaath|Haiman|the|psalm singer|Joel|son of|Samouel",
+      "direct": "1:And|2:these|+:were~Supplied for English syntax|3:the|4:ones who stood|5:and|8:their|7:sons|.|9:From|10:the|11:sons of|13:Kaath|:|14:Haiman|15:the|16:psalm singer|,|17:Joel|,|18:son of|19:Samouel|,",
+      "omit": {
+        "6": "Greek article not separately expressed with the possessive",
+        "12": "Greek article with personal or clan name not repeated"
+      },
+      "transliteration": "kai|houtoi|hoi|hestēkotes|kai|hoi|hyioi|autōn|ek|tōn|hyiōn|tou|Kaath|Haiman|ho|psaltōi|Iōēl|hyiou|Samouēl",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἵστημι",
+          "V.PERF.ACT.PTCP.NOM.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "καὰθ",
+          "PROPN"
+        ],
+        [
+          "Αἱμάν",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ψάλτης",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἰωήλ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Σαμουὴλ",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "The clipped form ψαλτῳ is kept and read as the role “psalm singer.” The name Joel has no preceding “son” in this Greek record."
+      ],
+      "source_ref": [
+        6,
+        33,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek does not give a “son of” before Joel."
+  },
+  "19": {
+    "mt": {
+      "literal": "son of|Elkanah|son of|Jeroham|son of|Eliel|son of|Toah",
+      "direct": "1:son of|2:Elkanah|,|3:son of|4:Jeroham|,|5:son of|6:Eliel|,|7:son of|8:Toah|,",
+      "omit": {},
+      "transliteration": "ben|ʾelqānāh|ben|yərōḥām|ben|ʾĕlîʾēl|ben|tôaḥ"
+    },
+    "lxx": {
+      "literal": "son of|Elkana|son of|Eaal|son of|Eleiel|son of|Pheie",
+      "direct": "1:son of|2:Elkana|,|3:son of|4:Eaal|,|5:son of|6:Eleiel|,|7:son of|8:Pheie|,",
+      "omit": {},
+      "transliteration": "hyiou|Elkana|hyiou|Ēaal|hyiou|Eleiēl|hyiou|pheie",
+      "morphology": [
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἐλκανὰ",
+          "PROPN"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἠαὰλ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἐλειὴλ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Φεῖε",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "source_ref": [
+        6,
+        34,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:19 and native Swete 6:34; both source numbers are retained."
+  },
+  "20": {
+    "mt": {
+      "literal": "son of|Ziph|son of|Elkanah|son of|Mahath|son of|Amasai",
+      "direct": "1:son of|2:Ziph|,|3:son of|4:Elkanah|,|5:son of|6:Mahath|,|7:son of|8:Amasai|,",
+      "omit": {},
+      "transliteration": "ben|ṣyp̄|ben|ʾelqānāh|ben|maḥaṯ|ben|ʿămāśāy",
+      "notes": [
+        "The written Ziph has different consonants from the oral צוּף (13896, Zuph)."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "son of|Souph|son of|Elkana|son of|Meth|son of|Amatheioo",
+      "direct": "1:son of|2:Souph|,|3:son of|4:Elkana|,|5:son of|6:Meth|,|7:son of|8:Amatheioo|,",
+      "omit": {},
+      "transliteration": "hyiou|Souph|hyiou|Elkana|hyiou|Meth|hyiou|Amatheioo",
+      "morphology": [
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Σοὺφ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἐλκανὰ",
+          "PROPN"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "μετά",
+          "PREP"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἀμαθειοό",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "source_ref": [
+        6,
+        35,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:20 and native Swete 6:35; both source numbers are retained."
+  },
+  "21": {
+    "mt": {
+      "literal": "son of|Elkanah|son of|Joel|son of|Azariah|son of|Zephaniah",
+      "direct": "1:son of|2:Elkanah|,|3:son of|4:Joel|,|5:son of|6:Azariah|,|7:son of|8:Zephaniah|,",
+      "omit": {},
+      "transliteration": "ben|ʾelqānāh|ben|yôʾēl|ben|ʿăzaryā|ben|ṣəp̄anyāh"
+    },
+    "lxx": {
+      "literal": "son of|Elkana|son of|Joel|son of|Azaria|son of|Saphania",
+      "direct": "1:son of|2:Elkana|,|3:son of|4:Joel|,|5:son of|6:Azaria|,|7:son of|8:Saphania|,",
+      "omit": {},
+      "transliteration": "hyiou|Elkana|hyiou|Iōēl|hyiou|Azaria|hyiou|Saphania",
+      "morphology": [
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἐλκανὰ",
+          "PROPN"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἰωήλ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἀζαρίας",
+          "N.DAT.SG.M"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Σαφανιὰ",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "source_ref": [
+        6,
+        36,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:21 and native Swete 6:36; both source numbers are retained."
+  },
+  "22": {
+    "mt": {
+      "literal": "son of|Tahath|son of|Assir|son of|Ebiasaph|son of|Korah",
+      "direct": "1:son of|2:Tahath|,|3:son of|4:Assir|,|5:son of|6:Ebiasaph|,|7:son of|8:Korah|,",
+      "omit": {},
+      "transliteration": "ben|taḥaṯ|ben|ʾassîr|ben|ʾeḇyāsāp̄|ben|qōraḥ"
+    },
+    "lxx": {
+      "literal": "son of|Thaath|son of|Aseir|son of|Abiasar|son of|Kore",
+      "direct": "1:son of|2:Thaath|,|3:son of|4:Aseir|,|5:son of|6:Abiasar|,|7:son of|8:Kore|,",
+      "omit": {},
+      "transliteration": "hyiou|Thaath|hyiou|Aseir|hyiou|Abiasar|hyiou|Kore",
+      "morphology": [
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Θάαθ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἀσεὶρ",
+          "PROPN"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἀβιασάρ",
+          "PROPN"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "κόρε",
+          "PROPN"
+        ]
+      ],
+      "source_ref": [
+        6,
+        37,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:22 and native Swete 6:37; both source numbers are retained."
+  },
+  "23": {
+    "mt": {
+      "literal": "son of|Izhar|son of|Kohath|son of|Levi|son of|Israel",
+      "direct": "1:son of|2:Izhar|,|3:son of|4:Kohath|,|5:son of|6:Levi|,|7:son of|8:Israel|.",
+      "omit": {},
+      "transliteration": "ben|yiṣhār|ben|qəhāṯ|ben|lēwî|ben|yiśrāʾēl"
+    },
+    "lxx": {
+      "literal": "son of|Issaar|son of|Kaath|son of|Levi|son of|Israel",
+      "direct": "1:son of|2:Issaar|,|3:son of|4:Kaath|,|5:son of|6:Levi|,|7:son of|8:Israel|.",
+      "omit": {},
+      "transliteration": "hyiou|Issaar|hyiou|Kaath|hyiou|Leuei|hyiou|Israēl",
+      "morphology": [
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἴσσααρ",
+          "PROPN"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καὰθ",
+          "PROPN"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Λευεὶ",
+          "PROPN"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ]
+      ],
+      "source_ref": [
+        6,
+        38,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:23 and native Swete 6:38; both source numbers are retained."
+  },
+  "24": {
+    "mt": {
+      "literal": "and|brother of|his|Asaph|the|one standing|at|right hand of|his|Asaph|son of|Berechiah|son of|Shimea",
+      "direct": "1:And|3:his|2:brother|4:Asaph|,|5:the|6:one standing|7:at|9:his|8:right hand|:|10:Asaph|,|11:son of|12:Berechiah|,|13:son of|14:Shimea|,",
+      "omit": {},
+      "transliteration": "wə|ʾāḥî|w|ʾāsāp|hā|ʿōmēḏ|ʿal|yəmîn|ô|ʾāsāp|ben|bereḵyāhû|ben|šimʿāʾ"
+    },
+    "lxx": {
+      "literal": "and|brother of|his|Asaph|the|one standing|at|right hand of|his|Asaph|son of|Barachia|son of|Samaa",
+      "direct": "1:And|3:his|2:brother|4:Asaph|,|5:the|6:one standing|7:at|9:his|8:right hand|:|10:Asaph|,|11:son of|12:Barachia|,|13:son of|14:Samaa|,",
+      "omit": {},
+      "transliteration": "kai|adelphos|autou|Asaph|ho|hestēkōs|en|dexiai|autou|Asaph|hyios|Barachia|hyiou|Samaa",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀδελφός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Ἀσὰφ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἵστημι",
+          "V.PERF.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "δεξιός",
+          "ADJ.DAT.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Ἀσὰφ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Βαραχιὰ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Σάμαα",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "source_ref": [
+        6,
+        39,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:24 and native Swete 6:39; both source numbers are retained."
+  },
+  "25": {
+    "mt": {
+      "literal": "son of|Michael|son of|Baaseiah|son of|Malchijah",
+      "direct": "1:son of|2:Michael|,|3:son of|4:Baaseiah|,|5:son of|6:Malchijah|,",
+      "omit": {},
+      "transliteration": "ben|mîḵāʾēl|ben|baʿăśēyāh|ben|malkiyyāh"
+    },
+    "lxx": {
+      "literal": "son of|Meichael|son of|Maasai|son of|Melcheia",
+      "direct": "1:son of|2:Meichael|,|3:son of|4:Maasai|,|5:son of|6:Melcheia|,",
+      "omit": {},
+      "transliteration": "hyiou|Meichaēl|hyiou|Maasai|hyiou|Melcheia",
+      "morphology": [
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Μειχαήλ",
+          "PROPN"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Μαασαὶ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Μελχειὰ",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "source_ref": [
+        6,
+        40,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:25 and native Swete 6:40; both source numbers are retained."
+  },
+  "26": {
+    "mt": {
+      "literal": "son of|Ethni|son of|Zerah|son of|Adaiah",
+      "direct": "1:son of|2:Ethni|,|3:son of|4:Zerah|,|5:son of|6:Adaiah|,",
+      "omit": {},
+      "transliteration": "ben|ʾeṯnî|ḇen|zeraḥ|ben|ʿădāyâ"
+    },
+    "lxx": {
+      "literal": "son of|Athanei|son of|Zaarai|son of|Azeia",
+      "direct": "1:son of|2:Athanei|,|3:son of|4:Zaarai|,|5:son of|6:Azeia|,",
+      "omit": {},
+      "transliteration": "hyiou|Athanei|hyiou|Zaarai|hyiou|Azeia",
+      "morphology": [
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἀθανεὶ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ζααραὶ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἀζειὰ",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "source_ref": [
+        6,
+        41,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:26 and native Swete 6:41; both source numbers are retained."
+  },
+  "27": {
+    "mt": {
+      "literal": "son of|Ethan|son of|Zimmah|son of|Shimei",
+      "direct": "1:son of|2:Ethan|,|3:son of|4:Zimmah|,|5:son of|6:Shimei|,",
+      "omit": {},
+      "transliteration": "ben|ʾêṯān|ben|zimmāh|ben|šimʿî"
+    },
+    "lxx": {
+      "literal": "son of|Aithan|son of|Zammam|son of|Semeei",
+      "direct": "1:son of|2:Aithan|,|3:son of|4:Zammam|,|5:son of|6:Semeei|,",
+      "omit": {},
+      "transliteration": "hyiou|Aithan|hyiou|Zammam|hyiou|Semeei",
+      "morphology": [
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Αἰθὰν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ζαμμὰμ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Σεμεεί",
+          "PROPN"
+        ]
+      ],
+      "source_ref": [
+        6,
+        42,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:27 and native Swete 6:42; both source numbers are retained."
+  },
+  "28": {
+    "mt": {
+      "literal": "son of|Jahath|son of|Gershom|son of|Levi",
+      "direct": "1:son of|2:Jahath|,|3:son of|4:Gershom|,|5:son of|6:Levi|.",
+      "omit": {},
+      "transliteration": "ben|yaḥaṯ|ben|gēršōm|ben|lēwî"
+    },
+    "lxx": {
+      "literal": "son of|Echa|son of|Geedson|son of|Levi",
+      "direct": "1:son of|2:Echa|,|3:son of|4:Geedson|,|5:son of|6:Levi|.",
+      "omit": {},
+      "transliteration": "hyiou|Ēcha|hyiou|Geedsōn|hyiou|Leuei",
+      "morphology": [
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἠχά",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Γεεδσὼν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Λευεὶ",
+          "PROPN"
+        ]
+      ],
+      "source_ref": [
+        6,
+        43,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:28 and native Swete 6:43; both source numbers are retained."
+  },
+  "29": {
+    "mt": {
+      "literal": "and|sons of|Merari|brothers of|their|at|the|left|Ethan|son of|Kishi|son of|Abdi|son of|Malluch",
+      "direct": "1:And|+:the~Supplied for English syntax|2:sons of|3:Merari|,|5:their|4:brothers|,|6:at|7:the|8:left|:|9:Ethan|,|10:son of|11:Kishi|,|12:son of|13:Abdi|,|14:son of|15:Malluch|,",
+      "omit": {},
+      "transliteration": "û|ḇənê|mərārî|ʾăḥê|hem|ʿal|ha|śemōʾl|ʾêṯān|ben|qîšî|ben|ʿaḇdî|ben|mallûḵ"
+    },
+    "lxx": {
+      "literal": "and|sons of|Merarei|brother of|their|from|left side|Aitham|son of|Keisai|son of|Abdei|son of|Maloch",
+      "direct": "1:And|+:the~Supplied for English syntax|2:sons of|3:Merarei|,|5:their|4:brother|,|6:on|+:the~Supplied for English syntax|7:left side|:|8:Aitham|,|9:son of|10:Keisai|,|11:son of|12:Abdei|,|13:son of|14:Maloch|,",
+      "omit": {},
+      "transliteration": "kai|hyioi|Merarei|adelphou|autōn|ex|aristerōn|Aitham|hyios|Keisai|hyiou|Abdei|you|Malōch",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Μεραρεί",
+          "PROPN"
+        ],
+        [
+          "ἀδελφός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ἀριστερός",
+          "ADJ.GEN.PL.N"
+        ],
+        [
+          "Αἰθὰμ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Κεισαὶ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἀβδεὶ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Μαλὼχ",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "notes": [
+        "The brother expression is singular in Greek. The written υού is read as the abbreviated family term."
+      ],
+      "source_ref": [
+        6,
+        44,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek’s “their brother” is singular, where Hebrew is plural."
+  },
+  "30": {
+    "mt": {
+      "literal": "son of|Hashabiah|son of|Amaziah|son of|Hilkiah",
+      "direct": "1:son of|2:Hashabiah|,|3:son of|4:Amaziah|,|5:son of|6:Hilkiah|,",
+      "omit": {},
+      "transliteration": "ben|ḥăšaḇyāh|ḇen|ʾămaṣyā|ben|ḥilqiyyâ"
+    },
+    "lxx": {
+      "literal": "son of|Aoebei",
+      "direct": "1:son of|2:Aoebei|,",
+      "omit": {},
+      "transliteration": "hyiou|Aoebei",
+      "morphology": [
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἀοεβεὶ",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "source_ref": [
+        6,
+        45,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek retains one name where the Hebrew includes three."
+  },
+  "31": {
+    "mt": {
+      "literal": "son of|Amzi|son of|Bani|son of|Shemer",
+      "direct": "1:son of|2:Amzi|,|3:son of|4:Bani|,|5:son of|6:Shemer|,",
+      "omit": {},
+      "transliteration": "ben|ʾamṣî|ḇen|bānî|ben|šāmer"
+    },
+    "lxx": {
+      "literal": "son of|Amesseia|son of|Banei|son of|Semmer",
+      "direct": "1:son of|2:Amesseia|,|3:son of|4:Banei|,|5:son of|6:Semmer|,",
+      "omit": {},
+      "transliteration": "hyiou|Amesseia|hyiou|Banei|hyiou|Semmēr",
+      "morphology": [
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἀμεσσειὰ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Βανεὶ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Σἐμμηρ",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "source_ref": [
+        6,
+        46,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:31 and native Swete 6:46; both source numbers are retained."
+  },
+  "32": {
+    "mt": {
+      "literal": "son of|Mahli|son of|Mushi|son of|Merari|son of|Levi",
+      "direct": "1:son of|2:Mahli|,|3:son of|4:Mushi|,|5:son of|6:Merari|,|7:son of|8:Levi|.",
+      "omit": {},
+      "transliteration": "ben|maḥlî|ben|mûšî|ben|mərārî|ben|lēwî"
+    },
+    "lxx": {
+      "literal": "son of|Moolei|Mosei|son of|Merrarei|son of|Levi",
+      "direct": "1:son of|2:Moolei|,|3:Mosei|,|4:son of|5:Merrarei|,|6:son of|7:Levi|.",
+      "omit": {},
+      "transliteration": "hyiou|Moolei|Mosei|hyiou|Merrarei|hyiou|Leuei",
+      "morphology": [
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Μοολεὶ",
+          "PROPN"
+        ],
+        [
+          "Μοσεί",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Μερραρεὶ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Λευεὶ",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "The Greek gives Mosei without a repeated “son of” immediately before the name; none is supplied in the direct layer."
+      ],
+      "source_ref": [
+        6,
+        47,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek lacks a son formula before Mosei."
+  },
+  "33": {
+    "mt": {
+      "literal": "and|brothers of|their|the|Levites|given|for|all|service of|dwelling of|house of|the|God",
+      "direct": "1:And|3:their|2:brothers|,|4:the|5:Levites|,|+:were~Supplied for English syntax|6:given|7:for|8:all|+:the~Supplied for English syntax|9:service of|+:the~Supplied for English syntax|10:dwelling of|+:the~Supplied for English syntax|11:house of|13:God|.",
+      "omit": {
+        "12": "Hebrew article before God not repeated in English"
+      },
+      "transliteration": "wa|ʾăḥê|hem|ha|ləwiyyim|nəṯûnîm|lə|ḵol|ʿăḇôḏaṯ|miškan|bêṯ|hā|ʾĕlōhîm"
+    },
+    "lxx": {
+      "literal": "and|brothers of|their|according to|houses of|families of|their|the|Levites|having been given|for|all|work of|service of|tent of|house of|the|God",
+      "direct": "1:And|3:their|2:brothers|4:according to|7:their|5,6:ancestral houses|,|8:the|9:Levites|,|+:were~Supplied for English syntax|10:given|11:for|12:all|+:the~Supplied for English syntax|13:work of|+:the~Supplied for English syntax|14:service of|+:the~Supplied for English syntax|15:tent of|+:the~Supplied for English syntax|16:house of|18:God|.",
+      "omit": {
+        "17": "Greek article before title God not repeated in English"
+      },
+      "transliteration": "Kai|adelphoi|autōn|katʼ|oikous|patriōn|autōn|hoi|Leueitai|dedomenoi|eis|pasan|ergasian|leitourgias|skēnēs|oikou|tou|theou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀδελφός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "πατριά",
+          "N.GEN.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "Λευίτης",
+          "N.NOM.PL.M"
+        ],
+        [
+          "δίδωμι",
+          "V.PERF.PASS.PTCP.NOM.PL.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "ἐργασία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "λειτουργία",
+          "N.ACC.PL.F"
+        ],
+        [
+          "σκηνή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "θεός",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        48,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:33 and native Swete 6:48; both source numbers are retained."
+  },
+  "34": {
+    "mt": {
+      "literal": "and|Aaron|and|sons of|his|were burning offerings|on|altar of|the|burnt offering|and|on|altar of|the|incense|for|all|work of|holy place of|the|holy places|and|to|make atonement|for|Israel|according to|all|that|commanded|Moses|servant of|the|God",
+      "direct": "1:And|2:Aaron|3:and|5:his|4:sons|6:were burning offerings|7:on|+:the~Supplied for English syntax|8:altar of|9:the|10:burnt offering|11:and|12:on|+:the~Supplied for English syntax|13:altar of|14:the|15:incense|,|16:for|17:all|+:the~Supplied for English syntax|18:work of|+:the~Supplied for English syntax|19,20,21:Most Holy Place|,|22:and|23:to|24:make atonement|25:for|26:Israel|27:according to|28:all|29:that|31:Moses|30:commanded|,|+:the~Supplied for English syntax|32:servant of|34:God|.",
+      "omit": {
+        "33": "Hebrew article before God not repeated in English"
+      },
+      "transliteration": "wə|ʾahărōn|û|ḇānāy|w|maqṭîrîm|ʿal|mizbaḥ|hā|ʿôlāh|wə|ʿal|mizbaḥ|ha|qqəṭōreṯ|lə|ḵol|məleʾḵeṯ|qōḏeš|ha|qŏḏāšîm|û|lə|ḵappēr|ʿal|yiśrāʾēl|kə|ḵol|ʾăšer|ṣiwwāh|mōšeh|ʿeḇeḏ|hā|ʾĕlōhîm"
+    },
+    "lxx": {
+      "literal": "and|Aaron|and|the|sons of|his|offering incense|on|the|altar of|of the|burnt offerings|and|on|the|altar of|of the|incense offerings|for|all|work|holy place|of the|holy places|and|to make atonement|for|Israel|according to|all|that|commanded|Moses|servant of|the|God",
+      "direct": "1:And|2:Aaron|3:and|6:his|5:sons|+:were~Supplied for English syntax|7:making offerings|8:on|9:the|10:altar of|11:the|12:burnt offerings|13:and|14:on|15:the|16:altar of|17:the|18:incense offerings|,|19:for|20:all|+:the~Supplied for English syntax|21:work|+:of the~Supplied for English syntax|22,23,24:Most Holy Place|,|25:and|26:to make atonement|27:for|28:Israel|29:according to|30:all|31:that|33:Moses|32:commanded|,|+:the~Supplied for English syntax|34:servant of|36:God|.",
+      "omit": {
+        "4": "Article not separately expressed in possessive English phrase",
+        "35": "Greek article before title God not repeated"
+      },
+      "transliteration": "kai|Aarōn|kai|hoi|hyioi|autou|thymiōntes|epi|to|thysiastērion|tōn|holokautaōmatōn|kai|epi|to|thysiastērion|tōn|thymiamatōn|eis|pasan|ergasian|hagia|tōn|hagiōn|kai|exilaskesthai|peri|Israēl|kata|panta|hosa|eneteilato|Mōysēs|pais|tou|theou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἀαρὼν",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "θυμιάω",
+          "V.PRES.ACT.PTCP.NOM.PL.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "θυσιαστήριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ὁλοκαύτωμα",
+          "N.GEN.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "θυσιαστήριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "θυμίαμα",
+          "N.GEN.PL.N"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "ἐργασία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἅγιος",
+          "ADJ.NOM.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἅγιος",
+          "ADJ.GEN.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐξιλάσκομαι",
+          "V.PRES.MID.INF"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ὅσος",
+          "PRON.ACC.PL.N"
+        ],
+        [
+          "ἐντέλλομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "Μωυσῆς",
+          "PROPN"
+        ],
+        [
+          "παῖς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "θεός",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "Swete uses the incense verb for both altars in the same sentence; the direct layer uses “making offerings” and the literal layer preserves its lexical sense. The written ὁλοκαυταωμάτων is kept."
+      ],
+      "source_ref": [
+        6,
+        49,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:34 and native Swete 6:49; both source numbers are retained."
+  },
+  "35": {
+    "mt": {
+      "literal": "and|these|sons of|Aaron|Eleazar|son of|his|Phinehas|son of|his|Abishua|son of|his",
+      "direct": "1:And|2:these|+:were~Supplied for English syntax|+:the~Supplied for English syntax|3:sons of|4:Aaron|:|5:Eleazar|,|7:his|6:son|;|8:Phinehas|,|10:his|9:son|;|11:Abishua|,|13:his|12:son|.",
+      "omit": {},
+      "transliteration": "wə|ʾēlle|bənê|ʾahărōn|ʾelʿāzār|bən|ô|pînəḥās|bən|ô|ʾăḇîšûaʿ|bən|ô"
+    },
+    "lxx": {
+      "literal": "and|these|sons of|Aaron|Eeazar|son of|his|Phinees|son of|his|Abeisou|son of|his",
+      "direct": "1:And|2:these|+:were~Supplied for English syntax|+:the~Supplied for English syntax|3:sons of|4:Aaron|:|5:Eeazar|,|7:his|6:son|;|8:Phinees|,|10:his|9:son|;|11:Abeisou|,|13:his|12:son|.",
+      "omit": {},
+      "transliteration": "Kai|houtoi|hyioi|Aarōn|Eeazar|hyios|autou|Pheinees|hyios|autou|Abeisou|hyios|autou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἀαρὼν",
+          "PROPN"
+        ],
+        [
+          "Ἐεαζαρ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Φεινεές",
+          "PN.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Ἀβεισού",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        50,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:35 and native Swete 6:50; both source numbers are retained."
+  },
+  "36": {
+    "mt": {
+      "literal": "Bukki|son of|his|Uzzi|son of|his|Zerahiah|son of|his",
+      "direct": "1:Bukki|,|3:his|2:son|;|4:Uzzi|,|6:his|5:son|;|7:Zerahiah|,|9:his|8:son|.",
+      "omit": {},
+      "transliteration": "buqqî|ḇən|ô|ʿuzzî|ḇən|ô|zəraḥyāh|ḇən|ô"
+    },
+    "lxx": {
+      "literal": "Bokai|son of|his|Ozei|son of|his|Zaraia|son of|his",
+      "direct": "1:Bokai|,|3:his|2:son|;|4:Ozei|,|6:his|5:son|;|7:Zaraia|,|9:his|8:son|.",
+      "omit": {},
+      "transliteration": "Bōkai|hyios|autou|Ozei|hyios|autou|Zaraia|hyios|autou",
+      "morphology": [
+        [
+          "Βωκαὶ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Ὀζεί",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Ζαραιά",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        51,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:36 and native Swete 6:51; both source numbers are retained."
+  },
+  "37": {
+    "mt": {
+      "literal": "Meraioth|son of|his|Amariah|son of|his|Ahitub|son of|his",
+      "direct": "1:Meraioth|,|3:his|2:son|;|4:Amariah|,|6:his|5:son|;|7:Ahitub|,|9:his|8:son|.",
+      "omit": {},
+      "transliteration": "mərāyôṯ|bən|ô|ʾămaryāh|ḇən|ô|ʾăḥîṭûḇ|bən|ô"
+    },
+    "lxx": {
+      "literal": "Mariel|son of|his|Aliareia|son of|his|Acheitob|son of|his",
+      "direct": "1:Mariel|,|3:his|2:son|;|4:Aliareia|,|6:his|5:son|;|7:Acheitob|,|9:his|8:son|.",
+      "omit": {},
+      "transliteration": "Mareiēl|hyios|autou|Aliareia|hyios|autou|Acheitōb|hyios|autou",
+      "morphology": [
+        [
+          "Μαρειήλ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Ἀλιαρειὰ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Ἀχειτώβ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        52,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:37 and native Swete 6:52; both source numbers are retained."
+  },
+  "38": {
+    "mt": {
+      "literal": "Zadok|son of|his|Ahimaaz|son of|his",
+      "direct": "1:Zadok|,|3:his|2:son|;|4:Ahimaaz|,|6:his|5:son|.",
+      "omit": {},
+      "transliteration": "ṣāḏôq|bən|ô|ʾăḥîmaʿaṣ|bən|ô"
+    },
+    "lxx": {
+      "literal": "Sadok|son of|his|Acheisama|son of|his",
+      "direct": "1:Sadok|,|3:his|2:son|;|4:Acheisama|,|6:his|5:son|.",
+      "omit": {},
+      "transliteration": "Sadōk|hyios|autou|Acheisama|hyios|autou",
+      "morphology": [
+        [
+          "Σαδώκ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Ἀχεισάμα",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        53,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:38 and native Swete 6:53; both source numbers are retained."
+  },
+  "39": {
+    "mt": {
+      "literal": "and|these|settlements of|their|according to|encampments of|their|within|territory of|their|for|sons of|Aaron|for|clan of|the|Kohathite|for|to|them|was|the|lot",
+      "direct": "1:And|2:these|+:were~Supplied for English syntax|4:their|3:settlements|5:according to|7:their|6:encampments|8:within|10:their|9:territory|,|11:for|+:the~Supplied for English syntax|12:sons of|13:Aaron|,|14:for|+:the~Supplied for English syntax|15:clan of|16:the|17:Kohathites|,|18:for|22:the|23:lot|21:was|19:to|20:them|.",
+      "omit": {},
+      "transliteration": "wə|ʾēlle|môšəḇôṯā|m|lə|ṭîrôṯā|m|bi|ḡəḇûlā|m|li|ḇənê|ʾahărōn|lə|mišppaḥaṯ|ha|qəhāṯî|kî|lā|hem|hāyā|ha|gôrāl"
+    },
+    "lxx": {
+      "literal": "and|these|the|settlements of|their|in|the|villages of|their|within|the|borders of|their|for the|sons of|Aaron|for the|clan of|their|of the|Kaathei|for|for them|fell|the|lot",
+      "direct": "1:And|2:these|+:were~Supplied for English syntax|5:their|4:settlements|6:in|9:their|8:villages|10:within|13:their|12:borders|,|14:for the|15:sons of|16:Aaron|,|17:for|19:their|18:clan|20:of the|21:Kaathei|,|22:for|25:the|26:lot|24:fell|23:for them|.",
+      "omit": {
+        "3": "Greek articles with possessives not repeated",
+        "7": "Greek articles with possessives not repeated",
+        "11": "Greek articles with possessives not repeated"
+      },
+      "transliteration": "Kai|hautai|hai|katoikiai|autōn|en|tais|kōmais|autōn|en|tois|horiois|autōn|tois|hyiois|Aarōn|tēi|patriai|autōn|tou|Kaathei|hoti|autois|egeneto|ho|klēros",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "κατοικία",
+          "N.DAT.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.F"
+        ],
+        [
+          "κώμη",
+          "N.DAT.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "ὅριον",
+          "N.DAT.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "υἱός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "Ἀαρὼν",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "πατριά",
+          "N.NOM.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "Κααθεί",
+          "PN.INDECL"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "κλῆρος",
+          "N.NOM.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        54,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:39 and native Swete 6:54; both source numbers are retained."
+  },
+  "40": {
+    "mt": {
+      "literal": "and|they gave|to|them|~object marker|Hebron|in|land of|Judah|and|~object marker|pasturelands of|its|surroundings of|its",
+      "direct": "1:And|2:they gave|3:to|4:them|6:Hebron|7:in|+:the~Supplied for English syntax|8:land of|9:Judah|10:and|13:its|12:pasturelands|14,15:all around it|.",
+      "omit": {
+        "5": "object marker",
+        "11": "object marker"
+      },
+      "transliteration": "wa|yyittənû|lā|hem|ʾeṯ|ḥeḇrôn|bə|ʾereṣ|yəhûḏāh|wə|ʾeṯ|miḡrāšê|hā|səḇîḇōṯe|hā"
+    },
+    "lxx": {
+      "literal": "and|they gave|to them|the|Chebron|in|the|Judea|and|the|pasturelands of|its|around|it",
+      "direct": "1:And|2:they gave|3:to them|5:Chebron|6:in|7:the|8:Judea|9:and|12:its|11:pasturelands|13:around|14:it|.",
+      "omit": {
+        "4": "Greek article with place-name not repeated",
+        "10": "Article with English possessive not repeated"
+      },
+      "transliteration": "kai|edōkan|autois|tēn|Chebrōn|en|tēi|Ioudaiai|kai|ta|perisporia|autēs|kyklōi|autēs",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Χεβρὼν",
+          "PROPN"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "Ἰουδαία",
+          "N.DAT.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "κύκλῳ",
+          "ADV"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ],
+      "source_ref": [
+        6,
+        55,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:40 and native Swete 6:55; both source numbers are retained."
+  },
+  "41": {
+    "mt": {
+      "literal": "and|~object marker|fields of|the|city|and|~object marker|villages of|its|they gave|to|Caleb|son of|Jephunneh",
+      "direct": "1:But|+:the~Supplied for English syntax|3:fields of|4:the|5:city|6:and|9:its|8:villages|10:they gave|11:to|12:Caleb|,|13:son of|14:Jephunneh|.",
+      "omit": {
+        "2": "object marker",
+        "7": "object marker"
+      },
+      "transliteration": "wə|ʾeṯ|śəḏēh|hā|ʿîr|wə|ʾeṯ|ḥăṣērê|hā|nāṯənû|lə|kālēv|ben|yəpunneh"
+    },
+    "lxx": {
+      "literal": "and|the|fields of|the|city|and|the|villages of|its|they gave|to the|Caleb|son of|Jephonne",
+      "direct": "1:But|2:the|3:fields of|4:the|5:city|6:and|9:its|8:villages|10:they gave|11:to|12:Caleb|,|13:son of|14:Jephonne|.",
+      "omit": {
+        "7": "Greek article with possessive not repeated"
+      },
+      "transliteration": "kai|ta|pedia|tēs|poleōs|kai|tas|kōmas|autēs|edōkan|tōi|Chaleb|hyiōi|Iephonnē",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "πεδίον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "πόλις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "κώμη",
+          "N.ACC.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Χαλέβ",
+          "PROPN"
+        ],
+        [
+          "υἱός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "Ἰεφοννή",
+          "PROPN"
+        ]
+      ],
+      "source_ref": [
+        6,
+        56,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:41 and native Swete 6:56; both source numbers are retained."
+  },
+  "42": {
+    "mt": {
+      "literal": "and|to|sons of|Aaron|they gave|~object marker|cities of|the|refuge|~object marker|Hebron|and|~object marker|Libnah|and|~object marker|pasturelands of|its|and|~object marker|Jattir|and|~object marker|Eshtemoa|and|~object marker|pasturelands of|its",
+      "direct": "1:And|2:to|+:the~Supplied for English syntax|3:sons of|4:Aaron|5:they gave|+:the~Supplied for English syntax|7:cities of|8:the|9:refuge|:|11:Hebron|,|12:and|14:Libnah|15:with|18:its|17:pasturelands|,|19:and|21:Jattir|,|22:and|24:Eshtemoa|25:with|28:its|27:pasturelands|,",
+      "omit": {
+        "6": "object marker",
+        "10": "object marker",
+        "13": "object marker",
+        "16": "object marker",
+        "20": "object marker",
+        "23": "object marker",
+        "26": "object marker"
+      },
+      "transliteration": "wə|li|ḇənê|ʾahărōn|nāṯənû|ʾeṯ|ʿārê|ha|miqlāṭ|ʾeṯ|ḥeḇrôn|wə|ʾeṯ|liḇnāh|wə|ʾeṯ|miḡrāšê|hā|wə|ʾeṯ|yattir|wə|ʾeṯ|ʾeštəmōaʿ|wə|ʾeṯ|miḡrāšê|hā"
+    },
+    "lxx": {
+      "literal": "and|to the|sons of|Aaron|they gave|the|cities|of the|places of refuge|the|Chebron|and|the|Lobna|and|the|pasturelands of|its|and|the|Selna|and|the|pasturelands of|its|and|the|Esthamo|and|the|pasturelands of|its",
+      "direct": "1:And|2:to the|3:sons of|4:Aaron|5:they gave|6:the|7:cities|8:of|9:refuge|:|11:Chebron|,|12:and|14:Lobna|15:with|18:its|17:pasturelands|,|19:and|21:Selna|22:with|25:its|24:pasturelands|,|26:and|28:Esthamo|29:with|32:its|31:pasturelands|,",
+      "omit": {
+        "10": "Greek articles with place names not repeated",
+        "13": "Greek articles with place names not repeated",
+        "20": "Greek articles with place names not repeated",
+        "27": "Greek articles with place names not repeated",
+        "16": "Greek articles with possessive not repeated",
+        "23": "Greek articles with possessive not repeated",
+        "30": "Greek articles with possessive not repeated"
+      },
+      "transliteration": "kai|tois|hyiois|Aarōn|edōkan|tas|poleis|tōn|phygadeutēriōn|tēn|Chebrōn|kai|tēn|Lobna|kai|ta|perisporia|autēs|kai|tēn|Selna|kai|ta|perisporia|autēs|kai|tēn|Esthamō|kai|ta|perisporia|autēs",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "υἱός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "Ἀαρὼν",
+          "PROPN"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "πόλις",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "φυγαδευτήριον",
+          "N.GEN.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Χεβρὼν",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Λοβνὰ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Σελνὰ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Ἐσθαμὼ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ],
+      "notes": [
+        "Native Greek 6:57 adds Selna. The town corresponding to MT Jattir is instead at the beginning of native Greek 6:58."
+      ],
+      "source_ref": [
+        6,
+        57,
+        null
+      ]
+    },
+    "lxx_continuations": [
+      {
+        "literal": "and|the|Jeththar|and|the|pasturelands of|its|and|the|Dabeir|and|the|pasturelands of|its",
+        "direct": "1:and|3:Jeththar|4:with|7:its|6:pasturelands|,|8:and|10:Dabeir|11:with|14:its|13:pasturelands|,",
+        "omit": {
+          "2": "Greek articles accompanying place names not repeated in English",
+          "9": "Greek articles accompanying place names not repeated in English",
+          "5": "Greek article in possessive construction not repeated in English",
+          "12": "Greek article in possessive construction not repeated in English"
+        },
+        "transliteration": "kai|ta|Ieththar|kai|ta|perisporia|autēs|kai|tēn|Dabeir|kai|ta|perisporia|autēs",
+        "morphology": [
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.PL.N"
+          ],
+          [
+            "Ἰεθθὰρ",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.PL.N"
+          ],
+          [
+            "περισπόριον",
+            "N.ACC.PL.N"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.SG.F"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.SG.F"
+          ],
+          [
+            "Δαβείρ",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.PL.N"
+          ],
+          [
+            "περισπόριον",
+            "N.ACC.PL.N"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.SG.F"
+          ]
+        ],
+        "notes": [
+          "Greek opens with Jeththar, paralleling Jattir in the preceding Hebrew verse. Hebrew 6:43 starts with Hilez; that name is not supplied here."
+        ],
+        "source_ref": [
+          6,
+          58,
+          null
+        ]
+      }
+    ],
+    "mt_through": 43,
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek moves the town corresponding to Hebrew Jattir (6:42) to native 6:58 and gives Selna in 6:57. Preserve the two source verse numbers on each side and map the city-list passage as a unit."
+  },
+  "43": {
+    "mt": {
+      "literal": "and|~object marker|Hilez|and|~object marker|pasturelands of|its|~object marker|Debir|and|~object marker|pasturelands of|its",
+      "direct": "1:and|3:Hilez|4:with|7:its|6:pasturelands|,|9:Debir|10:with|13:its|12:pasturelands|,",
+      "omit": {
+        "2": "object marker",
+        "5": "object marker",
+        "8": "object marker",
+        "11": "object marker"
+      },
+      "transliteration": "wə|ʾeṯ|ḥîlēz|wə|ʾeṯ|miḡrāšê|hā|ʾeṯ|dəḇîr|wə|ʾeṯ|miḡrāšê|hā"
+    }
+  },
+  "44": {
+    "mt": {
+      "literal": "and|~object marker|Ashan|and|~object marker|pasturelands of|its|and|~object marker|Beth|Shemesh|and|~object marker|pasturelands of|its",
+      "direct": "1:and|3:Ashan|4:with|7:its|6:pasturelands|,|8:and|10,11:Beth Shemesh|12:with|15:its|14:pasturelands|,",
+      "omit": {
+        "2": "object marker",
+        "5": "object marker",
+        "9": "object marker",
+        "13": "object marker"
+      },
+      "transliteration": "wə|ʾeṯ|ʿāšān|wə|ʾeṯ|miḡrāšê|hā|wə|ʾeṯ|bêṯ|šemeš|wə|ʾeṯ|miḡrāšê|hā"
+    },
+    "lxx": {
+      "literal": "and|the|Asan|and|the|pasturelands of|its|and|the|Attan|and|the|pasturelands of|its|and|the|Basamus",
+      "direct": "1:and|3:Asan|4:with|7:its|6:pasturelands|,|8:and|10:Attan|11:with|14:its|13:pasturelands|,|15:and|17:Basamus|,",
+      "omit": {
+        "2": "Greek articles with place names not repeated",
+        "9": "Greek articles with place names not repeated",
+        "16": "Greek articles with place names not repeated",
+        "5": "Greek articles with possessives not repeated",
+        "12": "Greek articles with possessives not repeated"
+      },
+      "transliteration": "kai|tēn|Asan|kai|ta|perisporia|autēs|kai|tēn|Attan|kai|ta|persporia|autēs|kai|tēn|Basamys",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Ἀσάν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Ἀττάν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Βασάμυς",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "notes": [
+        "Native Greek gives Asan, Attan and Basamus rather than the two places listed in Hebrew. The written περσπόρια is retained."
+      ],
+      "source_ref": [
+        6,
+        59,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Swete lists two further different names after Asan."
+  },
+  "45": {
+    "mt": {
+      "literal": "and|from|tribe of|Benjamin|~object marker|Geba|and|~object marker|pasturelands of|its|and|~object marker|Alemeth|and|~object marker|pasturelands of|its|and|~object marker|Anathoth|and|~object marker|pasturelands of|its|all|cities of|their|three|ten|city|by|clans of|their",
+      "direct": "1:and|2:from|+:the~Supplied for English syntax|3:tribe of|4:Benjamin|:|6:Geba|7:with|10:its|9:pasturelands|,|11:and|13:Alemeth|14:with|17:its|16:pasturelands|,|18:and|20:Anathoth|21:with|24:its|23:pasturelands|.|25:All|27:their|26:cities|+:were~Supplied for English syntax|28,29:thirteen|30:cities|31:by|33:their|32:clans|.",
+      "omit": {
+        "5": "object marker",
+        "8": "object marker",
+        "12": "object marker",
+        "15": "object marker",
+        "19": "object marker",
+        "22": "object marker"
+      },
+      "transliteration": "û|mi|mmaṭṭē|ḇinyāmîn|ʾeṯ|geḇaʿ|wə|ʾeṯ|miḡrāšê|hā|wə|ʾeṯ|ʿālemeṯ|wə|ʾeṯ|miḡrāšê|hā|wə|ʾeṯ|ʿănāṯôṯ|wə|ʾeṯ|miḡrāšê|hā|kol|ʿārê|hem|šəlōš|ʿeśrē|ʿîr|bə|mišpəḥôṯê|hem"
+    },
+    "lxx": {
+      "literal": "and|from|tribe of|Benjamin|and|the|Gabai|and|the|pasturelands of|its|and|the|Galemeth|and|the|pasturelands of|its|and|the|Angchoch|and|the|pasturelands of|its|all|the|cities of|their|thirteen|cities|according to|clans of|their",
+      "direct": "1:and|2:from|+:the~Supplied for English syntax|3:tribe of|4:Benjamin|:|5:and|7:Gabai|8:with|11:its|10:pasturelands|,|12:and|14:Galemeth|15:with|18:its|17:pasturelands|,|19:and|21:Angchoch|22:with|25:its|24:pasturelands|.|26:All|29:their|28:cities|+:were~Supplied for English syntax|30:thirteen|31:cities|32:according to|34:their|33:clans|.",
+      "omit": {
+        "6": "Greek articles with place names not repeated",
+        "13": "Greek articles with place names not repeated",
+        "20": "Greek articles with place names not repeated",
+        "9": "Greek articles with possessives not repeated",
+        "16": "Greek articles with possessives not repeated",
+        "23": "Greek articles with possessives not repeated",
+        "27": "Greek articles with possessives not repeated"
+      },
+      "transliteration": "kai|ek|phylēs|Beniamein|kai|tēn|Gabai|kai|ta|perisporia|autēs|kai|tēn|Galemeth|kai|ta|perisporia|autēs|kai|tēn|Anchōch|kai|ta|perisporia|autēs|pasai|hai|poleis|autōn|triskaideka|poleis|kata|patrias|autōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Βενιαμεὶν",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Γαβαί",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Γαλέμεθ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Ἀγχῶχ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "πόλις",
+          "N.ACC.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "τρισκαίδεκα",
+          "NUM"
+        ],
+        [
+          "πόλις",
+          "N.ACC.PL.F"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "πατριά",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        60,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:45 and native Swete 6:60; both source numbers are retained."
+  },
+  "46": {
+    "mt": {
+      "literal": "and|to|sons of|Kohath|the|remaining|from|clan of|the|tribe|from|half of|tribe of|half of|Manasseh|by the|lot|cities|ten",
+      "direct": "1:And|2:to|+:the~Supplied for English syntax|6:remaining|3:sons of|4:Kohath|,|7:from|+:the~Supplied for English syntax|8:clan of|9:the|10:tribe|,|11:from|+:the~Supplied for English syntax|12:half of|+:the~Supplied for English syntax|13,14:half-tribe of|15:Manasseh|:|19:ten|18:cities|16:by the|17:lot|.",
+      "omit": {
+        "5": "Article in the adjective phrase not repeated with the English definite heading"
+      },
+      "transliteration": "wə|li|ḇənê|qəhāṯ|ha|nnôṯārîm|mi|mišpaḥaṯ|ha|mmaṭṭeh|mi|mmaḥăṣîṯ|maṭṭē|ḥăṣî|mənaššeh|ba|gôrāl|ʿārîm|ʿāśer",
+      "notes": [
+        "The Hebrew repeats half in the Manasseh expression. The text leaves the allocation verb implicit."
+      ]
+    },
+    "lxx": {
+      "literal": "and|to the|sons of|Kaath|the|remaining|from|the|clans|from|the|tribe|from|the|half of|tribe of|Manasseh|by lot|cities|ten",
+      "direct": "1:And|2:to the|6:remaining|3:sons of|4:Kaath|,|7:from|8:the|9:clans|,|10:from|11:the|12:tribe|,|13:from|14:the|15:half of|+:the~Supplied for English syntax|16:tribe of|17:Manasseh|:|20:ten|19:cities|18:by lot|.",
+      "omit": {
+        "5": "Greek article of adjective not repeated in English definite expression"
+      },
+      "transliteration": "kai|tois|hyiois|Kaath|tois|kataloipois|ek|tōn|patriōn|ek|tēs|phylēs|ek|tou|hēmisous|phylēs|Manassē|klērōi|poleis|deka",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "υἱός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "καὰθ",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "κατάλοιπος",
+          "A.DAT.PL.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "πατριά",
+          "N.GEN.PL.F"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἥμισυς",
+          "ADJ.GEN.SG.M"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Μανασσή",
+          "PROPN"
+        ],
+        [
+          "κλῆρος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "πόλις",
+          "N.ACC.PL.F"
+        ],
+        [
+          "δέκα",
+          "NUM"
+        ]
+      ],
+      "source_ref": [
+        6,
+        61,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek does not repeat “half” as Hebrew does."
+  },
+  "47": {
+    "mt": {
+      "literal": "and|to|sons of|Gershom|according to|clans of|their|from|tribe of|Issachar|and|from|tribe of|Asher|and|from|tribe of|Naphtali|and|from|tribe of|Manasseh|in the|Bashan|cities|three|ten",
+      "direct": "1:And|2:to|+:the~Supplied for English syntax|3:sons of|4:Gershom|5:according to|7:their|6:clans|,|8:from|+:the~Supplied for English syntax|9:tribe of|10:Issachar|11:and|12:from|+:the~Supplied for English syntax|13:tribe of|14:Asher|15:and|16:from|+:the~Supplied for English syntax|17:tribe of|18:Naphtali|19:and|20:from|+:the~Supplied for English syntax|21:tribe of|22:Manasseh|23:in the|24:Bashan|:|26,27:thirteen|25:cities|.",
+      "omit": {},
+      "transliteration": "wə|li|ḇənê|ḡērəšôm|lə|mišpəḥôṯā|m|mi|mmaṭṭē|yiśāśḵār|û|mi|mmaṭṭē|ʾāšēr|û|mi|mmaṭṭē|nap̄tālî|û|mi|mmaṭṭē|mənaššeh|ba|bāšān|ʿārîm|šəlōš|ʿeśrē"
+    },
+    "lxx": {
+      "literal": "and|to the|sons of|Gedson|according to|clans of|their|from|tribe of|Issachar|from|tribe of|Asher|from|tribe of|Nephthalei|from|tribe of|Manasseh|in|the|Basan|cities|thirteen",
+      "direct": "1:And|2:to the|3:sons of|4:Gedson|5:according to|7:their|6:clans|,|8:from|+:the~Supplied for English syntax|9:tribe of|10:Issachar|,|11:from|+:the~Supplied for English syntax|12:tribe of|13:Asher|,|14:from|+:the~Supplied for English syntax|15:tribe of|16:Nephthalei|,|17:from|+:the~Supplied for English syntax|18:tribe of|19:Manasseh|20:in|21:the|22:Basan|:|24:thirteen|23:cities|.",
+      "omit": {},
+      "transliteration": "kai|tois|hyiois|Gedsōn|kata|patrias|autōn|ek|phylēs|Issachar|ek|phylēs|Asēr|ek|phylēs|Nephthalei|ek|phylēs|Manassē|en|tēi|Basan|poleis|triskaideka",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "υἱός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "Γεδσὼν",
+          "PROPN"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "πατριά",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Ἰσσαχάρ",
+          "PROPN"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Ἀσήρ",
+          "PROPN"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Νεφθαλεί",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Μανασσή",
+          "PROPN"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "Βασάν",
+          "PN.INDECL"
+        ],
+        [
+          "πόλις",
+          "N.ACC.PL.F"
+        ],
+        [
+          "τρισκαίδεκα",
+          "NUM"
+        ]
+      ],
+      "source_ref": [
+        6,
+        62,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:47 and native Swete 6:62; both source numbers are retained."
+  },
+  "48": {
+    "mt": {
+      "literal": "to|sons of|Merari|according to|clans of|their|from|tribe of|Reuben|and|from|tribe of|Gad|and|from|tribe of|Zebulun|by the|lot|cities|two|ten",
+      "direct": "1:To|+:the~Supplied for English syntax|2:sons of|3:Merari|4:according to|6:their|5:clans|,|7:from|+:the~Supplied for English syntax|8:tribe of|9:Reuben|10:and|11:from|+:the~Supplied for English syntax|12:tribe of|13:Gad|14:and|15:from|+:the~Supplied for English syntax|16:tribe of|17:Zebulun|:|21,22:twelve|20:cities|18:by the|19:lot|.",
+      "omit": {},
+      "transliteration": "li|ḇənê|mərārî|lə|mišpəḥôṯā|m|mi|mmaṭṭē|rəʾûḇēn|û|mi|mmaṭṭē|ḡāḏ|û|mi|mmaṭṭē|zəḇûlun|ba|gôrāl|ʿārîm|šətêm|ʿeśrē"
+    },
+    "lxx": {
+      "literal": "and|to the|sons of|Merarei|according to|clans of|their|from|tribe of|Reuben|from|tribe of|Dan|from|tribe of|Zabulon|by lot|cities|ten|two",
+      "direct": "1:And|2:to the|3:sons of|4:Merarei|5:according to|7:their|6:clans|,|8:from|+:the~Supplied for English syntax|9:tribe of|10:Reuben|,|11:from|+:the~Supplied for English syntax|12:tribe of|13:Dan|,|14:from|+:the~Supplied for English syntax|15:tribe of|16:Zabulon|:|19,20:twelve|18:cities|17:by lot|.",
+      "omit": {},
+      "transliteration": "kai|tois|hyiois|Merarei|kata|patrias|autōn|ek|phylēs|Rhoubēn|ek|phylēs|Dan|ek|phylēs|Zaboulōn|klērōi|poleis|deka|dyo",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "υἱός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "Μεραρεί",
+          "PROPN"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "πατριά",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Ῥουβὴν",
+          "PROPN"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Δάν",
+          "PROPN"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Ζαβουλών",
+          "PROPN"
+        ],
+        [
+          "κλῆρος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "πόλις",
+          "N.ACC.PL.F"
+        ],
+        [
+          "δέκα",
+          "NUM"
+        ],
+        [
+          "δύο",
+          "NUM"
+        ]
+      ],
+      "notes": [
+        "Greek has the tribe of Dan where the Hebrew has Gad."
+      ],
+      "source_ref": [
+        6,
+        63,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "The tribe is Dan in Greek and Gad in Hebrew."
+  },
+  "49": {
+    "mt": {
+      "literal": "and|they gave|sons of|Israel|to the|Levites|~object marker|the|cities|and|~object marker|pasturelands of|their",
+      "direct": "1:And|+:the~Supplied for English syntax|3:sons of|4:Israel|2:gave|5:to the|6:Levites|8:the|9:cities|10:and|13:their|12:pasturelands|.",
+      "omit": {
+        "7": "object marker",
+        "11": "object marker"
+      },
+      "transliteration": "wa|yyittənû|ḇənê|yiśrāʾēl|la|ləwiyyim|ʾeṯ|he|ʿārîm|wə|ʾeṯ|miḡrəšê|hem"
+    },
+    "lxx": {
+      "literal": "and|gave|the|sons of|Israel|to the|Levites|the|cities|and|the|pasturelands of|their",
+      "direct": "1:And|3:the|4:sons of|5:Israel|2:gave|6:to the|7:Levites|8:the|9:cities|10:and|13:their|12:pasturelands|.",
+      "omit": {
+        "11": "Greek article with possessive not independently expressed"
+      },
+      "transliteration": "kai|edōkan|hoi|hyikri|Israēl|tois|Leueitais|tas|poleis|kai|ta|perisporia|outōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "Λευίτης",
+          "N.DAT.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "πόλις",
+          "N.ACC.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "P.GEN.PL.M"
+        ]
+      ],
+      "notes": [
+        "The written υἱκρὶ and οὐτῶν are interpreted as “sons” and the possessive pronoun in their context."
+      ],
+      "source_ref": [
+        6,
+        64,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:49 and native Swete 6:64; both source numbers are retained."
+  },
+  "50": {
+    "mt": {
+      "literal": "and|they gave|by the|lot|from|tribe of|sons of|Judah|and|from|tribe of|sons of|Simeon|and|from|tribe of|sons of|Benjamin|~object marker|the|cities|the|these|which|they called|~object marker|them|by|names",
+      "direct": "1:And|2:they gave|3:by the|4:lot|23:these|21:cities|24:which|25:they called|28:by|29:names|,|5:from|+:the~Supplied for English syntax|6:tribe of|+:the~Supplied for English syntax|7:sons of|8:Judah|9:and|10:from|+:the~Supplied for English syntax|11:tribe of|+:the~Supplied for English syntax|12:sons of|13:Simeon|14:and|15:from|+:the~Supplied for English syntax|16:tribe of|+:the~Supplied for English syntax|17:sons of|18:Benjamin|.",
+      "omit": {
+        "20": "Hebrew articles identifying these cities not repeated in English",
+        "22": "Hebrew articles identifying these cities not repeated in English",
+        "27": "Hebrew resumptive object pronoun not repeated with English which",
+        "19": "object marker",
+        "26": "object marker"
+      },
+      "transliteration": "wa|yyittənû|ḇa|gôrāl|mi|mmaṭṭē|ḇənê|yəhûḏāh|û|mi|mmaṭṭē|ḇənê|šimʿôn|û|mi|mmaṭṭē|bənê|ḇinyāmîn|ʾēṯ|he|ʿārîm|hā|ʾēlle|ʾăšer|yiqrəʾû|ʾeṯ|hem|bə|šēmôṯ"
+    },
+    "lxx": {
+      "literal": "and|they gave|by|lot|from|tribe of|sons of|Judah|and|from|tribe of|sons of|Simeon|the|cities|these|which|he called|them",
+      "direct": "1:And|2:they gave|3:by|4:lot|16:these|15:cities|17:which|18:he called|,|5:from|+:the~Supplied for English syntax|6:tribe of|+:the~Supplied for English syntax|7:sons of|8:Judah|9:and|10:from|+:the~Supplied for English syntax|11:tribe of|+:the~Supplied for English syntax|12:sons of|13:Simeon|.",
+      "omit": {
+        "14": "Article replaced by these",
+        "19": "Resumptive object not repeated with the English which"
+      },
+      "transliteration": "kai|edōkan|en|klērōi|ek|phylēs|hyiōn|Iouda|kai|ek|phylēs|hyiōn|Symeōn|tas|poleis|tautas|ha|ekalesen|autas",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "κλῆρος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἰούδα",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Συμεὼν",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "πόλις",
+          "N.ACC.PL.F"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.PL.F"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.PL.N"
+        ],
+        [
+          "καλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.F"
+        ]
+      ],
+      "notes": [
+        "Greek has a singular naming verb; Benjamin and the Hebrew phrase “by names” do not occur here."
+      ],
+      "source_ref": [
+        6,
+        65,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek omits the Benjamin tribe and names clause and gives a singular naming verb."
+  },
+  "51": {
+    "mt": {
+      "literal": "and|from|clans of|sons of|Kohath|and|there were|cities of|territory of|their|from|tribe of|Ephraim",
+      "direct": "1:And|2:from|+:the~Supplied for English syntax|3:clans of|+:the~Supplied for English syntax|4:sons of|5:Kohath|,|+:the~Supplied for English syntax|8:cities|+:in~Supplied for English syntax|10:their|9:territory|7:were|11:from|+:the~Supplied for English syntax|12:tribe of|13:Ephraim|.",
+      "omit": {
+        "6": "Resumptive conjunction not repeated in English"
+      },
+      "transliteration": "û|mi|mmišpəḥôṯ|bənê|qəhāṯ|wa|yəhî|ʿārê|ḡəḇûlā|m|mi|mmaṭṭē|ʾep̄rāyim",
+      "notes": [
+        "The opening “from the clans” and the subsequent city assignment are compressed in Hebrew."
+      ]
+    },
+    "lxx": {
+      "literal": "and|from|the|clans of|sons of|Kaath|and|there were|cities of|the|borders of|their|from|tribe of|Ephraim",
+      "direct": "1:And|2:from|3:the|4:clans of|+:the~Supplied for English syntax|5:sons of|6:Kaath|,|+:the~Supplied for English syntax|9:cities|+:within~Supplied for English syntax|12:their|11:borders|8:were|13:from|+:the~Supplied for English syntax|14:tribe of|15:Ephraim|.",
+      "omit": {
+        "7": "Resumptive conjunction not repeated in English",
+        "10": "Greek article with possessive not independently expressed"
+      },
+      "transliteration": "kai|apo|tōn|patriōn|hyiōn|Kaath|kai|egenonto|poleis|tōn|horiōn|autōn|ek|phylēs|Ephraim",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "πατριά",
+          "N.GEN.PL.F"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "καὰθ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3PL"
+        ],
+        [
+          "πόλις",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ὅριον",
+          "N.GEN.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Ἐφράιμ",
+          "PROPN"
+        ]
+      ],
+      "source_ref": [
+        6,
+        66,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:51 and native Swete 6:66; both source numbers are retained."
+  },
+  "52": {
+    "mt": {
+      "literal": "and|they gave|to|them|~object marker|cities of|the|refuge|~object marker|Shechem|and|~object marker|pasturelands of|its|in|mountain country of|Ephraim|and|~object marker|Gezer|and|~object marker|pasturelands of|its",
+      "direct": "1:And|2:they gave|3:to|4:them|+:the~Supplied for English syntax|6:cities of|7:the|8:refuge|:|10:Shechem|11:with|14:its|13:pasturelands|15:in|+:the~Supplied for English syntax|16:mountain country of|17:Ephraim|,|18:and|20:Gezer|21:with|24:its|23:pasturelands|,",
+      "omit": {
+        "5": "object marker",
+        "9": "object marker",
+        "12": "object marker",
+        "19": "object marker",
+        "22": "object marker"
+      },
+      "transliteration": "wa|yyittənû|lā|hem|ʾeṯ|ʿārê|ha|miqlāṭ|ʾeṯ|šəḵem|wə|ʾeṯ|miḡrāšê|hā|bə|har|ʾep̄rāyim|wə|ʾeṯ|gezer|wə|ʾeṯ|miḡrāšê|hā"
+    },
+    "lxx": {
+      "literal": "and|they gave|to him|the|cities|of the|places of refuge|the|Sychem|and|the|pasturelands of|its|in|mountain country of|Ephraim|and|the|Gazer|and|the|pasturelands of|its",
+      "direct": "1:And|2:they gave|3:to him|4:the|5:cities|6:of|7:refuge|:|9:Sychem|10:with|13:its|12:pasturelands|14:in|+:the~Supplied for English syntax|15:mountain country of|16:Ephraim|,|17:and|19:Gazer|20:with|23:its|22:pasturelands|,",
+      "omit": {
+        "8": "Greek articles with place names not separately expressed",
+        "18": "Greek articles with place names not separately expressed",
+        "11": "Greek articles with possessives not repeated",
+        "21": "Greek articles with possessives not repeated"
+      },
+      "transliteration": "kai|edōkan|autōi|tas|poleis|tōn|phygadeutēriōn|tēn|Sychem|kai|ta|perisporia|autēs|en|orei|Ephraim|kai|tēn|Gazer|kai|ta|perisporia|autēs",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "πόλις",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "φυγαδευτήριον",
+          "N.GEN.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Συχὲμ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὄρος",
+          "N.DAT.SG.N"
+        ],
+        [
+          "Ἐφράιμ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Γάζερ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ],
+      "notes": [
+        "The Greek gives singular “to him” here where the Hebrew reads “to them.”"
+      ],
+      "source_ref": [
+        6,
+        67,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Swete gives singular “to him” where Hebrew has plural."
+  },
+  "53": {
+    "mt": {
+      "literal": "and|~object marker|Jokmeam|and|~object marker|pasturelands of|its|and|~object marker|Beth|Horon|and|~object marker|pasturelands of|its",
+      "direct": "1:and|3:Jokmeam|4:with|7:its|6:pasturelands|,|8:and|10,11:Beth Horon|12:with|15:its|14:pasturelands|,",
+      "omit": {
+        "2": "object marker",
+        "5": "object marker",
+        "9": "object marker",
+        "13": "object marker"
+      },
+      "transliteration": "wə|ʾeṯ|yoqməʿām|wə|ʾeṯ|miḡrāšê|hā|wə|ʾeṯ|bêṯ|ḥôrôn|wə|ʾeṯ|miḡrāšê|hā"
+    },
+    "lxx": {
+      "literal": "and|the|Ikaam|and|the|pasturelands of|its|and|the|Baithoron|and|the|pasturelands of|its",
+      "direct": "1:and|3:Ikaam|4:with|7:its|6:pasturelands|,|8:and|10:Baithoron|11:with|14:its|13:pasturelands|,",
+      "omit": {
+        "2": "Greek articles accompanying place names not repeated in English",
+        "9": "Greek articles accompanying place names not repeated in English",
+        "5": "Greek article in possessive construction not repeated in English",
+        "12": "Greek article in possessive construction not repeated in English"
+      },
+      "transliteration": "kai|tēn|Ikaam|kai|ta|perisporia|autēs|kai|tēn|Baithōrōn|kai|ta|perisporia|autēs",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Ἰκαὰμ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Βαιθωρών",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ],
+      "source_ref": [
+        6,
+        68,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:53 and native Swete 6:68; both source numbers are retained."
+  },
+  "54": {
+    "mt": {
+      "literal": "and|~object marker|Aijalon|and|~object marker|pasturelands of|its|and|~object marker|Gath|Rimmon|and|~object marker|pasturelands of|its",
+      "direct": "1:and|3:Aijalon|4:with|7:its|6:pasturelands|,|8:and|10,11:Gath Rimmon|12:with|15:its|14:pasturelands|,",
+      "omit": {
+        "2": "object marker",
+        "5": "object marker",
+        "9": "object marker",
+        "13": "object marker"
+      },
+      "transliteration": "wə|ʾeṯ|ʾayyālôn|wə|ʾeṯ|miḡrāšê|hā|wə|ʾeṯ|gaṯ|rimmôn|wə|ʾeṯ|miḡrāšê|hā"
+    },
+    "lxx": {
+      "literal": "and|the|Eglam|and|the|pasturelands of|its|and|the|Gethoron|and|the|pasturelands of|its",
+      "direct": "1:and|3:Eglam|4:with|7:its|6:pasturelands|,|8:and|10:Gethoron|11:with|14:its|13:pasturelands|,",
+      "omit": {
+        "2": "Greek articles accompanying place names not repeated in English",
+        "9": "Greek articles accompanying place names not repeated in English",
+        "5": "Greek article in possessive construction not repeated in English",
+        "12": "Greek article in possessive construction not repeated in English"
+      },
+      "transliteration": "kai|tēn|Eglam|kai|ta|perisporia|autēs|kai|tēn|Gethōrōn|kai|ta|perisporia|autēs",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Ἐγλὰμ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Γεθωρὼν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ],
+      "source_ref": [
+        6,
+        69,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:54 and native Swete 6:69; both source numbers are retained."
+  },
+  "55": {
+    "mt": {
+      "literal": "and|from|half of|tribe of|Manasseh|~object marker|Aner|and|~object marker|pasturelands of|its|and|~object marker|Bileam|and|~object marker|pasturelands of|its|for|clan of|for|sons of|Kohath|the|remaining",
+      "direct": "1:and|2:from|+:the~Supplied for English syntax|3:half of|+:the~Supplied for English syntax|4:tribe of|5:Manasseh|:|7:Aner|8:with|11:its|10:pasturelands|,|12:and|14:Bileam|15:with|18:its|17:pasturelands|,|19:for|+:the~Supplied for English syntax|20:clan|21:of|+:the~Supplied for English syntax|25:remaining|22:sons of|23:Kohath|.",
+      "omit": {
+        "24": "Hebrew article in modifier not repeated with the English definite phrase",
+        "6": "object marker",
+        "9": "object marker",
+        "13": "object marker",
+        "16": "object marker"
+      },
+      "transliteration": "û|mi|mmaḥăṣîṯ|maṭṭē|mənaššeh|ʾeṯ|ʿānēr|wə|ʾeṯ|miḡrāšê|hā|wə|ʾeṯ|bilʿām|wə|ʾeṯ|miḡrāšê|hā|lə|mišppaḥaṯ|li|ḇənê|qəhāṯ|ha|nnôṯārîm"
+    },
+    "lxx": {
+      "literal": "and|from|the|half of|tribe of|Manasseh|the|Amar|and|the|pasturelands of|its|according to|clan|for the|sons of|Kaath|the|remaining",
+      "direct": "1:and|2:from|3:the|4:half of|+:the~Supplied for English syntax|5:tribe of|6:Manasseh|:|8:Amar|9:with|12:its|11:pasturelands|,|13:according to|14:clan|15:for the|19:remaining|16:sons of|17:Kaath|.",
+      "omit": {
+        "7": "Greek article with place name not repeated",
+        "10": "Article with the English possessive not repeated",
+        "18": "Article of adjective not repeated in its English position"
+      },
+      "transliteration": "kai|apo|tōn|hēmisous|phylēs|Manassē|tēn|Amar|kai|ta|perisporia|autēs|kata|patrian|tois|hyiois|Kaath|tois|kataloipois",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἥμισυς",
+          "ADJ.GEN.SG.M"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Μανασσή",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Ἀμὰρ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "πατριά",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "υἱός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "καὰθ",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "κατάλοιπος",
+          "A.DAT.PL.M"
+        ]
+      ],
+      "notes": [
+        "The pinned Greek list has one town, Amar, rather than Hebrew Aner and Bileam."
+      ],
+      "source_ref": [
+        6,
+        70,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek has one town Amar; Hebrew lists Aner and Bileam."
+  },
+  "56": {
+    "mt": {
+      "literal": "to|sons of|Gershom|from|clan of|half of|tribe of|Manasseh|~object marker|Golan|in the|Bashan|and|~object marker|pasturelands of|its|and|~object marker|Ashtaroth|and|~object marker|pasturelands of|its",
+      "direct": "1:To|+:the~Supplied for English syntax|2:sons of|3:Gershom|,|4:from|+:the~Supplied for English syntax|5:clan of|+:the~Supplied for English syntax|6:half of|+:the~Supplied for English syntax|7:tribe of|8:Manasseh|:|10:Golan|11:in the|12:Bashan|13:with|16:its|15:pasturelands|,|17:and|19:Ashtaroth|20:with|23:its|22:pasturelands|;",
+      "omit": {
+        "9": "object marker",
+        "14": "object marker",
+        "18": "object marker",
+        "21": "object marker"
+      },
+      "transliteration": "li|ḇənê|gērəšôm|mi|mišpaḥaṯ|ḥăṣî|maṭṭē|mənaššeh|ʾeṯ|gôlān|ba|bāšān|wə|ʾeṯ|miḡrāšê|hā|wə|ʾeṯ|ʿaštārôṯ|wə|ʾeṯ|miḡrāšê|hā"
+    },
+    "lxx": {
+      "literal": "for the|sons of|Gedson|from|clans of|half of|tribe of|Manasseh|the|Golan|from|the|Basan|and|the|outlying towns of|its|and|the|Aseroth|and|the|pasturelands of|its",
+      "direct": "1:For the|2:sons of|3:Gedson|,|4:from|+:the~Supplied for English syntax|5:clans of|+:the~Supplied for English syntax|6:half of|+:the~Supplied for English syntax|7:tribe of|8:Manasseh|:|10:Golan|11:from|12:the|13:Basan|14:with|17:its|16:outlying towns|,|18:and|20:Aseroth|21:with|24:its|23:pasturelands|;",
+      "omit": {
+        "9": "Greek articles with place names not independently expressed",
+        "19": "Greek articles with place names not independently expressed",
+        "15": "Greek articles with possessives not repeated",
+        "22": "Greek articles with possessives not repeated"
+      },
+      "transliteration": "tois|hyiois|Gedsōn|apo|patriōn|hēmisous|phylēs|Manassē|tēn|Gōlan|ek|tēs|Basan|kai|ta|peripolia|autēs|kai|tēn|Asērōth|kai|ta|perisporia|autēs",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "υἱός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "Γεδσὼν",
+          "PROPN"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "πατριά",
+          "N.GEN.PL.F"
+        ],
+        [
+          "ἥμισυς",
+          "ADJ.GEN.SG.M"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Μανασσή",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Γωλὰν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "Βασάν",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περιπόλιον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Ἁσηρώθ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ],
+      "source_ref": [
+        6,
+        71,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:56 and native Swete 6:71; both source numbers are retained."
+  },
+  "57": {
+    "mt": {
+      "literal": "and|from|tribe of|Issachar|~object marker|Kedesh|and|~object marker|pasturelands of|its|~object marker|Daberath|and|~object marker|pasturelands of|its",
+      "direct": "1:and|2:from|+:the~Supplied for English syntax|3:tribe of|4:Issachar|:|6:Kedesh|7:with|10:its|9:pasturelands|,|12:Daberath|13:with|16:its|15:pasturelands|,",
+      "omit": {
+        "5": "object marker",
+        "8": "object marker",
+        "11": "object marker",
+        "14": "object marker"
+      },
+      "transliteration": "û|mi|mmaṭṭē|yiśāśḵār|ʾeṯ|qeḏeš|wə|ʾeṯ|miḡrāšê|hā|ʾeṯ|dāḇəraṯ|wə|ʾeṯ|miḡrāšê|hā"
+    },
+    "lxx": {
+      "literal": "and|from|tribe of|Issachar|the|Kedes|and|the|pasturelands of|its|and|the|Deberei|and|the|pasturelands of|its|and|the|Dabor|and|the|pasturelands of|its",
+      "direct": "1:and|2:from|+:the~Supplied for English syntax|3:tribe of|4:Issachar|:|6:Kedes|7:with|10:its|9:pasturelands|,|11:and|13:Deberei|14:with|17:its|16:pasturelands|,|18:and|20:Dabor|21:with|24:its|23:pasturelands|;",
+      "omit": {
+        "5": "Greek articles accompanying place names not repeated in English",
+        "12": "Greek articles accompanying place names not repeated in English",
+        "19": "Greek articles accompanying place names not repeated in English",
+        "8": "Greek article in possessive construction not repeated in English",
+        "15": "Greek article in possessive construction not repeated in English",
+        "22": "Greek article in possessive construction not repeated in English"
+      },
+      "transliteration": "kai|ek|phylēs|Issachar|tēn|Kedes|kai|ta|perisporia|autēs|kai|tēn|Deberei|kai|ta|perisporia|autēs|kai|tēn|Dabōr|kai|ta|perisporia|autēs",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Ἰσσαχάρ",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Κέδες",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Δεβερεὶ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Δαβὼρ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ],
+      "notes": [
+        "Native Greek 6:72 includes Dabor in this list. Native 6:73 is absent, and neither of the towns Ramoth and Anem in Hebrew 6:58 appears under those names here."
+      ],
+      "source_ref": [
+        6,
+        72,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek includes Dabor at native 6:72, after Kedesh and Daberath."
+  },
+  "58": {
+    "mt": {
+      "literal": "and|~object marker|Ramoth|and|~object marker|pasturelands of|its|and|~object marker|Anem|and|~object marker|pasturelands of|its",
+      "direct": "1:and|3:Ramoth|4:with|7:its|6:pasturelands|,|8:and|10:Anem|11:with|14:its|13:pasturelands|;",
+      "omit": {
+        "2": "object marker",
+        "5": "object marker",
+        "9": "object marker",
+        "12": "object marker"
+      },
+      "transliteration": "wə|ʾeṯ|rāʾmôṯ|wə|ʾeṯ|miḡrāšê|hā|wə|ʾeṯ|ʿānēm|wə|ʾeṯ|miḡrāšê|hā"
+    },
+    "mapping_relation": "unmatched",
+    "mapping_provenance": "Swete has no native 6:73. The Hebrew towns Ramoth and Anem are not named in the adjoining Greek Issachar list; its own extra town Dabor remains at native 6:72."
+  },
+  "59": {
+    "mt": {
+      "literal": "and|from|tribe of|Asher|~object marker|Mashal|and|~object marker|pasturelands of|its|and|~object marker|Abdon|and|~object marker|pasturelands of|its",
+      "direct": "1:and|2:from|+:the~Supplied for English syntax|3:tribe of|4:Asher|:|6:Mashal|7:with|10:its|9:pasturelands|,|11:and|13:Abdon|14:with|17:its|16:pasturelands|,",
+      "omit": {
+        "5": "object marker",
+        "8": "object marker",
+        "12": "object marker",
+        "15": "object marker"
+      },
+      "transliteration": "û|mi|mmaṭṭē|ʾāšēr|ʾeṯ|māšāl|wə|ʾeṯ|miḡrāšê|hā|wə|ʾeṯ|ʿaḇdôn|wə|ʾeṯ|miḡrāšê|hā"
+    },
+    "lxx": {
+      "literal": "and|from|tribe of|Aser|the|Maasa|and|the|pasturelands of|its|and|the|Abaran|and|the|pasturelands of|its",
+      "direct": "1:and|2:from|+:the~Supplied for English syntax|3:tribe of|4:Aser|:|6:Maasa|7:with|10:its|9:pasturelands|,|11:and|13:Abaran|14:with|17:its|16:pasturelands|,",
+      "omit": {
+        "5": "Greek articles accompanying place names not repeated in English",
+        "12": "Greek articles accompanying place names not repeated in English",
+        "8": "Greek article in possessive construction not repeated in English",
+        "15": "Greek article in possessive construction not repeated in English"
+      },
+      "transliteration": "kai|ek|phylēs|Asēr|tēn|Maasa|kai|ta|perisporia|autēs|kai|tēn|Abaran|kai|ta|perisporia|autēs",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Ἀσήρ",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Μαασά",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Ἀβαρὰν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ],
+      "notes": [
+        "The second Greek pastureland form is written περισπορια without the accent; it remains as pinned."
+      ],
+      "source_ref": [
+        6,
+        74,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:59 and native Swete 6:74; both source numbers are retained."
+  },
+  "60": {
+    "mt": {
+      "literal": "and|~object marker|Hukok|and|~object marker|pasturelands of|its|and|~object marker|Rehob|and|~object marker|pasturelands of|its",
+      "direct": "1:and|3:Hukok|4:with|7:its|6:pasturelands|,|8:and|10:Rehob|11:with|14:its|13:pasturelands|;",
+      "omit": {
+        "2": "object marker",
+        "5": "object marker",
+        "9": "object marker",
+        "12": "object marker"
+      },
+      "transliteration": "wə|ʾeṯ|ḥûqōq|wə|ʾeṯ|miḡrāšê|hā|wə|ʾeṯ|rəḥōv|wə|ʾeṯ|miḡrāšê|hā"
+    },
+    "lxx": {
+      "literal": "and|the|Ikak|and|the|pasturelands of|its|and|the|Roob|and|the|pasturelands of|its",
+      "direct": "1:and|3:Ikak|4:with|7:its|6:pasturelands|,|8:and|10:Roob|11:with|14:its|13:pasturelands|;",
+      "omit": {
+        "2": "Greek articles accompanying place names not repeated in English",
+        "9": "Greek articles accompanying place names not repeated in English",
+        "5": "Greek article in possessive construction not repeated in English",
+        "12": "Greek article in possessive construction not repeated in English"
+      },
+      "transliteration": "kai|tēn|Ikak|kai|ta|perisporia|autēs|kai|tēn|Rhoōb|kai|ta|perisporia|autēs",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Ἰκὰκ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Ῥοώβ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ],
+      "source_ref": [
+        6,
+        75,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:60 and native Swete 6:75; both source numbers are retained."
+  },
+  "61": {
+    "mt": {
+      "literal": "and|from|tribe of|Naphtali|~object marker|Kedesh|in the|Galilee|and|~object marker|pasturelands of|its|and|~object marker|Hammon|and|~object marker|pasturelands of|its|and|~object marker|Kiriathaim|and|~object marker|pasturelands of|its",
+      "direct": "1:and|2:from|+:the~Supplied for English syntax|3:tribe of|4:Naphtali|:|6:Kedesh|7:in the|8:Galilee|9:with|12:its|11:pasturelands|,|13:and|15:Hammon|16:with|19:its|18:pasturelands|,|20:and|22:Kiriathaim|23:with|26:its|25:pasturelands|.",
+      "omit": {
+        "5": "object marker",
+        "10": "object marker",
+        "14": "object marker",
+        "17": "object marker",
+        "21": "object marker",
+        "24": "object marker"
+      },
+      "transliteration": "û|mi|mmaṭṭē|nap̄tālî|ʾeṯ|qeḏeš|ba|gālîl|wə|ʾeṯ|miḡrāšê|hā|wə|ʾeṯ|ḥammôn|wə|ʾeṯ|miḡrāšê|hā|wə|ʾeṯ|qiryāṯayim|wə|ʾeṯ|miḡrāšê|hā"
+    },
+    "lxx": {
+      "literal": "and|from|tribe of|Nephthalei|the|Kedes|in|the|Galeilaia|and|the|pasturelands of|its|and|the|Chamoth|and|the|pasturelands of|its|and|the|Kariathaim|and|the|pasturelands of|its",
+      "direct": "1:and|2:from|+:the~Supplied for English syntax|3:tribe of|4:Nephthalei|:|6:Kedes|7:in|8:the|9:Galeilaia|10:with|13:its|12:pasturelands|,|14:and|16:Chamoth|17:with|20:its|19:pasturelands|,|21:and|23:Kariathaim|24:with|27:its|26:pasturelands|.",
+      "omit": {
+        "5": "Greek articles with place names not independently expressed",
+        "15": "Greek articles with place names not independently expressed",
+        "22": "Greek articles with place names not independently expressed",
+        "18": "Greek articles with possessives not repeated",
+        "25": "Greek articles with possessives not repeated",
+        "11": "Greek article in possessive construction not repeated separately"
+      },
+      "transliteration": "kai|apo|phylēs|Nephthalei|tēn|Kedes|en|tēi|Galeilaiai|kai|ta|perisporia|autēs|kai|tēn|Chamōth|kai|ta|perisporia|autēs|kai|tēn|Kariathaim|kai|ta|perisporia|autēs",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Νεφθαλεί",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Κέδες",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "Γαλειλαία",
+          "N.DAT.SG.F"
+        ],
+        [
+          [
+            "καὶ",
+            "καί",
+            "CONJ"
+          ],
+          [
+            "τὰ",
+            "ὁ",
+            "ART.ACC.PL.N"
+          ]
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Χαμὼθ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Καριαθάιμ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ],
+      "notes": [
+        "Swete joins the conjunction and article in καὶτὰ; each is accounted for independently and the source surface is intact."
+      ],
+      "source_ref": [
+        6,
+        76,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:61 and native Swete 6:76; both source numbers are retained."
+  },
+  "62": {
+    "mt": {
+      "literal": "to|sons of|Merari|the|remaining|from|tribe of|Zebulun|~object marker|Rimmono|and|~object marker|pasturelands of|its|~object marker|Tabor|and|~object marker|pasturelands of|its",
+      "direct": "1:To|4:the|5:remaining|2:sons of|3:Merari|6:from|+:the~Supplied for English syntax|7:tribe of|8:Zebulun|:|10:Rimmono|11:with|14:its|13:pasturelands|,|16:Tabor|17:with|20:its|19:pasturelands|,",
+      "omit": {
+        "9": "object marker",
+        "12": "object marker",
+        "15": "object marker",
+        "18": "object marker"
+      },
+      "transliteration": "li|ḇənê|mərārî|ha|nnôṯārîm|mi|mmaṭṭē|zəḇûlun|ʾeṯ|rimmônô|wə|ʾeṯ|miḡrāšê|hā|ʾeṯ|tāḇôr|wə|ʾeṯ|miḡrāšê|hā"
+    },
+    "lxx": {
+      "literal": "to|sons of|Merarei|the|remaining|from|tribe of|Zabulon|the|Remmon|and|the|pasturelands of|its|and|the|Thacheia|and|the|pasturelands of|its",
+      "direct": "1:To|4:the|5:remaining|2:sons of|3:Merarei|6:from|+:the~Supplied for English syntax|7:tribe of|8:Zabulon|:|10:Remmon|11:with|14:its|13:pasturelands|,|15:and|17:Thacheia|18:with|21:its|20:pasturelands|,",
+      "omit": {
+        "9": "Greek articles accompanying place names not repeated in English",
+        "16": "Greek articles accompanying place names not repeated in English",
+        "12": "Greek article in possessive construction not repeated in English",
+        "19": "Greek article in possessive construction not repeated in English"
+      },
+      "transliteration": "tois|hyiois|Merarei|tois|kataloipois|ek|phylēs|Zaboulōn|tēn|Rhemmōn|kai|ta|perisporia|autēs|kai|tēn|Thachcheia|kai|ta|perisporia|autēs",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "υἱός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "Μεραρεί",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "κατάλοιπος",
+          "A.DAT.PL.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Ζαβουλών",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Ῥεμμών",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Θαχχειὰ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ],
+      "source_ref": [
+        6,
+        77,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:62 and native Swete 6:77; both source numbers are retained."
+  },
+  "63": {
+    "mt": {
+      "literal": "and|from|other side|of|Jordan of|Jericho|to|east of|the|Jordan|from|tribe of|Reuben|~object marker|Bezer|in the|wilderness|and|~object marker|pasturelands of|its|and|~object marker|Jahzah|toward|and|~object marker|pasturelands of|its",
+      "direct": "1:and|2:from|+:the~Supplied for English syntax|3:other side|4:of|+:the~Supplied for English syntax|5:Jordan|+:opposite~the names are juxtaposed|6:Jericho|,|7:to|+:the~Supplied for English syntax|8:east of|9:the|10:Jordan|,|11:from|+:the~Supplied for English syntax|12:tribe of|13:Reuben|:|15:Bezer|16:in the|17:wilderness|18:with|21:its|20:pasturelands|,|22:and|24,25:Jahzah|26:with|29:its|28:pasturelands|,",
+      "omit": {
+        "14": "object marker",
+        "19": "object marker",
+        "23": "object marker",
+        "27": "object marker"
+      },
+      "transliteration": "û|mē|ʿēḇer|lə|yardēn|yərēḥô|lə|mizraḥ|ha|yyardēn|mi|mmaṭṭē|rəʾûḇēn|ʾeṯ|beṣer|ba|mmiḏbār|wə|ʾeṯ|miḡrāšê|hā|wə|ʾeṯ|yahṣā|h|wə|ʾeṯ|miḡrāšê|hā"
+    },
+    "lxx": {
+      "literal": "from|the|other side|of the|Jordan|and|the|Jericho|toward|west of|the|Jordan|from|tribe of|Reuben|the|Bosor|in|the|wilderness|and|the|pasturelands of|its",
+      "direct": "1:from|2:the|3:other side|4:of the|5:Jordan|6:and|+:at~Supplied for English syntax|8:Jericho|9:toward|+:the~Supplied for English syntax|10:west of|11:the|12:Jordan|,|13:from|+:the~Supplied for English syntax|14:tribe of|15:Reuben|:|17:Bosor|18:in|19:the|20:wilderness|21:with|24:its|23:pasturelands|,",
+      "omit": {
+        "7": "Greek articles with place names not separately expressed",
+        "16": "Greek articles with place names not separately expressed",
+        "22": "Greek article with possessive not repeated"
+      },
+      "transliteration": "ek|tou|peran|tou|Iordanou|kai|tēn|Iereichō|kata|dysmas|tou|Iordanou|ek|phylēs|Rhoubēn|tēn|Bosor|en|tēi|erēmōi|kai|ta|perisporia|autēs",
+      "morphology": [
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "πέραν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "Ἰορδάνου",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Ἰερειχώ",
+          "PN.INDECL"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "δυσμή",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "Ἰορδάνου",
+          "PROPN"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Ῥουβὴν",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Βόσορ",
+          "PN.INDECL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ἔρημος",
+          "N.DAT.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ],
+      "notes": [
+        "Greek places this on the west of the Jordan and names only Bosor here; the Hebrew specifies the east and also names Jahzah."
+      ],
+      "source_ref": [
+        6,
+        78,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek places the towns to the west, and omits Hebrew Jahzah; Hebrew describes the east."
+  },
+  "64": {
+    "mt": {
+      "literal": "and|~object marker|Kedemoth|and|~object marker|pasturelands of|its|and|~object marker|Mephaath|and|~object marker|pasturelands of|its",
+      "direct": "1:and|3:Kedemoth|4:with|7:its|6:pasturelands|,|8:and|10:Mephaath|11:with|14:its|13:pasturelands|;",
+      "omit": {
+        "2": "object marker",
+        "5": "object marker",
+        "9": "object marker",
+        "12": "object marker"
+      },
+      "transliteration": "wə|ʾeṯ|qəḏēmôṯ|wə|ʾeṯ|miḡrāšê|hā|wə|ʾeṯ|mêp̄aʿaṯ|wə|ʾeṯ|miḡrāšê|hā"
+    },
+    "lxx": {
+      "literal": "and|the|Kadamos|and|the|pasturelands of|its|and|the|Maephla|and|the|pasturelands of|its",
+      "direct": "1:and|3:Kadamos|4:with|7:its|6:pasturelands|,|8:and|10:Maephla|11:with|14:its|13:pasturelands|;",
+      "omit": {
+        "2": "Greek articles accompanying place names not repeated in English",
+        "9": "Greek articles accompanying place names not repeated in English",
+        "5": "Greek article in possessive construction not repeated in English",
+        "12": "Greek article in possessive construction not repeated in English"
+      },
+      "transliteration": "kai|tēn|Kadamōs|kai|ta|perisporia|autēs|kai|tēn|Maephla|kai|ta|perisporia|autēs",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Καδαμὼς",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Μαέφλα",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ],
+      "source_ref": [
+        6,
+        79,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:64 and native Swete 6:79; both source numbers are retained."
+  },
+  "65": {
+    "mt": {
+      "literal": "and|from|tribe of|Gad|~object marker|Ramoth|in the|Gilead|and|~object marker|pasturelands of|its|and|~object marker|Mahanaim|and|~object marker|pasturelands of|its",
+      "direct": "1:and|2:from|+:the~Supplied for English syntax|3:tribe of|4:Gad|:|6:Ramoth|7:in the|8:Gilead|9:with|12:its|11:pasturelands|,|13:and|15:Mahanaim|16:with|19:its|18:pasturelands|,",
+      "omit": {
+        "5": "object marker",
+        "10": "object marker",
+        "14": "object marker",
+        "17": "object marker"
+      },
+      "transliteration": "û|mi|mmaṭṭē|ḡāḏ|ʾeṯ|rāʾmôṯ|ba|gilʿāḏ|wə|ʾeṯ|miḡrāšê|hā|wə|ʾeṯ|maḥănayim|wə|ʾeṯ|miḡrāšê|hā"
+    },
+    "lxx": {
+      "literal": "and|from|tribe of|Gad|the|Rammon|Galaad|and|the|pasturelands of|its|and|the|Maanaith|and|the|pasturelands of|its",
+      "direct": "1:and|2:from|+:the~Supplied for English syntax|3:tribe of|4:Gad|:|6:Rammon|+:in~Supplied for English syntax|7:Galaad|8:with|11:its|10:pasturelands|,|12:and|14:Maanaith|15:with|18:its|17:pasturelands|,",
+      "omit": {
+        "5": "Greek articles with place names not separately expressed",
+        "13": "Greek articles with place names not separately expressed",
+        "9": "Greek articles with possessives not repeated",
+        "16": "Greek articles with possessives not repeated"
+      },
+      "transliteration": "kai|ek|phylēs|Gad|tēn|Rhammōn|Galaad|kai|ta|perisporia|autēs|kai|tēn|Maanaith|kai|ta|perisporia|autēs",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "φυλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Γάδ",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Ῥαμμών",
+          "PN.INDECL"
+        ],
+        [
+          "Γαλαάδ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Μαανάιθ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ],
+      "source_ref": [
+        6,
+        80,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:65 and native Swete 6:80; both source numbers are retained."
+  },
+  "66": {
+    "mt": {
+      "literal": "and|~object marker|Heshbon|and|~object marker|pasturelands of|its|and|~object marker|Jazer|and|~object marker|pasturelands of|its",
+      "direct": "1:and|3:Heshbon|4:with|7:its|6:pasturelands|,|8:and|10:Jazer|11:with|14:its|13:pasturelands|.",
+      "omit": {
+        "2": "object marker",
+        "5": "object marker",
+        "9": "object marker",
+        "12": "object marker"
+      },
+      "transliteration": "wə|ʾeṯ|ḥešbôn|wə|ʾeṯ|miḡrāšê|hā|wə|ʾeṯ|yaʿzêr|wə|ʾeṯ|miḡrāšê|hā"
+    },
+    "lxx": {
+      "literal": "and|the|Esebaon|and|the|pasturelands of|its|and|the|Gazer|and|the|pasturelands of|its",
+      "direct": "1:and|3:Esebaon|4:with|7:its|6:pasturelands|,|8:and|10:Gazer|11:with|14:its|13:pasturelands|.",
+      "omit": {
+        "2": "Greek articles accompanying place names not repeated in English",
+        "9": "Greek articles accompanying place names not repeated in English",
+        "5": "Greek article in possessive construction not repeated in English",
+        "12": "Greek article in possessive construction not repeated in English"
+      },
+      "transliteration": "kai|tēn|Esebaōn|kai|ta|tperisporia|autēs|kai|tēn|Gazer|kai|ta|perisporia|autēs",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Ἐσεβαὼν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Γάζερ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "περισπόριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ],
+      "notes": [
+        "The first pastureland form is written τπερισπόρια; the consonant is kept, and the word is read as the repeated area term."
+      ],
+      "source_ref": [
+        6,
+        81,
+        null
+      ]
+    },
+    "mapping_provenance": "Ordinal correspondence between Hebrew 6:66 and native Swete 6:81; both source numbers are retained."
+  }
+}

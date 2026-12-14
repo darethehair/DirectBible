@@ -1,0 +1,403 @@
+{
+  "1": {
+    "mt": {
+      "literal": "a psalm|for|thanksgiving|shout|to|Yahweh|all|the|earth",
+      "direct": "1:A psalm|2:for|3:thanksgiving|.|4:Shout|5:to|6:Yahweh|,|7:all|8:the|9:earth|!",
+      "omit": {},
+      "transliteration": "mizmôr|lə|ṯôḏâ|hārîʿû|la|yəhwāh|kol|hā|ʾāreṣ"
+    },
+    "lxx": {
+      "literal": "shout|to the|Lord|all|the|earth",
+      "direct": "1:Shout|2:to the|3:Lord|,|4:all|5:the|6:earth|!",
+      "omit": {},
+      "transliteration": "Alalaxate|tōi|kyriōi|pasa|hē|gē",
+      "morphology": [
+        [
+          "ἀλαλάζω",
+          "V-AAM-2P"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.DAT.SG.F"
+        ]
+      ],
+      "notes": [
+        "Swete’s heading Ψαλμὸς εἰς ἐξομολόγησιν (“A psalm for thanksgiving”) stands before numbered verse 1. The Hebrew includes the heading in verse 1."
+      ],
+      "source_ref": [
+        99,
+        1,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "serve|∅|Yahweh|with|gladness|come|to|face of|him|with|a joyful song",
+      "direct": "1:Serve|3:Yahweh|4:with|5:gladness|;|6:come|7,8:before|9:him|10:with|11:a joyful song|.",
+      "omit": {
+        "2": "The direct-object marker has no separate English word."
+      },
+      "transliteration": "ʿiḇḏû|ʾeṯ|YHWH|bə|śimḥāh|bōʾû|lə|p̄ānāy|w|bi|rənānā"
+    },
+    "lxx": {
+      "literal": "serve|to the|Lord|with|gladness|enter|before|him|with|exultation",
+      "direct": "1:Serve|2,3:the Lord|4:with|5:gladness|;|6:enter|7:before|8:him|9:with|10:exultation|.",
+      "omit": {},
+      "transliteration": "douleusate|tōi|kyriōi|en|euphrosynēi|eiselthate|enōpion|autou|en|agalliasei",
+      "morphology": [
+        [
+          "δουλεύω",
+          "V.AOR.ACT.IMP.2PL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "εὐφροσύνη",
+          "N.DAT.SG.F"
+        ],
+        [
+          "εἰσέρχομαι",
+          "V.AOR.ACT.IMP.2PL"
+        ],
+        [
+          "ἐνώπιον",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ἀγαλλίασις",
+          "N-DSF"
+        ]
+      ],
+      "source_ref": [
+        99,
+        2,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "know|that|Yahweh|he|God|he|made|us|and|not|we|people of|his|and|sheep of|pasture of|his",
+      "direct": "1:Know|2:that|3:Yahweh|4:himself|+:is~Supplied for English syntax|5:God|.|6:He|7:made|8:us|,|9:and|10:not|11:we ourselves|.|+:We are~Supplied for English syntax|13:his|12:people|14:and|+:the~Supplied for English syntax|15:sheep of|17:his|16:pasture|.",
+      "omit": {},
+      "transliteration": "dəʿû|kî|YHWH|hûʾ|ʾĕlōhîm|hûʾ|ʿāśā|nū|w|lōʾ|ʾănaḥnū|ʿamm|ô|wə|ṣōʾn|marʿîṯ|ô",
+      "notes": [
+        "The written Hebrew uses לא, “not,”, yielding “he made us, not we ourselves,” as Swete also reads. The traditional oral reading instead has וְלוֹ (“and to him”), yielding “and we are his.” Both Hebrew readings are preserved."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "know|that|Lord|he|is|the|God|he|made|us|and|not|we|people|his|and|sheep|of the|pasture|his",
+      "direct": "1:Know|2:that|3:the Lord|4:himself|5:is|6,7:God|.|8:He|9:made|10:us|,|11:and|12:not|13:we ourselves|.|+:We are~Supplied for English syntax|15:his|14:people|16:and|+:the~Supplied for English syntax|17:sheep|18:of|20:his|19:pasture|.",
+      "omit": {},
+      "transliteration": "gnōte|hoti|Kyrios|autos|estin|ho|theos|autos|epoiēsen|hēmas|kai|ouch|hēmeis|laos|autou|kai|probata|tēs|nomēs|autou",
+      "morphology": [
+        [
+          "γινώσκω",
+          "V.AOR.ACT.SBJV.2PL"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.NOM.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.NOM.SG.M"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.ACC.PL.1"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.NOM.PL.1"
+        ],
+        [
+          "λαός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πρόβατον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "νομή",
+          "N-GSF"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "The written Hebrew uses לא, “not,”, yielding “he made us, not we ourselves,” as Swete also reads. The traditional oral reading instead has וְלוֹ (“and to him”), yielding “and we are his.” Both Hebrew readings are preserved."
+      ],
+      "source_ref": [
+        99,
+        3,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "enter|gates of|his|with|thanksgiving|courts of|his|with|praise|give thanks|to|him|bless|name of|his",
+      "direct": "1:Enter|3:his|2:gates|4:with|5:thanksgiving|,|7:his|6:courts|8:with|9:praise|.|10:Give thanks|11:to|12:him|;|13:bless|15:his|14:name|.",
+      "omit": {},
+      "transliteration": "bōʾû|šəʿārāy|w|bə|ṯôḏâ|ḥaṣərōṯāy|w|bi|ṯəhillāh|hôḏû|l|ô|bārăḵû|šəm|ô"
+    },
+    "lxx": {
+      "literal": "enter|into|the|gates|his|with|thanksgiving|the|courts|his|with|hymns|give thanks|to him|praise|the|name|his",
+      "direct": "1:Enter|2:into|3,5:his|4:gates|6:with|7:thanksgiving|,|8,10:his|9:courts|11:with|12:hymns|.|13:Give thanks|14:to him|;|15:praise|16,18:his|17:name|.",
+      "omit": {},
+      "transliteration": "eiselthate|eis|tas|pylas|autou|en|exomologēsei|tas|aulas|autou|en|hymnois|exomologeisthe|autōi|aineite|to|onoma|autou",
+      "morphology": [
+        [
+          "εἰσέρχομαι",
+          "V.AOR.ACT.IMP.2PL"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "πύλη",
+          "N.ACC.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ἐξομολόγησις",
+          "N-DSF"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "αὐλή",
+          "N.ACC.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὕμνος",
+          "N.DAT.PL.M"
+        ],
+        [
+          "ἐξομολογέω",
+          "V.PRES.MID.IMP.2PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "αἰνέω",
+          "V.PRES.ACT.IMP.2PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        99,
+        4,
+        null
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "for|good|Yahweh|for|ever|steadfast love of|his|and|through|generation|and|generation|faithfulness of|his",
+      "direct": "1:For|3:Yahweh|+:is~Supplied for English syntax|2:good|;|7:his|6:steadfast love|+:is~Supplied for English syntax|4,5:forever|,|8:and|14:his|13:faithfulness|9:through|10,11,12:generation after generation|.",
+      "omit": {},
+      "transliteration": "kî|ṭôḇ|YHWH|lə|ʿôlām|ḥasd|ô|wə|ʿaḏ|ddōr|wā|ḏōr|ʾĕmûnāṯ|ô"
+    },
+    "lxx": {
+      "literal": "for|kind|Lord|unto|the|age|the|mercy|his|and|until|generation|and|generation|the|truth|his",
+      "direct": "1:For|3:the Lord|+:is~Supplied for English syntax|2:kind|;|7,9:his|8:mercy|+:is~Supplied for English syntax|4,5,6:forever|,|10:and|15,17:his|16:truth|11:through|12,13,14:generation after generation|.",
+      "omit": {},
+      "transliteration": "hoti|chrēstos|Kyrios|eis|ton|aiōna|to|eleos|autou|kai|heōs|geneas|kai|geneas|hē|alētheia|autou",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "χρηστός",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "αἰών",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἔλεος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "γενεά",
+          "N.ACC.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γενεά",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ἀλήθεια",
+          "N.NOM.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        99,
+        5,
+        null
+      ]
+    }
+  }
+}

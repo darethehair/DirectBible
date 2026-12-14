@@ -1,0 +1,155 @@
+{
+  "4": {
+    "mt": {
+      "transliteration": "wə|hēḇîʾ|ʾeṯ|ha|pār|ʾel|peṯaḥ|ʾōhel|môʿēḏ|li|p̄ənê|YHWH|wə|sāmaḵ|ʾeṯ|yāḏ|ô|ʿal|rōʾš|ha|pār|wə|šāḥaṭ|ʾeṯ|ha|pār|li|p̄ənê|YHWH",
+      "literal": "and|he shall bring|~Direct object marker|the|bull|to|entrance of|tent of|meeting|to|face of|Yahweh|and|he shall lay|~Direct object marker|hand|his|upon|head of|the|bull|and|he shall slaughter|~Direct object marker|the|bull|to|face of|Yahweh",
+      "direct": "1:And|2:he shall bring|4:the|5:bull|6:to|7:the entrance of|8:the tent of|9:meeting|10,11:before|12:Yahweh|,|13:and|14:he shall lay|17:his|16:hand|18:upon|19:the head of|20:the|21:bull|22:and|23:he shall slaughter|25:the|26:bull|27,28:before|29:Yahweh|.",
+      "omit": {
+        "3": "Direct object marker",
+        "15": "Direct object marker",
+        "24": "Direct object marker"
+      }
+    },
+    "lxx": {
+      "transliteration": "kai|prosaxei|ton|para|tēn|thyran|tēs|skēnēs|tou|martyriou|enanti|Tyriou|kai|epithēsei|tēn|cheira|autou|epi|tēn|kēr|tou|moschou|enanti|kyriou|kai|sphaxei|ton|moschon|enōpion|kyriou",
+      "literal": "and|he will bring|the|beside|the|door|of the|tent|of the|testimony|before|a Tyrian|and|he will lay|the|hand|his|upon|the|~Unresolved fragment|of the|calf|before|the Lord|and|he will slaughter|the|calf|before|the Lord",
+      "direct": "1:And|2:he will bring|3:the|+:one~Incomplete object in pinned text|4:beside|5:the|6:door|7:of the|8:tent|9:of the|10:testimony|11:before|12:a Tyrian|,|13:and|14:he will lay|17:his|16:hand|18:upon|19:the|+:...~Incomplete noun in pinned text|21:of the|22:calf|23:before|24:the Lord|,|25:and|26:he will slaughter|27:the|28:calf|29:before|30:the Lord|.",
+      "omit": {
+        "15": "Article absorbed by possessive",
+        "20": "Unresolved fragment"
+      },
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "προσάγω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "παρά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "θύρα",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "σκηνή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.N"
+        ],
+        [
+          "μαρτύριον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "ἔναντι",
+          "PREP"
+        ],
+        [
+          "Τύριος",
+          "ADJ.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιτίθημι",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "χείρ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "κὴρ",
+          "FRAGMENT"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "μόσχος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἔναντι",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "σφάζω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "μόσχος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐνώπιον",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        4,
+        4,
+        null
+      ],
+      "notes": [
+        "The first object noun is missing after τὸν; Τυρίου and κὴρ are retained as anomalous readings, with the incomplete noun left unresolved. No missing wording is supplied from another edition."
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Pinned Greek lacks the first object noun and contains anomalous wording; it also repeats before the Lord."
+  }
+}

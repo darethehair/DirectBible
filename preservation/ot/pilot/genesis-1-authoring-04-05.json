@@ -1,0 +1,31 @@
+{
+  "4": {
+    "mt": {
+      "transliteration": "wa|yyarʾ|ʾĕlōhîm|ʾeṯ|hā|ʾôr|kî|ṭôḇ|wa|yyaḇdēl|ʾĕlōhîm|bên|hā|ʾôr|û|ḇên|ha|ḥōšeḵ",
+      "literal": "And|saw|God|~Direct-object marker|the|light|that|good|and|separated|God|between|the|light|and|between|the|darkness",
+      "direct": "1:And|3:God|2:saw|7:that|5:the|6:light|+:was~English copula in the Hebrew verbless clause|8:good|.|9:And|11:God|10:separated|13:the|14:light|16:from|17:the|18:darkness|.",
+      "omit": {"4":"Direct-object marker","12":"The first between construction is absorbed in the English verb and from construction","15":"English from replaces the Hebrew and-between construction"}
+    },
+    "lxx": {
+      "morphology": [["καί","CONJ"],["ὁράω","V.AOR.ACT.IND.3SG"],["ὁ","ART.NOM.SG.M"],["θεός","N.NOM.SG.M"],["ὁ","ART.ACC.SG.N"],["φῶς","N.ACC.SG.N"],["ὅτι","CONJ"],["καλός","ADJ.NOM.SG.N"],["καί","CONJ"],["διαχωρίζω","V.AOR.ACT.IND.3SG"],["ὁ","ART.NOM.SG.M"],["θεός","N.NOM.SG.M"],["ἀνά","PREP"],["μέσος","ADJ.ACC.SG.N"],["ὁ","ART.GEN.SG.N"],["φῶς","N.GEN.SG.N"],["καί","CONJ"],["ἀνά","PREP"],["μέσος","ADJ.ACC.SG.N"],["ὁ","ART.GEN.SG.N"],["σκότος","N.GEN.SG.N"]],
+      "transliteration": "kai|iden|ho|theos|to|phōs|hoti|kalon|kai|diechōrisen|ho|theos|ana|meson|tou|phōtos|kai|ana|meson|tou|skotous",
+      "literal": "And|saw|the|God|the|light|that|good|and|separated|the|God|in|the midst of|the|light|and|in|the midst of|the|darkness",
+      "direct": "1:And|4:God|2:saw|7:that|5:the|6:light|+:was~English copula in the Greek verbless clause|8:good|.|9:And|12:God|10:separated|15:the|16:light|18:from|20:the|21:darkness|.",
+      "omit": {"3":"Article before God unexpressed in English","11":"Article before God unexpressed in English","13":"First preposition absorbed in the English separated-from construction","14":"First directional noun absorbed in the English separated-from construction","17":"English from replaces the Greek coordinated construction","19":"Second directional noun absorbed in the English separated-from construction"}
+    }
+  },
+  "5": {
+    "mt": {
+      "transliteration": "wa|yyiqrāʾ|ʾĕlōhîm|lā|ʾôr|yôm|wə|la|ḥōšeḵ|qārāʾ|lāylā|wa|yəhî|ʿereḇ|wa|yəhî|ḇōqer|yôm|ʾeḥāḏ",
+      "literal": "And|called|God|to the|light|day|and|to the|darkness|called|night|and|there was|evening|and|there was|morning|day|one",
+      "direct": "1:And|3:God|2:called|4:the|5:light|6:Day|,|7:and|10:he called|8:the|9:darkness|11:Night|.|12:And|13:there was|14:evening|,|15:and|16:there was|17:morning|—|18:day|19:one|."
+    },
+    "lxx": {
+      "morphology": [["καί","CONJ"],["καλέω","V.AOR.ACT.IND.3SG"],["ὁ","ART.NOM.SG.M"],["θεός","N.NOM.SG.M"],["ὁ","ART.ACC.SG.N"],["φῶς","N.ACC.SG.N"],["ἡμέρα","N.ACC.SG.F"],["καί","CONJ"],["ὁ","ART.ACC.SG.N"],["σκότος","N.ACC.SG.N"],["καλέω","V.AOR.ACT.IND.3SG"],["νύξ","N.ACC.SG.F"],["καί","CONJ"],["γίνομαι","V.AOR.MID.IND.3SG"],["ἑσπέρα","N.NOM.SG.F"],["καί","CONJ"],["γίνομαι","V.AOR.MID.IND.3SG"],["πρωί","ADV"],["ἡμέρα","N.NOM.SG.F"],["εἷς","NUM.NOM.SG.F"]],
+      "transliteration": "kai|ekalesen|ho|theos|to|phōs|hēmeran|kai|to|skotos|ekalesen|nykta|kai|egeneto|hespera|kai|egeneto|prōi|hēmera|mia",
+      "literal": "And|called|the|God|the|light|day|and|the|darkness|called|night|and|came|evening|and|came|morning|day|one",
+      "direct": "1:And|4:God|2:called|5:the|6:light|7:Day|,|8:and|11:he called|9:the|10:darkness|12:Night|.|13:And|15:evening|14:came|,|16:and|18:morning|17:came|—|19:day|20:one|.",
+      "omit": {"3":"Article before God unexpressed in English"}
+    }
+  }
+}

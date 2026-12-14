@@ -1,0 +1,5259 @@
+{
+  "1": {
+    "mt": {
+      "literal": "the|word|which|spoke|Yahweh|concerning|Babylon|concerning|land of|Chaldeans|by|hand of|Jeremiah|the|prophet",
+      "direct": "1:The|2:word|3:which|5:Yahweh|4:spoke|6:concerning|7:Babylon|,|8:concerning|9:the land of|10:Chaldeans|,|11:by|12:the hand of|13:Jeremiah|14:the|15:prophet|:",
+      "omit": {},
+      "transliteration": "ha|ddāḇār|ʾăšer|dibbēr|YHWH|ʾel|bāḇel|ʾel|ʾereṣ|kaśdîm|bə|yaḏ|yirməyāhû|ha|nāḇîʾ",
+      "notes": [
+        "Hebrew names the land of the Chaldeans and Jeremiah; the Swete heading is shorter."
+      ]
+    },
+    "lxx": {
+      "literal": "word of|the Lord|which|he spoke|against|Babylon",
+      "direct": "1:The word of|2:the Lord|3:which|4:he spoke|5:against|6:Babylon|:",
+      "omit": {},
+      "transliteration": "Logos|Kyriou|hon|elalēsen|epi|Babylōna",
+      "morphology": [
+        [
+          "λόγος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.SG.M"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Βαβυλών",
+          "N.ACC.SG.F"
+        ]
+      ],
+      "source_ref": [
+        27,
+        1,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "2": {
+    "mt": {
+      "literal": "declare|among the|nations|and|make heard|and|raise|a signal|make heard|do not|conceal|say|was captured|Babylon|was put to shame|Bel|was dismayed|Merodach|were put to shame|images of|her|were dismayed|idols of|her",
+      "direct": "1:Declare|2:among the|3:nations|4:and|5:make it heard|,|6:and|7:raise|8:a signal|!|9:Make it heard|;|10:do not|11:conceal|+:it~English supplies the understood object|.|12:Say|,|‘|14:Babylon|13:was captured|,|16:Bel|15:was put to shame|,|18:Merodach|17:was dismayed|.|21:Her|20:images|19:were put to shame|;|24:her|23:idols|22:were dismayed|.’",
+      "omit": {},
+      "transliteration": "haggîḏū|ḇa|gôyim|wə|hašmîʿû|û|śəʾû|nēs|hašmîʿû|ʾal|təḵaḥēḏû|ʾimrû|nilkəḏā|bābel|hôḇîš|bēl|ḥaṯ|mərōḏāḵ|hôḇîšû|ʿăṣabbê|hā|ḥattû|gillûlê|hā",
+      "notes": [
+        "Hebrew separately names the signal, Merodach’s dismay, and the images and idols. Swete has a sentence about the fearless and delicate one and the name Maiodak."
+      ]
+    },
+    "lxx": {
+      "literal": "announce|among|the|nations|and|audible things|make|and|do not|hide|say|has been taken|Babylon|was put to shame|Belos|the one|fearless|the one|delicate|was handed over|Maiodak",
+      "direct": "1:Announce|2:among|3:the|4:nations|5:and|7:make|+:it~English supplies the understood proclamation|6:heard|8:and|9:do not|10:hide|+:it~English supplies the understood proclamation|.|11:Say|,|‘|13:Babylon|12:has been taken|,|15:Belos|14:was put to shame|.|16:The|17:fearless|19:delicate|18:one|20:was handed over|,|21:Maiodak|.’",
+      "omit": {},
+      "transliteration": "Anangeilate|en|tois|ethnesin|kai|akousta|poiēsate|kai|mē|krypsēte|eipate|Healōken|Babylōn|katēischynthē|Bēlos|hē|aptoētos|hē|tryphera|paredothē|Maiōdak",
+      "morphology": [
+        [
+          "ἀναγγέλλω",
+          "V.AOR.ACT.IMP.2PL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "ἔθνος",
+          "N.DAT.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀκουστός",
+          "A-APN"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IMP.2PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "κρύπτω",
+          "V-AAS-2P"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.2PL"
+        ],
+        [
+          "ἁλίσκομαι",
+          "V-RAI-3S"
+        ],
+        [
+          "Βαβυλὼν",
+          "PROPN"
+        ],
+        [
+          "καταισχύνω",
+          "V-API-3S"
+        ],
+        [
+          "Βῆλος",
+          "N-NSM"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ἀπτόητος",
+          "A-NSF"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "τρυφερός",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "παραδίδωμι",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "Μαιωδάκ",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "notes": [
+        "The feminine “fearless and delicate one” is distinct from the following name Maiodak; the pin places Maiodak after the handing-over clause."
+      ],
+      "source_ref": [
+        27,
+        2,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "3": {
+    "mt": {
+      "literal": "for|has come up|against|her|a nation|from|north|it|will set|[marks the object]|land of|her|as|a desolation|and|not|there will be|an inhabitant|in|her|from|person|and|to|animal|they wandered|they went away",
+      "direct": "1:For|5:a nation|2:has come up|3:against|4:her|6:from|7:the north|.|8:It|9:will make|12:her|11:land|14:a desolation|,|15:and|17:there will be|16:no|18:inhabitant|19:in|20:her|.|21:From|22:people|23,24:all the way to|25:animals|,|26:they have wandered|27:away|.",
+      "omit": {
+        "13": "English result complement is direct",
+        "10": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "kî|ʿālāh|ʿālê|hā|ggôy|mi|ṣāp̄ôn|hûʾ|yāšîṯ|ʾeṯ|ʾarṣā|h|lə|šammāh|wə|lōʾ|yihye|yôšēḇ|bā|h|mē|ʾāḏām|wə|ʿaḏ|bəhēmā|nāḏû|hālāḵû",
+      "notes": [
+        "The Hebrew closes with explicit movement away; Swete ends at people and animals."
+      ]
+    },
+    "lxx": {
+      "literal": "because|came up|against|her|a nation|from|north|this one|will make|the|land of|her|into|destruction|and|not|there will be|the one|dwelling|in|her|from|a person|and|to|a beast",
+      "direct": "1:For|5:a nation|2:came up|3:against|4:her|6:from|7:the north|.|8:This one|9:will make|12:her|11:land|13:into|14:destruction|,|15:and|17:there will be|16:no|18:one|19:dwelling|20:in|21:her|,|22:from|23:people|24,25:all the way to|26:beasts|.",
+      "omit": {
+        "10": "English possessive replaces article"
+      },
+      "transliteration": "hoti|anebē|epʼ|autēn|ethnos|apo|borra|oitos|thēsei|tēn|gēn|autēs|eis|aphanismon|kai|ouk|estai|ho|katoikōn|en|autēi|apo|anthrōpou|kai|heōs|ktēnous",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἀναβαίνω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "ἔθνος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "βορρᾶς",
+          "N.GEN.SG.M"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.SG.M"
+        ],
+        [
+          "τίθημι",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἀφανισμός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "κατοικέω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.F"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "κτῆνος",
+          "N.GEN.SG.N"
+        ]
+      ],
+      "notes": [
+        "Pinned οἶτος is read contextually as “this one.” The Greek ends at beasts rather than saying they went away."
+      ],
+      "source_ref": [
+        27,
+        3,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "4": {
+    "mt": {
+      "literal": "in the|days|the|those|and|in the|time|the|that|declaration of|Yahweh|will come|sons of|Israel|they|and|sons of|Judah|together|going|and|weeping|they will go|and|[marks the object]|Yahweh|God of|their|they will seek",
+      "direct": "“|1:In|4:those|2:days|5:and|6:at|9:that|7:time|,”|10:declares|11:Yahweh|,|“|13:the sons of|14:Israel|,|15:they|16:and|17:the sons of|18:Judah|,|12:will come|19:together|.|23:They will go|20:walking|21:and|22:weeping|,|24:and|29:they will seek|26:Yahweh|,|28:their|27:God|.",
+      "omit": {
+        "3": "English demonstratives replace articles",
+        "8": "English demonstratives replace articles",
+        "25": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "ba|yyāmîm|hā|hēmmā|û|ḇā|ʿēṯ|ha|hîʾ|nəʾum|YHWH|yāḇōʾû|ḇənê|yiśrāʾēl|hēmmā|û|ḇənê|yəhûḏāh|yaḥdāw|hālôḵ|û|ḇāḵô|yēlēḵû|wə|ʾeṯ|YHWH|ʾĕlōhê|hem|yəḇaqqēšû"
+    },
+    "lxx": {
+      "literal": "in|the|days|those|and|in|the|time|that|will come|the|sons of|Israel|they|and|the|sons of|Juda|at|the|same|walking|and|weeping|they will go|the|Lord|God of|their|seeking",
+      "direct": "“|1:In|4:those|3:days|5:and|6:at|9:that|8:time|,|11:the|12:sons of|13:Israel|14:themselves|15:and|16:the|17:sons of|18:Juda|10:will come|19,20,21:together|.|25:They will go|22:walking|23:and|24:weeping|,|30:seeking|26:the|27:Lord|29:their|28:God|.",
+      "omit": {
+        "2": "English demonstratives replace articles",
+        "7": "English demonstratives replace articles"
+      },
+      "transliteration": "en|tais|hēmerais|ekeinais|kai|en|tōi|kairōi|ekeinōi|hēxousin|hoi|hyioi|Israēl|autoi|kai|hoi|hyioi|Iouda|epi|to|auto|badizontes|kai|klaiontes|poreusontai|ton|kyrion|theon|autōn|zētountes",
+      "morphology": [
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.DAT.PL.F"
+        ],
+        [
+          "ἐκεῖνος",
+          "DEM.DAT.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "καιρός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἐκεῖνος",
+          "DEM.DAT.SG.M"
+        ],
+        [
+          "ἥκω",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "αὐτός",
+          "PRON.NOM.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἰούδα",
+          "PROPN"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.N"
+        ],
+        [
+          "βαδίζω",
+          "V-PAP-NPM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κλαίω",
+          "V.PRES.ACT.PTCP.NOM.PL.M"
+        ],
+        [
+          "πορεύομαι",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "θεός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ζητέω",
+          "V.PRES.ACT.PTCP.NOM.PL.M"
+        ]
+      ],
+      "notes": [
+        "Greek does not repeat a divine declaration here; it concludes with seeking the Lord their God."
+      ],
+      "source_ref": [
+        27,
+        4,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "5": {
+    "mt": {
+      "literal": "Zion|they will ask|a way|there|faces of|their|come|and|let us join|to|Yahweh|a covenant of|perpetuity|not|will be forgotten",
+      "direct": "2:They will ask|+:for~English construction with ask|3:the way|+:to~English destination marker|1:Zion|,|6:their|5:faces|+:turned~English supplies a linking participle|4:there|:|‘|7:Come|,|8:and|9:let us join|10:to|11:Yahweh|+:in~English relates the covenant|13:an everlasting|12:covenant|+:that~English introduces the modifying clause|15:will|14:not|15:be forgotten|.’",
+      "omit": {},
+      "transliteration": "ṣiyyôn|yišʾālû|dereḵ|hēnnā|p̄ənê|hem|bōʾû|wə|nilwû|ʾel|YHWH|bərîṯ|ʿôlām|lōʾ|ṯiššāḵaḥ",
+      "notes": [
+        "The Hebrew has a call to join together to Yahweh; the Greek describes those coming to take refuge with the Lord God."
+      ]
+    },
+    "lxx": {
+      "literal": "as far as|Sion|they will ask|the|way|here|for|the|face of|their|they will set|and|they will come|and|they will take refuge|with|the Lord|the|God|covenant|for|everlasting|not|will be forgotten",
+      "direct": "3:They will ask|+:for~English construction with ask|4:the|5:way|1:as far as|2:Sion|,|7:for|11:they will set|10:their|9:faces|6:here|.|12:And|13:they will come|14:and|15:they will take refuge|16:with|17:the Lord|19:God|,|21:for|22:an everlasting|20:covenant|24:will|23:not|24:be forgotten|.",
+      "omit": {
+        "8": "English possessive replaces article",
+        "18": "English renders Lord God as one title"
+      },
+      "transliteration": "heōs|Seiōn|erōtēsousin|tēn|hodon|ōde|gar|to|prosōpon|autōn|dōsousin|kai|hēxousin|kai|katapheuxontai|pros|Kyrion|ton|theon|diathēkē|gar|aiōnios|ouk|epilēsthēsetai",
+      "morphology": [
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "Σείων",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἐρωτάω",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ὁδός",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὧδε",
+          "ADV"
+        ],
+        [
+          "γάρ",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "δίδωμι",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἥκω",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καταφεύγω",
+          "V-FMI-3P"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "θεός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "διαθήκη",
+          "N.NOM.SG.F"
+        ],
+        [
+          "γάρ",
+          "CONJ"
+        ],
+        [
+          "αἰώνιος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἐπιλανθάνομαι",
+          "V.FUT.PASS.IND.3SG"
+        ]
+      ],
+      "notes": [
+        "The Greek explicitly says they will take refuge with the Lord God and gives the covenant clause as the reason."
+      ],
+      "source_ref": [
+        27,
+        5,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "6": {
+    "mt": {
+      "literal": "sheep|lost|was|people of|my|shepherds of|their|misled|them|mountains|turning away|from|mountain|to|hill|they went|they forgot|resting place of|their",
+      "direct": "5:My|4:people|3:were|2:lost|1:sheep|.|7:Their|6:shepherds|8:misled|9:them|,|11:turning aside|+:on~English locative marker|10:mountains|.|12:From|13:mountain|14:to|15:hill|16:they went|;|17:they forgot|19:their|18:resting place|.",
+      "omit": {},
+      "transliteration": "ṣōʾn|ʾōḇəḏôṯ|hāyāh|ʿammî|y|rōʿê|hem|hiṯʿū|m|hārîm|šôḇəḇîm|mē|har|ʾel|giḇʿāh|hālāḵû|šāḵəḥû|riḇṣā|m",
+      "notes": [
+        "WLC written “was” versus oral “were” and written adjectival “turning away” versus oral “they turned them away” are preserved. Swete has separate verbs for driving and leading astray, each with an explicit “them.”"
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "sheep|lost|became|the|people of|my|the|shepherds of|their|drove out|them|upon|the|mountains|led astray|them|from|mountain|onto|hill|they went|they forgot|bed of|their",
+      "direct": "6:My|5:people|3:became|2:lost|1:sheep|.|9:Their|8:shepherds|10:drove|11:them|10:out|;|12:upon|13:the|14:mountains|15:they led|16:them|15:astray|.|17:From|18:mountain|19:onto|20:hill|21:they went|;|22:they forgot|24:their|23:bed|.",
+      "omit": {
+        "4": "English possessives replace articles",
+        "7": "English possessives replace articles"
+      },
+      "transliteration": "Probata|apolōlota|egenēthē|ho|laos|mou|hoi|poimenes|autōn|exōsan|autous|epi|ta|orē|apeplanēsan|autous|ex|orous|epi|bounon|ōichonto|epelathonto|koitēs|autōn",
+      "morphology": [
+        [
+          "πρόβατον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ἀπόλλυμι",
+          "V-RAP-NPN"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "λαός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ποιμήν",
+          "N.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἐξωθέω",
+          "V-AAI-3P"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὄρος",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ἀποπλανάω",
+          "V-AAI-3P"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὄρος",
+          "N.GEN.SG.N"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "βουνός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "οἴχομαι",
+          "V-IMI-3P"
+        ],
+        [
+          "ἐπιλανθάνομαι",
+          "V.AOR.MID.IND.3PL"
+        ],
+        [
+          "κοίτη",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "source_ref": [
+        27,
+        6,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "7": {
+    "mt": {
+      "literal": "all|ones finding|them|devoured|them|and|adversaries of|their|said|not|we are guilty|because of|that|they sinned|against|Yahweh|pasture of|righteousness|and|hope of|fathers of|their|Yahweh",
+      "direct": "1:Everyone|2:who found|3:them|4:devoured|5:them|,|6:and|8:their|7:adversaries|9:said|,|‘|11:We are|10:not|11:guilty|,|12,13:because|14:they sinned|15:against|16:Yahweh|,|17:the pasture of|18:righteousness|19:and|20:the hope of|22:their|21:fathers|,|23:Yahweh|.’|”",
+      "omit": {},
+      "transliteration": "kol|môṣəʾê|hem|ʾăḵālû|m|wə|ṣārê|hem|ʾāmərû|lōʾ|neʾšām|taḥaṯ|ʾăšer|ḥāṭəʾû|la|yəhwāh|nəwēh|ṣeḏeq|û|miqwē|ʾăḇôṯê|hem|YHWH",
+      "notes": [
+        "Hebrew names Yahweh as the fathers’ hope. Greek calls him the one who gathered their fathers and gives different words for what the foes propose."
+      ]
+    },
+    "lxx": {
+      "literal": "all|the ones|finding|them|were consuming|them|the|enemies of|their|said|do not|let us release|them|in return for|what|they sinned|against the|Lord|pasture of|righteousness|the one|who gathered|the|fathers of|their",
+      "direct": "1:All|2:those|3:finding|4:them|5:were consuming|6:them|.|9:Their|8:enemies|10:said|,|‘|12:Let us|11:not|12:release|13:them|,|14,15:because|16:they sinned|17:against the|18:Lord|,|19:the pasture of|20:righteousness|,|21:the one|22:who gathered|25:their|24:fathers|.’|”",
+      "omit": {
+        "7": "English possessives replace articles",
+        "23": "English possessives replace articles"
+      },
+      "transliteration": "pantes|hoi|heuriskontes|autous|katanaliskon|autous|hoi|echthroi|autōn|eipan|Mē|anōmen|autous|anthʼ|hōn|hēmarton|tōi|kyriōi|nomē|dikaiosynēs|tōi|synagagonti|tous|pateras|autōn",
+      "morphology": [
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "εὑρίσκω",
+          "V-PAP-NPM"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "καταναλίσκω",
+          "V.PRES.ACT.PTCP.NOM.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἐχθρός",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἀνίημι",
+          "V-AAS-1P"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "ἀντί",
+          "PREP"
+        ],
+        [
+          "ὅς",
+          "REL.GEN.PL.N"
+        ],
+        [
+          "ἁμαρτάνω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "νομή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "δικαιοσύνη",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "συνάγω",
+          "V-AAP-DSM"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "πατήρ",
+          "N.ACC.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "notes": [
+        "The Greek foes propose not releasing them and call the Lord the one who gathered their fathers."
+      ],
+      "source_ref": [
+        27,
+        7,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "8": {
+    "mt": {
+      "literal": "depart|from|midst of|Babylon|and|from|land of|Chaldeans|they went out|and|be|like|he-goats|before|face of|a flock",
+      "direct": "“|1:Depart|2:from|3:the midst of|4:Babylon|5:and|6:from|7:the land of|8:Chaldeans|;|9:they went out|,|10:and|11:be|12:like|13:he-goats|14,15:in front of|16:a flock|.",
+      "omit": {},
+      "transliteration": "nuḏû|mi|tôḵ|bāḇel|û|mē|ʾereṣ|kaśdîm|yāṣəʾû|wi|hĕyû|kə|ʿattûdîm|li|p̄ənê|ṣōʾn",
+      "notes": [
+        "The written Hebrew has a plural departure statement, “they went out”; the oral form is the plural command “go out,” matching Greek. Swete’s creatures are serpents or dragons rather than he-goats."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "separate yourselves|from|midst of|Babylon|and|from|land of|Chaldeans|and|come out|and|become|like|serpents|before|face of|sheep",
+      "direct": "“|1:Separate yourselves|2:from|3:the midst of|4:Babylon|5:and|6:from|7:the land of|8:Chaldeans|9:and|10:come out|11:and|12:be|13:like|14:serpents|15,16:in front of|17:sheep|.",
+      "omit": {},
+      "transliteration": "apallotriōthēte|ek|mesou|Babylōnos|kai|apo|gēs|Chaldaiōn|kai|exelthate|kai|genesthe|hōsper|drakontes|kata|prosōpon|probatōn",
+      "morphology": [
+        [
+          "ἀπαλλοτριόω",
+          "V-APM-2P"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "μέσος",
+          "N.GEN.SG.N"
+        ],
+        [
+          "Βαβυλών",
+          "N.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Χαλδαῖος",
+          "N.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐξέρχομαι",
+          "V.AOR.ACT.IMP.2PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IMP.2PL"
+        ],
+        [
+          "ὥσπερ",
+          "CONJ"
+        ],
+        [
+          "δράκων",
+          "N.NOM.PL.M"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "πρόβατον",
+          "N.GEN.PL.N"
+        ]
+      ],
+      "source_ref": [
+        27,
+        8,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "9": {
+    "mt": {
+      "literal": "for|look|I|am rousing|and|bringing up|against|Babylon|an assembly of|nations|great|from|land of|north|and|they will array|against|her|from|there|she will be captured|arrows of|his|like|a warrior|acting skillfully|not|will return|empty",
+      "direct": "1:For|2:look|,|3:I|4:am rousing|5:and|6:bringing up|7:against|8:Babylon|9:an assembly of|11:great|10:nations|12:from|13:the land of|14:the north|,|15:and|16:they will array|17:against|18:her|.|19:From|20:there|21:she will be captured|.|23:His|22:arrows|+:are~English copula|24:like|+:those of~English makes the comparison explicit|26:a skillful|25:warrior|;|28:they will|27:not|28:return|29:empty|.",
+      "omit": {},
+      "transliteration": "kî|hinnēh|ʾānōḵî|mēʿîr|û|maʿăleh|ʿal|bāḇel|qəhal|gôyim|gəḏōlîm|mē|ʾereṣ|ṣāp̄ôn|wə|ʿārəḵû|lā|h|mi|ššām|tillāḵēḏ|ḥiṣṣāy|w|kə|ḡibbôr|maśkîl|lōʾ|yāšûḇ|rêqām",
+      "notes": [
+        "Hebrew has plural arrows followed by a singular predicate, taken distributively. Greek has a single shot and does not separately call the nations great."
+      ]
+    },
+    "lxx": {
+      "literal": "for|look|I|am raising|against|Babylon|assemblies of|nations|from|land of|north|and|they will array|against her|from there|she will be taken|like|a shot of|a warrior|skilled|not|will return|empty",
+      "direct": "1:For|2:look|,|3:I|4:am raising|5:against|6:Babylon|7:assemblies of|8:nations|9:from|10:the land of|11:the north|12:and|13:they will array|14:against her|.|15:From there|16:she will be taken|.|17:Like|18:a shot of|20:a skilled|19:warrior|,|+:it~English supplies the shot as subject|22:will|21:not|22:return|23:empty|.",
+      "omit": {},
+      "transliteration": "hoti|idou|egō|egeirō|epi|Babylōna|synagōgas|ethnōn|ek|gēs|borra|kai|parataxontai|autēi|ekeithen|halōsetai|hōs|bolis|machētou|synetou|ouk|epistrepsei|kenē",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἰδού",
+          "PRT"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "ἐγείρω",
+          "V-PAI-1S"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Βαβυλών",
+          "N.ACC.SG.F"
+        ],
+        [
+          "συναγωγή",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ἔθνος",
+          "N.GEN.PL.N"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "βορρᾶς",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "παρατάσσω",
+          "V-FMI-3P"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.F"
+        ],
+        [
+          "ἐκεῖθεν",
+          "ADV"
+        ],
+        [
+          "ἁλίσκομαι",
+          "V-FMI-3S"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "βολίς",
+          "N-NSF"
+        ],
+        [
+          "μαχητής",
+          "N-GSM"
+        ],
+        [
+          "συνετός",
+          "A-GSM"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἐπιστρέφω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "κενός",
+          "ADJ.NOM.SG.F"
+        ]
+      ],
+      "notes": [
+        "Greek has one shot and a skilled warrior; Hebrew speaks explicitly of his arrows."
+      ],
+      "source_ref": [
+        27,
+        9,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "10": {
+    "mt": {
+      "literal": "and|will become|Chaldea|as|plunder|all|ones plundering|her|will be satisfied|declaration of|Yahweh",
+      "direct": "1:And|3:Chaldea|2:will become|5:plunder|;|6:all|7:those plundering|8:her|9:will be satisfied|,”|10:declares|11:Yahweh|.",
+      "omit": {
+        "4": "English become takes the resulting noun directly"
+      },
+      "transliteration": "wə|hāyəṯāh|kaśdîm|lə|šālāl|kol|šōləlê|hā|yiśbāʿû|nəʾum|YHWH",
+      "notes": [
+        "The Hebrew closing formula does not occur in the corresponding Greek verse."
+      ]
+    },
+    "lxx": {
+      "literal": "and|will be|the|Chaldea|as|plunder|all|the ones|plundering|her|will be filled",
+      "direct": "1:And|4:Chaldea|2:will become|6:plunder|;|7:all|8:those|9:plundering|10:her|11:will be filled|.",
+      "omit": {
+        "3": "English proper name takes no article",
+        "5": "English become takes the result directly"
+      },
+      "transliteration": "kai|estai|hē|Chaldaia|eis|pronomēn|pantes|hoi|pronomeuontes|autēn|enplēsthēsontai",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "Χαλδαία",
+          "N-NSF"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "προνομή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "προνομεύω",
+          "V-PAP-NPM"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "ἐμπίμπλημι",
+          "V-FPI-3P"
+        ]
+      ],
+      "source_ref": [
+        27,
+        10,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "11": {
+    "mt": {
+      "literal": "because|you rejoice|because|you exult|plunderers of|inheritance of|my|because|you frisk|like|a heifer|threshing|and|you neigh|like the|stallions",
+      "direct": "1:Because|2:you rejoice|,|3:because|4:you exult|,|5:plunderers of|7:my|6:inheritance|,|8:because|9:you frisk|10:like|11:a heifer|12:threshing|13:and|14:you neigh|15:like|16:stallions|,",
+      "omit": {},
+      "transliteration": "kî|tiśməḥî|kî|taʿalzî|šōsê|naḥălāṯî|y|kî|tāp̄ûšî|kə|ʿeḡlā|dāšāh|w|tiṣhălî|kā|ʾabbîrîm",
+      "notes": [
+        "Four written Hebrew second-feminine-singular forms have plural oral alternatives; the English “you” allows both. Hebrew has threshing and neighing, Greek pasture and goring."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "because|you rejoiced|and|you boasted|plundering|the|inheritance of|my|because|you skipped|like|young cattle|in|pasture|and|you gored|like|bulls",
+      "direct": "1:Because|2:you rejoiced|3:and|4:you boasted|,|5:plundering|8:my|7:inheritance|,|9:because|10:you skipped|11:like|12:young cattle|13:in|14:pasture|15:and|16:you gored|17:like|18:bulls|,",
+      "omit": {
+        "6": "English possessive replaces article"
+      },
+      "transliteration": "hoti|ēuphrainesthe|kai|katekauchasthe|diarpazontes|tēn|klēronomian|mou|dioti|eskirtate|hōs|boidia|en|botanēi|kai|ekeratizete|hōs|tauroi",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "εὐφραίνω",
+          "V-IMI-2P"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κατακαυχάομαι",
+          "V-IMI-2P"
+        ],
+        [
+          "διαρπάζω",
+          "V-PAP-NPM"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "κληρονομία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "διότι",
+          "CONJ"
+        ],
+        [
+          "σκιρτάω",
+          "V-IAI-2P"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "βοίδιον",
+          "N-NPN"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "βοτάνη",
+          "N-DSF"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κερατίζω",
+          "V-IAI-2P"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "ταῦρος",
+          "N.NOM.PL.M"
+        ]
+      ],
+      "source_ref": [
+        27,
+        11,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "12": {
+    "mt": {
+      "literal": "was ashamed|mother of|your|greatly|was humiliated|she who bore|you|look|last of|nations|wilderness|dry land|and|steppe",
+      "direct": "3:Your|2:mother|1:was ashamed|4:greatly|;|6:she who bore|7:you|5:was humiliated|.|8:Look|,|9:the last of|10:nations|:|11:a wilderness|,|12:a dry land|13:and|14:a steppe|.",
+      "omit": {},
+      "transliteration": "bôšāh|ʾimmə|ḵem|məʾōḏ|ḥāp̄ərāh|yôlaḏt|ḵem|hinnēh|ʾaḥărîṯ|gôyim|miḏbār|ṣiyyā|wa|ʿărāḇāh"
+    },
+    "lxx": {
+      "literal": "was put to shame|the|mother of|your|greatly|a mother|for|good things|last of|nations|wilderness",
+      "direct": "4:Your|3:mother|5:greatly|1:was put to shame|,|6:a mother|7:for|8:good things|,|9:the last of|10:nations|,|11:a wilderness|.",
+      "omit": {
+        "2": "English possessive replaces article"
+      },
+      "transliteration": "ēischynthē|hē|mētēr|hymōn|sphodra|mētēr|epʼ|agatha|eschatē|ethnōn|erēmos",
+      "morphology": [
+        [
+          "αἰσχύνω",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "μήτηρ",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ],
+        [
+          "σφόδρα",
+          "ADV"
+        ],
+        [
+          "μήτηρ",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ἀγαθός",
+          "ADJ.NOM.PL.N"
+        ],
+        [
+          "ἔσχατος",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "ἔθνος",
+          "N.GEN.PL.N"
+        ],
+        [
+          "ἔρημος",
+          "N.NOM.SG.F"
+        ]
+      ],
+      "notes": [
+        "The Greek has a compressed phrase “a mother for good things,” unlike the Hebrew “she who bore you.”"
+      ],
+      "source_ref": [
+        27,
+        12,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "13": {
+    "mt": {
+      "literal": "from|wrath of|Yahweh|not|she will dwell|and|will become|desolation|all of|her|all|one passing|by|Babylon|will be appalled|and|will hiss|at|all|blows of|her",
+      "direct": "1:Because of|2:the wrath of|3:Yahweh|4:no|+:one~English supplies the subject of the uninhabited state|5:will dwell there|,|6:and|9,10:all of her|7:will become|8:a desolation|.|11:Everyone|12:passing|13:by|14:Babylon|15:will be appalled|16:and|17:will hiss|18:at|19:all|21:her|20:blows|.",
+      "omit": {},
+      "transliteration": "mi|qqeṣep|YHWH|lōʾ|ṯēšēḇ|wə|hāyəṯāh|šəmāmāh|kullā|h|kkōl|ʿōḇēr|ʿal|bāḇel|yiššōm|wə|yišrōq|ʿal|kol|makkôṯê|hā"
+    },
+    "lxx": {
+      "literal": "from|wrath of|the Lord|not|will be inhabited|and|will be|as|destruction|all|and|every|the one|passing through|through|Babylon|will look downcast|and|they will hiss|at|every|the|blow of|her",
+      "direct": "1:Because of|2:the wrath of|3:the Lord|+:she~English resumes the subject|5:will|4:not|5:be inhabited|,|6:and|10:all of her|7:will become|9:destruction|.|11:And|12:everyone|14:passing|15:through|16:Babylon|17:will look downcast|,|18:and|19:they will hiss|20:at|21:every|23:blow of|24:hers|.",
+      "omit": {
+        "8": "English become uses no preposition",
+        "13": "English uses a modifying participle",
+        "22": "English possessive replaces article"
+      },
+      "transliteration": "apo|orgēs|Kyriou|ou|katoikēthēsetai|kai|estai|eis|aphanismon|pasa|kai|pas|ho|diodeuōn|dia|Babylōnos|skythrōpasei|kai|syriousin|epi|pasan|tēn|plēgēn|autēs",
+      "morphology": [
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὀργή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "κατοικέω",
+          "V-FPI-3S"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἀφανισμός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "διοδεύω",
+          "V-PAP-NSM"
+        ],
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "Βαβυλών",
+          "N.GEN.SG.F"
+        ],
+        [
+          "σκυθρωπάζω",
+          "V-FAI-3S"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "συρίζω",
+          "V-FAI-3P"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "πληγή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ],
+      "source_ref": [
+        27,
+        13,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "14": {
+    "mt": {
+      "literal": "array yourselves|against|Babylon|all around|all|ones bending|a bow|shoot|at|her|do not|spare|with regard to|an arrow|for|against|Yahweh|she has sinned",
+      "direct": "1:Array yourselves|2:against|3:Babylon|4:all around|,|5:all|6:you who draw|7:a bow|;|8:shoot|9:at|10:her|,|11:do not|12:spare|13:with|14:an arrow|,|15:for|18:she has sinned|16:against|17:Yahweh|.",
+      "omit": {},
+      "transliteration": "ʿirḵû|ʿal|bāḇel|sāḇîḇ|kol|dōrəḵê|qešeṯ|yəḏû|ʾēley|hā|ʾal|taḥməlû|ʾel|ḥēṣ|kî|la|yəhwāh|ḥāṭāʾāh",
+      "notes": [
+        "Hebrew adds that she sinned against Yahweh; Swete ends with the instruction regarding arrows."
+      ]
+    },
+    "lxx": {
+      "literal": "array yourselves|against|Babylon|around|all|ones stretching|a bow|shoot arrows|at|her|do not|spare|with regard to|the|arrows of|your",
+      "direct": "1:Array yourselves|2:against|3:Babylon|4:all around|,|5:all|6:you who draw|7:a bow|;|8:shoot arrows|9:at|10:her|,|11:do not|12:spare|13:with|16:your|15:arrows|.",
+      "omit": {
+        "14": "English possessive replaces article"
+      },
+      "transliteration": "parataxasthe|epi|Babylōna|kyklōi|pantes|teinontes|toxon|toxeusate|epʼ|autēn|mē|pheisēsthe|epi|tois|toxeumasin|hymōn",
+      "morphology": [
+        [
+          "παρατάσσω",
+          "V.AOR.MID.IMP.2PL"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Βαβυλών",
+          "N.ACC.SG.F"
+        ],
+        [
+          "κύκλῳ",
+          "ADV"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "τείνω",
+          "V.PRES.ACT.PTCP.NOM.PL.M"
+        ],
+        [
+          "τόξον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "τοξεύω",
+          "V-AAM-2P"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "φείδομαι",
+          "V.AOR.MID.SUBJ.2PL"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "τόξευμα",
+          "N-DPN"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ]
+      ],
+      "source_ref": [
+        27,
+        14,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "15": {
+    "mt": {
+      "literal": "shout|against|her|all around|she has given|hand of|her|have fallen|foundations of|her|have been torn down|walls of|her|for|vengeance of|Yahweh|it is|take vengeance|on|her|as|which|she did|do|to|her",
+      "direct": "1:Shout|2:against|3:her|4:all around|!|5:She has given|7:her|6:hand|,|10:her|9:foundations|8:have fallen|,|13:her|12:walls|11:have been torn down|.|14:For|17:it is|15:the vengeance of|16:Yahweh|;|18:take vengeance|19:on|20:her|.|21,22:As|23:she did|,|24:do|25:to|26:her|.",
+      "omit": {},
+      "transliteration": "hārîʿû|ʿālê|hā|sāḇîḇ|nāṯənā|yāḏā|h|nāp̄əlû|ʾašwîṯê|h|neherəsû|ḥômôṯê|hā|kî|niqmaṯ|YHWH|hîʾ|hinnāqəmû|ḇā|h|ka|ʾăšer|ʿāśəṯāh|ʿăśū|lā|h",
+      "notes": [
+        "Hebrew has “she gave her hand” (submitted or surrendered), and preserves written/oral spellings of the foundations. Swete says her hands were paralyzed, and uses ramparts."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "and|gain mastery over|her|were paralyzed|the|hands of|her|fell|the|ramparts of|her|and|was torn down|the|wall of|her|because|vengeance|from|God|it is|take vengeance|on|her|just as|she did|do|to her",
+      "direct": "1:And|2:gain mastery over|3:her|!|7:Her|6:hands|4:were paralyzed|,|11:her|10:ramparts|8:fell|,|12:and|16:her|15:wall|13:was torn down|.|17:For|21:it is|18:vengeance|19:from|20:God|;|22:take vengeance|23:on|24:her|.|25:As|26:she did|,|27:do|28:to her|.",
+      "omit": {
+        "5": "English possessives replace articles",
+        "9": "English possessives replace articles",
+        "14": "English possessives replace articles"
+      },
+      "transliteration": "kai|katakratēsate|autēn|parelythēsan|hai|cheires|autēs|epesan|hai|epalxeis|autēs|kai|kateskaphē|to|teichos|autēs|hoti|ekdikēsis|para|theou|estin|ekdikeite|epʼ|autēn|kathōs|epoiēsen|poiēsate|autēi",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κατακρατέω",
+          "V-AAM-2P"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "παραλύω",
+          "V.AOR.PASS.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "χείρ",
+          "N.NOM.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "πίπτω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "ἔπαλξις",
+          "N-APF"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κατασκάπτω",
+          "V-2API-3S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "τεῖχος",
+          "N.NOM.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἐκδίκησις",
+          "N-NSF"
+        ],
+        [
+          "παρά",
+          "PREP"
+        ],
+        [
+          "θεός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "ἐκδικέω",
+          "V-PAM-2P"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "καθώς",
+          "CONJ"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IMP.2PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.F"
+        ]
+      ],
+      "source_ref": [
+        27,
+        15,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "16": {
+    "mt": {
+      "literal": "cut off|one sowing|from|Babylon|and|one grasping|a sickle|in|time of|harvest|from|face of|sword of|the|oppressor|each|to|people of|his|they will turn|and|each|to|land of|his|they will flee",
+      "direct": "1:Cut off|2:the sower|3:from|4:Babylon|5:and|6:the one grasping|7:a sickle|8:in|9:the time of|10:harvest|.|11,12:Away from|13:the sword of|14:the|15:oppressor|,|16:each|20:will turn|17:to|19:his|18:people|,|21:and|22:each|26:will flee|23:to|25:his|24:land|.",
+      "omit": {},
+      "transliteration": "kirṯû|zôrēaʿ|mi|bāḇel|wə|ṯōp̄ēś|maggāl|bə|ʿēṯ|qāṣîr|mi|pənê|ḥereḇ|ha|yyônā|ʾîš|ʾel|ʿamm|ô|yip̄nû|wə|ʾîš|lə|ʾarṣ|ô|yānusû",
+      "notes": [
+        "Hebrew has the sower and oppressive sword. Greek has seed and the Greek sword."
+      ]
+    },
+    "lxx": {
+      "literal": "destroy|seed|from|Babylon|one holding|a sickle|in|time of|harvest|from|face of|sword of|Greek|each|to|the|people of|his|they will return|and|each|to|the|land of|his|will flee",
+      "direct": "1:Destroy|2:seed|3:from|4:Babylon|,|5:the one holding|6:a sickle|7:in|8:the time of|9:harvest|.|10,11:Away from|13:the Greek|12:sword|,|14:each|19:will return|15:to|18:his|17:people|20:and|21:each|26:will flee|22:to|25:his|24:land|.",
+      "omit": {
+        "16": "English possessives replace articles",
+        "23": "English possessives replace articles"
+      },
+      "transliteration": "exolethreusate|sperma|ek|Babylōnos|katechonta|drepanon|en|kairōi|therismou|apo|prosōpou|machairas|Hellēnikēs|hekastos|eis|ton|laon|autou|apostrepsousin|kai|hekastos|eis|tēn|gēn|autou|pheuxetai",
+      "morphology": [
+        [
+          "ἐξολεθρεύω",
+          "V-AAM-2P"
+        ],
+        [
+          "σπέρμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "Βαβυλών",
+          "N.GEN.SG.F"
+        ],
+        [
+          "κατέχω",
+          "V-PAP-ASM"
+        ],
+        [
+          "δρέπανον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "καιρός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "θερισμός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "μάχαιρα",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Ἑλληνικός",
+          "A-GSF"
+        ],
+        [
+          "ἕκαστος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "λαός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἀποστρέφω",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἕκαστος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "φεύγω",
+          "V.FUT.MID.IND.3SG"
+        ]
+      ],
+      "notes": [
+        "The Greek uses a plural verb after the first “each,” but singular for the second. Its adjective explicitly says Greek."
+      ],
+      "source_ref": [
+        27,
+        16,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "17": {
+    "mt": {
+      "literal": "a sheep|scattered|Israel|lions|drove away|her|the first|devoured|him|king of|Assyria|and|this one|the|last|gnawed the bones of|him|Nebuchadrezzar|king of|Babylon",
+      "direct": "3:Israel|+:is~English copula|2:a scattered|1:sheep|;|4:lions|5:drove|6:her|5:away|.|7:The first|8:devoured|9:him|,|10:the king of|11:Assyria|,|12:and|13:this one|,|14:the|15:last|,|16:gnawed|17:his|16:bones|:|18:Nebuchadrezzar|,|19:king of|20:Babylon|.",
+      "omit": {},
+      "transliteration": "śeh|p̄əzûrāh|yiśrāʾēl|ʾărāyôṯ|hiddîḥû|hā|riʾšôn|ʾăḵol|ô|meleḵ|ʾaššûr|wə|zeh|hā|ʾaḥărôn|ʿiṣṣəm|ô|nəḇûḵaḏreʾṣṣar|meleḵ|bāḇel",
+      "notes": [
+        "Hebrew names Nebuchadrezzar and gives a verb for gnawing the bones; Greek has only a compressed bone phrase and the title king of Babylon."
+      ]
+    },
+    "lxx": {
+      "literal": "a sheep|wandering|Israel|lions|drove out|him|the|first|devoured|him|king of|Assour|and|this one|afterward|the|bones of|his|king of|Babylon",
+      "direct": "3:Israel|+:is~English copula|2:a wandering|1:sheep|;|4:lions|5:drove|6:him|5:out|.|7:The|8:first|9:devoured|10:him|,|11:the king of|12:Assour|,|13:and|14:this one|15:afterward|,|19:the king of|20:Babylon|,|18:his|17:bones|.",
+      "omit": {
+        "16": "English possessive replaces article"
+      },
+      "transliteration": "Probaton|planōmenon|Israēl|leontes|exōsan|auton|ho|prōtos|ephagen|auton|basileus|Assour|kai|houtos|hysteron|ta|osta|autou|basileus|Babylōnos",
+      "morphology": [
+        [
+          "πρόβατον",
+          "N.NOM.SG.N"
+        ],
+        [
+          "πλανάω",
+          "FRAGMENT"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "λέων",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ἐξωθέω",
+          "V-AAI-3P"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "πρῶτος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ἐσθίω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἀσσούρ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.SG.M"
+        ],
+        [
+          "ὕστερον",
+          "ADV"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὀστέον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Βαβυλών",
+          "N.GEN.SG.F"
+        ]
+      ],
+      "notes": [
+        "Greek has no stated verb with “his bones” and does not give the Babylonian king’s name. The terse second clause is preserved."
+      ],
+      "source_ref": [
+        27,
+        17,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "18": {
+    "mt": {
+      "literal": "to|thus|thus|said|Yahweh|of armies|God of|Israel|look|I|am visiting|upon|king of|Babylon|and|upon|land of|his|as|which|I visited|upon|king of|Assyria",
+      "direct": "1,2:Therefore|3:thus|4:says|5:Yahweh|6:of Armies|,|7:the God of|8:Israel|:|“|9:Look|,|10:I|11:am visiting judgment|12:upon|13:the king of|14:Babylon|15:and|16:upon|18:his|17:land|,|19,20:as|21:I visited judgment|22:upon|23:the king of|24:Assyria|.",
+      "omit": {},
+      "transliteration": "lā|ḵēn|kōh|ʾāmar|YHWH|ṣəḇāʾôṯ|ʾĕlōhê|yiśrāʾēl|hin|nî|p̄ōqēḏ|ʾel|meleḵ|bāḇel|wə|ʾel|ʾarṣ|ô|ka|ʾăšer|pāqaḏtî|ʾel|meleḵ|ʾaššûr"
+    },
+    "lxx": {
+      "literal": "because of|this|these things|says|the Lord|look|I|am taking vengeance|upon|the one|of Babylon|and|upon|the|land of|his|just as|I took vengeance|upon|the|king of|Assour",
+      "direct": "1,2:Therefore|3:thus|4:says|5:the Lord|:|“|6:Look|,|7:I|8:am taking vengeance|9:upon|10:the one|11:of Babylon|12:and|13:upon|16:his|15:land|,|17:just as|18:I took vengeance|19:upon|20:the|21:king of|22:Assour|.",
+      "omit": {
+        "14": "English possessive replaces article"
+      },
+      "transliteration": "dia|touto|tade|legei|Kyrios|Idou|egō|ekdikō|epi|ton|Babylōnos|kai|epi|tēn|gēn|autou|kathōs|exedikēsa|epi|ton|basilea|Assour",
+      "morphology": [
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.N"
+        ],
+        [
+          "ὅδε",
+          "DEM.ACC.PL.N"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἰδού",
+          "PRT"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "ἐκδικέω",
+          "V-PAI-1S"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "Βαβυλών",
+          "N.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καθώς",
+          "CONJ"
+        ],
+        [
+          "ἐκδικέω",
+          "V-AAI-1S"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.ACC.SG.M"
+        ],
+        [
+          "Ἀσσούρ",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "The first target is literally “the one of Babylon”; Greek names the Assyrian king as a king in the final clause."
+      ],
+      "source_ref": [
+        27,
+        18,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "19": {
+    "mt": {
+      "literal": "and|I will bring back|[marks the object]|Israel|to|pasture of|his|and|he will graze|the|Carmel|and|the|Bashan|and|on|mountain of|Ephraim|and|the|Gilead|will be satisfied|life of|his",
+      "direct": "1:And|2:I will bring back|4:Israel|5:to|7:his|6:pasture|,|8:and|9:he will graze|+:on~English locative|11:Carmel|12:and|14:Bashan|;|15:and|16:on|17:Mount|18:Ephraim|19:and|21:Gilead|,|24:his|23:soul|22:will be satisfied|.",
+      "omit": {
+        "10": "English proper names take no articles",
+        "13": "English proper names take no articles",
+        "20": "English proper names take no articles",
+        "3": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wə|šōḇaḇtî|ʾeṯ|yiśrāʾēl|ʾel|nāwē|hû|wə|rāʿāh|ha|karmel|wə|ha|bāšān|û|ḇə|har|ʾep̄rayim|wə|ha|gilʿāḏ|tiśbaʿ|nap̄š|ô",
+      "notes": [
+        "The Hebrew includes Bashan in the pasture list; Swete names Carmel, Ephraim and Galaad but not Bashan."
+      ]
+    },
+    "lxx": {
+      "literal": "and|I will restore|the|Israel|to|the|pasture of|his|and|he will graze|in|the|Carmel|and|in|mountain of|Ephraim|and|in|the|Galaad|and|will be filled|the|soul of|his",
+      "direct": "1:And|2:I will restore|4:Israel|5:to|8:his|7:pasture|,|9:and|10:he will graze|11:on|13:Carmel|14:and|15:on|16:Mount|17:Ephraim|18:and|19:in|21:Galaad|,|22:and|26:his|25:soul|23:will be filled|.",
+      "omit": {
+        "3": "English proper names take no article",
+        "12": "English proper names take no article",
+        "20": "English proper names take no article",
+        "6": "English possessives replace articles",
+        "24": "English possessives replace articles"
+      },
+      "transliteration": "kai|apokatastēsō|ton|Israēl|eis|tēn|nomēn|autou|kai|nemēsetai|en|tōi|Karmēlōi|kai|en|orei|Ephraim|kai|en|tōi|Galaad|kai|plēsthēsetai|hē|psychē|autou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀποκαθίστημι",
+          "V.FUT.ACT.IND.1SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "νομή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "νέμω",
+          "V-FMI-3S"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Κάρμηλος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὄρος",
+          "N.DAT.SG.N"
+        ],
+        [
+          "Ἐφράιμ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Γαλαάδ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πίμπλημι",
+          "V.FUT.PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ψυχή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        27,
+        19,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "20": {
+    "mt": {
+      "literal": "in the|days|the|those|and|at the|time|the|that|declaration of|Yahweh|will be sought|[marks the object]|iniquity of|Israel|and|there is not|it|and|[marks the object]|sins of|Judah|and|not|will be found|because|I will pardon|for|whom|I leave remaining",
+      "direct": "1:In|4:those|2:days|5:and|6:at|9:that|7:time|,”|10:declares|11:Yahweh|,|“|14:the iniquity of|15:Israel|12:will be sought|,|16:and|17,18:there will be none|,|19:and|21:the sins of|22:Judah|,|23:and|25:they will|24:not|25:be found|,|26:because|27:I will pardon|29:those whom|30:I leave remaining|.”",
+      "omit": {
+        "3": "English demonstratives replace articles",
+        "8": "English demonstratives replace articles",
+        "28": "English pardon takes a direct object",
+        "13": "Direct-object marker not separately expressed in English",
+        "20": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "ba|yyāmîm|hā|hēm|û|ḇā|ʿēṯ|ha|hîʾ|nəʾum|YHWH|yəḇuqqaš|ʾeṯ|ʿăwōn|yiśrāʾēl|wə|ʾêne|nnû|wə|ʾeṯ|ḥaṭṭōʾṯ|yəhûḏāh|wə|lōʾ|ṯimmāṣeʾnāh|kî|ʾeslaḥ|la|ʾăšer|ʾašʾîr",
+      "notes": [
+        "Greek gives “those remaining on the earth” and uses a word for being gracious; Hebrew says he will pardon those he leaves."
+      ]
+    },
+    "lxx": {
+      "literal": "in|the|days|those|and|in|the|time|that|they will seek|the|wrongdoing of|Israel|and|not|will exist|and|the|sins of|Juda|and|not|not|will be found|because|gracious|I will be|to the ones|remaining|upon|the|earth|says|the Lord",
+      "direct": "1:In|4:those|3:days|5:and|6:at|9:that|8:time|,|10:they will seek|11:the|12:wrongdoing of|13:Israel|,|14:and|16:it will|15:not|16:exist|,|17:and|18:the|19:sins of|20:Juda|,|21:and|24:they will|22,23:certainly not|24:be found|,|25:because|27:I will be|26:gracious|28:to those|29:remaining|30:upon|31:the|32:earth|,”|33:says|34:the Lord|.",
+      "omit": {
+        "2": "English demonstratives replace articles",
+        "7": "English demonstratives replace articles"
+      },
+      "transliteration": "en|tais|hēmerais|ekeinais|kai|en|tōi|kairōi|ekeinōi|zētēsousin|tēn|adikian|Israēl|kai|ouch|hyparxei|kai|tas|hamartias|Iouda|kai|ou|mē|heurethōsin|hoti|hileōs|esomai|tois|hypolelimmenois|epi|tēs|gēs|legei|Kyrios",
+      "morphology": [
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.DAT.PL.F"
+        ],
+        [
+          "ἐκεῖνος",
+          "DEM.DAT.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "καιρός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἐκεῖνος",
+          "DEM.DAT.SG.M"
+        ],
+        [
+          "ζητέω",
+          "V-FAI-3P"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἀδικία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ὑπάρχω",
+          "V-FAI-3S"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "ἁμαρτία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Ἰούδα",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "εὑρίσκω",
+          "V.AOR.PASS.SBJV.3PL"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἵλεως",
+          "FRAGMENT"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.1SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "ὑπολείπω",
+          "V-RPP-DPM"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ]
+      ],
+      "source_ref": [
+        27,
+        20,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "21": {
+    "mt": {
+      "literal": "against|the|land of|Merathaim|go up|against|her|and|against|inhabitants of|Pekod|slay|and|devote to destruction|after|them|declaration of|Yahweh|and|do|according to|all|which|I commanded|you",
+      "direct": "5:Go up|1:against|2:the|3:land of|4:Merathaim|,|6:against|7:her|8:and|9:against|10:the inhabitants of|11:Pekod|;|12:slay|13:and|14:devote to destruction|15:after|16:them|,”|17:declares|18:Yahweh|,|“|19:and|20:do|21:according to|22:all|23:that|24:I commanded|25:you|.”",
+      "omit": {},
+      "transliteration": "ʿal|hā|ʾāreṣ|mərāṯayim|ʿălē|ʿālê|hā|wə|ʾel|yôšəḇê|pəqôḏ|ḥărōḇ|wə|haḥărēm|ʾaḥărê|hem|nəʾum|YHWH|wa|ʿăśēh|kə|ḵol|ʾăšer|ṣiwwîṯî|ḵā",
+      "notes": [
+        "Hebrew preserves the place names Merathaim and Pekod. In Greek the first becomes “bitterly” and the place named Pekod does not appear."
+      ]
+    },
+    "lxx": {
+      "literal": "bitterly|go up|against|her|and|against|the ones|residing|upon|her|take vengeance|sword|and|destroy|says|the Lord|and|do|according to|all|that|I command|you",
+      "direct": "“|2:Go up|1:bitterly|3:against|4:her|5:and|6:against|7:those|8:residing|9:upon|10:her|.|11:Take vengeance|,|12:sword|,|13:and|14:destroy|,”|15:says|16:the Lord|,|“|17:and|18:do|19:according to|20:all|21:that|22:I command|23:you|.”",
+      "omit": {},
+      "transliteration": "Pikrōs|epibēthi|epʼ|autēn|kai|epi|tous|katoikountas|epʼ|autēn|ekdikēson|machaira|kai|aphanison|legei|Kyrios|kai|poiei|kata|panta|hosa|entellomai|soi",
+      "morphology": [
+        [
+          "πικρῶς",
+          "ADV"
+        ],
+        [
+          "ἐπιβαίνω",
+          "V-AAM-2S"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "κατοικέω",
+          "V.PRES.ACT.PTCP.ACC.PL.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "ἐκδικέω",
+          "V-AAM-2S"
+        ],
+        [
+          "μάχαιρα",
+          "N-VSF"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀφανίζω",
+          "V-AAM-2S"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ποιέω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ὅσος",
+          "PRON.ACC.PL.N"
+        ],
+        [
+          "ἐντέλλομαι",
+          "V.PRES.MID.IND.1SG"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ]
+      ],
+      "notes": [
+        "Greek gives “bitterly” and can address the sword as a vocative; the Hebrew names Merathaim and Pekod."
+      ],
+      "source_ref": [
+        27,
+        21,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "22": {
+    "mt": {
+      "literal": "sound of|war|in the|land|and|breaking|great",
+      "direct": "1:A sound of|2:war|3:in the|4:land|5:and|7:great|6:destruction|!",
+      "omit": {},
+      "transliteration": "qōl|milḥāmā|bā|ʾāreṣ|wə|šeḇer|gāḏôl"
+    },
+    "lxx": {
+      "literal": "sound of|war|and|breaking|great|in|land of|Chaldeans",
+      "direct": "1:A sound of|2:war|3:and|5:great|4:destruction|6:in|7:the land of|8:Chaldeans|!",
+      "omit": {},
+      "transliteration": "phōnē|polemou|kai|syntribē|megalē|en|gē|Chaldaiōn",
+      "morphology": [
+        [
+          "φωνή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "πόλεμος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "συντριβή",
+          "N-NSF"
+        ],
+        [
+          "μέγας",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "γῆ",
+          "N.DAT.SG.F"
+        ],
+        [
+          "Χαλδαῖος",
+          "N.GEN.PL.M"
+        ]
+      ],
+      "source_ref": [
+        27,
+        22,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "23": {
+    "mt": {
+      "literal": "how|was cut down|and|was broken|hammer of|all|the|earth|how|became|as|a desolation|Babylon|among the|nations",
+      "direct": "1:How|5:the hammer of|6:all|7:the|8:earth|2:was cut down|3:and|4:was broken|!|9:How|13:Babylon|10:became|12:a desolation|14:among the|15:nations|!",
+      "omit": {
+        "11": "English become takes the resulting noun directly"
+      },
+      "transliteration": "ʾêḵ|niḡdaʿ|wa|yiššāḇēr|paṭṭîš|kol|hā|ʾāreṣ|ʾêḵ|hāyəṯāh|lə|šammāh|bāḇel|ba|gôyim"
+    },
+    "lxx": {
+      "literal": "how|was broken off|and|was shattered|the|hammer of|all|the|earth|how|became|as|destruction|Babylon|among|nations",
+      "direct": "1:How|5:the|6:hammer of|7:all|8:the|9:earth|2:was broken off|3:and|4:was shattered|!|10:How|14:Babylon|11:became|13:destruction|15:among|16:nations|!",
+      "omit": {
+        "12": "English become takes the resulting noun directly"
+      },
+      "transliteration": "pōs|eklasthē|kai|synetribē|hē|sphyra|pasēs|tēs|gēs|pōs|egenēthē|eis|aphanismon|Babylōn|en|ethnesin",
+      "morphology": [
+        [
+          "πῶς",
+          "ADV"
+        ],
+        [
+          "ἐκκλάω",
+          "V-API-3S"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "συντρίβω",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "σφῦρα",
+          "N.NOM.SG.F"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "πῶς",
+          "ADV"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἀφανισμός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "Βαβυλὼν",
+          "PROPN"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ἔθνος",
+          "N.DAT.PL.N"
+        ]
+      ],
+      "source_ref": [
+        27,
+        23,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "24": {
+    "mt": {
+      "literal": "I laid a snare|for|you|and|also|you were captured|Babylon|and|you|not|knew|you were found|and|also|you were seized|because|against|Yahweh|you contended",
+      "direct": "1:I laid a snare|2:for|3:you|,|4:and|5:also|6:you were caught|,|7:Babylon|,|8:and|9:you|11:did|10:not|11:know|.|12:You were found|13:and|14:also|15:you were seized|,|16:because|19:you contended|17:against|18:Yahweh|.",
+      "omit": {},
+      "transliteration": "yāqōštî|lā|ḵ|wə|ḡam|nilkaḏt|bāḇel|wə|ʾat|lōʾ|yāḏaʿat|nimṣēʾṯ|wə|ḡam|niṯpaśt|kî|ḇa|yəhwāh|hiṯgārîṯ",
+      "notes": [
+        "Hebrew has a first-person trap; Swete says they will come upon Babylon, with no first-person trap verb."
+      ]
+    },
+    "lxx": {
+      "literal": "they will come upon|you|and|not|you will know|as|Babylon|and|you will be captured|you were found|and|you were taken|because|against the|Lord|you stood",
+      "direct": "1:They will come upon|2:you|3:and|5:you will|4:not|5:know|,|6:as|7:Babylon|9:you will|8:also|9:be captured|.|10:You were found|11:and|12:you were taken|,|13:because|16:you stood|14:against the|15:Lord|.",
+      "omit": {},
+      "transliteration": "epibēsontai|soi|kai|ou|gnōsēi|hōs|Babylōn|kai|halōsēi|heurethēs|kai|elēmphthēs|hoti|tōi|kyriōi|antestēs",
+      "morphology": [
+        [
+          "ἐπιβαίνω",
+          "V-FMI-3P"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "γινώσκω",
+          "V.FUT.MID.IND.2SG"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "Βαβυλὼν",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἁλίσκομαι",
+          "V-FMI-2S"
+        ],
+        [
+          "εὑρίσκω",
+          "V-API-2S"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαμβάνω",
+          "V.AOR.PASS.IND.2SG"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἀνθίστημι",
+          "V-AAI-2S"
+        ]
+      ],
+      "notes": [
+        "The printed ὡς before Babylon remains “as” in the compressed Greek sentence; no equivalent to Hebrew “I trapped you” is supplied."
+      ],
+      "source_ref": [
+        27,
+        24,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "25": {
+    "mt": {
+      "literal": "opened|Yahweh|[marks the object]|storehouse of|his|and|brought out|[marks the object]|implements of|indignation of|his|for|a work|it is|for|Lord|of my|Yahweh|of armies|in|land of|Chaldeans",
+      "direct": "2:Yahweh|1:opened|5:his|4:storehouse|6:and|7:brought out|9:the implements of|11:his|10:indignation|,|12:for|14:it is|13:a work|15:for|16,17:Lord|18:Yahweh|19:of Armies|20:in|21:the land of|22:Chaldeans|.",
+      "omit": {
+        "3": "Direct-object marker not separately expressed in English",
+        "8": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "pāṯaḥ|YHWH|ʾeṯ|ʾôṣār|ô|wa|yyôṣē|ʾeṯ|kəlê|zaʿm|ô|kî|məlāʾḵāh|hîʾ|la|ʾăḏōnā|y|YHWH|ṣəḇāʾôṯ|bə|ʾereṣ|kaśdîm"
+    },
+    "lxx": {
+      "literal": "opened|the Lord|the|storehouse of|his|and|brought out|the|implements of|anger of|his|because|a work|for the|Lord|God|in|land of|Chaldeans",
+      "direct": "2:The Lord|1:opened|5:his|4:storehouse|6:and|7:brought out|8:the|9:implements of|11:his|10:anger|,|12:because|+:there is~English existential|13:a work|14:for the|15:Lord|16:God|17:in|18:the land of|19:Chaldeans|.",
+      "omit": {
+        "3": "English possessive replaces article"
+      },
+      "transliteration": "ēnoixen|Kyrios|ton|thēsauron|autou|kai|exēnenken|ta|skeuē|orgēs|autou|hoti|ergon|tōi|kyriōi|theōi|en|gēi|Chaldaiōn",
+      "morphology": [
+        [
+          "ἀνοίγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "θησαυρός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐκφέρω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "σκεῦος",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὀργή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἔργον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "θεός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "γῆ",
+          "N.DAT.SG.F"
+        ],
+        [
+          "Χαλδαῖος",
+          "N.GEN.PL.M"
+        ]
+      ],
+      "source_ref": [
+        27,
+        25,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "26": {
+    "mt": {
+      "literal": "come|to|her|from|an end|open|storehouses of|her|pile up|her|like|heaps|and|devote to destruction|her|do not|let there be|for|her|a remnant",
+      "direct": "1:Come|2:against|3:her|4:from|5:the far end|;|6:open|8:her|7:storehouses|.|9:Pile|10:her|9:up|11:like|12:heaps|13:and|14:devote|15:her|14:to destruction|.|17:Let there|16:not|17:be|18:for|19:her|20:a remnant|.",
+      "omit": {},
+      "transliteration": "bōʾû|lā|h|mi|qqēṣ|piṯḥû|maʾăḇussê|hā|sōllû|hā|ḵəmô|ʿărēmîm|wə|haḥărîmû|hā|ʾal|təhî|lā|h|šəʾērîṯ",
+      "notes": [
+        "Hebrew calls them from the end and likens piling to heaps; Greek says her times have come and likens searching to a cave."
+      ]
+    },
+    "lxx": {
+      "literal": "because|have come|the|times of|her|open|the|storehouses of|her|search|her|like|a cave|and|destroy utterly|her|do not|let there be|for her|a remnant",
+      "direct": "1:For|5:her|4:times|2:have come|.|6:Open|9:her|8:storehouses|,|10:search|11:her|12:like|13:a cave|14:and|15:destroy|16:her|15:utterly|.|18:Let there be|17:no|20:remnant|19:for her|.",
+      "omit": {
+        "3": "English possessives replace articles",
+        "7": "English possessives replace articles"
+      },
+      "transliteration": "hoti|elēlythasin|hoi|kairoi|autēs|anoixate|tas|apothēkas|autēs|eraunēsate|autēn|hōs|spēlaion|kai|exolethreusate|autēn|mē|genesthō|autēs|katalimma",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἔρχομαι",
+          "V-RAI-3P"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "καιρός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "ἀνοίγω",
+          "V.AOR.ACT.IMP.2PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "ἀποθήκη",
+          "N.ACC.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "ἐρευνάω",
+          "V-AAM-2P"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "σπήλαιον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐξολεθρεύω",
+          "V-AAM-2P"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IMP.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "κατάλιμμα",
+          "N.ACC.SG.N"
+        ]
+      ],
+      "source_ref": [
+        27,
+        26,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "27": {
+    "mt": {
+      "literal": "slay|all|bulls of|her|let them go down|to the|slaughter|woe|upon|them|for|has come|day of|their|time of|visitation of|their",
+      "direct": "1:Slay|2:all|4:her|3:bulls|;|5:let them go down|6:to the|7:slaughter|!|8:Woe|9:to|10:them|,|11:for|14:their|13:day|12:has come|,|15:the time of|17:their|16:visitation|.",
+      "omit": {},
+      "transliteration": "ḥirḇû|kol|pārê|hā|yērəḏû|la|ṭāḇaḥ|hôy|ʿălê|hem|kî|ḇāʾ|yômā|m|ʿēṯ|pəquddāṯā|m",
+      "notes": [
+        "Swete says dry up her fruits, though its next clause still speaks of slaughter."
+      ]
+    },
+    "lxx": {
+      "literal": "dry up|of her|all|the|fruits|and|let them go down|to|slaughter|woe|to them|because|has come|the|day of|their|and|a time of|vengeance of|their",
+      "direct": "1:Dry up|3:all|2:her|5:fruits|,|6:and|7:let them go down|8:to|9:slaughter|!|10:Woe|11:to them|,|12:because|16:their|15:day|13:has come|17:and|18:a time of|20:their|19:vengeance|.",
+      "omit": {
+        "4": "English possessives replace articles",
+        "14": "English possessives replace articles"
+      },
+      "transliteration": "anaxēranate|autēs|pantas|tous|karpous|kai|katabētōsan|eis|sphagēn|ouai|autois|hoti|hēkei|hē|hēmera|autōn|kai|kairos|ekdikēseōs|autōn",
+      "morphology": [
+        [
+          "ἀναξηραίνω",
+          "V-AAM-2P"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "καρπός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καταβαίνω",
+          "V-AAM-3P"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "σφαγή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "οὐαί",
+          "INTJ"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἥκω",
+          "V.PERF.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.NOM.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καιρός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐκδίκησις",
+          "N-GSF"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "source_ref": [
+        27,
+        27,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "28": {
+    "mt": {
+      "literal": "sound of|those fleeing|and|those escaping|from|land of|Babylon|to|declare|in|Zion|[marks the object]|vengeance of|Yahweh|God of|our|vengeance of|temple of|his",
+      "direct": "1:A sound of|2:those fleeing|3:and|4:those escaping|5:from|6:the land of|7:Babylon|,|8:to|9:declare|10:in|11:Zion|13:the vengeance of|14:Yahweh|,|16:our|15:God|,|17:vengeance for|19:his|18:temple|.",
+      "omit": {
+        "12": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "qōl|nāsîm|û|p̄əlēṭîm|mē|ʾereṣ|bāḇel|lə|haggîḏ|bə|ṣiyyôn|ʾeṯ|niqmaṯ|YHWH|ʾĕlōhê|nū|niqmaṯ|hêḵāl|ô",
+      "notes": [
+        "Hebrew explicitly repeats vengeance, with the last phrase “for his temple”; there is no matching temple clause in Greek."
+      ]
+    },
+    "lxx": {
+      "literal": "sound of|those fleeing|and|those being saved|from|land of|Babylon|the|to announce|to|Sion|the|vengeance|from|the Lord|God of|our",
+      "direct": "1:A sound of|2:those fleeing|3:and|4:those being saved|5:from|6:the land of|7:Babylon|,|9:to announce|10:in|11:Sion|12:the|13:vengeance|14:from|15:the Lord|,|17:our|16:God|.",
+      "omit": {
+        "8": "English infinitive takes no article"
+      },
+      "transliteration": "phōnē|pheugontōn|kai|anasōzomenōn|ek|gēs|Babylōnos|tou|anangeilai|eis|Seiōn|tēn|ekdikēsin|para|Kyriou|theou|hēmōn",
+      "morphology": [
+        [
+          "φωνή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "φεύγω",
+          "V-PAP-GPM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀνασῴζω",
+          "V-PPP-GPM"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Βαβυλών",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἀναγγέλλω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "Σείων",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἐκδίκησις",
+          "N.ACC.SG.F"
+        ],
+        [
+          "παρά",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "θεός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.GEN.PL.1"
+        ]
+      ],
+      "source_ref": [
+        27,
+        28,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "29": {
+    "mt": {
+      "literal": "call forth|against|Babylon|many|all|ones bending|a bow|encamp|against|her|around|do not|let there be|an escapee|repay|to|her|according to|work of|her|according to|all|which|she did|do|to|her|for|against|Yahweh|she was arrogant|against|Holy One of|Israel",
+      "direct": "1:Call forth|4:many|2:against|3:Babylon|,|5:all|6:those drawing|7:a bow|.|8:Encamp|9:against|10:her|11:around|.|13:Let there be|12:no|14:escapee|.|15:Repay|17:her|18:according to|20:her|19:work|;|21:according to|22:all|23:that|24:she did|,|25:do|26:to|27:her|,|28:for|31:she was arrogant|29:against|30:Yahweh|,|32:against|33:the Holy One of|34:Israel|.",
+      "omit": {
+        "16": "English uses a direct-object construction"
+      },
+      "transliteration": "hašmîʿû|ʾel|bāḇel|rabbîm|kol|dōrəḵê|qešeṯ|ḥănû|ʿālê|hā|sāḇîḇ|ʾal|yəhî|pəlēṭāh|šalləmû|lā|h|kə|p̄āʿŏlā|h|kə|ḵol|ʾăšer|ʿāśəṯāh|ʿăśū|lā|h|kî|ʾel|YHWH|zāḏāh|ʾel|qədôš|yiśrāʾēl",
+      "notes": [
+        "After אַל־יְהִי־ the pin gives oral-only לָ/הּ֙ (24CRs), “for her,” before “an escapee.” The written running text has no such token. Swete has an explicit possessive “of hers.”"
+      ]
+    },
+    "lxx": {
+      "literal": "command|against|Babylon|many|everyone|drawing|a bow|encamp|against|her|around|do not|let there be|of her|one escaping|repay|her|according to|the|works of|her|according to|all|that|she did|do|to her|because|against|the Lord|she stood|God|holy|of the|Israel",
+      "direct": "1:Give orders|4:to many|2:against|3:Babylon|,|5:everyone|6:drawing|7:a bow|.|8:Encamp|9:against|10:her|11:around|.|13:Let there be|12:no|15:escapee|14:of hers|.|16:Repay|17:her|18:according to|21:her|20:works|;|22:according to|23:all|24:that|25:she did|,|26:do|27:to her|,|28:because|31:she stood|29:against|30:the Lord|,|33:the Holy|32:God|34:of|35:Israel|.",
+      "omit": {
+        "19": "English possessive replaces article"
+      },
+      "transliteration": "parangeilate|epi|Babylōna|pollois|panti|enteinonti|toxon|parembalete|epʼ|autēn|kyklothen|mē|estō|autēs|anasōzomenos|antapodote|autēi|kata|ta|erga|autēs|kata|panta|hosa|epoiēsen|poiēsate|autēi|hoti|pros|Kyrion|antestē|theon|hagion|tou|Israēl",
+      "morphology": [
+        [
+          "παραγγέλλω",
+          "V.AOR.ACT.IMP.2PL"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Βαβυλών",
+          "N.ACC.SG.F"
+        ],
+        [
+          "πολύς",
+          "ADJ.DAT.PL.N"
+        ],
+        [
+          "πᾶς",
+          "ADJ.DAT.SG.M"
+        ],
+        [
+          "ἐντείνω",
+          "V-PAP-DSM"
+        ],
+        [
+          "τόξον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "παρεμβάλλω",
+          "V.AOR.ACT.IMP.2PL"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "κυκλόθεν",
+          "ADV"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IMP.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "ἀνασῴζω",
+          "V.PRES.MID.PTCP.NOM.SG.M"
+        ],
+        [
+          "ἀνταποδίδωμι",
+          "V-AAM-2P"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.F"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἔργον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ὅσος",
+          "PRON.ACC.PL.N"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IMP.2PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.F"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἀνθίστημι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "θεός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἅγιος",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ]
+      ],
+      "source_ref": [
+        27,
+        29,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "30": {
+    "mt": {
+      "literal": "to|thus|will fall|young men of|her|in|squares of|her|and|all|men of|warfare of|her|will be silenced|in the|day|the|that|declaration of|Yahweh",
+      "direct": "1,2:Therefore|5:her|4:young men|3:will fall|6:in|8:her|7:squares|,|9:and|10:all|13:her|11:men of|12:war|14:will be silenced|15:on|18:that|16:day|,”|19:declares|20:Yahweh|.",
+      "omit": {
+        "17": "English demonstrative replaces article"
+      },
+      "transliteration": "lā|ḵēn|yippəlû|ḇaḥûrê|hā|bi|rəḥōḇōṯê|hā|wə|ḵol|ʾanšê|milḥamtā|h|yiddammû|ba|yyôm|ha|hûʾ|nəʾum|YHWH",
+      "notes": [
+        "Greek says the fighters will be thrown down; Hebrew uses silencing."
+      ]
+    },
+    "lxx": {
+      "literal": "because of|this|will fall|the|young men of|her|in|the|squares of|her|and|all|the|men|the|fighters of|her|will be thrown down|said|the Lord",
+      "direct": "1,2:Therefore|6:her|5:young men|3:will fall|7:in|10:her|9:squares|,|11:and|12:all|17:her|14:men|16:of war|18:will be thrown down|,”|19:says|20:the Lord|.",
+      "omit": {
+        "4": "English possessives replace articles",
+        "8": "English possessives replace articles",
+        "13": "English possessives replace articles",
+        "15": "English possessives replace articles"
+      },
+      "transliteration": "dia|touto|pesountai|hoi|neaniskoi|autēs|en|tais|plateiais|autēs|kai|pantes|hoi|andres|hoi|polemistai|autēs|rhiphēsontai|eipen|Kyrios",
+      "morphology": [
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.N"
+        ],
+        [
+          "πίπτω",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "νεανίσκος",
+          "N.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.F"
+        ],
+        [
+          "πλατεῖα",
+          "N.DAT.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἀνήρ",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "πολεμιστής",
+          "N.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "ῥίπτω",
+          "V-FPI-3P"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ]
+      ],
+      "source_ref": [
+        27,
+        30,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "31": {
+    "mt": {
+      "literal": "look|I|am against|you|arrogance|declaration of|Lord|of my|Yahweh|of armies|because|has come|day of|your|time when|I visit|you",
+      "direct": "“|1:Look|,|2:I|3:am against|4:you|,|5:Arrogance|,”|6:declares|7,8:Lord|9:Yahweh|10:of Armies|,|“|11:because|14:your|13:day|12:has come|,|15:the time when|16:I visit judgment on|17:you|.",
+      "omit": {},
+      "transliteration": "hin|nî|ʾēley|ḵā|zāḏôn|nəʾum|ʾăḏōnā|y|YHWH|ṣəḇāʾôṯ|kî|bāʾ|yômə|ḵā|ʿēṯ|pəqaḏtî|ḵā",
+      "notes": [
+        "Hebrew personifies arrogance as a masculine address. Greek explicitly addresses a feminine insolent one."
+      ]
+    },
+    "lxx": {
+      "literal": "look|I|am against|you|the|insolent woman|says|the Lord|because|has come|the|day of|your|and|the|time of|vengeance of|your",
+      "direct": "“|1:Look|,|2:I|3:am against|4:you|,|6:insolent woman|,”|7:says|8:the Lord|,|“|9:for|13:your|12:day|10:has come|14:and|15:the|16:time of|18:your|17:vengeance|.",
+      "omit": {
+        "5": "English vocative takes no article",
+        "11": "English possessive replaces article"
+      },
+      "transliteration": "ibou|egō|epi|se|tēn|hybristrian|legei|Kyrios|hoti|hēkei|hē|hēmera|sou|kai|ho|kairos|ekdikēseōs|sou",
+      "morphology": [
+        [
+          "ἰδού",
+          "PRT"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ὑβρίστρια",
+          "N-ASF"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἥκω",
+          "V.PERF.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.NOM.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "καιρός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐκδίκησις",
+          "N-GSF"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "notes": [
+        "The pin has ἰβοὺ for “look”; the addressee is feminine."
+      ],
+      "source_ref": [
+        27,
+        31,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "32": {
+    "mt": {
+      "literal": "and|will stumble|arrogance|and|will fall|and|there is no one|for|him|raising|and|I will kindle|fire|in|cities of|his|and|it will consume|all|surroundings of|his",
+      "direct": "1:And|3:Arrogance|2:will stumble|4:and|5:will fall|,|6:and|7:there is no one|10:to raise|9:him|+:up~English verbal particle|.|11:And|12:I will kindle|13:fire|14:in|16:his|15:cities|17:and|18:it will consume|19:all|21:his|20:surroundings|.”",
+      "omit": {
+        "8": "English raise takes a direct object"
+      },
+      "transliteration": "wə|ḵāšal|zāḏôn|wə|nāp̄al|wə|ʾên|l|ô|mēqîm|wə|hiṣṣattî|ʾēš|bə|ʿārāy|w|wə|ʾāḵlāh|kol|səḇîḇōṯāy|w",
+      "notes": [
+        "Hebrew gives fire in his cities; Swete’s fire is in her forest."
+      ]
+    },
+    "lxx": {
+      "literal": "and|will grow weak|the|arrogance of|your|and|will fall|and|not|there will be|the one|raising|her|and|I will light|a fire|in|the|forest of|her|and|it will devour|all|the things|around|her",
+      "direct": "1:And|5:your|4:arrogance|2:will grow weak|6:and|7:will fall|,|8:and|10:there will be|9:no|11:one|12:to raise|13:her|+:up~English verbal particle|.|14:And|15:I will light|16:a fire|17:in|20:her|19:forest|21:and|22:it will devour|23:all|24:things|25:around|26:her|.”",
+      "omit": {
+        "3": "English possessives replace articles",
+        "18": "English possessives replace articles"
+      },
+      "transliteration": "kai|asthenēsei|hē|hybris|sou|kai|peseitai|kai|ouk|estai|ho|anistōn|autēn|kai|anapsō|pyr|en|tōi|drymōi|autēs|kai|kataphagetai|panta|ta|kyklōi|autēs",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀσθενέω",
+          "V-FAI-3S"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ὕβρις",
+          "N-NSF"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πίπτω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἀνίστημι",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀνάπτω",
+          "V-FAI-1S"
+        ],
+        [
+          "πῦρ",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "δρυμός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κατεσθίω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "κύκλῳ",
+          "ADV"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ],
+      "source_ref": [
+        27,
+        32,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "33": {
+    "mt": {
+      "literal": "thus|said|Yahweh|of armies|oppressed|sons of|Israel|and|sons of|Judah|together|and|all|captors of|their|held firmly|onto|them|refused|to send away|them",
+      "direct": "1:Thus|2:says|3:Yahweh|4:of Armies|:|“|6:The sons of|7:Israel|8:and|9:the sons of|10:Judah|5:are oppressed|11:together|,|12:and|13:all|15:their|14:captors|16:held firmly|17:onto|18:them|;|19:they refused|20:to send|21:them|20:away|.",
+      "omit": {},
+      "transliteration": "kōh|ʾāmar|YHWH|ṣəḇāʾôṯ|ʿăšûqîm|bənê|yiśrāʾēl|û|ḇənê|yəhûḏāh|yaḥdāw|wə|ḵol|šōḇê|hem|heḥĕzîqû|ḇā|m|mēʾănû|šalləḥā|m",
+      "notes": [
+        "Hebrew says the captors held fast to them; Swete repeats the oppression verb and gives their refusal as its reason."
+      ]
+    },
+    "lxx": {
+      "literal": "these things|says|the Lord|have been oppressed|the|sons of|Israel|and|the|sons of|Juda|together|all|those who|took captive|them|oppressed|them|because|not|they wanted|to send away|them",
+      "direct": "1:Thus|2:says|3:the Lord|:|“|5:The|6:sons of|7:Israel|8:and|9:the|10:sons of|11:Juda|4:have been oppressed|12:together|.|13:All|14:those who|15:took|16:them|15:captive|17:oppressed|18:them|,|19:because|21:they did|20:not|21:want|22:to send|23:them|22:away|.",
+      "omit": {},
+      "transliteration": "Tade|legei|Kyrios|Katadedynasteuntai|hoi|hyioi|Israēl|kai|hoi|hyioi|Iouda|ama|pantes|hoi|aichmalōteusantes|autous|katedynasteusan|autous|hoti|ouk|ēthelēsan|exaposteilai|autous",
+      "morphology": [
+        [
+          "ὅδε",
+          "DEM.ACC.PL.N"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καταδυναστεύω",
+          "V-RPI-3P"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἰούδα",
+          "PROPN"
+        ],
+        [
+          "ἅμα",
+          "ADV"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "αἰχμαλωτεύω",
+          "V-AAP-NPM"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "καταδυναστεύω",
+          "V-AAI-3P"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "θέλω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ἐξαποστέλλω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ]
+      ],
+      "notes": [
+        "Greek repeats the oppression and has three different occurrences of the pronoun “them.”"
+      ],
+      "source_ref": [
+        27,
+        33,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "34": {
+    "mt": {
+      "literal": "redeemer of|their|is strong|Yahweh|of armies|name of|his|pleading|he will plead|[marks the object]|case of|their|so that|he may give rest|[marks the object]|the|earth|and|disquiet|to|inhabitants of|Babylon",
+      "direct": "2:Their|1:Redeemer|3:is strong|;|4:Yahweh|5:of Armies|+:is~English copula|7:his|6:name|.|9:He will|8:surely|9:plead|12:their|11:case|,|13:so that|14:he may give rest|+:to~English relates the recipient of rest|16:the|17:earth|18:and|19:disquiet|20:to|21:the inhabitants of|22:Babylon|.",
+      "omit": {
+        "10": "Direct-object marker not separately expressed in English",
+        "15": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "gōʾălā|m|ḥāzāq|YHWH|ṣəḇāʾôṯ|šəm|ô|rîḇ|yārîḇ|ʾeṯ|rîḇā|m|ləmaʿan|hirgîaʿ|ʾeṯ|hā|ʾāreṣ|wə|hirgîz|lə|yōšəḇê|bābel",
+      "notes": [
+        "Hebrew gives rest to the earth and unrest to Babylon; Swete instead says that the Lord might raise or remove the earth and vex Babylon’s inhabitants."
+      ]
+    },
+    "lxx": {
+      "literal": "and|the one|redeeming|them|strong|the Lord|Almighty|name|for him|judgment|he will judge|against|the|adversaries of|his|so that|he might raise|the|earth|and|will provoke|the ones|dwelling in|Babylon",
+      "direct": "1:And|2:the one|3:redeeming|4:them|+:is~English copula|5:strong|;|6:the Lord|7:Almighty|+:is~English copula|9:his|8:name|.|11:He will judge|10:a judgment|12:against|15:his|14:adversaries|,|16:so that|17:he may raise|18:the|19:earth|20:and|21:will vex|22:those|23:dwelling in|24:Babylon|.",
+      "omit": {
+        "13": "English possessive replaces article"
+      },
+      "transliteration": "kai|ho|lytroumenos|autous|ischyros|Kyrios|Pantokratōr|onoma|autōi|krisin|krinei|pros|tous|antidikous|autou|hopōs|exarēi|tēn|gēn|kai|paroxynei|tois|katoikousi|Babylōna",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "λυτρόω",
+          "V.PRES.MID.PTCP.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "ἰσχυρός",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "παντοκράτωρ",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὄνομα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "κρίσις",
+          "N.ACC.SG.F"
+        ],
+        [
+          "κρίνω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "ἀντίδικος",
+          "N-APM"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὅπως",
+          "CONJ"
+        ],
+        [
+          "ἐξαίρω",
+          "V-AAS-3S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "παροξύνω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "κατοικέω",
+          "V-PAP-DPM"
+        ],
+        [
+          "Βαβυλών",
+          "N.ACC.SG.F"
+        ]
+      ],
+      "notes": [
+        "Greek’s verb for the earth means raise or remove, rather than the Hebrew “give rest.”"
+      ],
+      "source_ref": [
+        27,
+        34,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "35": {
+    "mt": {
+      "literal": "a sword|against|Chaldeans|declaration of|Yahweh|and|against|inhabitants of|Babylon|and|against|officials of|her|and|against|wise ones of|her",
+      "direct": "1:A sword|2:against|3:the Chaldeans|,”|4:declares|5:Yahweh|,|“|6:and|7:against|8:the inhabitants of|9:Babylon|10:and|11:against|13:her|12:officials|14:and|15:against|17:her|16:wise ones|.",
+      "omit": {},
+      "transliteration": "ḥereḇ|ʿal|kaśdîm|nəʾum|YHWH|wə|ʾel|yōšəḇê|bābel|wə|ʾel|śārey|hā|wə|ʾel|ḥăḵāme|hā"
+    },
+    "lxx": {
+      "literal": "a sword|against|the|Chaldeans|and|against|the ones|dwelling in|Babylon|and|against|the|nobles of|her|and|against|the|discerning people of|her",
+      "direct": "1:A sword|2:against|3:the|4:Chaldeans|5:and|6:against|7:those|8:dwelling in|9:Babylon|10:and|11:against|14:her|13:nobles|15:and|16:against|19:her|18:discerning people|.",
+      "omit": {
+        "12": "English possessives replace articles",
+        "17": "English possessives replace articles"
+      },
+      "transliteration": "machairan|epi|tous|Chaldaious|kai|epi|tous|katoikountas|Babylōna|kai|epi|tous|megistanas|autēs|kai|epi|tous|synetous|autēs",
+      "morphology": [
+        [
+          "μάχαιρα",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "Χαλδαῖος",
+          "ADJ.ACC.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "κατοικέω",
+          "V.PRES.ACT.PTCP.ACC.PL.M"
+        ],
+        [
+          "Βαβυλών",
+          "N.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "μεγιστάν",
+          "N-APM"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "συνετός",
+          "ADJ.ACC.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ],
+      "source_ref": [
+        27,
+        35,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "36": {
+    "mt": {
+      "literal": "a sword|against|the|boasters|and|they will act foolishly|a sword|against|warriors of|her|and|they will be dismayed",
+      "direct": "1:A sword|2:against|3:the|4:boasters|,|5:and|6:they will act foolishly|;|7:a sword|8:against|10:her|9:warriors|,|11:and|12:they will be dismayed|.",
+      "omit": {},
+      "transliteration": "ḥereḇ|ʾel|ha|baddîm|wə|nōʾālû|ḥereḇ|ʾel|gibbôrê|hā|wā|ḥāttû",
+      "notes": [
+        "Hebrew’s first target is the boasters or false talkers. Swete begins with fighters and next names horses and chariots, which Hebrew names in verse 37."
+      ]
+    },
+    "lxx": {
+      "literal": "a sword|against|the|fighters of|her|and|they will be paralyzed|a sword|against|the|horses of|their|and|against|the|chariots of|their",
+      "direct": "1:A sword|2:against|5:her|4:fighters|,|6:and|7:they will be paralyzed|;|8:a sword|9:against|12:their|11:horses|13:and|14:against|17:their|16:chariots|.",
+      "omit": {
+        "3": "English possessives replace articles",
+        "10": "English possessives replace articles",
+        "15": "English possessives replace articles"
+      },
+      "transliteration": "machairan|epi|tous|machētas|autēs|kai|paralythēsontai|machairan|epi|tous|hippous|autōn|kai|epi|ta|armata|autōn",
+      "morphology": [
+        [
+          "μάχαιρα",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "μαχητής",
+          "N.ACC.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "παραλύω",
+          "V-FPI-3P"
+        ],
+        [
+          "μάχαιρα",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "ἵππος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἅρμα",
+          "N.NOM.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "notes": [
+        "The Greek horses and chariots are in native 27:36, and Hebrew names them at 50:37."
+      ],
+      "source_ref": [
+        27,
+        36,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete 27:36–38 and MT50:36–38 retain the sword and water clauses independently, including reordered fighters and horses/chariots.",
+    "lxx_continuations": [
+      {
+        "literal": "a sword|against|the|fighters of|their|and|against|the|mixed company|the one|in|midst of|her|and|they will be|like|women|a sword|against|the|treasures of|her|and|they will be scattered",
+        "direct": "1:A sword|2:against|5:their|4:fighters|6:and|7:against|8:the|9:mixed company|10:that|+:is~English copula|11:in|12:the midst of|13:her|,|14:and|15:they will be|16:like|17:women|;|18:a sword|19:against|22:her|21:treasures|,|23:and|24:they will be scattered|.",
+        "omit": {
+          "3": "English possessives replace articles",
+          "20": "English possessives replace articles"
+        },
+        "transliteration": "machairan|epi|tous|machētas|autōn|kai|epi|ton|symmikton|ton|en|mesōi|autēs|kai|esontai|hōsei|gynaikes|machairan|epi|tous|thēsaurous|autēs|kai|diaskorpisthēsontai",
+        "morphology": [
+          [
+            "μάχαιρα",
+            "N.ACC.SG.F"
+          ],
+          [
+            "ἐπί",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.PL.M"
+          ],
+          [
+            "μαχητής",
+            "N.ACC.PL.M"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.PL.M"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ἐπί",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.SG.M"
+          ],
+          [
+            "σύμμικτος",
+            "A-ASM"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.SG.M"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "μέσος",
+            "N.DAT.SG.N"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.SG.F"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "εἰμί",
+            "V.FUT.MID.IND.3PL"
+          ],
+          [
+            "ὡσεί",
+            "CONJ"
+          ],
+          [
+            "γυνή",
+            "N.NOM.PL.F"
+          ],
+          [
+            "μάχαιρα",
+            "N.ACC.SG.F"
+          ],
+          [
+            "ἐπί",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.PL.M"
+          ],
+          [
+            "θησαυρός",
+            "N.ACC.PL.M"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.SG.F"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "διασκορπίζω",
+            "V-FPI-3P"
+          ]
+        ],
+        "notes": [
+          "Greek opens this verse with fighters before the mixed company; Hebrew places the fighters before the horses and chariots."
+        ],
+        "source_ref": [
+          27,
+          37,
+          null
+        ]
+      },
+      {
+        "literal": "upon|the|water of|her|and|they will be put to shame|because|a land of|the|carved images|it is|and|in|the|islands|where|they boasted",
+        "direct": "1:Upon|4:her|3:water|,|5:and|6:they will|6:be put|6:to shame|,|7:because|11:it is|8:a land of|10:carved images|,|12:and|13:in|14:the|15:islands|16:where|17:they boasted|.",
+        "omit": {
+          "2": "English possessive replaces article",
+          "9": "English general plural takes no article"
+        },
+        "transliteration": "epi|tōi|hydati|autēs|kai|kataischynthēsontai|hoti|gē|tōn|glyptōn|estin|kai|en|tais|nēsois|hou|katekauchōnto",
+        "morphology": [
+          [
+            "ἐπί",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.DAT.SG.N"
+          ],
+          [
+            "ὕδωρ",
+            "N.DAT.SG.N"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.SG.F"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "καταισχύνω",
+            "V.FUT.PASS.IND.3PL"
+          ],
+          [
+            "ὅτι",
+            "CONJ"
+          ],
+          [
+            "γῆ",
+            "N.DAT.SG.F"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.PL.M"
+          ],
+          [
+            "γλυπτός",
+            "ADJ.GEN.PL.N"
+          ],
+          [
+            "εἰμί",
+            "V.PRES.ACT.IND.3SG"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.DAT.PL.F"
+          ],
+          [
+            "νῆσος",
+            "N-DPF"
+          ],
+          [
+            "οὐ",
+            "PARTICLE"
+          ],
+          [
+            "κατακαυχάομαι",
+            "V-IMI-3P"
+          ]
+        ],
+        "notes": [
+          "Greek begins with no separate noun for sword or drought; keep the sudden opening rather than supply the Hebrew word. It says they will be ashamed."
+        ],
+        "source_ref": [
+          27,
+          38,
+          null
+        ]
+      }
+    ],
+    "mt_through": 38,
+    "mapping_relation": "span"
+  },
+  "37": {
+    "mt": {
+      "literal": "a sword|against|horses of|his|and|against|chariots of|his|and|against|all|the|mixed company|which|in|midst of|her|and|they will become|as|women|a sword|against|treasuries of|her|and|they will be plundered",
+      "direct": "1:A sword|2:against|4:his|3:horses|5:and|6:against|8:his|7:chariots|9:and|10:against|11:all|12:the|13:mixed company|14:that|+:is~English copula|15:in|16:the midst of|17:her|,|18:and|19:they will become|21:women|;|22:a sword|23:against|25:her|24:treasuries|,|26:and|27:they will be plundered|.",
+      "omit": {
+        "20": "English become introduces the resulting noun directly"
+      },
+      "transliteration": "ḥereḇ|ʾel|sûsāy|w|wə|ʾel|riḵb|ô|wə|ʾel|kol|hā|ʿereḇ|ʾăšer|bə|ṯôḵā|h|wə|hāyû|lə|nāšîm|ḥereḇ|ʾel|ʾôṣərōṯê|hā|û|ḇuzzāzû",
+      "notes": [
+        "The sword against horses and chariots is in Greek 27:36. Greek 27:37 starts with fighters before coming to the mixed people and the treasures."
+      ]
+    }
+  },
+  "38": {
+    "mt": {
+      "literal": "drought|against|waters of|her|and|they will dry up|because|a land of|carved images|she|and|at the|terrors|they go mad",
+      "direct": "1:A drought|2:against|4:her|3:waters|,|5:and|6:they will dry up|,|7:because|10:she is|8:a land of|9:carved images|,|11:and|14:they go mad|12:at the|13:terrors|.",
+      "omit": {},
+      "transliteration": "ḥōreḇ|ʾel|mêy|hā|wə|yāḇēšû|kî|ʾereṣ|pəsilîm|hîʾ|û|ḇā|ʾêmîm|yiṯhōlālû",
+      "notes": [
+        "The WLC vowel points distinguish drought here from the repeated preceding sword. The Greek starts “upon her water” and says they will be shamed, not that the waters dry up."
+      ]
+    }
+  },
+  "39": {
+    "mt": {
+      "literal": "to|thus|will dwell|desert creatures|with|howling beasts|and|will dwell|in|her|daughters of|ostrich|and|not|will be inhabited|again|for|perpetuity|and|not|will be settled|unto|generation|and|generation",
+      "direct": "1,2:Therefore|4:desert creatures|3:will dwell|5:with|6:howling beasts|,|7:and|11,12:ostriches|8:will dwell|9:in|10:her|.|13:And|15:she will|14:not|15:be inhabited|16:again|17,18:forever|19:and|21:will|20:not|21:be settled|22:unto|23:generation|24:and|25:generation|.",
+      "omit": {},
+      "transliteration": "lā|ḵēn|yēšəḇû|ṣiyyîm|ʾeṯ|ʾiyyîm|wə|yāšəḇû|ḇā|h|bənôṯ|yaʿănā|wə|lōʾ|ṯēšēḇ|ʿôḏ|lā|neṣaḥ|wə|lōʾ|ṯiškôn|ʿaḏ|ddôr|wā|ḏôr",
+      "notes": [
+        "The Hebrew animal terms are difficult; the chosen reading preserves a desert setting. Greek speaks of apparitions in islands and daughters of sirens."
+      ]
+    },
+    "lxx": {
+      "literal": "because of|this|will inhabit|apparitions|in|the|islands|and|will inhabit|in|her|daughters of|sirens|not|not|will be inhabited|any longer|for|the|age",
+      "direct": "1,2:Therefore|4:apparitions|3:dwell|5:in|6:the|7:islands|8:and|12:daughters of|13:sirens|9:dwell|10:in|11:her|.|16:She will|14,15:certainly not|16:be inhabited|17:any longer|18,19,20:forever|.",
+      "omit": {},
+      "transliteration": "dia|touto|katoikēsousin|indalmata|en|tais|nēsois|kai|katoikēsousin|en|autēi|thygateres|seirēnōn|ou|mē|katoikēthēi|ouketi|eis|ton|aiōna",
+      "morphology": [
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.N"
+        ],
+        [
+          "κατοικέω",
+          "V-FAI-3P"
+        ],
+        [
+          "ἴνδαλμα",
+          "N-NPN"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.F"
+        ],
+        [
+          "νῆσος",
+          "N-DPF"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κατοικέω",
+          "V-FAI-3P"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.F"
+        ],
+        [
+          "θυγάτηρ",
+          "N.NOM.PL.F"
+        ],
+        [
+          "σειρήν",
+          "N.GEN.PL.F"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "κατοικέω",
+          "V-APS-3S"
+        ],
+        [
+          "οὐκέτι",
+          "ADV"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "αἰών",
+          "N.ACC.SG.M"
+        ]
+      ],
+      "notes": [
+        "Greek uses apparitions and daughters of sirens instead of the words for Hebrew desert creatures and ostriches."
+      ],
+      "source_ref": [
+        27,
+        39,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "40": {
+    "mt": {
+      "literal": "like|overthrow by|God|[marks the object]|Sodom|and|[marks the object]|Gomorrah|and|[marks the object]|neighbors of|her|declaration of|Yahweh|not|will dwell|there|a man|and|not|will sojourn|in|her|son of|man",
+      "direct": "1:Like|2:the overthrow by|3:God|+:of~English connects the object of the event noun|5:Sodom|6:and|8:Gomorrah|9:and|12:her|11:neighbors|,”|13:declares|14:Yahweh|,|“|15:no|18:man|16:will dwell|17:there|19:and|20:no|24:son of|25:man|21:will sojourn|22:in|23:her|.",
+      "omit": {
+        "4": "Direct-object marker not separately expressed in English",
+        "7": "Direct-object marker not separately expressed in English",
+        "10": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "kə|mahpēḵaṯ|ʾĕlōhîm|ʾeṯ|səḏōm|wə|ʾeṯ|ʿămōrā|wə|ʾeṯ|šəḵēnê|hā|nəʾum|YHWH|lōʾ|yēšēḇ|šām|ʾîš|wə|lōʾ|yāḡûr|bā|h|ben|ʾāḏām"
+    },
+    "lxx": {
+      "literal": "as|overthrew|the|God|Sodom|and|Gomorrah|and|the ones|bordering|them|said|the Lord|not|not|will inhabit|there|a person|and|not|not|will sojourn|there|son of|a person",
+      "direct": "1:As|4:God|2:overthrew|5:Sodom|6:and|7:Gomorrah|8:and|9:the places|10:bordering|11:them|,”|12:says|13:the Lord|,|“|14,15:no|18:person|16:will inhabit|17:there|19:and|20,21:no|24:son of|25:a person|22:will sojourn|23:there|.",
+      "omit": {
+        "3": "English proper divine title takes no article"
+      },
+      "transliteration": "kathōs|katestrepsen|ho|theos|Sodoma|kai|Gomorra|kai|tas|homorousas|autais|eipen|Kyrios|ou|mē|katoikēsēi|ekei|anthrōpos|kai|ou|mē|paroikēsei|ekei|hyios|anthrōpou",
+      "morphology": [
+        [
+          "καθώς",
+          "CONJ"
+        ],
+        [
+          "καταστρέφω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Σόδομα",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Γόμορρα",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "ὁμορέω",
+          "V-PAP-APF"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.F"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "κατοικέω",
+          "V.AOR.ACT.SBJV.3SG"
+        ],
+        [
+          "ἐκεῖ",
+          "ADV"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "παροικέω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ἐκεῖ",
+          "ADV"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        27,
+        40,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "41": {
+    "mt": {
+      "literal": "look|a people|is coming|from|north|and|a nation|great|and|kings|many|will be roused|from|far ends of|earth",
+      "direct": "1:Look|,|2:a people|3:is coming|4:from|5:the north|,|6:and|8:a great|7:nation|9:and|11:many|10:kings|12:will be roused|13:from|14:the far ends of|15:the earth|.",
+      "omit": {},
+      "transliteration": "hinnēh|ʿam|bāʾ|mi|ṣāp̄ôn|wə|ḡôy|gāḏôl|û|məlāḵîm|rabbîm|yēʿōrû|mi|yarkəṯê|ʾāreṣ"
+    },
+    "lxx": {
+      "literal": "look|a people|is coming|from|north|and|a nation|great|and|kings|many|will be roused|from|furthest part of|the|earth",
+      "direct": "1:Look|,|2:a people|3:is coming|4:from|5:the north|,|6:and|8:a great|7:nation|9:and|11:many|10:kings|12:will be roused|13:from|14:the furthest part of|15:the|16:earth|.",
+      "omit": {},
+      "transliteration": "idou|laos|erchetai|apo|borra|kai|ethnos|mega|kai|basileis|polloi|exegerthēsontai|apʼ|eschatou|tēs|gēs",
+      "morphology": [
+        [
+          "ἰδού",
+          "PRT"
+        ],
+        [
+          "λαός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἔρχομαι",
+          "V.PRES.MID.IND.3SG"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "βορρᾶς",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἔθνος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "μέγας",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "βασιλεύς",
+          "N.NOM.PL.M"
+        ],
+        [
+          "πολύς",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ἐξεγείρω",
+          "V-FPI-3P"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ἔσχατος",
+          "ADJ.GEN.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ]
+      ],
+      "source_ref": [
+        27,
+        41,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "42": {
+    "mt": {
+      "literal": "bow|and|javelin|they grip|cruel|they|and|not|will show mercy|voice of|their|like the|sea|roars|and|on|horses|they ride|arrayed|like|a man|for the|battle|against|you|daughter of|Babylon",
+      "direct": "4:They grip|1:bow|2:and|3:javelin|.|6:They|+:are~English copula|5:cruel|7:and|9:will|8:not|9:show mercy|.|11:Their|10:voice|14:roars|12:like the|13:sea|,|15:and|18:they ride|16:on|17:horses|,|19:arrayed|20:like|21:a man|22:for|23:battle|24:against|25:you|,|26:daughter of|27:Babylon|.",
+      "omit": {},
+      "transliteration": "qešeṯ|wə|ḵîḏôn|yaḥăzîqû|ʾaḵzārî|hēmmā|wə|lōʾ|yəraḥēmû|qôlā|m|ka|yyām|yehĕmeh|wə|ʿal|sûsîm|yirkāḇû|ʿārûḵ|kə|ʾîš|la|mmilḥāmāh|ʿālayi|ḵ|baṯ|bāḇel",
+      "notes": [
+        "Hebrew’s comparison is a man arrayed for war; Swete’s comparison is fire. Greek also has a singular subject in the mercy clause."
+      ]
+    },
+    "lxx": {
+      "literal": "bow|and|a dagger|holding|insolent|he is|and|not|not|will show mercy|voice of|their|like|sea|will resound|upon|horses|they will ride|prepared|like|fire|for|battle|against|you|daughter of|Babylon",
+      "direct": "4:They hold|1:bows|2:and|3:daggers|.|6:He is|5:insolent|7:and|+:he~English resumes the singular subject|8,9,10:will certainly not show mercy|.|12:Their|11:voice|15:will resound|13:like|14:the sea|;|18:they will ride|16:upon|17:horses|,|19:prepared|20:like|21:fire|22:for|23:battle|24:against|25:you|,|26:daughter of|27:Babylon|.",
+      "omit": {},
+      "transliteration": "toxon|kai|encheiridion|echontes|itamos|estin|kai|ou|mē|eleēsēi|phōnē|autōn|hōs|thalassa|ēchēsei|ephʼ|hippois|hippasontai|paraskeuasmenoi|hōsper|pyr|eis|polemon|pros|se|thygater|Babylōnos",
+      "morphology": [
+        [
+          "τόξον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐγχειρίδιον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἔχω",
+          "V.PRES.ACT.PTCP.NOM.PL.M"
+        ],
+        [
+          "ἰταμός",
+          "A-NSM"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἐλεέω",
+          "V-AAS-3S"
+        ],
+        [
+          "φωνή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "θάλασσα",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἠχέω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ἵππος",
+          "N.DAT.PL.M"
+        ],
+        [
+          "ἱππάζομαι",
+          "V-FMI-3P"
+        ],
+        [
+          "παρασκευάζω",
+          "V-RPP-NPM"
+        ],
+        [
+          "ὥσπερ",
+          "CONJ"
+        ],
+        [
+          "πῦρ",
+          "N.ACC.SG.N"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "πόλεμος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "θυγάτηρ",
+          "N.VOC.SG.F"
+        ],
+        [
+          "Βαβυλών",
+          "N.GEN.SG.F"
+        ]
+      ],
+      "notes": [
+        "The Greek transitions from plural participle to singular “he is insolent” and “will not show mercy.” It says “like fire,” not Hebrew’s “like a man.”"
+      ],
+      "source_ref": [
+        27,
+        42,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "43": {
+    "mt": {
+      "literal": "heard|king of|Babylon|[marks the object]|report of|their|and|went slack|hands of|his|distress|gripped|him|anguish|like the|woman in labor",
+      "direct": "2:The king of|3:Babylon|1:heard|6:their|5:report|7:and|10:his|9:hands|8:went slack|.|11:Distress|12:gripped|13:him|,|14:anguish|15:like a|16:woman in labor|.",
+      "omit": {
+        "4": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "šāmaʿ|meleḵ|bāḇel|ʾeṯ|šimʿā|m|wə|rāp̄û|yāḏāy|w|ṣārāh|heḥĕzîqaṯ|hû|ḥîl|ka|yôlēḏâ"
+    },
+    "lxx": {
+      "literal": "heard|king of|Babylon|the|report of|their|and|were paralyzed|the|hands of|his|distress|overcame|him|birth pangs|like|one giving birth",
+      "direct": "2:The king of|3:Babylon|1:heard|6:their|5:report|7:and|11:his|10:hands|8:were paralyzed|.|12:Distress|13:overcame|14:him|,|15:birth pangs|16:like|17:one giving birth|.",
+      "omit": {
+        "4": "English possessives replace articles",
+        "9": "English possessives replace articles"
+      },
+      "transliteration": "ēkousen|basileus|Babylōnos|tēn|akoēn|autōn|kai|parelythēsan|hai|cheires|autou|thlipsis|katekratēsen|autou|ōdines|hōs|tiktousēs",
+      "morphology": [
+        [
+          "ἀκούω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "βασιλεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Βαβυλών",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἀκοή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "παραλύω",
+          "V.AOR.PASS.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "χείρ",
+          "N.NOM.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "θλῖψις",
+          "N.NOM.SG.F"
+        ],
+        [
+          "κατακρατέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὠδίς",
+          "N.NOM.PL.F"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "τίκτω",
+          "V.PRES.ACT.PTCP.GEN.SG.F"
+        ]
+      ],
+      "source_ref": [
+        27,
+        43,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "44": {
+    "mt": {
+      "literal": "look|like|a lion|he will come up|from|thicket of|the|Jordan|to|pasture of|permanence|for|suddenly|I will drive away|them|from|upon|her|and|who|chosen|over|her|will I appoint|for|who|like|me|and|who|will summon|me|and|who|this|shepherd|who|will stand|before|face of|me",
+      "direct": "1:Look|,|2:like|3:a lion|4:he will come up|5:from|6:the thicket of|7:the|8:Jordan|9:to|11:lasting|10:pasture|,|12:for|13:suddenly|14:I will drive|15:them|14:away|16,17:from|18:her|;|19:and|20:whomever|21:I choose|24:I will appoint|22:over|23:her|.|25:For|26:who|+:is~English copula|27:like|28:me|,|29:and|30:who|31:will summon|32:me|?|33:And|34:who|+:is~English copula|35:this|36:shepherd|37:who|38:will stand|39,40:before|41:me|?",
+      "omit": {},
+      "transliteration": "hinnēh|kə|ʾaryēh|yaʿăle|mi|gəʾôn|ha|yyardēn|ʾel|nəwēh|ʾêṯān|kî|ʾargîʿāh|ʾārûṣ|m|mē|ʿālê|hā|û|mî|ḇāḥûr|ʾēley|hā|ʾep̄qōḏ|kî|mî|ḵāmô|nî|û|mî|yôʿîḏe|nnî|û|mî|zeh|rōʿeh|ʾăšer|yaʿămōḏ|lə|p̄ānā|y",
+      "notes": [
+        "The written/oral Hebrew forms have distinct stem and spelling, preserved as attested. Swete names Gaithan and says the speaker will appoint every young man over her."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "look|like|a lion|he will come up|from|the|Jordan|to|Gaithan|because|quickly|I will drive out|them|from|her|and|every|young man|over|her|I will appoint|for|who|like|I|and|who|will stand against|me|and|who|this|shepherd|who|will stand|before|face of|my",
+      "direct": "1:Look|,|2:like|3:a lion|4:he will come up|5:from|6:the|7:Jordan|8:to|9:Gaithan|,|10:because|11:quickly|12:I will drive|13:them|12:out|14:from|15:her|16:and|21:I will appoint|17:every|18:young man|19:over|20:her|.|22:For|23:who|+:is~English copula|24:like|25:me|,|26:and|27:who|28:will stand against|29:me|?|30:And|31:who|+:is~English copula|32:this|33:shepherd|34:who|35:will stand|36,37:before|38:me|?",
+      "omit": {},
+      "transliteration": "idou|hōsper|leōn|anabēsetai|apo|tou|Iordanou|eis|Gaithan|hoti|tacheōs|ekdiōxō|autous|apʼ|autēs|kai|panta|neaniskon|epʼ|autēn|epistēsō|hoti|tis|hōsper|egō|kai|tis|antistēsetai|moi|kai|tis|houtos|poimēn|hos|stēsetai|kata|prosōpon|mou",
+      "morphology": [
+        [
+          "ἰδού",
+          "PRT"
+        ],
+        [
+          "ὥσπερ",
+          "CONJ"
+        ],
+        [
+          "λέων",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἀναβαίνω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "Ἰορδάνου",
+          "PROPN"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "Γαιθάν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ταχέως",
+          "ADV"
+        ],
+        [
+          "ἐκδιώκω",
+          "V-FAI-1S"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "νεανίσκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "ἐφίστημι",
+          "V.FUT.ACT.IND.1SG"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "τις",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "ὥσπερ",
+          "CONJ"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τις",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "ἀνθίστημι",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἐγώ",
+          "PRON.DAT.SG.1"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τις",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.SG.M"
+        ],
+        [
+          "ποιμήν",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.NOM.SG.M"
+        ],
+        [
+          "ἵστημι",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ]
+      ],
+      "notes": [
+        "The Greek place is Gaithan in this passage, distinct from Aitham in the earlier Edom passage."
+      ],
+      "source_ref": [
+        27,
+        44,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "45": {
+    "mt": {
+      "literal": "to|thus|hear|counsel of|Yahweh|which|he planned|against|Babylon|and|plans of|his|which|he devised|against|land of|Chaldeans|if|not|will drag|them|least of|the|flock|if|not|he will make desolate|upon|them|pasture",
+      "direct": "1,2:Therefore|3:hear|4:the counsel of|5:Yahweh|6:which|7:he planned|8:against|9:Babylon|10:and|12:his|11:plans|13:which|14:he devised|15:against|16:the land of|17:Chaldeans|.|18,19:Surely|22:the least of|23:the|24:flock|20:will drag|21:them|;|25,26:surely|27:he will make desolate|30:the pasture|28:because of|29:them|.",
+      "omit": {},
+      "transliteration": "lā|ḵēn|šimʿû|ʿăṣaṯ|YHWH|ʾăšer|yāʿaṣ|ʾel|bāḇel|û|maḥšəḇôṯāy|w|ʾăšer|ḥāšaḇ|ʾel|ʾereṣ|kaśdîm|ʾim|lōʾ|yisḥāḇû|m|ṣəʿîrê|ha|ṣṣōʾn|ʾim|lōʾ|yaššîm|ʿălê|hem|nāweh",
+      "notes": [
+        "The Hebrew oath-style “if not” clauses are affirmative in force; Swete has passive destruction in its two conditional clauses."
+      ]
+    },
+    "lxx": {
+      "literal": "because of|this|hear|the|counsel of|the Lord|which|he has planned|against|Babylon|and|plans of|his|which|he devised|against|those|dwelling|Chaldeans|if|not|will be destroyed|the|lambs of|the|sheep of|their|if|not|will be made desolate|pasture|away from|them",
+      "direct": "1,2:Therefore|3:hear|4:the|5:counsel of|6:the Lord|7:which|8:he has planned|9:against|10:Babylon|11:and|13:his|12:plans|14:which|15:he devised|16:against|17:those|18:dwelling among|19:Chaldeans|.|20:If|23:the|24:lambs of|27:their|26:sheep|22:will|21:not|22:be destroyed|,|28:if|31:pasture|30:will|29:not|30:be made desolate|32:away from|33:them|.",
+      "omit": {
+        "25": "English possessive replaces article"
+      },
+      "transliteration": "dia|touto|akousate|tēn|boulēn|Kyriou|hēn|bebouleutai|epi|Babylōna|kai|logismous|autou|hous|elogisato|epi|tous|katoikountas|Chaldaious|ean|mē|diaphtharēi|ta|arnia|tōn|probatōn|autōn|ean|mē|aphanisthēi|nomē|apʼ|autōn",
+      "morphology": [
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.N"
+        ],
+        [
+          "ἀκούω",
+          "V.AOR.ACT.IMP.2PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "βουλή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.IMPF.ACT.IND.3SG"
+        ],
+        [
+          "βουλεύω",
+          "V-RMI-3S"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Βαβυλών",
+          "N.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λογισμός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.PL.M"
+        ],
+        [
+          "λογίζομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "κατοικέω",
+          "V.PRES.ACT.PTCP.ACC.PL.M"
+        ],
+        [
+          "Χαλδαῖος",
+          "ADJ.ACC.PL.M"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "διαφθείρω",
+          "V-APS-3S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἀρνίον",
+          "N-NPN"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "πρόβατον",
+          "N.GEN.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἀφανίζω",
+          "V-APS-3S"
+        ],
+        [
+          "νομή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "notes": [
+        "Greek prints two if-not clauses with passive destruction, unlike Hebrew’s dragging image."
+      ],
+      "source_ref": [
+        27,
+        45,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  },
+  "46": {
+    "mt": {
+      "literal": "from|sound of|capture of|Babylon|was shaken|the|earth|and|a cry|among the|nations|was heard",
+      "direct": "1:At|2:the sound of|4:Babylon|3:being captured|,|6:the|7:earth|5:was shaken|8:and|9:a cry|12:was heard|10:among the|11:nations|.”",
+      "omit": {},
+      "transliteration": "mi|qqôl|niṯpəśāh|bābel|nirʿăšāh|hā|ʾāreṣ|û|zəʿāqā|ba|gôyim|nišmāʿ"
+    },
+    "lxx": {
+      "literal": "because|from|sound of|capture of|Babylon|will be shaken|the|earth|and|a cry|among|nations|will be heard",
+      "direct": "1:For|2:at|3:the sound of|4:the capture of|5:Babylon|,|7:the|8:earth|6:will be shaken|9:and|10:a cry|13:will be heard|11:among|12:nations|.”",
+      "omit": {},
+      "transliteration": "hoti|apo|phōnēs|halōseōs|Babylōnos|seisthēsetai|hē|gē|kai|kraugē|en|ethnesin|akousthēsetai",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "φωνή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἅλωσις",
+          "N-GSF"
+        ],
+        [
+          "Βαβυλών",
+          "N.GEN.SG.F"
+        ],
+        [
+          "σείω",
+          "V.FUT.PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.DAT.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κραυγή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ἔθνος",
+          "N.DAT.PL.N"
+        ],
+        [
+          "ἀκούω",
+          "V-FPI-3S"
+        ]
+      ],
+      "source_ref": [
+        27,
+        46,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete Jeremiah 27 gives the Babylon oracle; preserve each edition’s independent native divisions."
+  }
+}

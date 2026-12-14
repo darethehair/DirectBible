@@ -1,0 +1,2762 @@
+{
+  "1": {
+    "mt": {
+      "literal": "son of|seven|years|Jehoash|in|reigning of|him",
+      "direct": "4:Jehoash|+:was~Supplied for English syntax|2:seven|3:years|1:old|5:when|7:he|6:began to reign|.",
+      "omit": {},
+      "transliteration": "ben|šeḇaʿ|šānîm|yəhôʾāš|bə|māləḵ|ô"
+    },
+    "lxx": {
+      "literal": "son of|years|Joash|in|the|to reign",
+      "direct": "3:Joash|+:was~Supplied for English syntax|…|2:years|1:old|4:when|+:he~Supplied for English syntax|6:began to reign|.",
+      "omit": {
+        "5": "article of infinitive not separately expressed"
+      },
+      "transliteration": "Hyios|etōn|Iōas|en|tōi|basileuein",
+      "morphology": [
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἔτος",
+          "N.GEN.PL.N"
+        ],
+        [
+          "Ἰωάς",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "βασιλεύω",
+          "V.PRES.ACT.INF"
+        ]
+      ],
+      "notes": [
+        "The native Greek reference is 11:21. It lacks the number that Hebrew 12:1 gives for Joash’s age."
+      ],
+      "source_ref": [
+        11,
+        21,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Hebrew 12:1 and Swete 11:21 are corresponding age notices under independent native numbering; the number seven is not printed in Swete."
+  },
+  "2": {
+    "mt": {
+      "literal": "in|year of|seven|of|Jehu|reigned|Jehoash|and|forty|years|he reigned|in|Jerusalem|and|name of|mother of|his|Zibiah|from|Beer|Sheba",
+      "direct": "1:In|+:the~Supplied for English syntax|3:seventh|2:year|4:of|5:Jehu|,|7:Jehoash|6:became king|8:and|11:he reigned|9:forty|10:years|12:in|13:Jerusalem|.|14:And|+:the~Supplied for English syntax|15:name of|17:his|16:mother|+:was~Supplied for English syntax|18:Zibiah|19:from|20,21:Beersheba|.",
+      "omit": {},
+      "transliteration": "bi|šnaṯ|šeḇaʿ|lə|yēhûʾ|mālaḵ|yəhôʾāš|wə|ʾarbāʿîm|šānā|mālaḵ|bi|yərûšālāyim|wə|šēm|ʾimm|ô|ṣiḇyā|mi|bəʾēr|šāḇaʿ"
+    },
+    "lxx": {
+      "literal": "in|year|seventh|to the|Jehu|reigned|Joash|and|forty|years|he reigned|in|Jerusalem|and|name|of the|mother|of him|Abia|from|land|of Beersabee",
+      "direct": "1:In|+:the~Supplied for English syntax|3:seventh|2:year|4:of|5:Jehu|,|7:Joash|6:became king|8:and|11:he reigned|9:forty|10:years|12:in|13:Jerusalem|.|14:And|+:the~Supplied for English syntax|15:name|+:of~Supplied for English syntax|18:his|17:mother|+:was~Supplied for English syntax|19:Abia|20:from|+:the~Supplied for English syntax|21:land|22:of Beersabee|.",
+      "omit": {
+        "16": "possessive replaces article"
+      },
+      "transliteration": "en|etei|hebdomōi|tōi|Eiou|ebasileusen|Iōas|kai|tesserakonta|etē|ebasileusen|en|Ierousalēn|kai|onoma|tēs|mētros|autou|Abia|ek|gēs|Bērsabee",
+      "morphology": [
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ἔτος",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ἕβδομος",
+          "ADJ.DAT.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Εἰού",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "βασιλεύω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ἰωάς",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τεσσεράκοντα",
+          "NUM"
+        ],
+        [
+          "ἔτος",
+          "N.ACC.PL.N"
+        ],
+        [
+          "βασιλεύω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "Ἰερουσαλήμ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὄνομα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "μήτηρ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Ἀβιά",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Βηρσάβεε",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "notes": [
+        "The Greek names his mother Abia and calls her from the land of Beersabee."
+      ],
+      "source_ref": [
+        12,
+        1,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "and|did|Jehoash|the|right|in|eyes of|Yahweh|all|days of|his|that|taught|him|Jehoiada|the|priest",
+      "direct": "1:And|3:Jehoash|2:did|4:what|+:was~Supplied for English syntax|5:right|6:in|+:the~Supplied for English syntax|7:eyes of|8:Yahweh|9:all|11:his|10:days|12:that|15:Jehoiada|16:the|17:priest|13:taught|14:him|.",
+      "omit": {},
+      "transliteration": "wa|yyaʿaś|yəhôʾāš|ha|yāšār|bə|ʿênê|YHWH|kol|yāmāy|w|ʾăšer|hôrā|hû|yəhôyāḏāʿ|ha|kōhēn"
+    },
+    "lxx": {
+      "literal": "and|did|Joash|the|right|before|the Lord|all|the|days|which|enlightened|him|Jodae|the|priest",
+      "direct": "1:And|3:Joash|2:did|4:what|+:was~Supplied for English syntax|5:right|6:before|7:the Lord|8:all|9:the|10:days|11:when|14:Jodae|15:the|16:priest|12:enlightened|13:him|.",
+      "omit": {},
+      "transliteration": "kai|epoiēsen|Iōas|to|euthes|enōpion|Kyriou|pasas|tas|hēmeras|as|ephōtisen|auton|Iōdae|ho|hiereus",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ἰωάς",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "εὐθύς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "ἐνώπιον",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.PL.F"
+        ],
+        [
+          "φωτίζω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "Ἰωδᾶε",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.SG.M"
+        ]
+      ],
+      "source_ref": [
+        12,
+        2,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "only|the|high places|not|were removed|still|the|people|were sacrificing|and|were burning incense|at the|high places",
+      "direct": "1:Only|2:the|3:high places|4:were not|5:removed|:|7:the|8:people|6:still|9:were sacrificing|10:and|11:were burning incense|12:at the|13:high places|.",
+      "omit": {},
+      "transliteration": "raq|ha|bāmôt|lōʾ|sārû|ʿôḏ|hā|ʿām|məzabbəḥîm|û|məqaṭṭərîm|ba|bāmôt"
+    },
+    "lxx": {
+      "literal": "except|of the|high places|not|were removed|and|there|still|the|people|were sacrificing|and|were burning incense|in|the|high places",
+      "direct": "1:However|,|2:the|3:high places|4:were not|5:removed|;|6:and|7:there|9:the|10:people|8:still|11:were sacrificing|12:and|13:were burning incense|14:at|15:the|16:high places|.",
+      "omit": {},
+      "transliteration": "plēn|tōn|hypsēlōn|ou|metestathēsan|kai|ekei|eti|ho|laos|ethysiasan|kai|ethymiōn|en|tois|hypsēlois",
+      "morphology": [
+        [
+          "πλήν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ὑψηλός",
+          "ADJ.GEN.PL.N"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "μεθίστημι",
+          "V.AOR.PASS.IND.3PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐκεῖ",
+          "ADV"
+        ],
+        [
+          "ἔτι",
+          "ADV"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "λαός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "θυσιάζω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "θυμιάω",
+          "V.IMPF.ACT.IND.3PL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "ὑψηλός",
+          "ADJ.DAT.PL.N"
+        ]
+      ],
+      "source_ref": [
+        12,
+        3,
+        null
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "and|said|Jehoash|to|the|priests|all|silver of|the|holy things|that|is brought|house of|Yahweh|silver of|one who passes|each man|silver of|persons|valuation of|his|all|silver|that|comes up|upon|heart of|a man|to|bring|house of|Yahweh",
+      "direct": "1:And|3:Jehoash|2:said|4:to|5:the|6:priests|:|7:all|+:the~Supplied for English syntax|8:silver of|9:the|10:holy things|11:that|12:is brought|+:to the~Supplied for English syntax|13:house of|14:Yahweh|,|15:silver|16:from one who passes|,|17:each man’s|18:silver|20:for the valuation|21:of his|19:person|,|22:all|+:the~Supplied for English syntax|23:silver|24:that|25:comes up|26:into|+:the~Supplied for English syntax|27:heart of|28:a man|29:to|30:bring|+:to the~Supplied for English syntax|31:house of|32:Yahweh|,",
+      "omit": {},
+      "transliteration": "wa|yyōʾmer|yəhôʾāš|ʾel|ha|kōhănîm|kol|kesep̄|ha|qŏḏāšîm|ʾăšer|yûḇāʾ|ḇêṯ|YHWH|kesep̄|ʿôḇēr|ʾîš|kesep̄|nap̄šôṯ|ʿerk|ô|kol|kesep̄|ʾăšer|yaʿăle|ʿal|lēḇ|ʾîš|lə|hāḇîʾ|bêṯ|YHWH",
+      "notes": [
+        "The Hebrew lists categories of silver; the precise administrative meaning of the silver of “one who passes” is uncertain."
+      ]
+    },
+    "lxx": {
+      "literal": "and|said|Joash|to|the|priests|all|the|silver|of the|holy things|the|coming in|in|the|house|of the Lord|silver|of valuation|a man|silver|having received|of valuation|all|silver|which|ever|takes|upon|heart|of a man|to bring|into|house|of the Lord",
+      "direct": "1:And|3:Joash|2:said|4:to|5:the|6:priests|:|7:all|8:the|9:silver|10:of the|11:holy things|12,13:that comes in|14:to|15:the|16:house|17:of the Lord|,|18:silver|19:of valuation|,|20:a man|22:having received|21:silver|23:of valuation|,|24:all|+:the~Supplied for English syntax|25:silver|26,27:that|31:a man|28:may take|29:to|30:heart|32:to bring|33:into|+:the~Supplied for English syntax|34:house|35:of the Lord|,",
+      "omit": {},
+      "transliteration": "Kai|eipen|Iōas|pros|tous|hiereis|Pan|to|argyrion|tōn|hagiōn|to|eisodiazomenon|en|tōi|oikōi|Kyriou|argyrion|syntimēseōs|anēr|argyrion|labōn|syntimēseōs|pan|argyrion|ho|ean|labē|epi|kardian|andros|enenkein|en|oikōi|Kyriou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ἰωάς",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.PL.M"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἀργύριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἅγιος",
+          "ADJ.GEN.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "εἰσοδιάζω",
+          "V.PRES.PASS.PTCP.NOM.SG.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "οἶκος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἀργύριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "συντίμησις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἀνήρ",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἀργύριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "λαμβάνω",
+          "V.AOR.ACT.PTCP.NSM"
+        ],
+        [
+          "συντίμησις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "ἀργύριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "λαμβάνω",
+          "V.AOR.ACT.SUBJ.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "καρδία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἀνήρ",
+          "N.GEN.SG.M"
+        ],
+        [
+          "φέρω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "οἶκος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "The Greek speaks of valuation silver twice; it does not include the Hebrew’s expression for one who passes."
+      ],
+      "source_ref": [
+        12,
+        4,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "let take|for|themselves|the|priests|each man|from|with|acquaintance of|his|and|they|shall repair|~object marker|damage of|the|house|for|all|that|may be found|there|damage",
+      "direct": "4:the|5:priests|1:shall take|+:it~Supplied for English syntax|2:for|3:themselves|,|6:each man|7,8:from|10:his|9:acquaintance|,|11:and|12:they|13:shall repair|+:the~Supplied for English syntax|15:damage of|16:the|17:house|18:wherever|19,20:any|23:damage|21:may be found|22:there|.",
+      "omit": {
+        "14": "object marker"
+      },
+      "transliteration": "yiqḥû|lā|hem|ha|kōhănîm|ʾîš|mē|ʾēṯ|makkār|ô|wə|hēm|yəḥazzəqû|ʾeṯ|beḏeq|ha|bayiṯ|lə|ḵol|ʾăšer|yimmāṣē|šām|bāḏeq"
+    },
+    "lxx": {
+      "literal": "let them take|for themselves|the|priests|a man|a man|from|the|sale|of him|and|they|will strengthen|the|bedek|of the|house|for|all|where|ever|may be found|there|bedek",
+      "direct": "3:the|4:priests|1:shall take|+:it~Supplied for English syntax|2:for themselves|,|5,6:each man|7:from|10:his|9:sale|,|11:and|12:they|13:will repair|14:the|15:bedek|16:of the|17:house|18,19,20,21:wherever|24:bedek|22:may be found|23:there|.",
+      "omit": {
+        "8": "possessive replaces article"
+      },
+      "transliteration": "labetōsan|heautois|hoi|hiereis|anēr|anēr|apo|tēs|praseōs|autou|kai|autoi|kratēsousin|to|bedek|tou|oikou|eis|panta|hou|ean|heurethēi|ekei|bedek",
+      "morphology": [
+        [
+          "λαμβάνω",
+          "V.AOR.ACT.IMP.3PL"
+        ],
+        [
+          "ἑαυτοῦ",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ἀνήρ",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἀνήρ",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "πρᾶσις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "αὐτός",
+          "PRON.NOM.PL.M"
+        ],
+        [
+          "κρατέω",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "βέδεκ",
+          "N.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "εὑρίσκω",
+          "V.AOR.PASS.SUBJ.3SG"
+        ],
+        [
+          "ἐκεῖ",
+          "ADV"
+        ],
+        [
+          "βέδεκ",
+          "N.INDECL"
+        ]
+      ],
+      "notes": [
+        "Swete transcribes the Hebrew term bedek for damage or disrepair and has “sale” rather than “acquaintance.”"
+      ],
+      "source_ref": [
+        12,
+        5,
+        null
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "and|it happened|in|year of|twenty|and|three|year|of the|king|Jehoash|not|had repaired|the|priests|~object marker|damage of|the|house",
+      "direct": "1:And|2:it happened|:|3:By|+:the~Supplied for English syntax|5,6,7:twenty-third|4,8:year|9:of|10:king|11:Jehoash|,|14:the|15:priests|12:had not|13:repaired|+:the~Supplied for English syntax|17:damage of|18:the|19:house|.",
+      "omit": {
+        "16": "object marker"
+      },
+      "transliteration": "wa|yəhî|bi|šnaṯ|ʿeśrîm|wə|šālōš|šānā|la|mmeleḵ|yəhôʾāš|lōʾ|ḥizzəqû|ha|kōhănîm|ʾeṯ|beḏeq|ha|bāyiṯ"
+    },
+    "lxx": {
+      "literal": "and|it happened|in|the|twentieth|and|third|year|to the|king|Joash|not|had strengthened|the|priests|the|bedek|of the|house",
+      "direct": "1:And|2:it happened|:|3:By|4:the|5,6,7:twenty-third|8:year|9:of|10:king|11:Joash|,|14:the|15:priests|12:had not|13:repaired|16:the|17:bedek|18:of the|19:house|.",
+      "omit": {},
+      "transliteration": "kai|egenēthē|en|tōi|eikostōi|kai|tritōi|etei|tōi|basilei|Iōas|ouk|ekrataiōsan|hoi|hiereis|to|bedek|tou|oikou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "εἰκοστός",
+          "ADJ.DAT.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τρίτος",
+          "ADJ.DAT.SG.M"
+        ],
+        [
+          "ἔτος",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "βασιλεύς",
+          "N.DAT.SG.M"
+        ],
+        [
+          "Ἰωάς",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "κραταιόω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "βέδεκ",
+          "N.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        12,
+        6,
+        null
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "and|called|the|king|Jehoash|for|Jehoiada|the|priest|and|for the|priests|and|he said|to|them|why|are not|you|repairing|~object marker|damage of|the|house|and|now|do not|take|silver|from|with|acquaintances of|your|but|for|damage of|the|house|you shall give|it",
+      "direct": "1:And|3:the|4:king|5:Jehoash|2:called|6:for|7:Jehoiada|8:the|9:priest|10:and|11:for the|12:priests|13:and|14:he said|15:to|16:them|:|17:Why|18:are|19:you|18:not|20:repairing|+:the~Supplied for English syntax|22:damage of|23:the|24:house|?|25:And|26:now|,|27:do not|28:take|29:silver|30,31:from|33:your|32:acquaintances|34:but|39:give|40:it|35:for|+:the~Supplied for English syntax|36:damage of|37:the|38:house|.",
+      "omit": {
+        "21": "object marker"
+      },
+      "transliteration": "wa|yyiqrāʾ|ha|mmeleḵ|yəhôʾāš|li|yəhôyāḏāʿ|ha|kōhēn|wə|la|kōhănîm|wa|yyōʾmer|ʾălē|hem|madduaʿ|ʾênə|ḵem|məḥazzəqîm|ʾeṯ|beḏeq|ha|bāyiṯ|wə|ʿattāh|ʾal|tiqḥû|ḵesep̄|mē|ʾēṯ|makkārê|ḵem|kî|lə|ḇeḏeq|ha|bayiṯ|tittənû|hû"
+    },
+    "lxx": {
+      "literal": "and|called|Joash|the|king|Jodae|the|priest|and|the|priests|and|he said|to|them|why|that|not|you repair|the|bedek|of the|house|and|now|not|take|silver|from|the|sales|of you|but|for|the|of a house|of the|house|you shall give|it",
+      "direct": "1:And|4:the|5:king|3:Joash|2:called|6:Jodae|,|7:the|8:priest|,|9:and|10:the|11:priests|12:and|13:he said|14:to|15:them|:|16,17:Why|18:are you not|19:repairing|20:the|21:bedek|22:of the|23:house|?|24:And|25:now|,|26:do not|27:take|28:silver|29:from|32:your|31:sales|33:but|39:give|40:it|34:for|35:the…|36:of a house|37:of the|38:house|.",
+      "omit": {
+        "30": "possessive replaces article"
+      },
+      "transliteration": "kai|ekalesen|Iōas|ho|basileus|Iōdae|ton|hierea|kai|tous|hiereis|kai|eipen|pros|autous|Ti|hoti|ouk|ekrataioute|to|bedek|tou|oikou|kai|nyn|mē|labēte|argyrion|apo|tōn|praseōn|hymōn|hoti|eis|to|oikou|tou|oikou|dōsete|auto",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ἰωάς",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἰωδᾶε",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "τίς",
+          "FRAGMENT"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "κραταιόω",
+          "V.PRES.ACT.IND.2PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "βέδεκ",
+          "N.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "νῦν",
+          "ADV"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "λαμβάνω",
+          "V.AOR.ACT.SUBJ.2PL"
+        ],
+        [
+          "ἀργύριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "πρᾶσις",
+          "N.GEN.PL.F"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "δίδωμι",
+          "V.FUT.ACT.IND.2PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.N"
+        ]
+      ],
+      "notes": [
+        "Greek repeats “house” where the Hebrew has “damage of the house” in the final instruction."
+      ],
+      "source_ref": [
+        12,
+        7,
+        null
+      ]
+    }
+  },
+  "9": {
+    "mt": {
+      "literal": "and|agreed|the|priests|to|not|take|silver|from|with|the|people|and|to|not|repair|~object marker|damage of|the|house",
+      "direct": "1:And|3:the|4:priests|2:agreed|5,6:not to|7:take|8:silver|9,10:from|11:the|12:people|13:and|14,15:not to|16:repair|+:the~Supplied for English syntax|18:damage of|19:the|20:house|.",
+      "omit": {
+        "17": "object marker"
+      },
+      "transliteration": "wa|yyēʾōṯû|ha|kōhănîm|lə|ḇiltî|qəḥaṯ|kesep̄|mē|ʾēṯ|hā|ʿām|û|lə|ḇiltî|ḥazzēq|ʾeṯ|beḏeq|ha|bāyiṯ"
+    },
+    "lxx": {
+      "literal": "and|agreed|the|priests|of the|not|to take|silver|from|the|people|and|of the|not|to strengthen|the|abomination|of the|house",
+      "direct": "1:And|3:the|4:priests|2:agreed|6:not|7:to take|8:silver|9:from|10:the|11:people|12:and|14:not|15:to strengthen|16:the|17:abomination|18:of the|19:house|.",
+      "omit": {
+        "5": "articles of infinitives not separately expressed",
+        "13": "articles of infinitives not separately expressed"
+      },
+      "transliteration": "kai|synephōnēsan|hoi|hiereis|tou|mē|labein|argyrion|para|tou|laou|kai|tou|mē|enischysai|to|bdelygma|tou|oikou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "συμφωνέω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "λαμβάνω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ἀργύριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "παρά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "λαός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἐνισχύω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "βδέλυγμα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "The Greek prints “abomination” rather than “damage” in this verse."
+      ],
+      "source_ref": [
+        12,
+        8,
+        null
+      ]
+    }
+  },
+  "10": {
+    "mt": {
+      "literal": "and|took|Jehoiada|the|priest|a chest|one|and|he bored|a hole|in|lid of|its|and|he placed|~object marker|it|beside|the|altar|at|right|at|entering of|a man|house of|Yahweh|and|they put|there|to|the|priests|keepers of|the|threshold|~object marker|all|the|silver|the|being brought|house of|Yahweh",
+      "direct": "1:And|3:Jehoiada|,|4:the|5:priest|,|2:took|7:one|6:chest|8:and|9:he bored|10:a hole|11:in|13:its|12:lid|14:and|15:he placed|17:it|18:beside|19:the|20:altar|,|21:on the|22:right|23:when|25:a man|24:entered|+:the~Supplied for English syntax|26:house of|27:Yahweh|.|28:And|32:the|33:priests|,|+:the~Supplied for English syntax|34:keepers of|35:the|36:threshold|,|29:put|30,31:there|38:all|39:the|40:silver|41:that was|42:brought|+:to the~Supplied for English syntax|43:house of|44:Yahweh|.",
+      "omit": {
+        "16": "object marker",
+        "37": "object marker"
+      },
+      "transliteration": "wa|yyiqqaḥ|yəhôyāḏāʿ|ha|kōhēn|ʾărôn|ʾeḥāḏ|wa|yiqqōḇ|ḥōr|bə|dalt|ô|wa|yyittēn|ʾōṯ|ô|ʾēṣel|ha|mmizbēaḥ|b|ymyn|bə|ḇôʾ|ʾîš|bêṯ|YHWH|wə|nāṯənû|šāmmā|h|ha|kōhănîm|šōmərê|ha|sap̄|ʾeṯ|kol|ha|kesep̄|ha|mmûḇā|ḇêṯ|YHWH",
+      "notes": [
+        "The written and oral prepositions differ, “at the right” and “from the right.”"
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "and|took|Jodae|the|priest|a chest|one|and|he bored|a hole|in|the|hole|of it|and|he gave|it|beside|iameibein|in|the|house|of a man|house|of the Lord|and|gave|the|priests|the ones|guarding|the|threshold|all|the|silver|the|found|in|house|of the Lord",
+      "direct": "1:And|3:Jodae|,|4:the|5:priest|,|2:took|7:one|6:chest|8:and|9:he bored|10:a hole|11:in|14:its|13:hole|15:and|16:placed|17:it|18:beside|19:iameibein|20:in|21:the|22:house|23:of a man|,|+:the~Supplied for English syntax|24:house|25:of the Lord|.|26:And|28:the|29:priests|,|30:the ones|31:guarding|32:the|33:threshold|,|27:gave|34:all|35:the|36:silver|37:that was|38:found|39:in|+:the~Supplied for English syntax|40:house|41:of the Lord|.",
+      "omit": {
+        "12": "possessive replaces article"
+      },
+      "transliteration": "kai|elaben|Iōdae|ho|hiereus|kibōton|mian|kai|etrēsen|trōglēn|en|tēi|trōglē|autēs|kai|edōken|autēn|para|iameibein|en|tōi|oikōi|andros|oikōi|Kyriou|kai|edōkan|hoi|hiereis|hoi|phylassontes|ton|stathmon|pan|to|argyrion|to|heurethen|en|oikōi|Kyriou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαμβάνω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ἰωδᾶε",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "κιβωτός",
+          "N.ACC.SG.F"
+        ],
+        [
+          "εἷς",
+          "NUM.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τιτράω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "τρώγλη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "τρώγλη",
+          "N.DAT.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "παρά",
+          "PREP"
+        ],
+        [
+          "ἰαμειβείν",
+          "FRAG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "οἶκος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἀνήρ",
+          "N.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "φυλάσσω",
+          "V.PRES.ACT.PTCP.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "σταθμός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἀργύριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "εὑρίσκω",
+          "V.AOR.PASS.PTCP.ASN"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "οἶκος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "Greek says “hole” twice and has a clipped or obscure placement clause printed as iameibein and “in the house of a man.”"
+      ],
+      "source_ref": [
+        12,
+        9,
+        null
+      ]
+    }
+  },
+  "11": {
+    "mt": {
+      "literal": "and|it happened|when|seeing of|them|that|much|the|silver|in the|chest|and|went up|scribe of|the|king|and|the|priest|the|great|and|they bound up|and|they counted|~object marker|the|silver|the|being found|house of|Yahweh",
+      "direct": "1:And|2:it happened|:|3:When|5:they|4:saw|6:that|+:there was~Supplied for English syntax|7:a great amount of|8:the|9:silver|10:in the|11:chest|,|12:then|+:the~Supplied for English syntax|14:scribe of|15:the|16:king|17:and|18:the|21:high|19:priest|13:went up|22:and|23:they bound up|+:it~Supplied for English syntax|24:and|25:they counted|27:the|28:silver|29:that was|30:being found|+:in the~Supplied for English syntax|31:house of|32:Yahweh|.",
+      "omit": {
+        "20": "repeated article before attributive adjective not separately expressed",
+        "26": "object marker"
+      },
+      "transliteration": "wa|yəhî|ki|rəʾôṯā|m|kî|raḇ|ha|kesep̄|bā|ʾārôn|wa|yyaʿal|sōp̄ēr|ha|mmeleḵ|wə|ha|kōhēn|ha|gāḏôl|wa|yāṣurû|wa|yyimnû|ʾeṯ|ha|kesep̄|ha|nimṣā|ḇêṯ|YHWH"
+    },
+    "lxx": {
+      "literal": "and|it happened|as|he saw|that|much|the|silver|in|the|chest|and|went up|the|scribe|of the|king|and|the|priest|the|great|and|they bound|and|they counted|the|silver|the|found|in|house|of the Lord",
+      "direct": "1:And|2:it happened|:|3:When|4:he saw|5:that|+:there was~Supplied for English syntax|6:a great amount of|7:the|8:silver|9:in|10:the|11:chest|,|12:then|14:the|15:scribe|16:of the|17:king|18:and|19:the|22:high|20:priest|13:went up|23:and|24:they bound|+:it~Supplied for English syntax|25:and|26:they counted|27:the|28:silver|29:that was|30:found|31:in|+:the~Supplied for English syntax|32:house|33:of the Lord|.",
+      "omit": {
+        "21": "repeated article before adjective not separately expressed"
+      },
+      "transliteration": "kai|egeneto|hōs|eiden|hoti|poly|to|argyrion|en|tēi|kibōtōi|kai|anebē|ho|grammateus|tou|basileōs|kai|ho|hiereus|ho|megas|kai|esphinxan|kai|ērithmēsan|to|argyrion|to|heurethen|en|oikōi|Kyriou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "ὁράω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "πολύς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἀργύριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "κιβωτός",
+          "N.DAT.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀναβαίνω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "γραμματεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "μέγας",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "σφίγγω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀριθμέω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἀργύριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "εὑρίσκω",
+          "V.AOR.PASS.PTCP.ASN"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "οἶκος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        12,
+        10,
+        null
+      ]
+    }
+  },
+  "12": {
+    "mt": {
+      "literal": "and|they gave|~object marker|the|silver|the|measured out|upon|hand of|doers of|the|work|the|appointed ones|house of|Yahweh|and|they paid out|it|to|craftsmen of|the|wood|and|to the|builders|the ones|doing work|house of|Yahweh",
+      "direct": "1:And|2:they gave|4:the|7:measured|5:silver|8:into|+:the~Supplied for English syntax|9:hands of|10:doers of|11:the|12:work|,|13:those|14:appointed|+:over the~Supplied for English syntax|15:house of|16:Yahweh|,|17:and|18:they paid|19:it|18:out|20:to|21:craftsmen of|22:the|23:wood|24:and|25:to the|26:builders|27:who|28:were doing work|+:on the~Supplied for English syntax|29:house of|30:Yahweh|.",
+      "omit": {
+        "6": "repeated article before attributive participle not separately expressed",
+        "3": "object marker"
+      },
+      "transliteration": "wə|nāṯənû|ʾeṯ|ha|kesep̄|ha|məṯukkān|ʿal|yad|ʿōśê|ha|mməlāʾḵāh|h|pqdym|bêṯ|YHWH|wa|yyôṣîʾû|hû|lə|ḥārāšê|hā|ʿēṣ|wə|la|bōnîm|hā|ʿōśîm|bêṯ|YHWH",
+      "notes": [
+        "The oral forms give a plural “hands” and a vocalized form of the appointed officers."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "and|he gave|the|silver|the|prepared|upon|hands|of ones doing|the|works|of the|overseers|of house|of the Lord|and|they paid out|to the|craftsmen|of the|wood|and|to the|builders|the ones|working|in|house|of the Lord",
+      "direct": "1:And|2:he gave|3:the|4:silver|5:that was|6:prepared|7:into|+:the~Supplied for English syntax|8:hands|9:of those doing|10:the|11:work|12:of the|13:overseers|14:of the house|15:of the Lord|,|16:and|17:they paid|+:it~Supplied for English syntax|17:out|18:to the|19:craftsmen|20:of the|21:wood|22:and|23:to the|24:builders|25:who|26:were working|27:in|+:the~Supplied for English syntax|28:house|29:of the Lord|.",
+      "omit": {},
+      "transliteration": "kai|edōken|to|argyrion|to|hetoimasthen|epi|cheiras|poiountōn|ta|erga|tōn|episkopōn|oikou|Kyriou|kai|exedosan|tois|tektosin|tōn|xylōn|kai|tois|oikodomois|tois|poiousin|en|oikōi|Kyriou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἀργύριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἑτοιμάζω",
+          "V.AOR.PASS.PTCP.ACC.SG.N"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "χείρ",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ποιέω",
+          "V.PRES.ACT.PTCP.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἔργον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἐπίσκοπος",
+          "N.GEN.PL.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐκδίδωμι",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "τέκτων",
+          "N.DAT.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ξύλον",
+          "N.GEN.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "οἰκοδόμος",
+          "N.DAT.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "ποιέω",
+          "V.PRES.ACT.IND.3PL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "οἶκος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "The Greek gives singular “he gave” followed by plural “they paid out” and does not name the overseers’ role more explicitly."
+      ],
+      "source_ref": [
+        12,
+        11,
+        null
+      ]
+    }
+  },
+  "13": {
+    "mt": {
+      "literal": "and|to the|wall builders|and|to|cutters of|the|stone|and|to|buy|wood|and|stones of|quarry|to|repair|~object marker|damage of|house of|Yahweh|and|for|all|that|would go out|upon|the|house|to|repair",
+      "direct": "1:And|2:to the|3:wall builders|4:and|5:to|6:cutters of|7:the|8:stone|9:and|10:to|11:buy|12:wood|13:and|14:stones of|15:quarry|16:to|17:repair|+:the~Supplied for English syntax|19:damage of|+:the~Supplied for English syntax|20:house of|21:Yahweh|22:and|23:for|24:all|25:that|26:was spent|27:on|28:the|29:house|30:to|31:repair|+:it~Supplied for English syntax|.",
+      "omit": {
+        "18": "object marker"
+      },
+      "transliteration": "wə|la|gōḏərîm|û|lə|ḥōṣəḇê|hā|ʾeḇen|wə|li|qənôṯ|ʿēṣîm|wə|ʾaḇnê|maḥṣēḇ|lə|ḥazzēq|ʾeṯ|beḏeq|bêṯ|YHWH|û|lə|ḵol|ʾăšer|yēṣēʾ|ʿal|ha|bayiṯ|lə|ḥozqâ"
+    },
+    "lxx": {
+      "literal": "and|to the|wall builders|and|to the|quarriers|of the|stones|of the|to buy|wood|and|stones|stones|quarried|of the|to support|the|bedek|of house|of the Lord|for|all|that|was spent|upon|the|house|of the|to strengthen",
+      "direct": "1:And|2:to the|3:wall builders|4:and|5:to the|6:quarriers|7:of the|8:stones|10:to buy|11:wood|12:and|13:stones|,|15:quarried|14:stones|,|17:to repair|18:the|19:bedek|20:of the house|21:of the Lord|22:for|23:all|24:that|25:was spent|26:on|27:the|28:house|30:to repair|+:it~Supplied for English syntax|.",
+      "omit": {
+        "9": "articles of infinitives not separately expressed",
+        "16": "articles of infinitives not separately expressed",
+        "29": "articles of infinitives not separately expressed"
+      },
+      "transliteration": "kai|tois|teichistais|kai|tois|latomois|tōn|lithōn|tou|ktēsasthai|xyla|kai|lithous|lithous|latomētous|tou|kataschein|to|bedek|oikou|Kyriou|eis|panta|hosa|exōdiasthē|epi|ton|oikon|tou|krataiōsai",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "τειχιστής",
+          "N.DAT.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "λατόμος",
+          "N.DAT.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "λίθος",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "κτάομαι",
+          "V.AOR.MID.INF"
+        ],
+        [
+          "ξύλον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λίθος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "λίθος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "λατομητός",
+          "A.ACC.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "κατέχω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "βέδεκ",
+          "N.INDECL"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ὅσος",
+          "PRON.ACC.PL.N"
+        ],
+        [
+          "ἐξωδιάζω",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "κραταιόω",
+          "V.AOR.ACT.INF"
+        ]
+      ],
+      "notes": [
+        "Greek repeats the word for stones and transcribes bedek for disrepair."
+      ],
+      "source_ref": [
+        12,
+        12,
+        null
+      ]
+    }
+  },
+  "14": {
+    "mt": {
+      "literal": "only|not|was made|house of|Yahweh|bowls of|silver|snuffers|basins|trumpets|any|vessel of|gold|and|vessel of|silver|from|the|silver|the|being brought|house of|Yahweh",
+      "direct": "1:However|,|6:bowls of|7:silver|,|8:snuffers|,|9:basins|,|10:trumpets|,|+:or~Supplied for English syntax|11:any|12:vessel of|13:gold|14:or|15,16:of silver|2:were not|3:made|+:for the~Supplied for English syntax|4:house of|5:Yahweh|17:from|18:the|19:silver|20:that was|21:brought|+:to the~Supplied for English syntax|22:house of|23:Yahweh|.",
+      "omit": {},
+      "transliteration": "ʾaḵ|lōʾ|yēʿāśeh|bêṯ|YHWH|sippôṯ|kesep̄|məzammərôṯ|mizrāqôṯ|ḥăṣōṣərôt|kol|kəlî|zāhāḇ|û|ḵəlî|ḵāsep̄|min|ha|kesep̄|ha|mmûḇā|ḇêṯ|YHWH",
+      "notes": [
+        "The first implement could be a bowl or basin, and the second a wick-trimming tool."
+      ]
+    },
+    "lxx": {
+      "literal": "however|not|will be made|for house|of the Lord|doors|silver|nails|bowls|and|trumpets|any|vessel|gold|and|vessel|silver|from|the|silver|of the|brought in|in|house|of the Lord",
+      "direct": "1:However|,|7:silver|6:doors|,|8:nails|,|9:bowls|10:and|11:trumpets|,|12:any|13:vessel|14:of gold|15:or|16:vessel|17:of silver|2:will not|+:be~Supplied for English syntax|3:made|4:for the house|5:of the Lord|18:from|19:the|20:silver|21,22:that was brought|23:into|+:the~Supplied for English syntax|24:house|25:of the Lord|.",
+      "omit": {},
+      "transliteration": "plēn|ou|poiēthēsetai|oikōi|Kyriou|thyrai|argyrai|hēloi|phialai|kai|salpinges|pan|skeuos|chrysoun|kai|skeuos|argyroun|ek|tou|argyriou|tou|eisenechthentos|en|oikōi|Kyriou",
+      "morphology": [
+        [
+          "πλήν",
+          "PREP"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ποιέω",
+          "V.FUT.PASS.IND.3SG"
+        ],
+        [
+          "οἶκος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "θύρα",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἀργυροῦς",
+          "ADJ.NOM.PL.F"
+        ],
+        [
+          "ἧλος",
+          "N.NOM.PL.M"
+        ],
+        [
+          "φιάλη",
+          "N.NOM.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "σάλπιγξ",
+          "N.NOM.PL.F"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "σκεῦος",
+          "N.NOM-ACC.SG.N"
+        ],
+        [
+          "χρυσοῦς",
+          "ADJ.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "σκεῦος",
+          "N.NOM-ACC.SG.N"
+        ],
+        [
+          "ἀργυροῦς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἀργύριον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "εἰσφέρω",
+          "V.AOR.PASS.PTCP.GEN.SG.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "οἶκος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "Greek lists silver doors and nails where Hebrew names different implements."
+      ],
+      "source_ref": [
+        12,
+        13,
+        null
+      ]
+    }
+  },
+  "15": {
+    "mt": {
+      "literal": "but|to|doers of|the|work|they gave|it|and|they repaired|with|it|~object marker|house of|Yahweh",
+      "direct": "1:But|6:they gave|7:it|2:to|+:the~Supplied for English syntax|3:doers of|4:the|5:work|8:and|9:they repaired|+:the~Supplied for English syntax|13:house of|14:Yahweh|10:with|11:it|.",
+      "omit": {
+        "12": "object marker"
+      },
+      "transliteration": "kî|lə|ʿōśê|ha|mməlāʾḵāh|yittənû|hû|wə|ḥizzəqû|ḇ|ô|ʾeṯ|bêṯ|YHWH"
+    },
+    "lxx": {
+      "literal": "because|to the|ones doing|the|works|they will give|it|and|they strengthened|with|it|the|house|of the Lord",
+      "direct": "1:Because|6:they will give|7:it|2:to the|3:ones doing|4:the|5:work|8:and|9:they repaired|12:the|13:house|14:of the Lord|10:with|11:it|.",
+      "omit": {},
+      "transliteration": "oti|tois|poiousin|ta|erga|dōsousin|auto|kai|ekrataiōsan|en|autōi|ton|oikon|Kyriou",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "ποιέω",
+          "V.PRES.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἔργον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "δίδωμι",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κραταιόω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        12,
+        14,
+        null
+      ]
+    }
+  },
+  "16": {
+    "mt": {
+      "literal": "and|not|they reckoned|~object marker|the|men|whom|they gave|~object marker|the|silver|upon|hand of|their|to|give|to|doers of|the|work|because|in|faithfulness|they|were doing",
+      "direct": "1:And|2:they did not|3:call to account|5:the|6:men|7:into whose|13:hands|8:they gave|10:the|11:silver|15:to|16:give|+:it~Supplied for English syntax|17:to|+:the~Supplied for English syntax|18:doers of|19:the|20:work|,|21:because|24:they|25:acted|22:in|23:faithfulness|.",
+      "omit": {
+        "12": "direction expressed by into whose",
+        "14": "possessive already expressed by whose",
+        "4": "object marker",
+        "9": "object marker"
+      },
+      "transliteration": "wə|lōʾ|yəḥaššəḇû|ʾeṯ|hā|ʾănāšîm|ʾăšer|yittənū|ʾeṯ|ha|kesep̄|ʿal|yāḏā|m|lā|ṯēṯ|lə|ʿōśê|ha|mməlāʾḵāh|kî|ḇe|ʾĕmûnā|hēm|ʿōśîm"
+    },
+    "lxx": {
+      "literal": "and|not|they called to account|the|men|to whom|they gave|the|silver|upon|hands|of them|to give|to the|ones doing|the|works|because|in|faithfulness|of them|they act",
+      "direct": "1:And|2:they did not|3:call to account|4:the|5:men|6,10:into whose|11:hands|7:they gave|8:the|9:silver|13:to give|+:it~Supplied for English syntax|14:to the|15:ones doing|16:the|17:work|,|18:because|22:they worked|19:in|21:their|20:faithfulness|.",
+      "omit": {
+        "12": "possessive expressed by relative whose"
+      },
+      "transliteration": "kai|ouk|exelogizonto|tous|andras|hois|edidoun|to|argyrion|epi|cheiras|autōn|dounai|tois|poiousin|ta|erga|oti|en|pistei|autōn|poiousin",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἐκλογίζομαι",
+          "V.IMPF.MID.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "ἀνήρ",
+          "N.ACC.PL.M"
+        ],
+        [
+          "ὅς",
+          "REL.DAT.PL.N"
+        ],
+        [
+          "δίδωμι",
+          "V.IMPF.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἀργύριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "χείρ",
+          "N.ACC.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "ποιέω",
+          "V.PRES.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἔργον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "πίστις",
+          "N.DAT.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ποιέω",
+          "V.PRES.ACT.IND.3PL"
+        ]
+      ],
+      "source_ref": [
+        12,
+        15,
+        null
+      ]
+    }
+  },
+  "17": {
+    "mt": {
+      "literal": "silver of|guilt offering|and|silver of|sin offerings|not|was brought|house of|Yahweh|for the|priests|it was",
+      "direct": "1:Silver for|+:the~Supplied for English syntax|2:guilt offering|3:and|4:silver for|+:the~Supplied for English syntax|5:sin offerings|6:were not|7:brought|+:to the~Supplied for English syntax|8:house of|9:Yahweh|;|12:they belonged|10:to the|11:priests|.",
+      "omit": {},
+      "transliteration": "kesep̄|ʾāšām|wə|ḵesep̄|ḥaṭṭāʾôṯ|lōʾ|yûḇāʾ|bêṯ|YHWH|la|kōhănîm|yihyû"
+    },
+    "lxx": {
+      "literal": "silver|silver|for|sin|and|silver|for|trespass|which|whatever|was brought|in|house|of the Lord|to the|priests|became",
+      "direct": "1:Silver|,|2:silver|3:for|4:sin|5:and|6:silver|7:for|8:trespass|,|9,10:whatever|11:was brought|12:into|+:the~Supplied for English syntax|13:house|14:of the Lord|,|17:belonged|15:to the|16:priests|.",
+      "omit": {},
+      "transliteration": "argyrion|argyrion|peri|hamartias|kai|argyrion|peri|plēmmeleias|ho|ti|eisēnechthē|en|oikōi|Kyriou|tois|hiereusin|egeneto",
+      "morphology": [
+        [
+          "ἀργύριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἀργύριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "ἁμαρτία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀργύριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "πλημμέλεια",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "τίς",
+          "FRAGMENT"
+        ],
+        [
+          "εἰσφέρω",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "οἶκος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "ἱερεύς",
+          "N.DAT.PL.M"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3SG"
+        ]
+      ],
+      "notes": [
+        "Swete repeats “silver,” reverses the order of the offerings, and does not negate the statement about bringing it into the house."
+      ],
+      "source_ref": [
+        12,
+        16,
+        null
+      ]
+    }
+  },
+  "18": {
+    "mt": {
+      "literal": "then|went up|Hazael|king of|Aram|and|he fought|against|Gath|and|he captured|it|and|set|Hazael|face of|his|to|go up|against|Jerusalem",
+      "direct": "1:Then|3:Hazael|,|+:the~Supplied for English syntax|4:king of|5:Aram|,|2:went up|6:and|7:he fought|8:against|9:Gath|10:and|11:he captured|12:it|.|13:And|15:Hazael|14:set|17:his|16:face|18:to|19:go up|20:against|21:Jerusalem|.",
+      "omit": {},
+      "transliteration": "ʾāz|yaʿăle|ḥăzāʾēl|meleḵ|ʾărām|wa|yillāḥem|ʿal|gaṯ|wa|yilkəḏā|h|wa|yyāśem|ḥăzāʾēl|pānāy|w|la|ʿălôṯ|ʿal|yərûšālayim"
+    },
+    "lxx": {
+      "literal": "then|went up|Hazael|king|of Syria|and|he fought|against|Geth|and|he took beforehand|set|Hazael|the|face|of him|to go up|against|Jerusalem",
+      "direct": "1:Then|3:Hazael|,|+:the~Supplied for English syntax|4:king|5:of Syria|,|2:went up|6:and|7:he fought|8:against|9:Geth|10:and|11:he took it first|.|13:Hazael|12:set|16:his|15:face|17:to go up|18:against|19:Jerusalem|.",
+      "omit": {
+        "14": "possessive replaces article"
+      },
+      "transliteration": "Tote|anebē|Hazaēl|basileus|Syrias|kai|epolemēsen|epi|Geth|kai|prokatelabeto|etaxen|Hazaēl|to|prosōpon|autou|anabēnai|epi|Ierousalēm",
+      "morphology": [
+        [
+          "τότε",
+          "ADV"
+        ],
+        [
+          "ἀναβαίνω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ἁζαήλ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "βασιλεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Συρίας",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πολεμέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Γέθ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "προκαταλαμβάνω",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "τάσσω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ἁζαήλ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἀναβαίνω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Ἰερουσαλήμ",
+          "PROPN"
+        ]
+      ],
+      "source_ref": [
+        12,
+        17,
+        null
+      ]
+    }
+  },
+  "19": {
+    "mt": {
+      "literal": "and|took|Jehoash|king of|Judah|~object marker|all|the|holy things|that|had consecrated|Jehoshaphat|and|Jehoram|and|Ahaziah|fathers of|his|kings of|Judah|and|~object marker|holy things of|his|and|~object marker|all|the|gold|the|being found|in|treasuries of|house of|Yahweh|and|house of|the|king|and|he sent|to|Hazael|king of|Aram|and|he went up|from|over|Jerusalem",
+      "direct": "1:And|3:Jehoash|,|+:the~Supplied for English syntax|4:king of|5:Judah|,|2:took|7:all|8:the|9:holy things|10:that|12:Jehoshaphat|13:and|14:Jehoram|15:and|16:Ahaziah|,|18:his|17:fathers|,|+:the~Supplied for English syntax|19:kings of|20:Judah|,|11:had consecrated|21:and|24:his|23:holy things|25:and|27:all|28:the|29:gold|30:that was|31:being found|32:in|+:the~Supplied for English syntax|33:treasuries of|+:the~Supplied for English syntax|34:house of|35:Yahweh|36:and|+:the~Supplied for English syntax|37:house of|38:the|39:king|.|40:And|41:he sent|+:them~Supplied for English syntax|42:to|43:Hazael|,|+:the~Supplied for English syntax|44:king of|45:Aram|,|46:and|47:he withdrew|48,49:from|50:Jerusalem|.",
+      "omit": {
+        "6": "object marker",
+        "22": "object marker",
+        "26": "object marker"
+      },
+      "transliteration": "wa|yyiqqaḥ|yəhôʾāš|meleḵ|yəhûḏāh|ʾēṯ|kol|ha|qŏḏāšîm|ʾăšer|hiqdîšû|yəhôšāp̄āṭ|wi|yəhôrām|wa|ʾăḥazyāhû|ʾăḇōṯāy|w|malḵê|yəhûḏāh|wə|ʾeṯ|qŏḏāšāy|w|wə|ʾēṯ|kol|ha|zzāhāḇ|ha|nimṣā|bə|ʾōṣərôṯ|bêṯ|YHWH|û|ḇêṯ|ha|mmeleḵ|wa|yyišlaḥ|la|ḥăzāʾēl|meleḵ|ʾărām|wa|yyaʿal|mē|ʿal|yərûšālayim"
+    },
+    "lxx": {
+      "literal": "and|took|Joash|king|of Judah|all|the|holy things|whatever|he consecrated|and|Joram|and|Ahaziah|the|fathers|of him|and|kings|and|the|holy things|of him|and|all|the|gold|the|found|in|of house|of the Lord|and|of house|of the|king|and|he sent|to a king|of Syria|and|he went up|from|Jerusalem",
+      "direct": "1:And|3:Joash|,|+:the~Supplied for English syntax|4:king|5:of Judah|,|2:took|6:all|7:the|8:holy things|9:whatever|10:he consecrated|11:and|12:Joram|13:and|14:Ahaziah|,|15:the|17:his|16:fathers|18:and|19:kings|,|20:and|23:his|22:holy things|24:and|25:all|26:the|27:gold|28:that was|29:found|30:in|…|31:of the house|32:of the Lord|33:and|34:of the house|35:of the|36:king|.|37:And|38:he sent|+:them~Supplied for English syntax|39:to the king|40:of Syria|41:and|42:he withdrew|43:from|44:Jerusalem|.",
+      "omit": {
+        "21": "possessive replaces article"
+      },
+      "transliteration": "kai|elaben|Iōas|basileus|Iouda|panta|ta|agia|hosa|hēgiasen|kai|Iōram|kai|Ochozeias|hoi|pateres|autou|kai|basileis|kai|ta|hagia|autou|kai|pan|to|chrysion|to|heurethen|en|oikou|Kyriou|kai|oikou|tou|basileōs|kai|apesteilen|basilei|Syrias|kai|anebē|apo|Ierousalēm",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαμβάνω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ἰωάς",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "βασιλεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἰούδα",
+          "PROPN"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἅγιος",
+          "ADJ.NOM.PL.N"
+        ],
+        [
+          "ὅσος",
+          "PRON.ACC.PL.N"
+        ],
+        [
+          "ἁγιάζω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἰωράμ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ὀχοζείας",
+          "N.PROPER.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "πατήρ",
+          "N.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "βασιλεύς",
+          "N.NOM.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἅγιος",
+          "ADJ.NOM.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "χρυσίον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "εὑρίσκω",
+          "V.AOR.PASS.PTCP.ASN"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀποστέλλω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "βασιλεύς",
+          "N.DAT.SG.M"
+        ],
+        [
+          "Συρίας",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀναβαίνω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "Ἰερουσαλήμ",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "Swete lacks Jehoshaphat and does not name Hazael in the gift dispatch. The construction around the buildings is incomplete; no word “treasuries” is supplied."
+      ],
+      "source_ref": [
+        12,
+        18,
+        null
+      ]
+    }
+  },
+  "20": {
+    "mt": {
+      "literal": "and|rest of|acts of|Joash|and|all|that|he did|whether|not|they|are written|on|book of|acts of|the|days|of|kings of|Judah",
+      "direct": "1:And|+:the~Supplied for English syntax|2:rest of|+:the~Supplied for English syntax|3:acts of|4:Joash|5:and|6:all|7:that|8:he did|,|9,10:are|11:they|9,10:not|12:written|13:in|+:the~Supplied for English syntax|14:book of|15:records of|16:the|17:days|18:of|+:the~Supplied for English syntax|19:kings of|20:Judah|?",
+      "omit": {},
+      "transliteration": "wə|yeṯer|diḇrê|yôʾāš|wə|ḵol|ʾăšer|ʿāśā|hă|lôʾ|hēm|kəṯûḇîm|ʿal|sēp̄er|diḇrê|ha|yyāmîm|lə|malḵê|yəhûḏāh"
+    },
+    "lxx": {
+      "literal": "and|the|rest|of the|acts|of Joash|and|all|that|he did|not|look|these|written|on|a book|of records|of the|days|for the|kings|of Judah",
+      "direct": "1:And|2:the|3:rest|4:of the|5:acts|6:of Joash|7:and|8:all|9:that|10:he did|,|12:look|,|11:are not|13:these|14:written|15:in|16:a book|17:of records|18:of the|19:days|20:for the|21:kings|22:of Judah|?",
+      "omit": {},
+      "transliteration": "kai|ta|loipa|tōn|logōn|Iōas|kai|panta|hosa|epoiēsen|ouk|idou|tauta|gegrammena|epi|bibliōi|logōn|tōn|hēmerōn|tois|basileusin|Iouda",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "λοιπός",
+          "ADJ.NOM.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "λόγος",
+          "N.GEN.PL.M"
+        ],
+        [
+          "Ἰωάς",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ὅσος",
+          "PRON.ACC.PL.N"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἰδού",
+          "FRAGMENT"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.PL.N"
+        ],
+        [
+          "γράφω",
+          "V.PERF.PASS.PTCP.ACC.PL.N"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "βιβλίον",
+          "N.DAT.SG.N"
+        ],
+        [
+          "λόγος",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἡμέρα",
+          "N.GEN.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "βασιλεύς",
+          "N.DAT.PL.M"
+        ],
+        [
+          "Ἰούδα",
+          "PROPN"
+        ]
+      ],
+      "source_ref": [
+        12,
+        19,
+        null
+      ]
+    }
+  },
+  "21": {
+    "mt": {
+      "literal": "and|arose|servants of|his|and|they conspired|a conspiracy|and|they struck|~object marker|Joash|house of|Millo|the one|going down|Silla",
+      "direct": "1:And|4:his|3:servants|2:arose|5:and|6:formed|7:a conspiracy|8:and|9:they struck|11:Joash|+:at the~Supplied for English syntax|12:house of|13:Millo|14:that|15:goes down|+:to~Supplied for English syntax|16:Silla|.",
+      "omit": {
+        "10": "object marker"
+      },
+      "transliteration": "wa|yyāqumū|ʿăḇāḏāy|w|wa|yyiqšərû|qāšer|wa|yyakkû|ʾeṯ|yôʾāš|bêṯ|millōʾ|ha|yyôrēḏ|sillāʾ",
+      "notes": [
+        "The final phrase may name a site or its approach to Silla."
+      ]
+    },
+    "lxx": {
+      "literal": "and|arose|the|servants|of him|and|they bound|every|bond|and|they struck|the|Joash|in|house|of Maalo|the|Gaalla",
+      "direct": "1:And|5:his|4:servants|2:arose|6:and|7:they bound|8:every|9:bond|10:and|11:they struck|13:Joash|14:in|+:the~Supplied for English syntax|15:house|16:of Maalo|,|17:the|18:Gaalla|.",
+      "omit": {
+        "3": "possessive replaces article",
+        "12": "article before personal name not separately expressed"
+      },
+      "transliteration": "kai|anestēsan|hoi|douloi|autou|kai|edēsan|panta|desmon|kai|epataxan|ton|Iōas|en|oikōi|Maalō|ton|Gaalla",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀνίστημι",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "δοῦλος",
+          "N.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δέω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "δεσμός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πατάσσω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "Ἰωάς",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "οἶκος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "Μααλώ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "Γααλλά",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "notes": [
+        "Swete uses “bound every bond” for the plot and gives Maalo and Gaalla instead of Millo and Silla."
+      ],
+      "source_ref": [
+        12,
+        20,
+        null
+      ]
+    }
+  },
+  "22": {
+    "mt": {
+      "literal": "and|Jozabad|son of|Shimeath|and|Jehozabad|son of|Shomer|servants of|his|struck|him|and|he died|and|they buried|~object marker|him|with|fathers of|his|in|city of|David|and|reigned|Amaziah|son of|his|instead of|him",
+      "direct": "1:And|2:Jozabad|,|3:son of|4:Shimeath|,|5:and|6:Jehozabad|,|7:son of|8:Shomer|,|10:his|9:servants|,|11:struck|12:him|13:and|14:he died|.|15:And|16:they buried|18:him|19:with|21:his|20:fathers|22:in|+:the~Supplied for English syntax|23:city of|24:David|.|25:And|27:Amaziah|,|29:his|28:son|,|26:reigned|30:instead of|31:him|.",
+      "omit": {
+        "17": "object marker"
+      },
+      "transliteration": "wə|yôzāḇāḏ|ben|šimʿāṯ|wi|yəhôzāḇāḏ|ben|šōmēr|ʿăḇāḏāy|w|hikkû|hû|wa|yyāmōṯ|wa|yyiqbərū|ʾōṯ|ô|ʿim|ʾăḇōṯāy|w|bə|ʿîr|dāwiḏ|wa|yyimlōḵ|ʾămaṣyā|ḇən|ô|taḥtāy|w"
+    },
+    "lxx": {
+      "literal": "and|son|of Iemouath|and|Iezebouth|the|son|of him|Somer|the|servants|struck|him|and|he died|and|they buried|him|with|the|fathers|of him|in|city|of David|and|reigned|Amesseias|son|of him|instead of|him",
+      "direct": "1:And|+:the~Supplied for English syntax|2:son|3:of Iemouath|4:and|5:Iezebouth|,|8:his|7:son|,|9:Somer|,|10:the|11:servants|,|12:struck|13:him|14:and|15:he died|.|16:And|17:they buried|18:him|19:with|22:his|21:fathers|23:in|+:the~Supplied for English syntax|24:city|25:of David|.|26:And|28:Amesseias|,|30:his|29:son|,|27:reigned|31:instead of|32:him|.",
+      "omit": {
+        "6": "possessive replaces article",
+        "20": "possessive replaces article"
+      },
+      "transliteration": "kai|hyios|Iemouath|kai|Iezebouth|ho|hyios|autou|Sōmēr|hoi|douloi|epataxan|auton|kai|apethanen|kai|ethapsan|auton|meta|tōn|paterōn|autou|en|hpolei|Daueid|kai|ebasileusen|Amesseias|hyios|autou|ant|autou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἰεμουάθ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἰεζεβούθ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Σωμήρ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "δοῦλος",
+          "N.NOM.PL.M"
+        ],
+        [
+          "πατάσσω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀποθνῄσκω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "θάπτω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "μετά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "πατήρ",
+          "N.GEN.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "πόλις",
+          "N.DAT.SG.F"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "βασιλεύω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ἀμεσσείας",
+          "N.NOM.SG.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἀντί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "The Greek identification of the men is uneven and lacks a name before “son of Iemouath”; the Hebrew names are not supplied."
+      ],
+      "source_ref": [
+        12,
+        21,
+        null
+      ]
+    }
+  }
+}

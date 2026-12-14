@@ -1,0 +1,1262 @@
+{
+  "1": {
+    "mt": {
+      "transliteration": "wa|yəḏabbēr|YHWH|ʾel|mōšeh|lē|ʾmōr",
+      "literal": "and|spoke|Yahweh|to|Moses|to|say",
+      "direct": "1:And|3:Yahweh|2:spoke|4:to|5:Moses|,|6,7:saying|:",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "Kai|eipen|Kyrios|pros|Mōysēn|legōn",
+      "literal": "and|said|the Lord|to|Moses|saying",
+      "direct": "1:And|3:the Lord|2:said|4:to|5:Moses|,|6:saying|:",
+      "omit": {},
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "Μωυσῆν",
+          "PROPN"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ]
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "transliteration": "dabbēr|ʾel|bənê|yiśrāʾēl|wə|ʾāmartā|ʾălē|hem|ʾănî|YHWH|ʾĕlōhê|ḵem",
+      "literal": "speak|to|sons of|Israel|and|you shall say|to|them|I|Yahweh|God|your",
+      "direct": "1:Speak|2:to|+:the~English syntax|3:sons of|4:Israel|5:and|6:you shall say|7:to|8:them|:|9:I|+:am~English syntax|10:Yahweh|,|12:your|11:God|.",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "Lalēson|tois|hyiois|Israēl|kai|ereis|pros|autous|Egō|kyrios|ho|theos|hymōn",
+      "literal": "speak|to the|sons|of Israel|and|you shall say|to|them|I|the Lord|the|God|your",
+      "direct": "1:Speak|2:to the|3:sons|4:of Israel|5:and|6:you shall say|7:to|8:them|:|9:I|+:am~English syntax|10:the Lord|,|13:your|12:God|.",
+      "omit": {
+        "11": "Article absorbed by English possessive"
+      },
+      "morphology": [
+        [
+          "λαλέω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ]
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "transliteration": "kə|maʿăśēh|ʾereṣ|miṣrayim|ʾăšer|yəšaḇttem|bā|h|lōʾ|ṯaʿăśû|û|ḵə|maʿăśēh|ʾereṣ|kənaʿan|ʾăšer|ʾănî|mēḇîʾ|ʾeṯ|ḵem|šāmmā|h|lōʾ|ṯaʿăśû|û|ḇə|ḥuqqōṯê|hem|lōʾ|tēlēḵû",
+      "literal": "like|practice of|land of|Egypt|which|you lived|in|it|not|you shall do|and|like|practice of|land of|Canaan|which|I|am bringing|~Direct-object marker|you|there|toward|not|you shall do|and|in|statutes|their|not|you shall walk",
+      "direct": "9,10:You shall not do|1:like|+:the~English syntax|2:practice of|+:the~English syntax|3:land of|4:Egypt|,|5:which|6:you lived|7:in|8:there|,|11:and|23,24:you shall not do|12:like|+:the~English syntax|13:practice of|+:the~English syntax|14:land of|15:Canaan|,|16:which|17:I|18:am bringing|20:you|21,22:to|.|25:And|29,30:you shall not walk|26:in|28:their|27:statutes|.",
+      "omit": {
+        "19": "Direct-object marker"
+      }
+    },
+    "lxx": {
+      "transliteration": "kata|ta|epitēdeumata|gēs|Aigyptou|en|hēi|katoikēsate|ep|autēi|ou|poiēthēsetai|ka|kata|ta|epitēdeumata|gēs|Chanaan|eis|hēn|egō|eisagō|hymas|ekei|ou|poiēsete|kai|tois|nomimois|autōn|ou|poreusesthe",
+      "literal": "according to|the|practices|of land|of Egypt|in|which|you dwelt|on|it|not|shall be done|and|according to|the|practices|of land|of Canaan|into|which|I|bring in|you|there|not|you shall do|and|in the|statutes|their|not|you shall walk",
+      "direct": "11,12:It shall not be done|1:according to|2:the|3:practices|4:of the land|5:of Egypt|,|6,7:where|8:you dwelt|,|13:and|25,26:you shall not act|14:according to|15:the|16:practices|17:of the land|18:of Canaan|,|19,20:which|21:I|22:am bringing|23:you|24:into|.|27:And|31,32:you shall not walk|28:in|30:their|29:statutes|.",
+      "omit": {
+        "9": "Resumptive phrase already represented by where",
+        "10": "Resumptive phrase already represented by where"
+      },
+      "morphology": [
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἐπιτήδευμα",
+          "N.ACC.PL.N"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Αἰγύπτου",
+          "PROPN"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὅς",
+          "REL.DAT.SG.F"
+        ],
+        [
+          "κατοικέω",
+          "V.AOR.ACT.IND.2PL"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.F"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ποιέω",
+          "V.FUT.PASS.IND.3SG"
+        ],
+        [
+          "καί",
+          "FRAGMENT"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἐπιτήδευμα",
+          "N.ACC.PL.N"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Χανάαν",
+          "PROPN"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "εἰσάγω",
+          "V.PRES.ACT.IND.1SG"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.ACC.PL.2"
+        ],
+        [
+          "ἐκεῖ",
+          "ADV"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ποιέω",
+          "V.FUT.ACT.IND.2PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "νόμιμος",
+          "ADJ.DAT.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "πορεύομαι",
+          "V.FUT.MID.IND.2PL"
+        ]
+      ],
+      "notes": [
+        "The first of the commands is passive in Swete, whereas the second is second-person plural."
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "transliteration": "ʾeṯ|mišppāṭa|y|taʿăśū|wə|ʾeṯ|ḥuqqōṯa|y|tišmərû|lā|leḵeṯ|bā|hem|ʾănî|YHWH|ʾĕlōhê|ḵem",
+      "literal": "~Direct-object marker|judgments|my|you shall do|and|~Direct-object marker|statutes|my|you shall keep|to|walk|in|them|I|Yahweh|God|your",
+      "direct": "4:You shall carry out|3:my|2:judgments|5:and|9:you shall keep|8:my|7:statutes|,|10:to|11:walk|12:in|13:them|.|14:I|+:am~English syntax|15:Yahweh|,|17:your|16:God|.",
+      "omit": {
+        "1": "Direct-object marker",
+        "6": "Direct-object marker"
+      }
+    },
+    "lxx": {
+      "transliteration": "ta|krimata|mou|i|ta|prostagmata|mou|phylaxesthe|poreuesthai|en|autois|Kyrios|ho|theos|hymōn",
+      "literal": "the|judgments|my|~Damaged conjunction|the|commands|my|you shall keep|to walk|in|them|the Lord|the|God|your",
+      "direct": "3:My|2:judgments|+:and~Contextual conjunction in the damaged source phrase|7:my|6:commands|8:you shall keep|+:to~English syntax|9:walk|10:in|11:them|.|+:I am~English restores the implied speech formula|12:the Lord|,|15:your|14:God|.",
+      "omit": {
+        "1": "Articles absorbed by English possessives",
+        "4": "Damaged conjunction",
+        "5": "Articles absorbed by English possessives",
+        "13": "Articles absorbed by English possessives"
+      },
+      "morphology": [
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "κρίμα",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "καί",
+          "FRAGMENT"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "πρόσταγμα",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "φυλάσσω",
+          "V.FUT.MID.IND.2PL"
+        ],
+        [
+          "πορεύομαι",
+          "V.PRES.MID.INF"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ]
+      ],
+      "notes": [
+        "Greek has the isolated fragment ὶ between the two nouns and has no explicit I in the closing formula."
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "transliteration": "û|šəmartem|ʾeṯ|ḥuqqōṯa|y|wə|ʾeṯ|mišppāṭa|y|ʾăšer|yaʿăśe|ʾōṯā|m|hā|ʾāḏām|wā|ḥay|bā|hem|ʾănî|YHWH",
+      "literal": "and|you shall keep|~Direct-object marker|statutes|my|and|~Direct-object marker|judgments|my|which|shall do|~Direct-object marker|them|the|person|and|shall live|by|them|I|Yahweh",
+      "direct": "1:And|2:you shall keep|5:my|4:statutes|6:and|9:my|8:judgments|,|10:as for these|14:the|15:person|11:shall do|13:them|16:and|17:shall live|18:by|19:them|.|20:I|+:am~English syntax|21:Yahweh|.",
+      "omit": {
+        "3": "Direct-object marker",
+        "7": "Direct-object marker",
+        "12": "Direct-object marker"
+      }
+    },
+    "lxx": {
+      "transliteration": "kai|phylaxesthe|panta|ta|prostagmata|mou|kai|panta|ta|krimata|mou|kai|poiēsete|auta|ai|poiēsas|anthrōpos|zēsetai|en|autois|egō|kyrios|ho|theos|hymōn",
+      "literal": "and|you shall keep|all|the|commands|my|and|all|the|judgments|my|and|you shall do|them|~Damaged relative|having done|person|will live|in|them|I|the Lord|the|God|your",
+      "direct": "1:And|2:you shall keep|3:all|6:my|5:commands|7:and|8:all|11:my|10:judgments|12:and|13:you shall do|14:them|.|+:The~English article|17:person|+:who~Contextual relative for damaged wording|16:does|+:these things~Understood object of the participle|18:will live|19:in|20:them|.|21:I|+:am~English syntax|22:the Lord|,|25:your|24:God|.",
+      "omit": {
+        "4": "Articles absorbed by English possessives",
+        "9": "Articles absorbed by English possessives",
+        "15": "Damaged relative",
+        "23": "Articles absorbed by English possessives"
+      },
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "φυλάσσω",
+          "V.FUT.MID.IND.2PL"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "πρόσταγμα",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "κρίμα",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ποιέω",
+          "V.FUT.ACT.IND.2PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.N"
+        ],
+        [
+          "ὅς",
+          "FRAGMENT"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ζάω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ]
+      ],
+      "notes": [
+        "The pinned Greek has the irregular αἰ before the participle and explicitly adds you shall do them."
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "transliteration": "ʾîš|ʾîš|ʾel|kol|šəʾēr|bəśār|ô|lōʾ|ṯiqrəḇû|lə|ḡallôṯ|ʿerwāh|ʾănî|YHWH",
+      "literal": "man|man|to|any|near kin of|flesh|his|not|you shall approach|to|uncover|nakedness|I|Yahweh",
+      "direct": "1,2:None of you|8,9:shall approach|3:near|4:any|5:close relative of|7:his|6:flesh|10:to|11:uncover|+:their~English syntax|12:nakedness|.|13:I|+:am~English syntax|14:Yahweh|.",
+      "omit": {},
+      "notes": [
+        "Uncover nakedness is retained as the chapter’s repeated legal idiom."
+      ]
+    },
+    "lxx": {
+      "transliteration": "Anthrōpos|anthrōpos|pros|panta|oikeia|sarkos|autou|ou|proseleusetai|apokalypsai|aschēmosynēn|egō|kyrios",
+      "literal": "person|person|to|any|close relative|of flesh|his|not|shall draw near|to uncover|nakedness|I|the Lord",
+      "direct": "1,2:No person|8,9:shall draw near|3:to|4:any|5:close relative|6:of|7:his own family|10:to uncover|+:their~English syntax|11:nakedness|.|12:I|+:am~English syntax|13:the Lord|.",
+      "omit": {},
+      "morphology": [
+        [
+          "ἄνθρωπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "οἰκεῖος",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "σάρξ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "προσέρχομαι",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἀποκαλύπτω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ἀσχημοσύνη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ]
+      ],
+      "notes": [
+        "The recurring legal idiom uncover nakedness is retained."
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "transliteration": "ʿerwaṯ|ʾāḇî|ḵā|wə|ʿerwaṯ|ʾimmə|ḵā|lōʾ|ṯəḡallēh|ʾimmə|ḵā|hîʾ|lōʾ|ṯəḡalleh|ʿerwāṯā|h",
+      "literal": "nakedness of|father|your|and|nakedness of|mother|your|not|you shall uncover|mother|your|she is|not|you shall uncover|nakedness|her",
+      "direct": "8,9:You shall not uncover|+:the~English syntax|1:nakedness of|3:your|2:father|4:and|+:the~English syntax|5:nakedness of|7:your|6:mother|.|12:She is|11:your|10:mother|;|13,14:you shall not uncover|16:her|15:nakedness|.",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "aschēmosynēn|patros|sou|kai|aschēmosynēn|mētros|sou|ouk|apokalypseis|mētēr|gar|sou|estin|kai|ouk|apokalypseis|tēn|aschēmosynēn|autēs",
+      "literal": "nakedness of|father|your|and|nakedness of|mother|your|not|you shall uncover|mother|for|your|she is|and|not|you shall uncover|the|nakedness|her",
+      "direct": "8,9:You shall not uncover|+:the~English syntax|1:nakedness of|3:your|2:father|4:and|+:the~English syntax|5:nakedness of|7:your|6:mother|.|11:For|13:she is|12:your|10:mother|14:and|15,16:you shall not uncover|19:her|18:nakedness|.",
+      "omit": {
+        "17": "Article absorbed by English possessive"
+      },
+      "morphology": [
+        [
+          "ἀσχημοσύνη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "πατήρ",
+          "N.GEN.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀσχημοσύνη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "μήτηρ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἀποκαλύπτω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "μήτηρ",
+          "N.NOM.SG.F"
+        ],
+        [
+          "γάρ",
+          "CONJ"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἀποκαλύπτω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἀσχημοσύνη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "transliteration": "ʿerwaṯ|ʾēšeṯ|ʾāḇî|ḵā|lōʾ|ṯəḡallēh|ʿerwaṯ|ʾāḇî|ḵā|hîʾ",
+      "literal": "nakedness of|wife of|father|your|not|you shall uncover|nakedness of|father|your|it is",
+      "direct": "5,6:You shall not uncover|+:the~English syntax|1:nakedness of|+:the~English syntax|2:wife of|4:your|3:father|;|10:it is|+:the~English syntax|7:nakedness of|9:your|8:father|.",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "aschēmosynēn|gynaikos|patros|sou|ouk|apokalypseis|aschēmosynē|patros|sou|estin",
+      "literal": "nakedness of|wife of|father|your|not|you shall uncover|nakedness of|father|your|it is",
+      "direct": "5,6:You shall not uncover|+:the~English syntax|1:nakedness of|+:the~English syntax|2:wife of|4:your|3:father|;|10:it is|+:the~English syntax|7:nakedness of|9:your|8:father|.",
+      "omit": {},
+      "morphology": [
+        [
+          "ἀσχημοσύνη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "γυνή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "πατήρ",
+          "N.GEN.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἀποκαλύπτω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "ἀσχημοσύνη",
+          "N.NOM.SG.F"
+        ],
+        [
+          "πατήρ",
+          "N.GEN.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ]
+      ]
+    }
+  },
+  "9": {
+    "mt": {
+      "transliteration": "ʿerwaṯ|ʾăḥôṯ|ḵā|ḇaṯ|ʾāḇî|ḵā|ʾô|ḇaṯ|ʾimme|ḵā|môleḏeṯ|bayiṯ|ʾô|môleḏeṯ|ḥûṣ|lōʾ|ṯəḡalleh|ʿerwāṯā|n",
+      "literal": "nakedness of|sister|your|daughter of|father|your|or|daughter of|mother|your|born|house|or|born|outside|not|you shall uncover|nakedness|their",
+      "direct": "+:As for the~English topical construction|1:nakedness of|3:your|2:sister|,|+:the~English article|4:daughter of|6:your|5:father|7:or|+:the~English article|8:daughter of|10:your|9:mother|,|+:whether~English conditional marker|11:born|+:in the~English locative phrase|12:house|13:or|14:born|15:outside|,|16,17:you shall not uncover|19:their|18:nakedness|.",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "aschēmosynēn|tēs|adelphēs|sou|ek|patros|sou|mētros|sou|endogenous|gegennēmenēs|ē|exō|ouk|apokalypseis|aschēmosynēn|autēs",
+      "literal": "nakedness of|the|sister|your|from|father|your|mother|your|house-born|born|or|outside|not|you shall uncover|nakedness|her",
+      "direct": "+:As for the~English syntax|1:nakedness of|4:your|3:sister|,|5:from|7:your|6:father|+:or from~Relation indicated by the adjacent genitives|9:your|8:mother|,|11:born|10:at home|12:or|13:outside|,|14,15:you shall not uncover|17:her|16:nakedness|.",
+      "omit": {
+        "2": "Article absorbed by English possessive"
+      },
+      "morphology": [
+        [
+          "ἀσχημοσύνη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ἀδελφή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "πατήρ",
+          "N.GEN.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "μήτηρ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἐνδογενής",
+          "ADJ.GEN.SG.F"
+        ],
+        [
+          "γεννάω",
+          "V.PERF.MID-PASS.PTCP.GEN.SG.F"
+        ],
+        [
+          "ἤ",
+          "CONJ"
+        ],
+        [
+          "ἔξω",
+          "ADV"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἀποκαλύπτω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "ἀσχημοσύνη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ],
+      "notes": [
+        "The Greek lacks an overt conjunction before mother."
+      ]
+    }
+  },
+  "10": {
+    "mt": {
+      "transliteration": "ʿerwaṯ|baṯ|bin|ḵā|ʾô|ḇaṯ|bitt|ḵā|lōʾ|ṯəḡalleh|ʿerwāṯā|n|kî|ʿerwaṯ|ḵā|hēnnā",
+      "literal": "nakedness of|daughter of|son|your|or|daughter of|daughter|your|not|you shall uncover|nakedness|their|for|nakedness|your|they are",
+      "direct": "+:As for the~English topical construction|1:nakedness of|+:the~English article|2:daughter of|4:your|3:son|5:or|+:the~English article|6:daughter of|8:your|7:daughter|,|9,10:you shall not uncover|12:their|11:nakedness|;|13:for|16:they are|15:your|14:nakedness|.",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "aschēmosynēn|thygatros|hyiou|sou|ē|thygatros|thygatros|sou|ouch|apokalypseis|tēn|aschēmosynēn|autōn|hoti|sē|aschēmosynē|estin",
+      "literal": "nakedness of|daughter of|son|your|or|daughter of|daughter|your|not|you shall uncover|the|nakedness|their|because|your|nakedness|it is",
+      "direct": "+:As for the~English syntax|1:nakedness of|+:the~English syntax|2:daughter of|4:your|3:son|5:or|+:the~English syntax|6:daughter of|8:your|7:daughter|,|9,10:you shall not uncover|13:their|12:nakedness|,|14:because|17:it is|15:your|16:nakedness|.",
+      "omit": {
+        "11": "Article absorbed by English possessive"
+      },
+      "morphology": [
+        [
+          "ἀσχημοσύνη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "θυγάτηρ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἤ",
+          "CONJ"
+        ],
+        [
+          "θυγάτηρ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "θυγάτηρ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἀποκαλύπτω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἀσχημοσύνη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "σός",
+          "POSS.NOM.SG.F"
+        ],
+        [
+          "ἀσχημοσύνη",
+          "N.NOM.SG.F"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ]
+      ]
+    }
+  },
+  "11": {
+    "mt": {
+      "transliteration": "ʿerwaṯ|baṯ|ʾēšeṯ|ʾāḇî|ḵā|môleḏeṯ|ʾāḇî|ḵā|ʾăḥôṯ|ḵā|hîʾ|lōʾ|ṯəḡalleh|ʿerwāṯā|h",
+      "literal": "nakedness of|daughter of|wife of|father|your|born of|father|your|sister|your|she is|not|you shall uncover|nakedness|her",
+      "direct": "+:As for the~English syntax|1:nakedness of|+:the~English syntax|2:daughter of|+:the~English syntax|3:wife of|5:your|4:father|,|6:born of|8:your|7:father|,|11:she is|10:your|9:sister|;|12,13:you shall not uncover|15:her|14:nakedness|.",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "aschēmosynēn|thygatros|gynaikos|patros|sou|ouk|apokalypseis|homopatria|adelphē|sou|estin|ouk|apokalypseis|tēn|aschēmosynēn|autēs",
+      "literal": "nakedness of|daughter of|wife of|father|your|not|you shall uncover|same father|sister|your|she is|not|you shall uncover|the|nakedness|her",
+      "direct": "6,7:You shall not uncover|+:the~English syntax|1:nakedness of|+:the~English syntax|2:daughter of|+:the~English syntax|3:wife of|5:your|4:father|.|11:She is|10:your|9:sister|8:of the same father|;|12,13:you shall not uncover|16:her|15:nakedness|.",
+      "omit": {
+        "14": "Article absorbed by English possessive"
+      },
+      "morphology": [
+        [
+          "ἀσχημοσύνη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "θυγάτηρ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "γυνή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "πατήρ",
+          "N.GEN.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἀποκαλύπτω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "ὁμοπάτριος",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "ἀδελφή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἀποκαλύπτω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἀσχημοσύνη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ]
+    }
+  },
+  "12": {
+    "mt": {
+      "transliteration": "ʿerwaṯ|ʾăḥôṯ|ʾāḇî|ḵā|lōʾ|ṯəḡallēh|šəʾēr|ʾāḇî|ḵā|hîʾ",
+      "literal": "nakedness of|sister of|father|your|not|you shall uncover|close kin of|father|your|she is",
+      "direct": "5,6:You shall not uncover|+:the~English syntax|1:nakedness of|+:the~English syntax|2:sister of|4:your|3:father|;|10:she is|7:close kin of|9:your|8:father|.",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "aschēmosynēn|adelphēs|patros|sou|ouk|apokalypseis|oikeia|gar|patros|sou|estin",
+      "literal": "nakedness of|sister of|father|your|not|you shall uncover|close kin of|for|father|your|she is",
+      "direct": "5,6:You shall not uncover|+:the~English syntax|1:nakedness of|+:the~English syntax|2:sister of|4:your|3:father|,|8:for|11:she is|7:close kin of|10:your|9:father|.",
+      "omit": {},
+      "morphology": [
+        [
+          "ἀσχημοσύνη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἀδελφή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "πατήρ",
+          "N.GEN.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἀποκαλύπτω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "οἰκεῖος",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "γάρ",
+          "CONJ"
+        ],
+        [
+          "πατήρ",
+          "N.GEN.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ]
+      ]
+    }
+  },
+  "13": {
+    "mt": {
+      "transliteration": "ʿerwaṯ|ʾăḥôṯ|ʾimmə|ḵā|lōʾ|ṯəḡallēh|kî|šəʾēr|ʾimmə|ḵā|hîʾ",
+      "literal": "nakedness of|sister of|mother|your|not|you shall uncover|for|close kin of|mother|your|she is",
+      "direct": "5,6:You shall not uncover|+:the~English syntax|1:nakedness of|+:the~English syntax|2:sister of|4:your|3:mother|,|7:for|11:she is|8:close kin of|10:your|9:mother|.",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "aschēmosynēn|adelphēs|mētros|sou|ouk|apokalypseis|oikeia|gar|mētros|sou|estin",
+      "literal": "nakedness of|sister of|mother|your|not|you shall uncover|close kin of|for|mother|your|she is",
+      "direct": "5,6:You shall not uncover|+:the~English syntax|1:nakedness of|+:the~English syntax|2:sister of|4:your|3:mother|,|8:for|11:she is|7:close kin of|10:your|9:mother|.",
+      "omit": {},
+      "morphology": [
+        [
+          "ἀσχημοσύνη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἀδελφή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "μήτηρ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἀποκαλύπτω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "οἰκεῖος",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "γάρ",
+          "CONJ"
+        ],
+        [
+          "μήτηρ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ]
+      ]
+    }
+  },
+  "14": {
+    "mt": {
+      "transliteration": "ʿerwaṯ|ʾăḥî|ʾāḇî|ḵā|lōʾ|ṯəḡallēh|ʾel|ʾišt|ô|lōʾ|ṯiqrāḇ|dōḏāṯ|ḵā|hîʾ",
+      "literal": "nakedness of|brother of|father|your|not|you shall uncover|to|wife|his|not|you shall approach|aunt|your|she is",
+      "direct": "5,6:You shall not uncover|+:the~English syntax|1:nakedness of|+:the~English syntax|2:brother of|4:your|3:father|;|10,11:you shall not approach|7:near|9:his|8:wife|.|14:She is|13:your|12:aunt|.",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "aschēmosynēn|adelphou|tou|patros|sou|ouk|apokalypseis|kai|pros|tēn|gynaika|autou|ouk|eiseleusēi",
+      "literal": "nakedness of|brother of|the|father|your|not|you shall uncover|and|to|the|wife|his|not|you shall go in",
+      "direct": "6,7:You shall not uncover|+:the~English syntax|1:nakedness of|+:the~English syntax|2:brother of|5:your|4:father|8:and|13,14:you shall not go in|9:to|12:his|11:wife|.",
+      "omit": {
+        "3": "Articles absorbed by English possessives",
+        "10": "Articles absorbed by English possessives"
+      },
+      "morphology": [
+        [
+          "ἀσχημοσύνη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἀδελφός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "πατήρ",
+          "N.GEN.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἀποκαλύπτω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "γυνή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εἰσέρχομαι",
+          "V.FUT.MID.IND.2SG"
+        ]
+      ]
+    },
+    "mt_through": 15,
+    "lxx_continuations": [
+      {
+        "transliteration": "syngenēs|gar|sou|estin|aschēmosynēn|nymphēs|sou|ouk|apokalypseis|gynē|gar|hyiou|sou|estin|ouk|apokalypseis|tēn|aschēmosynēn|autēs",
+        "literal": "close relative|for|your|she is|nakedness of|daughter-in-law|your|not|you shall uncover|wife of|for|son|your|she is|not|you shall uncover|the|nakedness|her",
+        "direct": "2:For|4:she is|3:your|1:close relative|.|8,9:You shall not uncover|+:the~English syntax|5:nakedness of|7:your|6:daughter-in-law|.|11:For|14:she is|+:the~English syntax|10:wife of|13:your|12:son|;|15,16:you shall not uncover|19:her|18:nakedness|.",
+        "omit": {
+          "17": "Article absorbed by English possessive"
+        },
+        "morphology": [
+          [
+            "συγγενής",
+            "ADJ.NOM.SG.F"
+          ],
+          [
+            "γάρ",
+            "CONJ"
+          ],
+          [
+            "σύ",
+            "PRON.GEN.SG.2"
+          ],
+          [
+            "εἰμί",
+            "V.PRES.ACT.IND.3SG"
+          ],
+          [
+            "ἀσχημοσύνη",
+            "N.ACC.SG.F"
+          ],
+          [
+            "νύμφη",
+            "N.GEN.SG.F"
+          ],
+          [
+            "σύ",
+            "PRON.GEN.SG.2"
+          ],
+          [
+            "οὐ",
+            "PARTICLE"
+          ],
+          [
+            "ἀποκαλύπτω",
+            "V.FUT.ACT.IND.2SG"
+          ],
+          [
+            "γυνή",
+            "N.NOM.SG.F"
+          ],
+          [
+            "γάρ",
+            "CONJ"
+          ],
+          [
+            "υἱός",
+            "N.GEN.SG.M"
+          ],
+          [
+            "σύ",
+            "PRON.GEN.SG.2"
+          ],
+          [
+            "εἰμί",
+            "V.PRES.ACT.IND.3SG"
+          ],
+          [
+            "οὐ",
+            "PARTICLE"
+          ],
+          [
+            "ἀποκαλύπτω",
+            "V.FUT.ACT.IND.2SG"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.SG.F"
+          ],
+          [
+            "ἀσχημοσύνη",
+            "N.ACC.SG.F"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.SG.F"
+          ]
+        ],
+        "notes": [
+          "The first clause supplies the reason for the preceding prohibition and is represented in the grouped passage correspondence."
+        ],
+        "source_ref": [
+          18,
+          15,
+          null
+        ]
+      }
+    ],
+    "mapping_relation": "span",
+    "mapping_provenance": "The Greek closing reason for the prior rule begins native verse 15."
+  },
+  "15": {
+    "mt": {
+      "transliteration": "ʿerwaṯ|kallāṯ|ḵā|lōʾ|ṯəḡallēh|ʾēšeṯ|bin|ḵā|hîʾ|lōʾ|ṯəḡalleh|ʿerwāṯā|h",
+      "literal": "nakedness of|daughter-in-law|your|not|you shall uncover|wife of|son|your|she is|not|you shall uncover|nakedness|her",
+      "direct": "4,5:You shall not uncover|+:the~English syntax|1:nakedness of|3:your|2:daughter-in-law|.|9:She is|+:the~English syntax|6:wife of|8:your|7:son|;|10,11:you shall not uncover|13:her|12:nakedness|.",
+      "omit": {}
+    }
+  }
+}

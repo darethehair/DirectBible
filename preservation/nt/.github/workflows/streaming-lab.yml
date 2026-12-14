@@ -1,0 +1,43 @@
+name: Streaming speech lab build
+on:
+  pull_request:
+    paths:
+      - 'streaming-lab-src/**'
+      - 'gui-lab/**'
+      - 'reader-lab.html'
+      - 'scripts/build-streaming-lab.sh'
+      - '.github/workflows/streaming-lab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node streaming-lab-src/device-risk.test.mjs
+      - run: bash scripts/build-streaming-lab.sh
+      - run: node --check gui-lab/player.generated.js && node --check gui-lab/reader.js
+      - name: Build reader indexes
+        run: |
+          python3 scripts/build-concordance.py
+          python3 scripts/build-nt-lexicon.py
+      - name: Browser regression
+        run: |
+          python3 -m pip install playwright==1.57.0
+          python3 -m playwright install --with-deps chromium firefox
+          python3 -m http.server 8765 > /tmp/reader-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for i in {1..20}; do curl -fsS http://localhost:8765/reader-lab.html >/dev/null && break; sleep 1; done
+          python3 gui-lab/smoke.py http://localhost:8765/reader-lab.html
+          python3 gui-lab/test-resume.py http://localhost:8765/reader-lab.html
+          BROWSER=firefox python3 gui-lab/smoke.py http://localhost:8765/reader-lab.html
+          python3 gui-lab/test-statistics-offline.py http://localhost:8765/reader-lab.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: streaming-lab-preview
+          path: streaming-lab/

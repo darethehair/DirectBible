@@ -1,0 +1,504 @@
+{
+  "20": {
+    "mt": {
+      "transliteration": "wa|yəḏabbēr|YHWH|ʾel|mōšeh|lē|ʾmōr",
+      "literal": "and|spoke|Yahweh|to|Moses|~Infinitive marker expressed by English participle|say",
+      "direct": "1:And|3:Yahweh|2:spoke|4:to|5:Moses|,|7:saying|:",
+      "omit": {
+        "6": "Infinitive marker expressed by English participle"
+      }
+    },
+    "lxx": {
+      "transliteration": "Kai|elalēsen|kyrios|pros|Mōysēn|legōn",
+      "literal": "and|spoke|the Lord|to|Moses|saying",
+      "direct": "1:And|3:the Lord|2:spoke|4:to|5:Moses|,|6:saying|:",
+      "omit": {},
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "Μωυσῆν",
+          "PROPN"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        1,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "MT 5:20 corresponds to native Swete 6:1. Same speech introduction."
+  },
+  "21": {
+    "mt": {
+      "transliteration": "nep̄eš|kî|ṯeḥĕṭāʾ|û|māʿălāh|maʿal|ba|YHWH|wə|kiḥēš|ba|ʿămîṯ|ô|bə|p̄iqqāḏôn|ʾô|ḇi|ṯəśûmeṯ|yāḏ|ʾô|ḇə|ḡāzēl|ʾô|ʿāšaq|ʾeṯ|ʿămîṯ|ô",
+      "literal": "a person|when|sins|and|acts unfaithfully|an act of unfaithfulness|against|Yahweh|and|he deceives|against|neighbor|his|in|a deposit|or|by|pledge of|hand|or|in|robbery|or|he oppresses|~Direct object marker|neighbor|his",
+      "direct": "2:When|1:a person|3:sins|4:and|5:acts unfaithfully|6:in unfaithfulness|7:against|8:Yahweh|9:and|10:he deceives|11:to|13:his|12:neighbor|14:in|15:a deposit|,|16:or|17:in|18:a pledge of|19:hand|,|20:or|21:in|22:robbery|,|23:or|24:he oppresses|27:his|26:neighbor|,",
+      "omit": {
+        "25": "Direct object marker"
+      }
+    },
+    "lxx": {
+      "transliteration": "Psychē|ean|hamartēi|kai|paridōn|paridēi|tas|entolas|kyriou|kai|pseusētai|ta|pros|ton|plēsion|en|parathēkēi|ē|peri|koinōnias|ē|peri|harpagēs|ē|ēdikēsen|ti|ton|plēsion",
+      "literal": "a person|if|sins|and|having disregarded|he disregards|the|commandments|of the Lord|and|he lies|the|toward|the|neighbor|in|a deposit|or|concerning|partnership|or|concerning|robbery|or|he wronged|anything|the|neighbor",
+      "direct": "2:If|1:a person|3:sins|4:and|5:having disregarded|6:he disregards|7:the|8:commandments|9:of the Lord|10:and|11:he lies about|12:the matters|13:concerning|14:the|15:neighbor|16:in|17:a deposit|,|18:or|19:concerning|20:partnership|,|21:or|22:concerning|23:robbery|,|24:or|25:he wronged|27:the|28:neighbor|26:in any respect|,",
+      "omit": {},
+      "morphology": [
+        [
+          "ψυχή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "ἁμαρτάνω",
+          "V.AOR.ACT.SUBJ.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "παροράω",
+          "V.AOR.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "παροράω",
+          "V.AOR.ACT.SUBJ.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "ἐντολή",
+          "N.ACC.PL.F"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ψεύδομαι",
+          "V.AOR.MID.SUBJ.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "πλησίον",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "παραθήκη",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἤ",
+          "CONJ"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "κοινωνία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἤ",
+          "CONJ"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "ἁρπαγή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἤ",
+          "CONJ"
+        ],
+        [
+          "ἀδικέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "τις",
+          "PRON.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "πλησίον",
+          "N.ACC.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        2,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "MT 5:21 corresponds to native Swete 6:2. Greek specifies disregarding commandments and partnership."
+  },
+  "22": {
+    "mt": {
+      "transliteration": "ʾô|māṣāʾ|ʾăḇēḏāh|wə|kiḥēš|bā|h|wə|nišbaʿ|ʿal|šāqer|ʿal|ʾaḥaṯ|mi|kkōl|ʾăšer|yaʿăśe|hā|ʾāḏām|la|ḥăṭōʾ|ḇā|hēnnāh",
+      "literal": "or|he found|lost property|and|he deceives|in|it|and|he swears|upon|falsehood|upon|one|from|all|which|he does|the|a person|to|sin|in|them",
+      "direct": "1:Or|2:he found|3:lost property|4:and|5:he deceives|6:about|7:it|8:and|9:he swears|10,11:falsely|,|12:concerning|13:one|14:of|15:all|16:which|18:the|19:person|17:does|20:to|21:sin|22:in|23:them|,",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "ē|heuren|apōvlian|kai|pseusētai|peri|autēs|kai|omosēi|adikōs|peri|henos|apo|pantōn|hōn|ean|poiēsēi|ho|anthrōpos|hōste|hamartein|en|toutois",
+      "literal": "or|he found|lost property|and|he lies|concerning|it|and|he swears|unjustly|concerning|one|from|all|which|~Conditional particle|he does|the|a person|so as|to sin|in|these",
+      "direct": "1:Or|2:he found|3:lost property|4:and|5:he lies|6:concerning|7:it|8:and|9:he swears|10:unjustly|,|11:concerning|12:one|13:of|14:all|15:which|18:the|19:person|17:does|20:so as|21:to sin|22:in|23:these|,",
+      "omit": {
+        "16": "Conditional particle"
+      },
+      "morphology": [
+        [
+          "ἤ",
+          "CONJ"
+        ],
+        [
+          "εὑρίσκω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἀπώλεια",
+          "N.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ψεύδομαι",
+          "V.AOR.MID.SUBJ.3SG"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὄμνυμι",
+          "V.AOR.ACT.SUBJ.3SG"
+        ],
+        [
+          "ἀδίκως",
+          "ADV"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "εἷς",
+          "NUM.GEN.SG.N"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.PL.N"
+        ],
+        [
+          "ὅς",
+          "REL.GEN.PL.N"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.SUBJ.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὥστε",
+          "CONJ"
+        ],
+        [
+          "ἁμαρτάνω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "οὗτος",
+          "DEM.DAT.PL.N"
+        ]
+      ],
+      "source_ref": [
+        6,
+        3,
+        null
+      ],
+      "notes": [
+        "The pinned ἀπωvλίαν contains an intrusive Latin v; the recognizable lost-property noun is retained."
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "MT 5:22 corresponds to native Swete 6:3. Greek has unjust swearing."
+  },
+  "25": {
+    "mt": {
+      "transliteration": "wə|ʾeṯ|ʾăšām|ô|yāḇîʾ|la|YHWH|ʾayil|tāmîm|min|ha|ṣṣōʾn|bə|ʿerkkə|ḵā|lə|ʾāšām|ʾel|ha|kōhēn",
+      "literal": "and|~Direct object marker|guilt offering|his|he shall bring|to|Yahweh|a ram|unblemished|from|the|flock|according to|valuation|your|for|guilt offering|to|the|priest",
+      "direct": "1:And|5:he shall bring|4:his|3:guilt offering|6:to|7:Yahweh|:|+:an~Supplied for English syntax|9:unblemished|8:ram|10:from|11:the|12:flock|13:according to|15:your|14:valuation|16:for|+:a~Supplied for English syntax|17:guilt offering|18:to|19:the|20:priest|.",
+      "omit": {
+        "2": "Direct object marker"
+      }
+    },
+    "lxx": {
+      "transliteration": "kai|tēs|plēmmelias|autou|oisei|tōi|kyriōi|krion|apo|tōn|probatōn|amōmon|timēs|eis|ho|eplēmmelēsen|autōi",
+      "literal": "and|of the|transgression|his|he will bring|to the|Lord|a ram|from|the|sheep|unblemished|of value|for|which|he transgressed|to him",
+      "direct": "1:And|5:he will bring|+:an offering~Implied object of the genitive|2:for|4:his|3:transgression|6:to the|7:Lord|:|+:an~Supplied for English syntax|12:unblemished|8:ram|9:from|10:the|11:sheep|13:of value|14:for|15:what|16:he transgressed|17:to him|.",
+      "omit": {},
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "πλημμέλεια",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "φέρω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "κριός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.N"
+        ],
+        [
+          "πρόβατον",
+          "N.GEN.PL.N"
+        ],
+        [
+          "ἄμωμος",
+          "ADJ.ACC.SG.M"
+        ],
+        [
+          "τιμή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.SG.N"
+        ],
+        [
+          "πλημμελέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        6,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "MT 5:25 corresponds to native Swete 6:6. Greek has a different valuation clause and lacks to the priest."
+  },
+  "26": {
+    "mt": {
+      "transliteration": "wə|kipper|ʿālāy|w|ha|kōhēn|li|p̄ənê|YHWH|wə|nislaḥ|l|ô|ʿal|ʾaḥaṯ|mi|kkōl|ʾăšer|yaʿăśe|lə|ʾašmāh|ḇā|h",
+      "literal": "and|shall make atonement|for|him|the|priest|to|face of|Yahweh|and|it shall be forgiven|for|him|for|one|from|all|which|he does|to|guilt|in|it",
+      "direct": "1:And|5:the|6:priest|2:shall make atonement|3:for|4:him|7,8:before|9:Yahweh|10:and|11:it shall be forgiven|12:to|13:him|14:for|15:one|16:of|17:all|18:which|19:he does|20:incurring|21:guilt|22:in|23:it|.",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "kai|exilasetai|peri|autou|ho|hiereus|enanti|Kyriou|kai|aphethēsetai|autōi|peri|henos|apo|pantōn|hōn|epoiēsen|kai|eplēmmelēsen|autōi",
+      "literal": "and|will make atonement|concerning|him|the|priest|before|the Lord|and|it will be forgiven|to him|concerning|one|from|all|which|he did|and|he transgressed|to him",
+      "direct": "1:And|5:the|6:priest|2:will make atonement|3:for|4:him|7:before|8:the Lord|9:and|10:it will be forgiven|11:to him|12:concerning|13:one|14:of|15:all|16:which|17:he did|18:and|19:he transgressed|20:to him|.",
+      "omit": {},
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐξιλάσκομαι",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἔναντι",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀφίημι",
+          "V.FUT.PASS.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "εἷς",
+          "NUM.GEN.SG.N"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.PL.N"
+        ],
+        [
+          "ὅς",
+          "REL.GEN.PL.N"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πλημμελέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ]
+      ],
+      "source_ref": [
+        6,
+        7,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "MT 5:26 corresponds to native Swete 6:7. Greek has transgression against him."
+  }
+}

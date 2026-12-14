@@ -1,0 +1,79 @@
+name: Acquire authorized Alexandrinus coordinate index
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/alexandrinus-acquire.yml'
+      - 'tools/acquire_alexandrinus_index.py'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Acquire bounded public coordinate inventory
+        run: python tools/acquire_alexandrinus_index.py derived-alexandrinus
+      - name: Validate derived index against viewer
+        run: |
+          cp derived-alexandrinus/alexandrinus-index.mjs pilot/demo/manuscript-engine/
+          node pilot/demo/manuscript-engine/alexandrinus.test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: derived-alexandrinus-index
+          path: derived-alexandrinus/
+  publish:
+    needs: acquire
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: derived-alexandrinus-index
+          path: /tmp/derived-alexandrinus
+      - name: Publish only validated derived index and coverage report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git checkout -B main origin/main
+            cp /tmp/derived-alexandrinus/alexandrinus-index.mjs pilot/demo/manuscript-engine/
+            cp /tmp/derived-alexandrinus/alexandrinus-coverage.json pilot/demo/manuscript-engine/
+            node pilot/demo/manuscript-engine/alexandrinus.test.mjs
+            git add pilot/demo/manuscript-engine/alexandrinus-index.mjs pilot/demo/manuscript-engine/alexandrinus-coverage.json
+            if git diff --cached --quiet; then
+              echo "Index already published."
+              break
+            fi
+            git commit -m "Publish authorized Alexandrinus coordinate index and coverage"
+            if git push origin HEAD:main; then
+              break
+            fi
+            if [ "$attempt" = 5 ]; then exit 1; fi
+            sleep 3
+          done
+          # GITHUB_TOKEN pushes do not trigger ordinary push workflows.
+          gh workflow run pilot-audit.yml --ref main

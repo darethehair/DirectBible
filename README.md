@@ -8,7 +8,7 @@
 - [GitHub Pages settings](https://github.com/darethehair/DirectBible/settings/pages) — hosting configuration. Pages hosting has not yet been verified or activated by this project workflow. Do not enable public hosting until redistribution permissions have been checked.
 - [Build and integration verification](https://github.com/darethehair/DirectBible/actions/workflows/reuse-readers.yml).
 
-Existing local preview installations can continue using `./update.sh <verified-commit-sha>`. The build caches pinned reader distributions, verifies their checksums, runs functional browser tests, and packages interface-only updates. Full archives and screenshot audits are available through manual workflow options.
+Existing local preview installations can continue using `./update.sh <verified-commit-sha>`. The build stages permanent pinned reader distributions from this repository, verifies their checksums, runs functional browser tests, and packages interface-only updates. Full archives and screenshot audits are available through manual workflow options.
 
 ## Scripture Connections roadmap
 
@@ -22,7 +22,7 @@ Planned bidirectional OT/NT links begin with verified explicit quotations, then 
 - MT/LXX/NT quotation relationship diagrams distinguishing verified textual correspondence from editorial interpretations.
 - Lightweight offline SVG graphics, also suitable for future PDF export.
 
-### PDF export (planned)
+### PDF export (implemented; merged and verified)
 
 Export the selected passage and chosen layers, connections, comparisons, manuscripts, maps, timelines, notes and statistics. Use appropriate original-language typography, page breaks, page numbers, source and license attribution at the end, creation date, application version and underlying Scripture revisions. Support portrait and landscape layouts and searchable text.
 
@@ -39,4 +39,4 @@ In the preview from v0.2.12, enter a full book name (e.g. Matthew or Genesis), N
 - [DGTBible (NT)](https://github.com/darethehair/DGTBible)
 - [DGTBible-OT](https://github.com/darethehair/DGTBible-OT)
 
-The integration project preserves these upstream repositories unchanged.
+The original projects are historical baselines, not authoritative development inputs. See [permanent roadmap and principles](docs/DEVELOPMENT-ROADMAP.md) and [preserved source and authoring toolkit](preservation/README.md).

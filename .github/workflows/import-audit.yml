@@ -18,25 +18,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - uses: actions/checkout@v4
-        with:
-          repository: darethehair/DGTBible
-          ref: 6c388d2280b9b4bb6b65ea8704588d548cedbdea
-          path: upstream-nt
-          persist-credentials: false
-      - name: Download exact OT preview artifact
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Verify and stage preserved corpus
         run: |
-          gh api repos/darethehair/DGTBible-OT/actions/artifacts/16647392002/zip > ot-preview.zip
-          echo 'a69e5582b66fadac2cf9df11c660e7bcf98ba8afdaba97a6009385bd08fb8ce1  ot-preview.zip' | sha256sum -c -
-          unzip -q ot-preview.zip -d upstream-ot
-      - name: Verify and stage corpus
-        run: |
-          mapfile -t indexes < <(find upstream-ot -path '*/corpus/index.json')
-          test "${#indexes[@]}" -eq 1
-          index="${indexes[0]}"
-          python tools/verify_import.py --nt upstream-nt --nt-revision 6c388d2280b9b4bb6b65ea8704588d548cedbdea --ot "$(dirname "$index")" --ot-index-sha256 "$(sha256sum "$index" | cut -d' ' -f1)" --out snapshot
+          python3 preservation/verify-inputs.py
+          index=preservation/reader-baseline/ot/corpus/index.json
+          python tools/verify_import.py --nt preservation/nt --preserved-nt --nt-revision 6c388d2280b9b4bb6b65ea8704588d548cedbdea --ot "$(dirname "$index")" --ot-index-sha256 "$(sha256sum "$index" | cut -d' ' -f1)" --out snapshot
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -56,9 +42,7 @@ jobs:
           s=json.loads(Path("snapshot/snapshot.json").read_text())
           report={k:v for k,v in s.items() if k!="files"}
           report["verifiedFiles"]=len(s["files"])
-          report["otRevision"]="baf09f220da4b60f8fcd652b19c38b492c95e91b"
-          report["otBuildRun"]=49046300274
-          report["otArtifact"]=16647392002
+          report["otRevision"]="edc45dcd9c9eaa1b73f3e35df63eae6a16837652"
           print(json.dumps(report,indent=2))
           Path("import-report.json").write_text(json.dumps(report,indent=2)+"\n")
           PY
