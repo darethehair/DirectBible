@@ -390,6 +390,9 @@ function installConnections(){
  const statistics=choice('Word statistics',[['no','Omit'],['yes','Include']]);
  const runningHeaders=choice('Running header',[['yes','Include'],['no','Omit']]);
  const pageNumbers=choice('Page numbers',[['yes','Include'],['no','Omit']]);
+ const timelineOption=choice('Historical timeline (NT)',[['no','Omit'],['yes','Include']]);
+ const mapOption=choice('Geography (NT)',[['no','Omit'],['yes','Include schematic map']]);
+ const manuscriptOption=choice('Manuscript (NT)',[['no','Omit'],['yes','Include Sinaiticus excerpts (noncommercial study)']]);
  const orientation=choice('Orientation',[['auto','Automatic'],['portrait','Portrait'],['landscape','Landscape']]);
  const paper=choice('Paper',[['letter','Letter'],['A4','A4'],['legal','Legal']]);
  const font=choice('Text size',[['16','Normal'],['14','Small'],['19','Large']]);
@@ -417,6 +420,7 @@ function installConnections(){
  d.head.append(el('style','@page{margin:20mm 17mm;'+pageDecorations+'} @media print{h1,h2,h3,h4{break-after:avoid}p{orphans:2;widows:2}.source-attribution{break-inside:avoid}a{color:inherit}img,svg{max-width:100%;height:auto}} .source-attribution{border-top:1px solid #aaa;margin-top:1.5rem;padding-top:.5rem;font:9pt/1.45 system-ui;color:#444}.source-attribution h2{font-size:10pt;margin:.25rem 0}.source-attribution p{margin:.3em 0}'));
  const print=el('button','Print / Save PDF');print.disabled=true;print.onclick=()=>popup.print();d.body.append(print,el('h1',target),el('p','DirectBible · AI Direct Bible Translation (AIDBT)'));
  if(disclaimer.value==='yes')d.body.append(el('p','About this edition: AIDBT is an AI-assisted translation project based on original-language Scripture. This experimental edition is not an official ecclesiastical translation; readers are encouraged to consult the source texts and other translations. Editorial notes are distinct from Scripture.'));
+ const reportRefs=[];
  const totals=new Map(),seenStats=new Set(),missingOverviews=new Set(),shownOverviews=new Set();
  const wordCount=(text,edition,layer)=>{const locale=layer===0?(edition==='mt'?'he':'el'):'en';return typeof Intl.Segmenter==='function'?[...new Intl.Segmenter(locale,{granularity:'word'}).segment(text)].filter(x=>x.isWordLike).length:(text.match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}]*/gu)||[]).length};
  function tally(ed,id,values){if(statistics.value!=='yes'||seenStats.has(ed+' '+id))return;seenStats.add(ed+' '+id);const n=totals.get(ed)||[0,0,0,0,0];n[0]++;values.forEach((v,i)=>{if(typeof v==='string')n[i+1]+=wordCount(v,ed,i)});totals.set(ed,n)}
@@ -448,6 +452,7 @@ function installConnections(){
  if((lower!==null&&!chapter.verses.some(x=>x.v===lower))||(upper!==null&&!chapter.verses.some(x=>x.v===upper))||(lower!==null&&upper!==null&&lower>upper))throw Error('Invalid verse range');
  const heading=el('h2',entry.name+' '+ch);heading.className='chapter-heading';content.append(heading);overview(content,entry.name,ch,'nt');let paragraph=null;
  for(const verse of chapter.verses.filter(x=>(lower===null||x.v>=lower)&&(upper===null||x.v<=upper))){
+ reportRefs.push({slug:entry.slug,chapter:ch,verse:verse.v,label:entry.name+' '+ch+':'+verse.v});
  tally('nt',entry.slug+'/'+ch+'/'+verse.v,[verse.greek,transliterateGreek(verse.greek),verse.literal,verse.dgt]);
  if(reading){if(!paragraph||(paragraphs.chapters[String(ch)]||[]).includes(verse.v)){paragraph=el('p');paragraph.className='reading-paragraph';content.append(paragraph)}if(paragraph.childNodes.length)paragraph.append(' ');const n=el('sup',String(verse.v));n.className='verse-number';const anchor=el('span');anchor.id='verse-'+entry.name+' '+ch+':'+verse.v;if(verseNumbers.value==='yes')anchor.append(n,' ');anchor.append(verse.dgt);paragraph.append(anchor);}
  else {const block=el('section');block.className='verse-block';block.id='verse-'+entry.name+' '+ch+':'+verse.v;block.append(el('h3',entry.name+' '+ch+':'+verse.v));const grid=el('div');grid.className='layers'+(parallel?' parallel':'');const values=[verse.greek,transliterateGreek(verse.greek),verse.literal,verse.dgt];values.forEach((value,i)=>{if(!layers[i])return;const p=el('p');p.append(el('small',['Original Greek','Transliteration','AIDBT Literal English','AIDBT Direct English'][i]),el('span',value));grid.append(p)});block.append(grid);content.append(block)}
@@ -538,6 +543,46 @@ function installConnections(){
  if(missingOverviews.size){const note=el('p','Requested editorial material unavailable or not mapped to native numbering: '+[...missingOverviews].join('; '));d.body.append(note)}
  if(statistics.value==='yes'){const section=el('div');section.append(el('h2','Scripture statistics'),el('p','Counts use Unicode word segmentation of distinct exported native verse records; excludes notes and references. Mapped groups may extend beyond the selected range.'));
  for(const [ed,n] of totals){section.append(el('h3',({nt:'Greek NT',mt:'Hebrew / Aramaic MT',lxx:'Greek LXX'})[ed]),el('p','Native verse records: '+n[0]+' · Original words: '+n[1]+' · Transliteration: '+n[2]+' · Literal English: '+n[3]+' · Direct English: '+n[4]),el('p','English-to-original word ratio: literal '+(n[1]?(n[3]/n[1]).toFixed(2):'—')+' · direct '+(n[1]?(n[4]/n[1]).toFixed(2):'—')))}d.body.append(section)}
+ const studySection=(title)=>{const section=el('div');section.append(el('h2',title));d.body.append(section);return section};
+ const optional=async(title,enabled,build)=>{if(!enabled)return;const section=studySection(title);if(!nt){section.append(el('p','Not available for OT exports yet.'));return}try{await build(section)}catch(error){section.append(el('p','Unavailable: '+error.message))}};
+ const refKeys=new Set(reportRefs.map(r=>r.slug+'.'+r.chapter+'.'+r.verse));
+ await optional('Historical timeline',timelineOption.value==='yes',async section=>{
+ const data=await comparisonResource('report-chronology',()=>comparisonJSON('nt/chronology/nt-v1.json'));
+ section.append(el('p','Editorial chronological reading sequence; approximate dates and order are not asserted as certain.'));
+ let count=0;
+ for(const event of data.events){const matched=event.ranges.filter(range=>{const m=range.match(/^([^:]+)(?::(\d+):(\d+)-(\d+):(\d+))?$/);if(!m)return false;return reportRefs.some(r=>r.slug===m[1]&&(!m[2]||(r.chapter*10000+r.verse>=Number(m[2])*10000+Number(m[3])&&r.chapter*10000+r.verse<=Number(m[4])*10000+Number(m[5]))))});if(!matched.length)continue;section.append(el('h3',event.title),el('p',(event.date||'Date unspecified')+' · '+matched.join('; ')));count++}
+ if(!count)section.append(el('p','No indexed events for this selection.'));
+ section.append(el('small','Source: DGTBible chronological reading sequence, version '+data.version+'.'));
+ });
+ await optional('Biblical geography',mapOption.value==='yes',async section=>{
+ const index=await comparisonResource('report-geography',()=>comparisonJSON('nt/geography/generated/nt-index.json'));
+ if(index.schema!==1||!index.places||!index.verseLinks)throw Error('Geography index unavailable');
+ const places=new Map();
+ for(const key of refKeys)for(const link of index.verseLinks[key]||[]){if(!places.has(link.id))places.set(link.id,new Set());places.get(link.id).add(key)}
+ const points=[];for(const [id,refs] of places){const p=index.places[id];if(!p)continue;for(const candidate of p.candidates||[]){const c=candidate.coordinates;if(Array.isArray(c)&&c.length===2&&c.every(Number.isFinite)&&Math.abs(c[1])<=90&&Math.abs(c[0])<=180)points.push({name:p.name,label:candidate.label||p.name,lon:c[0],lat:c[1],refs:[...refs],score:candidate.score})}}
+ if(!points.length){section.append(el('p','No mapped candidates in this selection.'));return}
+ section.append(el('p','Schematic coordinate map; alternative identifications are retained. Not an ancient boundary or travel-route reconstruction.'));
+ const ns='http://www.w3.org/2000/svg',svg=(tag,attrs)=>{const node=d.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>node.setAttribute(k,String(v)));return node};
+ const west=Math.min(...points.map(p=>p.lon))-.3,east=Math.max(...points.map(p=>p.lon))+.3,south=Math.min(...points.map(p=>p.lat))-.3,north=Math.max(...points.map(p=>p.lat))+.3;
+ const scale=Math.min(650/(east-west),340/(north-south)),xy=(lon,lat)=>[35+(lon-west)*scale,20+(north-lat)*scale];
+ const chart=svg('svg',{viewBox:'0 0 720 390',width:'100%',role:'img','aria-label':'Schematic coordinates of biblical place candidates'});
+ chart.append(svg('rect',{x:1,y:1,width:718,height:388,fill:'#fff',stroke:'#aaa'}));
+ for(const [i,p] of points.entries()){const [x,y]=xy(p.lon,p.lat);chart.append(svg('circle',{cx:x,cy:y,r:3,fill:'#333'}));if(points.length<=35){const label=svg('text',{x:x+5,y:y-5,'font-size':10,fill:'#222'});label.textContent=String(i+1);chart.append(label)}}
+ const northLabel=svg('text',{x:680,y:24,'font-size':12});northLabel.textContent='N ↑';chart.append(northLabel);section.append(chart);
+ for(const [i,p] of points.entries())section.append(el('p',(i+1)+'. '+p.name+' — '+p.label+' · '+p.lat.toFixed(4)+', '+p.lon.toFixed(4)+(Number.isFinite(p.score)?' · source score '+p.score:'')+' · '+p.refs.join(', ')));
+ section.append(el('small','OpenBible.info Bible Geocoding Data, CC BY 4.0; source scores are not probabilities. DirectBible schematic rendering.'));
+ });
+ await optional('Codex Sinaiticus excerpts',manuscriptOption.value==='yes',async section=>{
+ section.append(el('p','Noncommercial scholarly study only. Approximate whole-line crops may contain adjacent words. Photographs: Codex Sinaiticus Project / Theosis Library, CC BY-NC-SA 3.0.'));
+ if(reportRefs.length>40){section.append(el('p','Manuscript image export is limited to selections of up to 40 verses to control network and print resources.'));return}
+ const module=await import(new URL('nt/manuscript-engine/sinaiticus.mjs',location.href).href),geometry=await import(new URL('nt/manuscript-engine/engine.mjs',location.href).href);
+ const result=await module.lookupSinaiticusPassage(reportRefs);
+ for(const page of result.pages||[]){for(const crop of geometry.passageCrops(page)){const b=geometry.padded(crop),figure=el('figure'),wrap=el('div'),img=el('img');figure.style.cssText='break-inside:avoid;margin:1em 0';wrap.style.cssText='position:relative;overflow:hidden;width:100%;max-width:420px;aspect-ratio:'+(page.width*b.w)+' / '+(page.height*b.h);img.alt='Codex Sinaiticus '+page.id;img.style.cssText='position:absolute;max-width:none;width:'+(100/b.w)+'%;height:'+(100/b.h)+'%;left:'+(-100*b.x/b.w)+'%;top:'+(-100*b.y/b.h)+'%';wrap.append(img);figure.append(wrap,el('figcaption',page.id+' · '+(page.metadata.coordinateMethod||'Approximate geometry')));section.append(figure);
+ await new Promise(resolve=>{const timer=setTimeout(()=>{wrap.textContent='Photograph load timed out';resolve()},8000);img.onload=()=>{clearTimeout(timer);resolve()};img.onerror=()=>{clearTimeout(timer);wrap.textContent='Photograph unavailable';resolve()};img.src=page.url})}}
+ if(!result.pages?.length)section.append(el('p','No manuscript photographs available.'));
+ if(result.metadata?.missingReferences?.length)section.append(el('p','Missing or partial references: '+result.metadata.missingReferences.join(', ')));
+ for(const [label,url] of [['Codex Sinaiticus Project','https://codexsinaiticus.org/'],['Theosis Library','https://theosislibrary.com/sources/'],['CC BY-NC-SA 3.0','https://creativecommons.org/licenses/by-nc-sa/3.0/']]){const link=el('a',label);link.href=url;section.append(link,' · ')}
+ });
  const attribution=el('div');attribution.className='source-attribution';attribution.append(el('h2','Source acknowledgments'),el('p','AI Direct Bible Translation (AIDBT) · DirectBible · AI-assisted translation and editorial project.'));
  const credit=(text,links)=>{const p=el('p',text+' ');links.forEach(([label,url],i)=>{if(i)p.append(' · ');const link=el('a',label);link.href=url;p.append(link)});attribution.append(p)};
  const relatedIncluded=include&&relatedText.value==='text';
