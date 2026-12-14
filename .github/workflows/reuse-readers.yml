@@ -170,6 +170,17 @@ jobs:
             ${{ env.DIRECTBIBLE_EPUB_DIR }}/Genesis-1-1-3.epub
           if-no-files-found: error
           retention-days: 14
+      - name: Render EPUBs in an independent reading engine
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1 epubjs@0.3.93 jszip@3.10.1
+          node integration/epub-render.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: epub-render-audit
+          path: epub-render-audit/
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Clean temporary EPUB validation files
         if: always() && env.DIRECTBIBLE_EPUB_DIR != ''
         run: rm -rf -- "$DIRECTBIBLE_EPUB_DIR"
