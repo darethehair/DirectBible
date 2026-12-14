@@ -158,7 +158,7 @@
   ],
   "potential_editorial_notes": "08-translation-notes.md",
   "unresolved_correspondence_review": "correspondence-review-queue.json",
-  "private_main_verified": "784d3ab9a6c918131c6eaabecbaa202e5ef77d11",
+  "private_main_verified": "1c7fa95d661310f1c732ff24ce53a2d806084dc4",
   "open_queue_notes": {
     "shared_content": "Wider OT shared or partial-link candidates require context. A screen signal is not a defect. The repeated-target follow-up and book-specific review records enumerate exact adjudications.",
     "native_nt": "The original carry-through shortlist was adjudicated. Two Aramaic components intentionally retain their pinned surfaces; unresolved metadata identifiers are not inferred from a different witness. This does not imply every conceivable NT issue has been sampled.",
@@ -494,10 +494,26 @@
     "scope": "Eight direct alignment-only refinements. No English or pinned witness text changes."
   },
   "ot_swete_attested_fragment_sample": {
-    "grouped_dispositions": 86,
-    "distinct_native_verses": 41,
+    "grouped_dispositions": 121,
+    "distinct_native_verses": 58,
     "wider_screen_groups": 358,
     "evidence": "swete-fragment-shared-retained.json",
     "scope": "Selected note-backed shared groups retained. No corpus-wide conclusion or new source correction."
+  },
+  "ot_swete_partial_clause_follow_through": {
+    "exact": [
+      "lxx/swete/Lev/7/8",
+      "lxx/swete/Lev/19/20",
+      "lxx/swete/Lev/25/53"
+    ],
+    "old_groups_refined": 8,
+    "scope": "Direct English word links only. The negating particles and the two year occurrences have separate scope. The division of the source words remains pinned.",
+    "evidence": "30-fragment-negation-and-year-links.md",
+    "retained_independently": "lxx/swete/Exod/20/16 two fragments of the giving/false-witness verb; separate links for the cognate noun and adjective"
+  },
+  "ot_swete_age_phrase_sample": {
+    "groups_retained": 17,
+    "evidence": "swete-age-shared-retained.json",
+    "scope": "One temporal unit in each recorded Psalm passage; no independent conjunction to assign."
   }
 }

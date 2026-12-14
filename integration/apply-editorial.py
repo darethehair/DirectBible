@@ -418,8 +418,46 @@ OT_SPLIT_EXPECTED.update({
     ('mt/wlc/Ezek/3/18', 11): 'shall',
     ('mt/wlc/Ezek/3/18', 13): 'die',
 })
+OT_MULTIPLE_CLAUSES={
+    'lxx/swete/Lev/7/8': [[(['3/1'], [4], 'grammatical'), (['4/1'], [3, 5], 'lexical')], [(['12/1'], [16], 'grammatical'), (['13/1'], [14, 15, 17, 18], 'lexical')], [(['18/1'], [28], 'grammatical'), (['19/1', '20/1'], [26, 27, 29, 30], 'lexical')]],
+    'lxx/swete/Lev/19/20': [[(['17/1'], [26], 'grammatical'), (['18/1'], [25, 27, 28], 'lexical')], [(['21/1'], [34], 'grammatical'), (['22/1'], [33, 35, 36], 'lexical')], [(['27/1'], [50], 'grammatical'), (['28/1', '29/1'], [48, 49, 51], 'lexical')], [(['31/1'], [55], 'grammatical'), (['32/1'], [53, 54, 56], 'lexical')]],
+    'lxx/swete/Lev/25/53': [[(['2/1'], [2], 'grammatical'), (['3/1', '4/1'], [3], 'lexical')]],
+}
+OT_SPLIT_EXPECTED.update({
+    ('lxx/swete/Lev/7/8', 4): 'indeed',
+    ('lxx/swete/Lev/7/8', 3): 'he',
+    ('lxx/swete/Lev/7/8', 5): 'eats',
+    ('lxx/swete/Lev/7/8', 16): 'not',
+    ('lxx/swete/Lev/7/8', 14): 'it',
+    ('lxx/swete/Lev/7/8', 15): 'will',
+    ('lxx/swete/Lev/7/8', 17): 'be',
+    ('lxx/swete/Lev/7/8', 18): 'accepted',
+    ('lxx/swete/Lev/7/8', 28): 'not',
+    ('lxx/swete/Lev/7/8', 26): 'it',
+    ('lxx/swete/Lev/7/8', 27): 'will',
+    ('lxx/swete/Lev/7/8', 29): 'be',
+    ('lxx/swete/Lev/7/8', 30): 'reckoned',
+    ('lxx/swete/Lev/19/20', 26): 'not',
+    ('lxx/swete/Lev/19/20', 25): 'has',
+    ('lxx/swete/Lev/19/20', 27): 'been',
+    ('lxx/swete/Lev/19/20', 28): 'redeemed',
+    ('lxx/swete/Lev/19/20', 34): 'not',
+    ('lxx/swete/Lev/19/20', 33): 'has',
+    ('lxx/swete/Lev/19/20', 35): 'been',
+    ('lxx/swete/Lev/19/20', 36): 'given',
+    ('lxx/swete/Lev/19/20', 50): 'not',
+    ('lxx/swete/Lev/19/20', 48): 'They',
+    ('lxx/swete/Lev/19/20', 49): 'shall',
+    ('lxx/swete/Lev/19/20', 51): 'die',
+    ('lxx/swete/Lev/19/20', 55): 'not',
+    ('lxx/swete/Lev/19/20', 53): 'she',
+    ('lxx/swete/Lev/19/20', 54): 'was',
+    ('lxx/swete/Lev/19/20', 56): 'freed',
+    ('lxx/swete/Lev/25/53', 2): 'by',
+    ('lxx/swete/Lev/25/53', 3): 'year',
+})
 CASES={
- *OT_SPLITS,
+ *OT_SPLITS,*OT_MULTIPLE_CLAUSES,
  'mt/wlc/Josh/24/31','mt/wlc/Neh/7/69','lxx/swete/Neh/20/33','lxx/swete/Exod/23/13',
  'lxx/swete/2Chr/28/25','lxx/swete/Job/6/10','lxx/swete/Mal/2/14','lxx/swete/Isa/40/10','mt/wlc/1Sam/20/25',
  'mt/wlc/Isa/47/1','mt/wlc/Isa/47/5',
@@ -433,7 +471,20 @@ CASES={
 
 def confirmed(v):
     ref=v['id']
-    if ref in OT_SPLITS:
+    if ref in OT_MULTIPLE_CLAUSES:
+        tokens={t['id']:t['surface'] for t in v['layers']['direct']['tokens']}
+        for plan in OT_MULTIPLE_CLAUSES[ref]:
+            src={ref+'/src/'+s for ids,_,_ in plan for s in ids}
+            dst={tid(v,'direct',n) for _,ids,_ in plan for n in ids}
+            matches=[e for e in v['edges'] if e['target_layer']=='direct' and e['relation']=='lexical'
+                     and set(e['source_ids'])==src and set(e['target_ids'])==dst]
+            require(len(matches)==1,(ref,src,dst))
+            for _,targets,_ in plan:
+                for n in targets:
+                    require(tokens[tid(v,'direct',n)]==OT_SPLIT_EXPECTED[ref,n],(ref,n))
+            v['edges'].remove(matches[0])
+            v['edges'].extend(edge(v,'direct',ss,ns,kind) for ss,ns,kind in plan)
+    elif ref in OT_SPLITS:
         plan=OT_SPLITS[ref]
         src={ref+'/src/'+i for ids,_,_ in plan for i in ids}
         dst={tid(v,'direct',i) for _,ids,_ in plan for i in ids}

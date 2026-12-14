@@ -1,9 +1,9 @@
 {
-  "scope": "First note-backed Greek sample; one grouped source/target decision per layer. This is not a census, not a distinct-verse count, and may overlap earlier focus audits. No wording, metadata or alignment modifications for these retained cases.",
+  "scope": "Selected, context-reviewed note-backed Greek fragment groups; one decision per native source-group and layer. Not an exhaustive review or a verse count; may overlap other focus audits. No wording, metadata or edge changes for these retained groups.",
   "candidate_screen_groups": 358,
   "screen_sha256": "b5334624dcd1f9b842c9e85bd0230b835c2b35a202036c227432deeb6b0ac84e",
-  "distinct_refs": 41,
-  "shared_rows_represented": 133,
+  "distinct_refs": 58,
+  "shared_rows_represented": 193,
   "records": [
     {
       "ref": "lxx/swete/Gen/4/9",
@@ -3079,6 +3079,1277 @@
       ],
       "notes": [
         "The split π / ροσεγγίσας is retained as two linked slots of one participle. Greek concludes with a participle that continues into the next verse."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/3/2",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Lev/3/2/src/23/1",
+        "lxx/swete/Lev/3/2/src/24/1"
+      ],
+      "lemma": "pilot-grc:προσχέω",
+      "source": [
+        "π",
+        "ροσχεοῦσιν"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "will",
+        "pour"
+      ],
+      "edges": [
+        [
+          [
+            "40",
+            "41"
+          ],
+          [
+            "will",
+            "pour"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek has hands plural and explicitly calls this the altar of whole burnt offerings. Split π / ροσχεοῦσιν is linked as one verb."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/3/2",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Lev/3/2/src/23/1",
+        "lxx/swete/Lev/3/2/src/24/1"
+      ],
+      "lemma": "pilot-grc:προσχέω",
+      "source": [
+        "π",
+        "ροσχεοῦσιν"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "will",
+        "pour"
+      ],
+      "edges": [
+        [
+          [
+            "31",
+            "32"
+          ],
+          [
+            "will",
+            "pour"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek has hands plural and explicitly calls this the altar of whole burnt offerings. Split π / ροσχεοῦσιν is linked as one verb."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/3/3",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Lev/3/3/src/2/1",
+        "lxx/swete/Lev/3/3/src/3/1"
+      ],
+      "lemma": "pilot-grc:προσάγω",
+      "source": [
+        "προσ",
+        "ἄξουσιν"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "they",
+        "will",
+        "bring"
+      ],
+      "edges": [
+        [
+          [
+            "2",
+            "3",
+            "4"
+          ],
+          [
+            "they",
+            "will",
+            "bring"
+          ]
+        ]
+      ],
+      "notes": [
+        "Split προσ / άξουσιν represents a single plural verb; Greek uses belly for the inner parts."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/3/3",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Lev/3/3/src/2/1",
+        "lxx/swete/Lev/3/3/src/3/1"
+      ],
+      "lemma": "pilot-grc:προσάγω",
+      "source": [
+        "προσ",
+        "ἄξουσιν"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "will",
+        "bring"
+      ],
+      "edges": [
+        [
+          [
+            "2",
+            "3"
+          ],
+          [
+            "will",
+            "bring"
+          ]
+        ]
+      ],
+      "notes": [
+        "Split προσ / άξουσιν represents a single plural verb; Greek uses belly for the inner parts."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/4/7",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Lev/4/7/src/16/1",
+        "lxx/swete/Lev/4/7/src/17/1"
+      ],
+      "lemma": "pilot-grc:θυμίαμα",
+      "source": [
+        "θυ",
+        "μιάματος"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "incense"
+      ],
+      "edges": [
+        [
+          [
+            "20"
+          ],
+          [
+            "incense"
+          ]
+        ]
+      ],
+      "notes": [
+        "The source splits θυμιάματος into two tokens; the translation links both."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/4/7",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Lev/4/7/src/16/1",
+        "lxx/swete/Lev/4/7/src/17/1"
+      ],
+      "lemma": "pilot-grc:θυμίαμα",
+      "source": [
+        "θυ",
+        "μιάματος"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "incense"
+      ],
+      "edges": [
+        [
+          [
+            "21"
+          ],
+          [
+            "incense"
+          ]
+        ]
+      ],
+      "notes": [
+        "The source splits θυμιάματος into two tokens; the translation links both."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/5/12",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Lev/5/12/src/6/1",
+        "lxx/swete/Lev/5/12/src/7/1"
+      ],
+      "lemma": "pilot-grc:ἱερεύς",
+      "source": [
+        "ἴε",
+        "ῥέα"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "priest"
+      ],
+      "edges": [
+        [
+          [
+            "8"
+          ],
+          [
+            "priest"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pinned ἴε / ῥέα is one split word; ;3 is an editorial numeral, not translated."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/5/12",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Lev/5/12/src/6/1",
+        "lxx/swete/Lev/5/12/src/7/1"
+      ],
+      "lemma": "pilot-grc:ἱερεύς",
+      "source": [
+        "ἴε",
+        "ῥέα"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "priest"
+      ],
+      "edges": [
+        [
+          [
+            "8"
+          ],
+          [
+            "priest"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pinned ἴε / ῥέα is one split word; ;3 is an editorial numeral, not translated."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/6/31",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Lev/6/31/src/10/1",
+        "lxx/swete/Lev/6/31/src/11/1"
+      ],
+      "lemma": "pilot-grc:πλημμέλεια",
+      "source": [
+        "π",
+        "λημμελίας"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "guilt",
+        "offering"
+      ],
+      "edges": [
+        [
+          [
+            "11",
+            "12"
+          ],
+          [
+            "guilt",
+            "offering"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pinned text divides πλημμελίας into π and λημμελίας; both fragments are retained."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/6/31",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Lev/6/31/src/10/1",
+        "lxx/swete/Lev/6/31/src/11/1"
+      ],
+      "lemma": "pilot-grc:πλημμέλεια",
+      "source": [
+        "π",
+        "λημμελίας"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "guilt",
+        "offering"
+      ],
+      "edges": [
+        [
+          [
+            "11",
+            "12"
+          ],
+          [
+            "guilt",
+            "offering"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pinned text divides πλημμελίας into π and λημμελίας; both fragments are retained."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/7/2",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Lev/7/2/src/27/1",
+        "lxx/swete/Lev/7/2/src/28/1"
+      ],
+      "lemma": "pilot-grc:φυράω",
+      "source": [
+        "πεφυ",
+        "ραμένην"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "mixed"
+      ],
+      "edges": [
+        [
+          [
+            "37"
+          ],
+          [
+            "mixed"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek split πεφυ and ραμένην jointly represent πεφυραμένην."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/7/2",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Lev/7/2/src/27/1",
+        "lxx/swete/Lev/7/2/src/28/1"
+      ],
+      "lemma": "pilot-grc:φυράω",
+      "source": [
+        "πεφυ",
+        "ραμένην"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "mixed"
+      ],
+      "edges": [
+        [
+          [
+            "34"
+          ],
+          [
+            "mixed"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek split πεφυ and ραμένην jointly represent πεφυραμένην."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/7/8",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Lev/7/8/src/19/1",
+        "lxx/swete/Lev/7/8/src/20/1"
+      ],
+      "lemma": "pilot-grc:λογίζομαι",
+      "source": [
+        "λογὶς",
+        "θήσεται"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "reckoned"
+      ],
+      "edges": [
+        [
+          [
+            "25"
+          ],
+          [
+            "reckoned"
+          ]
+        ]
+      ],
+      "notes": [
+        "Pinned λογὶς and θήσεται are retained as fragments of the reckoning verb."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/7/20",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Lev/7/20/src/3/1",
+        "lxx/swete/Lev/7/20/src/4/1"
+      ],
+      "lemma": "pilot-grc:προσφέρω",
+      "source": [
+        "π",
+        "ροσοίσουσιν"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "will",
+        "bring"
+      ],
+      "edges": [
+        [
+          [
+            "3",
+            "4"
+          ],
+          [
+            "will",
+            "bring"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pinned Greek lacks an explicit noun after αἱ αὐτοῦ; hands is supplied. It also contains split προσφέρω forms and κάρπωμα, all retained and linked."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/7/20",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Lev/7/20/src/6/1",
+        "lxx/swete/Lev/7/20/src/7/1",
+        "lxx/swete/Lev/7/20/src/8/1"
+      ],
+      "lemma": "pilot-grc:κάρπωμα",
+      "source": [
+        "κὰρ",
+        "πώ",
+        "μάτα"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "offerings"
+      ],
+      "edges": [
+        [
+          [
+            "6"
+          ],
+          [
+            "offerings"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pinned Greek lacks an explicit noun after αἱ αὐτοῦ; hands is supplied. It also contains split προσφέρω forms and κάρπωμα, all retained and linked."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/7/20",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Lev/7/20/src/21/1",
+        "lxx/swete/Lev/7/20/src/22/1"
+      ],
+      "lemma": "pilot-grc:προσφέρω",
+      "source": [
+        "π",
+        "ροσοίσει"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "he",
+        "will",
+        "bring"
+      ],
+      "edges": [
+        [
+          [
+            "24",
+            "25",
+            "26"
+          ],
+          [
+            "he",
+            "will",
+            "bring"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pinned Greek lacks an explicit noun after αἱ αὐτοῦ; hands is supplied. It also contains split προσφέρω forms and κάρπωμα, all retained and linked."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/7/20",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Lev/7/20/src/3/1",
+        "lxx/swete/Lev/7/20/src/4/1"
+      ],
+      "lemma": "pilot-grc:προσφέρω",
+      "source": [
+        "π",
+        "ροσοίσουσιν"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "they",
+        "will",
+        "bring"
+      ],
+      "edges": [
+        [
+          [
+            "3",
+            "4",
+            "5"
+          ],
+          [
+            "they",
+            "will",
+            "bring"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pinned Greek lacks an explicit noun after αἱ αὐτοῦ; hands is supplied. It also contains split προσφέρω forms and κάρπωμα, all retained and linked."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/7/20",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Lev/7/20/src/6/1",
+        "lxx/swete/Lev/7/20/src/7/1",
+        "lxx/swete/Lev/7/20/src/8/1"
+      ],
+      "lemma": "pilot-grc:κάρπωμα",
+      "source": [
+        "κὰρ",
+        "πώ",
+        "μάτα"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "offerings"
+      ],
+      "edges": [
+        [
+          [
+            "7"
+          ],
+          [
+            "offerings"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pinned Greek lacks an explicit noun after αἱ αὐτοῦ; hands is supplied. It also contains split προσφέρω forms and κάρπωμα, all retained and linked."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/7/20",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Lev/7/20/src/21/1",
+        "lxx/swete/Lev/7/20/src/22/1"
+      ],
+      "lemma": "pilot-grc:προσφέρω",
+      "source": [
+        "π",
+        "ροσοίσει"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "he",
+        "will",
+        "bring"
+      ],
+      "edges": [
+        [
+          [
+            "23",
+            "24",
+            "25"
+          ],
+          [
+            "he",
+            "will",
+            "bring"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pinned Greek lacks an explicit noun after αἱ αὐτοῦ; hands is supplied. It also contains split προσφέρω forms and κάρπωμα, all retained and linked."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/14/36",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Lev/14/36/src/13/1",
+        "lxx/swete/Lev/14/36/src/14/1"
+      ],
+      "lemma": "pilot-grc:ἱερεύς",
+      "source": [
+        "ἴε",
+        "ῥέα"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "priest"
+      ],
+      "edges": [
+        [
+          [
+            "13"
+          ],
+          [
+            "priest"
+          ]
+        ]
+      ],
+      "notes": [
+        "Pinned ἴε ῥέα splits the recoverable word for priest across two source occurrences; the single English noun links both."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/14/36",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Lev/14/36/src/13/1",
+        "lxx/swete/Lev/14/36/src/14/1"
+      ],
+      "lemma": "pilot-grc:ἱερεύς",
+      "source": [
+        "ἴε",
+        "ῥέα"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "priest"
+      ],
+      "edges": [
+        [
+          [
+            "18"
+          ],
+          [
+            "priest"
+          ]
+        ]
+      ],
+      "notes": [
+        "Pinned ἴε ῥέα splits the recoverable word for priest across two source occurrences; the single English noun links both."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/19/15",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Lev/19/15/src/18/1",
+        "lxx/swete/Lev/19/15/src/19/1"
+      ],
+      "lemma": "pilot-grc:πλησίον",
+      "source": [
+        "πλησί",
+        "ον"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "neighbor"
+      ],
+      "edges": [
+        [
+          [
+            "30"
+          ],
+          [
+            "neighbor"
+          ]
+        ]
+      ],
+      "notes": [
+        "Pinned πλησί ον is split; the direct neighbor joins both source occurrences."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/19/15",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Lev/19/15/src/18/1",
+        "lxx/swete/Lev/19/15/src/19/1"
+      ],
+      "lemma": "pilot-grc:πλησίον",
+      "source": [
+        "πλησί",
+        "ον"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "neighbor"
+      ],
+      "edges": [
+        [
+          [
+            "31"
+          ],
+          [
+            "neighbor"
+          ]
+        ]
+      ],
+      "notes": [
+        "Pinned πλησί ον is split; the direct neighbor joins both source occurrences."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/19/20",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Lev/19/20/src/28/1",
+        "lxx/swete/Lev/19/20/src/29/1"
+      ],
+      "lemma": "pilot-grc:ἀποθνῄσκω",
+      "source": [
+        "ἀπο",
+        "θανοῦνται"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "they",
+        "shall",
+        "die"
+      ],
+      "edges": [
+        [
+          [
+            "39",
+            "40",
+            "41"
+          ],
+          [
+            "they",
+            "shall",
+            "die"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pinned Greek splits the verb die. Its legal consequence term is inspection, rather than an assumption that a named penalty was incurred."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/20/17",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Lev/20/17/src/35/1",
+        "lxx/swete/Lev/20/17/src/36/1"
+      ],
+      "lemma": "pilot-grc:ἀποκαλύπτω",
+      "source": [
+        "ἀπεκάλυ",
+        "ψεν"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "He",
+        "uncovered"
+      ],
+      "edges": [
+        [
+          [
+            "40",
+            "41"
+          ],
+          [
+            "He",
+            "uncovered"
+          ]
+        ]
+      ],
+      "notes": [
+        "The recoverable verb uncovered is split across two pinned tokens and retains a joint occurrence link. Greek concludes with a plural verb for bearing sin."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/20/17",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Lev/20/17/src/35/1",
+        "lxx/swete/Lev/20/17/src/36/1"
+      ],
+      "lemma": "pilot-grc:ἀποκαλύπτω",
+      "source": [
+        "ἀπεκάλυ",
+        "ψεν"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "uncovered"
+      ],
+      "edges": [
+        [
+          [
+            "40"
+          ],
+          [
+            "uncovered"
+          ]
+        ]
+      ],
+      "notes": [
+        "The recoverable verb uncovered is split across two pinned tokens and retains a joint occurrence link. Greek concludes with a plural verb for bearing sin."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/20/25",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Lev/20/25/src/12/1",
+        "lxx/swete/Lev/20/25/src/13/1"
+      ],
+      "lemma": "pilot-grc:μέσος",
+      "source": [
+        "μέ",
+        "σὸν"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "among"
+      ],
+      "edges": [
+        [
+          [
+            "11"
+          ],
+          [
+            "among"
+          ]
+        ]
+      ],
+      "notes": [
+        "Greek has a split μέ σὸν and explicitly names animals twice. The literal layer and direct links retain both groups."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/20/25",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Lev/20/25/src/12/1",
+        "lxx/swete/Lev/20/25/src/13/1"
+      ],
+      "lemma": "pilot-grc:μέσος",
+      "source": [
+        "μέ",
+        "σὸν"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "midst"
+      ],
+      "edges": [
+        [
+          [
+            "14"
+          ],
+          [
+            "midst"
+          ]
+        ]
+      ],
+      "notes": [
+        "Greek has a split μέ σὸν and explicitly names animals twice. The literal layer and direct links retain both groups."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/23/39",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Lev/23/39/src/17/1",
+        "lxx/swete/Lev/23/39/src/18/1"
+      ],
+      "lemma": "pilot-grc:ἑορτάζω",
+      "source": [
+        "ἑορτά",
+        "σατε"
+      ],
+      "morph": [
+        "V.AOR.ACT.IMP.2PL",
+        "V.AOR.ACT.IMP.2PL"
+      ],
+      "targets": [
+        "celebrate"
+      ],
+      "edges": [
+        [
+          [
+            "22"
+          ],
+          [
+            "celebrate"
+          ]
+        ]
+      ],
+      "notes": [
+        "The imperative is split in the pinned text and the numeral is written ζ΄."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Num/2/3",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Num/2/3/src/3/1",
+        "lxx/swete/Num/2/3/src/4/1"
+      ],
+      "lemma": "pilot-grc:παρεμβάλλω",
+      "source": [
+        "παρεμβα",
+        "λόντες"
+      ],
+      "morph": [
+        "V.AOR.ACT.PTCP.NOM.PL.M",
+        "V.AOR.ACT.PTCP.NOM.PL.M"
+      ],
+      "targets": [
+        "ones",
+        "camping"
+      ],
+      "edges": [
+        [
+          [
+            "3",
+            "4"
+          ],
+          [
+            "ones",
+            "camping"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pinned Greek mentions both south and east. The participle is split in the pin."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Num/2/3",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Num/2/3/src/3/1",
+        "lxx/swete/Num/2/3/src/4/1"
+      ],
+      "lemma": "pilot-grc:παρεμβάλλω",
+      "source": [
+        "παρεμβα",
+        "λόντες"
+      ],
+      "morph": [
+        "V.AOR.ACT.PTCP.NOM.PL.M",
+        "V.AOR.ACT.PTCP.NOM.PL.M"
+      ],
+      "targets": [
+        "ones",
+        "encamping"
+      ],
+      "edges": [
+        [
+          [
+            "3",
+            "4"
+          ],
+          [
+            "ones",
+            "encamping"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pinned Greek mentions both south and east. The participle is split in the pin."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Num/2/9",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Num/2/9/src/19/1",
+        "lxx/swete/Num/2/9/src/20/1"
+      ],
+      "lemma": "pilot-grc:ἐξαίρω",
+      "source": [
+        "ἐξαροῦ",
+        "σιν"
+      ],
+      "morph": [
+        "V.FUT.ACT.IND.3PL",
+        "V.FUT.ACT.IND.3PL"
+      ],
+      "targets": [
+        "They",
+        "shall",
+        "set",
+        "out"
+      ],
+      "edges": [
+        [
+          [
+            "25",
+            "26",
+            "27",
+            "28"
+          ],
+          [
+            "They",
+            "shall",
+            "set",
+            "out"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pinned marching verb is split. Greek says with their force in the totals."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Num/2/9",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Num/2/9/src/19/1",
+        "lxx/swete/Num/2/9/src/20/1"
+      ],
+      "lemma": "pilot-grc:ἐξαίρω",
+      "source": [
+        "ἐξαροῦ",
+        "σιν"
+      ],
+      "morph": [
+        "V.FUT.ACT.IND.3PL",
+        "V.FUT.ACT.IND.3PL"
+      ],
+      "targets": [
+        "they",
+        "will",
+        "set",
+        "out"
+      ],
+      "edges": [
+        [
+          [
+            "24",
+            "25",
+            "26",
+            "27"
+          ],
+          [
+            "they",
+            "will",
+            "set",
+            "out"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pinned marching verb is split. Greek says with their force in the totals."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Num/2/17",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Num/2/17/src/10/1",
+        "lxx/swete/Num/2/17/src/9/1"
+      ],
+      "lemma": "pilot-grc:παρεμβολή",
+      "source": [
+        "βολὴ",
+        "παρεμ"
+      ],
+      "morph": [
+        "N.NOM.SG.F",
+        "N.NOM.SG.F"
+      ],
+      "targets": [
+        "camp"
+      ],
+      "edges": [
+        [
+          [
+            "9"
+          ],
+          [
+            "camp"
+          ]
+        ]
+      ],
+      "notes": [
+        "Camp is split in the Greek. The Greek arrangement follows each command, rather than explicitly naming standards."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Num/2/17",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Num/2/17/src/10/1",
+        "lxx/swete/Num/2/17/src/9/1"
+      ],
+      "lemma": "pilot-grc:παρεμβολή",
+      "source": [
+        "βολὴ",
+        "παρεμ"
+      ],
+      "morph": [
+        "N.NOM.SG.F",
+        "N.NOM.SG.F"
+      ],
+      "targets": [
+        "camp"
+      ],
+      "edges": [
+        [
+          [
+            "13"
+          ],
+          [
+            "camp"
+          ]
+        ]
+      ],
+      "notes": [
+        "Camp is split in the Greek. The Greek arrangement follows each command, rather than explicitly naming standards."
       ],
       "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
     }
