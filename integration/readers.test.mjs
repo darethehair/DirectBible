@@ -213,6 +213,24 @@ try {
  const otEpub=await epubExport("Genesis 1:1-3","parallel",{"Translation notes":"yes"});
  assert.ok(otEpub.rtl>=3&&otEpub.text.includes("Westminster Leningrad Codex")&&otEpub.text.includes("Swete"));
  const otReport=await pdfPreview("Genesis 1:1-3","parallel",{"Word statistics":"yes"});
+ // A standalone about:blank publication must not inherit the browser's dark canvas.
+ await otReport.emulateMedia({colorScheme:"dark",media:"screen"});
+ const paperColors=()=>otReport.evaluate(()=>({
+   root:getComputedStyle(document.documentElement).backgroundColor,
+   body:getComputedStyle(document.body).backgroundColor,
+   ink:getComputedStyle(document.body).color,
+   scheme:getComputedStyle(document.documentElement).colorScheme
+ }));
+ const expectedPaper={root:"rgb(255, 255, 255)",body:"rgb(255, 255, 255)",ink:"rgb(34, 34, 34)",scheme:"light only"};
+ const screenPaper=await paperColors();
+ assert.equal(screenPaper.root,expectedPaper.root);
+ assert.equal(screenPaper.body,expectedPaper.body);
+ assert.equal(screenPaper.ink,expectedPaper.ink);
+ assert.ok(screenPaper.scheme.includes("light")&&screenPaper.scheme.includes("only"));
+ await otReport.emulateMedia({colorScheme:"dark",media:"print"});
+ const printPaper=await paperColors();
+ assert.deepEqual(printPaper,screenPaper,"Print preview must retain paper and ink colors");
+ await otReport.emulateMedia({colorScheme:"dark",media:"screen"});
  assert.ok(await otReport.locator(".original-mt").count()>=3,"Hebrew output missing");
  assert.ok(await otReport.locator(".editions").count()>=3,"Mapped comparison missing");
  const otText=await otReport.locator("body").innerText();
