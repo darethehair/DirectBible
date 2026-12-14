@@ -500,8 +500,15 @@ OT_SPLIT_EXPECTED.update({
     ('lxx/swete/2Chr/9/24', 30): 'by',
     ('lxx/swete/2Chr/9/24', 31): 'year',
 })
+OT_RESTORED_NOUN_EDGES={
+    'mt/wlc/1Sam/14/1': ([(['09C4T/1', '09C4T/2'], [35], 'lexical'), (['09ErU/1'], [36, 37, 38], 'lexical')], [(['09C4T/1'], [35], 'grammatical'), (['09ErU/1'], [36, 37], 'lexical'), (['09C4T/2'], [38], 'lexical')], {35: 'on', 36: 'the', 37: 'other', 38: 'side'}),
+    'mt/wlc/2Kgs/5/14': ([([], [29], 'supplied'), (['12CTn/2'], [30], 'lexical')], [(['12CTn/2'], [29, 30], 'lexical')], {29: 'the', 30: 'of'}),
+    'mt/wlc/2Kgs/10/24': ([(['12fDt/1', '12Zsb/1'], [39], 'lexical'), (['12Zsb/2'], [40, 41], 'lexical')], [(['12fDt/1'], [39], 'grammatical'), (['12Zsb/2'], [40], 'grammatical'), (['12Zsb/1'], [41], 'lexical')], {39: 'into', 40: 'your', 41: 'hands'}),
+    'mt/wlc/2Chr/8/13': ([(['14159/2', '14159/3'], [2, 3], 'lexical'), (['14yeC/1'], [4, 5], 'lexical'), (['14Wj8/1', '14Wj8/2'], [6], 'lexical')], [(['14159/2'], [2, 3], 'grammatical'), (['14yeC/1', '14Wj8/1', '14Wj8/2'], [4, 5], 'lexical'), (['14159/3'], [6], 'lexical')], {2: 'according', 3: 'to', 4: 'each', 5: 'day’s', 6: 'requirement'}),
+    'mt/wlc/Job/6/28': ([(['18QR7/2', '18388/1'], [14], 'lexical'), ([], [16], 'supplied')], [(['18QR7/2'], [14], 'grammatical'), (['18388/1'], [16], 'lexical')], {14: 'to', 16: 'face'}),
+}
 CASES={
- *OT_SPLITS,*OT_MULTIPLE_CLAUSES,
+ *OT_SPLITS,*OT_MULTIPLE_CLAUSES,*OT_RESTORED_NOUN_EDGES,
  'mt/wlc/Deut/4/42',
  'mt/wlc/Josh/24/31','mt/wlc/Neh/7/69','lxx/swete/Neh/20/33','lxx/swete/Exod/23/13',
  'lxx/swete/2Chr/28/25','lxx/swete/Job/6/10','lxx/swete/Mal/2/14','lxx/swete/Isa/40/10','mt/wlc/1Sam/20/25',
@@ -516,7 +523,18 @@ CASES={
 
 def confirmed(v):
     ref=v['id']
-    if ref=='mt/wlc/Deut/4/42':
+    if ref in OT_RESTORED_NOUN_EDGES:
+        old, new, expected=OT_RESTORED_NOUN_EDGES[ref]
+        tokens={t['id']:t['surface'] for t in v['layers']['direct']['tokens']}
+        require(all(tokens[tid(v,'direct',n)]==word for n,word in expected.items()),ref)
+        require({s for ids,_,_ in old for s in ids}=={s for ids,_,_ in new for s in ids},ref)
+        require({n for _,ids,_ in old for n in ids}=={n for _,ids,_ in new for n in ids},ref)
+        for ss,tt,kind in old:
+            v['edges'].remove(exact_edge(v,'direct',ss,tt,kind))
+        v['edges'].extend(edge(v,'direct',ss,tt,kind) for ss,tt,kind in new)
+        if ref=='mt/wlc/2Kgs/5/14':
+            change(v,'direct',{29:('the','flesh')})
+    elif ref=='mt/wlc/Deut/4/42':
         prior=exact_edge(v,'direct',['05ToF/2','05R76/1','055TM/1','05cH4/1'],[11,12,13])
         obj=exact_edge(v,'direct',['05cH4/2'],[14])
         tokens={t['id']:t['surface'] for t in v['layers']['direct']['tokens']}

@@ -158,7 +158,7 @@
   ],
   "potential_editorial_notes": "08-translation-notes.md",
   "unresolved_correspondence_review": "correspondence-review-queue.json",
-  "private_main_verified": "590aef9705a3428fbf739f227d701214f72677b7",
+  "private_main_verified": "617785045da3103de61810ec6b7896f6bafef6d9",
   "open_queue_notes": {
     "shared_content": "Wider OT shared or partial-link candidates require context. A screen signal is not a defect. The repeated-target follow-up and book-specific review records enumerate exact adjudications.",
     "native_nt": "The original carry-through shortlist was adjudicated. Two Aramaic components intentionally retain their pinned surfaces; unresolved metadata identifiers are not inferred from a different witness. This does not imply every conceivable NT issue has been sampled.",
@@ -549,5 +549,17 @@
     ],
     "evidence": "33-kyrou-and-deuteronomy-scope.md",
     "scope": "Remove unsupported lexical identity on the diplomatic Kyrou form; refine the independent MT negative and dative object. Preserve all English and source text."
+  },
+  "ot_partial_noun_alignment_scope": {
+    "exact": [
+      "mt/wlc/1Sam/14/1",
+      "mt/wlc/2Kgs/5/14",
+      "mt/wlc/2Kgs/10/24",
+      "mt/wlc/2Chr/8/13",
+      "mt/wlc/Job/6/28"
+    ],
+    "evidence": "34-partial-noun-links-and-naaman.md",
+    "wording_correction": "mt/wlc/2Kgs/5/14 restores the second flesh in direct English. The MT literal layer already had it.",
+    "scope": "The other four verses change only direct word links."
   }
 }
