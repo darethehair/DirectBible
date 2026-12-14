@@ -1,0 +1,101 @@
+{
+  "policy": "Words indicating uncertain readings or correspondence provenance, plus divergent mappings. A candidate may describe uncertain source text rather than an uncertain pairing. Every ID remains native and unchanged. Separate exact structural test passed.",
+  "rows": [
+    {
+      "lxx": [
+        "lxx/swete/Gen/15/18"
+      ],
+      "mapping_id": "gen-15-18",
+      "mt": [
+        "mt/wlc/Gen/15/18",
+        "mt/wlc/Gen/15/19",
+        "mt/wlc/Gen/15/20",
+        "mt/wlc/Gen/15/21"
+      ],
+      "provenance": "Pinned Swete TEI Genesis 15:18 contains the land grant and people list corresponding to MT Genesis 15:18–21. Swete also names the Hivites in this list.",
+      "relation": "divergent",
+      "review": "draft",
+      "scope": "canonical"
+    },
+    {
+      "lxx": [
+        "lxx/swete/Lev/2/11"
+      ],
+      "mapping_id": "lev-2-11",
+      "mt": [
+        "mt/wlc/Lev/2/11"
+      ],
+      "provenance": "Greek is defective in the prohibition and contains anomalous wording.",
+      "relation": "partial",
+      "review": "draft",
+      "scope": "canonical"
+    },
+    {
+      "lxx": [
+        "lxx/swete/Lev/3/8"
+      ],
+      "mapping_id": "lev-3-8",
+      "mt": [
+        "mt/wlc/Lev/3/8"
+      ],
+      "provenance": "Greek uses plural hands and names priests, but has a defective altar token.",
+      "relation": "partial",
+      "review": "draft",
+      "scope": "canonical"
+    },
+    {
+      "lxx": [
+        "lxx/swete/Lev/3/9"
+      ],
+      "mapping_id": "lev-3-9",
+      "mt": [
+        "mt/wlc/Lev/3/9"
+      ],
+      "provenance": "Greek has defective phrases and a different anatomical description.",
+      "relation": "partial",
+      "review": "draft",
+      "scope": "canonical"
+    },
+    {
+      "lxx": [
+        "lxx/swete/Lev/3/17"
+      ],
+      "mapping_id": "lev-3-17",
+      "mt": [
+        "mt/wlc/Lev/3/17"
+      ],
+      "provenance": "Greek locality phrase is defective, but the two food prohibitions are explicit.",
+      "relation": "partial",
+      "review": "draft",
+      "scope": "canonical"
+    },
+    {
+      "lxx": [
+        "lxx/swete/Deut/21/21"
+      ],
+      "mapping_id": "deut-21-21",
+      "mt": [
+        "mt/wlc/Deut/21/21",
+        "mt/wlc/Deut/21/22",
+        "mt/wlc/Deut/21/23"
+      ],
+      "provenance": "Native Swete 21:21 is a single composite verse corresponding to MT 21:21–23; the execution and hanging clause is defective in the Greek.",
+      "relation": "span",
+      "review": "draft",
+      "scope": "canonical"
+    },
+    {
+      "lxx": [
+        "lxx/swete-old-greek/Dan/11/33"
+      ],
+      "mapping_id": "dan-11-33",
+      "mt": [
+        "mt/wlc/Dan/11/33"
+      ],
+      "provenance": "Greek contains an unresolved opening fragment and distinct references to growing old and staining.",
+      "relation": "partial",
+      "review": "draft",
+      "scope": "canonical"
+    }
+  ]
+}
