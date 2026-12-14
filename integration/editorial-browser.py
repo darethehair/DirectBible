@@ -15,6 +15,12 @@ CASES=[
  ('Isaiah 40:10','lxx/swete/Isa/40/10','2/1','3','Lord'),
  ('Isaiah 40:10','lxx/swete/Isa/40/10','3/1','4','Lord'),
  ('1 Samuel 20:25','mt/wlc/1Sam/20/25','09Rir/1','13','the'),
+ ('Genesis 2:4','mt/wlc/Gen/2/4','01gcK/1','20','Yahweh'),
+ ('Genesis 35:11','mt/wlc/Gen/35/11','01HGx/1','11','Almighty'),
+ ('1 Samuel 1:11','mt/wlc/1Sam/1/11','09J9J/1','7','hosts','literal'),
+ ('Isaiah 12:2','mt/wlc/Isa/12/2','234wq/1','18','Yah'),
+ ('Isaiah 47:1','mt/wlc/Isa/47/1','23q4X/1','33','called'),
+ ('Isaiah 47:5','mt/wlc/Isa/47/5','23tt5/1','19','called'),
 ]
 with sync_playwright() as w:
  b=w.chromium.launch(executable_path=os.getenv('CHROMIUM'))
@@ -54,6 +60,16 @@ with sync_playwright() as w:
     expect(card.locator('.layer-direct button.active')).to_have_count(1)
    if r=='mt/wlc/1Sam/20/25':
     expect(card.locator('.layer-direct')).to_contain_text('beside the wall seat')
+   if r=='mt/wlc/Gen/2/4':
+    expect(card.locator('.layer-direct')).to_contain_text('Yahweh God')
+    expect(card.locator('.layer-direct')).not_to_contain_text('the Yahweh')
+   if r=='mt/wlc/1Sam/1/11':
+    expect(card.locator('.layer-literal')).to_contain_text('Yahweh of hosts')
+   if r=='mt/wlc/Isa/12/2':
+    expect(card.locator('.layer-direct')).to_contain_text('Yah Yahweh')
+   if r in ('mt/wlc/Isa/47/1','mt/wlc/Isa/47/5'):
+    pronoun='28' if r.endswith('/1') else '14'
+    expect(card.locator(f'.layer-direct button[data-token="{r}/direct/{pronoun}"]')).not_to_have_class(re.compile(r'\bactive\b'))
    print(width,r,source,target,flush=True)
   p.close()
  b.close()
