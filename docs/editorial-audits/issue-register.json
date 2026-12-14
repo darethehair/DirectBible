@@ -158,7 +158,7 @@
   ],
   "potential_editorial_notes": "08-translation-notes.md",
   "unresolved_correspondence_review": "correspondence-review-queue.json",
-  "private_main_verified": "a5dcd1edf651b130fe0023196f7d81731cb3e623",
+  "private_main_verified": "ffe1fffee758f3f262126b324c964578d05a60b0",
   "open_queue_notes": {
     "shared_content": "Wider OT shared or partial-link candidates require context. A screen signal is not a defect. The repeated-target follow-up and book-specific review records enumerate exact adjudications.",
     "native_nt": "The original carry-through shortlist was adjudicated. Two Aramaic components intentionally retain their pinned surfaces; unresolved metadata identifiers are not inferred from a different witness. This does not imply every conceivable NT issue has been sampled.",
@@ -398,5 +398,27 @@
     "still_open_among_selected_wide_rows": 82,
     "record": "wide-follow-through.json",
     "limits": "Counts refer to the selected 207-row wide shortlist. The broader shared-target list is a separate open queue."
+  },
+  "ot_relative_and_possessive_follow_through": {
+    "exact": [
+      "mt/wlc/1Kgs/17/1",
+      "mt/wlc/1Kgs/18/15",
+      "mt/wlc/2Kgs/3/14",
+      "mt/wlc/2Kgs/5/16",
+      "mt/wlc/Ps/77/8",
+      "lxx/swete/Ps/76/8",
+      "lxx/swete/Ps/77/68",
+      "lxx/swete/Josh/8/20",
+      "lxx/swete/Judg/17/10",
+      "mt/wlc/1Kgs/9/7",
+      "mt/wlc/2Kgs/17/18",
+      "mt/wlc/1Chr/29/12",
+      "mt/wlc/2Chr/6/16",
+      "mt/wlc/2Chr/7/20",
+      "mt/wlc/Isa/57/16",
+      "mt/wlc/Jer/7/15"
+    ],
+    "evidence": "26-relative-and-possessive-occurrences.md",
+    "scope": "15 direct link-only cases and both English layers of MT 2 Kings 17:18; pinned text and transliteration unchanged."
   }
 }
