@@ -1,5 +1,5 @@
 {
-  "status": "Audit evidence only. No protected corrections approved or applied.",
+  "status": "The combined correction batch is verified on private DirectBible main. Confirmed edits and deliberately retained phrase-level links are distinguished from open semantic candidates.",
   "revisions": {
     "nt": "6c388d2280b9b4bb6b65ea8704588d548cedbdea",
     "ot": "edc45dcd9c9eaa1b73f3e35df63eae6a16837652",
@@ -11,27 +11,30 @@
       "native_id": "mt/wlc/Josh/24/31",
       "type": "wording_and_edge",
       "observed": "The second Joshua occurrence is rendered and linked as 'he set it up' in direct English; literal retains the name.",
-      "disposition": "confirmed",
+      "disposition": "applied_verified_private_main",
       "prototype_only": "after Joshua",
-      "approval": "not sought or granted"
+      "approval": "authorized",
+      "first_integrated": "96d42758585c593ccadbbe4ac43766923c8078f6"
     },
     {
       "id": "ot-mt-neh-7-69-literal",
       "native_id": "mt/wlc/Neh/7/69",
       "type": "quantity_and_note",
       "observed": "Literal and note say 'three' where the pointed source says 'thirty'; direct 530 is correct.",
-      "disposition": "confirmed",
+      "disposition": "applied_verified_private_main",
       "prototype_only": "Use thirty in literal and correct its explanatory note; leave direct and the Swete quantity unchanged.",
-      "approval": "not sought or granted"
+      "approval": "authorized",
+      "first_integrated": "96d42758585c593ccadbbe4ac43766923c8078f6"
     },
     {
       "id": "ot-swete-neh-20-33-direct",
       "native_id": "lxx/swete/Neh/20/33",
       "type": "wording_and_edge",
       "observed": "The God occurrence links to 'service'; literal reads 'God'.",
-      "disposition": "confirmed",
+      "disposition": "applied_verified_private_main",
       "prototype_only": "house of our God",
-      "approval": "not sought or granted"
+      "approval": "authorized",
+      "first_integrated": "96d42758585c593ccadbbe4ac43766923c8078f6"
     },
     {
       "id": "ot-swete-theos-partial-direct-links",
@@ -42,18 +45,20 @@
       ],
       "type": "occurrence_alignment",
       "observed": "Direct English includes Gods/God, but the relevant Greek source occurrence leads only to a preposition.",
-      "disposition": "confirmed",
+      "disposition": "applied_verified_private_main",
       "prototype_only": "Validate and extend the correct noun edge without capturing the neighboring adjective or pronoun.",
-      "approval": "not sought or granted"
+      "approval": "authorized",
+      "first_integrated": "96d42758585c593ccadbbe4ac43766923c8078f6"
     },
     {
       "id": "ot-swete-mal-2-14-covenant-link",
       "native_id": "lxx/swete/Mal/2/14",
       "type": "occurrence_alignment",
       "observed": "The direct edge from διαθήκης (src/25/1) reaches only 'of'; the English noun 'covenant' is attached to σου (src/26/1) together with 'your'. Literal retains 'of covenant'.",
-      "disposition": "confirmed",
-      "approval": "not sought or granted",
-      "prototype_only": "Keep English 'the wife of your covenant'; connect covenant to διαθήκης and retain your on σου."
+      "disposition": "applied_verified_private_main",
+      "approval": "authorized",
+      "prototype_only": "Keep English 'the wife of your covenant'; connect covenant to διαθήκης and retain your on σου.",
+      "first_integrated": "96d42758585c593ccadbbe4ac43766923c8078f6"
     },
     {
       "id": "ot-swete-representative-lemma-errors",
@@ -67,8 +72,9 @@
       ],
       "type": "metadata",
       "observed": "Representative proper-name, verb, drink, relative and architectural occurrences are tagged as unrelated divine-title lemmas.",
-      "disposition": "confirmed_examples_family_open",
-      "approval": "not sought or granted"
+      "disposition": "confirmed_examples_applied_verified_private_main; remaining_candidates_open",
+      "approval": "authorized",
+      "first_integrated": "f0d956b548d9369a8943108898104c6c259c08c0"
     },
     {
       "id": "nt-literal-title-carry-through",
@@ -78,52 +84,85 @@
       ],
       "type": "literal_and_metadata",
       "observed": "Literal reproduces the Greek source token for God or Lord, with a synthetic source-table tag; direct English independently supplies the correct title.",
-      "disposition": "confirmed_ship_behavior_authoring_review_open",
-      "approval": "not sought or granted"
+      "disposition": "confirmed_examples_applied_verified_private_main; remaining_candidates_open",
+      "approval": "authorized",
+      "first_integrated": "f0d956b548d9369a8943108898104c6c259c08c0"
     },
     {
       "id": "ot-divine-name-policy",
       "type": "edition_consistency",
       "observed": "Current MT layers mix Yahweh, YHWH, and LORD. Legacy policy and distinct titles must be considered before proposing a project-wide rule.",
-      "disposition": "findings_verified_policy_unresolved",
-      "approval": "not sought or granted"
+      "disposition": "applied_verified_private_main",
+      "approval": "authorized",
+      "first_integrated": "54ca251e2c20b893b68b45db0fa934cc0becee8c"
     },
     {
       "id": "ot-direct-grammar-stacking",
       "type": "wording",
       "observed": "Targeted screen and context triage found 74 visible issues, with separate legitimate and lower-confidence groups. Resolve source and edges before proposing ordinary English cleanup.",
-      "disposition": "representatives_confirmed_bulk_queue_open",
-      "approval": "not sought or granted"
+      "disposition": "confirmed_examples_applied_verified_private_main; remaining_candidates_open",
+      "approval": "authorized",
+      "first_integrated": "f0d956b548d9369a8943108898104c6c259c08c0"
     },
     {
       "id": "nt-1cor-2-1-reading-mismatch",
       "native_id": "nt/sblgnt/1corinthians/2/1",
       "type": "source_direct_edition_mismatch",
       "observed": "The pinned reader displays μαρτύριον (testimony) while direct English reads mystery. The noun carries over into literal and has no direct link. No separate editorial note found.",
-      "disposition": "confirmed_pinned_reader_mismatch_source_decision_open",
-      "approval": "not sought or granted",
-      "prototype_only": "If retaining the verified SBLGNT pin, use testimony of God for the direct phrase and link testimony to μαρτύριον. Disclose mystery as an alternate reading if noted."
+      "disposition": "applied_verified_private_main",
+      "approval": "authorized",
+      "prototype_only": "If retaining the verified SBLGNT pin, use testimony of God for the direct phrase and link testimony to μαρτύριον. Disclose mystery as an alternate reading if noted.",
+      "first_integrated": "96d42758585c593ccadbbe4ac43766923c8078f6"
     },
     {
       "id": "nt-heb-2-9-reading-mismatch",
       "native_id": "nt/sblgnt/hebrews/2/9",
       "type": "source_direct_edition_mismatch",
       "observed": "The pinned reader displays χωρὶς θεοῦ (apart from God) while direct English has by the grace of God. The editorial note says the reader displays the grace reading. The first word carries over into literal and has no direct link.",
-      "disposition": "confirmed_pinned_reader_mismatch_source_decision_open",
-      "approval": "not sought or granted",
-      "prototype_only": "If retaining the verified SBLGNT pin, render apart from God in both English layers with exact links. Update the note to say the publisher pin displays this reading and by the grace of God is the variant."
+      "disposition": "applied_verified_private_main",
+      "approval": "authorized",
+      "prototype_only": "If retaining the verified SBLGNT pin, render apart from God in both English layers with exact links. Update the note to say the publisher pin displays this reading and by the grace of God is the variant.",
+      "first_integrated": "96d42758585c593ccadbbe4ac43766923c8078f6"
     },
     {
       "id": "ot-swete-isa-40-10-repeated-title-collision",
       "native_id": "lxx/swete/Isa/40/10",
       "type": "occurrence_alignment",
       "observed": "Both Greek title components 2/1 and 3/1 are grouped to both distinct direct English Lord tokens 3 and 4. The shipped direct wording repeats the title.",
-      "disposition": "confirmed",
+      "disposition": "applied_verified_private_main",
       "prototype_only": "Keep source and wording unchanged. Assign each repeated title token only to its corresponding source occurrence.",
-      "approval": "not sought or granted"
+      "approval": "authorized",
+      "first_integrated": "96d42758585c593ccadbbe4ac43766923c8078f6"
+    },
+    {
+      "id": "ot-repeated-surface-triage",
+      "type": "occurrence_alignment_audit",
+      "disposition": "64 unique target sets reviewed: 63 retained intentionally, 1 verified repair already on private main",
+      "evidence": "repeated-surface-dispositions.json",
+      "first_integrated": "f0d956b548d9369a8943108898104c6c259c08c0"
     }
   ],
-  "approved_corrections": [],
+  "approved_corrections": [
+    "nt-1cor-2-1-reading-mismatch",
+    "nt-heb-2-9-reading-mismatch",
+    "nt-literal-title-carry-through",
+    "ot-direct-grammar-stacking",
+    "ot-divine-name-policy",
+    "ot-mt-josh-24-31-direct",
+    "ot-mt-neh-7-69-literal",
+    "ot-swete-isa-40-10-repeated-title-collision",
+    "ot-swete-mal-2-14-covenant-link",
+    "ot-swete-neh-20-33-direct",
+    "ot-swete-representative-lemma-errors",
+    "ot-swete-theos-partial-direct-links"
+  ],
   "potential_editorial_notes": "08-translation-notes.md",
-  "unresolved_correspondence_review": "correspondence-review-queue.json"
+  "unresolved_correspondence_review": "correspondence-review-queue.json",
+  "private_main_verified": "f0d956b548d9369a8943108898104c6c259c08c0",
+  "open_queue_notes": {
+    "shared_content": "Context-specific groups and ambiguous readings remain a review queue, not a count of defects.",
+    "native_nt": "Only reviewed exact original occurrences are patched; conditional clauses and alternate readings require individual review.",
+    "scope": "No changes in either legacy repository or public deployment.",
+    "repeat_surfaces": "The narrow repeated-surface audit is complete. Wider shared and partial semantic candidates are a separate open queue."
+  }
 }
