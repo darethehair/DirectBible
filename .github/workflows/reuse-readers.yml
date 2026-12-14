@@ -37,7 +37,12 @@ jobs:
         with:
           path: pinned-readers.zip
           key: directbible-readers-b40bf92f58ca60c579d996ed649141eaf03fb2254695b31d9596a8f290a82b69
-      - name: Retrieve verified original reader distributions
+      - name: Restore pinned OT snapshot cache
+        uses: actions/cache@v4
+        with:
+          path: integrated/ot
+          key: directbible-ot-${{ hashFiles('integration/pinned-ot-manifest.json') }}
+      - name: Retrieve verified original NT reader distribution
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -45,16 +50,15 @@ jobs:
             gh api repos/darethehair/DirectBible/actions/artifacts/16649853614/zip > pinned-readers.zip
           fi
           echo 'b40bf92f58ca60c579d996ed649141eaf03fb2254695b31d9596a8f290a82b69  pinned-readers.zip' | sha256sum -c -
-          unzip -q pinned-readers.zip nt.zip ot.zip
+          unzip -q pinned-readers.zip nt.zip
           echo '4dfd7f80f3aaed2bc54e6de477e8884f4e9420f2a964dbd9edfdd177acc49e00  nt.zip' | sha256sum -c -
-          echo 'fefb5b5883789af9869a290355e5b84f9f8854cce5029eec184294147d5aba98  ot.zip' | sha256sum -c -
-          for edition in nt ot; do
-            mkdir -p "archives/$edition" "integrated/$edition"
-            unzip -q "$edition.zip" -d "archives/$edition"
-            tarfile=$(find "archives/$edition" -type f -name '*.tar' -print -quit)
-            test -n "$tarfile"
-            tar -xf "$tarfile" -C "integrated/$edition"
-          done
+          mkdir -p archives/nt integrated/nt
+          unzip -q nt.zip -d archives/nt
+          tarfile=$(find archives/nt -type f -name '*.tar' -print -quit)
+          test -n "$tarfile"
+          tar -xf "$tarfile" -C integrated/nt
+      - name: Stage the certified complete OT snapshot
+        run: python3 integration/fetch-pinned-ot.py integration/pinned-ot-manifest.json integrated/ot
       - name: Verify existing reader assets and record provenance
         run: |
           test -f integrated/nt/reader-lab.html
@@ -68,7 +72,7 @@ jobs:
           import hashlib,json
           from pathlib import Path
           result={}
-          for edition,revision in [('nt','6c388d2280b9b4bb6b65ea8704588d548cedbdea'),('ot','baf09f220da4b60f8fcd652b19c38b492c95e91b')]:
+          for edition,revision in [('nt','6c388d2280b9b4bb6b65ea8704588d548cedbdea'),('ot','edc45dcd9c9eaa1b73f3e35df63eae6a16837652')]:
               root=Path('integrated')/edition
               files={}
               for p in sorted(root.rglob('*')):
@@ -182,7 +186,7 @@ jobs:
           Open http://127.0.0.1:8000/ in your browser.
           Do not open index.html directly as a file.
           Use a dedicated localhost port/profile to avoid existing app storage collisions.
-          NT and provisional OT distributions are unchanged; common navigation/settings
+          Pinned native NT and complete OT distributions are unchanged; common navigation/settings
           are provided by the integration shell. Some remote resources still need
           Internet access. Full offline, narration, manuscript and feature-parity
           verification is outstanding. Not for public redistribution.
