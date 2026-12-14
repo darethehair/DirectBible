@@ -55,7 +55,7 @@ try {
    await report.waitForFunction(()=>document.body.textContent.includes("Report not generated:")||[...document.querySelectorAll("button")].some(b=>b.textContent==="Print / Save PDF"&&!b.disabled),null,{timeout:120000});
    const failure=await report.locator("body").innerText();
    assert.ok(!failure.includes("Report not generated:"),failure.slice(0,500));
-   await dialog.getByRole("button",{name:"Close",exact:true}).click();
+   await dialog.getByRole("button",{name:"Cancel",exact:true}).click();
    return report;
  }
 
@@ -84,9 +84,23 @@ try {
      const name=reference.replace(/[^a-zA-Z0-9]+/g,"-")+(options["Whole Bible OT source"]?"-"+options["Whole Bible OT source"]:"")+".epub";
      copyFileSync(path,join(dir,name));
    }
-   await dialog.getByRole("button",{name:"Close",exact:true}).click();
+   await dialog.getByRole("button",{name:"Cancel",exact:true}).click();
    return JSON.parse(output);
  }
+ // Check real dialog actions rather than relying on text labels alone.
+ await frame.getByRole("button",{name:"PDF / print",exact:true}).click();
+ const publishDialog=frame.locator("#db-publish-dialog");
+ for(const label of ["Preview / print","Download EPUB","Cancel","Close publishing dialog"]){
+   const action=publishDialog.getByRole("button",{name:label,exact:true});
+   assert.ok(await action.isVisible());
+   const style=await action.evaluate(e=>({border:parseFloat(getComputedStyle(e).borderTopWidth),height:e.getBoundingClientRect().height}));
+   assert.ok(style.border>=1&&style.height>=40,"Unrecognizable action: "+label);
+ }
+ await publishDialog.getByRole("button",{name:"Close publishing dialog",exact:true}).click();
+ await publishDialog.waitFor({state:"detached"});
+ await frame.getByRole("button",{name:"PDF / print",exact:true}).click();
+ await publishDialog.getByRole("button",{name:"Cancel",exact:true}).click();
+ await publishDialog.waitFor({state:"detached"});
  const johnEpub=await epubExport("John 1-2","reading",{"Chapter summaries":"yes"});
  assert.equal(johnEpub.nt,76);assert.ok(johnEpub.chapters.includes("John 1")&&johnEpub.chapters.includes("John 2"));assert.ok(johnEpub.text.includes("In the beginning was the Word"));
  const notesEpub=await epubExport("Hebrews 2:9","reading",{"Translation notes":"yes"});
@@ -210,6 +224,12 @@ try {
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#verse-select")?.value==="2");
  await frame.locator("#directbible-verses").getByRole("button",{name:"1",exact:true}).click();
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#verse-select")?.value==="1");
+ await frame.locator(".lab-tools").getByRole("button",{name:"Appearance",exact:true}).click();
+ const appearanceClose=frame.locator("#labPanel").getByRole("button",{name:"Close",exact:true});
+ assert.ok(await appearanceClose.isVisible());
+ assert.ok(await appearanceClose.evaluate(e=>parseFloat(getComputedStyle(e).borderTopWidth)>=1&&e.getBoundingClientRect().height>=40));
+ await appearanceClose.click();
+ await frame.locator("#labPanel").waitFor({state:"hidden"});
  const otEpub=await epubExport("Genesis 1:1-3","parallel",{"Translation notes":"yes"});
  assert.ok(otEpub.rtl>=3&&otEpub.text.includes("Westminster Leningrad Codex")&&otEpub.text.includes("Swete"));
  const otReport=await pdfPreview("Genesis 1:1-3","parallel",{"Word statistics":"yes"});

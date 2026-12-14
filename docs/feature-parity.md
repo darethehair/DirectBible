@@ -31,3 +31,7 @@ Existing integration tests cover startup, cross-testament navigation, alignment 
 ## Intentional differences
 
 OT parallel/single MT and LXX, language-specific grammar and typography, native versification, correspondence and manuscript sources remain intact. NT-specific historical/variant resources remain scoped accurately. NT is the visual baseline, not the sole data model.
+
+## Dialog action usability — 2026-12-14
+
+User testing in Firefox identified publishing controls that resembled plain text. The publishing dialog now has a distinct primary action, outlined secondary actions, Cancel and a labelled top-right close button, sticky header/footer and visible keyboard focus. The shared reader-tool close buttons, NT voice and geography close buttons, and Scripture Connections action class receive matching treatment. Automated checks cover publishing actions and the OT Appearance close button; full Firefox and other native dialog interaction checks remain outstanding. Inline Scripture token and verse controls are intentionally excluded from the action styling.
