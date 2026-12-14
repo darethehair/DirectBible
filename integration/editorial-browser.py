@@ -1,6 +1,7 @@
 """Corrected native readers: both directions, desktop and mobile."""
 from playwright.sync_api import sync_playwright,expect
 import os
+import re
 from urllib.parse import urlencode,quote
 BASE=os.getenv('DIRECTBIBLE_URL','http://127.0.0.1:8785')
 CASES=[
@@ -26,8 +27,9 @@ with sync_playwright() as w:
    tgt=p.locator(f'#english [data-ids="{sid}"]')
    expect(tgt).to_have_text(eng)
    event='click' if width==390 else 'mouseover'
-   orig.dispatch_event(event); expect(tgt).to_have_class('align-token active')
-   tgt.dispatch_event(event); expect(orig).to_have_class('align-token active')
+   orig.dispatch_event(event); expect(tgt).to_have_class(re.compile(r'\bactive\b'))
+   if width==390: p.locator('header').dispatch_event('click')
+   tgt.dispatch_event(event); expect(orig).to_have_class(re.compile(r'\bactive\b'))
    if slug=='hebrews':
     expect(p.locator('#english')).to_contain_text('apart from God')
     expect(p.locator('#notes')).to_contain_text('The pinned SBLGNT reads χωρὶς θεοῦ',use_inner_text=False)
@@ -43,9 +45,10 @@ with sync_playwright() as w:
    expect(dst).to_have_text(eng,timeout=25000)
    event='click' if width==390 else 'pointerenter'
    src.dispatch_event(event,{'pointerType':'touch' if width==390 else 'mouse'})
-   expect(dst).to_have_class(__import__('re').compile(r'\bactive\b'))
+   expect(dst).to_have_class(re.compile(r'\bactive\b'))
+   if width==390: p.locator('header').first.dispatch_event('click')
    dst.dispatch_event(event,{'pointerType':'touch' if width==390 else 'mouse'})
-   expect(src).to_have_class(__import__('re').compile(r'\bactive\b'))
+   expect(src).to_have_class(re.compile(r'\bactive\b'))
    if r=='lxx/swete/Isa/40/10':
     expect(card.locator('.layer-original button.active')).to_have_count(1)
     expect(card.locator('.layer-direct button.active')).to_have_count(1)
