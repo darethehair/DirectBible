@@ -1,0 +1,12 @@
+# Fourth Swete Psalms possessive review and one conjunction correction
+
+Twenty-nine exact possessive associations across Swete Psalms 34:23, 34:28, 38:13, 39:9, 39:11, 42:3, 43:4, 43:25 and 44:2 were checked against their Greek noun and genitive pronoun. Each possessive now owns only its corresponding explicitly expressed Greek pronoun; adjacent nouns and literal associations remain distinct. In particular, the two occurrences of “your truth” in 39:11 and “their arm” versus “your arm” in 43:4 keep their respective occurrences. Article constructions outside these exact accepted targets remain unchanged.
+
+The review also found one independent wording error in native Swete 43:25: “forgetting our poverty reported our affliction” has “reported” where pinned Greek καί and the existing literal both say “and.” Restore the direct “forgetting our poverty and our affliction” and classify this exact link as grammatical. Both “our” occurrences keep their individual source pronouns. No other English wording, Greek text, original-language metadata or literal links change.
+
+## Rule, limits, and evidence to carry forward
+
+- **Discovery and rule:** The exact checks here separate the Greek article from the genitive pronoun where the noun has its own English token. A grammar/writing review of flagged verses can also expose independent wording defects: the wrong direct conjunction in 43:25 is one, not a side effect of the possessive repair.
+- **Detection and verification:** The strict triage script documented in the editorial replay guide produces occurrence IDs, not permission to edit. Confirm the immediate clause against the literal and pinned Greek, write the exact expected IDs and surfaces, and test forward and reverse direction with neighboring unchanged controls. The replay guard for 43:25 requires the exact former word and edge before applying the change.
+- **Rejected:** A blanket removal of articles linked to English possessives would also erase real contributions from substantival or dative constructions. A blanket replacement of “reported” across verses is equally unjustified; only this attested token is changed. Do not infer that a passing structural audit proves the absence of surplus associations.
+- **Open:** Other candidates are not adjudicated by this batch. Existing wording holds, including the implied subject in MT Job 18:15, remain separate. No faster release gate is adopted by this commit; changes to that gate require independent comparison and failure controls.

@@ -1234,6 +1234,281 @@ OT_SCOPED_ARTICLES_AND_DATIVE.update({'lxx/swete/Ps/20/9': ({2: 'your', 3: 'hand
                                'separately rendered.',
                         '15/1': 'The noun is determined by the English possessive; the Greek article is not '
                                 'separately rendered.'})})
+OT_SCOPED_ARTICLES_AND_DATIVE.update({'lxx/swete/Ps/34/23': ({12: 'my', 13: 'God', 15: 'my', 16: 'Lord', 19: 'my', 20: 'case'},
+                        [(['8/1', '10/1'], [12], 'lexical'),
+                         (['12/1', '14/1'], [15], 'lexical'),
+                         (['16/1', '18/1'], [19], 'lexical')],
+                        [(['10/1'], [12], 'lexical'), (['14/1'], [15], 'lexical'), (['18/1'], [19], 'lexical')],
+                        {'8/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.',
+                         '12/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                 'separately rendered.',
+                         '16/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                 'separately rendered.'}),
+ 'lxx/swete/Ps/34/28': ({2: 'my', 3: 'tongue', 7: 'your', 8: 'righteousness', 13: 'your', 14: 'praise'},
+                        [(['2/1', '4/1'], [2], 'lexical'),
+                         (['6/1', '8/1'], [7], 'lexical'),
+                         (['12/1', '14/1'], [13], 'lexical')],
+                        [(['4/1'], [2], 'lexical'), (['8/1'], [7], 'lexical'), (['14/1'], [13], 'lexical')],
+                        {'2/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.',
+                         '6/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.',
+                         '12/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                 'separately rendered.'}),
+ 'lxx/swete/Ps/38/13': ({3: 'my', 4: 'prayer', 6: 'my', 7: 'plea', 37: 'my', 38: 'fathers'},
+                        [(['2/1', '4/1'], [3], 'lexical'),
+                         (['6/1', '8/1'], [6], 'lexical'),
+                         (['26/1', '28/1'], [37], 'lexical')],
+                        [(['4/1'], [3], 'lexical'), (['8/1'], [6], 'lexical'), (['28/1'], [37], 'lexical')],
+                        {'2/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.',
+                         '6/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.',
+                         '26/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                 'separately rendered.'}),
+ 'lxx/swete/Ps/39/9': ({5: 'your', 6: 'will', 8: 'my', 9: 'God', 12: 'your', 13: 'law'},
+                       [(['3/1', '5/1'], [5], 'lexical'),
+                        (['6/1', '8/1'], [8], 'lexical'),
+                        (['11/1', '13/1'], [12], 'lexical')],
+                       [(['5/1'], [5], 'lexical'), (['8/1'], [8], 'lexical'), (['13/1'], [12], 'lexical')],
+                       {'3/1': 'The noun is determined by the English possessive; the Greek article is not '
+                               'separately rendered.',
+                        '6/1': 'The noun is determined by the English possessive; the Greek article is not '
+                               'separately rendered.',
+                        '11/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.'}),
+ 'lxx/swete/Ps/39/11': ({5: 'my',
+                         6: 'righteousness',
+                         8: 'my',
+                         9: 'heart',
+                         14: 'your',
+                         15: 'truth',
+                         24: 'your',
+                         25: 'mercy',
+                         27: 'your',
+                         28: 'truth'},
+                        [(['1/1', '3/1'], [5], 'lexical'),
+                         (['7/1', '9/1'], [8], 'lexical'),
+                         (['10/1', '12/1'], [14], 'lexical'),
+                         (['20/1', '22/1'], [24], 'lexical'),
+                         (['24/1', '26/1'], [27], 'lexical')],
+                        [(['3/1'], [5], 'lexical'),
+                         (['9/1'], [8], 'lexical'),
+                         (['12/1'], [14], 'lexical'),
+                         (['22/1'], [24], 'lexical'),
+                         (['26/1'], [27], 'lexical')],
+                        {'1/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.',
+                         '7/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.',
+                         '10/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                 'separately rendered.',
+                         '20/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                 'separately rendered.',
+                         '24/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                 'separately rendered.'}),
+ 'lxx/swete/Ps/42/3': ({3: 'your', 4: 'light', 6: 'your', 7: 'truth', 21: 'your', 22: 'dwellings'},
+                       [(['2/1', '4/1'], [3], 'lexical'),
+                        (['6/1', '8/1'], [6], 'lexical'),
+                        (['21/1', '23/1'], [21], 'lexical')],
+                       [(['4/1'], [3], 'lexical'), (['8/1'], [6], 'lexical'), (['23/1'], [21], 'lexical')],
+                       {'2/1': 'The noun is determined by the English possessive; the Greek article is not '
+                               'separately rendered.',
+                        '6/1': 'The noun is determined by the English possessive; the Greek article is not '
+                               'separately rendered.',
+                        '21/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.'}),
+ 'lxx/swete/Ps/43/4': ({6: 'their', 7: 'sword', 15: 'their', 16: 'arm', 27: 'your', 28: 'arm'},
+                       [(['4/1', '6/1'], [6], 'lexical'),
+                        (['10/1', '12/1'], [15], 'lexical'),
+                        (['21/1', '23/1'], [27], 'lexical')],
+                       [(['6/1'], [6], 'lexical'), (['12/1'], [15], 'lexical'), (['23/1'], [27], 'lexical')],
+                       {'4/1': 'The noun is determined by the English possessive; the Greek article is not '
+                               'separately rendered.',
+                        '10/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.',
+                        '21/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.'}),
+ 'lxx/swete/Ps/43/25': ({5: 'your',
+                         6: 'face',
+                         10: 'our',
+                         11: 'poverty',
+                         13: 'our',
+                         14: 'affliction',
+                         12: 'reported'},
+                        [(['3/1', '5/1'], [5], 'lexical'),
+                         (['8/1', '10/1'], [10], 'lexical'),
+                         (['12/1', '14/1'], [13], 'lexical')],
+                        [(['5/1'], [5], 'lexical'), (['10/1'], [10], 'lexical'), (['14/1'], [13], 'lexical')],
+                        {'3/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.',
+                         '8/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.',
+                         '12/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                 'separately rendered.'}),
+ 'lxx/swete/Ps/44/2': ({1: 'My', 2: 'heart', 11: 'my', 12: 'works', 17: 'My', 18: 'tongue'},
+                       [(['2/1', '4/1'], [1], 'lexical'),
+                        (['9/1', '11/1'], [11], 'lexical'),
+                        (['14/1', '16/1'], [17], 'lexical')],
+                       [(['4/1'], [1], 'lexical'), (['11/1'], [11], 'lexical'), (['16/1'], [17], 'lexical')],
+                       {'2/1': 'The noun is determined by the English possessive; the Greek article is not '
+                               'separately rendered.',
+                        '9/1': 'The noun is determined by the English possessive; the Greek article is not '
+                               'separately rendered.',
+                        '14/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.'})})
+OT_SCOPED_ARTICLES_AND_DATIVE.update({'lxx/swete/Ps/56/2': ({14: 'my', 15: 'soul'},
+                       [(['11/1', '13/1'], [14], 'lexical')],
+                       [(['13/1'], [14], 'lexical')],
+                       {'11/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.'}),
+ 'lxx/swete/Ps/56/4': ({20: 'his', 21: 'mercy', 23: 'his', 24: 'truth'},
+                       [(['16/1', '18/1'], [20], 'lexical'), (['20/1', '22/1'], [23], 'lexical')],
+                       [(['18/1'], [20], 'lexical'), (['22/1'], [23], 'lexical')],
+                       {'16/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.',
+                        '20/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.'}),
+ 'lxx/swete/Ps/56/5': ({4: 'my', 5: 'soul', 22: 'their', 23: 'teeth', 31: 'their', 32: 'tongue'},
+                       [(['3/1', '5/1'], [4], 'lexical'),
+                        (['13/1', '15/1'], [22], 'lexical'),
+                        (['20/1', '22/1'], [31], 'lexical')],
+                       [(['5/1'], [4], 'lexical'), (['15/1'], [22], 'lexical'), (['22/1'], [31], 'lexical')],
+                       {'3/1': 'The noun is determined by the English possessive; the Greek article is not '
+                               'separately rendered.',
+                        '13/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.',
+                        '20/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.'}),
+ 'lxx/swete/Ps/56/6': ({11: 'your', 12: 'glory'},
+                       [(['12/1', '14/1'], [11], 'lexical')],
+                       [(['14/1'], [11], 'lexical')],
+                       {'12/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.'}),
+ 'lxx/swete/Ps/56/7': ({11: 'my', 12: 'soul'},
+                       [(['8/1', '10/1'], [11], 'lexical')],
+                       [(['10/1'], [11], 'lexical')],
+                       {'8/1': 'The noun is determined by the English possessive; the Greek article is not '
+                               'separately rendered.'}),
+ 'lxx/swete/Ps/56/8': ({1: 'My', 2: 'heart', 8: 'my', 9: 'heart'},
+                       [(['2/1', '4/1'], [1], 'lexical'), (['8/1', '10/1'], [8], 'lexical')],
+                       [(['4/1'], [1], 'lexical'), (['10/1'], [8], 'lexical')],
+                       {'2/1': 'The noun is determined by the English possessive; the Greek article is not '
+                               'separately rendered.',
+                        '8/1': 'The noun is determined by the English possessive; the Greek article is not '
+                               'separately rendered.'}),
+ 'lxx/swete/Ps/56/9': ({3: 'my', 4: 'glory'},
+                       [(['2/1', '4/1'], [3], 'lexical')],
+                       [(['4/1'], [3], 'lexical')],
+                       {'2/1': 'The noun is determined by the English possessive; the Greek article is not '
+                               'separately rendered.'}),
+ 'lxx/swete/Ps/56/11': ({2: 'your', 3: 'mercy', 13: 'your', 14: 'truth'},
+                        [(['6/1', '8/1'], [2], 'lexical'), (['13/1', '15/1'], [13], 'lexical')],
+                        [(['8/1'], [2], 'lexical'), (['15/1'], [13], 'lexical')],
+                        {'6/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.',
+                         '13/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                 'separately rendered.'}),
+ 'lxx/swete/Ps/56/12': ({11: 'your', 12: 'glory'},
+                        [(['12/1', '14/1'], [11], 'lexical')],
+                        [(['14/1'], [11], 'lexical')],
+                        {'12/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                 'separately rendered.'})})
+
+OT_SCOPED_ARTICLES_AND_DATIVE.update({'lxx/swete/Ps/58/1': ({28: 'his', 29: 'house'},
+                       [(['16/1', '18/1'], [28], 'lexical')],
+                       [(['18/1'], [28], 'lexical')],
+                       {'16/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.'}),
+ 'lxx/swete/Ps/58/2': ({4: 'my', 5: 'enemies'},
+                       [(['4/1', '6/1'], [4], 'lexical')],
+                       [(['6/1'], [4], 'lexical')],
+                       {'4/1': 'The noun is determined by the English possessive; the Greek article is not '
+                               'separately rendered.'}),
+ 'lxx/swete/Ps/58/4': ({6: 'my', 7: 'soul', 16: 'my', 17: 'lawlessness', 20: 'my', 21: 'sin'},
+                       [(['4/1', '6/1'], [6], 'lexical'),
+                        (['12/1', '14/1'], [16], 'lexical'),
+                        (['16/1', '18/1'], [20], 'lexical')],
+                       [(['6/1'], [6], 'lexical'), (['14/1'], [16], 'lexical'), (['18/1'], [20], 'lexical')],
+                       {'4/1': 'The noun is determined by the English possessive; the Greek article is not '
+                               'separately rendered.',
+                        '12/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.',
+                        '16/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.'}),
+ 'lxx/swete/Ps/58/8': ({8: 'their', 9: 'mouth', 16: 'their', 17: 'lips'},
+                       [(['4/1', '6/1'], [8], 'lexical'), (['10/1', '12/1'], [16], 'lexical')],
+                       [(['6/1'], [8], 'lexical'), (['12/1'], [16], 'lexical')],
+                       {'4/1': 'The noun is determined by the English possessive; the Greek article is not '
+                               'separately rendered.',
+                        '10/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.'}),
+ 'lxx/swete/Ps/58/10': ({4: 'my', 5: 'strength'},
+                        [(['1/1', '3/1'], [4], 'lexical')],
+                        [(['3/1'], [4], 'lexical')],
+                        {'1/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.'}),
+ 'lxx/swete/Ps/58/11': ({1: 'My', 2: 'God', 4: 'his', 5: 'mercy', 11: 'My', 12: 'God', 19: 'my', 20: 'enemies'},
+                        [(['1/1', '3/1'], [1], 'lexical'),
+                         (['4/1', '6/1'], [4], 'lexical'),
+                         (['9/1', '11/1'], [11], 'lexical')],
+                        [(['3/1'], [1], 'lexical'), (['6/1'], [4], 'lexical'), (['11/1'], [11], 'lexical')],
+                        {'1/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.',
+                         '4/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.',
+                         '9/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.'}),
+ 'lxx/swete/Ps/58/12': ({9: 'your', 10: 'law', 15: 'your', 16: 'power', 22: 'my', 23: 'defender'},
+                        [(['7/1', '9/1'], [9], 'lexical'),
+                         (['13/1', '15/1'], [15], 'lexical'),
+                         (['19/1', '21/1'], [22], 'lexical')],
+                        [(['9/1'], [9], 'lexical'), (['15/1'], [15], 'lexical'), (['21/1'], [22], 'lexical')],
+                        {'7/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.',
+                         '13/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                 'separately rendered.',
+                         '19/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                 'separately rendered.'}),
+ 'lxx/swete/Ps/58/13': ({17: 'their', 18: 'pride'},
+                        [(['10/1', '12/1'], [17], 'lexical')],
+                        [(['12/1'], [17], 'lexical')],
+                        {'10/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                 'separately rendered.'}),
+ 'lxx/swete/Ps/58/17': ({12: 'your',
+                         13: 'mercy',
+                         5: 'of',
+                         7: 'strength',
+                         6: 'your',
+                         14: 'in',
+                         15: 'the',
+                         16: 'morning'},
+                        [(['11/1', '13/1'], [12], 'lexical')],
+                        [(['13/1'], [12], 'lexical')],
+                        {'11/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                 'separately rendered.'}),
+ 'lxx/swete/Ps/58/18': ({11: 'my',
+                         12: 'God',
+                         20: 'my',
+                         21: 'God',
+                         23: 'my',
+                         24: 'mercy',
+                         2: 'helper',
+                         1: 'My',
+                         18: 'helper',
+                         17: 'my'},
+                        [(['5/1', '7/1'], [11], 'lexical'),
+                         (['12/1', '14/1'], [20], 'lexical'),
+                         (['15/1', '17/1'], [23], 'lexical')],
+                        [(['7/1'], [11], 'lexical'), (['14/1'], [20], 'lexical'), (['17/1'], [23], 'lexical')],
+                        {'5/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                'separately rendered.',
+                         '12/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                 'separately rendered.',
+                         '15/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                 'separately rendered.'})})
+
 CASES={
  *OT_SCOPED_ARTICLES_AND_DATIVE,
  'mt/wlc/Ps/45/18',
@@ -1305,6 +1580,10 @@ def confirmed(v):
                 prior,=[x for x in previous if x['relation']=='supplied' and set(e['target_ids'])<=set(x['target_ids'])]
                 e={**prior,**e}
             v['edges'].append(e)
+        if ref=='lxx/swete/Ps/43/25':
+            change(v,'direct',{12:('reported','and')})
+            c=exact_edge(v,'direct',['11/1'],[12],'lexical')
+            c['relation']='grammatical'
         for sid,reason in omissions.items():
             a,=[a for a in v['accounting'] if a['id']==ref+'/src/'+sid and a['layer']=='direct']
             require(a['status']=='linked',a)
