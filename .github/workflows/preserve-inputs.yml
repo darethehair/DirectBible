@@ -1,0 +1,67 @@
+name: Preserve durable reader distributions and authoring inputs
+on:
+  push:
+    branches: [preserve-legacy-source]
+    paths: ['.github/workflows/preserve-inputs.yml']
+  workflow_dispatch:
+concurrency:
+  group: preserve-inputs
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: read
+jobs:
+  preserve:
+    if: github.ref == 'refs/heads/preserve-legacy-source' && github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preserve exact original reader distributions and OT source inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p preservation/reader-baseline/{nt,ot} preservation/ot-source-inputs
+          gh api repos/darethehair/DirectBible/actions/artifacts/16649853614/zip > /tmp/pinned-readers.zip
+          echo 'b40bf92f58ca60c579d996ed649141eaf03fb2254695b31d9596a8f290a82b69  /tmp/pinned-readers.zip' | sha256sum -c -
+          unzip -p /tmp/pinned-readers.zip nt.zip > /tmp/nt.zip
+          echo '4dfd7f80f3aaed2bc54e6de477e8884f4e9420f2a964dbd9edfdd177acc49e00  /tmp/nt.zip' | sha256sum -c -
+          mkdir /tmp/nt-unzip
+          unzip -q /tmp/nt.zip -d /tmp/nt-unzip
+          tar -xf "$(find /tmp/nt-unzip -type f -name '*.tar' -print -quit)" -C preservation/reader-baseline/nt
+          python3 integration/fetch-pinned-ot.py integration/pinned-ot-manifest.json preservation/reader-baseline/ot
+          python3 preservation/ot/tools/fetch_pilot_sources.py preservation/ot-source-inputs
+          python3 preservation/ot/tools/fetch_pilot_sources.py preservation/ot-source-inputs --verify-only
+      - name: Reproduce final Malachi chapter twice from preserved authoring files
+        run: |
+          set -euo pipefail
+          greek=$(python3 -c 'import json;print(" ".join(json.load(open("preservation/ot/pilot/release-scope/malachi-3.json"))["greek"]))')
+          for n in 1 2; do
+            mkdir -p "/tmp/rebuild-$n"
+            python3 preservation/ot/tools/preflight_chapter.py preservation/ot-source-inputs "/tmp/rebuild-$n" Mal 3 --complete --greek $greek --output "/tmp/rebuild-$n/chapter.json"
+          done
+          cmp /tmp/rebuild-1/chapter.json /tmp/rebuild-2/chapter.json
+          sha256sum /tmp/rebuild-1/chapter.json
+      - name: Persist verified inputs without expiring artifacts
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          root=Path('preservation')
+          files={}
+          for folder in ('reader-baseline','ot-source-inputs'):
+              for p in sorted((root/folder).rglob('*')):
+                  if p.is_file():
+                      with p.open('rb') as f: files[str(p.relative_to(root))]=hashlib.file_digest(f,'sha256').hexdigest()
+                      if p.stat().st_size>=95_000_000:
+                          raise SystemExit(f'File too large for direct Git storage: {p}')
+          (root/'input-checksums.json').write_text(json.dumps(files,indent=2)+'\n')
+          print('Verified input files:',len(files))
+          PY
+          git add -f preservation/reader-baseline preservation/ot-source-inputs preservation/input-checksums.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Preserve verified reader distributions and pinned OT authoring inputs"
+          git push origin HEAD:refs/heads/preserve-legacy-source
