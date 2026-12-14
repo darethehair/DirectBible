@@ -36,6 +36,31 @@ try {
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#verse")?.value==="2");
  await frame.locator("#db-previous").click();
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#verse")?.value==="1");
+ // Exercise the actual publishing dialog and popup, not just shell navigation.
+ async function pdfPreview(reference,preset,options={}){
+   await frame.getByRole("button",{name:"PDF lab",exact:true}).click();
+   const dialog=frame.locator("dialog").filter({has:frame.getByRole("heading",{name:"DirectBible PDF lab",exact:true})});
+   await dialog.getByRole("textbox",{name:"Verse reference"}).fill(reference);
+   await dialog.getByLabel("Preset",{exact:true}).selectOption(preset);
+   for(const [label,value] of Object.entries(options))await dialog.getByLabel(label,{exact:true}).selectOption(value);
+   const opened=page.waitForEvent("popup");
+   await dialog.getByRole("button",{name:"Preview / print",exact:true}).click();
+   const report=await opened;
+   await report.waitForFunction(()=>document.body.textContent.includes("Report not generated:")||[...document.querySelectorAll("button")].some(b=>b.textContent==="Print / Save PDF"&&!b.disabled),null,{timeout:120000});
+   const failure=await report.locator("body").innerText();
+   assert.ok(!failure.includes("Report not generated:"),failure.slice(0,500));
+   await dialog.getByRole("button",{name:"Close",exact:true}).click();
+   return report;
+ }
+ const johnReport=await pdfPreview("John 1-2","reading",{"Reading columns":"2","Word statistics":"yes","Chapter summaries":"yes"});
+ assert.equal(await johnReport.locator(".reading-paragraph sup").count(),76);
+ assert.equal(await johnReport.locator(".reading-paragraph").count(),11);
+ assert.ok(await johnReport.locator("body").innerText().then(t=>t.includes("In the beginning was the Word")&&t.includes("Scripture statistics")&&t.includes("SBL Greek New Testament")));
+ assert.equal(await johnReport.locator(".editorial-overview").count(),2);
+ const pdfBytes=await johnReport.pdf({preferCSSPageSize:true,printBackground:true});
+ assert.equal(pdfBytes.subarray(0,5).toString(),"%PDF-");
+ assert.ok(pdfBytes.length>10000,"PDF unexpectedly small");
+ await johnReport.close();
  await frame.locator("#ref").fill("connections Matthew");
  await frame.locator("#refForm").getByRole("button",{name:"Go",exact:true}).click();
  await frame.locator("#db-connections-dialog").getByText("Scripture Connections — Matthew",{exact:true}).waitFor();
@@ -85,6 +110,14 @@ try {
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#verse-select")?.value==="2");
  await frame.locator("#directbible-verses").getByRole("button",{name:"1",exact:true}).click();
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#verse-select")?.value==="1");
+ const otReport=await pdfPreview("Genesis 1:1-3","parallel",{"Word statistics":"yes"});
+ assert.ok(await otReport.locator(".original-mt").count()>=3,"Hebrew output missing");
+ assert.ok(await otReport.locator(".editions").count()>=3,"Mapped comparison missing");
+ const otText=await otReport.locator("body").innerText();
+ assert.ok(otText.includes("Westminster Leningrad Codex")&&otText.includes("Swete")&&otText.includes("Scripture statistics"));
+ const otPdf=await otReport.pdf({preferCSSPageSize:true,printBackground:true});
+ assert.equal(otPdf.subarray(0,5).toString(),"%PDF-");
+ await otReport.close();
  await frame.locator("#passage-query").fill("John 1:1");
  await frame.locator("#find-passage").click();
  await frame.locator("#ref").waitFor({timeout:60000});
