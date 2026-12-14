@@ -30,3 +30,9 @@ Final handoff rehashed all **1,265 NT files** and **1,156 OT files**. Every file
 4. **Approved protected edits:** none in this assignment. Keep a separate approved change register and rerun the respective legacy verification gates if revisions are later authorized. Cross-project publishing and deployment remain with the application/publishing workstream.
 
 No account usage meter was available; only measurable run times and input/output counts are reported. None of the findings above requires an immediate decision to continue collecting evidence.
+
+## Supplemental closeout
+
+- [NT reading audit](12-nt-literal-variant-review.md): all **7,939 displayed Greek verses** match the exact SBLGNT publisher pin after the specified normalization. The pinned reader's English nevertheless follows different readings at **1 Corinthians 2:1** and **Hebrews 2:9**; the Hebrews editorial note also incorrectly describes what the pinned reader displays. The source-faithful action, if approved, is to reconcile the English, links and notes with the preserved Greek.
+- [Shared-edge audit](13-shared-and-wide-edge-triage.md): 73 narrow repeated-surface evidence rows reduce to 64 target sets; grouping often represents one idiom. **Swete Isaiah 40:10** has a confirmed distinguishable two-title collision and a documented link-only proposal. The remaining broad groups were prioritized, not semantically certified.
+- The [issue register](issue-register.json) lists confirmed findings and open decisions separately. No protected changes are approved or applied by this audit. A fresh release or protected correction requires the normal approval and verification gates.
