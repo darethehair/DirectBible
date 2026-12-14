@@ -43,10 +43,11 @@ for f in chapters:
   totals['unchanged NT verses']+=len(read(f)['verses'])
   continue
  assert str(key) in delta['nt'],key
- number=delta['nt'][str(key)]['verse']
+ spec=delta['nt'][str(key)]
+ numbers=spec.get('verses',[spec.get('verse')])
  for x,y in zip(read(f)['verses'],read(dest)['verses'],strict=True):
   assert x['v']==y['v']
-  if x['v']!=number:
+  if x['v'] not in numbers:
    assert x==y
    totals['unchanged NT verses']+=1
   else:
