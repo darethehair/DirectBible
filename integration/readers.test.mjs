@@ -66,6 +66,15 @@ try {
  assert.ok(await hebrewsNotes.locator(".publication-notes").innerText().then(t=>t.includes("Hebrews 2:9 (NT)")&&t.includes("χωρὶς θεοῦ")));
  assert.ok(await hebrewsNotes.locator(".publication-notes a").evaluateAll(links=>links.length>0&&links.every(a=>!!document.getElementById(decodeURIComponent(a.hash.slice(1))))));
  await hebrewsNotes.close();
+ const studyAppendices=await pdfPreview("John 1:19-28","study",{"Historical timeline (NT)":"yes","Geography (NT)":"yes","Manuscript (NT)":"yes"});
+ const appendixText=await studyAppendices.locator("body").innerText();
+ assert.ok(appendixText.includes("Historical timeline")&&appendixText.includes("Biblical geography")&&appendixText.includes("Codex Sinaiticus excerpts"));
+ assert.ok(!appendixText.includes("Unavailable:"),"Optional appendix failed: "+appendixText.slice(-2500));
+ assert.ok(await studyAppendices.locator('svg[aria-label="Schematic coordinates of biblical place candidates"] circle').count()>0,"Mapped places missing");
+ assert.ok(await studyAppendices.locator("figure figcaption").count()>0,"Sinaiticus crop geometry missing");
+ assert.ok(appendixText.includes("CC BY-NC-SA 3.0")&&appendixText.includes("OpenBible.info"));
+ await studyAppendices.close();
+
 
  // Full canonical reading export must use the completed installed corpus.
  const wholeBible=await pdfPreview("Bible","reading",{"Whole Bible OT source":"mt","Reading columns":"2","Word statistics":"yes"});
@@ -169,6 +178,15 @@ try {
  assert.ok(noteText.includes("(MT)")&&noteText.includes("(LXX)"),"Missing source-specific OT notes");
  assert.ok(await nativeNotes.locator(".publication-notes a").evaluateAll(links=>links.length>0&&links.every(a=>!!document.getElementById(decodeURIComponent(a.hash.slice(1))))));
  await nativeNotes.close();
+ const manuscriptLinks=await pdfPreview("Genesis 1:1","parallel",{"OT manuscript material":"refs"});
+ const manuscriptText=await manuscriptLinks.locator("body").innerText();
+ assert.ok(manuscriptText.includes("Old Testament manuscripts")&&manuscriptText.includes("Leningrad Codex")&&manuscriptText.includes("Masoretica external lookup"));
+ assert.ok(await manuscriptLinks.locator('a[href*="masoretica.org"]').count()>=2);
+ await manuscriptLinks.close();
+ const oldGreekReport=await pdfPreview("Daniel 7:13","parallel",{"OT manuscript material":"refs"});
+ assert.ok(await oldGreekReport.locator("body").innerText().then(t=>t.includes("Alexandrinus preserves Theodotion Daniel")));
+ await oldGreekReport.close();
+
 
  await frame.locator("#passage-query").fill("John 1:1");
  await frame.locator("#find-passage").click();
