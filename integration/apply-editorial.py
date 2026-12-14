@@ -67,6 +67,10 @@ def nt_verse(v, slug, prepared=None):
             alter('literal',pos,[text],word,g['ids'][0])
             explicit_literal_article=(slug=='2corinthians' and v['v']==7 and pos==1 and text=='ἡ'
                                       and v['alignment']['greek'][2]['text']=='ἐλπὶς')
+            explicit_literal_article|=(slug=='1timothy' and v['v']==21 and pos==7 and text=='Ἡ'
+                                       and v['alignment']['greek'][8]['text']=='χάρις')
+            explicit_literal_article|=(slug=='luke' and v['v']==26 and pos==4 and text=='τοῦ'
+                                       and v['alignment']['greek'][5]['text']=='ῥήματος')
             require(explicit_literal_article != any(g['ids'][0] in t['ids'] for t in v['alignment']['dgt']),
                     (slug,pos,'unexpected direct link state'))
         if slug=='1corinthians' and v['v']==3 and updates[0][1]=='ἐὰν':
@@ -93,6 +97,10 @@ def nt_verse(v, slug, prepared=None):
             require(v['alignment']['greek'][0]['text']=='ἔγραψα',slug)
             alter('literal',0,['14 I have written'],'I have written','w8')
             token('greek','w8')['gloss']='I have written'
+        if slug=='2thessalonians' and v['v']==8 and updates[0][1]=='ἐν':
+            require(v['alignment']['greek'][3]['text']=='διδόντος',slug)
+            alter('literal',3,['{8} inflicting'],'inflicting','w4')
+            token('greek','w4')['gloss']='inflicting'
     for k in ('literal','dgt'):
         v[k]=''.join(t['text']+t['after'] for t in v['alignment'][k])
         if slug in ('1corinthians','hebrews') and not prepared:
@@ -544,7 +552,8 @@ def apply(base,out,pins):
                 ('1corinthians',13,3,0,['G2532','CONJ + G1437=COND','Even if'],'Even'),
                 ('2corinthians',1,7,7,['G6063','V-RAP-NPM','{7} knowing'],'knowing'),
                 ('john',8,8,2,['G2736','PREP + G2955=V-AAP-NSM','being stooped low'],'down'),
-                ('1john',2,14,0,['G1125','V-2AAI-1S','14 I have written'],'I have written')]:
+                ('1john',2,14,0,['G1125','V-2AAI-1S','14 I have written'],'I have written'),
+                ('2thessalonians',1,8,3,['G1325','V-PAP-GSM','{8} inflicting'],'inflicting')]:
             i=next(i for i,ref in enumerate(con['refs']) if ref[:3]==[slug,ch,vn])
             entry=con['morphology'][str(i)][str(pos)]
             require(entry==expected,(slug,ch,vn,entry))

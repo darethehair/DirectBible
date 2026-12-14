@@ -130,6 +130,14 @@ with sync_playwright() as w:
     expect(src).to_have_class(re.compile(r'\bactive\b'))
    if (slug,ch,v)==('colossians',1,22):
     expect(p.locator('#literal')).not_to_contain_text('22 in',use_inner_text=False)
+   if (slug,ch,v)==('2thessalonians',1,8):
+    expect(p.locator('#literal')).to_contain_text('in flame of fire, inflicting',use_inner_text=False)
+    expect(p.locator('#literal')).not_to_contain_text('{8}',use_inner_text=False)
+   if (slug,ch,v)==('1timothy',6,21):
+    expect(p.locator('#literal')).to_contain_text('The grace with you.',use_inner_text=False)
+    expect(p.locator('#english [data-ids="s8"]')).to_have_count(0)
+   if (slug,ch,v)==('luke',20,26):
+    expect(p.locator('#english [data-ids="s5"]')).to_have_count(0)
    print(width,slug,ch,v,len(rows),flush=True)
   for ref,r,source,target,eng,*layers in CASES:
    layer=layers[0] if layers else 'direct'
