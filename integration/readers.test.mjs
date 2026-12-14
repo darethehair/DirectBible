@@ -61,6 +61,21 @@ try {
  assert.equal(pdfBytes.subarray(0,5).toString(),"%PDF-");
  assert.ok(pdfBytes.length>10000,"PDF unexpectedly small");
  await johnReport.close();
+ // Full canonical reading export must use the completed installed corpus.
+ const wholeBible=await pdfPreview("Bible","reading",{"Whole Bible OT source":"mt","Reading columns":"2","Word statistics":"yes"});
+ const wholeText=await wholeBible.locator("body").innerText();
+ assert.ok(!wholeText.includes("Whole Bible unavailable"),"Complete OT snapshot rejected");
+ assert.ok(wholeText.includes("Old Testament — MT")&&wholeText.includes("New Testament"));
+ assert.ok(wholeText.includes("Genesis 1")&&wholeText.includes("Malachi 3")&&wholeText.includes("Matthew 1")&&wholeText.includes("Revelation 22"));
+ const ntHeadings=await wholeBible.locator(".chapter-heading").allTextContents();
+ assert.ok(ntHeadings.includes("Matthew 1")&&ntHeadings.includes("Revelation 22"));
+ assert.ok(wholeText.includes("Westminster Leningrad Codex")&&wholeText.includes("SBL Greek New Testament"));
+ const wholePdf=await wholeBible.pdf({preferCSSPageSize:true,printBackground:true,timeout:180000});
+ assert.equal(wholePdf.subarray(0,5).toString(),"%PDF-");
+ assert.ok(wholePdf.length>1000000,"Full Bible PDF unexpectedly small");
+ console.log("Whole Bible PDF generated:",wholePdf.length,"bytes");
+ await wholeBible.close();
+
  await frame.locator("#ref").fill("connections Matthew");
  await frame.locator("#refForm").getByRole("button",{name:"Go",exact:true}).click();
  await frame.locator("#db-connections-dialog").getByText("Scripture Connections — Matthew",{exact:true}).waitFor();
