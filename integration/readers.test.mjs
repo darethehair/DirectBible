@@ -42,7 +42,11 @@ try {
    const dialog=frame.locator("dialog").filter({has:frame.getByRole("heading",{name:"DirectBible PDF lab",exact:true})});
    await dialog.getByRole("textbox",{name:"Verse reference"}).fill(reference);
    await dialog.getByLabel("Preset",{exact:true}).selectOption(preset);
-   for(const [label,value] of Object.entries(options))await dialog.getByLabel(label,{exact:true}).selectOption(value);
+   for(const [label,value] of Object.entries(options)){
+     const control=dialog.getByLabel(label,{exact:true});
+     await control.evaluate(e=>{const group=e.closest("details");if(group)group.open=true});
+     await control.selectOption(value);
+   }
    const opened=page.waitForEvent("popup");
    await dialog.getByRole("button",{name:"Preview / print",exact:true}).click();
    const report=await opened;
