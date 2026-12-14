@@ -74,6 +74,13 @@ try {
  assert.equal(wholePdf.subarray(0,5).toString(),"%PDF-");
  assert.ok(wholePdf.length>1000000,"Full Bible PDF unexpectedly small");
  console.log("Whole Bible PDF generated:",wholePdf.length,"bytes");
+ assert.equal(await wholeBible.locator(".publication-contents a").count(),66,"Missing book contents entries");
+ const mtContents=await wholeBible.locator(".publication-contents a").evaluateAll(links=>links.map(a=>({label:a.textContent,target:!!document.getElementById(a.hash.slice(1))})));
+ assert.ok(mtContents.every(x=>x.target),"Broken internal book link");
+ assert.equal(mtContents[0].label,"Genesis");
+ assert.equal(mtContents[65].label,"Revelation");
+ assert.equal(await wholeBible.locator(".ot-reading-paragraph > span[id]").count(),23213,"Unexpected native OT record count");
+ assert.equal(await wholeBible.locator(".reading-paragraph sup").count(),7939,"Unexpected native NT verse count");
  await wholeBible.close();
  const greekBible=await pdfPreview("Bible","reading",{"Whole Bible OT source":"lxx","Reading columns":"2","Word statistics":"yes"});
  const greekText=await greekBible.locator("body").innerText();
@@ -84,6 +91,13 @@ try {
  assert.equal(greekPdf.subarray(0,5).toString(),"%PDF-");
  assert.ok(greekPdf.length>1000000,"LXX-based full Bible PDF unexpectedly small");
  console.log("LXX-based whole Bible PDF generated:",greekPdf.length,"bytes");
+ assert.equal(await greekBible.locator(".publication-contents a").count(),66,"Missing book contents entries");
+ const lxxContents=await greekBible.locator(".publication-contents a").evaluateAll(links=>links.map(a=>({label:a.textContent,target:!!document.getElementById(a.hash.slice(1))})));
+ assert.ok(lxxContents.every(x=>x.target),"Broken internal book link");
+ assert.equal(lxxContents[0].label,"Genesis");
+ assert.equal(lxxContents[65].label,"Revelation");
+ assert.equal(await greekBible.locator(".ot-reading-paragraph > span[id]").count(),22958,"Unexpected native OT record count");
+ assert.equal(await greekBible.locator(".reading-paragraph sup").count(),7939,"Unexpected native NT verse count");
  await greekBible.close();
 
 
