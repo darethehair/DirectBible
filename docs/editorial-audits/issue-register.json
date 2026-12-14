@@ -1,0 +1,102 @@
+{
+  "status": "Audit evidence only. No protected corrections approved or applied.",
+  "revisions": {
+    "nt": "6c388d2280b9b4bb6b65ea8704588d548cedbdea",
+    "ot": "edc45dcd9c9eaa1b73f3e35df63eae6a16837652",
+    "directbible_overviews": "567663356d4c41121fc48ca42103981957b0827b"
+  },
+  "findings": [
+    {
+      "id": "ot-mt-josh-24-31-direct",
+      "native_id": "mt/wlc/Josh/24/31",
+      "type": "wording_and_edge",
+      "observed": "The second Joshua occurrence is rendered and linked as 'he set it up' in direct English; literal retains the name.",
+      "disposition": "confirmed",
+      "prototype_only": "after Joshua",
+      "approval": "not sought or granted"
+    },
+    {
+      "id": "ot-mt-neh-7-69-literal",
+      "native_id": "mt/wlc/Neh/7/69",
+      "type": "quantity_and_note",
+      "observed": "Literal and note say 'three' where the pointed source says 'thirty'; direct 530 is correct.",
+      "disposition": "confirmed",
+      "prototype_only": "Use thirty in literal and correct its explanatory note; leave direct and the Swete quantity unchanged.",
+      "approval": "not sought or granted"
+    },
+    {
+      "id": "ot-swete-neh-20-33-direct",
+      "native_id": "lxx/swete/Neh/20/33",
+      "type": "wording_and_edge",
+      "observed": "The God occurrence links to 'service'; literal reads 'God'.",
+      "disposition": "confirmed",
+      "prototype_only": "house of our God",
+      "approval": "not sought or granted"
+    },
+    {
+      "id": "ot-swete-theos-partial-direct-links",
+      "native_ids": [
+        "lxx/swete/Exod/23/13",
+        "lxx/swete/2Chr/28/25",
+        "lxx/swete/Job/6/10"
+      ],
+      "type": "occurrence_alignment",
+      "observed": "Direct English includes Gods/God, but the relevant Greek source occurrence leads only to a preposition.",
+      "disposition": "confirmed",
+      "prototype_only": "Validate and extend the correct noun edge without capturing the neighboring adjective or pronoun.",
+      "approval": "not sought or granted"
+    },
+    {
+      "id": "ot-swete-mal-2-14-covenant-link",
+      "native_id": "lxx/swete/Mal/2/14",
+      "type": "occurrence_alignment",
+      "observed": "The direct edge from διαθήκης (src/25/1) reaches only 'of'; the English noun 'covenant' is attached to σου (src/26/1) together with 'your'. Literal retains 'of covenant'.",
+      "disposition": "confirmed",
+      "approval": "not sought or granted",
+      "prototype_only": "Keep English 'the wife of your covenant'; connect covenant to διαθήκης and retain your on σου."
+    },
+    {
+      "id": "ot-swete-representative-lemma-errors",
+      "native_ids": [
+        "lxx/swete/2Chr/36/22",
+        "lxx/swete/2Chr/36/23",
+        "lxx/swete/Job/9/18",
+        "lxx/swete/Ezra/3/7",
+        "lxx/swete/Exod/30/38",
+        "lxx/swete/Ezek/40/7"
+      ],
+      "type": "metadata",
+      "observed": "Representative proper-name, verb, drink, relative and architectural occurrences are tagged as unrelated divine-title lemmas.",
+      "disposition": "confirmed_examples_family_open",
+      "approval": "not sought or granted"
+    },
+    {
+      "id": "nt-literal-title-carry-through",
+      "native_ids": [
+        "nt/sblgnt/romans/3/26",
+        "nt/sblgnt/2timothy/2/14"
+      ],
+      "type": "literal_and_metadata",
+      "observed": "Literal reproduces the Greek source token for God or Lord, with a synthetic source-table tag; direct English independently supplies the correct title.",
+      "disposition": "confirmed_ship_behavior_authoring_review_open",
+      "approval": "not sought or granted"
+    },
+    {
+      "id": "ot-divine-name-policy",
+      "type": "edition_consistency",
+      "observed": "Current MT layers mix Yahweh, YHWH, and LORD. Legacy policy and distinct titles must be considered before proposing a project-wide rule.",
+      "disposition": "findings_verified_policy_unresolved",
+      "approval": "not sought or granted"
+    },
+    {
+      "id": "ot-direct-grammar-stacking",
+      "type": "wording",
+      "observed": "Targeted screen and context triage found 74 visible issues, with separate legitimate and lower-confidence groups. Resolve source and edges before proposing ordinary English cleanup.",
+      "disposition": "representatives_confirmed_bulk_queue_open",
+      "approval": "not sought or granted"
+    }
+  ],
+  "approved_corrections": [],
+  "potential_editorial_notes": "08-translation-notes.md",
+  "unresolved_correspondence_review": "correspondence-review-queue.json"
+}
