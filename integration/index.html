@@ -380,6 +380,7 @@ function installConnections(){
  function choice(label,values){const l=make('label'),select=make('select');select.setAttribute('aria-label',label);for(const [value,text] of values){const o=make('option',text);o.value=value;select.append(o)}l.append(label+' ',select);settings.append(l,' ');return select}
  const preset=choice('Preset',[['study','Study'],['reading','Bible Reading'],['parallel','Parallel']]);
  const bibleEdition=choice('Whole Bible OT source',[['mt','Hebrew / Aramaic MT'],['lxx','Greek LXX']]);
+ const contentsOption=choice('Table of contents',[['auto','Automatic for books and Testaments'],['yes','Include'],['no','Omit']]);
  const columns=choice('Reading columns',[['1','Single'],['2','Classic double column']]);
  const disclaimer=choice('Introduction',[['yes','Include'],['no','Omit']]);
  const verseNumbers=choice('Verse numbers',[['yes','Include'],['no','Omit']]);
@@ -424,7 +425,11 @@ function installConnections(){
  d.head.append(el('style','@page{margin:20mm 17mm;'+pageDecorations+'} @media print{h1,h2,h3,h4{break-after:avoid}p{orphans:2;widows:2}.source-attribution{break-inside:avoid}a{color:inherit}img,svg{max-width:100%;height:auto}} .source-attribution{border-top:1px solid #aaa;margin-top:1.5rem;padding-top:.5rem;font:9pt/1.45 system-ui;color:#444}.source-attribution h2{font-size:10pt;margin:.25rem 0}.source-attribution p{margin:.3em 0}'));
  const print=el('button','Print / Save PDF');print.disabled=true;print.onclick=()=>popup.print();d.body.append(print,el('h1',target),el('p','DirectBible · AI Direct Bible Translation (AIDBT)'));
  if(disclaimer.value==='yes')d.body.append(el('p','About this edition: AIDBT is an AI-assisted translation project based on original-language Scripture. This experimental edition is not an official ecclesiastical translation; readers are encouraged to consult the source texts and other translations. Editorial notes are distinct from Scripture.'));
- const reportRefs=[],otReportRefs=new Map();
+ const reportRefs=[],otReportRefs=new Map(),bookEntries=[];
+ function bookStart(parent,name,edition){const h=el('h1',name);h.id='book-'+edition+'-'+name.replace(/[^a-z0-9]/gi,'-').toLowerCase();h.className='publication-book';if(bookEntries.length)h.style.breakBefore='page';parent.append(h);bookEntries.push({label:name,edition,id:h.id});}
+ const contents=el('nav');contents.className='publication-contents';d.body.append(contents);
+ d.head.append(el('style','.publication-book{font-size:1.6em;text-align:center;margin:1em 0 .5em;column-span:all;break-after:avoid}.publication-contents{break-after:page}.publication-contents ol{columns:2;column-gap:2rem;padding-left:1.5rem}.publication-contents li{break-inside:avoid;margin:.25em 0}.publication-contents a{text-decoration:none;color:inherit}.publication-contents:empty{display:none}.reading-paragraph,.ot-reading-paragraph{margin:0 0 .65em;line-height:inherit;orphans:2;widows:2}.chapter-heading{font-size:1.05em;margin:.75em 0 .25em}.verse-number{font-size:.65em;vertical-align:super}.publication-contents h2{font-size:1.4em}'));
+
  function rememberOT(ed,id,ref){const parts=id.split('/');if(parts.length<5)return;otReportRefs.set(id,{edition:ed,code:parts[2],chapter:parts[3],verse:parts[4],label:ref,oldGreek:parts[1]==='swete-old-greek'})}
  const totals=new Map(),seenStats=new Set(),missingOverviews=new Set(),shownOverviews=new Set();
  const wordCount=(text,edition,layer)=>{const locale=layer===0?(edition==='mt'?'he':'el'):'en';return typeof Intl.Segmenter==='function'?[...new Intl.Segmenter(locale,{granularity:'word'}).segment(text)].filter(x=>x.isWordLike).length:(text.match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}]*/gu)||[]).length};
@@ -449,7 +454,7 @@ function installConnections(){
  for(const entry of entries){
  const first=parsed?+c:1,last=parsed?(end?(v&&!ev?first:+end):first):index[entry.slug].length,from=v?+v:null,to=end?(v&&!ev?+end:ev?+ev:null):v?+v:null;
  if(first<1||last<first||last>index[entry.slug].length)throw Error('Invalid chapter range');
- overview(content,entry.name,null,'nt');
+ if(!parsed||contentsOption.value==='yes')bookStart(content,entry.name,'nt');overview(content,entry.name,null,'nt');
  const paragraphs=await comparisonResource('nt-report-paragraphs/'+entry.slug,()=>comparisonJSON('nt/data/'+entry.slug+'/paragraphs.json'));
  for(let ch=first;ch<=last;ch++){
  const path='nt/data/'+entry.slug+'/'+String(ch).padStart(2,'0')+'.json',chapter=await comparisonResource(path,()=>comparisonJSON(path));
@@ -495,7 +500,7 @@ function installConnections(){
  const ids=new Set(groups.flatMap(g=>[...g.mt,...g.lxx])),neededBooks=new Set([...ids].map(id=>id.split('/')[2])),found=new Map();
  for(const part of idx.parts.verses.filter(p=>neededBooks.has(p.book))){for(const verse of await loadPart(part))if(ids.has(verse.id))found.set(verse.id,verse);if(found.size===ids.size)break}
  if(found.size!==ids.size)throw Error('Incomplete mapped Scripture data for '+name);
- wrapper.append(el('h2',name));overview(wrapper,name,null,anchor);
+ bookStart(wrapper,name,'parallel');overview(wrapper,name,null,anchor);
  for(const g of groups){if(anchor==='mt'){const selectedId=g.mt.find(id=>wanted.has(id));if(selectedId)overview(wrapper,name,selectedId.split('/')[3],'mt')}
  const row=el('section'),grid=el('div');grid.className='editions';row.append(grid);
  for(const ed of ['mt','lxx']){
@@ -527,10 +532,10 @@ function installConnections(){
  if(found.size===wanted.size)break;
  }
  if(found.size!==wanted.size)throw Error('Incomplete '+label+' data for '+name);
- overview(content,name,null,ed);let previousChapter='',paragraph=null;
- for(const n of nav){const verse=found.get(n.id),id=n.id.split('/'),ch=id[3],vlabel=id[4]+(id[5]?' '+id[5]:'');if(ch!==previousChapter){const h=el('h2',name+' '+ch);h.style.breakAfter='avoid';content.append(h);previousChapter=ch;paragraph=null;overview(content,name,ch,ed)}
+ if(!parsed||contentsOption.value==='yes')bookStart(content,name,ed);overview(content,name,null,ed);let previousChapter='',paragraph=null;
+ for(const n of nav){const verse=found.get(n.id),id=n.id.split('/'),ch=id[3],vlabel=id[4]+(id[5]?' '+id[5]:'');if(ch!==previousChapter){const h=el('h2',name+' '+ch);h.className='chapter-heading';h.style.breakAfter='avoid';content.append(h);previousChapter=ch;paragraph=null;overview(content,name,ch,ed)}
  const values=[verse.source_text,verse.layers.transliteration.text,verse.layers.literal.text,verse.layers.direct.text];if(values.some(x=>typeof x!=='string'))throw Error('Missing layer: '+n.native_reference);rememberOT(ed,n.id,n.native_reference);tally(ed,n.id,values);
- if(reading){if(!paragraph){paragraph=el('p');paragraph.style.cssText='line-height:1.55;orphans:2;widows:2';content.append(paragraph)}if(paragraph.childNodes.length)paragraph.append(' ');if(verseNumbers.value==='yes')paragraph.append(el('sup',vlabel),' ');paragraph.append(values[3]);}
+ if(reading){if(!paragraph){paragraph=el('p');paragraph.className='ot-reading-paragraph';content.append(paragraph)}if(paragraph.childNodes.length)paragraph.append(' ');const span=el('span');span.id='verse-'+ed+'-'+(n.native_reference||name+' '+ch+':'+vlabel);if(verseNumbers.value==='yes'){const number=el('sup',vlabel);number.className='verse-number';span.append(number,' ')}span.append(values[3]);paragraph.append(span);}
  else{const section=el('section');section.append(el('h3',n.native_reference||name+' '+ch+':'+vlabel));const grid=el('div');grid.className='layers'+(preset.value==='parallel'?' parallel':'');values.forEach((value,i)=>{if(!layers[i])return;const p=el('p'),span=el('span',value);p.append(el('small',['Original language','Transliteration','AIDBT Literal English','AIDBT Direct English'][i]),span);if(ed==='mt'&&i===0){span.dir='rtl';p.className='original-mt'}grid.append(p)});section.append(grid);content.append(section)}
  total++;
  }
@@ -550,10 +555,13 @@ function installConnections(){
  d.body.append(el('h1','Old Testament — '+bibleEdition.value.toUpperCase()));await renderOT();
  const heading=el('h1','New Testament');heading.style.breakBefore='page';d.body.append(heading);await renderNT();
  }else if(nt)await renderNT();else await renderOT();
+ if(contentsOption.value==='yes'||(contentsOption.value==='auto'&&bookEntries.length>1)){
+ contents.append(el('h2','Contents'));const list=el('ol');for(const book of bookEntries){const li=el('li'),link=el('a',book.label+(selected.length>1?' ('+book.edition.toUpperCase()+')':''));link.href='#'+book.id;li.append(link);list.append(li)}contents.append(list);
+ }else contents.remove();
  if(include){const section=el('div');section.append(el('h2','Scripture connections'),el('p','Existing indexed connections; editorial categories remain under review.'));
  const scope=(wholeNT||wholeOT)?scriptureConnections:matches(target.replace(/[–—]/g,'-'));
- const appendRef=(p,reference)=>{const id='verse-'+reference;if(d.getElementById(id)){const link=el('a',reference);link.href='#'+encodeURIComponent(id);p.append(link)}else p.append(reference)};
- for(const row of scope){const p=el('p');appendRef(p,row[0]);p.append(' ↔ ');appendRef(p,row[1]);if(row[2]!==row[1]){p.append(' · LXX ');appendRef(p,row[2])}p.append(' · '+(row[4]||'Candidate')+' — '+row[3]);section.append(p);
+ const appendRef=(p,reference,edition='nt')=>{const id='verse-'+(edition==='nt'?'':edition+'-')+reference;if(d.getElementById(id)){const link=el('a',reference);link.href='#'+encodeURIComponent(id);p.append(link)}else p.append(reference)};
+ for(const row of scope){const p=el('p');appendRef(p,row[0]);p.append(' ↔ ');appendRef(p,row[1],'mt');if(row[2]!==row[1]||d.getElementById('verse-lxx-'+row[2])){p.append(' · LXX ');appendRef(p,row[2],'lxx')}p.append(' · '+(row[4]||'Candidate')+' — '+row[3]);section.append(p);
  if(relatedText.value==='text'){for(const [reference,ed] of (nt?[[row[1],'mt'],[row[2],'lxx']]:[[row[0],'nt']])){try{const values=await comparisonLayers(reference,ed);section.append(el('p',reference+' ('+ed.toUpperCase()+') — '+values[3]))}catch(e){section.append(el('p',reference+' ('+ed.toUpperCase()+'): text unavailable'))}}}
  }if(!scope.length)section.append(el('p','No indexed connections for this selection.'));d.body.append(section)}
  if(missingOverviews.size){const note=el('p','Requested editorial material unavailable or not mapped to native numbering: '+[...missingOverviews].join('; '));d.body.append(note)}
