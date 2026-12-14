@@ -147,11 +147,170 @@ PARTIAL_FINITE_VERB_CASES={'mt/wlc/Job/2/13': ('Job 2:13',
                          {4: 'did', 5: 'so', 6: 'again'},
                          {'2/1': [4, 5], '5/1': [6]},
                          {'2/1': [2, 3], '5/1': [6]})}
+COMPOUND_NUMBER_LINK_CASES={'mt/wlc/Gen/5/5': ('Genesis 5:5',
+                    {11: '930'},
+                    {'01BBm/1': [11], '01qKL/1': [11], '01p4D/1': [11], '01p4D/2': [11]},
+                    {'01BBm/1': [10], '01qKL/1': [11], '01p4D/1': [13], '01p4D/2': [14]}),
+ 'lxx/swete/Exod/39/2': ('Exodus 39:2',
+                         {18: '1,775'},
+                         {'13/1': [18], '14/1': [18], '15/1': [18], '16/1': [18]},
+                         {'13/1': [17, 18], '14/1': [19, 20], '15/1': [21], '16/1': [22]}),
+ 'lxx/swete/Num/31/32': ('Numbers 31:32',
+                         {27: 'seventy-five', 28: 'thousand'},
+                         {'19/1': [27], '20/1': [27], '21/1': [27], '22/1': [28]},
+                         {'19/1': [25], '20/1': [26], '21/1': [27], '22/1': [28]}),
+ 'mt/wlc/Num/31/33': ('Numbers 31:33',
+                      {2: 'seventy-two', 3: 'thousand'},
+                      {'04irc/1': [2], '04H8U/1': [2], '04H8U/2': [2], '04VMs/1': [3]},
+                      {'04irc/1': [3], '04H8U/1': [4], '04H8U/2': [5], '04VMs/1': [6]}),
+ 'lxx/swete/Num/31/33': ('Numbers 31:33',
+                         {2: 'seventy-two', 3: 'thousand'},
+                         {'3/1': [2], '4/1': [2], '5/1': [2], '6/1': [3]},
+                         {'3/1': [3], '4/1': [4], '5/1': [5], '6/1': [6]}),
+ 'mt/wlc/Num/31/34': ('Numbers 31:34',
+                      {2: 'sixty-one', 3: 'thousand'},
+                      {'04ZwH/1': [2], '04LWa/1': [2], '04LWa/2': [2], '04B8h/1': [3]},
+                      {'04ZwH/1': [3], '04LWa/1': [4], '04LWa/2': [5], '04B8h/1': [6]}),
+ 'lxx/swete/Num/31/34': ('Numbers 31:34',
+                         {1: 'sixty-one', 2: 'thousand'},
+                         {'2/1': [1], '3/1': [1], '4/1': [1], '5/1': [2]},
+                         {'2/1': [2], '3/1': [3], '4/1': [4], '5/1': [5]}),
+ 'mt/wlc/Num/31/35': ('Numbers 31:35',
+                      {16: 'thirty-two', 17: 'thousand'},
+                      {'04E4D/1': [16], '0425D/1': [16], '0425D/2': [16], '04W8v/1': [17]},
+                      {'04E4D/1': [18], '0425D/1': [19], '0425D/2': [20], '04W8v/1': [21]}),
+ 'lxx/swete/Num/31/35': ('Numbers 31:35',
+                         {19: 'thirty-two', 20: 'thousand'},
+                         {'15/1': [19], '16/1': [19], '17/1': [19], '18/1': [20]},
+                         {'15/1': [20], '16/1': [21], '17/1': [22], '18/1': [23]}),
+ 'mt/wlc/Num/31/38': ('Numbers 31:38',
+                      {5: 'thirty-six', 6: 'thousand'},
+                      {'04YU3/1': [5], '04FWw/1': [5], '04FWw/2': [5], '04GqE/1': [6]},
+                      {'04YU3/1': [4], '04FWw/1': [5], '04FWw/2': [6], '04GqE/1': [7]}),
+ 'lxx/swete/Num/31/38': ('Numbers 31:38',
+                         {4: 'thirty-six', 5: 'thousand'},
+                         {'3/1': [4], '4/1': [4], '5/1': [4], '6/1': [5]},
+                         {'3/1': [3], '4/1': [4], '5/1': [5], '6/1': [6]}),
+ 'mt/wlc/Num/31/44': ('Numbers 31:44',
+                      {2: 'thirty-six', 3: 'thousand'},
+                      {'04MZP/1': [2], '04u1k/1': [2], '04u1k/2': [2], '04KYu/1': [3]},
+                      {'04MZP/1': [3], '04u1k/1': [4], '04u1k/2': [5], '04KYu/1': [6]}),
+ 'lxx/swete/Num/31/44': ('Numbers 31:44',
+                         {2: 'thirty-six', 3: 'thousand'},
+                         {'3/1': [2], '4/1': [2], '5/1': [2], '6/1': [3]},
+                         {'3/1': [3], '4/1': [4], '5/1': [5], '6/1': [6]}),
+ 'lxx/swete/Num/31/46': ('Numbers 31:46',
+                         {2: 'sixteen', 3: 'thousand'},
+                         {'4/1': [2], '5/1': [2], '6/1': [2], '7/1': [3]},
+                         {'4/1': [5], '5/1': [6], '6/1': [7], '7/1': [8]}),
+ 'lxx/swete/Num/31/52': ('Numbers 31:52',
+                         {16: 'sixteen', 17: 'thousand'},
+                         {'11/1': [16], '12/1': [16], '13/1': [16], '14/1': [17]},
+                         {'11/1': [16], '12/1': [17], '13/1': [18], '14/1': [19]}),
+ 'mt/wlc/1Chr/5/18': ('1 Chronicles 5:18',
+                      {39: 'forty-four', 40: 'thousand'},
+                      {'13AAU/1': [39], '13fKo/1': [39], '13fKo/2': [39], '13hrP/1': [40]},
+                      {'13AAU/1': [28], '13fKo/1': [29], '13fKo/2': [30], '13hrP/1': [31]}),
+ 'lxx/swete/1Chr/5/18': ('1 Chronicles 5:18',
+                         {37: 'forty-four', 38: 'thousand'},
+                         {'23/1': [37], '24/1': [37], '25/1': [37], '26/1': [38]},
+                         {'23/1': [27], '24/1': [28], '25/1': [29], '26/1': [30]}),
+ 'mt/wlc/1Chr/5/21': ('1 Chronicles 5:21',
+                      {15: 'two', 16: 'hundred', 17: 'fifty', 18: 'thousand'},
+                      {'13Csn/1': [15, 16], '13R9z/1': [], '13R9z/2': [17], '13tn3/1': [18]},
+                      {'13Csn/1': [15, 16], '13R9z/1': [17], '13R9z/2': [18], '13tn3/1': [19]}),
+ 'mt/wlc/1Chr/7/2': ('1 Chronicles 7:2',
+                     {42: 'twenty-two', 43: 'thousand'},
+                     {'13pCR/1': [42], '137YV/1': [42], '137YV/2': [42], '13K4a/1': [43]},
+                     {'13pCR/1': [41], '137YV/1': [42], '137YV/2': [43], '13K4a/1': [44]}),
+ 'lxx/swete/1Chr/7/2': ('1 Chronicles 7:2',
+                        {42: 'twenty-two', 43: 'thousand'},
+                        {'29/1': [42], '30/1': [42], '31/1': [42], '32/1': [43]},
+                        {'29/1': [40], '30/1': [41], '31/1': [42], '32/1': [43]}),
+ 'mt/wlc/1Chr/7/4': ('1 Chronicles 7:4',
+                     {22: 'thirty-six', 23: 'thousand'},
+                     {'13WGp/1': [22], '13CRu/1': [22], '13CRu/2': [22], '13fwL/1': [23]},
+                     {'13WGp/1': [21], '13CRu/1': [22], '13CRu/2': [23], '13fwL/1': [24]}),
+ 'lxx/swete/1Chr/7/4': ('1 Chronicles 7:4',
+                        {28: 'thirty-six', 29: 'thousand'},
+                        {'15/1': [28], '16/1': [28], '17/1': [28], '18/1': [29]},
+                        {'15/1': [21], '16/1': [22], '17/1': [23], '18/1': [24]}),
+ 'mt/wlc/1Chr/7/5': ('1 Chronicles 7:5',
+                     {15: 'eighty-seven', 16: 'thousand'},
+                     {'13P1q/1': [15], '13LYS/1': [15], '13LYS/2': [15], '13SKN/1': [16]},
+                     {'13P1q/1': [14], '13LYS/1': [15], '13LYS/2': [16], '13SKN/1': [17]}),
+ 'lxx/swete/1Chr/7/5': ('1 Chronicles 7:5',
+                        {16: 'eighty-seven', 17: 'thousand'},
+                        {'11/1': [16], '12/1': [16], '13/1': [16], '14/1': [17]},
+                        {'11/1': [14], '12/1': [15], '13/1': [16], '14/1': [17]}),
+ 'mt/wlc/1Chr/7/7': ('1 Chronicles 7:7',
+                     {31: 'twenty-two', 32: 'thousand'},
+                     {'13UxB/1': [31], '13EQ6/1': [31], '13EQ6/2': [31], '13Hsg/1': [32]},
+                     {'13UxB/1': [28], '13EQ6/1': [29], '13EQ6/2': [30], '13Hsg/1': [31]}),
+ 'lxx/swete/1Chr/7/7': ('1 Chronicles 7:7',
+                        {31: 'twenty-two', 32: 'thousand'},
+                        {'22/1': [31], '23/1': [31], '24/1': [31], '25/1': [32]},
+                        {'22/1': [26], '23/1': [27], '24/1': [28], '25/1': [29]}),
+ 'lxx/swete/1Chr/7/11': ('1 Chronicles 7:11',
+                         {17: 'seventeen', 18: 'thousand'},
+                         {'10/1': [17], '11/1': [17], '12/1': [17], '13/1': [18]},
+                         {'10/1': [13], '11/1': [14], '12/1': [15], '13/1': [16]}),
+ 'mt/wlc/1Chr/7/40': ('1 Chronicles 7:40',
+                      {37: 'twenty-six', 38: 'thousand'},
+                      {'13HnC/1': [37], '13y8y/1': [37], '13y8y/2': [37], '13b5P/1': [38]},
+                      {'13HnC/1': [35], '13y8y/1': [36], '13y8y/2': [37], '13b5P/1': [38]}),
+ 'mt/wlc/1Chr/29/7': ('1 Chronicles 29:7',
+                      {30: 'eighteen', 31: 'thousand'},
+                      {'133vf/1': [30, 31], '13cC7/1': [30, 31], '13cC7/2': [30, 31], '13cM2/1': [30, 31]},
+                      {'133vf/1': [27, 28], '13cC7/1': [29], '13cC7/2': [30], '13cM2/1': [31]}),
+ 'mt/wlc/Ezra/2/69': ('Ezra 2:69',
+                      {14: 'sixty-one', 15: 'thousand'},
+                      {'15Dwm/1': [14, 15], '1531Z/1': [14, 15], '15nRw/1': [14, 15], '15nRw/2': [14, 15]},
+                      {'15Dwm/1': [15], '1531Z/1': [16, 17, 18], '15nRw/1': [19], '15nRw/2': [20]}),
+ 'lxx/swete/Ezra/2/69': ('Ezra 2:69',
+                         {14: 'sixty-one', 15: 'thousand'},
+                         {'13/1': [14, 15], '14/1': [14, 15], '15/1': [14, 15], '16/1': [14, 15]},
+                         {'13/1': [17], '14/1': [18, 19], '15/1': [20], '16/1': [21]}),
+ 'mt/wlc/Ezek/4/5': ('Ezekiel 4:5',
+                     {18: 'three', 19: 'hundred', 20: 'ninety'},
+                     {'26GMz/1': [18], '26uCN/1': [19], '26Wmn/1': [], '26Wmn/2': [20]},
+                     {'26GMz/1': [19], '26uCN/1': [20], '26Wmn/1': [21], '26Wmn/2': [22]}),
+ 'mt/wlc/Ezek/4/9': ('Ezekiel 4:9',
+                     {48: 'three', 49: 'hundred', 50: 'ninety'},
+                     {'26oYa/1': [48], '26L3V/1': [49], '26Nkc/1': [], '26Nkc/2': [50]},
+                     {'26oYa/1': [53], '26L3V/1': [54], '26Nkc/1': [55], '26Nkc/2': [56]})}
 with sync_playwright() as w:
  b=w.chromium.launch(executable_path=os.getenv('CHROMIUM'))
  for width in (1280,390):
   p=b.new_page(viewport={'width':width,'height':850},has_touch=width<500,service_workers='block')
   p.set_default_timeout(30000)
+  for r,(label,words,direct,literal) in COMPOUND_NUMBER_LINK_CASES.items():
+   is_lxx=r.startswith('lxx/')
+   params=urlencode({'ref':label,'view':'range' if is_lxx else 'study','reading':'lxx' if is_lxx else 'mt', **({'rangeTradition':'lxx'} if is_lxx else {})})
+   p.goto(f'{BASE}/ot/?sample={quote(r)}#{params}',wait_until='domcontentloaded')
+   card=p.locator(f'[data-verse-id="{r}"]:visible').first
+   def interact(button):
+    p.locator('header').first.dispatch_event('click')
+    if width==390: button.tap()
+    else: button.dispatch_event('pointerenter',{'pointerType':'mouse'})
+   def highlights(layer):
+    return set(card.locator(f'.layer-{layer} button.active').evaluate_all("(ts) => ts.map(t => t.dataset.token)"))
+   for sid in direct:
+    orig=card.locator(f'.layer-original button[data-token="{r}/src/{sid}"]')
+    expect(orig).to_be_visible(timeout=25000)
+    interact(orig)
+    for layer,mapping in [('direct',direct),('literal',literal)]:
+     expected={f'{r}/{layer}/{n}' for n in mapping[sid]}
+     assert highlights(layer)==expected,(width,r,layer,sid,highlights(layer),expected)
+   for layer,mapping in [('direct',direct),('literal',literal)]:
+    for slot in {n for targets in mapping.values() for n in targets}:
+     button=card.locator(f'.layer-{layer} button[data-token="{r}/{layer}/{slot}"]')
+     if layer=='direct': expect(button).to_have_text(words[slot])
+     interact(button)
+     expected={f'{r}/src/{sid}' for sid,tt in mapping.items() if slot in tt}
+     actual=highlights('original')
+     assert (actual==expected if layer=='direct' else expected<=actual),(width,r,layer,slot,actual,expected)
+   print(width,r,'compound number alignment',flush=True)
   for r,(label,words,direct,literal) in PARTIAL_FINITE_VERB_CASES.items():
    is_lxx=r.startswith('lxx/')
    params=urlencode({'ref':label,'view':'range' if is_lxx else 'study','reading':'lxx' if is_lxx else 'mt', **({'rangeTradition':'lxx'} if is_lxx else {})})
