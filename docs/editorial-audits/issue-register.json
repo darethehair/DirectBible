@@ -158,7 +158,7 @@
   ],
   "potential_editorial_notes": "08-translation-notes.md",
   "unresolved_correspondence_review": "correspondence-review-queue.json",
-  "private_main_verified": "46850f64a5c3691f046b6f8f72803f947a8cf415",
+  "private_main_verified": "e74f439ff876957ae8f74f86e16bf8697f55688a",
   "open_queue_notes": {
     "shared_content": "Wider OT shared or partial-link candidates require context. A screen signal is not a defect. The repeated-target follow-up and book-specific review records enumerate exact adjudications.",
     "native_nt": "The original carry-through shortlist was adjudicated. Two Aramaic components intentionally retain their pinned surfaces; unresolved metadata identifiers are not inferred from a different witness. This does not imply every conceivable NT issue has been sampled.",
@@ -395,13 +395,12 @@
   "wide_follow_through": {
     "prior_records": 51,
     "new_contextual_dispositions": 156,
-    "still_open_among_selected_wide_rows": 2,
+    "still_open_among_selected_wide_rows": 1,
     "record": "wide-follow-through.json",
-    "limits": "All 207 selected rows have documented review; two remain unresolved. The broader shared-target list is a separate open queue.",
+    "limits": "All 207 selected rows have documented review; MT Job 18:15 remains unresolved. The broader shared-target list is separate.",
     "not_yet_context_reviewed_selected_rows": 0,
     "reviewed_unresolved_holds": [
-      "mt/wlc/Job/18/15",
-      "mt/wlc/Eccl/5/15"
+      "mt/wlc/Job/18/15"
     ]
   },
   "ot_relative_and_possessive_follow_through": {
@@ -609,5 +608,22 @@
     "control": "lxx/swete-old-greek/Dan/3/94",
     "evidence": "37-swete-finite-verb-person.md",
     "scope": "Correct the English pronoun in both layers at three native verses, and correct the displayed morphology at 12 other exact occurrences without changing their wording. Preserve all Greek source forms and linked occurrence IDs."
+  },
+  "ot_swete_verb_person_followup": {
+    "metadata_exact": [
+      "lxx/swete/Job/31/18",
+      "lxx/swete/Job/33/27",
+      "lxx/swete/Ps/93/18",
+      "lxx/swete/Prov/1/24",
+      "lxx/swete-old-greek/Dan/9/22",
+      "lxx/swete/Zech/10/2"
+    ],
+    "alignment_exact": "lxx/swete/Job/31/18",
+    "reviewed_unresolved_holds": [
+      "lxx/swete/Job/6/13",
+      "lxx/swete/Lev/19/13"
+    ],
+    "evidence": "38-context-for-syncretic-greek-verbs.md",
+    "scope": "This narrow subject screen grouped 39 layer signals into 21 source occurrences: 19 adjudicated exact repairs across two batches and two contextual holds. The wider audit is separate. Retain the joint comparison in MT Ecclesiastes 5:15."
   }
 }

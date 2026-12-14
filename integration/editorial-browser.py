@@ -101,6 +101,9 @@ CASES=[('1 Kings 17:1', 'mt/wlc/1Kgs/17/1', '11kYz/1', '26', 'before'), ('1 King
  ('Ezekiel 42:16','mt/wlc/Ezek/42/16','26MkT/2','21','reed'),
 ]
 SWETE_VERB_PERSON_CASES=[('Exodus 28:6', 'lxx/swete/Exod/28/6', ('2/1', '3/1'), ('ποιήσου', 'σιν'), (2, 2), ('they', 'shall', 'make'), 'FRAGMENT'), ('Leviticus 21:7', 'lxx/swete/Lev/21/7', ('20/1',), ('ἁγιάσει',), (25, 33), ('he', 'shall', 'sanctify'), 'V.FUT.ACT.IND.3SG'), ('Ezekiel 13:23', 'lxx/swete/Ezek/13/23', ('22/1',), ('γνώσεσθε',), (32, 30), ('you', 'will', 'know'), 'V.FUT.MID.IND.2PL'), ('Exodus 3:7', 'lxx/swete/Exod/3/7', ('20/1',), ('ἀκήκοα',), (25, 23), ('I', 'have', 'heard'), 'V.PERF.ACT.IND.1SG'), ('Deuteronomy 8:18', 'lxx/swete/Deut/8/18', ('18/1',), ('στήσῃ',), (23, 23), ('he', 'may', 'establish'), 'V.AOR.ACT.SUBJ.3SG'), ('Deuteronomy 9:5', 'lxx/swete/Deut/9/5', ('34/1',), ('στήσῃ',), (45, 45), ('he', 'may', 'establish'), 'V.AOR.ACT.SUBJ.3SG'), ('Deuteronomy 29:13', 'lxx/swete/Deut/29/13', ('2/1',), ('στήσῃ',), (3, 3), ('he', 'may', 'establish'), 'V.AOR.ACT.SUBJ.3SG'), ('Daniel 4:10', 'lxx/swete-old-greek/Dan/4/10', ('1/1',), ('ἐθεώρουν',), (1, 1), ('I', 'was', 'watching'), 'V.IMPF.ACT.IND.1SG'), ('Daniel 7:2', 'lxx/swete-old-greek/Dan/7/2', ('5/1',), ('ἐθεώρουν',), (5, 5), ('I', 'was', 'watching'), 'V.IMPF.ACT.IND.1SG'), ('Daniel 7:4', 'lxx/swete-old-greek/Dan/7/4', ('9/1',), ('ἐθεώρουν',), (11, 16), ('I', 'watched'), 'V.IMPF.ACT.IND.1SG'), ('Daniel 7:6', 'lxx/swete-old-greek/Dan/7/6', ('4/1',), ('ἐθεώρουν',), (5, 5), ('I', 'was', 'watching'), 'V.IMPF.ACT.IND.1SG'), ('Daniel 7:7', 'lxx/swete-old-greek/Dan/7/7', ('4/1',), ('ἐθεώρουν',), (5, 5), ('I', 'was', 'watching'), 'V.IMPF.ACT.IND.1SG'), ('Daniel 7:9', 'lxx/swete-old-greek/Dan/7/9', ('1/1',), ('ἐθεώρουν',), (1, 1), ('I', 'was', 'watching'), 'V.IMPF.ACT.IND.1SG'), ('Daniel 7:11', 'lxx/swete-old-greek/Dan/7/11', ('1/1',), ('ἐθεώρουν',), (1, 2), ('I', 'was', 'watching'), 'V.IMPF.ACT.IND.1SG'), ('Daniel 7:13', 'lxx/swete-old-greek/Dan/7/13', ('1/1',), ('ἐθεώρουν',), (1, 1), ('I', 'was', 'watching'), 'V.IMPF.ACT.IND.1SG'), ('Daniel 3:94', 'lxx/swete-old-greek/Dan/3/94', ('14/1',), ('ἐθεώρουν',), (18, 20), ('they', 'observed'), 'V.IMPF.ACT.IND.3PL')]
+SWETE_VERB_PERSON_BATCH27=[('Job 31:18', 'lxx/swete/Job/31/18', ('5/1',), ('ἐξέτρεφον',), (5, 5), ('I', 'was', 'bringing', 'up'), 'V.IMPF.ACT.IND.1SG'), ('Job 33:27', 'lxx/swete/Job/33/27', ('16/1',), ('ἥμαρτον',), (24, 31), ('I', 'sinned'), 'V.AOR.ACT.IND.1SG'), ('Psalms 93:18', 'lxx/swete/Ps/93/18', ('2/1',), ('ἔλεγον',), (2, 1), ('I', 'was', 'saying'), 'V.IMPF.ACT.IND.1SG'), ('Proverbs 1:24', 'lxx/swete/Prov/1/24', ('2/1',), ('ἐκάλουν',), (2, 2), ('I', 'was', 'calling'), 'V.IMPF.ACT.IND.1SG'), ('Daniel 9:22', 'lxx/swete-old-greek/Dan/9/22', ('11/1',), ('ἐξῆλθον',), (14, 16), ('I', 'have', 'come', 'out'), 'V.AOR.ACT.IND.1SG'), ('Zechariah 10:2', 'lxx/swete/Zech/10/2', ('15/1',), ('ἐλάλουν',), (16, 16), ('they', 'were', 'speaking'), 'V.IMPF.ACT.IND.3PL')]
+SWETE_VERB_PERSON_CASES+=SWETE_VERB_PERSON_BATCH27
+SWETE_VERB_TARGET_OVERRIDES={('lxx/swete/Job/31/18', 'direct'): [(5, 'I'), (6, 'was'), (7, 'bringing'), (9, 'up')], ('lxx/swete/Job/33/27', 'direct'): [(31, 'I'), (32, 'had'), (33, 'sinned')]}
 with sync_playwright() as w:
  b=w.chromium.launch(executable_path=os.getenv('CHROMIUM'))
  for width in (1280,390):
@@ -113,20 +116,26 @@ with sync_playwright() as w:
    orig=lambda sid:card.locator(f'.layer-original button[data-token="{r}/src/{sid}"]')
    active=lambda layer:set(card.locator(f'.layer-{layer} button.active').evaluate_all("(ts) => ts.map(t => t.dataset.token)"))
    original={r+'/src/'+sid for sid in source_ids}
+   target_words={layer:SWETE_VERB_TARGET_OVERRIDES.get((r,layer),list(enumerate(words,start=slot)))
+                 for layer,slot in zip(('literal','direct'),slots,strict=True)}
    for sid,surface in zip(source_ids,surfaces,strict=True):
     src=orig(sid)
     expect(src).to_have_text(surface,timeout=25000)
     p.locator('header').first.dispatch_event('click')
     if width==390: src.tap()
     else: src.dispatch_event('pointerenter',{'pointerType':'mouse'})
-    for layer,slot in zip(('literal','direct'),slots,strict=True):
-     expected={r+'/'+layer+'/'+str(slot+j) for j in range(len(words))}
+    for layer,pairs in target_words.items():
+     expected={r+'/'+layer+'/'+str(slot) for slot,_ in pairs}
      assert active(layer)==expected,(r,layer,active(layer),expected)
+   if r=='lxx/swete/Job/31/18':
+    expect(card.locator('.layer-direct')).to_contain_text('I was bringing them up')
+    expect(card.locator(f'.layer-direct button[data-token="{r}/direct/8"]')).to_have_count(0)
    # Reverse from the actual subject slot of each English layer.
-   for layer,slot in zip(('literal','direct'),slots,strict=True):
-    for j,word in enumerate(words):
-     expect(card.locator(f'.layer-{layer} button[data-token="{r}/{layer}/{slot+j}"]')).to_have_text(word)
-    dst=card.locator(f'.layer-{layer} button[data-token="{r}/{layer}/{slot}"]')
+   for layer,pairs in target_words.items():
+    for slot,word in pairs:
+     expect(card.locator(f'.layer-{layer} button[data-token="{r}/{layer}/{slot}"]')).to_have_text(word)
+    first=pairs[0][0]
+    dst=card.locator(f'.layer-{layer} button[data-token="{r}/{layer}/{first}"]')
     p.locator('header').first.dispatch_event('click')
     if width==390: dst.tap()
     else: dst.dispatch_event('pointerenter',{'pointerType':'mouse'})

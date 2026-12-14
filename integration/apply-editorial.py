@@ -513,6 +513,7 @@ OT_RESTORED_NOUN_EDGES={
 }
 SWETE_SUBJECT_FIXES={'lxx/swete/Exod/28/6': (['2/1', '3/1'], ['ποιήσου', 'σιν'], (2, 2), 'you', 'they', 'The pinned form ποιήσου- σιν is displayed in two pieces. Read together, ποιήσουσιν is third-person plural, “they shall make.”'), 'lxx/swete/Lev/21/7': (['20/1'], ['ἁγιάσει'], (25, 33), 'you', 'he', 'The pinned ἁγιάσει is third-person singular, “he shall sanctify.” The Greek clause does not name its subject.'), 'lxx/swete/Ezek/13/23': (['22/1'], ['γνώσεσθε'], (32, 30), 'they', 'you', 'The pinned γνώσεσθε addresses the hearers in the second-person plural (“you will know”).')}
 CASES={
+ 'lxx/swete/Job/31/18',
  *SWETE_SUBJECT_FIXES,*OT_SPLITS,*OT_MULTIPLE_CLAUSES,*OT_RESTORED_NOUN_EDGES,
  'mt/wlc/Deut/4/42','mt/wlc/Gen/26/18',
  'mt/wlc/Lev/22/4',
@@ -538,6 +539,13 @@ def confirmed(v):
             change(v,layer,{slot:(old,new)})
         require(note not in v['notes'],ref)
         v['notes'].append(note)
+    elif ref=='lxx/swete/Job/31/18':
+        words={t['id']:t['surface'] for t in v['layers']['direct']['tokens']}
+        require([words[tid(v,'direct',n)] for n in (5,6,7,8,9,21)]==['I','was','bringing','them','up','them'],ref)
+        e=exact_edge(v,'direct',['5/1'],[5,6,7,8,9])
+        exact_edge(v,'direct',[],[21],'supplied')
+        e['target_ids'].remove(tid(v,'direct',8))
+        v['edges'].append(dict(edge(v,'direct',[],[8],'supplied'),reason='English object understood from context, not an overt source pronoun.'))
     elif ref in OT_RESTORED_NOUN_EDGES:
         old, new, expected=OT_RESTORED_NOUN_EDGES[ref]
         tokens={t['id']:t['surface'] for t in v['layers']['direct']['tokens']}
