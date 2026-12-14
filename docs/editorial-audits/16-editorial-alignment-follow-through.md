@@ -1,0 +1,7 @@
+# Editorial follow-through: partial links and direct-English syntax
+
+This batch resolves independently checked cases where a direct-English content word was unlinked or attached to the adjacent source. For example, Swete Deuteronomy 1:2 “days,” Job 9:30 “hands,” Leviticus 25:16 “crops,” and Isaiah 5:18 “yoke” now have their own noun links. The correction preserves the possessive, the other grammatical targets, and the literal text. Swete Judges 12:5 keeps “not” on the negative particle while moving “Are” to the verb. In Swete Exodus 36:38 and 2 Kings 2:11 the explicitly compressed English legitimately highlights both contributors, rather than losing one or forcing one-to-one links.
+
+Repeated English articles or prepositions were removed only where reviewed as redundant, with exact target IDs, retained content links and an accounting reason if the source element is naturally implicit in English. At MT Ezekiel 42:16, both reed occurrences now link to their own English reed, not to redundant articles. Swete 1 Samuel 26:24 is not normalized away: its pinned Greek actually repeats the preposition, and the existing note explains the repeated form.
+
+Open categories include ambiguous original readings, wider phrase semantics, some remaining direct-English phrases requiring clause-level review, and literal NT fallbacks outside reviewed positions. The raw shared-edge and partial-link screens are candidate queues rather than counts of defects. No candidate is treated as repaired until its exact source-to-English behavior has been reviewed and verified.
