@@ -235,9 +235,40 @@ try {
  await oldGreekReport.close();
 
 
+ // Inline manuscript slots attach to the exact native verse sections.
+ await frame.locator('[data-view="chapter"]').click();
+ await frame.locator("#show-leningrad").check();
+ await frame.locator("#show-alexandrinus").check();
+ await frame.locator(".study-card [data-tradition=mt] .db-inline-manuscript").first().waitFor();
+ assert.ok(await frame.locator(".study-card [data-tradition=mt] .db-inline-manuscript").count()>1);
+ assert.ok(await frame.locator(".study-card [data-tradition=lxx] .db-inline-manuscript").count()>1);
+ assert.equal(await frame.locator("#manuscript-range").isVisible(),false);
+ assert.ok(await frame.locator(".db-inline-manuscript").evaluateAll(nodes=>nodes.every(n=>n.dataset.nativeId===n.parentElement.dataset.verseId)));
+ await frame.locator("#passage-query").fill("Genesis 1:1-3");
+ await frame.locator("#find-passage").click();
+ await frame.locator("body.range-mode").waitFor();
+ assert.equal(await frame.locator(".study-card [data-tradition=mt] .db-inline-manuscript").count(),3);
+ await frame.locator("#show-leningrad").uncheck();
+ await frame.locator("#show-alexandrinus").uncheck();
+ assert.equal(await frame.locator(".db-inline-manuscript").count(),0);
  await frame.locator("#passage-query").fill("John 1:1");
  await frame.locator("#find-passage").click();
  await frame.locator("#ref").waitFor({timeout:60000});
+ await frame.locator('[data-mode="chapter"]').click();
+ await frame.locator("#showChapterManuscript").check();
+ await frame.locator("#chapterReading .db-inline-manuscript").first().waitFor();
+ assert.equal(await frame.locator("#chapterReading .db-inline-manuscript").count(),51);
+ assert.equal(await frame.locator("#chapterReading #v1 .db-inline-manuscript").getAttribute("data-native-id"),"john/1/1");
+ await frame.locator("#ref").fill("John 1:1-3");
+ await frame.locator("#ref").press("Enter");
+ await frame.locator("#rangeReading .db-inline-manuscript").first().waitFor();
+ assert.equal(await frame.locator("#rangeReading .db-inline-manuscript").count(),3);
+ assert.equal(await frame.locator("#rangeManuscriptPanel").isVisible(),false);
+ await frame.locator("#showRangeManuscript").uncheck();
+ assert.equal(await frame.locator("#rangeReading .db-inline-manuscript").count(),0);
+ await frame.locator("#ref").fill("John 1:1");
+ await frame.locator("#ref").press("Enter");
+ await frame.locator("#verseCard").waitFor({state:"visible"});
  const lookup=async ref=>{
    await page.evaluate(ref=>{document.querySelector("#reference").value=ref;document.querySelector("#lookup").requestSubmit()},ref);
  };

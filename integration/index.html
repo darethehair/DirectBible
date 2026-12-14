@@ -151,7 +151,7 @@ function improveOTStudy(){
  for(const id of ['show-leningrad','show-alexandrinus']){
  const label=doc.getElementById(id)?.closest('label');if(label)controls.append(label);
  }
- passages.after(controls);
+ passages.before(controls);
  function study(book,ch,v){
  const input=doc.querySelector('#passage-query');
  input.value=book+' '+ch+':'+v;
