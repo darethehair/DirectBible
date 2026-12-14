@@ -31,7 +31,7 @@ NT_LITERAL={
  '2timothy':[(5,'κυρίου,','Lord,','G2962G','N-GSM-T')],
 }
 
-def nt_verse(v, slug):
+def nt_verse(v, slug, prepared=None):
     before=deepcopy(v['alignment'])
     def token(layer, ids):
         return next(t for t in v['alignment'][layer] if t['ids']==[ids])
@@ -59,7 +59,7 @@ def nt_verse(v, slug):
         token('greek','w21')['gloss']='God'
         alter('dgt',25,['by','the','grace','of'],'apart from',source,True)
     else:
-        updates=NT_LITERAL[slug]
+        updates=prepared or NT_LITERAL[slug]
         for pos,text,word,id_,morph in updates:
             g=v['alignment']['greek'][pos]
             require(g['text']==text and g['ids']==[f's{pos+1}'],(slug,g))
@@ -68,7 +68,7 @@ def nt_verse(v, slug):
             require(any(g['ids'][0] in t['ids'] for t in v['alignment']['dgt']),(slug,pos,'missing existing direct link'))
     for k in ('literal','dgt'):
         v[k]=''.join(t['text']+t['after'] for t in v['alignment'][k])
-        if slug not in NT_LITERAL:
+        if slug in ('1corinthians','hebrews'):
             matches=[t for t in v['alignment'][k] if source in t['ids']]
             require(len(matches)==1 and matches[0]['text']==g['gloss'],(slug,k,source))
     for k in ('greek','translit'):
@@ -289,16 +289,25 @@ def confirmed(v):
 def apply(base,out,pins):
     manifest={'schema':1,'upstream_pins':pins['upstream_pins'],'nt':{},'ot':{},'changeSet':'DirectBible editorial corrections'}
     files={}
-    for slug,ch,vn in NT_CHAPTERS:
+    prepared=defaultdict(list)
+    for r in read(Path(__file__).with_name('nt-reviewed-fallbacks.json')):
+        prepared[r['book'],r['chapter'],r['verse']].append(
+            (r['position'],r['source'],r['literal'],r['strongs'],r['morph']))
+    nt_chapters=defaultdict(list)
+    for slug,ch,vn in (*NT_CHAPTERS,*prepared.keys()):
+        nt_chapters[slug,ch].append(vn)
+    for (slug,ch),numbers in nt_chapters.items():
         key=f'nt/data/{slug}/{ch:02}.json'
         path=base/key
         raw=path.read_bytes()
         require(sha(raw)==pins['files'][key],key)
-        d=json.loads(raw);v=next(x for x in d['verses'] if x['v']==vn)
-        old=deepcopy(v)
-        nt_verse(v,slug)
-        require(v['greek']==old['greek'] and v['v']==old['v'],key)
-        files[key]=dump(d);manifest['nt'][key]={'input':sha(raw),'output':sha(files[key]),'verse':vn}
+        d=json.loads(raw)
+        for vn in numbers:
+            v=next(x for x in d['verses'] if x['v']==vn)
+            old=deepcopy(v)
+            nt_verse(v,slug,prepared.get((slug,ch,vn)))
+            require(v['greek']==old['greek'] and v['v']==old['v'],key)
+        files[key]=dump(d);manifest['nt'][key]={'input':sha(raw),'output':sha(files[key]),'verses':numbers}
     key='nt/data/hebrews/editorial-notes.json'
     raw=(base/key).read_bytes()
     require(sha(raw)==pins['files'][key],key)
@@ -486,10 +495,12 @@ def apply(base,out,pins):
         stats.unlink()  # Replace staged link only; never modify a pristine cached inode.
         subprocess.run(['node',str(root/'gui-lab/build-statistics.mjs')],check=True)
         new_stats=read(stats)
-        require({k for k in new_stats['chapters'] if new_stats['chapters'][k]!=old_stats['chapters'][k]}=={'hebrews/2'},'unexpected NT statistics changes')
+        changed_buckets={k for k in new_stats['chapters'] if new_stats['chapters'][k]!=old_stats['chapters'][k]}
+        require('hebrews/2' in changed_buckets and changed_buckets<={f'{slug}/{ch}' for slug,ch in nt_chapters},'unexpected NT statistics changes')
+        require(all(new_stats['nt']['counts'][k]==old_stats['nt']['counts'][k] for k in ('greek','translit')),'original NT statistics changed')
         manifest['derived']={x:sha((out/x).read_bytes()) for x in ('nt/concordance-index.json','nt/gui-lab/statistics-index.json')}
         (out/'editorial-provenance.json').write_bytes(dump(manifest))
-    print(f'Verified {len(changed)} OT verse edits, {len(NT_CHAPTERS)} NT verse edits, one NT notes entry')
+    print(f'Verified {len(changed)} OT verse edits, {sum(map(len,nt_chapters.values()))} NT verse edits, one NT notes entry')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
