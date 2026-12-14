@@ -36,6 +36,90 @@ try {
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#verse")?.value==="2");
  await frame.locator("#db-previous").click();
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#verse")?.value==="1");
+ // Exercise the actual publishing dialog and popup, not just shell navigation.
+ async function pdfPreview(reference,preset,options={}){
+   await frame.getByRole("button",{name:"PDF / print",exact:true}).click();
+   const dialog=frame.locator("dialog").filter({has:frame.getByRole("heading",{name:"DirectBible PDF publishing",exact:true})});
+   await dialog.getByRole("textbox",{name:"Verse reference"}).fill(reference);
+   await dialog.getByLabel("Preset",{exact:true}).selectOption(preset);
+   for(const [label,value] of Object.entries(options)){
+     const control=dialog.getByLabel(label,{exact:true});
+     await control.evaluate(e=>{const group=e.closest("details");if(group)group.open=true});
+     await control.selectOption(value);
+   }
+   const opened=page.waitForEvent("popup");
+   await dialog.getByRole("button",{name:"Preview / print",exact:true}).click();
+   const report=await opened;
+   await report.waitForFunction(()=>document.body.textContent.includes("Report not generated:")||[...document.querySelectorAll("button")].some(b=>b.textContent==="Print / Save PDF"&&!b.disabled),null,{timeout:120000});
+   const failure=await report.locator("body").innerText();
+   assert.ok(!failure.includes("Report not generated:"),failure.slice(0,500));
+   await dialog.getByRole("button",{name:"Close",exact:true}).click();
+   return report;
+ }
+ const johnReport=await pdfPreview("John 1-2","reading",{"Reading columns":"2","Word statistics":"yes","Chapter summaries":"yes"});
+ assert.equal(await johnReport.locator(".reading-paragraph sup").count(),76);
+ assert.equal(await johnReport.locator(".reading-paragraph").count(),11);
+ assert.ok(await johnReport.locator("body").innerText().then(t=>t.includes("In the beginning was the Word")&&t.includes("Scripture statistics")&&t.includes("SBL Greek New Testament")));
+ assert.equal(await johnReport.locator(".editorial-overview").count(),2);
+ const pdfBytes=await johnReport.pdf({preferCSSPageSize:true,printBackground:true});
+ assert.equal(pdfBytes.subarray(0,5).toString(),"%PDF-");
+ assert.ok(pdfBytes.length>10000,"PDF unexpectedly small");
+ await johnReport.close();
+ const hebrewsNotes=await pdfPreview("Hebrews 2:9","reading",{"Translation notes":"yes"});
+ assert.ok(await hebrewsNotes.locator(".publication-notes p").count()>1,"Separate NT editorial note missing");
+ assert.ok(await hebrewsNotes.locator(".publication-notes").innerText().then(t=>t.includes("Hebrews 2:9 (NT)")&&t.includes("χωρὶς θεοῦ")));
+ assert.ok(await hebrewsNotes.locator(".publication-notes a").evaluateAll(links=>links.length>0&&links.every(a=>!!document.getElementById(decodeURIComponent(a.hash.slice(1))))));
+ await hebrewsNotes.close();
+ const studyAppendices=await pdfPreview("John 1:19-28","study",{"Historical timeline (NT)":"yes","Geography (NT)":"yes","Manuscript (NT)":"yes"});
+ const appendixText=await studyAppendices.locator("body").innerText();
+ assert.ok(appendixText.includes("Historical timeline")&&appendixText.includes("Biblical geography")&&appendixText.includes("Codex Sinaiticus excerpts"));
+ assert.ok(!appendixText.includes("Unavailable:"),"Optional appendix failed: "+appendixText.slice(-2500));
+ assert.ok(await studyAppendices.locator('svg[aria-label="Schematic coordinates of biblical place candidates"] circle').count()>0,"Mapped places missing");
+ assert.ok(await studyAppendices.locator("figure figcaption").count()>0,"Sinaiticus crop geometry missing");
+ assert.ok(appendixText.includes("CC BY-NC-SA 3.0")&&appendixText.toLowerCase().includes("openbible.info"),"Missing appendix attribution: "+appendixText.slice(-2500));
+ await studyAppendices.close();
+
+
+ // Full canonical reading export must use the completed installed corpus.
+ const wholeBible=await pdfPreview("Bible","reading",{"Whole Bible OT source":"mt","Reading columns":"2","Word statistics":"yes"});
+ const wholeText=await wholeBible.locator("body").innerText();
+ assert.ok(!wholeText.includes("Whole Bible unavailable"),"Complete OT snapshot rejected");
+ assert.ok(wholeText.includes("Old Testament — MT")&&wholeText.includes("New Testament"));
+ assert.ok(wholeText.includes("Genesis 1")&&wholeText.includes("Malachi 3")&&wholeText.includes("Matthew 1")&&wholeText.includes("Revelation 22"));
+ const ntHeadings=await wholeBible.locator(".chapter-heading").allTextContents();
+ assert.ok(ntHeadings.includes("Matthew 1")&&ntHeadings.includes("Revelation 22"));
+ assert.ok(wholeText.includes("Westminster Leningrad Codex")&&wholeText.includes("SBL Greek New Testament"));
+ const wholePdf=await wholeBible.pdf({preferCSSPageSize:true,printBackground:true,timeout:180000});
+ assert.equal(wholePdf.subarray(0,5).toString(),"%PDF-");
+ assert.ok(wholePdf.length>1000000,"Full Bible PDF unexpectedly small");
+ console.log("Whole Bible PDF generated:",wholePdf.length,"bytes");
+ assert.equal(await wholeBible.locator(".publication-contents a").count(),66,"Missing book contents entries");
+ const mtContents=await wholeBible.locator(".publication-contents a").evaluateAll(links=>links.map(a=>({label:a.textContent,target:!!document.getElementById(a.hash.slice(1))})));
+ assert.ok(mtContents.every(x=>x.target),"Broken internal book link");
+ assert.equal(mtContents[0].label,"Genesis");
+ assert.equal(mtContents[65].label,"Revelation");
+ assert.equal(await wholeBible.locator(".ot-reading-paragraph > span[id]").count(),23213,"Unexpected native OT record count");
+ assert.equal(await wholeBible.locator(".reading-paragraph sup").count(),7939,"Unexpected native NT verse count");
+ await wholeBible.close();
+ const greekBible=await pdfPreview("Bible","reading",{"Whole Bible OT source":"lxx","Reading columns":"2","Word statistics":"yes"});
+ const greekText=await greekBible.locator("body").innerText();
+ assert.ok(greekText.includes("Old Testament — LXX")&&greekText.includes("New Testament"));
+ assert.ok(greekText.includes("Genesis 1")&&greekText.includes("Malachi 3")&&greekText.includes("Matthew 1")&&greekText.includes("Revelation 22"));
+ assert.ok(greekText.includes("Swete")&&greekText.includes("SBL Greek New Testament"));
+ const greekPdf=await greekBible.pdf({preferCSSPageSize:true,printBackground:true,timeout:180000});
+ assert.equal(greekPdf.subarray(0,5).toString(),"%PDF-");
+ assert.ok(greekPdf.length>1000000,"LXX-based full Bible PDF unexpectedly small");
+ console.log("LXX-based whole Bible PDF generated:",greekPdf.length,"bytes");
+ assert.equal(await greekBible.locator(".publication-contents a").count(),66,"Missing book contents entries");
+ const lxxContents=await greekBible.locator(".publication-contents a").evaluateAll(links=>links.map(a=>({label:a.textContent,target:!!document.getElementById(a.hash.slice(1))})));
+ assert.ok(lxxContents.every(x=>x.target),"Broken internal book link");
+ assert.equal(lxxContents[0].label,"Genesis");
+ assert.equal(lxxContents[65].label,"Revelation");
+ assert.equal(await greekBible.locator(".ot-reading-paragraph > span[id]").count(),22958,"Unexpected native OT record count");
+ assert.equal(await greekBible.locator(".reading-paragraph sup").count(),7939,"Unexpected native NT verse count");
+ await greekBible.close();
+
+
  await frame.locator("#ref").fill("connections Matthew");
  await frame.locator("#refForm").getByRole("button",{name:"Go",exact:true}).click();
  await frame.locator("#db-connections-dialog").getByText("Scripture Connections — Matthew",{exact:true}).waitFor();
@@ -85,6 +169,29 @@ try {
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#verse-select")?.value==="2");
  await frame.locator("#directbible-verses").getByRole("button",{name:"1",exact:true}).click();
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#verse-select")?.value==="1");
+ const otReport=await pdfPreview("Genesis 1:1-3","parallel",{"Word statistics":"yes"});
+ assert.ok(await otReport.locator(".original-mt").count()>=3,"Hebrew output missing");
+ assert.ok(await otReport.locator(".editions").count()>=3,"Mapped comparison missing");
+ const otText=await otReport.locator("body").innerText();
+ assert.ok(otText.includes("Westminster Leningrad Codex")&&otText.includes("Swete")&&otText.includes("Scripture statistics"));
+ const otPdf=await otReport.pdf({preferCSSPageSize:true,printBackground:true});
+ assert.equal(otPdf.subarray(0,5).toString(),"%PDF-");
+ await otReport.close();
+ const nativeNotes=await pdfPreview("Genesis 1","parallel",{"Translation notes":"yes"});
+ const noteText=await nativeNotes.locator(".publication-notes").innerText();
+ assert.ok(noteText.includes("(MT)")&&noteText.includes("(LXX)"),"Missing source-specific OT notes");
+ assert.ok(await nativeNotes.locator(".publication-notes a").evaluateAll(links=>links.length>0&&links.every(a=>!!document.getElementById(decodeURIComponent(a.hash.slice(1))))));
+ await nativeNotes.close();
+ const manuscriptLinks=await pdfPreview("Genesis 1:1","parallel",{"OT manuscript material":"refs"});
+ const manuscriptText=await manuscriptLinks.locator("body").innerText();
+ assert.ok(manuscriptText.includes("Old Testament manuscripts")&&manuscriptText.includes("Leningrad Codex")&&manuscriptText.includes("Masoretica external lookup"));
+ assert.ok(await manuscriptLinks.locator('a[href*="masoretica.org"]').count()>=2);
+ await manuscriptLinks.close();
+ const oldGreekReport=await pdfPreview("Daniel 7:13","parallel",{"OT manuscript material":"refs"});
+ assert.ok(await oldGreekReport.locator("body").innerText().then(t=>t.includes("Alexandrinus preserves Theodotion Daniel")));
+ await oldGreekReport.close();
+
+
  await frame.locator("#passage-query").fill("John 1:1");
  await frame.locator("#find-passage").click();
  await frame.locator("#ref").waitFor({timeout:60000});
