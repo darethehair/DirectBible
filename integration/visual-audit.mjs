@@ -7,7 +7,7 @@ const report=[];
 try{
  for(const viewport of [{width:1280,height:900},{width:390,height:844}]){
   const page=await browser.newPage({viewport});
-  await page.goto('http://127.0.0.1:8000/');
+  await page.goto(process.env.DIRECTBIBLE_URL || "http://127.0.0.1:8000/");
   await page.locator('#resume').click();
   const frame=page.frameLocator('#reader');
   for(const theme of ['light','dark']){

@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/import-audit.yml'
       - 'tests/browser-smoke.mjs'
+      - 'integration/ci-http.*'
       - 'src/**'
       - 'index.html'
 jobs:
@@ -34,10 +35,8 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
           npx playwright install chromium
-          python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/directbible-http.log 2>&1 &
-          server=$!
-          trap 'kill "$server" 2>/dev/null || true' EXIT
-          node tests/browser-smoke.mjs || { cat /tmp/directbible-http.log; exit 1; }
+          source integration/ci-http.sh .
+          node tests/browser-smoke.mjs
       - name: Summarize without publishing Scripture
         run: |
           python3 - <<'PY'

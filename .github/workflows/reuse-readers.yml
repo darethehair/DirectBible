@@ -116,15 +116,13 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
           npx playwright install chromium
-          python3 -m http.server 8000 --bind 127.0.0.1 --directory integrated > /tmp/native-http.log 2>&1 &
-          server=$!
-          trap 'kill "$server" 2>/dev/null || true' EXIT
-          node integration/readers.test.mjs || { tail -100 /tmp/native-http.log; exit 1; }
+          source integration/ci-http.sh integrated
+          node integration/readers.test.mjs
           python3 -m venv "$RUNNER_TEMP/directbible-playwright-$GITHUB_RUN_ID"
           source "$RUNNER_TEMP/directbible-playwright-$GITHUB_RUN_ID/bin/activate"
           python -m pip install playwright==1.56.0
           python -m playwright install chromium
-          DIRECTBIBLE_URL=http://127.0.0.1:8000 python3 integration/editorial-browser.py
+          python3 integration/editorial-browser.py
           if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.visual_audit }}" == "true" ]]; then
             node integration/visual-audit.mjs
           fi
