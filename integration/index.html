@@ -393,6 +393,7 @@ function installConnections(){
  const timelineOption=choice('Historical timeline (NT)',[['no','Omit'],['yes','Include']]);
  const mapOption=choice('Geography (NT)',[['no','Omit'],['yes','Include schematic map']]);
  const manuscriptOption=choice('Manuscript (NT)',[['no','Omit'],['yes','Include Sinaiticus excerpts (noncommercial study)']]);
+ const otManuscriptOption=nt?null:choice('OT manuscript material',[['no','Omit'],['refs','Manuscript links and location notes'],['alex','Include Alexandrinus images where available']]);
  const orientation=choice('Orientation',[['auto','Automatic'],['portrait','Portrait'],['landscape','Landscape']]);
  const paper=choice('Paper',[['letter','Letter'],['A4','A4'],['legal','Legal']]);
  const font=choice('Text size',[['16','Normal'],['14','Small'],['19','Large']]);
@@ -420,7 +421,8 @@ function installConnections(){
  d.head.append(el('style','@page{margin:20mm 17mm;'+pageDecorations+'} @media print{h1,h2,h3,h4{break-after:avoid}p{orphans:2;widows:2}.source-attribution{break-inside:avoid}a{color:inherit}img,svg{max-width:100%;height:auto}} .source-attribution{border-top:1px solid #aaa;margin-top:1.5rem;padding-top:.5rem;font:9pt/1.45 system-ui;color:#444}.source-attribution h2{font-size:10pt;margin:.25rem 0}.source-attribution p{margin:.3em 0}'));
  const print=el('button','Print / Save PDF');print.disabled=true;print.onclick=()=>popup.print();d.body.append(print,el('h1',target),el('p','DirectBible · AI Direct Bible Translation (AIDBT)'));
  if(disclaimer.value==='yes')d.body.append(el('p','About this edition: AIDBT is an AI-assisted translation project based on original-language Scripture. This experimental edition is not an official ecclesiastical translation; readers are encouraged to consult the source texts and other translations. Editorial notes are distinct from Scripture.'));
- const reportRefs=[];
+ const reportRefs=[],otReportRefs=new Map();
+ function rememberOT(ed,id,ref){const parts=id.split('/');if(parts.length<5)return;otReportRefs.set(id,{edition:ed,code:parts[2],chapter:parts[3],verse:parts[4],label:ref,oldGreek:parts[1]==='swete-old-greek'})}
  const totals=new Map(),seenStats=new Set(),missingOverviews=new Set(),shownOverviews=new Set();
  const wordCount=(text,edition,layer)=>{const locale=layer===0?(edition==='mt'?'he':'el'):'en';return typeof Intl.Segmenter==='function'?[...new Intl.Segmenter(locale,{granularity:'word'}).segment(text)].filter(x=>x.isWordLike).length:(text.match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}]*/gu)||[]).length};
  function tally(ed,id,values){if(statistics.value!=='yes'||seenStats.has(ed+' '+id))return;seenStats.add(ed+' '+id);const n=totals.get(ed)||[0,0,0,0,0];n[0]++;values.forEach((v,i)=>{if(typeof v==='string')n[i+1]+=wordCount(v,ed,i)});totals.set(ed,n)}
@@ -496,7 +498,7 @@ function installConnections(){
  for(const ed of ['mt','lxx']){
  const col=el('div');col.append(el('h3',ed==='mt'?'Hebrew / Aramaic MT':'Greek LXX'));
  if(!g[ed].length)col.append(el('p','No mapped counterpart'));
- for(const id of g[ed]){const verse=found.get(id),n=byId.get(id);col.append(el('h4',n?.native_reference||verse.native_reference||id));const values=[verse.source_text,verse.layers.transliteration.text,verse.layers.literal.text,verse.layers.direct.text];tally(ed,id,values);values.forEach((value,i)=>{if(!layers[i])return;if(typeof value!=='string')throw Error('Missing layer: '+id);const p=el('p'),span=el('span',value);p.append(el('small',['Original language','Transliteration','AIDBT Literal English','AIDBT Direct English'][i]),span);if(ed==='mt'&&i===0){span.dir='rtl';p.className='original-mt'}col.append(p)})}
+ for(const id of g[ed]){const verse=found.get(id),n=byId.get(id);col.append(el('h4',n?.native_reference||verse.native_reference||id));const values=[verse.source_text,verse.layers.transliteration.text,verse.layers.literal.text,verse.layers.direct.text];rememberOT(ed,id,n?.native_reference||verse.native_reference||id);tally(ed,id,values);values.forEach((value,i)=>{if(!layers[i])return;if(typeof value!=='string')throw Error('Missing layer: '+id);const p=el('p'),span=el('span',value);p.append(el('small',['Original language','Transliteration','AIDBT Literal English','AIDBT Direct English'][i]),span);if(ed==='mt'&&i===0){span.dir='rtl';p.className='original-mt'}col.append(p)})}
  grid.append(col)}
  const expanded=g[anchor].some(id=>!wanted.has(id));
  if(g.relation||expanded)row.append(el('small',(g.relation?'Correspondence: '+g.relation:'')+(expanded?' · includes additional verses in the mapped group':'')+(g.provenance?' · '+g.provenance:'')));
@@ -523,7 +525,7 @@ function installConnections(){
  if(found.size!==wanted.size)throw Error('Incomplete '+label+' data for '+name);
  overview(content,name,null,ed);let previousChapter='',paragraph=null;
  for(const n of nav){const verse=found.get(n.id),id=n.id.split('/'),ch=id[3],vlabel=id[4]+(id[5]?' '+id[5]:'');if(ch!==previousChapter){const h=el('h2',name+' '+ch);h.style.breakAfter='avoid';content.append(h);previousChapter=ch;paragraph=null;overview(content,name,ch,ed)}
- const values=[verse.source_text,verse.layers.transliteration.text,verse.layers.literal.text,verse.layers.direct.text];if(values.some(x=>typeof x!=='string'))throw Error('Missing layer: '+n.native_reference);tally(ed,n.id,values);
+ const values=[verse.source_text,verse.layers.transliteration.text,verse.layers.literal.text,verse.layers.direct.text];if(values.some(x=>typeof x!=='string'))throw Error('Missing layer: '+n.native_reference);rememberOT(ed,n.id,n.native_reference);tally(ed,n.id,values);
  if(reading){if(!paragraph){paragraph=el('p');paragraph.style.cssText='line-height:1.55;orphans:2;widows:2';content.append(paragraph)}if(paragraph.childNodes.length)paragraph.append(' ');if(verseNumbers.value==='yes')paragraph.append(el('sup',vlabel),' ');paragraph.append(values[3]);}
  else{const section=el('section');section.append(el('h3',n.native_reference||name+' '+ch+':'+vlabel));const grid=el('div');grid.className='layers'+(preset.value==='parallel'?' parallel':'');values.forEach((value,i)=>{if(!layers[i])return;const p=el('p'),span=el('span',value);p.append(el('small',['Original language','Transliteration','AIDBT Literal English','AIDBT Direct English'][i]),span);if(ed==='mt'&&i===0){span.dir='rtl';p.className='original-mt'}grid.append(p)});section.append(grid);content.append(section)}
  total++;
@@ -583,6 +585,37 @@ function installConnections(){
  if(result.metadata?.missingReferences?.length)section.append(el('p','Missing or partial references: '+result.metadata.missingReferences.join(', ')));
  for(const [label,url] of [['Codex Sinaiticus Project','https://codexsinaiticus.org/'],['Theosis Library','https://theosislibrary.com/sources/'],['CC BY-NC-SA 3.0','https://creativecommons.org/licenses/by-nc-sa/3.0/']]){const link=el('a',label);link.href=url;section.append(link,' · ')}
  });
+ if(!nt&&otManuscriptOption.value!=='no'){
+ const section=studySection('Old Testament manuscripts');
+ section.append(el('p','Native references and candidate manuscript locations. Approximate indexing is not a certified verse transcription. Leningrad photographs are linked, not embedded, because separate photo redistribution rights have not been established.'));
+ const link=(label,url)=>{const a=el('a',label);a.href=url;return a};
+ const refs=[...otReportRefs.values()];
+ if(refs.length>40)section.append(el('p','Individual manuscript lookup is limited to 40 distinct native records per report.'));
+ else{
+ let alex=null,geometry=null,independent=null;
+ if(otManuscriptOption.value==='alex')try{alex=await import(new URL('ot/manuscript-engine/alexandrinus.mjs',location.href).href);geometry=await import(new URL('ot/manuscript-engine/engine.mjs',location.href).href);independent=(await import(new URL('ot/manuscript-engine/alexandrinus-dgt-index.mjs',location.href).href)).default}catch(error){section.append(el('p','Alexandrinus image lookup unavailable: '+error.message))}
+ const bookNames=Object.fromEntries(Object.entries(reportCodes).map(([name,code])=>[code,name]));
+ const drawn=new Set();
+ for(const r of refs){const book=bookNames[r.code]||r.code,record=el('div');record.append(el('h3',r.label||book+' '+r.chapter+':'+r.verse));
+ if(r.edition==='mt'){record.append(link('Leningrad Codex — source photograph collection','https://archive.org/details/Leningrad_Codex_Color_Images'),' · ',link('Masoretica Leningrad HTR','https://www.masoretica.org/htr/leningrad/'));section.append(record);continue}
+ if(r.oldGreek||r.code==='Dan'){record.append(el('p','Alexandrinus preserves Theodotion Daniel, not our Old Greek edition. No direct manuscript excerpt assigned.'));section.append(record);continue}
+ const query=new URLSearchParams({book,chapter:r.chapter,verse:r.verse,manuscript:'alexandrinus'});
+ record.append(link('Masoretica external lookup (numbering may differ)','https://www.masoretica.org/?'+query));section.append(record);
+ if(!alex||!geometry)continue;
+ const numeric=/^[1-9]\d*$/.test(r.chapter)&&/^[1-9]\d*$/.test(r.verse);
+ if(!numeric){record.append(el('p','Nonstandard native reference: no image inferred.'));continue}
+ const ref={book,chapter:Number(r.chapter),verse:Number(r.verse),oldGreek:false,dgtEligible:true};
+ const result=alex.lookup(ref,independent);
+ const pages=(result.pages||[]).filter(p=>!p.metadata.pageOnly&&p.regions.length);
+ if(!pages.length){record.append(el('p','No indexed verse crop; full-page guesses omitted.'));continue}
+ for(const page of pages){const key=page.id+'|'+JSON.stringify(page.regions);if(drawn.has(key))continue;drawn.add(key);
+ for(const {box:b} of geometry.cropLayout(page)){const figure=el('figure'),wrap=el('div'),img=el('img');figure.style.cssText='break-inside:avoid;margin:1em 0';wrap.style.cssText='position:relative;overflow:hidden;width:100%;max-width:420px;aspect-ratio:'+(page.width*b.w)+' / '+(page.height*b.h);img.alt='Codex Alexandrinus '+page.id;img.style.cssText='position:absolute;max-width:none;width:'+(100/b.w)+'%;height:'+(100/b.h)+'%;left:'+(-100*b.x/b.w)+'%;top:'+(-100*b.y/b.h)+'%';wrap.append(img);figure.append(wrap,el('figcaption',page.id+' · '+page.metadata.coordinateMethod+' · approximate association; adjacent or incorrect text may be visible.'));record.append(figure);
+ await new Promise(resolve=>{const timer=setTimeout(()=>{wrap.textContent='Photograph load timed out';resolve()},8000);img.onload=()=>{clearTimeout(timer);resolve()};img.onerror=()=>{clearTimeout(timer);wrap.textContent='Photograph unavailable';resolve()};img.src=page.url})}}
+ }
+ }
+ section.append(el('p','Leningrad credits: Charles W. Loder (TEI, MIT), Masoretica HTR / Idan Dershowitz, Bruce and Kenneth Zuckerman, West Semitic Research and Ancient Biblical Manuscript Center. Alexandrinus: British Museum facsimile via Internet Archive; Masoretica derived index by project-specific permission; independent Swete alignment CC BY-SA 4.0.'));
+ section.append(link('Detailed manuscript provenance and rights','https://github.com/darethehair/DGTBible-OT/blob/baf09f220da4b60f8fcd652b19c38b492c95e91b/docs/OT-MANUSCRIPTS.md'));
+ }
  const attribution=el('div');attribution.className='source-attribution';attribution.append(el('h2','Source acknowledgments'),el('p','AI Direct Bible Translation (AIDBT) · DirectBible · AI-assisted translation and editorial project.'));
  const credit=(text,links)=>{const p=el('p',text+' ');links.forEach(([label,url],i)=>{if(i)p.append(' · ');const link=el('a',label);link.href=url;p.append(link)});attribution.append(p)};
  const relatedIncluded=include&&relatedText.value==='text';
