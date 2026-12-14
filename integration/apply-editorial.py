@@ -759,6 +759,7 @@ OT_RECIPROCAL_EDGES={'mt/wlc/Gen/37/19': [(4, 'to', '01Poq/1', '01ps4/1', '01s1Y
  'mt/wlc/2Kgs/7/6': [(31, 'to', '12zHR/1', '12tip/1', '12KkZ/1', '12KkZ/2')],
  'mt/wlc/2Kgs/7/9': [(4, 'to', '12VM7/1', '12MLL/1', '124Gd/1', '124Gd/2')]}
 CASES={
+ 'mt/wlc/Ps/45/18',
  *OT_RECIPROCAL_EDGES,
  *OT_COMPOUND_NUMBER_LINKS,
  *OT_PARTIAL_FINITE_VERBS,
@@ -812,6 +813,13 @@ def confirmed(v):
             a,=[a for a in v['accounting'] if a['id']==ref+'/src/'+sid and a['layer']=='direct']
             require(a['status']=='linked',a)
             a.update(status='omitted',reason='Additive coordination is implicit in this English number; no separate conjunction is rendered.')
+    elif ref=='mt/wlc/Ps/45/18':
+        words={t['id']:t['surface'] for t in v['layers']['direct']['tokens']}
+        require([words[tid(v,'direct',i)] for i in [20,21,22]]==['forever','and','ever'],ref)
+        v['edges'].remove(exact_edge(v,'direct',['1945R/1','1945R/2','19SEN/1','19SEN/2'],[20,21,22]))
+        v['edges'].extend((edge(v,'direct',['1945R/1','1945R/2'],[20]),
+                           edge(v,'direct',['19SEN/1'],[21],'grammatical'),
+                           edge(v,'direct',['19SEN/2'],[22])))
     elif ref in OT_RECIPROCAL_EDGES:
         tokens={t['id']:t['surface'] for t in v['layers']['direct']['tokens']}
         for n,prep,one,direction,noun,poss in OT_RECIPROCAL_EDGES[ref]:

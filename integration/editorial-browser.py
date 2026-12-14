@@ -365,11 +365,62 @@ RECIPROCAL_LINK_CASES={'mt/wlc/Gen/37/19': ('Genesis 37:19',
                        '2662T/2': [12, 13],
                        '26x5W/1': [11]},
                       {'26s3h/1': [10], '26ymv/1': [11], '2662T/1': [12, 13], '2662T/2': [14], '26x5W/1': [9]})}
+DURATION_LINK_CASES={'mt/wlc/Exod/16/21': ('Exodus 16:21',
+                       {5: 'morning', 6: 'by', 7: 'morning'},
+                       {'02Ddt/1': [5, 6, 7], '02Ddt/2': [5, 6, 7], '02xK2/1': [5, 6, 7], '02xK2/2': [5, 6, 7]},
+                       {'02Ddt/1': [5, 6], '02Ddt/2': [7], '02xK2/1': [8, 9], '02xK2/2': [10]}),
+ 'mt/wlc/Exod/30/7': ('Exodus 30:7',
+                      {9: 'every', 10: 'morning'},
+                      {'02Kqe/1': [9, 10], '02Kqe/2': [9, 10], '02TpL/1': [9, 10], '02TpL/2': [9, 10]},
+                      {'02Kqe/1': [10, 11], '02Kqe/2': [12], '02TpL/1': [13, 14], '02TpL/2': [15]}),
+ 'mt/wlc/Ps/45/18': ('Psalms 45:18',
+                     {20: 'forever', 21: 'and', 22: 'ever'},
+                     {'1945R/1': [20], '1945R/2': [20], '19SEN/1': [21], '19SEN/2': [22]},
+                     {'1945R/1': [24], '1945R/2': [25, 26], '19SEN/1': [27], '19SEN/2': [28]}),
+ 'mt/wlc/Ps/111/8': ('Psalms 111:8',
+                     {2: 'forever', 3: 'and', 4: 'ever'},
+                     {'19KCZ/1': [2, 3, 4], '19KCZ/2': [2, 3, 4], '19Rdk/1': [2, 3, 4], '19Rdk/2': [2, 3, 4]},
+                     {'19KCZ/1': [2], '19KCZ/2': [3], '19Rdk/1': [4], '19Rdk/2': [5]}),
+ 'lxx/swete/Ps/110/8': ('Psalms 110:8',
+                        {2: 'forever', 3: 'and', 4: 'ever'},
+                        {'2/1': [2, 3, 4], '3/1': [2, 3, 4], '4/1': [2, 3, 4], '5/1': [2, 3, 4], '6/1': [2, 3, 4]},
+                        {'2/1': [2], '3/1': [3], '4/1': [4], '5/1': [5, 6], '6/1': [7]}),
+ 'lxx/swete/Mic/4/7': ('Micah 4:7',
+                       {34: 'and', 35: 'forever'},
+                       {'24/1': [34, 35], '25/1': [34, 35], '26/1': [34, 35], '27/1': [34, 35]},
+                       {'24/1': [33, 34, 35], '25/1': [36], '26/1': [37], '27/1': [38]})}
 with sync_playwright() as w:
  b=w.chromium.launch(executable_path=os.getenv('CHROMIUM'))
  for width in (1280,390):
   p=b.new_page(viewport={'width':width,'height':850},has_touch=width<500,service_workers='block')
   p.set_default_timeout(30000)
+  for r,(label,words,direct,literal) in DURATION_LINK_CASES.items():
+   is_lxx=r.startswith('lxx/')
+   params=urlencode({'ref':label,'view':'range' if is_lxx else 'study','reading':'lxx' if is_lxx else 'mt', **({'rangeTradition':'lxx'} if is_lxx else {})})
+   p.goto(f'{BASE}/ot/?sample={quote(r)}#{params}',wait_until='domcontentloaded')
+   card=p.locator(f'[data-verse-id="{r}"]:visible').first
+   def interact(button):
+    p.locator('header').first.dispatch_event('click')
+    if width==390: button.tap()
+    else: button.dispatch_event('pointerenter',{'pointerType':'mouse'})
+   def highlights(layer):
+    return set(card.locator(f'.layer-{layer} button.active').evaluate_all("(ts) => ts.map(t => t.dataset.token)"))
+   for sid in direct:
+    orig=card.locator(f'.layer-original button[data-token="{r}/src/{sid}"]')
+    expect(orig).to_be_visible(timeout=25000)
+    interact(orig)
+    for layer,mapping in [('direct',direct),('literal',literal)]:
+     expected={f'{r}/{layer}/{n}' for n in mapping[sid]}
+     assert highlights(layer)==expected,(width,r,layer,sid,highlights(layer),expected)
+   for layer,mapping in [('direct',direct),('literal',literal)]:
+    for slot in {n for targets in mapping.values() for n in targets}:
+     button=card.locator(f'.layer-{layer} button[data-token="{r}/{layer}/{slot}"]')
+     if layer=='direct': expect(button).to_have_text(words[slot])
+     interact(button)
+     expected={f'{r}/src/{sid}' for sid,tt in mapping.items() if slot in tt}
+     actual=highlights('original')
+     assert (actual==expected if layer=='direct' else expected<=actual),(width,r,layer,slot,actual,expected)
+   print(width,r,'duration alignment',flush=True)
   for r,(label,words,direct,literal) in RECIPROCAL_LINK_CASES.items():
    is_lxx=r.startswith('lxx/')
    params=urlencode({'ref':label,'view':'range' if is_lxx else 'study','reading':'lxx' if is_lxx else 'mt', **({'rangeTradition':'lxx'} if is_lxx else {})})
