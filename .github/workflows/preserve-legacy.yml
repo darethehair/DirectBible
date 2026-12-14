@@ -1,0 +1,35 @@
+name: Preserve original project source trees
+on:
+  push:
+    branches: [preserve-legacy-source]
+    paths: ['.github/workflows/preserve-legacy.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  preserve:
+    if: github.ref == 'refs/heads/preserve-legacy-source' && github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import exact source trees and verify Git identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p preservation
+          import() {
+            local project="$1" pin="$2" tree="$3" dest="$4"
+            git clone --no-checkout "https://github.com/darethehair/${project}.git" "/tmp/${project}"
+            git -C "/tmp/${project}" cat-file -e "${pin}^{commit}"
+            test "$(git -C "/tmp/${project}" rev-parse "${pin}^{tree}")" = "$tree"
+            git -C "/tmp/${project}" archive "$pin" | tar -x -C "$(mkdir -p "$dest"; realpath "$dest")"
+            git add -f -- "$dest"
+            test "$(git write-tree --prefix="$dest/")" = "$tree"
+          }
+          import DGTBible 6c388d2280b9b4bb6b65ea8704588d548cedbdea f126244e97a62b800a361e3cde5a78137ba235ac preservation/nt
+          import DGTBible-OT edc45dcd9c9eaa1b73f3e35df63eae6a16837652 608534b0c3592998cc407e4b09241f36d9582bba preservation/ot
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Preserve exact NT and OT source trees inside DirectBible"
+          git push origin HEAD:refs/heads/preserve-legacy-source
