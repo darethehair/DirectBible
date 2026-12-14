@@ -502,6 +502,7 @@ OT_SPLIT_EXPECTED.update({
 })
 CASES={
  *OT_SPLITS,*OT_MULTIPLE_CLAUSES,
+ 'mt/wlc/Deut/4/42',
  'mt/wlc/Josh/24/31','mt/wlc/Neh/7/69','lxx/swete/Neh/20/33','lxx/swete/Exod/23/13',
  'lxx/swete/2Chr/28/25','lxx/swete/Job/6/10','lxx/swete/Mal/2/14','lxx/swete/Isa/40/10','mt/wlc/1Sam/20/25',
  'mt/wlc/Isa/47/1','mt/wlc/Isa/47/5',
@@ -515,7 +516,19 @@ CASES={
 
 def confirmed(v):
     ref=v['id']
-    if ref in OT_MULTIPLE_CLAUSES:
+    if ref=='mt/wlc/Deut/4/42':
+        prior=exact_edge(v,'direct',['05ToF/2','05R76/1','055TM/1','05cH4/1'],[11,12,13])
+        obj=exact_edge(v,'direct',['05cH4/2'],[14])
+        tokens={t['id']:t['surface'] for t in v['layers']['direct']['tokens']}
+        require([tokens[tid(v,'direct',n)] for n in (11,12,13,14)]==['did','not','hate','him'],ref)
+        v['edges'].remove(prior)
+        v['edges'].remove(obj)
+        v['edges'].extend([
+            edge(v,'direct',['05R76/1'],[12],'grammatical'),
+            edge(v,'direct',['05ToF/2','055TM/1'],[11,13]),
+            edge(v,'direct',['05cH4/1','05cH4/2'],[14],'grammatical'),
+        ])
+    elif ref in OT_MULTIPLE_CLAUSES:
         tokens={t['id']:t['surface'] for t in v['layers']['direct']['tokens']}
         for plan in OT_MULTIPLE_CLAUSES[ref]:
             src={ref+'/src/'+s for ids,_,_ in plan for s in ids}
