@@ -72,7 +72,7 @@ try {
  assert.ok(!appendixText.includes("Unavailable:"),"Optional appendix failed: "+appendixText.slice(-2500));
  assert.ok(await studyAppendices.locator('svg[aria-label="Schematic coordinates of biblical place candidates"] circle').count()>0,"Mapped places missing");
  assert.ok(await studyAppendices.locator("figure figcaption").count()>0,"Sinaiticus crop geometry missing");
- assert.ok(appendixText.includes("CC BY-NC-SA 3.0")&&appendixText.includes("OpenBible.info"));
+ assert.ok(appendixText.includes("CC BY-NC-SA 3.0")&&appendixText.toLowerCase().includes("openbible.info"),"Missing appendix attribution: "+appendixText.slice(-2500));
  await studyAppendices.close();
 
 
