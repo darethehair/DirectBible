@@ -7,7 +7,7 @@ try {
  page.on("pageerror",e=>{errors.push(e.message);console.error("PAGE ERROR",e.message)});
  page.on("console",m=>{if(m.type()==="error")console.error("BROWSER",m.text())});
  page.on("response",r=>{if(r.status()>=400)console.error("HTTP",r.status(),r.url())});
- await page.goto("http://127.0.0.1:8000/");
+ await page.goto(process.env.DIRECTBIBLE_URL || "http://127.0.0.1:8000/");
  await page.waitForFunction(()=>document.querySelector("#status").textContent==="Loaded from verified snapshot.",{},{timeout:30000});
  assert.match(await page.locator("#passage").innerText(),/In the beginning was the Word/);
  assert.equal(await page.locator("#book option").count(),66);

@@ -6,7 +6,7 @@ DirectBible main is the single authoritative AIDBT development baseline. BibleDo
 
 1. Complete OT import: done; editorial correction continues.
 2. PDF publishing: merged and verified; practical print/device inspection outstanding.
-3. Preservation and infrastructure independence: original NT/OT trees and reader/source inputs verified in private preservation branch; integrate and prove independent rebuild.
+3. Preservation and infrastructure independence: original NT/OT trees and reader/source inputs merged into main; independent corpus audit passed; runtime dependency audit outstanding.
 4. Unified application and corrected corpus installation/update: pending; shell-only updates are insufficient.
 5. Native reflowable EPUB: pending; reuse publishing document assembly, validate EPUBCheck and readers.
 6. Scripture connections and graphical explorers: partial; expand verified relationships, arcs, networks, heatmaps.
@@ -26,6 +26,6 @@ Preserve verified Scripture and occurrence-level alignment data; source-language
 
 See preservation/README.md and the exact NT/OT snapshots. Read preserved AGENTS.md, translation standards, authoring and release workflows, chapter fixtures, source locks and incremental verification documentation. DirectBible editorial overlays and latest audit records supersede historical translations. Preserve the original source tree hashes and separate subsequent corrections. Keep both native MT and Greek editions independent; never force their versification to match. Require full gates on shared changes, new books and final releases, and exact certified predecessor proofs for incremental gates.
 
-## Retirement gate
+## Independence acceptance gate
 
-Do not delete or disable either old project until cold builds, all active verification workflows, clean installs, full updates, runtime feature checks with legacy access blocked, and backup recovery are verified. Inventory external models, images, audio, map tiles and local manuscript research separately; preserve only where permitted. Historical Git refs and untracked/conversation-only materials require separate recovery. Keep private archives and source notices intact.
+Keep both original repositories intact as historical projects. Demonstrate independence through cold builds, all active verification workflows, clean installs, full updates, runtime feature checks with legacy access blocked, and verified backup recovery. Inventory external models, images, audio, map tiles and local manuscript research separately; preserve only where permitted. Historical Git refs and untracked/conversation-only materials require separate recovery. Keep private archives and source notices intact.

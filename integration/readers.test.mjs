@@ -7,7 +7,7 @@ try {
  const page=await browser.newPage();
  const errors=[];
  page.on("pageerror",e=>{errors.push(e.message);console.error(e.message)});
- await page.goto("http://127.0.0.1:8000/");
+ await page.goto(process.env.DIRECTBIBLE_URL || "http://127.0.0.1:8000/");
  assert.equal(await page.locator("#reader").isVisible(),false);
  assert.equal(await page.locator("#picker").isVisible(),false);
  const a=await page.locator("#resume").boundingBox(),b=await page.locator("#quick-picker").boundingBox();

@@ -8,7 +8,7 @@
 - [GitHub Pages settings](https://github.com/darethehair/DirectBible/settings/pages) — hosting configuration. Pages hosting has not yet been verified or activated by this project workflow. Do not enable public hosting until redistribution permissions have been checked.
 - [Build and integration verification](https://github.com/darethehair/DirectBible/actions/workflows/reuse-readers.yml).
 
-Existing local preview installations can continue using `./update.sh <verified-commit-sha>`. The build stages permanent pinned reader distributions from this repository, verifies their checksums, runs functional browser tests, and packages interface-only updates. Full archives and screenshot audits are available through manual workflow options.
+The unified installer/updater candidate is documented in [Unified private releases](docs/UNIFIED-RELEASES.md). It installs the entire verified application and corrected Scripture corpus, not only the shell. Private publication still requires the explicit staging workflow option; no public hosting is enabled. Existing preview users should bootstrap with the new verified installer rather than the old shell-only updater. Full archives and screenshot audits are available through manual workflow options.
 
 ## Scripture Connections roadmap
 

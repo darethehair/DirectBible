@@ -23,14 +23,24 @@ concurrency:
   cancel-in-progress: true
 jobs:
   stage:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    runs-on: [self-hosted, Linux, X64, directbible]
+    timeout-minutes: 60
     permissions:
       actions: read
       # Only used by explicitly requested private branch staging.
       contents: write
     steps:
+      - name: Check dedicated runner resources
+        shell: bash
+        run: |
+          test "$(whoami)" = githubrunner
+          test "$(id -u)" != 0
+          test "$(df --output=avail -k /data | tail -1)" -gt 10485760
+          python3 --version
+          node --version
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: ${{ github.event_name == 'workflow_dispatch' && inputs.stage_branch && github.ref == 'refs/heads/main' }}
       - name: Verify and stage permanent DirectBible reader inputs
         run: |
           python3 preservation/verify-inputs.py
@@ -80,9 +90,6 @@ jobs:
           name: divine-name-audit
           path: divine-name-audit.json
           retention-days: 30
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
       - name: Apply approved DirectBible editorial corrections
         run: |
           cp -al integrated pinned-original
@@ -108,20 +115,41 @@ jobs:
       - name: Test native readers
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
-          npx playwright install --with-deps chromium
-          python3 -m http.server 8000 --bind 127.0.0.1 --directory integrated > /tmp/native-http.log 2>&1 &
-          server=$!
-          trap 'kill "$server" 2>/dev/null || true' EXIT
-          node integration/readers.test.mjs || { tail -100 /tmp/native-http.log; exit 1; }
-          python3 -m pip install playwright==1.56.0
-          DIRECTBIBLE_URL=http://127.0.0.1:8000 python3 integration/editorial-browser.py
+          npx playwright install chromium
+          source integration/ci-http.sh integrated
+          node integration/readers.test.mjs
+          python3 -m venv "$RUNNER_TEMP/directbible-playwright-$GITHUB_RUN_ID"
+          source "$RUNNER_TEMP/directbible-playwright-$GITHUB_RUN_ID/bin/activate"
+          python -m pip install playwright==1.56.0
+          python -m playwright install chromium
+          python3 integration/editorial-browser.py
           if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.visual_audit }}" == "true" ]]; then
             node integration/visual-audit.mjs
           fi
+      - name: Prepare complete verified release
+        run: |
+          cp reader-provenance.json integrated/
+          cp integration/release.py integration/update.sh integrated/
+          chmod +x integrated/update.sh
+          touch integrated/.nojekyll
+          python3 integration/release.py manifest integrated --revision "$GITHUB_SHA"
+          python3 integration/release.py verify integrated --revision "$GITHUB_SHA"
+          # Exercise the actual full payload through the offline installer.
+          python3 - <<'PY'
+          import os,zipfile
+          from pathlib import Path
+          archive=Path(os.environ['RUNNER_TEMP'])/('directbible-install-test-'+os.environ['GITHUB_RUN_ID']+'.zip')
+          with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_STORED) as z:
+              for p in Path('integrated').rglob('*'):
+                  if p.is_file(): z.write(p,'release/'+p.relative_to('integrated').as_posix())
+          PY
+          python3 integration/release.py install "$RUNNER_TEMP/directbible-install-test-$GITHUB_RUN_ID" --archive "$RUNNER_TEMP/directbible-install-test-$GITHUB_RUN_ID.zip" --revision "$GITHUB_SHA"
+          python3 integration/release.py verify "$RUNNER_TEMP/directbible-install-test-$GITHUB_RUN_ID" --revision "$GITHUB_SHA"
+          rm -rf -- "$RUNNER_TEMP/directbible-install-test-$GITHUB_RUN_ID" "$RUNNER_TEMP/directbible-install-test-$GITHUB_RUN_ID.zip"
       - name: Package verified interface-only update
         run: |
           mkdir -p interface-update
-          cp integration/index.html integration/update.sh interface-update/
+          cp integration/index.html integration/update.sh integration/release.py interface-update/
           sha256sum interface-update/index.html > interface-update/checksums.txt
           printf '%s\n' "$GITHUB_SHA" > interface-update/revision.txt
       - uses: actions/upload-artifact@v4
@@ -135,8 +163,7 @@ jobs:
           # Publish to a repository branch only; no Pages activation or visibility change.
           # Require the repository to be private before writing any reader assets.
           test "${{ github.event.repository.private }}" = "true"
-          cp reader-provenance.json integrated/
-          touch integrated/.nojekyll
+          python3 integration/release.py verify integrated --revision "$GITHUB_SHA"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           branch=private-preview
@@ -168,7 +195,6 @@ jobs:
       - name: Package verified private preview
         if: github.event_name == 'workflow_dispatch' && inputs.full_preview
         run: |
-          cp reader-provenance.json integrated/
           cat > integrated/README.txt <<'EOF'
           DirectBible private integration preview — AIDBT
           Extract this entire archive into a new directory.
@@ -184,6 +210,8 @@ jobs:
           verification is outstanding. Not for public redistribution.
           Stop the local server with Ctrl+C.
           EOF
+          python3 integration/release.py manifest integrated --revision "$GITHUB_SHA"
+          python3 integration/release.py verify integrated --revision "$GITHUB_SHA"
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'workflow_dispatch' && inputs.full_preview
         with:
