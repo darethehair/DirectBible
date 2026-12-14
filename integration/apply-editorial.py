@@ -44,13 +44,13 @@ def nt_verse(v, slug, prepared=None):
             for key in ('supplied','reason'):
                 t.pop(key,None)
         tokens[idx:idx+len(old)]=[t]
-    if slug=='1corinthians':
+    if slug=='1corinthians' and not prepared:
         source='s16'; g=token('greek',source)
         require(g['text']=='μαρτύριον' and g.get('strongs') is None,slug)
         g.update(gloss='testimony',strongs='G3142',morph='N-ASN')
         alter('literal',15,['μαρτύριον'],'testimony',source)
         alter('dgt',23,['mystery'],'testimony',source,True)
-    elif slug=='hebrews':
+    elif slug=='hebrews' and not prepared:
         source='s20'; g=token('greek',source)
         require(g['text']=='χωρὶς' and g.get('strongs') is None,slug)
         g.update(gloss='apart from',strongs='G5565',morph='PREP')
@@ -65,10 +65,21 @@ def nt_verse(v, slug, prepared=None):
             require(g['text']==text and g['ids']==[f's{pos+1}'],(slug,g))
             g.update(gloss=word.rstrip(','),strongs=id_,morph=morph)
             alter('literal',pos,[text],word,g['ids'][0])
-            require(any(g['ids'][0] in t['ids'] for t in v['alignment']['dgt']),(slug,pos,'missing existing direct link'))
+            explicit_literal_article=(slug=='2corinthians' and v['v']==7 and pos==1 and text=='ἡ'
+                                      and v['alignment']['greek'][2]['text']=='ἐλπὶς')
+            require(explicit_literal_article != any(g['ids'][0] in t['ids'] for t in v['alignment']['dgt']),
+                    (slug,pos,'unexpected direct link state'))
+        if slug=='1corinthians' and v['v']==3 and updates[0][1]=='ἐὰν':
+            require(v['alignment']['greek'][0]['text']=='καὶ',slug)
+            alter('literal',0,['Even if'],'Even','w1')
+            token('greek','w1')['gloss']='Even'
+        if slug=='2corinthians' and v['v']==7 and updates[0][1]=='καὶ':
+            require(v['alignment']['greek'][7]['text']=='εἰδότες',slug)
+            alter('literal',7,['{7} knowing'],'knowing','w8')
+            token('greek','w8')['gloss']='knowing'
     for k in ('literal','dgt'):
         v[k]=''.join(t['text']+t['after'] for t in v['alignment'][k])
-        if slug in ('1corinthians','hebrews'):
+        if slug in ('1corinthians','hebrews') and not prepared:
             matches=[t for t in v['alignment'][k] if source in t['ids']]
             require(len(matches)==1 and matches[0]['text']==g['gloss'],(slug,k,source))
     for k in ('greek','translit'):
@@ -504,6 +515,13 @@ def apply(base,out,pins):
                     con[key][form]=sorted(set(con[key].get(form,[]))|{code})
                 con['coverage']['lexical_tokens']+=1
                 con['coverage']['directbible_reviewed_tokens']=con['coverage'].get('directbible_reviewed_tokens',0)+1
+        for slug,ch,vn,pos,expected,gloss in [
+                ('1corinthians',13,3,0,['G2532','CONJ + G1437=COND','Even if'],'Even'),
+                ('2corinthians',1,7,7,['G6063','V-RAP-NPM','{7} knowing'],'knowing')]:
+            i=next(i for i,ref in enumerate(con['refs']) if ref[:3]==[slug,ch,vn])
+            entry=con['morphology'][str(i)][str(pos)]
+            require(entry==expected,(slug,ch,vn,entry))
+            entry[2]=gloss
         tmp.write_bytes(dump(con))
         tmp.replace(root/'concordance-index.json')
         stats=root/'gui-lab/statistics-index.json'

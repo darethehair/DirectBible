@@ -109,6 +109,12 @@ with sync_playwright() as w:
     dst.dispatch_event(event)
     expect(orig).to_have_class(re.compile(r'\bactive\b'))
     if width==390:p.locator('header').dispatch_event('click')
+   if (slug,ch,v)==('1corinthians',13,3):
+    expect(p.locator('#literal')).to_contain_text('Even if I shall give away',use_inner_text=False)
+    expect(p.locator('#literal')).not_to_contain_text('Even if if',use_inner_text=False)
+   if (slug,ch,v)==('2corinthians',1,7):
+    expect(p.locator('#literal')).not_to_contain_text('{7}',use_inner_text=False)
+    expect(p.locator('#english [data-ids="s2"]')).to_have_count(0)
    print(width,slug,ch,v,len(rows),flush=True)
   for ref,r,source,target,eng,*layers in CASES:
    layer=layers[0] if layers else 'direct'
