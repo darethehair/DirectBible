@@ -501,6 +501,7 @@ OT_SPLIT_EXPECTED.update({
     ('lxx/swete/2Chr/9/24', 31): 'year',
 })
 OT_RESTORED_NOUN_EDGES={
+    'mt/wlc/2Kgs/9/2': ([(['12oVd/1'], [41], 'lexical'), (['12Qiq/1'], [42], 'lexical'), (['12Qiq/2'], [43], 'lexical')], [([], [41], 'supplied'), (['12Qiq/1'], [42], 'grammatical'), (['12oVd/1','12Qiq/2'], [43], 'lexical')], {41: 'an', 42: 'inner', 43: 'room'}),
     'mt/wlc/1Sam/14/1': ([(['09C4T/1', '09C4T/2'], [35], 'lexical'), (['09ErU/1'], [36, 37, 38], 'lexical')], [(['09C4T/1'], [35], 'grammatical'), (['09ErU/1'], [36, 37], 'lexical'), (['09C4T/2'], [38], 'lexical')], {35: 'on', 36: 'the', 37: 'other', 38: 'side'}),
     'mt/wlc/2Kgs/5/14': ([([], [29], 'supplied'), (['12CTn/2'], [30], 'lexical')], [(['12CTn/2'], [29, 30], 'lexical')], {29: 'the', 30: 'of'}),
     'mt/wlc/2Kgs/10/24': ([(['12fDt/1', '12Zsb/1'], [39], 'lexical'), (['12Zsb/2'], [40, 41], 'lexical')], [(['12fDt/1'], [39], 'grammatical'), (['12Zsb/2'], [40], 'grammatical'), (['12Zsb/1'], [41], 'lexical')], {39: 'into', 40: 'your', 41: 'hands'}),
@@ -509,7 +510,7 @@ OT_RESTORED_NOUN_EDGES={
 }
 CASES={
  *OT_SPLITS,*OT_MULTIPLE_CLAUSES,*OT_RESTORED_NOUN_EDGES,
- 'mt/wlc/Deut/4/42',
+ 'mt/wlc/Deut/4/42','mt/wlc/Gen/26/18',
  'mt/wlc/Josh/24/31','mt/wlc/Neh/7/69','lxx/swete/Neh/20/33','lxx/swete/Exod/23/13',
  'lxx/swete/2Chr/28/25','lxx/swete/Job/6/10','lxx/swete/Mal/2/14','lxx/swete/Isa/40/10','mt/wlc/1Sam/20/25',
  'mt/wlc/Isa/47/1','mt/wlc/Isa/47/5',
@@ -534,6 +535,21 @@ def confirmed(v):
         v['edges'].extend(edge(v,'direct',ss,tt,kind) for ss,tt,kind in new)
         if ref=='mt/wlc/2Kgs/5/14':
             change(v,'direct',{29:('the','flesh')})
+    elif ref=='mt/wlc/Gen/26/18':
+        words={t['id']:t['surface'] for t in v['layers']['direct']['tokens']}
+        require([words[tid(v,'direct',n)] for n in (34,36,37,38,39)]==['called','by','the','same','names'],ref)
+        exact_edge(v,'direct',['01xQQ/2'],[34])
+        cmp=ref+'/src/01Gog/1'
+        a=next(a for a in v['accounting'] if a['id']==cmp and a['layer']=='direct')
+        require((a['status'],a['reason'],sources(v)[cmp]['morphology'])==('omitted','Comparison conveyed by the same','Rd'),(ref,a))
+        for ss,tt,kind in [(['01wZ1/1'],[36],'lexical'),([],[37,38],'supplied'),(['01Gog/2'],[39],'lexical')]:
+            v['edges'].remove(exact_edge(v,'direct',ss,tt,kind))
+        v['edges'].extend([
+            edge(v,'direct',[],[36],'supplied'),
+            edge(v,'direct',['01Gog/1'],[37,38],'grammatical'),
+            edge(v,'direct',['01wZ1/1','01Gog/2'],[39]),
+        ])
+        a.update(status='linked',reason=None)
     elif ref=='mt/wlc/Deut/4/42':
         prior=exact_edge(v,'direct',['05ToF/2','05R76/1','055TM/1','05cH4/1'],[11,12,13])
         obj=exact_edge(v,'direct',['05cH4/2'],[14])
@@ -637,6 +653,13 @@ def confirmed(v):
     elif ref=='mt/wlc/Ezek/20/9':
         v['edges'].remove(exact_edge(v,'direct',['26TuB/1','26MMi/1','26MMi/2','26MMi/3'],[24,25]))
         v['edges'].extend([edge(v,'direct',['26MMi/1','26MMi/2'],[24]),edge(v,'direct',['26TuB/1','26MMi/3'],[25],'grammatical')])
+        words={t['id']:t['surface'] for t in v['layers']['direct']['tokens']}
+        require([words[tid(v,'direct',n)] for n in (37,38,39)]==['in','their','sight'],ref)
+        v['edges'].remove(exact_edge(v,'direct',['26Z42/1','26Z42/2'],[37],'grammatical'))
+        v['edges'].remove(exact_edge(v,'direct',['26Z42/3'],[38,39]))
+        v['edges'].extend([edge(v,'direct',['26Z42/1'],[37],'grammatical'),
+                           edge(v,'direct',['26Z42/3'],[38],'grammatical'),
+                           edge(v,'direct',['26Z42/2'],[39])])
     elif ref=='mt/wlc/Ezek/36/7':
         v['edges'].remove(exact_edge(v,'direct',['26Kud/1','26Kud/2','26cgf/1','26cgf/2'],[17,18]))
         v['edges'].extend([edge(v,'direct',['26cgf/1','26cgf/2'],[17]),edge(v,'direct',['26Kud/1','26Kud/2'],[18],'grammatical')])
