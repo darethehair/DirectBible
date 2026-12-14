@@ -809,6 +809,33 @@ OT_SCOPED_ARTICLES_AND_DATIVE.update({'mt/wlc/Lev/24/22': ({12: 'the',
                          [(['20/1', '21/1'], [27, 28], 'lexical')],
                          [(['20/1'], [27], 'grammatical'), (['21/1'], [28], 'grammatical')],
                          {})})
+OT_SCOPED_ARTICLES_AND_DATIVE.update({'lxx/swete/Ps/140/5': ({9: 'and',
+                         23: 'my',
+                         24: 'head',
+                         27: 'again',
+                         28: 'and',
+                         29: 'again',
+                         30: 'my',
+                         31: 'prayer',
+                         34: 'their',
+                         35: 'good',
+                         36: 'pleasures'},
+                        [(['18/1', '19/1', '20/1'], [27, 28, 29], 'lexical'),
+                         (['14/1', '16/1'], [23], 'lexical'),
+                         (['21/1', '23/1'], [30], 'lexical'),
+                         (['25/1', '27/1'], [34], 'lexical')],
+                        [(['18/1'], [27], 'lexical'),
+                         (['19/1'], [28], 'grammatical'),
+                         (['20/1'], [29], 'lexical'),
+                         (['16/1'], [23], 'lexical'),
+                         (['23/1'], [30], 'lexical'),
+                         (['27/1'], [34], 'lexical')],
+                        {'14/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                 'separately rendered.',
+                         '21/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                 'separately rendered.',
+                         '25/1': 'The noun is determined by the English possessive; the Greek article is not '
+                                 'separately rendered.'})})
 CASES={
  *OT_SCOPED_ARTICLES_AND_DATIVE,
  'mt/wlc/Ps/45/18',
