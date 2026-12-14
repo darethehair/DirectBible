@@ -1,0 +1,33 @@
+name: Local runner diagnostics
+on:
+  push:
+    branches: [local-runner-diagnostics]
+    paths: ['.github/workflows/local-runner-diagnostics.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    runs-on: [self-hosted, Linux, X64, directbible]
+    timeout-minutes: 5
+    steps:
+      - name: Check local environment
+        shell: bash
+        run: |
+          set -eu
+          whoami
+          uname -sm
+          cat /etc/os-release
+          df -h / /data
+          free -h
+          for tool in git python3 node npm rsync curl; do
+            if command -v "$tool" >/dev/null; then
+              "$tool" --version | head -1
+            else
+              echo "$tool: missing"
+            fi
+          done
+          test "$(id -u)" != 0
+          test "$(whoami)" = githubrunner
+          test -w "$RUNNER_TEMP"
+          echo "Unprivileged runner and writable temporary directory confirmed"
