@@ -1,0 +1,82 @@
+.lookup .selectors {flex-wrap:wrap}
+.lookup .selectors label,.lookup .selectors select,.lookup .search input {min-width:0;max-width:100%}
+.lookup .view-controls {display:block}
+.lookup .mode-switch {margin-top:.85rem}
+.lab-tools {display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.75rem;padding-top:.65rem;border-top:1px solid var(--line)}
+.lab-tools button {font:600 .9rem system-ui;flex:1 0 auto;min-height:40px;color:var(--accent);background:transparent;border:1px solid transparent;border-radius:8px;padding:.35rem .65rem;cursor:pointer}
+.lab-tools button:hover,.lab-tools button:focus-visible {border-color:var(--line);background:var(--bg)}
+#labPanel {width:min(94vw,46rem);max-width:100%;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:var(--shadow);max-height:85vh;max-height:85dvh;overscroll-behavior:contain}
+#labPanel::backdrop {background:#0006}
+html:has(#labPanel[open]) {overflow:hidden}
+.lab-head {position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;z-index:2;background:var(--paper);padding:.7rem 1rem;border-bottom:1px solid var(--line)}
+.lab-head h2 {font-size:1.05rem;margin:0}
+.lab-head button {min-height:38px}
+.lab-group {padding:1rem;overflow-wrap:anywhere}
+.lab-group>.plan-panel {margin:1rem 0 0}
+.lab-group>.plan-panel:first-child,.lab-group>#readingPlan {margin:0;padding:0;border:0}
+.lab-group>.flat>summary {display:none}
+.lab-group>.audio-launch,.lab-group>.ghost {margin:0 .45rem .6rem 0;min-height:40px}
+.lab-group>.audio-launch {vertical-align:middle}
+.lab-group>.theme-control {display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.lab-group .plan-fields>*,.lab-group label,.lab-group input,.lab-group select,.lab-group button {min-width:0;max-width:100%}
+.lab-group .plan-fields label {grid-template-columns:minmax(0,1fr)}
+.lab-group #wordStudy>p:first-of-type {margin-top:0}
+.lab-group .plan-import {flex-wrap:wrap}
+.lab-group #offlineTotals {grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+.lab-group details>summary {cursor:pointer;color:var(--accent)}
+.lab-group .lab-help {margin:.65rem 0;font-size:.86rem}
+.lab-group .lab-help p {margin-bottom:.25rem}
+#labPick {position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);z-index:101;box-shadow:var(--shadow);border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:.6rem;display:flex;gap:.5rem;align-items:center;width:max-content;max-width:96vw}
+#labPick[hidden],.lab-group[hidden] {display:none}
+@media(max-width:660px){
+ .lab-tools {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.2rem}
+ .lab-tools button {padding:.3rem .1rem;font-size:.82rem;min-height:44px;overflow-wrap:anywhere}
+ #labPanel {margin:auto auto 0;width:100%;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+ .lab-group {padding:.8rem}
+ .lab-group>.plan-panel {padding:.7rem}
+ .lookup .mode-switch {gap:.25rem}
+ .lookup .mode-switch button {padding:.5rem .55rem}
+}
+@media(max-width:540px){
+ .lookup .selectors {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.45rem}
+ .lookup .selectors label {display:grid;grid-template-columns:minmax(0,1fr);gap:.3rem}
+ .lookup .selectors select {width:100%;min-height:38px}
+}
+.lab-group>a.audio-launch {display:inline-flex;align-items:center;text-decoration:none;padding:.45rem .7rem}
+#voiceDialog {width:min(94vw,35rem);max-height:86vh;max-height:86dvh;padding:0;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;overscroll-behavior:contain}
+#voiceDialog::backdrop {background:#0007}
+#pocketHost {padding:1rem}
+#pocketSettings[hidden] {display:none}
+.chapter-title-row {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.4rem .8rem;
+  margin:.1rem 0 .55rem;
+}
+.chapter-title-row h2 {margin:0;overflow-wrap:anywhere}
+#chapterTimelineLink {
+  font:600 .85rem system-ui,sans-serif;
+  padding:.4rem .7rem;
+  text-decoration:none;
+}
+#chapterTimelineLink:is(:hover,:focus-visible) {border-color:var(--accent)}
+@media(pointer:coarse){
+  #chapterTimelineLink {padding-block:.7rem}
+}
+
+/* Keep version badges and the passage controls inside narrow screens. */
+.brand > div:last-child {min-width:0}
+.brand .mark {flex:0 0 3.2rem}
+.title-row {flex-wrap:wrap;row-gap:.25rem}
+#version-status {max-width:100%;overflow-wrap:anywhere}
+@media(max-width:360px){
+ .lookup .selectors {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .lookup .selectors label:first-child {grid-column:1/-1}
+ .lookup .search button {padding-inline:.65rem}
+ .verse-nav,.chapter-nav {grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+ .verse-nav button,.chapter-nav button {min-width:0;overflow-wrap:anywhere;padding-inline:.35rem}
+}
+
+/* Align the two Listen actions on the same baseline, including on touch screens. */
+.lab-group #openAudio,.lab-group #pocketSettings {box-sizing:border-box;vertical-align:middle;height:42px;min-height:42px;margin:0 .45rem .6rem 0;padding:.45rem .7rem;font:600 .9rem system-ui,sans-serif;line-height:1.2}

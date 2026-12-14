@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {greekChunks,waveBlob,createGreekSpeech} from '../live-greek.mjs';
+assert.deepEqual(greekChunks('Ἐν ἀρχῇ'),['Εν αρχή.']);
+assert.ok(greekChunks('λόγος '.repeat(100)).length>1);
+assert.throws(()=>greekChunks('not Greek'));
+const blob=waveBlob([{samples:Float32Array.of(-1,0,1),rate:24000}]);
+const v=new DataView(await blob.arrayBuffer());
+assert.equal(blob.type,'audio/wav');assert.equal(v.getUint32(24,true),24000);assert.equal(v.getInt16(44,true),-32768);
+assert.equal(v.getInt16(48,true),32767);
+let loads=0,speaks=0,active=0;
+const speech=createGreekSpeech({workerFactory:()=>({terminate(){},postMessage(m){assert.equal(active++,0);queueMicrotask(()=>{active--;if(m.type==='load'){loads++;this.onmessage({data:{type:'ready'}})}else{speaks++;this.onmessage({data:{type:'audio',samples:Float32Array.of(.2).buffer,rate:24000}})}})}})});
+await Promise.all([speech.synthesize('λόγος'),speech.synthesize('θεός')]);
+assert.equal(loads,1);assert.equal(speaks,2);
+const c=new AbortController();c.abort();await assert.rejects(speech.synthesize('λόγος',{signal:c.signal}),{name:'AbortError'});assert.equal(speaks,2);
+console.log('Live Greek speech adapter tests passed');
