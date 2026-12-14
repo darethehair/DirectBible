@@ -25,6 +25,7 @@ def apply_names(v,rewrite,require,tally):
         return False
     source={c['id']:c for w in v['source_tokens'] for c in w['components']}
     categories={sid:cat(c) for sid,c in source.items()}
+    rank={sid:i for i,sid in enumerate(source)}
     if not any(categories.values()):
         return False
     words=[[c['id'] for c in w['components'] if categories[c['id']]] for w in v['source_tokens'] if w['surface']!='־']
@@ -51,7 +52,7 @@ def apply_names(v,rewrite,require,tally):
                     for t in e['target_ids'] if re.fullmatch(pat,tmap[t]['surface'])]
         def related(tid):
             return [e for e in v['edges'] if e['target_layer']==k and tid in e['target_ids']]
-        for sid in names:
+        for sid in sorted(names,key=rank.__getitem__):
             # Exactly one occurrence-linked name, not merely a matching word elsewhere in the verse.
             m=list(dict.fromkeys(matching(sid,r'(?i:yahweh|yhwh|lord)(?:[’\']s)?')))
             require(len(m)==1,(v['id'],sid,k,'not uniquely linked',m))
@@ -70,7 +71,7 @@ def apply_names(v,rewrite,require,tally):
                             e['target_ids'].remove(prev['id'])
                             if not e['target_ids']:v['edges'].remove(e)
                         tally[k,'redundant article removed']+=1
-        for sid in hosts|hosts_of_god:
+        for sid in sorted(hosts|hosts_of_god,key=rank.__getitem__):
             m=list(dict.fromkeys(matching(sid,r'(?i:armies|hosts)')))
             require(len(m)==1,(v['id'],sid,k,'unresolved hosts',m))
             tid,surface=m[0]
@@ -95,7 +96,7 @@ def apply_names(v,rewrite,require,tally):
             if val=='El' and v['id']=='mt/wlc/Ps/82/1':
                 for tid,surface in matching(sid,'El'):
                     annotate(tid,surface,'God');tally[k,'El']+=1
-        for sid in adonai_chain:
+        for sid in sorted(adonai_chain,key=rank.__getitem__):
             for tid,surface in matching(sid,r'of'):
                 i=index[tid]
                 if i==0 or i==len(tokens)-1 or tokens[i-1]['surface']!='Lord':
@@ -116,7 +117,7 @@ def apply_names(v,rewrite,require,tally):
                 for e in es: e['target_ids'].remove(tid)
                 tally[k,'Adonai apposition']+=1
         special_el={'mt/wlc/Josh/22/22': {'06MnH/1','06xa7/1'},'mt/wlc/Ps/50/1':{'19BUv/1'}}
-        for suffix in special_el.get(v['id'],set()):
+        for suffix in sorted(special_el.get(v['id'],set())):
             sid=v['id']+'/src/'+suffix
             m=dict(matching(sid,r'The|Mighty|One'))
             if not m: continue
