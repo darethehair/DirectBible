@@ -158,7 +158,7 @@
   ],
   "potential_editorial_notes": "08-translation-notes.md",
   "unresolved_correspondence_review": "correspondence-review-queue.json",
-  "private_main_verified": "12f17c1cf680699d3c0bd560d69994190747c506",
+  "private_main_verified": "b11e059b9ad5bdaba0526b82b9280750e5c88fff",
   "open_queue_notes": {
     "shared_content": "Wider OT shared or partial-link candidates require context. A screen signal is not a defect. The repeated-target follow-up and book-specific review records enumerate exact adjudications.",
     "native_nt": "The original carry-through shortlist was adjudicated. Two Aramaic components intentionally retain their pinned surfaces; unresolved metadata identifiers are not inferred from a different witness. This does not imply every conceivable NT issue has been sampled.",
@@ -537,5 +537,10 @@
     "baseline_signals": 19,
     "evidence": "separated-occurrence-shared-review.json",
     "scope": "Eleven retained for context, one occurrence distinction previously applied in Amos 9:12."
+  },
+  "ot_swete_tyre_diplomatic_lookup": {
+    "exact_occurrences": 12,
+    "evidence": "swete-tyre-occurrence-review.json",
+    "scope": "Wrong inherited Lord lookup withheld only for diplomatic forms shown as Tyre, Tyrian or Tyriou. No substitute lemma or English wording; true Lord control at 1 Samuel 7:6 verified. Other irregular spellings remain separate."
   }
 }
