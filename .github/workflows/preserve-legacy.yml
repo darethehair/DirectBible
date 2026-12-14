@@ -33,3 +33,5 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "Preserve exact NT and OT source trees inside DirectBible"
           git push origin HEAD:refs/heads/preserve-legacy-source
+
+# Preservation workflow: pinned full source snapshots, private branch only.
