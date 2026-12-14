@@ -38,7 +38,8 @@ jobs:
           path: pinned-readers.zip
           key: directbible-readers-b40bf92f58ca60c579d996ed649141eaf03fb2254695b31d9596a8f290a82b69
       - name: Restore pinned OT snapshot cache
-        uses: actions/cache@v4
+        id: ot-cache
+        uses: actions/cache/restore@v4
         with:
           path: integrated/ot
           key: directbible-ot-${{ hashFiles('integration/pinned-ot-manifest.json') }}
@@ -59,6 +60,12 @@ jobs:
           tar -xf "$tarfile" -C integrated/nt
       - name: Stage the certified complete OT snapshot
         run: python3 integration/fetch-pinned-ot.py integration/pinned-ot-manifest.json integrated/ot
+      - name: Save the unmodified OT snapshot
+        if: steps.ot-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: integrated/ot
+          key: directbible-ot-${{ hashFiles('integration/pinned-ot-manifest.json') }}
       - name: Verify existing reader assets and record provenance
         run: |
           test -f integrated/nt/reader-lab.html
@@ -105,6 +112,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Apply approved DirectBible editorial corrections
+        run: python3 integration/apply-editorial.py integrated integrated
+      - uses: actions/upload-artifact@v4
+        with:
+          name: editorial-provenance
+          path: integrated/editorial-provenance.json
+          retention-days: 30
       - name: Check inline JavaScript syntax
         run: |
           python3 - <<'PY'
@@ -124,6 +138,8 @@ jobs:
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           node integration/readers.test.mjs || { tail -100 /tmp/native-http.log; exit 1; }
+          python3 -m pip install playwright==1.56.0
+          DIRECTBIBLE_URL=http://127.0.0.1:8000 python3 integration/editorial-browser.py
           if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.visual_audit }}" == "true" ]]; then
             node integration/visual-audit.mjs
           fi
@@ -186,7 +202,8 @@ jobs:
           Open http://127.0.0.1:8000/ in your browser.
           Do not open index.html directly as a file.
           Use a dedicated localhost port/profile to avoid existing app storage collisions.
-          Pinned native NT and complete OT distributions are unchanged; common navigation/settings
+          Original-language texts and native numbering are unchanged. See editorial-provenance.json
+          for DirectBible-specific English, alignment, and note corrections. Common navigation/settings
           are provided by the integration shell. Some remote resources still need
           Internet access. Full offline, narration, manuscript and feature-parity
           verification is outstanding. Not for public redistribution.
