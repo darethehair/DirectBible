@@ -512,7 +512,41 @@ OT_RESTORED_NOUN_EDGES={
     'mt/wlc/Job/6/28': ([(['18QR7/2', '18388/1'], [14], 'lexical'), ([], [16], 'supplied')], [(['18QR7/2'], [14], 'grammatical'), (['18388/1'], [16], 'lexical')], {14: 'to', 16: 'face'}),
 }
 SWETE_SUBJECT_FIXES={'lxx/swete/Exod/28/6': (['2/1', '3/1'], ['ποιήσου', 'σιν'], (2, 2), 'you', 'they', 'The pinned form ποιήσου- σιν is displayed in two pieces. Read together, ποιήσουσιν is third-person plural, “they shall make.”'), 'lxx/swete/Lev/21/7': (['20/1'], ['ἁγιάσει'], (25, 33), 'you', 'he', 'The pinned ἁγιάσει is third-person singular, “he shall sanctify.” The Greek clause does not name its subject.'), 'lxx/swete/Ezek/13/23': (['22/1'], ['γνώσεσθε'], (32, 30), 'they', 'you', 'The pinned γνώσεσθε addresses the hearers in the second-person plural (“you will know”).')}
+OT_PARTIAL_FINITE_VERBS={'mt/wlc/Job/2/13': ({30: 'was', 31: 'very', 32: 'great'},
+                     [(['18qTT/1'], [30], 'lexical'), ([], [32], 'supplied')],
+                     [(['18qTT/1'], [30, 32], 'lexical')],
+                     None),
+ 'mt/wlc/Amos/4/2': ({20: 'he', 21: 'will', 22: 'carry', 23: 'you', 24: 'away'},
+                     [(['30njg/1'], [20, 21, 22], 'lexical'), (['30njg/2'], [24], 'lexical')],
+                     [(['30njg/2'], [20, 21, 22, 24], 'lexical')],
+                     '30njg/1'),
+ 'mt/wlc/Deut/3/3': ({27: 'no', 28: 'one', 29: 'of', 30: 'his', 31: 'survived'},
+                     [(['05NH6/1', '05PP2/1'], [27], 'lexical'),
+                      (['05sgH/1', '05sgH/2'], [28, 29, 30], 'lexical'),
+                      (['057YZ/1'], [31], 'lexical')],
+                     [(['05NH6/1'], [27], 'grammatical'),
+                      (['05sgH/1'], [29], 'grammatical'),
+                      (['05sgH/2'], [30], 'grammatical'),
+                      (['057YZ/1'], [28], 'lexical'),
+                      (['057YZ/1', '05PP2/1'], [31], 'lexical')],
+                     None),
+ 'lxx/swete/Deut/31/2': ({18: 'I',
+                          19: 'will',
+                          20: 'not',
+                          21: 'be',
+                          22: 'able',
+                          23: 'to',
+                          24: 'go',
+                          25: 'in',
+                          27: 'go',
+                          28: 'out',
+                          29: 'any',
+                          30: 'longer'},
+                         [(['13/1'], [18, 19], 'lexical'), (['15/1'], [21, 22, 23, 24, 25], 'lexical')],
+                         [(['13/1'], [18, 19, 21, 22], 'lexical'), (['15/1'], [23, 24, 25], 'lexical')],
+                         None)}
 CASES={
+ *OT_PARTIAL_FINITE_VERBS,
  'lxx/swete/Job/31/18',
  *SWETE_SUBJECT_FIXES,*OT_SPLITS,*OT_MULTIPLE_CLAUSES,*OT_RESTORED_NOUN_EDGES,
  'mt/wlc/Deut/4/42','mt/wlc/Gen/26/18',
@@ -546,6 +580,19 @@ def confirmed(v):
         exact_edge(v,'direct',[],[21],'supplied')
         e['target_ids'].remove(tid(v,'direct',8))
         v['edges'].append(dict(edge(v,'direct',[],[8],'supplied'),reason='English object understood from context, not an overt source pronoun.'))
+    elif ref in OT_PARTIAL_FINITE_VERBS:
+        words,old,new,omitted=OT_PARTIAL_FINITE_VERBS[ref]
+        tokens={t['id']:t['surface'] for t in v['layers']['direct']['tokens']}
+        require(all(tokens[tid(v,'direct',n)]==word for n,word in words.items()),ref)
+        require({n for _,tt,_ in old for n in tt}=={n for _,tt,_ in new for n in tt},ref)
+        require({s for ss,_,_ in old for s in ss}=={s for ss,_,_ in new for s in ss}|({omitted} if omitted else set()),ref)
+        for ss,tt,kind in old:
+            v['edges'].remove(exact_edge(v,'direct',ss,tt,kind))
+        v['edges'].extend(edge(v,'direct',ss,tt,kind) for ss,tt,kind in new)
+        if omitted:
+            a,=[a for a in v['accounting'] if a['id']==ref+'/src/'+omitted and a['layer']=='direct']
+            require(a['status']=='linked',a)
+            a.update(status='omitted',reason='English conveys the continuation with punctuation; no separate conjunction is rendered.')
     elif ref in OT_RESTORED_NOUN_EDGES:
         old, new, expected=OT_RESTORED_NOUN_EDGES[ref]
         tokens={t['id']:t['surface'] for t in v['layers']['direct']['tokens']}

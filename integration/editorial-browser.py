@@ -104,11 +104,80 @@ SWETE_VERB_PERSON_CASES=[('Exodus 28:6', 'lxx/swete/Exod/28/6', ('2/1', '3/1'), 
 SWETE_VERB_PERSON_BATCH27=[('Job 31:18', 'lxx/swete/Job/31/18', ('5/1',), ('ἐξέτρεφον',), (5, 5), ('I', 'was', 'bringing', 'up'), 'V.IMPF.ACT.IND.1SG'), ('Job 33:27', 'lxx/swete/Job/33/27', ('16/1',), ('ἥμαρτον',), (24, 31), ('I', 'sinned'), 'V.AOR.ACT.IND.1SG'), ('Psalms 93:18', 'lxx/swete/Ps/93/18', ('2/1',), ('ἔλεγον',), (2, 1), ('I', 'was', 'saying'), 'V.IMPF.ACT.IND.1SG'), ('Proverbs 1:24', 'lxx/swete/Prov/1/24', ('2/1',), ('ἐκάλουν',), (2, 2), ('I', 'was', 'calling'), 'V.IMPF.ACT.IND.1SG'), ('Daniel 9:22', 'lxx/swete-old-greek/Dan/9/22', ('11/1',), ('ἐξῆλθον',), (14, 16), ('I', 'have', 'come', 'out'), 'V.AOR.ACT.IND.1SG'), ('Zechariah 10:2', 'lxx/swete/Zech/10/2', ('15/1',), ('ἐλάλουν',), (16, 16), ('they', 'were', 'speaking'), 'V.IMPF.ACT.IND.3PL')]
 SWETE_VERB_PERSON_CASES+=SWETE_VERB_PERSON_BATCH27
 SWETE_VERB_TARGET_OVERRIDES={('lxx/swete/Job/31/18', 'direct'): [(5, 'I'), (6, 'was'), (7, 'bringing'), (9, 'up')], ('lxx/swete/Job/33/27', 'direct'): [(31, 'I'), (32, 'had'), (33, 'sinned')]}
+PARTIAL_FINITE_VERB_CASES={'mt/wlc/Job/2/13': ('Job 2:13',
+                     {30: 'was', 31: 'very', 32: 'great'},
+                     {'18AF1/1': [31], '18qTT/1': [30, 32]},
+                     {'18qTT/1': [27, 28], '18AF1/1': [31]}),
+ 'mt/wlc/Amos/4/2': ('Amos 4:2',
+                     {20: 'he', 21: 'will', 22: 'carry', 23: 'you', 24: 'away'},
+                     {'30njg/1': [], '30L6G/2': [23], '30njg/2': [20, 21, 22, 24]},
+                     {'30njg/1': [18], '30njg/2': [19, 20, 21, 22], '30L6G/2': [26]}),
+ 'mt/wlc/Deut/3/3': ('Deuteronomy 3:3',
+                     {27: 'no', 28: 'one', 29: 'of', 30: 'his', 31: 'survived'},
+                     {'05NH6/1': [27], '05sgH/1': [29], '05sgH/2': [30], '057YZ/1': [28, 31], '05PP2/1': [31]},
+                     {'05NH6/1': [24],
+                      '05PP2/1': [25, 26],
+                      '05sgH/1': [27],
+                      '05sgH/2': [28],
+                      '057YZ/1': [29, 30]}),
+ 'lxx/swete/Deut/31/2': ('Deuteronomy 31:2',
+                         {18: 'I',
+                          19: 'will',
+                          20: 'not',
+                          21: 'be',
+                          22: 'able',
+                          23: 'to',
+                          24: 'go',
+                          25: 'in',
+                          27: 'go',
+                          28: 'out',
+                          29: 'any',
+                          30: 'longer'},
+                         {'12/1': [20],
+                          '14/1': [29, 30],
+                          '17/1': [27, 28],
+                          '13/1': [18, 19, 21, 22],
+                          '15/1': [23, 24, 25]},
+                         {'12/1': [15],
+                          '13/1': [16, 17, 18, 19],
+                          '14/1': [20, 21],
+                          '15/1': [22, 23, 24],
+                          '17/1': [26, 27, 28]}),
+ 'lxx/swete/2Kgs/1/13': ('2 Kings 1:13',
+                         {4: 'did', 5: 'so', 6: 'again'},
+                         {'2/1': [4, 5], '5/1': [6]},
+                         {'2/1': [2, 3], '5/1': [6]})}
 with sync_playwright() as w:
  b=w.chromium.launch(executable_path=os.getenv('CHROMIUM'))
  for width in (1280,390):
   p=b.new_page(viewport={'width':width,'height':850},has_touch=width<500,service_workers='block')
   p.set_default_timeout(30000)
+  for r,(label,words,direct,literal) in PARTIAL_FINITE_VERB_CASES.items():
+   is_lxx=r.startswith('lxx/')
+   params=urlencode({'ref':label,'view':'range' if is_lxx else 'study','reading':'lxx' if is_lxx else 'mt', **({'rangeTradition':'lxx'} if is_lxx else {})})
+   p.goto(f'{BASE}/ot/?sample={quote(r)}#{params}',wait_until='domcontentloaded')
+   card=p.locator(f'[data-verse-id="{r}"]:visible').first
+   def interact(button):
+    p.locator('header').first.dispatch_event('click')
+    if width==390: button.tap()
+    else: button.dispatch_event('pointerenter',{'pointerType':'mouse'})
+   def highlights(layer):
+    return set(card.locator(f'.layer-{layer} button.active').evaluate_all("(ts) => ts.map(t => t.dataset.token)"))
+   for sid in direct:
+    orig=card.locator(f'.layer-original button[data-token="{r}/src/{sid}"]')
+    expect(orig).to_be_visible(timeout=25000)
+    interact(orig)
+    for layer,mapping in [('direct',direct),('literal',literal)]:
+     expected={f'{r}/{layer}/{n}' for n in mapping[sid]}
+     assert highlights(layer)==expected,(width,r,layer,sid,highlights(layer),expected)
+   for layer,mapping in [('direct',direct),('literal',literal)]:
+    for slot in {n for targets in mapping.values() for n in targets}:
+     button=card.locator(f'.layer-{layer} button[data-token="{r}/{layer}/{slot}"]')
+     if layer=='direct': expect(button).to_have_text(words[slot])
+     interact(button)
+     expected={f'{r}/src/{sid}' for sid,tt in mapping.items() if slot in tt}
+     assert highlights('original')==expected,(width,r,layer,slot,highlights('original'),expected)
+   print(width,r,'finite verb alignment',flush=True)
   for label,r,source_ids,surfaces,slots,words,morph in SWETE_VERB_PERSON_CASES:
    params=urlencode({'ref':label,'view':'range','reading':'lxx','rangeTradition':'lxx'})
    p.goto(f'{BASE}/ot/?sample={quote(r)}#{params}',wait_until='domcontentloaded')
