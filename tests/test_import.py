@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
-from verify_import import ot_files, digest
+from verify_import import ot_files, digest, verify_nt_identity
 
 class CorpusTests(unittest.TestCase):
     def setUp(self):
@@ -24,6 +24,9 @@ class CorpusTests(unittest.TestCase):
     def save(self):
         (self.root/"index.json").write_text(json.dumps(self.index))
         self.sha=digest(self.root/"index.json")
+    def test_unknown_preserved_revision(self):
+        with self.assertRaisesRegex(ValueError,"Unknown preserved NT revision"):
+            verify_nt_identity(self.root,"0"*40,preserved=True)
     def test_valid(self):
         before={p.name:digest(p) for p in self.root.iterdir()}
         paths,count=ot_files(self.root,self.sha)

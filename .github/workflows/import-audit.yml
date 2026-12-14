@@ -22,7 +22,7 @@ jobs:
         run: |
           python3 preservation/verify-inputs.py
           index=preservation/reader-baseline/ot/corpus/index.json
-          python tools/verify_import.py --nt preservation/nt --nt-revision 6c388d2280b9b4bb6b65ea8704588d548cedbdea --ot "$(dirname "$index")" --ot-index-sha256 "$(sha256sum "$index" | cut -d' ' -f1)" --out snapshot
+          python tools/verify_import.py --nt preservation/nt --preserved-nt --nt-revision 6c388d2280b9b4bb6b65ea8704588d548cedbdea --ot "$(dirname "$index")" --ot-index-sha256 "$(sha256sum "$index" | cut -d' ' -f1)" --out snapshot
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
