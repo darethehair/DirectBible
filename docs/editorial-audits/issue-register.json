@@ -394,8 +394,8 @@
   },
   "wide_follow_through": {
     "prior_records": 51,
-    "new_contextual_dispositions": 74,
-    "still_open_among_selected_wide_rows": 82,
+    "new_contextual_dispositions": 123,
+    "still_open_among_selected_wide_rows": 33,
     "record": "wide-follow-through.json",
     "limits": "Counts refer to the selected 207-row wide shortlist. The broader shared-target list is a separate open queue."
   },
@@ -420,5 +420,31 @@
     ],
     "evidence": "26-relative-and-possessive-occurrences.md",
     "scope": "15 direct link-only cases and both English layers of MT 2 Kings 17:18; pinned text and transliteration unchanged."
+  },
+  "ot_grammatical_groups_follow_through": {
+    "link_refinements": [
+      "mt/wlc/Exod/28/25",
+      "mt/wlc/Exod/29/33",
+      "mt/wlc/Deut/7/19",
+      "lxx/swete/Deut/14/9",
+      "lxx/swete/Deut/14/10",
+      "mt/wlc/2Kgs/8/18",
+      "lxx/swete/2Kgs/14/14",
+      "mt/wlc/2Kgs/19/25",
+      "mt/wlc/Neh/5/8",
+      "lxx/swete/Job/18/19",
+      "mt/wlc/Eccl/3/21",
+      "mt/wlc/Jonah/1/7",
+      "mt/wlc/Jonah/1/8",
+      "mt/wlc/Jonah/1/12",
+      "lxx/swete/Jonah/4/10",
+      "lxx/swete/Hab/2/6"
+    ],
+    "unchanged_grammatical_examples": [
+      "mt/wlc/Lev/16/15",
+      "mt/wlc/2Chr/13/11"
+    ],
+    "evidence": "27-bounded-grammatical-alignment.md",
+    "scope": "Direct links only; no original, transliteration, literal or direct wording changes."
   }
 }

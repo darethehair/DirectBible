@@ -236,6 +236,70 @@ RANGE_OCCURRENCES={
  'lxx/swete/Num/5/3':['1/1','2/1','3/1','4/1'],
 }
 OT_SPLITS={'mt/wlc/1Kgs/17/1': [(['11kYz/1', '11kYz/2'], [26], 'lexical'), (['11ya6/1', '11kYz/3'], [27], 'grammatical')], 'mt/wlc/1Kgs/18/15': [(['11Wsa/1', '11Wsa/2'], [11], 'lexical'), (['11yvt/1', '11Wsa/3'], [12], 'grammatical')], 'mt/wlc/2Kgs/3/14': [(['12Qq3/1', '12Qq3/2'], [11], 'lexical'), (['12Y6k/1', '12Qq3/3'], [12], 'grammatical')], 'mt/wlc/2Kgs/5/16': [(['12w3o/1', '12w3o/2'], [9], 'lexical'), (['12orY/1', '12w3o/3'], [10], 'grammatical')], 'mt/wlc/Ps/77/8': [(['19qun/2', '195kJ/1'], [8], 'grammatical'), (['19ezp/1', '19ezp/2'], [9, 10], 'lexical')], 'lxx/swete/Ps/76/8': [(['8/1', '9/1'], [8], 'grammatical'), (['10/1', '11/1'], [9, 10], 'lexical')], 'lxx/swete/Ps/77/68': [(['6/1', '7/1'], [11], 'lexical'), (['8/1', '9/1'], [12], 'lexical')], 'lxx/swete/Josh/8/20': [(['6/1', '7/1', '8/1'], [8], 'lexical'), (['9/1'], [9], 'lexical')], 'lxx/swete/Judg/17/10': [(['31/1'], [39], 'lexical'), (['28/1', '29/1', '30/1'], [40, 41], 'lexical')], 'mt/wlc/1Kgs/9/7': [(['11gS3/1', '11gS3/2', '11WLs/1'], [32, 33], 'lexical'), (['11WLs/2'], [34], 'lexical')], 'mt/wlc/2Kgs/17/18': [(['12KFH/1', '12KFH/2'], [13], 'lexical'), (['128ey/2'], [14], 'lexical'), (['128ey/1'], [15], 'lexical')], 'mt/wlc/1Chr/29/12': [(['13bQJ/1', '13bQJ/2', '13bQJ/3'], [8, 9], 'lexical'), (['13bQJ/4'], [10], 'lexical')], 'mt/wlc/2Chr/6/16': [(['14wfG/1', '14wfG/2', '14wfG/3'], [37, 38], 'lexical'), (['14wfG/4'], [39], 'lexical')], 'mt/wlc/2Chr/7/20': [(['14u7g/1', '14u7g/2'], [29], 'lexical'), (['14F46/2'], [30], 'lexical'), (['14F46/1'], [31], 'lexical')], 'mt/wlc/Isa/57/16': [(['23GiU/1', '23GiU/2', '23GiU/3'], [21], 'lexical'), (['23GiU/4'], [22], 'lexical')], 'mt/wlc/Jer/7/15': [(['24PbF/1', '24PbF/2', '24suR/1'], [7, 8], 'lexical'), (['24suR/2'], [9], 'lexical')]}
+OT_SPLITS.update({
+    'mt/wlc/Exod/28/25': [(['0256X/1'], [27], 'grammatical'), (['025Dq/2'], [28], 'grammatical'), (['02unZ/1', '025Dq/1'], [29], 'lexical')],
+    'mt/wlc/Exod/29/33': [(['02pXS/1'], [12], 'grammatical'), (['02pXS/2', '02j5m/1'], [13], 'lexical'), (['02j5m/2'], [14], 'grammatical')],
+    'mt/wlc/Deut/7/19': [(['05eCW/1', '05eCW/2'], [42], 'grammatical'), (['05NTZ/1', '05eCW/3'], [43], 'grammatical')],
+    'lxx/swete/Deut/14/9': [(['10/1'], [14], 'grammatical'), (['11/1', '12/1', '13/1'], [15], 'lexical')],
+    'lxx/swete/Deut/14/10': [(['3/1'], [3], 'grammatical'), (['5/1', '6/1'], [4], 'lexical'), (['4/1'], [5], 'grammatical')],
+    'mt/wlc/2Kgs/8/18': [(['12kSN/1', '12kSN/2'], [27], 'grammatical'), (['12M79/1', '12M79/2'], [28], 'lexical')],
+    'lxx/swete/2Kgs/14/14': [(['24/1'], [33], 'grammatical'), (['25/1', '26/1', '27/1'], [34], 'lexical')],
+    'mt/wlc/2Kgs/19/25': [(['121xJ/1', '121xJ/2'], [12], 'grammatical'), (['12XbU/1'], [13], 'lexical'), (['121xJ/3'], [14], 'lexical')],
+    'mt/wlc/Neh/5/8': [(['16mry/2'], [27], 'grammatical'), (['16bcM/1', '16bcM/2', '16mry/1'], [24, 25, 26, 28], 'lexical')],
+    'lxx/swete/Job/18/19': [(['9/1', '10/1', '11/1'], [16], 'grammatical'), (['12/1'], [17], 'lexical')],
+    'mt/wlc/Eccl/3/21': [(['21965/2'], [12], 'lexical'), (['21Pw8/1', '21Pw8/2', '21Pw8/3'], [13], 'lexical')],
+    'mt/wlc/Jonah/1/7': [(['32BU7/4'], [24], 'grammatical'), (['32BU7/1', '32BU7/2', '32BU7/3'], [23, 25], 'lexical')],
+    'mt/wlc/Jonah/1/8': [(['32fPi/2'], [14], 'grammatical'), (['32zTj/1', '32zTj/2', '32fPi/1'], [13, 15], 'lexical')],
+    'mt/wlc/Jonah/1/12': [(['32PVx/4'], [39], 'grammatical'), (['32PVx/1', '32PVx/2', '32PVx/3'], [37, 38], 'lexical')],
+    'lxx/swete/Jonah/4/10': [(['9/1', '13/1'], [14], 'grammatical'), (['10/1', '14/1'], [15], 'grammatical')],
+    'lxx/swete/Hab/2/6': [(['19/1'], [33], 'grammatical'), (['21/1'], [34], 'lexical'), (['20/1'], [35], 'grammatical'), (['22/1'], [36], 'grammatical')],
+})
+OT_SPLIT_EXPECTED={
+    ('mt/wlc/Exod/28/25', 27): 'at',
+    ('mt/wlc/Exod/28/25', 28): 'its',
+    ('mt/wlc/Exod/28/25', 29): 'front',
+    ('mt/wlc/Exod/29/33', 12): 'to',
+    ('mt/wlc/Exod/29/33', 13): 'ordain',
+    ('mt/wlc/Exod/29/33', 14): 'them',
+    ('mt/wlc/Deut/7/19', 42): 'of',
+    ('mt/wlc/Deut/7/19', 43): 'whom',
+    ('lxx/swete/Deut/14/9', 14): 'that',
+    ('lxx/swete/Deut/14/9', 15): 'have',
+    ('lxx/swete/Deut/14/10', 3): 'that',
+    ('lxx/swete/Deut/14/10', 4): 'have',
+    ('lxx/swete/Deut/14/10', 5): 'no',
+    ('mt/wlc/2Kgs/8/18', 27): 'his',
+    ('mt/wlc/2Kgs/8/18', 28): 'wife',
+    ('lxx/swete/2Kgs/14/14', 33): 'the',
+    ('lxx/swete/2Kgs/14/14', 34): 'hostages',
+    ('mt/wlc/2Kgs/19/25', 12): 'from',
+    ('mt/wlc/2Kgs/19/25', 13): 'ancient',
+    ('mt/wlc/2Kgs/19/25', 14): 'days',
+    ('mt/wlc/Neh/5/8', 27): 'we',
+    ('mt/wlc/Neh/5/8', 24): 'as',
+    ('mt/wlc/Neh/5/8', 25): 'far',
+    ('mt/wlc/Neh/5/8', 26): 'as',
+    ('mt/wlc/Neh/5/8', 28): 'could',
+    ('lxx/swete/Job/18/19', 16): 'under',
+    ('lxx/swete/Job/18/19', 17): 'heaven',
+    ('mt/wlc/Eccl/3/21', 12): 'goes',
+    ('mt/wlc/Eccl/3/21', 13): 'upward',
+    ('mt/wlc/Jonah/1/7', 24): 'whose',
+    ('mt/wlc/Jonah/1/7', 23): 'on',
+    ('mt/wlc/Jonah/1/7', 25): 'account',
+    ('mt/wlc/Jonah/1/8', 14): 'whose',
+    ('mt/wlc/Jonah/1/8', 13): 'on',
+    ('mt/wlc/Jonah/1/8', 15): 'account',
+    ('mt/wlc/Jonah/1/12', 39): 'me',
+    ('mt/wlc/Jonah/1/12', 37): 'because',
+    ('mt/wlc/Jonah/1/12', 38): 'of',
+    ('lxx/swete/Jonah/4/10', 14): 'for',
+    ('lxx/swete/Jonah/4/10', 15): 'which',
+    ('lxx/swete/Hab/2/6', 33): 'what',
+    ('lxx/swete/Hab/2/6', 34): 'is',
+    ('lxx/swete/Hab/2/6', 35): 'not',
+    ('lxx/swete/Hab/2/6', 36): 'his',
+}
 CASES={
  *OT_SPLITS,
  'mt/wlc/Josh/24/31','mt/wlc/Neh/7/69','lxx/swete/Neh/20/33','lxx/swete/Exod/23/13',
@@ -258,6 +322,11 @@ def confirmed(v):
         matches=[e for e in v['edges'] if e['target_layer']=='direct' and e['relation']=='lexical'
                  and set(e['source_ids'])==src and set(e['target_ids'])==dst]
         require(len(matches)==1,(ref,src,dst))
+        tokens={t['id']:t['surface'] for t in v['layers']['direct']['tokens']}
+        for _,targets,_ in plan:
+            for n in targets:
+                if (ref,n) in OT_SPLIT_EXPECTED:
+                    require(tokens[tid(v,'direct',n)]==OT_SPLIT_EXPECTED[ref,n],(ref,n))
         v['edges'].remove(matches[0])
         v['edges'].extend(edge(v,'direct',ids,n,kind) for ids,n,kind in plan)
         if ref=='mt/wlc/2Kgs/17/18':
