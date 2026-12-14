@@ -61,6 +61,12 @@ try {
  assert.equal(pdfBytes.subarray(0,5).toString(),"%PDF-");
  assert.ok(pdfBytes.length>10000,"PDF unexpectedly small");
  await johnReport.close();
+ const hebrewsNotes=await pdfPreview("Hebrews 2:9","reading",{"Translation notes":"yes"});
+ assert.ok(await hebrewsNotes.locator(".publication-notes p").count()>1,"Separate NT editorial note missing");
+ assert.ok(await hebrewsNotes.locator(".publication-notes").innerText().then(t=>t.includes("Hebrews 2:9 (NT)")&&t.includes("χωρὶς θεοῦ")));
+ assert.ok(await hebrewsNotes.locator(".publication-notes a").evaluateAll(links=>links.length>0&&links.every(a=>!!document.getElementById(decodeURIComponent(a.hash.slice(1))))));
+ await hebrewsNotes.close();
+
  // Full canonical reading export must use the completed installed corpus.
  const wholeBible=await pdfPreview("Bible","reading",{"Whole Bible OT source":"mt","Reading columns":"2","Word statistics":"yes"});
  const wholeText=await wholeBible.locator("body").innerText();
@@ -158,6 +164,12 @@ try {
  const otPdf=await otReport.pdf({preferCSSPageSize:true,printBackground:true});
  assert.equal(otPdf.subarray(0,5).toString(),"%PDF-");
  await otReport.close();
+ const nativeNotes=await pdfPreview("Genesis 1","parallel",{"Translation notes":"yes"});
+ const noteText=await nativeNotes.locator(".publication-notes").innerText();
+ assert.ok(noteText.includes("(MT)")&&noteText.includes("(LXX)"),"Missing source-specific OT notes");
+ assert.ok(await nativeNotes.locator(".publication-notes a").evaluateAll(links=>links.length>0&&links.every(a=>!!document.getElementById(decodeURIComponent(a.hash.slice(1))))));
+ await nativeNotes.close();
+
  await frame.locator("#passage-query").fill("John 1:1");
  await frame.locator("#find-passage").click();
  await frame.locator("#ref").waitFor({timeout:60000});
