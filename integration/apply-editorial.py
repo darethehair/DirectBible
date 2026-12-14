@@ -24,6 +24,13 @@ def dump(obj):
 def read(path):
     return json.loads(path.read_bytes())
 
+NT_CHAPTERS=(('1corinthians',2,1),('hebrews',2,9),('romans',3,26),('2timothy',2,14))
+NT_LITERAL={
+ 'romans':[(0,'ἐν','in','G1722','PREP'),(1,'τῇ','the','G3588','T-DSF'),
+           (2,'ἀνοχῇ','forbearance','G0463','N-DSF'),(3,'τοῦ','of','G3588','T-GSM'),(4,'θεοῦ,','God,','G2316','N-GSM-T')],
+ '2timothy':[(5,'κυρίου,','Lord,','G2962','N-GSM')],
+}
+
 def nt_verse(v, slug):
     before=deepcopy(v['alignment'])
     def token(layer, ids):
@@ -43,7 +50,7 @@ def nt_verse(v, slug):
         g.update(gloss='testimony',strongs='G3142',morph='N-ASN')
         alter('literal',15,['μαρτύριον'],'testimony',source)
         alter('dgt',23,['mystery'],'testimony',source,True)
-    else:
+    elif slug=='hebrews':
         source='s20'; g=token('greek',source)
         require(g['text']=='χωρὶς' and g.get('strongs') is None,slug)
         g.update(gloss='apart from',strongs='G5565',morph='PREP')
@@ -51,10 +58,19 @@ def nt_verse(v, slug):
         alter('literal',20,['of God'],'God','w21')
         token('greek','w21')['gloss']='God'
         alter('dgt',25,['by','the','grace','of'],'apart from',source,True)
+    else:
+        updates=NT_LITERAL[slug]
+        for pos,text,word,id_,morph in updates:
+            g=v['alignment']['greek'][pos]
+            require(g['text']==text and g['ids']==[f's{pos+1}'],(slug,g))
+            g.update(gloss=word.rstrip(','),strongs=id_,morph=morph)
+            alter('literal',pos,[text],word,g['ids'][0])
+            require(any(g['ids'][0] in t['ids'] for t in v['alignment']['dgt']),(slug,pos,'missing existing direct link'))
     for k in ('literal','dgt'):
         v[k]=''.join(t['text']+t['after'] for t in v['alignment'][k])
-        matches=[t for t in v['alignment'][k] if source in t['ids']]
-        require(len(matches)==1 and matches[0]['text']==g['gloss'],(slug,k,source))
+        if slug not in NT_LITERAL:
+            matches=[t for t in v['alignment'][k] if source in t['ids']]
+            require(len(matches)==1 and matches[0]['text']==g['gloss'],(slug,k,source))
     for k in ('greek','translit'):
         identity=lambda t: (t['text'],t['after'],t['ids'])
         require(list(map(identity,v['alignment'][k]))==list(map(identity,before[k])),(slug,k,'source changed'))
@@ -141,6 +157,8 @@ CASES={
  'mt/wlc/Josh/24/31','mt/wlc/Neh/7/69','lxx/swete/Neh/20/33','lxx/swete/Exod/23/13',
  'lxx/swete/2Chr/28/25','lxx/swete/Job/6/10','lxx/swete/Mal/2/14','lxx/swete/Isa/40/10','mt/wlc/1Sam/20/25',
  'mt/wlc/Isa/47/1','mt/wlc/Isa/47/5',
+ 'mt/wlc/Ezek/11/20','lxx/swete/Ezek/11/20','mt/wlc/Dan/4/14','mt/wlc/Dan/4/31',
+ 'mt/wlc/2Chr/32/26','lxx/swete/1Chr/12/40',
 }
 
 def confirmed(v):
@@ -180,14 +198,56 @@ def confirmed(v):
         e=exact_edge(v,'direct',['23fVc/1','23tt5/1','23Cjr/1','23Cjr/2'],[14])
         exact_edge(v,'direct',['23tt5/1'],[18,19])
         e['source_ids'].remove(ref+'/src/23tt5/1')
+    elif ref in ('mt/wlc/Ezek/11/20','lxx/swete/Ezek/11/20'):
+        noun='26QuN/2' if ref.startswith('mt/') else '19/1'
+        e=exact_edge(v,'direct',[noun],[24,25])
+        e['target_ids'].remove(tid(v,'direct',24))
+        change(v,'direct',{24:('a',None)})
+    elif ref=='mt/wlc/Dan/4/14':
+        v['edges'].remove(exact_edge(v,'direct',['27oC6/1'],[8]))
+        exact_edge(v,'direct',['27oC6/1'],[2])
+        v['edges'].append(dict(edge(v,'direct',[],[8],'supplied'),reason='English article for the substantivized watchers.'))
+        e=next(e for e in v['edges'] if e['target_layer']=='direct' and e['relation']=='supplied' and tid(v,'direct',17) in e['target_ids'])
+        e['target_ids'].remove(tid(v,'direct',17))
+        if not e['target_ids']:v['edges'].remove(e)
+        exact_edge(v,'direct',['276Bi/1'],[19,20,21])['target_ids']=[tid(v,'direct',n) for n in (17,20,21)]
+        change(v,'direct',{8:('decision','the'),19:('of',None)})
+    elif ref=='mt/wlc/Dan/4/31':
+        v['edges'].remove(exact_edge(v,'direct',['27pMk/2'],[42]))
+        exact_edge(v,'direct',['27X1j/1'],[41])['source_ids'].append(ref+'/src/27pMk/2')
+        exact_edge(v,'direct',['27E9Z/1'],[47,48])['target_ids'].remove(tid(v,'direct',47))
+        exact_edge(v,'direct',['27ov1/3'],[50])['source_ids'].insert(0,ref+'/src/27X1j/1')
+        change(v,'direct',{42:('his',None),47:('a',None),50:('his','whose')})
+    elif ref=='mt/wlc/2Chr/32/26':
+        layer=v['layers']['direct']
+        ts=layer['tokens']; ti={t['id']:i for i,t in enumerate(ts)}
+        at=ti[tid(v,'direct',7)]
+        group=ts[at:at+5]
+        require([t['surface'] for t in group]==['his','pride','of','of','heart'],ref)
+        a,b=group[0]['start'],group[-1]['end']
+        require(layer['text'][a:b]=='his pride of of heart',ref)
+        new=[group[z] for z in (1,2,0,3,4)]
+        layer['text']=layer['text'][:a]+' '.join(t['surface'] for t in new)+layer['text'][b:]
+        off=a
+        for t in new:t.update(start=off,end=off+len(t['surface']));off=t['end']+1
+        ts[at:at+5]=new
+        source=exact_edge(v,'direct',['14eAq/1'],[10,11])
+        source['target_ids'].remove(tid(v,'direct',10))
+        change(v,'direct',{10:('of',None)})
+    elif ref=='lxx/swete/1Chr/12/40':
+        v['edges'].remove(exact_edge(v,'direct',['2/1'],[2],'grammatical'))
+        a=next(a for a in v['accounting'] if a['id']==ref+'/src/2/1' and a['layer']=='direct')
+        require(a['status']=='linked',a)
+        a.update(status='omitted',reason='English renders the substantivized participle as “their neighbors,” without a separate article.')
+        change(v,'direct',{2:('the',None)})
     else:
         raise ValueError(ref)
 
 def apply(base,out,pins):
     manifest={'schema':1,'upstream_pins':pins['upstream_pins'],'nt':{},'ot':{},'changeSet':'DirectBible editorial corrections'}
     files={}
-    for slug,vn in (('1corinthians',1),('hebrews',9)):
-        key=f'nt/data/{slug}/02.json'
+    for slug,ch,vn in NT_CHAPTERS:
+        key=f'nt/data/{slug}/{ch:02}.json'
         path=base/key
         raw=path.read_bytes()
         require(sha(raw)==pins['files'][key],key)
@@ -318,6 +378,33 @@ def apply(base,out,pins):
         require({k for k in con['indexes'] if con['indexes'][k]!=old_con['indexes'][k]}=={'english'},'non-English concordance changed')
         refs={(a[0],a[1],a[2]) for a,b in zip(con['refs'],old_con['refs'],strict=True) if a!=b}
         require(refs=={('1corinthians',2,1),('hebrews',2,9)},refs)
+        # Original concordance build does not trust synthetic auxiliary tags. Overlay
+        # only the independently reviewed literal fallback positions defined above.
+        import unicodedata
+        for slug,ch,vn in NT_CHAPTERS:
+            if slug not in NT_LITERAL:continue
+            index=next(i for i,ref in enumerate(con['refs']) if ref[:3]==[slug,ch,vn])
+            ri=str(index)
+            chapter=read(root/f'data/{slug}/{ch:02}.json')
+            verse=next(v for v in chapter['verses'] if v['v']==vn)
+            for pos,text,word,code,morph in NT_LITERAL[slug]:
+                existing=con['morphology'].get(ri,{}).get(str(pos))
+                if existing:
+                    require(existing[:2]==[code,morph],(slug,pos,existing))
+                    continue
+                con['morphology'].setdefault(ri,{})[str(pos)]=[code,morph,word.rstrip(',')]
+                con['lexicalPositions'].setdefault(ri,{}).setdefault(code,[]).append(pos)
+                con['lexicalPositions'][ri][code].sort()
+                postings=con['indexes']['lexical'].setdefault(code,[])
+                pair=next((x for x in postings if x[0]==index),None)
+                if pair: pair[1]+=1
+                else: postings.append([index,1]);postings.sort()
+                norm=lambda s: ''.join(c for c in unicodedata.normalize('NFD',s.casefold()) if c.isalpha())
+                for key,form in [('greekIds',norm(text)),('romanIds',norm(verse['alignment']['translit'][pos]['text']))]:
+                    con[key][form]=sorted(set(con[key].get(form,[]))|{code})
+                con['coverage']['lexical_tokens']+=1
+                con['coverage']['directbible_reviewed_tokens']=con['coverage'].get('directbible_reviewed_tokens',0)+1
+        tmp.write_bytes(dump(con))
         tmp.replace(root/'concordance-index.json')
         stats=root/'gui-lab/statistics-index.json'
         stats.unlink()  # Replace staged link only; never modify a pristine cached inode.
@@ -326,7 +413,7 @@ def apply(base,out,pins):
         require({k for k in new_stats['chapters'] if new_stats['chapters'][k]!=old_stats['chapters'][k]}=={'hebrews/2'},'unexpected NT statistics changes')
         manifest['derived']={x:sha((out/x).read_bytes()) for x in ('nt/concordance-index.json','nt/gui-lab/statistics-index.json')}
         (out/'editorial-provenance.json').write_bytes(dump(manifest))
-    print(f'Verified {len(changed)} OT verse edits, 2 NT verse edits, one NT notes entry')
+    print(f'Verified {len(changed)} OT verse edits, {len(NT_CHAPTERS)} NT verse edits, one NT notes entry')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
