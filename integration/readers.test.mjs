@@ -306,6 +306,68 @@ try {
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#greekFont")?.value==="gentium"&&document.querySelector("#reader").contentDocument.querySelector("#englishFont")?.value==="georgia");
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#widthSelect")?.value==="full");
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#themeSelect")?.value==="light");
+ // Runtime parity: exercise native OT modes and shell resume with legacy apps blocked.
+ const legacyRequests=[];
+ await page.route(url=>{
+   const host=url.hostname.toLowerCase(),path=url.pathname.toLowerCase();
+   return (host==="darethehair.github.io"&&/^\/dgtbible(?:-ot)?(?:\/|$)/.test(path))||
+     (["github.com","raw.githubusercontent.com","api.github.com"].includes(host)&&/^\/(?:repos\/)?darethehair\/dgtbible(?:-ot)?(?:\/|$)/.test(path));
+ },route=>{legacyRequests.push(route.request().url());return route.abort()});
+ await lookup("Genesis 1:1");
+ await frame.locator(".study-card [data-tradition=mt] .layer-original").first().waitFor({timeout:120000});
+ await frame.locator("#reading-mode").selectOption("lxx");
+ await frame.locator('[data-view="chapter"]').click();
+ await frame.locator("#chapter-heading").waitFor({state:"visible"});
+ await page.waitForFunction(()=>{
+   const x=JSON.parse(localStorage.getItem("directbible.last")||"null");
+   if(x?.key!=="ot")return false;
+   const q=new URLSearchParams(x.hash.slice(1));
+   return q.get("view")==="chapter"&&q.get("reading")==="lxx"&&q.get("ref")==="Genesis 1";
+ });
+ await page.reload();
+ await page.locator("#resume").click();
+ await frame.locator('[data-view="chapter"][aria-pressed="true"]').waitFor({timeout:120000});
+ await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#reading-mode")?.value==="lxx");
+ await frame.locator(".study-card [data-tradition=lxx] .layer-original").first().waitFor({timeout:120000});
+ assert.equal(await frame.locator(".study-card [data-tradition=mt] .layer-original:visible").count(),0);
+ await frame.locator('[data-view="compact"]').click();
+ await frame.locator("#compact-prose").waitFor({state:"visible"});
+ assert.ok((await frame.locator("#compact-prose").innerText()).includes("Greek LXX"));
+ assert.ok(!(await frame.locator("#compact-prose").innerText()).includes("Hebrew MT"));
+ await page.waitForFunction(()=>{
+   const x=JSON.parse(localStorage.getItem("directbible.last")||"null");
+   return x?.key==="ot"&&new URLSearchParams(x.hash.slice(1)).get("view")==="compact";
+ });
+ await page.reload();
+ await page.locator("#resume").click();
+ await frame.locator("#compact-prose").waitFor({state:"visible",timeout:120000});
+ assert.equal(await frame.locator("#reading-mode").inputValue(),"lxx");
+ await frame.locator("#passage-query").fill("Genesis 1:1-3");
+ await frame.locator("#find-passage").click();
+ await frame.locator("body.range-mode").waitFor({timeout:120000});
+ await page.waitForFunction(()=>{
+   const x=JSON.parse(localStorage.getItem("directbible.last")||"null");
+   if(x?.key!=="ot")return false;
+   const q=new URLSearchParams(x.hash.slice(1));
+   return q.get("view")==="range"&&q.get("rangeTradition")==="lxx";
+ });
+ await frame.locator("#reading-mode").selectOption("parallel");
+ await page.waitForFunction(()=>{
+   const x=JSON.parse(localStorage.getItem("directbible.last")||"null");
+   if(x?.key!=="ot")return false;
+   const q=new URLSearchParams(x.hash.slice(1));
+   return q.get("view")==="range"&&q.get("reading")==="parallel"&&q.get("rangeTradition")==="lxx";
+ });
+ await page.reload();
+ await page.locator("#resume").click();
+ await frame.locator("body.range-mode").waitFor({timeout:120000});
+ await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#reading-mode")?.value==="parallel");
+ assert.ok(await frame.locator(".study-card [data-tradition=mt] .layer-original:visible").count()>0);
+ assert.ok(await frame.locator(".study-card [data-tradition=lxx] .layer-original:visible").count()>0);
+ await lookup("John 3:16");
+ await frame.locator("body").getByText(/For God loved the world in this way/i).first().waitFor({timeout:120000});
+ assert.deepEqual(legacyRequests,[],"Core navigation attempted to access a legacy repository");
+ console.log("OT chapter, compact and LXX-anchored parallel range resume verified with legacy URLs blocked");
  await page.setViewportSize({width:390,height:844});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"Mobile shell horizontal overflow");
  assert.ok(await page.locator("#reader").isVisible(),"Mobile reader missing");
