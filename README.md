@@ -8,7 +8,7 @@
 - [GitHub Pages settings](https://github.com/darethehair/DirectBible/settings/pages) — hosting configuration. Pages hosting has not yet been verified or activated by this project workflow. Do not enable public hosting until redistribution permissions have been checked.
 - [Build and integration verification](https://github.com/darethehair/DirectBible/actions/workflows/reuse-readers.yml).
 
-The unified installer/updater candidate is documented in [Unified private releases](docs/UNIFIED-RELEASES.md). It installs the entire verified application and corrected Scripture corpus, not only the shell. Private publication still requires the explicit staging workflow option; no public hosting is enabled. Existing preview users should bootstrap with the new verified installer rather than the old shell-only updater. Full archives and screenshot audits are available through manual workflow options.
+The unified installer/updater candidate is documented in [Unified private releases](docs/UNIFIED-RELEASES.md). It installs the entire verified application and corrected Scripture corpus, not only the shell. Private publication requires an explicit staging workflow option or a commit-triggered private preview request; no public hosting is enabled. Existing preview users should bootstrap with the new verified installer rather than the old shell-only updater. Full archives and screenshot audits are available through manual workflow options.
 
 ## Scripture Connections roadmap
 
@@ -26,9 +26,9 @@ Planned bidirectional OT/NT links begin with verified explicit quotations, then 
 
 Export the selected passage and chosen layers, connections, comparisons, manuscripts, maps, timelines, notes and statistics. Use appropriate original-language typography, page breaks, page numbers, source and license attribution at the end, creation date, application version and underlying Scripture revisions. Support portrait and landscape layouts and searchable text.
 
-### Native EPUB export (planned)
+### Native EPUB export (implemented; merged and privately published)
 
-Generate reflowable EPUB 3 editions directly from the same Scripture selection and document assembly engine as PDF export, without PDF conversion, server processing or runtime AI. Support passages, books, testaments and eventually the complete AIDBT Bible; selectable original-language and English layers, optional book introductions, chapter summaries, translation notes and indexed Scripture connections; navigable book/chapter contents, internal verse links and footnote return links. Preserve Unicode Greek, Hebrew and Aramaic, native versification, right-to-left text, source editions, licensing, Scripture revisions and modest project attribution. Validate with EPUBCheck and test in Calibre, Kobo and Kindle via Send to Kindle before claiming compatibility. EPUB is a reflowable reading edition, not a fixed double-column PDF replica.
+Generate reflowable EPUB 3 editions directly from the same Scripture selection and document assembly engine as PDF export, without PDF conversion, server processing or runtime AI. Support passages, books, testaments and complete MT/LXX-based AIDBT Bible editions; selectable original-language and English layers, optional book introductions, chapter summaries, translation notes and indexed Scripture connections; navigable book/chapter contents, internal verse links and footnote return links. Preserve Unicode Greek, Hebrew and Aramaic, native versification, right-to-left text, source editions, licensing, Scripture revisions and modest project attribution. Five actual downloads, including both full Bibles, passed strict EPUBCheck 5.4.0 and independent EPUB.js rendering. Physical Calibre, Kobo and Kindle compatibility has not been certified. EPUB is a reflowable reading edition, not a fixed double-column PDF replica.
 
 ### Connection searches
 
