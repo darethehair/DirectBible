@@ -332,3 +332,59 @@ The [OSHB WLC Lamentations](https://github.com/openscriptures/morphhb/blob/db6c5
 ## Ezekiel source lock
 
 The [OSHB WLC Ezekiel](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Ezek.xml) is Git blob `2b9cdaab9f434201f69d5a0d747d8a567f4b9432`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Ezekiel](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg053/tlg0527.tlg053.1st1K-grc1.xml) is Git blob `a2b50dcb20a314663c8020a29838434f12c3f6a6`, 1905 volume III, with CC BY-SA 4.0 transcription. SHA-256 pins are recorded in the manifest. Retain the independent native verse numbers.
+
+## Hosea source lock
+
+The [OSHB WLC Hosea](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Hos.xml) is Git blob `4e737ff7ae7bdf9f21a9c85eaa6e023005ed51cd`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Hosea](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg036/tlg0527.tlg036.1st1K-grc1.xml) is Git blob `66ecbeb97ff1df9eee8065aabd5f34bd09941ae2`, 1905 volume III, CC BY-SA 4.0 transcription. SHA-256 pins are in the manifest. The reader retains each edition’s independent native verse references.
+
+## Joel source lock
+
+The [OSHB WLC Joel](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Joel.xml) is Git blob `d1a160746190931dccd91014499558fae735586a`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Joel](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg039/tlg0527.tlg039.1st1K-grc1.xml) is Git blob `73583fa38e3c30f545f114eff6b5f8b1467a611c`, 1905 volume III, CC BY-SA 4.0 transcription. SHA-256 pins are in the manifest. The reader retains each edition’s independent native verse references.
+
+## Amos source lock
+
+The [OSHB WLC Amos](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Amos.xml) is Git blob `686510536da8691f7015ade8e472c17f8c50683f`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Amos](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg037/tlg0527.tlg037.1st1K-grc1.xml) is Git blob `a4c981601156fb07530931b3c24e3f81a98ac024`, 1905 volume III, CC BY-SA 4.0 transcription. SHA-256 pins are in the manifest. The reader retains each edition’s independent native verse references.
+
+The eight exact Q/U notes in the pinned Amos Hebrew XML are edition comparison annotations, not running words or oral readings. In Amos 6:14 the compound `l/935` remains associated with the single Hebrew proper-name segment `לְּב֥וֹא`; the preceding `מִ` retains its own source segment and lemma. Neither handling changes the manuscript letters.
+
+In Swete Amos 4:7 and 4:13 the exact joined sequences `μηνῶντοῦ`, `βρέξωμερlς`, and `ἐπιβαίνωνἐπὶἐπὶ` retain their displayed letters and adjacency while separately identifying their constituent occurrences. The repeated preposition is visible in the source and accounted for explicitly in English. The mixed-script parcel noun remains diplomatic.
+
+In native Swete Amos 6:10, `καὶλήμψονται` remains joined in the display, with distinct conjunction and verb links. The pre-existing transcription division of `ἐκθλί ψουσιν` at 6:14 remains visible, and both pieces correspond to the same English verb. The attached numeric marks in native Swete 8:1, `(1)` and `¹`, stay visible but nonlexical. These narrowly guarded source-handling changes were reviewed together to avoid a second shared-importer release for the Amos 8 marks.
+
+## Obadiah source lock
+
+The [OSHB WLC Obadiah](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Obad.xml) is Git blob `17496d001587f142484239a7337380c68a30e77e`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Obadiah](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg040/tlg0527.tlg040.1st1K-grc1.xml) is Git blob `965c3866a6fe9c75f53265a803776d31a156334d`, 1905 volume III, CC BY-SA 4.0 transcription. SHA-256 pins are in the manifest. The reader retains each edition’s independent native verse references.
+
+The three exact Q/U/C comparison notes in the pinned Obadiah Hebrew text (1:1, 1:17, 1:18) remain non-running annotations. The actual written/oral distinction at 1:11 is preserved separately.
+
+## Jonah source lock
+
+The [OSHB WLC Jonah](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Jonah.xml) is Git blob `158c18ecbf3026fa845105d34b8766d89bcd039e`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Jonah](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg041/tlg0527.tlg041.1st1K-grc1.xml) is Git blob `189ca0ca03993390bdd2e696da04594c26d00cfc`, 1905 volume III, CC BY-SA 4.0 transcription. SHA-256 pins are in the manifest. The reader retains each edition’s independent native verse references.
+
+## Micah source lock
+
+The [OSHB WLC Micah](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Mic.xml) is Git blob `91f1eb9525085bdf34d5554d93e38943ea350452`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Micah](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg038/tlg0527.tlg038.1st1K-grc1.xml) is Git blob `65ed25535ea997078c22a59564ceb1a45a49fd1c`, 1905 volume III, CC BY-SA 4.0 transcription. SHA-256 pins are in the manifest. The reader retains each edition’s independent native verse references.
+
+## Nahum source lock
+
+The [OSHB WLC Nahum](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Nah.xml) is Git blob `dc0341e8b053449e92daae8197cd28240fd57d00`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Nahum](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg042/tlg0527.tlg042.1st1K-grc1.xml) is Git blob `7934f90770e2cbbb7b7f0382cec2255be7415074`, 1905 volume III, CC BY-SA 4.0 transcription. SHA-256 pins are in the manifest. The reader retains each edition’s independent native verse references.
+
+## Habakkuk source lock
+
+The [OSHB WLC Habakkuk](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Hab.xml) is Git blob `f64d893d18e79842e85b6457ea643008a81a8f9c`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Habakkuk](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg043/tlg0527.tlg043.1st1K-grc1.xml) is Git blob `f79dba2b6e3654f1cdc8aaf1d920566d0ebd0f0d`, 1905 volume III, CC BY-SA 4.0 transcription. SHA-256 pins are in the manifest. The reader retains each edition’s independent native verse references.
+
+## Zephaniah source lock
+
+The [OSHB WLC Zephaniah](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Zeph.xml) is Git blob `db77292abc38d6c4655c892f080246883b8180a3`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Zephaniah](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg044/tlg0527.tlg044.1st1K-grc1.xml) is Git blob `dcf241f944b25dc48bf9de1dd99fb0b2d1ec1e2d`, 1905 volume III, CC BY-SA 4.0 transcription. SHA-256 pins are in the manifest. The reader retains each edition’s independent native verse references.
+
+## Haggai source lock
+
+The [OSHB WLC Haggai](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Hag.xml) is Git blob `f2334fa92e2229a8da8b68d3386335e9836a18ac`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Haggai](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg045/tlg0527.tlg045.1st1K-grc1.xml) is Git blob `6a839041f25b660fa3d045f194e6226e351006e4`, 1905 volume III, CC BY-SA 4.0 transcription. SHA-256 pins are in the manifest. The reader retains each edition’s independent native verse references.
+
+## Zechariah source lock
+
+The [OSHB WLC Zechariah](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Zech.xml) is Git blob `d2b0328e0611559396df3c1acbe9d8abe7238199`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Zechariah](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg046/tlg0527.tlg046.1st1K-grc1.xml) is Git blob `14b10f9bb1b3c8e65337775f8a9d0de118699cb3`, 1905 volume III, CC BY-SA 4.0 transcription. SHA-256 pins are in the manifest. The reader retains each edition’s independent native verse references.
+
+## Malachi source lock
+
+The [OSHB WLC Malachi](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Mal.xml) is Git blob `cbc6a0ee566e2911b2c8c4a229d8ee4af82b587b`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Malachi](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg047/tlg0527.tlg047.1st1K-grc1.xml) is Git blob `b6060df7687a44d899620de67edd1b5e7dc1b52d`, 1905 volume III, CC BY-SA 4.0 transcription. SHA-256 pins are in the manifest. The reader retains each edition’s independent native verse references.
