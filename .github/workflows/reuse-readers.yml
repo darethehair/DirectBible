@@ -24,7 +24,7 @@ concurrency:
 jobs:
   stage:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
       actions: read
       # Only used by explicitly requested private branch staging.

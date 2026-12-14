@@ -758,7 +758,29 @@ OT_RECIPROCAL_EDGES={'mt/wlc/Gen/37/19': [(4, 'to', '01Poq/1', '01ps4/1', '01s1Y
  'mt/wlc/2Kgs/7/3': [(18, 'to', '12u1F/1', '12agt/1', '12csz/1', '12csz/2')],
  'mt/wlc/2Kgs/7/6': [(31, 'to', '12zHR/1', '12tip/1', '12KkZ/1', '12KkZ/2')],
  'mt/wlc/2Kgs/7/9': [(4, 'to', '12VM7/1', '12MLL/1', '124Gd/1', '124Gd/2')]}
+OT_SCOPED_ARTICLES_AND_DATIVE={'mt/wlc/Josh/14/14': ({3: 'became', 4: 'an', 5: 'inheritance', 6: 'for', 7: 'Caleb'},
+                       [(['06SEN/1', '0667g/1'], [6], 'lexical')],
+                       [(['0667g/1'], [6], 'grammatical')],
+                       {'06SEN/1': 'The predicative preposition is expressed by “became an inheritance,” without '
+                                   'a separate preposition.'}),
+ 'lxx/swete/Prov/18/6': ({12: 'his', 13: 'brazen', 14: 'mouth'},
+                         [(['7/1', '11/1', '12/1'], [13], 'lexical')],
+                         [(['12/1'], [13], 'lexical')],
+                         {'7/1': 'The English possessive determines “mouth”; the Greek noun article has no '
+                                 'separate English form.',
+                          '11/1': 'The adjective is attributive through English word order; its Greek article is '
+                                  'not separately rendered.'}),
+ 'lxx/swete/Isa/3/24': ({28: 'the', 29: 'golden', 30: 'ornament', 46: 'the', 47: 'purple-centered', 48: 'tunic'},
+                        [(['14/1', '18/1', '19/1'], [28, 29], 'lexical'), (['28/1', '30/1'], [46], 'grammatical')],
+                        [(['14/1'], [28], 'grammatical'),
+                         (['19/1'], [29], 'lexical'),
+                         (['28/1'], [46], 'grammatical')],
+                        {'18/1': 'The genitive “of the gold” is expressed as an English adjective, without a '
+                                 'separate article.',
+                         '30/1': 'The article introducing the postpositive adjective is represented by English '
+                                 'attributive order.'})}
 CASES={
+ *OT_SCOPED_ARTICLES_AND_DATIVE,
  'mt/wlc/Ps/45/18',
  *OT_RECIPROCAL_EDGES,
  *OT_COMPOUND_NUMBER_LINKS,
@@ -813,6 +835,19 @@ def confirmed(v):
             a,=[a for a in v['accounting'] if a['id']==ref+'/src/'+sid and a['layer']=='direct']
             require(a['status']=='linked',a)
             a.update(status='omitted',reason='Additive coordination is implicit in this English number; no separate conjunction is rendered.')
+    elif ref in OT_SCOPED_ARTICLES_AND_DATIVE:
+        words,old,new,omissions=OT_SCOPED_ARTICLES_AND_DATIVE[ref]
+        tokens={t['id']:t['surface'] for t in v['layers']['direct']['tokens']}
+        require(all(tokens[tid(v,'direct',n)]==word for n,word in words.items()),ref)
+        require({n for _,tt,_ in old for n in tt}=={n for _,tt,_ in new for n in tt},ref)
+        require({s for ss,_,_ in old for s in ss}=={s for ss,_,_ in new for s in ss}|set(omissions),ref)
+        for ss,tt,kind in old:
+            v['edges'].remove(exact_edge(v,'direct',ss,tt,kind))
+        v['edges'].extend(edge(v,'direct',ss,tt,kind) for ss,tt,kind in new)
+        for sid,reason in omissions.items():
+            a,=[a for a in v['accounting'] if a['id']==ref+'/src/'+sid and a['layer']=='direct']
+            require(a['status']=='linked',a)
+            a.update(status='omitted',reason=reason)
     elif ref=='mt/wlc/Ps/45/18':
         words={t['id']:t['surface'] for t in v['layers']['direct']['tokens']}
         require([words[tid(v,'direct',i)] for i in [20,21,22]]==['forever','and','ever'],ref)

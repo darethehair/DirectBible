@@ -389,11 +389,64 @@ DURATION_LINK_CASES={'mt/wlc/Exod/16/21': ('Exodus 16:21',
                        {34: 'and', 35: 'forever'},
                        {'24/1': [34, 35], '25/1': [34, 35], '26/1': [34, 35], '27/1': [34, 35]},
                        {'24/1': [33, 34, 35], '25/1': [36], '26/1': [37], '27/1': [38]})}
+SCOPED_ARTICLES_AND_DATIVE_CASES={'mt/wlc/Josh/14/14': ('Joshua 14:14',
+                       {3: 'became', 4: 'an', 5: 'inheritance', 6: 'for', 7: 'Caleb'},
+                       {'06SEN/1': [], '0667g/1': [6], '063Mm/1': [3], '06SEN/2': [5], '0667g/2': [7]},
+                       {'06SEN/1': [14], '0667g/1': [7], '063Mm/1': [5], '06SEN/2': [15], '0667g/2': [8]}),
+ 'lxx/swete/Prov/18/6': ('Proverbs 18:6',
+                         {12: 'his', 13: 'brazen', 14: 'mouth'},
+                         {'7/1': [], '11/1': [], '12/1': [13], '10/1': [12], '9/1': [14]},
+                         {'7/1': [9], '11/1': [13], '12/1': [14], '10/1': [12], '9/1': [11]}),
+ 'lxx/swete/Isa/3/24': ('Isaiah 3:24',
+                        {28: 'the', 29: 'golden', 30: 'ornament', 46: 'the', 47: 'purple-centered', 48: 'tunic'},
+                        {'18/1': [],
+                         '30/1': [],
+                         '14/1': [28],
+                         '19/1': [29],
+                         '28/1': [46],
+                         '15/1': [30],
+                         '31/1': [47],
+                         '29/1': [48]},
+                        {'18/1': [31, 32],
+                         '30/1': [48],
+                         '14/1': [26],
+                         '19/1': [33],
+                         '28/1': [46],
+                         '15/1': [27],
+                         '31/1': [49],
+                         '29/1': [47]})}
 with sync_playwright() as w:
  b=w.chromium.launch(executable_path=os.getenv('CHROMIUM'))
  for width in (1280,390):
   p=b.new_page(viewport={'width':width,'height':850},has_touch=width<500,service_workers='block')
   p.set_default_timeout(30000)
+  for r,(label,words,direct,literal) in SCOPED_ARTICLES_AND_DATIVE_CASES.items():
+   is_lxx=r.startswith('lxx/')
+   params=urlencode({'ref':label,'view':'range' if is_lxx else 'study','reading':'lxx' if is_lxx else 'mt', **({'rangeTradition':'lxx'} if is_lxx else {})})
+   p.goto(f'{BASE}/ot/?sample={quote(r)}#{params}',wait_until='domcontentloaded')
+   card=p.locator(f'[data-verse-id="{r}"]:visible').first
+   def interact(button):
+    p.locator('header').first.dispatch_event('click')
+    if width==390: button.tap()
+    else: button.dispatch_event('pointerenter',{'pointerType':'mouse'})
+   def highlights(layer):
+    return set(card.locator(f'.layer-{layer} button.active').evaluate_all("(ts) => ts.map(t => t.dataset.token)"))
+   for sid in direct:
+    orig=card.locator(f'.layer-original button[data-token="{r}/src/{sid}"]')
+    expect(orig).to_be_visible(timeout=25000)
+    interact(orig)
+    for layer,mapping in [('direct',direct),('literal',literal)]:
+     expected={f'{r}/{layer}/{n}' for n in mapping[sid]}
+     assert highlights(layer)==expected,(width,r,layer,sid,highlights(layer),expected)
+   for layer,mapping in [('direct',direct),('literal',literal)]:
+    for slot in {n for targets in mapping.values() for n in targets}:
+     button=card.locator(f'.layer-{layer} button[data-token="{r}/{layer}/{slot}"]')
+     if layer=='direct': expect(button).to_have_text(words[slot])
+     interact(button)
+     expected={f'{r}/src/{sid}' for sid,tt in mapping.items() if slot in tt}
+     actual=highlights('original')
+     assert (actual==expected if layer=='direct' else expected<=actual),(width,r,layer,slot,actual,expected)
+   print(width,r,'articles and dative alignment',flush=True)
   for r,(label,words,direct,literal) in DURATION_LINK_CASES.items():
    is_lxx=r.startswith('lxx/')
    params=urlencode({'ref':label,'view':'range' if is_lxx else 'study','reading':'lxx' if is_lxx else 'mt', **({'rangeTradition':'lxx'} if is_lxx else {})})
