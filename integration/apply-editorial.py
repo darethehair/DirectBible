@@ -511,8 +511,9 @@ OT_RESTORED_NOUN_EDGES={
     'mt/wlc/2Chr/8/13': ([(['14159/2', '14159/3'], [2, 3], 'lexical'), (['14yeC/1'], [4, 5], 'lexical'), (['14Wj8/1', '14Wj8/2'], [6], 'lexical')], [(['14159/2'], [2, 3], 'grammatical'), (['14yeC/1', '14Wj8/1', '14Wj8/2'], [4, 5], 'lexical'), (['14159/3'], [6], 'lexical')], {2: 'according', 3: 'to', 4: 'each', 5: 'day’s', 6: 'requirement'}),
     'mt/wlc/Job/6/28': ([(['18QR7/2', '18388/1'], [14], 'lexical'), ([], [16], 'supplied')], [(['18QR7/2'], [14], 'grammatical'), (['18388/1'], [16], 'lexical')], {14: 'to', 16: 'face'}),
 }
+SWETE_SUBJECT_FIXES={'lxx/swete/Exod/28/6': (['2/1', '3/1'], ['ποιήσου', 'σιν'], (2, 2), 'you', 'they', 'The pinned form ποιήσου- σιν is displayed in two pieces. Read together, ποιήσουσιν is third-person plural, “they shall make.”'), 'lxx/swete/Lev/21/7': (['20/1'], ['ἁγιάσει'], (25, 33), 'you', 'he', 'The pinned ἁγιάσει is third-person singular, “he shall sanctify.” The Greek clause does not name its subject.'), 'lxx/swete/Ezek/13/23': (['22/1'], ['γνώσεσθε'], (32, 30), 'they', 'you', 'The pinned γνώσεσθε addresses the hearers in the second-person plural (“you will know”).')}
 CASES={
- *OT_SPLITS,*OT_MULTIPLE_CLAUSES,*OT_RESTORED_NOUN_EDGES,
+ *SWETE_SUBJECT_FIXES,*OT_SPLITS,*OT_MULTIPLE_CLAUSES,*OT_RESTORED_NOUN_EDGES,
  'mt/wlc/Deut/4/42','mt/wlc/Gen/26/18',
  'mt/wlc/Lev/22/4',
  'mt/wlc/Josh/24/31','mt/wlc/Neh/7/69','lxx/swete/Neh/20/33','lxx/swete/Exod/23/13',
@@ -528,7 +529,16 @@ CASES={
 
 def confirmed(v):
     ref=v['id']
-    if ref in OT_RESTORED_NOUN_EDGES:
+    if ref in SWETE_SUBJECT_FIXES:
+        ss,surf,slots,old,new,note=SWETE_SUBJECT_FIXES[ref]
+        cs=sources(v)
+        require([cs[ref+'/src/'+i]['surface'] for i in ss]==surf,ref)
+        for layer,slot in zip(('literal','direct'),slots,strict=True):
+            exact_edge(v,layer,ss,list(range(slot,slot+3)))
+            change(v,layer,{slot:(old,new)})
+        require(note not in v['notes'],ref)
+        v['notes'].append(note)
+    elif ref in OT_RESTORED_NOUN_EDGES:
         old, new, expected=OT_RESTORED_NOUN_EDGES[ref]
         tokens={t['id']:t['surface'] for t in v['layers']['direct']['tokens']}
         require(all(tokens[tid(v,'direct',n)]==word for n,word in expected.items()),ref)
@@ -847,6 +857,8 @@ def apply(base,out,pins):
                     c=cs[row['id']]
                     require(c['surface']==row['surface'] and c['lemma_id']==row['old'],row)
                     c['lemma_id']=row['new']
+                    if 'old_morphology' in row:
+                        require(c['morphology']==row['old_morphology'],row)
                     if row.get('morphology'):
                         c['morphology']=row['morphology']
                         w=parents[c['parent_id']]

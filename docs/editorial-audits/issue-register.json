@@ -158,7 +158,7 @@
   ],
   "potential_editorial_notes": "08-translation-notes.md",
   "unresolved_correspondence_review": "correspondence-review-queue.json",
-  "private_main_verified": "29200c47f3cec003d99f98e014e27dcf101b05d0",
+  "private_main_verified": "46850f64a5c3691f046b6f8f72803f947a8cf415",
   "open_queue_notes": {
     "shared_content": "Wider OT shared or partial-link candidates require context. A screen signal is not a defect. The repeated-target follow-up and book-specific review records enumerate exact adjudications.",
     "native_nt": "The original carry-through shortlist was adjudicated. Two Aramaic components intentionally retain their pinned surfaces; unresolved metadata identifiers are not inferred from a different witness. This does not imply every conceivable NT issue has been sampled.",
@@ -585,5 +585,29 @@
     ],
     "evidence": "36-distributive-nouns-and-offering-verbs.md",
     "scope": "Refine the English scope of Hebrew repeated/distributive nouns and a joined, unnormalized Greek verb. Correct the MT Leviticus 22:4 direct clause and preserve source and literal wording."
+  },
+  "ot_swete_verb_person": {
+    "english_exact": [
+      "lxx/swete/Exod/28/6",
+      "lxx/swete/Lev/21/7",
+      "lxx/swete/Ezek/13/23"
+    ],
+    "metadata_exact": [
+      "lxx/swete/Exod/3/7",
+      "lxx/swete/Deut/8/18",
+      "lxx/swete/Deut/9/5",
+      "lxx/swete/Deut/29/13",
+      "lxx/swete-old-greek/Dan/4/10",
+      "lxx/swete-old-greek/Dan/7/2",
+      "lxx/swete-old-greek/Dan/7/4",
+      "lxx/swete-old-greek/Dan/7/6",
+      "lxx/swete-old-greek/Dan/7/7",
+      "lxx/swete-old-greek/Dan/7/9",
+      "lxx/swete-old-greek/Dan/7/11",
+      "lxx/swete-old-greek/Dan/7/13"
+    ],
+    "control": "lxx/swete-old-greek/Dan/3/94",
+    "evidence": "37-swete-finite-verb-person.md",
+    "scope": "Correct the English pronoun in both layers at three native verses, and correct the displayed morphology at 12 other exact occurrences without changing their wording. Preserve all Greek source forms and linked occurrence IDs."
   }
 }
