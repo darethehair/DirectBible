@@ -77,6 +77,22 @@ def nt_verse(v, slug, prepared=None):
             require(v['alignment']['greek'][7]['text']=='εἰδότες',slug)
             alter('literal',7,['{7} knowing'],'knowing','w8')
             token('greek','w8')['gloss']='knowing'
+        if slug=='colossians' and v['v']==22 and updates[0][1]=='ἀποκατηλλάγητε':
+            alter('literal',3,['22 in'],'in','w4')
+            english=v['alignment']['dgt']
+            require([(t['text'],t['ids']) for t in english[:4]]==[('he',[]),('has',['s3']),('now',['w1']),('reconciled',['s3'])],slug)
+            english[:4]=[dict(text=txt,ids=[sid],after=' ',confidence='reviewed-precise') for txt,sid in [('But','w2'),('now','w1'),('you','s3'),('were','s3'),('reconciled','s3')]]
+        if slug=='hebrews' and v['v']==3 and updates[0][1]=='ἑαυτοὺς':
+            english=v['alignment']['dgt']
+            require([(t['text'],t['ids']) for t in english[8:12]]==[('against',['w9']),('himself',['s10']),('from',['w6']),('sinners,',['w8'])],slug)
+            english[8:12]=[dict(text=txt,ids=[sid],after=' ',confidence='reviewed-precise') for txt,sid in [('from','w6'),('sinners','w8'),('against','w9'),('themselves,','s10')]]
+        if slug=='john' and v['v']==8 and updates[0][1]=='κύψας':
+            alter('literal',2,['being stooped low'],'down','w3')
+            token('greek','w3')['gloss']='down'
+        if slug=='1john' and v['v']==14 and updates[0][1]=='παιδία,':
+            require(v['alignment']['greek'][0]['text']=='ἔγραψα',slug)
+            alter('literal',0,['14 I have written'],'I have written','w8')
+            token('greek','w8')['gloss']='I have written'
     for k in ('literal','dgt'):
         v[k]=''.join(t['text']+t['after'] for t in v['alignment'][k])
         if slug in ('1corinthians','hebrews') and not prepared:
@@ -340,7 +356,16 @@ def apply(base,out,pins):
     d=json.loads(raw)
     require(len(d['notes']['2:9'])==1 and 'SBLGNT reads χάριτι θεοῦ' in d['notes']['2:9'][0],key)
     d['notes']['2:9']=['The pinned SBLGNT reads χωρὶς θεοῦ (“apart from God”), which this translation follows. Most Greek manuscripts read χάριτι θεοῦ (“by the grace of God”). The difference concerns the phrase that accompanies “taste death”; the verse’s wording does not by itself settle how either reading should be understood.']
-    files[key]=dump(d);manifest['nt'][key]={'input':sha(raw),'output':sha(files[key]),'verse':'2:9'}
+    require('12:3' not in d['notes'],key)
+    d['notes']['12:3']=['The pinned Greek reads ἑαυτούς, a plural reflexive. This edition retains “themselves,” rather than substituting a singular “himself.”']
+    files[key]=dump(d);manifest['nt'][key]={'input':sha(raw),'output':sha(files[key]),'verses':['2:9','12:3']}
+    key='nt/data/colossians/editorial-notes.json'
+    raw=(base/key).read_bytes()
+    require(sha(raw)==pins['files'][key],key)
+    d=json.loads(raw)
+    require('1:22' not in d['notes'],key)
+    d['notes']['1:22']=['The pinned Greek ἀποκατηλλάγητε is a second-person plural passive: “you were reconciled.” The English preserves that voice rather than making “he reconciled” the main verb.']
+    files[key]=dump(d);manifest['nt'][key]={'input':sha(raw),'output':sha(files[key]),'verses':['1:22']}
     ck='ot/corpus/index.json'; idxraw=(base/ck).read_bytes()
     require(sha(idxraw)==pins['files'][ck],ck)
     idx=json.loads(idxraw); oldidx=deepcopy(idx); changed=set(); changed_cases=set(); corrected_meta=set()
@@ -488,7 +513,7 @@ def apply(base,out,pins):
         require({k for k in con if con[k]!=old_con[k]}=={'indexes','refs'},'unexpected NT concordance changes')
         require({k for k in con['indexes'] if con['indexes'][k]!=old_con['indexes'][k]}=={'english'},'non-English concordance changed')
         refs={(a[0],a[1],a[2]) for a,b in zip(con['refs'],old_con['refs'],strict=True) if a!=b}
-        require(refs=={('1corinthians',2,1),('hebrews',2,9)},refs)
+        require(refs=={('1corinthians',2,1),('hebrews',2,9),('colossians',1,22),('hebrews',12,3)},refs)
         # Original concordance build does not trust synthetic auxiliary tags. Overlay
         # only the independently reviewed literal fallback positions defined above.
         import unicodedata
@@ -517,7 +542,9 @@ def apply(base,out,pins):
                 con['coverage']['directbible_reviewed_tokens']=con['coverage'].get('directbible_reviewed_tokens',0)+1
         for slug,ch,vn,pos,expected,gloss in [
                 ('1corinthians',13,3,0,['G2532','CONJ + G1437=COND','Even if'],'Even'),
-                ('2corinthians',1,7,7,['G6063','V-RAP-NPM','{7} knowing'],'knowing')]:
+                ('2corinthians',1,7,7,['G6063','V-RAP-NPM','{7} knowing'],'knowing'),
+                ('john',8,8,2,['G2736','PREP + G2955=V-AAP-NSM','being stooped low'],'down'),
+                ('1john',2,14,0,['G1125','V-2AAI-1S','14 I have written'],'I have written')]:
             i=next(i for i,ref in enumerate(con['refs']) if ref[:3]==[slug,ch,vn])
             entry=con['morphology'][str(i)][str(pos)]
             require(entry==expected,(slug,ch,vn,entry))
@@ -533,7 +560,7 @@ def apply(base,out,pins):
         require(all(new_stats['nt']['counts'][k]==old_stats['nt']['counts'][k] for k in ('greek','translit')),'original NT statistics changed')
         manifest['derived']={x:sha((out/x).read_bytes()) for x in ('nt/concordance-index.json','nt/gui-lab/statistics-index.json')}
         (out/'editorial-provenance.json').write_bytes(dump(manifest))
-    print(f'Verified {len(changed)} OT verse edits, {sum(map(len,nt_chapters.values()))} NT verse edits, one NT notes entry')
+    print(f'Verified {len(changed)} OT verse edits, {sum(map(len,nt_chapters.values()))} NT verse edits, three NT notes updated')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)

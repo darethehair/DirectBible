@@ -115,6 +115,21 @@ with sync_playwright() as w:
    if (slug,ch,v)==('2corinthians',1,7):
     expect(p.locator('#literal')).not_to_contain_text('{7}',use_inner_text=False)
     expect(p.locator('#english [data-ids="s2"]')).to_have_count(0)
+   witness={('colossians',1,22):('s3','you were reconciled','second-person plural passive'),
+            ('hebrews',12,3):('s10','themselves','plural reflexive')}
+   if (slug,ch,v) in witness:
+    sid,eng,note=witness[(slug,ch,v)]
+    expect(p.locator('#english')).to_contain_text(eng)
+    expect(p.locator('#notes')).to_contain_text(note,use_inner_text=False)
+    src=p.locator(f'#greek [data-ids="{sid}"]')
+    dst=p.locator(f'#english [data-ids="{sid}"]').first
+    src.dispatch_event(event)
+    expect(dst).to_have_class(re.compile(r'\bactive\b'))
+    if width==390:p.locator('header').dispatch_event('click')
+    dst.dispatch_event(event)
+    expect(src).to_have_class(re.compile(r'\bactive\b'))
+   if (slug,ch,v)==('colossians',1,22):
+    expect(p.locator('#literal')).not_to_contain_text('22 in',use_inner_text=False)
    print(width,slug,ch,v,len(rows),flush=True)
   for ref,r,source,target,eng,*layers in CASES:
    layer=layers[0] if layers else 'direct'
