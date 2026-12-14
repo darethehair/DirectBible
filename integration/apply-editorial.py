@@ -176,19 +176,34 @@ NOUN_EDGE_ADDITIONS={
  'lxx/swete/2Chr/31/16':('22/1',['23/1'],[36,37],37),
  'lxx/swete/Hab/3/6':('2/1',['3/1'],[4,5],5),
 }
+RANGE_OCCURRENCES={
+ 'mt/wlc/Num/5/3':['04xhx/1','04xhx/2','04TLE/1','046mu/1'],
+ 'lxx/swete/Num/5/3':['1/1','2/1','3/1','4/1'],
+}
 CASES={
  'mt/wlc/Josh/24/31','mt/wlc/Neh/7/69','lxx/swete/Neh/20/33','lxx/swete/Exod/23/13',
  'lxx/swete/2Chr/28/25','lxx/swete/Job/6/10','lxx/swete/Mal/2/14','lxx/swete/Isa/40/10','mt/wlc/1Sam/20/25',
  'mt/wlc/Isa/47/1','mt/wlc/Isa/47/5',
  'mt/wlc/Ezek/11/20','lxx/swete/Ezek/11/20','mt/wlc/Dan/4/14','mt/wlc/Dan/4/31',
  'mt/wlc/2Chr/32/26','lxx/swete/1Chr/12/40',
- *MORE_LINKS,*NOUN_EDGE_ADDITIONS,
+ *MORE_LINKS,*NOUN_EDGE_ADDITIONS,*RANGE_OCCURRENCES,
+ 'lxx/swete/Num/26/65',
  'lxx/swete/Exod/36/38','lxx/swete/Num/13/21','lxx/swete/2Kgs/2/11',
 }
 
 def confirmed(v):
     ref=v['id']
-    if ref in MORE_LINKS:
+    if ref in RANGE_OCCURRENCES:
+        start,male,limit,female=RANGE_OCCURRENCES[ref]
+        v['edges'].remove(exact_edge(v,'direct',[start,male,limit,female],[1,2,3,4]))
+        v['edges'].extend([edge(v,'direct',[male],[2]),edge(v,'direct',[female],[4]),
+                           edge(v,'direct',[start,limit],[1,3],'grammatical')])
+    elif ref=='lxx/swete/Num/26/65':
+        v['edges'].remove(exact_edge(v,'direct',['11/1','12/1','15/1','16/1'],[19,20,21,22]))
+        v['edges'].extend([edge(v,'direct',['11/1','15/1'],[19],'grammatical'),
+                           edge(v,'direct',['15/1'],[20],'grammatical'),
+                           edge(v,'direct',['16/1'],[21]),edge(v,'direct',['12/1'],[22])])
+    elif ref in MORE_LINKS:
         move(v,*MORE_LINKS[ref])
     elif ref in NOUN_EDGE_ADDITIONS:
         source,old_src,old_targets,target=NOUN_EDGE_ADDITIONS[ref]
@@ -466,13 +481,13 @@ def apply(base,out,pins):
         # Original concordance build does not trust synthetic auxiliary tags. Overlay
         # only the independently reviewed literal fallback positions defined above.
         import unicodedata
-        for slug,ch,vn in NT_CHAPTERS:
-            if slug not in NT_LITERAL:continue
+        lexical_overlays={**{(slug,ch,vn):NT_LITERAL[slug] for slug,ch,vn in NT_CHAPTERS if slug in NT_LITERAL},**prepared}
+        for (slug,ch,vn),updates in sorted(lexical_overlays.items()):
             index=next(i for i,ref in enumerate(con['refs']) if ref[:3]==[slug,ch,vn])
             ri=str(index)
             chapter=read(root/f'data/{slug}/{ch:02}.json')
             verse=next(v for v in chapter['verses'] if v['v']==vn)
-            for pos,text,word,code,morph in NT_LITERAL[slug]:
+            for pos,text,word,code,morph in updates:
                 existing=con['morphology'].get(ri,{}).get(str(pos))
                 if existing:
                     require(existing[:2]==[code,morph],(slug,pos,existing))
