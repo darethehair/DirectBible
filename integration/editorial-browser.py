@@ -20,6 +20,10 @@ CASES=[
  ('2 Chronicles 28:25','lxx/swete/2Chr/28/25','12/1','16','gods'),
  ('Job 6:10','lxx/swete/Job/6/10','20/1','31','God'),
  ('Malachi 2:14','lxx/swete/Mal/2/14','25/1','35','covenant'),
+ ('Isaiah 36:6','lxx/swete/Isa/36/6','11/1','7','this'),
+ ('Isaiah 36:6','lxx/swete/Isa/36/6','5/1','10','staff'),
+ ('Isaiah 36:6','lxx/swete/Isa/36/6','7/1','9','reed'),
+ ('Isaiah 36:6','lxx/swete/Isa/36/6','9/1','8','broken'),
  ('Isaiah 40:10','lxx/swete/Isa/40/10','2/1','3','Lord'),
  ('Isaiah 40:10','lxx/swete/Isa/40/10','3/1','4','Lord'),
  ('1 Samuel 20:25','mt/wlc/1Sam/20/25','09Rir/1','13','the'),
@@ -158,6 +162,25 @@ with sync_playwright() as w:
     assert set(p.locator('#greek [data-ids].active').evaluate_all("(ts) => ts.flatMap(n => n.dataset.ids.split(','))"))==set(ids)
     if width==390:p.locator('header').dispatch_event('click')
    print(width,slug,ch,v,len(row['rendered']),flush=True)
+  p.goto(f'{BASE}/nt/reader-lab.html#john.1.34',wait_until='domcontentloaded')
+  event='click' if width==390 else 'mouseover'
+  for sid,greek,words in [('w6','οὗτός',['this','one']),('w9','ἐκλεκτὸς',['Chosen','One']),
+                            ('w10','τοῦ',['of']),('w11','θεοῦ',['God'])]:
+   source=p.locator(f'#greek [data-ids="{sid}"]')
+   linked=p.locator(f'#literal [data-ids="{sid}"]')
+   # Changing only the hash loads the passage asynchronously; an unchanged
+   # source ID may still identify a word in the preceding passage.
+   expect(source).to_have_text(greek,timeout=25000)
+   expect(linked).to_have_text(words,timeout=25000,use_inner_text=False)
+   source.dispatch_event(event)
+   expect(p.locator('#literal [data-ids].active')).to_have_text(words,use_inner_text=False)
+   if width==390:p.locator('header').dispatch_event('click')
+   for dst in p.locator(f'#literal [data-ids="{sid}"]').all():
+    dst.dispatch_event(event)
+    expect(p.locator('#greek [data-ids].active')).to_have_count(1)
+    expect(source).to_have_class(re.compile(r'\bactive\b'))
+    if width==390:p.locator('header').dispatch_event('click')
+  print(width,'john',1,34,'two literal link fixes',flush=True)
   for ref,r,source,target,eng,*layers in CASES:
    layer=layers[0] if layers else 'direct'
    is_lxx=r.startswith('lxx/')
@@ -176,6 +199,11 @@ with sync_playwright() as w:
    if r.endswith('/Num/5/3') or r=='lxx/swete/Num/26/65':
     expect(card.locator('.layer-direct button.active')).to_have_count(1)
     expect(card.locator('.layer-original button.active')).to_have_count(1)
+   if r=='lxx/swete/Isa/36/6':
+    expected={'7':{'11/1'},'8':{'9/1','10/1'},'9':{'7/1','8/1'},'10':{'5/1','6/1'}}[target]
+    active=card.locator('.layer-original button.active').evaluate_all("(ts) => ts.map(n => n.dataset.token)")
+    assert set(active)=={r+'/src/'+sid for sid in expected},active
+    expect(card.locator('.layer-direct button.active')).to_have_count(1)
    if r=='lxx/swete/Isa/40/10':
     expect(card.locator('.layer-original button.active')).to_have_count(1)
     expect(card.locator('.layer-direct button.active')).to_have_count(1)
