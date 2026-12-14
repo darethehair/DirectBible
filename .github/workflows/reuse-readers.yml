@@ -17,10 +17,12 @@ on:
   push:
     paths:
       - '.github/workflows/reuse-readers.yml'
+      - '.github/private-preview-request.txt'
       - 'integration/**'
 concurrency:
-  group: directbible-private-integration-${{ github.ref }}
-  cancel-in-progress: true
+  # Explicit publication requests do not compete with ordinary editorial verification.
+  group: directbible-private-integration-${{ github.ref }}${{ (github.ref == 'refs/heads/main' && github.event.repository.private == true && ((github.event_name == 'workflow_dispatch' && inputs.stage_branch) || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Request private preview: ')))) && '-publication' || '' }}
+  cancel-in-progress: ${{ !(github.ref == 'refs/heads/main' && github.event.repository.private == true && ((github.event_name == 'workflow_dispatch' && inputs.stage_branch) || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Request private preview: ')))) }}
 jobs:
   stage:
     runs-on: [self-hosted, Linux, X64, directbible]
@@ -40,7 +42,7 @@ jobs:
           node --version
       - uses: actions/checkout@v4
         with:
-          persist-credentials: ${{ github.event_name == 'workflow_dispatch' && inputs.stage_branch && github.ref == 'refs/heads/main' }}
+          persist-credentials: false
       - name: Verify and stage permanent DirectBible reader inputs
         run: |
           python3 preservation/verify-inputs.py
@@ -216,7 +218,9 @@ jobs:
           path: interface-update/
           retention-days: 14
       - name: Stage verified site in private deployment branch
-        if: github.event_name == 'workflow_dispatch' && inputs.stage_branch && github.ref == 'refs/heads/main'
+        if: ${{ github.ref == 'refs/heads/main' && github.event.repository.private == true && ((github.event_name == 'workflow_dispatch' && inputs.stage_branch) || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Request private preview: '))) }}
+        env:
+          PREVIEW_TOKEN: ${{ github.token }}
         run: |
           # Publish to a repository branch only; no Pages activation or visibility change.
           # Require the repository to be private before writing any reader assets.
@@ -225,18 +229,26 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           branch=private-preview
-          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
-            git fetch --depth=1 origin "$branch"
-            git worktree add --detach /tmp/directbible-publish FETCH_HEAD
+          # Supply credentials only to this final publication step, never to tests.
+          authenticated_git() {
+            git -c credential.helper= -c 'credential.helper=!f() { printf "username=x-access-token\npassword=%s\n" "$PREVIEW_TOKEN"; }; f' "$@"
+          }
+          export GIT_TERMINAL_PROMPT=0
+          preview="$(mktemp -d "$RUNNER_TEMP/directbible-publish-XXXXXX")"
+          rmdir "$preview"
+          trap 'git worktree remove --force "$preview" || true' EXIT
+          if authenticated_git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            authenticated_git fetch --depth=1 origin "$branch"
+            git worktree add --detach "$preview" FETCH_HEAD
           else
-            git worktree add --detach /tmp/directbible-publish HEAD
-            git -C /tmp/directbible-publish switch --orphan directbible-preview-initial
+            git worktree add --detach "$preview" HEAD
+            git -C "$preview" switch --orphan directbible-preview-initial
           fi
-          rsync -a --delete --exclude=.git integrated/ /tmp/directbible-publish/
-          git -C /tmp/directbible-publish add -A
-          if ! git -C /tmp/directbible-publish diff --cached --quiet; then
-            git -C /tmp/directbible-publish commit -m "Verified DirectBible preview $GITHUB_SHA"
-            git -C /tmp/directbible-publish push origin HEAD:refs/heads/private-preview
+          rsync -a --delete --exclude=.git integrated/ "$preview/"
+          git -C "$preview" add -A
+          if ! git -C "$preview" diff --cached --quiet; then
+            git -C "$preview" commit -m "Verified DirectBible preview $GITHUB_SHA"
+            authenticated_git -C "$preview" push origin HEAD:refs/heads/private-preview
           fi
 
       - uses: actions/upload-artifact@v4
