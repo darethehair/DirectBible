@@ -75,6 +75,17 @@ try {
  assert.ok(wholePdf.length>1000000,"Full Bible PDF unexpectedly small");
  console.log("Whole Bible PDF generated:",wholePdf.length,"bytes");
  await wholeBible.close();
+ const greekBible=await pdfPreview("Bible","reading",{"Whole Bible OT source":"lxx","Reading columns":"2","Word statistics":"yes"});
+ const greekText=await greekBible.locator("body").innerText();
+ assert.ok(greekText.includes("Old Testament — LXX")&&greekText.includes("New Testament"));
+ assert.ok(greekText.includes("Genesis 1")&&greekText.includes("Malachi 3")&&greekText.includes("Matthew 1")&&greekText.includes("Revelation 22"));
+ assert.ok(greekText.includes("Swete")&&greekText.includes("SBL Greek New Testament"));
+ const greekPdf=await greekBible.pdf({preferCSSPageSize:true,printBackground:true,timeout:180000});
+ assert.equal(greekPdf.subarray(0,5).toString(),"%PDF-");
+ assert.ok(greekPdf.length>1000000,"LXX-based full Bible PDF unexpectedly small");
+ console.log("LXX-based whole Bible PDF generated:",greekPdf.length,"bytes");
+ await greekBible.close();
+
 
  await frame.locator("#ref").fill("connections Matthew");
  await frame.locator("#refForm").getByRole("button",{name:"Go",exact:true}).click();
