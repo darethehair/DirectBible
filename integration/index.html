@@ -385,7 +385,7 @@ function installConnections(){
  const disclaimer=choice('Introduction',[['yes','Include'],['no','Omit']]);
  const verseNumbers=choice('Verse numbers',[['yes','Include'],['no','Omit']]);
  const relatedText=choice('Connection text',[['refs','References only'],['text','Include direct English']]);
- const notesOption=choice('Translation notes',[['no','Omit'],['yes','Include (NT)']]);
+ const notesOption=choice('Translation notes',[['no','Omit'],['yes','Include as endnotes (NT / MT / LXX)']]);
  const anchorEdition=nt?null:choice('OT selection numbering',[['mt','Hebrew MT'],['lxx','Greek LXX']]);
  const bookSummary=choice('Book introductions',[['no','Omit'],['yes','Include']]);
  const chapterSummary=choice('Chapter summaries',[['no','Omit'],['yes','Include']]);
@@ -425,7 +425,9 @@ function installConnections(){
  d.head.append(el('style','@page{margin:20mm 17mm;'+pageDecorations+'} @media print{h1,h2,h3,h4{break-after:avoid}p{orphans:2;widows:2}.source-attribution{break-inside:avoid}a{color:inherit}img,svg{max-width:100%;height:auto}} .source-attribution{border-top:1px solid #aaa;margin-top:1.5rem;padding-top:.5rem;font:9pt/1.45 system-ui;color:#444}.source-attribution h2{font-size:10pt;margin:.25rem 0}.source-attribution p{margin:.3em 0}'));
  const print=el('button','Print / Save PDF');print.disabled=true;print.onclick=()=>popup.print();d.body.append(print,el('h1',target),el('p','DirectBible · AI Direct Bible Translation (AIDBT)'));
  if(disclaimer.value==='yes')d.body.append(el('p','About this edition: AIDBT is an AI-assisted translation project based on original-language Scripture. This experimental edition is not an official ecclesiastical translation; readers are encouraged to consult the source texts and other translations. Editorial notes are distinct from Scripture.'));
- const reportRefs=[],otReportRefs=new Map(),bookEntries=[];
+ const reportRefs=[],otReportRefs=new Map(),bookEntries=[],publicationNotes=[],seenNotes=new Set();
+ function addNotes(ed,ref,anchor,notes){if(notesOption.value!=='yes')return;for(const note of notes){if(typeof note!=='string'||!note.trim())continue;const key=ed+' '+ref+' '+note;if(seenNotes.has(key))continue;seenNotes.add(key);publicationNotes.push({ed,ref,anchor,note});}}
+ function addOTNotes(ed,verse,ref,anchor){addNotes(ed,ref,anchor,[...(verse.notes||[]),...(verse.readings||[]).map(r=>'Written (ketiv): '+r.ketiv.surface+' · Read (qere): '+(r.qere?.surface||'omitted'))]);}
  function bookStart(parent,name,edition){const h=el('h1',name);h.id='book-'+edition+'-'+name.replace(/[^a-z0-9]/gi,'-').toLowerCase();h.className='publication-book';if(bookEntries.length)h.style.breakBefore='page';parent.append(h);bookEntries.push({label:name,edition,id:h.id});}
  const contents=el('nav');contents.className='publication-contents';d.body.append(contents);
  d.head.append(el('style','.publication-book{font-size:1.6em;text-align:center;margin:1em 0 .5em;column-span:all;break-after:avoid}.publication-contents{break-after:page}.publication-contents ol{columns:2;column-gap:2rem;padding-left:1.5rem}.publication-contents li{break-inside:avoid;margin:.25em 0}.publication-contents a{text-decoration:none;color:inherit}.publication-contents:empty{display:none}.reading-paragraph,.ot-reading-paragraph{margin:0 0 .65em;line-height:inherit;orphans:2;widows:2}.chapter-heading{font-size:1.05em;margin:.75em 0 .25em}.verse-number{font-size:.65em;vertical-align:super}.publication-contents h2{font-size:1.4em}'));
@@ -449,13 +451,14 @@ function installConnections(){
  const entries=wholeNT?meta.books:meta.books.filter(x=>[x.name,...(x.aliases||[])].some(n=>n.toLowerCase()===book.toLowerCase()));
  if(!entries.length)throw Error('NT book unavailable');
  const index=await comparisonResource('nt-report-index',()=>comparisonJSON('nt/scripture-index.json'));
- const content=el('div'),endnotes=[];if(reading&&columns.value==='2')content.style.columnCount='2';content.style.columnGap='1.5rem';d.body.append(content);
+ const content=el('div');if(reading&&columns.value==='2')content.style.columnCount='2';content.style.columnGap='1.5rem';d.body.append(content);
  const extraStyle=el('style','.reading-paragraph{margin:0 0 .65em;text-align:left;orphans:2;widows:2}.chapter-heading{break-after:avoid}.verse-number{font-size:.65em;vertical-align:super;color:#555}.reading-paragraph sup{font-size:.65em}.verse-block{break-inside:avoid}');d.head.append(extraStyle);
  for(const entry of entries){
  const first=parsed?+c:1,last=parsed?(end?(v&&!ev?first:+end):first):index[entry.slug].length,from=v?+v:null,to=end?(v&&!ev?+end:ev?+ev:null):v?+v:null;
  if(first<1||last<first||last>index[entry.slug].length)throw Error('Invalid chapter range');
  if(!parsed||contentsOption.value==='yes')bookStart(content,entry.name,'nt');overview(content,entry.name,null,'nt');
  const paragraphs=await comparisonResource('nt-report-paragraphs/'+entry.slug,()=>comparisonJSON('nt/data/'+entry.slug+'/paragraphs.json'));
+ const editorial=notesOption.value==='yes'?await comparisonResource('nt-report-notes/'+entry.slug,()=>comparisonJSON('nt/data/'+entry.slug+'/editorial-notes.json')):null;
  for(let ch=first;ch<=last;ch++){
  const path='nt/data/'+entry.slug+'/'+String(ch).padStart(2,'0')+'.json',chapter=await comparisonResource(path,()=>comparisonJSON(path));
  const lower=ch===first?from:null,upper=ch===last?to:null;
@@ -466,11 +469,11 @@ function installConnections(){
  tally('nt',entry.slug+'/'+ch+'/'+verse.v,[verse.greek,transliterateGreek(verse.greek),verse.literal,verse.dgt]);
  if(reading){if(!paragraph||(paragraphs.chapters[String(ch)]||[]).includes(verse.v)){paragraph=el('p');paragraph.className='reading-paragraph';content.append(paragraph)}if(paragraph.childNodes.length)paragraph.append(' ');const n=el('sup',String(verse.v));n.className='verse-number';const anchor=el('span');anchor.id='verse-'+entry.name+' '+ch+':'+verse.v;if(verseNumbers.value==='yes')anchor.append(n,' ');anchor.append(verse.dgt);paragraph.append(anchor);}
  else {const block=el('section');block.className='verse-block';block.id='verse-'+entry.name+' '+ch+':'+verse.v;block.append(el('h3',entry.name+' '+ch+':'+verse.v));const grid=el('div');grid.className='layers'+(parallel?' parallel':'');const values=[verse.greek,transliterateGreek(verse.greek),verse.literal,verse.dgt];values.forEach((value,i)=>{if(!layers[i])return;const p=el('p');p.append(el('small',['Original Greek','Transliteration','AIDBT Literal English','AIDBT Direct English'][i]),el('span',value));grid.append(p)});block.append(grid);content.append(block)}
- if(notesOption.value==='yes')for(const note of verse.notes||[])endnotes.push(entry.name+' '+ch+':'+verse.v+' — '+note);
+ addNotes('nt',entry.name+' '+ch+':'+verse.v,'verse-'+entry.name+' '+ch+':'+verse.v,[...(verse.notes||[]),...(editorial?.notes?.[ch+':'+verse.v]||[])]);
  }
  }
  }
- if(endnotes.length){const section=el('div');section.append(el('h2','Translation notes'));for(const note of endnotes)section.append(el('p',note));d.body.append(section)}
+ 
  };
  const renderOT=async()=>{
   const reportCodes=Object.fromEntries([{"code":"Gen","name":"Genesis","slug":"genesis"},{"code":"Exod","name":"Exodus","slug":"exodus"},{"code":"Lev","name":"Leviticus","slug":"leviticus"},{"code":"Num","name":"Numbers","slug":"numbers"},{"code":"Deut","name":"Deuteronomy","slug":"deuteronomy"},{"code":"Josh","name":"Joshua","slug":"joshua"},{"code":"Judg","name":"Judges","slug":"judges"},{"code":"Ruth","name":"Ruth","slug":"ruth"},{"code":"1Sam","name":"1 Samuel","slug":"1-samuel"},{"code":"2Sam","name":"2 Samuel","slug":"2-samuel"},{"code":"1Kgs","name":"1 Kings","slug":"1-kings"},{"code":"2Kgs","name":"2 Kings","slug":"2-kings"},{"code":"1Chr","name":"1 Chronicles","slug":"1-chronicles"},{"code":"2Chr","name":"2 Chronicles","slug":"2-chronicles"},{"code":"Ezra","name":"Ezra","slug":"ezra"},{"code":"Neh","name":"Nehemiah","slug":"nehemiah"},{"code":"Esth","name":"Esther","slug":"esther"},{"code":"Job","name":"Job","slug":"job"},{"code":"Ps","name":"Psalms","slug":"psalms"},{"code":"Prov","name":"Proverbs","slug":"proverbs"},{"code":"Eccl","name":"Ecclesiastes","slug":"ecclesiastes"},{"code":"Song","name":"Song of Songs","slug":"song-of-songs"},{"code":"Isa","name":"Isaiah","slug":"isaiah"},{"code":"Jer","name":"Jeremiah","slug":"jeremiah"},{"code":"Lam","name":"Lamentations","slug":"lamentations"},{"code":"Ezek","name":"Ezekiel","slug":"ezekiel"},{"code":"Dan","name":"Daniel","slug":"daniel"},{"code":"Hos","name":"Hosea","slug":"hosea"},{"code":"Joel","name":"Joel","slug":"joel"},{"code":"Amos","name":"Amos","slug":"amos"},{"code":"Obad","name":"Obadiah","slug":"obadiah"},{"code":"Jonah","name":"Jonah","slug":"jonah"},{"code":"Mic","name":"Micah","slug":"micah"},{"code":"Nah","name":"Nahum","slug":"nahum"},{"code":"Hab","name":"Habakkuk","slug":"habakkuk"},{"code":"Zeph","name":"Zephaniah","slug":"zephaniah"},{"code":"Hag","name":"Haggai","slug":"haggai"},{"code":"Zech","name":"Zechariah","slug":"zechariah"},{"code":"Mal","name":"Malachi","slug":"malachi"}].map(b=>[b.name,b.code]));
@@ -506,7 +509,7 @@ function installConnections(){
  for(const ed of ['mt','lxx']){
  const col=el('div');col.append(el('h3',ed==='mt'?'Hebrew / Aramaic MT':'Greek LXX'));
  if(!g[ed].length)col.append(el('p','No mapped counterpart'));
- for(const id of g[ed]){const verse=found.get(id),n=byId.get(id);col.append(el('h4',n?.native_reference||verse.native_reference||id));const values=[verse.source_text,verse.layers.transliteration.text,verse.layers.literal.text,verse.layers.direct.text];rememberOT(ed,id,n?.native_reference||verse.native_reference||id);tally(ed,id,values);values.forEach((value,i)=>{if(!layers[i])return;if(typeof value!=='string')throw Error('Missing layer: '+id);const p=el('p'),span=el('span',value);p.append(el('small',['Original language','Transliteration','AIDBT Literal English','AIDBT Direct English'][i]),span);if(ed==='mt'&&i===0){span.dir='rtl';p.className='original-mt'}col.append(p)})}
+ for(const id of g[ed]){const verse=found.get(id),n=byId.get(id);const nativeRef=n?.native_reference||verse.native_reference||id,heading=el('h4',nativeRef);heading.id='note-source-'+id;col.append(heading);addOTNotes(ed,verse,nativeRef,heading.id);const values=[verse.source_text,verse.layers.transliteration.text,verse.layers.literal.text,verse.layers.direct.text];rememberOT(ed,id,n?.native_reference||verse.native_reference||id);tally(ed,id,values);values.forEach((value,i)=>{if(!layers[i])return;if(typeof value!=='string')throw Error('Missing layer: '+id);const p=el('p'),span=el('span',value);p.append(el('small',['Original language','Transliteration','AIDBT Literal English','AIDBT Direct English'][i]),span);if(ed==='mt'&&i===0){span.dir='rtl';p.className='original-mt'}col.append(p)})}
  grid.append(col)}
  const expanded=g[anchor].some(id=>!wanted.has(id));
  if(g.relation||expanded)row.append(el('small',(g.relation?'Correspondence: '+g.relation:'')+(expanded?' · includes additional verses in the mapped group':'')+(g.provenance?' · '+g.provenance:'')));
@@ -534,9 +537,9 @@ function installConnections(){
  if(found.size!==wanted.size)throw Error('Incomplete '+label+' data for '+name);
  if(!parsed||contentsOption.value==='yes')bookStart(content,name,ed);overview(content,name,null,ed);let previousChapter='',paragraph=null;
  for(const n of nav){const verse=found.get(n.id),id=n.id.split('/'),ch=id[3],vlabel=id[4]+(id[5]?' '+id[5]:'');if(ch!==previousChapter){const h=el('h2',name+' '+ch);h.className='chapter-heading';h.style.breakAfter='avoid';content.append(h);previousChapter=ch;paragraph=null;overview(content,name,ch,ed)}
- const values=[verse.source_text,verse.layers.transliteration.text,verse.layers.literal.text,verse.layers.direct.text];if(values.some(x=>typeof x!=='string'))throw Error('Missing layer: '+n.native_reference);rememberOT(ed,n.id,n.native_reference);tally(ed,n.id,values);
- if(reading){if(!paragraph){paragraph=el('p');paragraph.className='ot-reading-paragraph';content.append(paragraph)}if(paragraph.childNodes.length)paragraph.append(' ');const span=el('span');span.id='verse-'+ed+'-'+(n.native_reference||name+' '+ch+':'+vlabel);if(verseNumbers.value==='yes'){const number=el('sup',vlabel);number.className='verse-number';span.append(number,' ')}span.append(values[3]);paragraph.append(span);}
- else{const section=el('section');section.append(el('h3',n.native_reference||name+' '+ch+':'+vlabel));const grid=el('div');grid.className='layers'+(preset.value==='parallel'?' parallel':'');values.forEach((value,i)=>{if(!layers[i])return;const p=el('p'),span=el('span',value);p.append(el('small',['Original language','Transliteration','AIDBT Literal English','AIDBT Direct English'][i]),span);if(ed==='mt'&&i===0){span.dir='rtl';p.className='original-mt'}grid.append(p)});section.append(grid);content.append(section)}
+ const values=[verse.source_text,verse.layers.transliteration.text,verse.layers.literal.text,verse.layers.direct.text];if(values.some(x=>typeof x!=='string'))throw Error('Missing layer: '+n.native_reference);rememberOT(ed,n.id,n.native_reference);tally(ed,n.id,values);addOTNotes(ed,verse,n.native_reference,'note-source-'+n.id);
+ if(reading){if(!paragraph){paragraph=el('p');paragraph.className='ot-reading-paragraph';content.append(paragraph)}if(paragraph.childNodes.length)paragraph.append(' ');const span=el('span');span.id='verse-'+ed+'-'+(n.native_reference||name+' '+ch+':'+vlabel);const noteAnchor=el('span');noteAnchor.id='note-source-'+n.id;span.append(noteAnchor);if(verseNumbers.value==='yes'){const number=el('sup',vlabel);number.className='verse-number';span.append(number,' ')}span.append(values[3]);paragraph.append(span);}
+ else{const section=el('section');section.id='note-source-'+n.id;section.append(el('h3',n.native_reference||name+' '+ch+':'+vlabel));const grid=el('div');grid.className='layers'+(preset.value==='parallel'?' parallel':'');values.forEach((value,i)=>{if(!layers[i])return;const p=el('p'),span=el('span',value);p.append(el('small',['Original language','Transliteration','AIDBT Literal English','AIDBT Direct English'][i]),span);if(ed==='mt'&&i===0){span.dir='rtl';p.className='original-mt'}grid.append(p)});section.append(grid);content.append(section)}
  total++;
  }
  }
@@ -558,6 +561,7 @@ function installConnections(){
  if(contentsOption.value==='yes'||(contentsOption.value==='auto'&&bookEntries.length>1)){
  contents.append(el('h2','Contents'));const list=el('ol');for(const book of bookEntries){const li=el('li'),link=el('a',book.label+(selected.length>1?' ('+book.edition.toUpperCase()+')':''));link.href='#'+book.id;li.append(link);list.append(li)}contents.append(list);
  }else contents.remove();
+ if(notesOption.value==='yes'){const section=el('div');section.className='publication-notes';section.append(el('h2','Translation notes'),el('p','Editorial notes from the installed source-specific translation data; not Scripture.'));if(!publicationNotes.length)section.append(el('p','No translation notes for the selected records.'));for(const n of publicationNotes){const p=el('p'),label=n.ref+' ('+n.ed.toUpperCase()+')';if(d.getElementById(n.anchor)){const link=el('a',label);link.href='#'+encodeURIComponent(n.anchor);p.append(link)}else p.append(label);p.append(' — '+n.note);section.append(p)}d.body.append(section);}
  if(include){const section=el('div');section.append(el('h2','Scripture connections'),el('p','Existing indexed connections; editorial categories remain under review.'));
  const scope=(wholeNT||wholeOT)?scriptureConnections:matches(target.replace(/[–—]/g,'-'));
  const appendRef=(p,reference,edition='nt')=>{const id='verse-'+(edition==='nt'?'':edition+'-')+reference;if(d.getElementById(id)){const link=el('a',reference);link.href='#'+encodeURIComponent(id);p.append(link)}else p.append(reference)};
