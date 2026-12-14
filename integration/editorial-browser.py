@@ -2,6 +2,8 @@
 from playwright.sync_api import sync_playwright,expect
 import os
 import re
+import json
+from pathlib import Path
 from urllib.parse import urlencode,quote
 BASE=os.getenv('DIRECTBIBLE_URL','http://127.0.0.1:8785')
 CASES=[
@@ -82,6 +84,26 @@ with sync_playwright() as w:
    dst.dispatch_event(event)
    expect(orig).to_have_class(re.compile(r'\bactive\b'))
    print(width,slug,ch,v,flush=True)
+  # Exercise every approved recovered NT gloss through the same stock reader.
+  by_verse={}
+  for row in json.loads(Path(__file__).with_name('nt-reviewed-fallbacks.json').read_text()):
+   by_verse.setdefault((row['book'],row['chapter'],row['verse']),[]).append(row)
+  for (slug,ch,v),rows in by_verse.items():
+   p.goto(f'{BASE}/nt/reader-lab.html#{slug}.{ch}.{v}',wait_until='domcontentloaded')
+   event='click' if width==390 else 'mouseover'
+   for row in rows:
+    sid=f"s{row['position']+1}"
+    orig=p.locator(f'#greek [data-ids="{sid}"]')
+    dst=p.locator(f'#literal [data-ids="{sid}"]')
+    expect(orig).to_have_text(row['source'],timeout=25000)
+    expect(dst).to_have_text(row['literal'],use_inner_text=False)
+    orig.dispatch_event(event)
+    expect(dst).to_have_class(re.compile(r'\bactive\b'))
+    if width==390:p.locator('header').dispatch_event('click')
+    dst.dispatch_event(event)
+    expect(orig).to_have_class(re.compile(r'\bactive\b'))
+    if width==390:p.locator('header').dispatch_event('click')
+   print(width,slug,ch,v,len(rows),flush=True)
   for ref,r,source,target,eng,*layers in CASES:
    layer=layers[0] if layers else 'direct'
    is_lxx=r.startswith('lxx/')
