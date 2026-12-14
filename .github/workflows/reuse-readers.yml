@@ -25,8 +25,6 @@ jobs:
   stage:
     runs-on: [self-hosted, Linux, X64, directbible]
     timeout-minutes: 60
-    env:
-      DIRECTBIBLE_EPUB_DIR: ${{ runner.temp }}/directbible-epub-${{ github.run_id }}-${{ github.run_attempt }}
     permissions:
       actions: read
       # Only used by explicitly requested private branch staging.
@@ -115,6 +113,8 @@ jobs:
           Path('/tmp/directbible-inline.js').write_text('\n'.join(scripts))
           PY
           node --check /tmp/directbible-inline.js
+      - name: Allocate temporary EPUB test directory
+        run: echo "DIRECTBIBLE_EPUB_DIR=$RUNNER_TEMP/directbible-epub-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
       - name: Test native readers
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
@@ -171,7 +171,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Clean temporary EPUB validation files
-        if: always()
+        if: always() && env.DIRECTBIBLE_EPUB_DIR != ''
         run: rm -rf -- "$DIRECTBIBLE_EPUB_DIR"
       - name: Prepare complete verified release
         run: |
