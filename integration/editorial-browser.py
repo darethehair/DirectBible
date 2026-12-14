@@ -1,0 +1,56 @@
+"""Corrected native readers: both directions, desktop and mobile."""
+from playwright.sync_api import sync_playwright,expect
+import os
+from urllib.parse import urlencode,quote
+BASE=os.getenv('DIRECTBIBLE_URL','http://127.0.0.1:8785')
+CASES=[
+ ('Joshua 24:31','mt/wlc/Josh/24/31','06sh6/1','21','Joshua'),
+ ('Nehemiah 7:69','mt/wlc/Neh/7/69','16fPE/1','27','thirty','literal'),
+ ('Nehemiah 20:33','lxx/swete/Neh/20/33','36/1','55','God'),
+ ('Exodus 23:13','lxx/swete/Exod/23/13','9/1','19','gods'),
+ ('2 Chronicles 28:25','lxx/swete/2Chr/28/25','12/1','16','gods'),
+ ('Job 6:10','lxx/swete/Job/6/10','20/1','31','God'),
+ ('Malachi 2:14','lxx/swete/Mal/2/14','25/1','35','covenant'),
+ ('Isaiah 40:10','lxx/swete/Isa/40/10','2/1','3','Lord'),
+ ('Isaiah 40:10','lxx/swete/Isa/40/10','3/1','4','Lord'),
+ ('1 Samuel 20:25','mt/wlc/1Sam/20/25','09Rir/1','13','the'),
+]
+with sync_playwright() as w:
+ b=w.chromium.launch(executable_path=os.getenv('CHROMIUM'))
+ for width in (1280,390):
+  p=b.new_page(viewport={'width':width,'height':850},has_touch=width<500,service_workers='block')
+  p.set_default_timeout(30000)
+  for slug,v,sid,eng in [('1corinthians',1,'s16','testimony'),('hebrews',9,'s20','apart from')]:
+   p.goto(f'{BASE}/nt/reader-lab.html#{slug}.2.{v}',wait_until='domcontentloaded')
+   orig=p.locator(f'#greek [data-ids="{sid}"]')
+   tgt=p.locator(f'#english [data-ids="{sid}"]')
+   expect(tgt).to_have_text(eng)
+   event='click' if width==390 else 'mouseover'
+   orig.dispatch_event(event); expect(tgt).to_have_class('align-token active')
+   tgt.dispatch_event(event); expect(orig).to_have_class('align-token active')
+   if slug=='hebrews':
+    expect(p.locator('#english')).to_contain_text('apart from God')
+    expect(p.locator('#notes')).to_contain_text('The pinned SBLGNT reads χωρὶς θεοῦ',use_inner_text=False)
+   print(width,slug,v,flush=True)
+  for ref,r,source,target,eng,*layers in CASES:
+   layer=layers[0] if layers else 'direct'
+   is_lxx=r.startswith('lxx/')
+   params=urlencode({'ref':ref,'view':'range' if is_lxx else 'study','reading':'lxx' if is_lxx else 'mt', **({'rangeTradition':'lxx'} if is_lxx else {})})
+   p.goto(f'{BASE}/ot/?sample={quote(r)}#{params}',wait_until='domcontentloaded')
+   card=p.locator(f'[data-verse-id="{r}"]:visible').first
+   src=card.locator(f'.layer-original button[data-token="{r}/src/{source}"]')
+   dst=card.locator(f'.layer-{layer} button[data-token="{r}/{layer}/{target}"]')
+   expect(dst).to_have_text(eng,timeout=25000)
+   event='click' if width==390 else 'pointerenter'
+   src.dispatch_event(event,{'pointerType':'touch' if width==390 else 'mouse'})
+   expect(dst).to_have_class(__import__('re').compile(r'\bactive\b'))
+   dst.dispatch_event(event,{'pointerType':'touch' if width==390 else 'mouse'})
+   expect(src).to_have_class(__import__('re').compile(r'\bactive\b'))
+   if r=='lxx/swete/Isa/40/10':
+    expect(card.locator('.layer-original button.active')).to_have_count(1)
+    expect(card.locator('.layer-direct button.active')).to_have_count(1)
+   if r=='mt/wlc/1Sam/20/25':
+    expect(card.locator('.layer-direct')).to_contain_text('beside the wall seat')
+   print(width,r,source,target,flush=True)
+  p.close()
+ b.close()
