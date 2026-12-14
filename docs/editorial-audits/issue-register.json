@@ -802,5 +802,30 @@
     "possessives": 34,
     "scope": "Twelve reviewed Swete Psalm verses only. English possessives link to genitive pronouns, not Greek noun articles. Retain substantive roles and all existing literal edges. Wider triage signals remain unadjudicated.",
     "evidence": "49-psalm-possessives-face-and-hand.md"
+  },
+  "ot_swete_psalms_possessive_fourth_review": {
+    "native_refs": [
+      "lxx/swete/Ps/34/23",
+      "lxx/swete/Ps/34/28",
+      "lxx/swete/Ps/38/13",
+      "lxx/swete/Ps/39/9",
+      "lxx/swete/Ps/39/11",
+      "lxx/swete/Ps/42/3",
+      "lxx/swete/Ps/43/4",
+      "lxx/swete/Ps/43/25",
+      "lxx/swete/Ps/44/2"
+    ],
+    "possessives": 29,
+    "scope": "Nine reviewed Swete Psalm verses only. English possessives link to genitive pronouns, not Greek noun articles. Retain substantive roles and all existing literal edges. Wider triage signals remain unadjudicated.",
+    "evidence": "50-psalm-possessives-and-conjunction.md",
+    "wording_correction": {
+      "native_id": "lxx/swete/Ps/43/25",
+      "layer": "direct",
+      "token": 12,
+      "source_component": "11/1",
+      "from": "reported",
+      "to": "and",
+      "reason": "Pinned καί and the unchanged literal are coordinating; no Greek verb meaning reported is present."
+    }
   }
 }
