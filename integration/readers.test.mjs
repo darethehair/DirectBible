@@ -1,6 +1,8 @@
 import {chromium} from "playwright";
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
+import {readFileSync,copyFileSync,mkdirSync} from "node:fs";
+import {join} from "node:path";
+import {execFileSync} from "node:child_process";
 const connections=JSON.parse(readFileSync(new URL("./index.html",import.meta.url),"utf8").match(/const scriptureConnections=(\[[^\n]+\]);/)[1]);
 const browser=await chromium.launch({headless:true});
 try {
@@ -56,6 +58,45 @@ try {
    await dialog.getByRole("button",{name:"Close",exact:true}).click();
    return report;
  }
+
+ async function epubExport(reference,preset,options={}){
+   await frame.getByRole("button",{name:"PDF / print",exact:true}).click();
+   const dialog=frame.locator("#db-publish-dialog");
+   await dialog.getByRole("textbox",{name:"Verse reference"}).fill(reference);
+   await dialog.getByLabel("Preset",{exact:true}).selectOption(preset);
+   for(const [label,value] of Object.entries(options)){
+     const control=dialog.getByLabel(label,{exact:true});
+     await control.evaluate(e=>{const group=e.closest("details");if(group)group.open=true});
+     await control.selectOption(value);
+   }
+   const pending=page.waitForEvent("download",{timeout:180000});
+   await dialog.getByRole("button",{name:"Download EPUB",exact:true}).click();
+   const download=await pending;
+   const path=await download.path();
+   const data=readFileSync(path);
+   assert.equal(data.subarray(30,38).toString(),"mimetype");
+   assert.equal(data.subarray(38,58).toString(),"application/epub+zip");
+   // Independently parse the actual archive, XHTML, and cross-document links.
+   const output=execFileSync("python3",["integration/verify-epub.py",path],{encoding:"utf8"});
+   if(process.env.DIRECTBIBLE_EPUB_DIR){
+     const dir=process.env.DIRECTBIBLE_EPUB_DIR;
+     mkdirSync(dir,{recursive:true});
+     const name=reference.replace(/[^a-zA-Z0-9]+/g,"-")+(options["Whole Bible OT source"]?"-"+options["Whole Bible OT source"]:"")+".epub";
+     copyFileSync(path,join(dir,name));
+   }
+   await dialog.getByRole("button",{name:"Close",exact:true}).click();
+   return JSON.parse(output);
+ }
+ const johnEpub=await epubExport("John 1-2","reading",{"Chapter summaries":"yes"});
+ assert.equal(johnEpub.nt,76);assert.ok(johnEpub.chapters.includes("John 1")&&johnEpub.chapters.includes("John 2"));assert.ok(johnEpub.text.includes("In the beginning was the Word"));
+ const notesEpub=await epubExport("Hebrews 2:9","reading",{"Translation notes":"yes"});
+ assert.ok(notesEpub.text.includes("χωρὶς θεοῦ")&&notesEpub.internalLinks>0);
+ for(const [edition,count] of [["mt",23213],["lxx",22958]]){
+   const book=await epubExport("Bible","reading",{"Whole Bible OT source":edition});
+   assert.equal(book.nt,7939);assert.equal(book.ot,count);assert.ok(book.chapters.includes("Genesis 1")&&book.chapters.includes("Revelation 22"));
+   console.log("Full Bible EPUB verified",edition,book.nt,book.ot,book.sections);
+ }
+
  const johnReport=await pdfPreview("John 1-2","reading",{"Reading columns":"2","Word statistics":"yes","Chapter summaries":"yes"});
  assert.equal(await johnReport.locator(".reading-paragraph sup").count(),76);
  assert.equal(await johnReport.locator(".reading-paragraph").count(),11);
@@ -169,6 +210,8 @@ try {
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#verse-select")?.value==="2");
  await frame.locator("#directbible-verses").getByRole("button",{name:"1",exact:true}).click();
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#verse-select")?.value==="1");
+ const otEpub=await epubExport("Genesis 1:1-3","parallel",{"Translation notes":"yes"});
+ assert.ok(otEpub.rtl>=3&&otEpub.text.includes("Westminster Leningrad Codex")&&otEpub.text.includes("Swete"));
  const otReport=await pdfPreview("Genesis 1:1-3","parallel",{"Word statistics":"yes"});
  assert.ok(await otReport.locator(".original-mt").count()>=3,"Hebrew output missing");
  assert.ok(await otReport.locator(".editions").count()>=3,"Mapped comparison missing");
