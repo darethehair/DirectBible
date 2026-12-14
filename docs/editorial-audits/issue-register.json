@@ -1,5 +1,5 @@
 {
-  "status": "The combined correction batch is verified on private DirectBible main. Confirmed edits and deliberately retained phrase-level links are distinguished from open semantic candidates.",
+  "status": "Confirmed corrections and justified shared phrase links are distinguished from unconfirmed alignment signals. For staged changes, exact integration checks must pass before the next private main update.",
   "revisions": {
     "nt": "6c388d2280b9b4bb6b65ea8704588d548cedbdea",
     "ot": "edc45dcd9c9eaa1b73f3e35df63eae6a16837652",
@@ -158,11 +158,18 @@
   ],
   "potential_editorial_notes": "08-translation-notes.md",
   "unresolved_correspondence_review": "correspondence-review-queue.json",
-  "private_main_verified": "f0d956b548d9369a8943108898104c6c259c08c0",
+  "private_main_verified": "ee17e9da1aee9441636c994fe0b58fe34304d81b",
   "open_queue_notes": {
-    "shared_content": "Context-specific groups and ambiguous readings remain a review queue, not a count of defects.",
-    "native_nt": "Only reviewed exact original occurrences are patched; conditional clauses and alternate readings require individual review.",
+    "shared_content": "Wider OT shared or partial-link candidates require context. A screen signal is not a defect. The repeated-target follow-up and book-specific review records enumerate exact adjudications.",
+    "native_nt": "The original carry-through shortlist was adjudicated. Two Aramaic components intentionally retain their pinned surfaces; unresolved metadata identifiers are not inferred from a different witness. This does not imply every conceivable NT issue has been sampled.",
     "scope": "No changes in either legacy repository or public deployment.",
     "repeat_surfaces": "The narrow repeated-surface audit is complete. Wider shared and partial semantic candidates are a separate open queue."
+  },
+  "alignment_follow_through": {
+    "verified_predecessor": "ee17e9da1aee9441636c994fe0b58fe34304d81b",
+    "new_nt": "22-remaining-nt-carry-through.md",
+    "retained_grammatical_links": "wide-grammatical-dispositions.json",
+    "pinned_nt_reading_corrections": "20-pinned-passive-and-reflexive.md",
+    "outstanding": "Narrow remaining OT shared-target and wide-edge shortlist; do not count raw screen flags as errors."
   }
 }

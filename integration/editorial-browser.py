@@ -139,6 +139,25 @@ with sync_playwright() as w:
    if (slug,ch,v)==('luke',20,26):
     expect(p.locator('#english [data-ids="s5"]')).to_have_count(0)
    print(width,slug,ch,v,len(rows),flush=True)
+  for row in json.loads(Path(__file__).with_name('nt-reviewed-literal-spans.json').read_text()):
+   slug,ch,v=(row[x] for x in ('book','chapter','verse'))
+   p.goto(f'{BASE}/nt/reader-lab.html#{slug}.{ch}.{v}',wait_until='domcontentloaded')
+   event='click' if width==390 else 'mouseover'
+   for step in row['rendered']:
+    ids=step['ids']
+    orig=[p.locator(f'#greek [data-ids="{sid}"]') for sid in ids]
+    key=','.join(ids)
+    dst=p.locator(f'#literal [data-ids="{key}"]').filter(has_text=re.compile('^'+re.escape(step['text'])+'$'))
+    expect(dst).to_have_text(step['text'],timeout=25000,use_inner_text=False)
+    assert set(dst.get_attribute('data-ids').split(','))==set(ids)
+    for token in orig:
+     token.dispatch_event(event)
+     expect(dst).to_have_class(re.compile(r'\bactive\b'))
+     if width==390:p.locator('header').dispatch_event('click')
+    dst.dispatch_event(event)
+    assert set(p.locator('#greek [data-ids].active').evaluate_all("(ts) => ts.flatMap(n => n.dataset.ids.split(','))"))==set(ids)
+    if width==390:p.locator('header').dispatch_event('click')
+   print(width,slug,ch,v,len(row['rendered']),flush=True)
   for ref,r,source,target,eng,*layers in CASES:
    layer=layers[0] if layers else 'direct'
    is_lxx=r.startswith('lxx/')

@@ -31,7 +31,7 @@ NT_LITERAL={
  '2timothy':[(5,'κυρίου,','Lord,','G2962G','N-GSM-T')],
 }
 
-def nt_verse(v, slug, prepared=None):
+def nt_verse(v, slug, prepared=None, spans=()):
     before=deepcopy(v['alignment'])
     def token(layer, ids):
         return next(t for t in v['alignment'][layer] if t['ids']==[ids])
@@ -44,13 +44,13 @@ def nt_verse(v, slug, prepared=None):
             for key in ('supplied','reason'):
                 t.pop(key,None)
         tokens[idx:idx+len(old)]=[t]
-    if slug=='1corinthians' and not prepared:
+    if slug=='1corinthians' and not prepared and not spans:
         source='s16'; g=token('greek',source)
         require(g['text']=='μαρτύριον' and g.get('strongs') is None,slug)
         g.update(gloss='testimony',strongs='G3142',morph='N-ASN')
         alter('literal',15,['μαρτύριον'],'testimony',source)
         alter('dgt',23,['mystery'],'testimony',source,True)
-    elif slug=='hebrews' and not prepared:
+    elif slug=='hebrews' and not prepared and not spans:
         source='s20'; g=token('greek',source)
         require(g['text']=='χωρὶς' and g.get('strongs') is None,slug)
         g.update(gloss='apart from',strongs='G5565',morph='PREP')
@@ -58,7 +58,7 @@ def nt_verse(v, slug, prepared=None):
         alter('literal',20,['of God'],'God','w21')
         token('greek','w21')['gloss']='God'
         alter('dgt',25,['by','the','grace','of'],'apart from',source,True)
-    else:
+    elif prepared or not spans:
         updates=prepared or NT_LITERAL[slug]
         for pos,text,word,id_,morph in updates:
             g=v['alignment']['greek'][pos]
@@ -101,9 +101,29 @@ def nt_verse(v, slug, prepared=None):
             require(v['alignment']['greek'][3]['text']=='διδόντος',slug)
             alter('literal',3,['{8} inflicting'],'inflicting','w4')
             token('greek','w4')['gloss']='inflicting'
+    for r in sorted(spans,key=lambda x:x['start'],reverse=True):
+        start=r['start']
+        end=start+len(r['expected'])
+        alignment=v['alignment']
+        source=alignment['greek'][start:end]
+        require([t['text'] for t in source]==r['source'],r)
+        require(alignment['literal'][start:end]==r['expected'],r)
+        ids={i for t in source for i in t['ids']}
+        require({i for t in r['rendered'] for i in t['ids']}==ids,r)
+        require(set(r['gloss'])<=ids,r)
+        for item in source:
+            if item['ids'][0] in r['gloss']:
+                item['gloss']=r['gloss'][item['ids'][0]]
+        if slug=='revelation' and r['chapter']==16 and r['verse']==18:
+            require(source[0]['text']=='ἄνθρωποι' and source[0]['ids']==['w18']
+                    and [source[0].get(k) for k in ('strongs','morph')]==['G0444','N-NSM'],r)
+            source[0]['morph']='N-NPM'
+        alignment['literal'][start:end]=deepcopy(r['rendered'])
+    if spans:
+        require(v['alignment']['dgt']==before['dgt'],(slug,v['v'],'reviewed literal span altered direct links'))
     for k in ('literal','dgt'):
         v[k]=''.join(t['text']+t['after'] for t in v['alignment'][k])
-        if slug in ('1corinthians','hebrews') and not prepared:
+        if slug in ('1corinthians','hebrews') and not prepared and not spans:
             matches=[t for t in v['alignment'][k] if source in t['ids']]
             require(len(matches)==1 and matches[0]['text']==g['gloss'],(slug,k,source))
     for k in ('greek','translit'):
@@ -343,8 +363,11 @@ def apply(base,out,pins):
     for r in read(Path(__file__).with_name('nt-reviewed-fallbacks.json')):
         prepared[r['book'],r['chapter'],r['verse']].append(
             (r['position'],r['source'],r['literal'],r['strongs'],r['morph']))
+    spans=defaultdict(list)
+    for r in read(Path(__file__).with_name('nt-reviewed-literal-spans.json')):
+        spans[r['book'],r['chapter'],r['verse']].append(r)
     nt_chapters=defaultdict(list)
-    for slug,ch,vn in (*NT_CHAPTERS,*prepared.keys()):
+    for slug,ch,vn in dict.fromkeys((*NT_CHAPTERS,*prepared,*spans)):
         nt_chapters[slug,ch].append(vn)
     for (slug,ch),numbers in nt_chapters.items():
         key=f'nt/data/{slug}/{ch:02}.json'
@@ -355,7 +378,7 @@ def apply(base,out,pins):
         for vn in numbers:
             v=next(x for x in d['verses'] if x['v']==vn)
             old=deepcopy(v)
-            nt_verse(v,slug,prepared.get((slug,ch,vn)))
+            nt_verse(v,slug,prepared.get((slug,ch,vn)),spans.get((slug,ch,vn),()))
             require(v['greek']==old['greek'] and v['v']==old['v'],key)
         files[key]=dump(d);manifest['nt'][key]={'input':sha(raw),'output':sha(files[key]),'verses':numbers}
     key='nt/data/hebrews/editorial-notes.json'
@@ -558,6 +581,31 @@ def apply(base,out,pins):
             entry=con['morphology'][str(i)][str(pos)]
             require(entry==expected,(slug,ch,vn,entry))
             entry[2]=gloss
+        for slug,ch,vn,pos,old,new in [
+            ('matthew',15,6,0,['G3756','PRT-N',''],['G3756','PRT-N','certainly not']),
+            ('matthew',15,6,1,['G3361','PRT-N',''],['G3361','PRT-N','certainly not']),
+            ('matthew',15,6,2,['G5091','V-FAI-3S',''],['G5091','V-FAI-3S','he will honor']),
+            ('matthew',15,6,6,['G2532','CONJ','{6} And'],['G2532','CONJ','And']),
+            ('mark',6,22,4,['G0846','P-GSF',''],['G0846','P-GSF','herself']),
+            ('mark',15,20,13,['G3588','T-APN',''],['G3588','T-APN','the']),
+            ('mark',15,20,14,['G2398','A-APN',''],['G2398','A-APN','his own']),
+            ('revelation',16,18,16,['G0444','N-NSM','man'],['G0444','N-NPM','humans']),
+            ('revelation',16,18,17,['G1096','V-2ADI-3P',''],['G1096','V-2ADI-3P','came to be']),
+            ('luke', 5, 36, 17, ['G1487G', 'COND', 'lest'], ['G1487G', 'COND', 'if']),
+            ('luke', 5, 36, 18, ['G1161', 'CONJ', 'then'], ['G1161', 'CONJ', 'but']),
+            ('luke', 5, 37, 8, ['G1487G', 'COND', 'lest'], ['G1487G', 'COND', 'if']),
+            ('luke', 5, 37, 9, ['G1161', 'CONJ', 'then'], ['G1161', 'CONJ', 'but']),
+            ('luke', 10, 6, 12, ['G1487G', 'COND', 'lest'], ['G1487G', 'COND', 'if']),
+            ('luke', 10, 6, 13, ['G1161', 'CONJ', 'however'], ['G1161', 'CONJ', 'but']),
+            ('luke', 13, 9, 7, ['G1487H', 'COND', 'lest'], ['G1487H', 'COND', 'if']),
+            ('luke', 13, 9, 8, ['G1161', 'CONJ', 'however'], ['G1161', 'CONJ', 'but']),
+            ('luke', 14, 32, 0, ['G1487G', 'COND', 'lest'], ['G1487G', 'COND', 'if']),
+            ('luke', 14, 32, 1, ['G1161', 'CONJ', 'then'], ['G1161', 'CONJ', 'but']),
+        ]:
+            i=next(i for i,ref in enumerate(con['refs']) if ref[:3]==[slug,ch,vn])
+            forms=con['morphology'][str(i)]
+            require(forms[str(pos)]==old,(slug,ch,vn,forms.get(str(pos))))
+            forms[str(pos)]=new
         tmp.write_bytes(dump(con))
         tmp.replace(root/'concordance-index.json')
         stats=root/'gui-lab/statistics-index.json'

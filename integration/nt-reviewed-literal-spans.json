@@ -1,0 +1,758 @@
+[
+  {
+    "book": "matthew",
+    "chapter": 15,
+    "verse": 6,
+    "start": 0,
+    "source": [
+      "οὐ",
+      "μὴ",
+      "τιμήσει",
+      "τὸν",
+      "πατέρα",
+      "αὐτοῦ·",
+      "καὶ"
+    ],
+    "expected": [
+      {
+        "text": "οὐ",
+        "after": " ",
+        "ids": [
+          "s1"
+        ]
+      },
+      {
+        "text": "μὴ",
+        "after": " ",
+        "ids": [
+          "s2"
+        ]
+      },
+      {
+        "text": "τιμήσει",
+        "after": " ",
+        "ids": [
+          "s3"
+        ]
+      },
+      {
+        "text": "τὸν",
+        "after": " ",
+        "ids": [
+          "s4"
+        ]
+      },
+      {
+        "text": "πατέρα",
+        "after": " ",
+        "ids": [
+          "s5"
+        ]
+      },
+      {
+        "text": "αὐτοῦ·",
+        "after": " ",
+        "ids": [
+          "s6"
+        ]
+      },
+      {
+        "text": "{6} And",
+        "after": " ",
+        "ids": [
+          "w12"
+        ]
+      }
+    ],
+    "rendered": [
+      {
+        "text": "he will",
+        "ids": [
+          "s3"
+        ],
+        "after": " "
+      },
+      {
+        "text": "certainly not",
+        "ids": [
+          "s1",
+          "s2"
+        ],
+        "after": " "
+      },
+      {
+        "text": "honor",
+        "ids": [
+          "s3"
+        ],
+        "after": " "
+      },
+      {
+        "text": "his",
+        "ids": [
+          "s6"
+        ],
+        "after": " "
+      },
+      {
+        "text": "father.",
+        "ids": [
+          "s4",
+          "s5"
+        ],
+        "after": " "
+      },
+      {
+        "text": "And",
+        "ids": [
+          "w12"
+        ],
+        "after": " "
+      }
+    ],
+    "gloss": {
+      "s1": "certainly not",
+      "s2": "certainly not",
+      "s3": "he will honor",
+      "s4": "the",
+      "s5": "father",
+      "s6": "his",
+      "w12": "And"
+    },
+    "review": "Greek emphatic οὐ μή has a shared English target. The definite article travels with the possessed noun. Retain the direct layer and remove its number artifact only from literal English."
+  },
+  {
+    "book": "mark",
+    "chapter": 6,
+    "verse": 22,
+    "start": 4,
+    "source": [
+      "αὐτῆς",
+      "τῆς",
+      "Ἡρῳδιάδος"
+    ],
+    "expected": [
+      {
+        "text": "αὐτῆς",
+        "after": " ",
+        "ids": [
+          "s5"
+        ]
+      },
+      {
+        "text": "the",
+        "after": " ",
+        "ids": [
+          "w6"
+        ]
+      },
+      {
+        "text": "Herodias",
+        "after": " ",
+        "ids": [
+          "w7"
+        ]
+      }
+    ],
+    "rendered": [
+      {
+        "text": "of Herodias",
+        "ids": [
+          "w6",
+          "w7"
+        ],
+        "after": " "
+      },
+      {
+        "text": "herself",
+        "ids": [
+          "s5"
+        ],
+        "after": " "
+      }
+    ],
+    "gloss": {
+      "s5": "herself",
+      "w6": "the",
+      "w7": "of Herodias"
+    },
+    "review": "Feminine genitive αὐτῆς intensifies Herodias; the article and name together carry the English genitive."
+  },
+  {
+    "book": "mark",
+    "chapter": 15,
+    "verse": 20,
+    "start": 11,
+    "source": [
+      "τὰ",
+      "ἱμάτια",
+      "τὰ",
+      "ἴδια."
+    ],
+    "expected": [
+      {
+        "text": "the",
+        "after": " ",
+        "ids": [
+          "w12"
+        ]
+      },
+      {
+        "text": "garments",
+        "after": " ",
+        "ids": [
+          "w13"
+        ]
+      },
+      {
+        "text": "τὰ",
+        "after": " ",
+        "ids": [
+          "s14"
+        ]
+      },
+      {
+        "text": "ἴδια.",
+        "after": " ",
+        "ids": [
+          "s15"
+        ]
+      }
+    ],
+    "rendered": [
+      {
+        "text": "his own",
+        "ids": [
+          "s15"
+        ],
+        "after": " "
+      },
+      {
+        "text": "garments.",
+        "ids": [
+          "w12",
+          "w13",
+          "s14"
+        ],
+        "after": " "
+      }
+    ],
+    "gloss": {
+      "s14": "the",
+      "s15": "his own"
+    },
+    "review": "Both articles mark the same garments in the Greek second attributive position; neither by itself means “his.”"
+  },
+  {
+    "book": "luke",
+    "chapter": 5,
+    "verse": 36,
+    "start": 17,
+    "source": [
+      "εἰ",
+      "δὲ",
+      "μήγε,"
+    ],
+    "expected": [
+      {
+        "text": "lest",
+        "after": " ",
+        "ids": [
+          "w18"
+        ]
+      },
+      {
+        "text": "then",
+        "after": " ",
+        "ids": [
+          "w19"
+        ]
+      },
+      {
+        "text": "μήγε,",
+        "after": " ",
+        "ids": [
+          "s20"
+        ]
+      }
+    ],
+    "rendered": [
+      {
+        "text": "otherwise,",
+        "ids": [
+          "w18",
+          "w19",
+          "s20"
+        ],
+        "after": " "
+      }
+    ],
+    "gloss": {
+      "w18": "if",
+      "w19": "but",
+      "s20": "not"
+    },
+    "review": "The latter part of a conditional construction: link the exact combined phrase, or distinguish “but if not” where naturally rendered in literal English."
+  },
+  {
+    "book": "luke",
+    "chapter": 5,
+    "verse": 37,
+    "start": 8,
+    "source": [
+      "εἰ",
+      "δὲ",
+      "μήγε,"
+    ],
+    "expected": [
+      {
+        "text": "lest",
+        "after": " ",
+        "ids": [
+          "w9"
+        ]
+      },
+      {
+        "text": "then",
+        "after": " ",
+        "ids": [
+          "w10"
+        ]
+      },
+      {
+        "text": "μήγε,",
+        "after": " ",
+        "ids": [
+          "s11"
+        ]
+      }
+    ],
+    "rendered": [
+      {
+        "text": "otherwise,",
+        "ids": [
+          "w9",
+          "w10",
+          "s11"
+        ],
+        "after": " "
+      }
+    ],
+    "gloss": {
+      "w9": "if",
+      "w10": "but",
+      "s11": "not"
+    },
+    "review": "The latter part of a conditional construction: link the exact combined phrase, or distinguish “but if not” where naturally rendered in literal English."
+  },
+  {
+    "book": "luke",
+    "chapter": 10,
+    "verse": 6,
+    "start": 12,
+    "source": [
+      "εἰ",
+      "δὲ",
+      "μήγε,"
+    ],
+    "expected": [
+      {
+        "text": "lest",
+        "after": " ",
+        "ids": [
+          "w14"
+        ]
+      },
+      {
+        "text": "however",
+        "after": " ",
+        "ids": [
+          "w15"
+        ]
+      },
+      {
+        "text": "μήγε,",
+        "after": " ",
+        "ids": [
+          "s15"
+        ]
+      }
+    ],
+    "rendered": [
+      {
+        "text": "otherwise,",
+        "ids": [
+          "w14",
+          "w15",
+          "s15"
+        ],
+        "after": " "
+      }
+    ],
+    "gloss": {
+      "w14": "if",
+      "w15": "but",
+      "s15": "not"
+    },
+    "review": "The latter part of a conditional construction: link the exact combined phrase, or distinguish “but if not” where naturally rendered in literal English."
+  },
+  {
+    "book": "luke",
+    "chapter": 13,
+    "verse": 9,
+    "start": 7,
+    "source": [
+      "εἰ",
+      "δὲ",
+      "μήγε,"
+    ],
+    "expected": [
+      {
+        "text": "lest",
+        "after": " ",
+        "ids": [
+          "w8"
+        ]
+      },
+      {
+        "text": "however",
+        "after": " ",
+        "ids": [
+          "w9"
+        ]
+      },
+      {
+        "text": "μήγε,",
+        "after": " ",
+        "ids": [
+          "s10"
+        ]
+      }
+    ],
+    "rendered": [
+      {
+        "text": "but",
+        "ids": [
+          "w9"
+        ],
+        "after": " "
+      },
+      {
+        "text": "if",
+        "ids": [
+          "w8"
+        ],
+        "after": " "
+      },
+      {
+        "text": "not,",
+        "ids": [
+          "s10"
+        ],
+        "after": " "
+      }
+    ],
+    "gloss": {
+      "w8": "if",
+      "w9": "but",
+      "s10": "not"
+    },
+    "review": "The latter part of a conditional construction: link the exact combined phrase, or distinguish “but if not” where naturally rendered in literal English."
+  },
+  {
+    "book": "luke",
+    "chapter": 14,
+    "verse": 32,
+    "start": 0,
+    "source": [
+      "εἰ",
+      "δὲ",
+      "μήγε,"
+    ],
+    "expected": [
+      {
+        "text": "lest",
+        "after": " ",
+        "ids": [
+          "w1"
+        ]
+      },
+      {
+        "text": "then",
+        "after": " ",
+        "ids": [
+          "w2"
+        ]
+      },
+      {
+        "text": "μήγε,",
+        "after": " ",
+        "ids": [
+          "s3"
+        ]
+      }
+    ],
+    "rendered": [
+      {
+        "text": "but",
+        "ids": [
+          "w2"
+        ],
+        "after": " "
+      },
+      {
+        "text": "if",
+        "ids": [
+          "w1"
+        ],
+        "after": " "
+      },
+      {
+        "text": "not,",
+        "ids": [
+          "s3"
+        ],
+        "after": " "
+      }
+    ],
+    "gloss": {
+      "w1": "if",
+      "w2": "but",
+      "s3": "not"
+    },
+    "review": "The latter part of a conditional construction: link the exact combined phrase, or distinguish “but if not” where naturally rendered in literal English."
+  },
+  {
+    "book": "luke",
+    "chapter": 6,
+    "verse": 3,
+    "start": 13,
+    "source": [
+      "ὁπότε"
+    ],
+    "expected": [
+      {
+        "text": "ὁπότε",
+        "after": " ",
+        "ids": [
+          "s14"
+        ]
+      }
+    ],
+    "rendered": [
+      {
+        "text": "when",
+        "ids": [
+          "s14"
+        ],
+        "after": " "
+      }
+    ],
+    "gloss": {
+      "s14": "when"
+    },
+    "review": "Temporal conjunction introducing David’s hunger."
+  },
+  {
+    "book": "luke",
+    "chapter": 10,
+    "verse": 15,
+    "start": 10,
+    "source": [
+      "καταβιβασθήσῃ."
+    ],
+    "expected": [
+      {
+        "text": "καταβιβασθήσῃ.",
+        "after": "",
+        "ids": [
+          "s11"
+        ]
+      }
+    ],
+    "rendered": [
+      {
+        "text": "you will be brought down.",
+        "ids": [
+          "s11"
+        ],
+        "after": ""
+      }
+    ],
+    "gloss": {
+      "s11": "you will be brought down"
+    },
+    "review": "Future passive second person singular, applied to Capernaum."
+  },
+  {
+    "book": "1corinthians",
+    "chapter": 6,
+    "verse": 3,
+    "start": 5,
+    "source": [
+      "μήτιγε"
+    ],
+    "expected": [
+      {
+        "text": "μήτιγε",
+        "after": " ",
+        "ids": [
+          "s6"
+        ]
+      }
+    ],
+    "rendered": [
+      {
+        "text": "how much more",
+        "ids": [
+          "s6"
+        ],
+        "after": " "
+      }
+    ],
+    "gloss": {
+      "s6": "how much more"
+    },
+    "review": "One conventional expression after a rhetorical question."
+  },
+  {
+    "book": "colossians",
+    "chapter": 2,
+    "verse": 16,
+    "start": 15,
+    "source": [
+      "νουμηνίας"
+    ],
+    "expected": [
+      {
+        "text": "νουμηνίας",
+        "after": " ",
+        "ids": [
+          "s16"
+        ]
+      }
+    ],
+    "rendered": [
+      {
+        "text": "new moon",
+        "ids": [
+          "s16"
+        ],
+        "after": " "
+      }
+    ],
+    "gloss": {
+      "s16": "new moon"
+    },
+    "review": "Genitive singular; retain the pinned spelling."
+  },
+  {
+    "book": "james",
+    "chapter": 5,
+    "verse": 4,
+    "start": 11,
+    "source": [
+      "ἀφυστερημένος"
+    ],
+    "expected": [
+      {
+        "text": "ἀφυστερημένος",
+        "after": " ",
+        "ids": [
+          "s12"
+        ]
+      }
+    ],
+    "rendered": [
+      {
+        "text": "withheld",
+        "ids": [
+          "s12"
+        ],
+        "after": " "
+      }
+    ],
+    "gloss": {
+      "s12": "withheld"
+    },
+    "review": "Exact pinned participle describes the wages; do not borrow a dictionary ID from a different lemma."
+  },
+  {
+    "book": "revelation",
+    "chapter": 22,
+    "verse": 11,
+    "start": 7,
+    "source": [
+      "ῥυπαρευθήτω"
+    ],
+    "expected": [
+      {
+        "text": "ῥυπαρευθήτω",
+        "after": " ",
+        "ids": [
+          "s8"
+        ]
+      }
+    ],
+    "rendered": [
+      {
+        "text": "let him be filthy",
+        "ids": [
+          "s8"
+        ],
+        "after": " "
+      }
+    ],
+    "gloss": {
+      "s8": "let him be filthy"
+    },
+    "review": "Third-person passive imperative, in parallel with the adjacent imperatives."
+  },
+  {
+    "book": "revelation",
+    "chapter": 16,
+    "verse": 18,
+    "start": 16,
+    "source": [
+      "ἄνθρωποι",
+      "ἐγένοντο"
+    ],
+    "expected": [
+      {
+        "text": "man",
+        "after": " ",
+        "ids": [
+          "w18"
+        ]
+      },
+      {
+        "text": "ἐγένοντο",
+        "after": " ",
+        "ids": [
+          "s18"
+        ]
+      }
+    ],
+    "rendered": [
+      {
+        "text": "humans",
+        "ids": [
+          "w18"
+        ],
+        "after": " "
+      },
+      {
+        "text": "came to be",
+        "ids": [
+          "s18"
+        ],
+        "after": " "
+      }
+    ],
+    "gloss": {
+      "w18": "humans",
+      "s18": "came to be"
+    },
+    "review": "Pinned ἄνθρωποι is nominative plural, and ἐγένοντο is a third plural form; the earlier occurrence of ἐγένοντο is independently linked."
+  }
+]
