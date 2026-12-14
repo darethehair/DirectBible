@@ -116,7 +116,7 @@ PARTIAL_FINITE_VERB_CASES={'mt/wlc/Job/2/13': ('Job 2:13',
                      {27: 'no', 28: 'one', 29: 'of', 30: 'his', 31: 'survived'},
                      {'05NH6/1': [27], '05sgH/1': [29], '05sgH/2': [30], '057YZ/1': [28, 31], '05PP2/1': [31]},
                      {'05NH6/1': [24],
-                      '05PP2/1': [25, 26],
+                      '05PP2/1': [26],
                       '05sgH/1': [27],
                       '05sgH/2': [28],
                       '057YZ/1': [29, 30]}),
@@ -279,11 +279,100 @@ COMPOUND_NUMBER_LINK_CASES={'mt/wlc/Gen/5/5': ('Genesis 5:5',
                      {48: 'three', 49: 'hundred', 50: 'ninety'},
                      {'26oYa/1': [48], '26L3V/1': [49], '26Nkc/1': [], '26Nkc/2': [50]},
                      {'26oYa/1': [53], '26L3V/1': [54], '26Nkc/1': [55], '26Nkc/2': [56]})}
+RECIPROCAL_LINK_CASES={'mt/wlc/Gen/37/19': ('Genesis 37:19',
+                      {4: 'to', 5: 'one', 6: 'another'},
+                      {'01Poq/1': [5], '01ps4/1': [4], '01s1Y/1': [6], '01s1Y/2': [6]},
+                      {'01Poq/1': [4], '01ps4/1': [5], '01s1Y/1': [6], '01s1Y/2': [7]}),
+ 'lxx/swete/Gen/37/19': ('Genesis 37:19',
+                         {4: 'to', 5: 'one', 6: 'another'},
+                         {'3/1': [5], '4/1': [4], '6/1': [6], '7/1': [6]},
+                         {'3/1': [3], '4/1': [4], '6/1': [6], '7/1': [7]}),
+ 'mt/wlc/Gen/42/21': ('Genesis 42:21',
+                      {4: 'to', 5: 'one', 6: 'another'},
+                      {'01EX5/1': [5], '01zXL/1': [4], '01kUh/1': [6], '01kUh/2': [6]},
+                      {'01EX5/1': [4], '01zXL/1': [5], '01kUh/1': [6], '01kUh/2': [7]}),
+ 'lxx/swete/Gen/42/21': ('Genesis 42:21',
+                         {4: 'to', 5: 'one', 6: 'another'},
+                         {'3/1': [5], '4/1': [4], '6/1': [6], '7/1': [6]},
+                         {'3/1': [3], '4/1': [4], '6/1': [6], '7/1': [7]}),
+ 'mt/wlc/Exod/25/20': ('Exodus 25:20',
+                       {23: 'toward', 24: 'one', 25: 'another'},
+                       {'02ngQ/1': [24], '026FS/1': [23], '026U7/1': [25], '026U7/2': [25]},
+                       {'02ngQ/1': [21], '026FS/1': [22], '026U7/1': [23], '026U7/2': [24]}),
+ 'mt/wlc/Exod/26/3': ('Exodus 26:3',
+                      {7: 'to', 8: 'one', 9: 'another', 17: 'to', 18: 'one', 19: 'another'},
+                      {'02v2Y/1': [8],
+                       '02w1p/1': [7],
+                       '02MPM/1': [9],
+                       '02MPM/2': [9],
+                       '02ttx/1': [18],
+                       '02izd/1': [17],
+                       '02GNT/1': [19],
+                       '02GNT/2': [19]},
+                      {'02v2Y/1': [7],
+                       '02w1p/1': [8],
+                       '02MPM/1': [9],
+                       '02MPM/2': [10],
+                       '02ttx/1': [15],
+                       '02izd/1': [16],
+                       '02GNT/1': [17],
+                       '02GNT/2': [18]})}
 with sync_playwright() as w:
  b=w.chromium.launch(executable_path=os.getenv('CHROMIUM'))
  for width in (1280,390):
   p=b.new_page(viewport={'width':width,'height':850},has_touch=width<500,service_workers='block')
   p.set_default_timeout(30000)
+  for r,(label,words,direct,literal) in RECIPROCAL_LINK_CASES.items():
+   is_lxx=r.startswith('lxx/')
+   params=urlencode({'ref':label,'view':'range' if is_lxx else 'study','reading':'lxx' if is_lxx else 'mt', **({'rangeTradition':'lxx'} if is_lxx else {})})
+   p.goto(f'{BASE}/ot/?sample={quote(r)}#{params}',wait_until='domcontentloaded')
+   card=p.locator(f'[data-verse-id="{r}"]:visible').first
+   def interact(button):
+    p.locator('header').first.dispatch_event('click')
+    if width==390: button.tap()
+    else: button.dispatch_event('pointerenter',{'pointerType':'mouse'})
+   def highlights(layer):
+    return set(card.locator(f'.layer-{layer} button.active').evaluate_all("(ts) => ts.map(t => t.dataset.token)"))
+   for sid in direct:
+    orig=card.locator(f'.layer-original button[data-token="{r}/src/{sid}"]')
+    expect(orig).to_be_visible(timeout=25000)
+    interact(orig)
+    for layer,mapping in [('direct',direct),('literal',literal)]:
+     expected={f'{r}/{layer}/{n}' for n in mapping[sid]}
+     assert highlights(layer)==expected,(width,r,layer,sid,highlights(layer),expected)
+   for layer,mapping in [('direct',direct),('literal',literal)]:
+    for slot in {n for targets in mapping.values() for n in targets}:
+     button=card.locator(f'.layer-{layer} button[data-token="{r}/{layer}/{slot}"]')
+     if layer=='direct': expect(button).to_have_text(words[slot])
+     interact(button)
+     expected={f'{r}/src/{sid}' for sid,tt in mapping.items() if slot in tt}
+     actual=highlights('original')
+     assert (actual==expected if layer=='direct' else expected<=actual),(width,r,layer,slot,actual,expected)
+   print(width,r,'reciprocal alignment',flush=True)
+  for label,r,links in [
+   ('Deuteronomy 3:3','mt/wlc/Deut/3/3',{'05NH6/1':[(24,'without')],'05PP2/1':[(26,'leaving')],'05sgH/1':[(27,'to')],'05sgH/2':[(28,'him')],'057YZ/1':[(29,'a'),(30,'survivor')]}),
+   ('Numbers 21:35','mt/wlc/Num/21/35',{'04b3m/1':[(13,'without')],'04t8x/1':[(14,'leaving')],'04nzh/1':[(15,'to')],'04nzh/2':[(16,'him')],'041Tt/1':[(17,'a'),(18,'survivor')]})
+  ]:
+   params=urlencode({'ref':label,'view':'study','reading':'mt'})
+   p.goto(f'{BASE}/ot/?sample={quote(r)}#{params}',wait_until='domcontentloaded')
+   card=p.locator(f'[data-verse-id="{r}"]:visible').first
+   expect(card.locator('.layer-literal')).to_contain_text('until without leaving to him a survivor',timeout=25000)
+   def trigger(button):
+    p.locator('header').first.dispatch_event('click')
+    if width==390: button.tap()
+    else: button.dispatch_event('pointerenter',{'pointerType':'mouse'})
+   def active(layer):
+    return set(card.locator(f'.layer-{layer} button.active').evaluate_all("(ts) => ts.map(t => t.dataset.token)"))
+   for sid,words in links.items():
+    src=card.locator(f'.layer-original button[data-token="{r}/src/{sid}"]')
+    trigger(src)
+    assert active('literal')=={f'{r}/literal/{slot}' for slot,_ in words},(r,sid,active('literal'))
+    for slot,word in words:
+     dst=card.locator(f'.layer-literal button[data-token="{r}/literal/{slot}"]')
+     expect(dst).to_have_text(word)
+     trigger(dst)
+     assert active('original')=={f'{r}/src/{sid}'},(r,sid,slot,active('original'))
+   print(width,r,'literal survivor wording',flush=True)
   for r,(label,words,direct,literal) in COMPOUND_NUMBER_LINK_CASES.items():
    is_lxx=r.startswith('lxx/')
    params=urlencode({'ref':label,'view':'range' if is_lxx else 'study','reading':'lxx' if is_lxx else 'mt', **({'rangeTradition':'lxx'} if is_lxx else {})})

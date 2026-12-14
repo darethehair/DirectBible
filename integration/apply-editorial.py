@@ -741,7 +741,15 @@ OT_COMPOUND_NUMBER_LINKS={'lxx/swete/Num/31/32': (['19/1', '20/1', '21/1', '22/1
                      'lexical',
                      [[['26oYa/1'], [48]], [['26L3V/1'], [49]], [['26Nkc/2'], [50]]],
                      ['26Nkc/1'])}
+OT_RECIPROCAL_EDGES={'mt/wlc/Gen/37/19': [(4, 'to', '01Poq/1', '01ps4/1', '01s1Y/1', '01s1Y/2')],
+ 'mt/wlc/Gen/42/21': [(4, 'to', '01EX5/1', '01zXL/1', '01kUh/1', '01kUh/2')],
+ 'lxx/swete/Gen/37/19': [(4, 'to', '3/1', '4/1', '6/1', '7/1')],
+ 'lxx/swete/Gen/42/21': [(4, 'to', '3/1', '4/1', '6/1', '7/1')],
+ 'mt/wlc/Exod/25/20': [(23, 'toward', '02ngQ/1', '026FS/1', '026U7/1', '026U7/2')],
+ 'mt/wlc/Exod/26/3': [(7, 'to', '02v2Y/1', '02w1p/1', '02MPM/1', '02MPM/2'),
+                      (17, 'to', '02ttx/1', '02izd/1', '02GNT/1', '02GNT/2')]}
 CASES={
+ *OT_RECIPROCAL_EDGES,
  *OT_COMPOUND_NUMBER_LINKS,
  *OT_PARTIAL_FINITE_VERBS,
  'lxx/swete/Job/31/18',
@@ -794,6 +802,16 @@ def confirmed(v):
             a,=[a for a in v['accounting'] if a['id']==ref+'/src/'+sid and a['layer']=='direct']
             require(a['status']=='linked',a)
             a.update(status='omitted',reason='Additive coordination is implicit in this English number; no separate conjunction is rendered.')
+    elif ref in OT_RECIPROCAL_EDGES:
+        tokens={t['id']:t['surface'] for t in v['layers']['direct']['tokens']}
+        for n,prep,one,direction,noun,poss in OT_RECIPROCAL_EDGES[ref]:
+            require([tokens[tid(v,'direct',q)] for q in range(n,n+3)]==[prep,'one','another'],ref)
+            v['edges'].remove(exact_edge(v,'direct',[one,direction,noun,poss],list(range(n,n+3))))
+            v['edges'].extend((
+                edge(v,'direct',[direction],[n],'grammatical'),
+                edge(v,'direct',[one],[n+1]),
+                edge(v,'direct',[noun,poss],[n+2]),
+            ))
     elif ref in OT_PARTIAL_FINITE_VERBS:
         words,old,new,omitted=OT_PARTIAL_FINITE_VERBS[ref]
         tokens={t['id']:t['surface'] for t in v['layers']['direct']['tokens']}
@@ -803,6 +821,16 @@ def confirmed(v):
         for ss,tt,kind in old:
             v['edges'].remove(exact_edge(v,'direct',ss,tt,kind))
         v['edges'].extend(edge(v,'direct',ss,tt,kind) for ss,tt,kind in new)
+        if ref=='mt/wlc/Deut/3/3':
+            exact_edge(v,'literal',['05NH6/1'],[24])
+            exact_edge(v,'literal',['05PP2/1'],[25,26])['target_ids']=[tid(v,'literal',26)]
+            exact_edge(v,'literal',['05sgH/1'],[27])
+            exact_edge(v,'literal',['05sgH/2'],[28])
+            exact_edge(v,'literal',['057YZ/1'],[29,30])
+            change(v,'literal',{24:('not','without'),25:('one',None),26:('remained','leaving')})
+            note='The Hebrew uses “leaving,” as in the identical expression in Numbers 21:35. The direct wording conveys the same result: no one survived.'
+            require(note not in v['notes'],ref)
+            v['notes'].append(note)
         if omitted:
             a,=[a for a in v['accounting'] if a['id']==ref+'/src/'+omitted and a['layer']=='direct']
             require(a['status']=='linked',a)

@@ -158,7 +158,7 @@
   ],
   "potential_editorial_notes": "08-translation-notes.md",
   "unresolved_correspondence_review": "correspondence-review-queue.json",
-  "private_main_verified": "e74f439ff876957ae8f74f86e16bf8697f55688a",
+  "private_main_verified": "c965c55c589194511b2425a0ccc8461a71a0d9e6",
   "open_queue_notes": {
     "shared_content": "Wider OT shared or partial-link candidates require context. A screen signal is not a defect. The repeated-target follow-up and book-specific review records enumerate exact adjudications.",
     "native_nt": "The original carry-through shortlist was adjudicated. Two Aramaic components intentionally retain their pinned surfaces; unresolved metadata identifiers are not inferred from a different witness. This does not imply every conceivable NT issue has been sampled.",
@@ -637,7 +637,7 @@
       "lxx/swete/2Kgs/1/13"
     ],
     "evidence": "39-partial-finite-verb-links.md",
-    "scope": "Four occurrence-specific direct alignment repairs, with the control retained; English and original wording unchanged. Literal MT Deuteronomy 3:3 is flagged separately for contextual wording review."
+    "scope": "Four occurrence-specific direct alignment repairs, with the control retained; English and original wording unchanged in that batch. The next batch resolves the flagged MT Deuteronomy 3:3 literal wording."
   },
   "ot_spelled_quantities": {
     "exact": [
@@ -678,5 +678,19 @@
     ],
     "evidence": "40-compound-number-link-review.md",
     "scope": "All 73 screened expressions preserve the numeric value and wording. Twenty-eight direct associations were refined; the literal edges are unchanged."
+  },
+  "ot_reciprocal_first_sample_and_survivor": {
+    "exact": [
+      "mt/wlc/Gen/37/19",
+      "mt/wlc/Gen/42/21",
+      "lxx/swete/Gen/37/19",
+      "lxx/swete/Gen/42/21",
+      "mt/wlc/Exod/25/20",
+      "mt/wlc/Exod/26/3"
+    ],
+    "exact_literal": "mt/wlc/Deut/3/3",
+    "literal_control": "mt/wlc/Num/21/35",
+    "evidence": "41-directional-reciprocals-and-survivor.md",
+    "scope": "Seven reciprocal groups in six verses and one literal wording correction; wider review remains open."
   }
 }
