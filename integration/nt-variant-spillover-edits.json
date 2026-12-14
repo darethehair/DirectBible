@@ -1,0 +1,732 @@
+[
+  {
+    "book": "acts",
+    "chapter": 13,
+    "verse": 33,
+    "position": 7,
+    "source": {
+      "text": "ἡμῶν",
+      "after": " ",
+      "ids": [
+        "w9"
+      ],
+      "gloss": "to us",
+      "strongs": "G3165",
+      "morph": "P-1DP"
+    },
+    "correctedMetadata": {
+      "strongs": "G3165",
+      "morph": "P-1GP",
+      "gloss": "of us"
+    },
+    "literal": {
+      "at": 7,
+      "old": [
+        {
+          "text": "to us",
+          "after": " ",
+          "ids": [
+            "w9"
+          ]
+        }
+      ],
+      "new": [
+        {
+          "text": "of us",
+          "after": " ",
+          "ids": [
+            "w9"
+          ]
+        }
+      ]
+    },
+    "aux": {
+      "name": "step-acts-13.json",
+      "sha256": "6679327ef5fe12fe27369e5cca8c4fc5f3442fc933558fd1890a9cd14a530808",
+      "entry": {
+        "original": "ἡμῶν",
+        "translit": "hēmin",
+        "strongs": "G3165",
+        "morph": "P-1DP",
+        "gloss": "to us",
+        "synthetic": false
+      }
+    },
+    "direct": {
+      "at": 6,
+      "old": [
+        {
+          "text": "us,",
+          "ids": [
+            "w9"
+          ],
+          "after": " ",
+          "confidence": "authored-auto-precise"
+        },
+        {
+          "text": "their",
+          "ids": [],
+          "after": " ",
+          "confidence": "reviewed-unaligned",
+          "reason": "English wording without a distinct Greek hover target",
+          "supplied": true
+        },
+        {
+          "text": "children,",
+          "ids": [
+            "w7"
+          ],
+          "after": " ",
+          "confidence": "authored-auto-precise"
+        }
+      ],
+      "new": [
+        {
+          "text": "our",
+          "ids": [
+            "w9"
+          ],
+          "after": " ",
+          "confidence": "authored-auto-precise"
+        },
+        {
+          "text": "children",
+          "ids": [
+            "w7"
+          ],
+          "after": " ",
+          "confidence": "authored-auto-precise"
+        }
+      ]
+    }
+  },
+  {
+    "book": "luke",
+    "chapter": 5,
+    "verse": 33,
+    "position": 5,
+    "source": {
+      "text": "Οἱ",
+      "after": " ",
+      "ids": [
+        "w7"
+      ],
+      "gloss": "why",
+      "strongs": "G5101",
+      "morph": "I-ASN"
+    },
+    "correctedMetadata": {
+      "strongs": "G3588",
+      "morph": "T-NPM",
+      "gloss": "the"
+    },
+    "literal": {
+      "at": 5,
+      "old": [
+        {
+          "text": "why",
+          "after": " ",
+          "ids": [
+            "w7"
+          ]
+        }
+      ],
+      "new": [
+        {
+          "text": "the",
+          "after": " ",
+          "ids": [
+            "w7"
+          ]
+        }
+      ]
+    },
+    "aux": {
+      "name": "step-luke-05.json",
+      "sha256": "5198c32b00a98e07a520b393633d81ce5b84e6811a7d97231a88f803086b430c",
+      "entry": {
+        "original": "Οἱ",
+        "translit": "ti",
+        "strongs": "G5101",
+        "morph": "I-ASN",
+        "gloss": "why",
+        "synthetic": false
+      }
+    }
+  },
+  {
+    "book": "luke",
+    "chapter": 19,
+    "verse": 5,
+    "position": 9,
+    "source": {
+      "text": "εἶπεν",
+      "after": " ",
+      "ids": [
+        "w10"
+      ],
+      "gloss": "he saw",
+      "strongs": "G1492H",
+      "morph": "V-2AAI-3S"
+    },
+    "correctedMetadata": {
+      "strongs": "G2036",
+      "morph": "V-2AAI-3S",
+      "gloss": "he said"
+    },
+    "literal": {
+      "at": 9,
+      "old": [
+        {
+          "text": "he saw",
+          "after": " ",
+          "ids": [
+            "w10"
+          ]
+        }
+      ],
+      "new": [
+        {
+          "text": "he said",
+          "after": " ",
+          "ids": [
+            "w10"
+          ]
+        }
+      ]
+    },
+    "aux": {
+      "name": "step-luke-19.json",
+      "sha256": "30fe28282e11aa61fc2dc0c7712a3f90b984af530c4b65da8251cbad6de31b9b",
+      "entry": {
+        "original": "εἶπεν",
+        "translit": "eiden",
+        "strongs": "G1492H",
+        "morph": "V-2AAI-3S",
+        "gloss": "he saw",
+        "synthetic": false
+      }
+    }
+  },
+  {
+    "book": "luke",
+    "chapter": 20,
+    "verse": 5,
+    "position": 14,
+    "source": {
+      "text": "οὐκ",
+      "after": " ",
+      "ids": [
+        "w15"
+      ],
+      "gloss": "therefore",
+      "strongs": "G3767",
+      "morph": "CONJ"
+    },
+    "correctedMetadata": {
+      "strongs": "G3756",
+      "morph": "PRT-N",
+      "gloss": "not"
+    },
+    "literal": {
+      "at": 14,
+      "old": [
+        {
+          "text": "therefore",
+          "after": " ",
+          "ids": [
+            "w15"
+          ]
+        },
+        {
+          "text": "did you believe",
+          "after": " ",
+          "ids": [
+            "w17"
+          ]
+        }
+      ],
+      "new": [
+        {
+          "text": "did you",
+          "after": " ",
+          "ids": [
+            "w17"
+          ]
+        },
+        {
+          "text": "not",
+          "after": " ",
+          "ids": [
+            "w15"
+          ]
+        },
+        {
+          "text": "believe",
+          "after": " ",
+          "ids": [
+            "w17"
+          ]
+        }
+      ]
+    },
+    "aux": {
+      "name": "step-luke-20.json",
+      "sha256": "7f8132c722b596ddb1f7a40c7d093ade8f8f146b4cda81275084e3b827141625",
+      "entry": {
+        "original": "οὐκ",
+        "translit": "oun",
+        "strongs": "G3767",
+        "morph": "CONJ",
+        "gloss": "therefore",
+        "synthetic": false
+      }
+    }
+  },
+  {
+    "book": "mark",
+    "chapter": 14,
+    "verse": 46,
+    "position": 5,
+    "source": {
+      "text": "αὐτῷ",
+      "after": " ",
+      "ids": [
+        "w6"
+      ],
+      "gloss": "of them",
+      "strongs": "G0846",
+      "morph": "P-GPM"
+    },
+    "correctedMetadata": {
+      "strongs": "G0846",
+      "morph": "P-DSM",
+      "gloss": "on him"
+    },
+    "literal": {
+      "at": 5,
+      "old": [
+        {
+          "text": "of them",
+          "after": " ",
+          "ids": [
+            "w6"
+          ]
+        }
+      ],
+      "new": [
+        {
+          "text": "on him",
+          "after": " ",
+          "ids": [
+            "w6"
+          ]
+        }
+      ]
+    },
+    "aux": {
+      "name": "step-mark-14.json",
+      "sha256": "eb2f9307896c3d147ee605c3cbdcf75a4d1140052afec2b1cd1eb232e960417d",
+      "entry": {
+        "original": "αὐτῷ",
+        "translit": "autōn",
+        "strongs": "G0846",
+        "morph": "P-GPM",
+        "gloss": "of them",
+        "synthetic": false
+      }
+    }
+  },
+  {
+    "book": "mark",
+    "chapter": 7,
+    "verse": 36,
+    "position": 8,
+    "source": {
+      "text": "αὐτοῖς",
+      "after": " ",
+      "ids": [
+        "w9"
+      ],
+      "gloss": "He himself",
+      "strongs": "G0846",
+      "morph": "P-NSM"
+    },
+    "correctedMetadata": {
+      "strongs": "G0846",
+      "morph": "P-DPM",
+      "gloss": "them"
+    },
+    "literal": {
+      "at": 8,
+      "old": [
+        {
+          "text": "He himself",
+          "after": " ",
+          "ids": [
+            "w9"
+          ]
+        },
+        {
+          "text": "was instructing",
+          "after": " ",
+          "ids": [
+            "w11"
+          ]
+        }
+      ],
+      "new": [
+        {
+          "text": "he was instructing",
+          "after": " ",
+          "ids": [
+            "w11"
+          ]
+        },
+        {
+          "text": "them",
+          "after": " ",
+          "ids": [
+            "w9"
+          ]
+        }
+      ]
+    },
+    "aux": {
+      "name": "step-mark-07.json",
+      "sha256": "dce8dbb2addd387bcbb33398cb69f53d92d351f60de7ac200ad08de6b7b4ffbf",
+      "entry": {
+        "original": "αὐτοῖς",
+        "translit": "autos",
+        "strongs": "G0846",
+        "morph": "P-NSM",
+        "gloss": "He himself",
+        "synthetic": false
+      }
+    }
+  },
+  {
+    "book": "1corinthians",
+    "chapter": 7,
+    "verse": 15,
+    "position": 20,
+    "source": {
+      "text": "ἡμᾶς",
+      "after": " ",
+      "ids": [
+        "w21"
+      ],
+      "gloss": "you",
+      "strongs": "G4771",
+      "morph": "P-2AP"
+    },
+    "correctedMetadata": {
+      "strongs": "G3165",
+      "morph": "P-1AP",
+      "gloss": "us"
+    },
+    "literal": {
+      "at": 20,
+      "old": [
+        {
+          "text": "you",
+          "after": " ",
+          "ids": [
+            "w21"
+          ]
+        }
+      ],
+      "new": [
+        {
+          "text": "us",
+          "after": " ",
+          "ids": [
+            "w21"
+          ]
+        }
+      ]
+    },
+    "aux": {
+      "name": "step-1corinthians-07.json",
+      "sha256": "cbb9b35008d7f618aa08edfebdd4082b9ab51f38f8c73b5b689810676b9f335e",
+      "entry": {
+        "original": "ἡμᾶς",
+        "translit": "humas",
+        "strongs": "G4771",
+        "morph": "P-2AP",
+        "gloss": "you",
+        "synthetic": false
+      }
+    }
+  },
+  {
+    "book": "colossians",
+    "chapter": 1,
+    "verse": 7,
+    "position": 12,
+    "source": {
+      "text": "ἡμῶν",
+      "after": " ",
+      "ids": [
+        "w14"
+      ],
+      "gloss": "of you",
+      "strongs": "G4771",
+      "morph": "P-2GP"
+    },
+    "correctedMetadata": {
+      "strongs": "G3165",
+      "morph": "P-1GP",
+      "gloss": "us"
+    },
+    "literal": {
+      "at": 12,
+      "old": [
+        {
+          "text": "of you",
+          "after": " ",
+          "ids": [
+            "w14"
+          ]
+        }
+      ],
+      "new": [
+        {
+          "text": "us",
+          "after": " ",
+          "ids": [
+            "w14"
+          ]
+        }
+      ]
+    },
+    "aux": {
+      "name": "step-colossians-01.json",
+      "sha256": "6a6d489ddafa54062b0d7fa2cc1e12c42d64216fe331b2b07654b9b6fce1c50e",
+      "entry": {
+        "original": "ἡμῶν",
+        "translit": "humōn",
+        "strongs": "G4771",
+        "morph": "P-2GP",
+        "gloss": "of you",
+        "synthetic": false
+      }
+    }
+  },
+  {
+    "book": "1john",
+    "chapter": 4,
+    "verse": 3,
+    "position": 8,
+    "source": {
+      "text": "ἐκ",
+      "after": " ",
+      "ids": [
+        "w10"
+      ],
+      "gloss": "in",
+      "strongs": "G1722",
+      "morph": "PREP"
+    },
+    "correctedMetadata": {
+      "strongs": "G1537",
+      "morph": "PREP",
+      "gloss": "from"
+    },
+    "literal": {
+      "at": 8,
+      "old": [
+        {
+          "text": "in",
+          "after": " ",
+          "ids": [
+            "w10"
+          ]
+        }
+      ],
+      "new": [
+        {
+          "text": "from",
+          "after": " ",
+          "ids": [
+            "w10"
+          ]
+        }
+      ]
+    },
+    "aux": {
+      "name": "step-1john-04.json",
+      "sha256": "9cc17a0b8170ed2674237c8de1668127b141c0449f14192d231a712e0535b84a",
+      "entry": {
+        "original": "ἐκ",
+        "translit": "en",
+        "strongs": "G1722",
+        "morph": "PREP",
+        "gloss": "in",
+        "synthetic": false
+      }
+    }
+  },
+  {
+    "book": "1john",
+    "chapter": 5,
+    "verse": 18,
+    "position": 17,
+    "source": {
+      "text": "αὐτόν,",
+      "after": " ",
+      "ids": [
+        "w18"
+      ],
+      "gloss": "himself",
+      "strongs": "G1438",
+      "morph": "F-3ASM"
+    },
+    "correctedMetadata": {
+      "strongs": "G0846",
+      "morph": "P-ASM",
+      "gloss": "him"
+    },
+    "literal": {
+      "at": 17,
+      "old": [
+        {
+          "text": "himself",
+          "after": " ",
+          "ids": [
+            "w18"
+          ]
+        }
+      ],
+      "new": [
+        {
+          "text": "him",
+          "after": " ",
+          "ids": [
+            "w18"
+          ]
+        }
+      ]
+    },
+    "aux": {
+      "name": "step-1john-05.json",
+      "sha256": "d568a6db7b12bd9bf0fa866d560873168de277c7fbc3538012df6dc50e7e16ba",
+      "entry": {
+        "original": "αὐτόν,",
+        "translit": "he'auton",
+        "strongs": "G1438",
+        "morph": "F-3ASM",
+        "gloss": "himself",
+        "synthetic": false
+      }
+    }
+  },
+  {
+    "book": "2john",
+    "chapter": 1,
+    "verse": 12,
+    "position": 23,
+    "source": {
+      "text": "ὑμῶν",
+      "after": " ",
+      "ids": [
+        "w24"
+      ],
+      "gloss": "of us",
+      "strongs": "G3165",
+      "morph": "P-1GP"
+    },
+    "correctedMetadata": {
+      "strongs": "G4771",
+      "morph": "P-2GP",
+      "gloss": "of you"
+    },
+    "literal": {
+      "at": 23,
+      "old": [
+        {
+          "text": "of us",
+          "after": " ",
+          "ids": [
+            "w24"
+          ]
+        }
+      ],
+      "new": [
+        {
+          "text": "of you",
+          "after": " ",
+          "ids": [
+            "w24"
+          ]
+        }
+      ]
+    },
+    "aux": {
+      "name": "step-2john-01.json",
+      "sha256": "42c1a2741de841d0217c856a463cde1cc9a9242440094330018b10f5615fe733",
+      "entry": {
+        "original": "ὑμῶν",
+        "translit": "hēmōn",
+        "strongs": "G3165",
+        "morph": "P-1GP",
+        "gloss": "of us",
+        "synthetic": false
+      }
+    }
+  },
+  {
+    "book": "revelation",
+    "chapter": 2,
+    "verse": 13,
+    "position": 1,
+    "source": {
+      "text": "ποῦ",
+      "after": " ",
+      "ids": [
+        "w4"
+      ],
+      "gloss": "of you",
+      "strongs": "G4771",
+      "morph": "P-2GS"
+    },
+    "correctedMetadata": {
+      "strongs": "G4226",
+      "morph": "ADV-I",
+      "gloss": "where"
+    },
+    "literal": {
+      "at": 1,
+      "old": [
+        {
+          "text": "of you",
+          "after": " ",
+          "ids": [
+            "w4"
+          ]
+        }
+      ],
+      "new": [
+        {
+          "text": "where",
+          "after": " ",
+          "ids": [
+            "w4"
+          ]
+        }
+      ]
+    },
+    "aux": {
+      "name": "step-revelation-02.json",
+      "sha256": "e22b9514aac3051d27f2579703c819b7dfa80d16b692dbcdbb4d548f34c60d94",
+      "entry": {
+        "original": "ποῦ",
+        "translit": "sou",
+        "strongs": "G4771",
+        "morph": "P-2GS",
+        "gloss": "of you",
+        "synthetic": false
+      }
+    }
+  }
+]

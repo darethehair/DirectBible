@@ -374,8 +374,10 @@ def apply(base,out,pins):
     spans=defaultdict(list)
     for r in read(Path(__file__).with_name('nt-reviewed-literal-spans.json')):
         spans[r['book'],r['chapter'],r['verse']].append(r)
+    variant_path=Path(__file__).with_name('nt-variant-spillover-edits.json')
+    variants={(r['book'],r['chapter'],r['verse']):r for r in read(variant_path)}
     nt_chapters=defaultdict(list)
-    for slug,ch,vn in dict.fromkeys((*NT_CHAPTERS,*prepared,*spans)):
+    for slug,ch,vn in dict.fromkeys((*NT_CHAPTERS,*prepared,*spans,*variants)):
         nt_chapters[slug,ch].append(vn)
     for (slug,ch),numbers in nt_chapters.items():
         key=f'nt/data/{slug}/{ch:02}.json'
@@ -395,6 +397,21 @@ def apply(base,out,pins):
                         [('this',['w6']),('one',['w9']),('Chosen',['w9']),('One',['w9']),('of',['w11']),('God',['w11'])],key)
                 lit[9]['ids']=['w6']
                 lit[14]['ids']=['w10']
+            elif (slug,ch,vn) in variants:
+                r=variants[slug,ch,vn]
+                require((slug,ch,vn) not in prepared and (slug,ch,vn) not in spans,('overlapping variant',slug,ch,vn))
+                alignment=v['alignment']
+                greek=alignment['greek'][r['position']]
+                require(greek==r['source'],r)
+                greek.update(r['correctedMetadata'])
+                for plan,layer in [('literal','literal'),('direct','dgt')]:
+                    if plan not in r:continue
+                    cut=r[plan]
+                    i=cut['at'];j=i+len(cut['old'])
+                    require(alignment[layer][i:j]==cut['old'],r)
+                    require({x for t in cut['new'] for x in t['ids']}=={x for t in cut['old'] for x in t['ids']},r)
+                    alignment[layer][i:j]=deepcopy(cut['new'])
+                    v[layer]=''.join(t['text']+t['after'] for t in alignment[layer])
             else:
                 nt_verse(v,slug,prepared.get((slug,ch,vn)),spans.get((slug,ch,vn),()))
             require(v['greek']==old['greek'] and v['v']==old['v'],key)
@@ -562,7 +579,9 @@ def apply(base,out,pins):
         require({k for k in con if con[k]!=old_con[k]}=={'indexes','refs'},'unexpected NT concordance changes')
         require({k for k in con['indexes'] if con['indexes'][k]!=old_con['indexes'][k]}=={'english'},'non-English concordance changed')
         refs={(a[0],a[1],a[2]) for a,b in zip(con['refs'],old_con['refs'],strict=True) if a!=b}
-        require(refs=={('1corinthians',2,1),('hebrews',2,9),('colossians',1,22),('hebrews',12,3)},refs)
+        require(refs=={('1corinthians',2,1),('hebrews',2,9),('colossians',1,22),('hebrews',12,3),('acts',13,33)},refs)
+        subprocess.run(['python3',str(Path(__file__).with_name('reconcile-variant-concordance.py')),str(root),str(tmp),str(variant_path)],check=True)
+        con=read(tmp)
         # Original concordance build does not trust synthetic auxiliary tags. Overlay
         # only the independently reviewed literal fallback positions defined above.
         import unicodedata

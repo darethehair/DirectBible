@@ -163,6 +163,7 @@ with sync_playwright() as w:
     if width==390:p.locator('header').dispatch_event('click')
    print(width,slug,ch,v,len(row['rendered']),flush=True)
   p.goto(f'{BASE}/nt/reader-lab.html#john.1.34',wait_until='domcontentloaded')
+  expect(p.locator('#reference')).to_contain_text('John 1:34',timeout=25000)
   event='click' if width==390 else 'mouseover'
   for sid,greek,words in [('w6','οὗτός',['this','one']),('w9','ἐκλεκτὸς',['Chosen','One']),
                             ('w10','τοῦ',['of']),('w11','θεοῦ',['God'])]:
@@ -181,6 +182,32 @@ with sync_playwright() as w:
     expect(source).to_have_class(re.compile(r'\bactive\b'))
     if width==390:p.locator('header').dispatch_event('click')
   print(width,'john',1,34,'two literal link fixes',flush=True)
+  for row in json.loads(Path(__file__).with_name('nt-variant-spillover-edits.json').read_text()):
+   slug,ch,v=(row[k] for k in ('book','chapter','verse'))
+   p.goto(f'{BASE}/nt/reader-lab.html#{slug}.{ch}.{v}',wait_until='domcontentloaded')
+   label={'1john':'1 John','2john':'2 John','1corinthians':'1 Corinthians',
+          '2corinthians':'2 Corinthians'}.get(slug,slug.capitalize())
+   expect(p.locator('#reference')).to_contain_text(f'{label} {ch}:{v}',timeout=25000)
+   event='click' if width==390 else 'mouseover'
+   sid=row['source']['ids'][0]
+   orig=p.locator(f'#greek [data-ids="{sid}"]')
+   expect(orig).to_have_text(row['source']['text'],timeout=25000)
+   for layer,plan in [('#literal',row['literal']),('#english',row.get('direct'))]:
+    if plan is None:continue
+    orig.dispatch_event(event)
+    expected=[t['text'] for t in plan['new'] if sid in t['ids']]
+    expect(p.locator(layer+' [data-ids].active')).to_have_text(expected,use_inner_text=False)
+    if width==390:p.locator('header').dispatch_event('click')
+    for text in expected:
+     dst=p.locator(f'{layer} [data-ids="{sid}"]').filter(has_text=re.compile('^'+re.escape(text)+'$'))
+     dst.dispatch_event(event)
+     expect(p.locator('#greek [data-ids].active')).to_have_count(1)
+     expect(orig).to_have_class(re.compile(r'\bactive\b'))
+     if width==390:p.locator('header').dispatch_event('click')
+   if (slug,ch,v)==('acts',13,33):
+    expect(p.locator('#english')).to_contain_text('for our children by raising up Jesus')
+    expect(p.locator('#literal')).to_contain_text('to the children of us',use_inner_text=False)
+   print(width,slug,ch,v,'variant spillover',flush=True)
   for ref,r,source,target,eng,*layers in CASES:
    layer=layers[0] if layers else 'direct'
    is_lxx=r.startswith('lxx/')
