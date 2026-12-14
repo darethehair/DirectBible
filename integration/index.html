@@ -148,7 +148,7 @@ function improveOTStudy(){
  doc.head.append(style);
  const range=doc.querySelector('#manuscript-range');
  const controls=doc.createElement('div');controls.className='db-ms-controls';
- for(const id of ['show-leningrad','show-alexandrinus']){
+ for(const id of ['show-leningrad','show-alexandrinus','db-ot-manuscript-layout']){
  const label=doc.getElementById(id)?.closest('label');if(label)controls.append(label);
  }
  passages.before(controls);
