@@ -269,8 +269,16 @@ try {
  assert.equal(await frame.locator("#chapterReading .db-inline-manuscript").count(),51);
  assert.equal(await frame.locator("#chapterReading #v1 .db-inline-manuscript").getAttribute("data-native-id"),"john/1/1");
  await frame.locator("#ref").fill("John 1:1-3");
- await frame.locator("#ref").press("Enter");
- await frame.locator("#rangeView").waitFor({state:"visible"});
+ await frame.locator("#refForm").getByRole("button",{name:"Go",exact:true}).click();
+ try{
+  await frame.locator("#rangeView").waitFor({state:"visible"});
+ }catch(error){
+  const diagnostic=await page.evaluate(()=>{
+   const d=document.querySelector("#reader").contentDocument;
+   return {lookup:d.querySelector("#ref")?.value,status:d.querySelector("#status")?.textContent,book:d.querySelector("#book")?.value,chapter:d.querySelector("#chapter")?.value,hash:d.defaultView.location.hash,rangeRows:d.querySelectorAll("#rangeReading .range-verse").length};
+  });
+  throw new Error("NT manuscript range lookup failed: "+JSON.stringify(diagnostic),{cause:error});
+ }
  const ntLayout=frame.locator("#db-nt-range-manuscript-layout");
  assert.equal(await ntLayout.inputValue(),"combined");
  await frame.locator("#rangeManuscriptPanel").waitFor({state:"visible"});
@@ -285,8 +293,8 @@ try {
  await frame.locator("#showRangeManuscript").uncheck();
  assert.equal(await frame.locator("#rangeReading .db-inline-manuscript").count(),0);
  await frame.locator("#ref").fill("John 1:1");
- await frame.locator("#ref").press("Enter");
- await frame.locator("#verseCard").waitFor({state:"visible"});
+ await frame.locator("#refForm").getByRole("button",{name:"Go",exact:true}).click();
+ await frame.locator("#studyView").waitFor({state:"visible"});
  const lookup=async ref=>{
    await page.evaluate(ref=>{document.querySelector("#reference").value=ref;document.querySelector("#lookup").requestSubmit()},ref);
  };
