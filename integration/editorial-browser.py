@@ -7,6 +7,14 @@ from pathlib import Path
 from urllib.parse import urlencode,quote
 BASE=os.getenv('DIRECTBIBLE_URL','http://127.0.0.1:8785')
 CASES=[
+ ('Isaiah 36:6', 'mt/wlc/Isa/36/6', '23k8D/2', '10', 'this'),
+ ('Isaiah 36:6', 'mt/wlc/Isa/36/6', '23DwY/1', '11', 'crushed'),
+ ('Isaiah 36:6', 'mt/wlc/Isa/36/6', '23d6q/1', '12', 'reed'),
+ ('Ezekiel 20:9', 'mt/wlc/Ezek/20/9', '26MMi/2', '24', 'among'),
+ ('Ezekiel 20:9', 'mt/wlc/Ezek/20/9', '26MMi/3', '25', 'whom'),
+ ('Ezekiel 36:7', 'mt/wlc/Ezek/36/7', '26cgf/2', '17', 'around'),
+ ('Ezekiel 36:7', 'mt/wlc/Ezek/36/7', '26Kud/2', '18', 'you'),
+
  ('Numbers 5:3','mt/wlc/Num/5/3','04xhx/2','2','male'),
  ('Numbers 5:3','mt/wlc/Num/5/3','046mu/1','4','female'),
  ('Numbers 5:3','lxx/swete/Num/5/3','2/1','2','male'),
@@ -195,18 +203,27 @@ with sync_playwright() as w:
    for layer,plan in [('#literal',row['literal']),('#english',row.get('direct'))]:
     if plan is None:continue
     orig.dispatch_event(event)
-    expected=[t['text'] for t in plan['new'] if sid in t['ids']]
-    expect(p.locator(layer+' [data-ids].active')).to_have_text(expected,use_inner_text=False)
+    expected=[t for t in plan['new'] if sid in t['ids']]
+    expect(p.locator(layer+' [data-ids].active')).to_have_text([t['text'] for t in expected],use_inner_text=False)
     if width==390:p.locator('header').dispatch_event('click')
-    for text in expected:
-     dst=p.locator(f'{layer} [data-ids="{sid}"]').filter(has_text=re.compile('^'+re.escape(text)+'$'))
+    for t in expected:
+     key=','.join(t['ids'])
+     dst=p.locator(f'{layer} [data-ids="{key}"]').filter(has_text=re.compile('^'+re.escape(t['text'])+'$'))
+     for linked in t['ids']:
+      source=p.locator(f'#greek [data-ids="{linked}"]')
+      source.dispatch_event(event)
+      expect(dst).to_have_class(re.compile(r'\bactive\b'))
+      if width==390:p.locator('header').dispatch_event('click')
      dst.dispatch_event(event)
-     expect(p.locator('#greek [data-ids].active')).to_have_count(1)
-     expect(orig).to_have_class(re.compile(r'\bactive\b'))
+     active=p.locator('#greek [data-ids].active')
+     expect(active).to_have_count(len(t['ids']))
+     assert set(active.evaluate_all("(ts) => ts.map(n => n.dataset.ids)"))==set(t['ids'])
      if width==390:p.locator('header').dispatch_event('click')
    if (slug,ch,v)==('acts',13,33):
     expect(p.locator('#english')).to_contain_text('for our children by raising up Jesus')
     expect(p.locator('#literal')).to_contain_text('to the children of us',use_inner_text=False)
+   if (slug,ch,v)==('acts',21,23):
+    expect(p.locator('#english')).to_contain_text('a vow of their own.')
    print(width,slug,ch,v,'variant spillover',flush=True)
   for ref,r,source,target,eng,*layers in CASES:
    layer=layers[0] if layers else 'direct'
@@ -226,6 +243,11 @@ with sync_playwright() as w:
    if r.endswith('/Num/5/3') or r=='lxx/swete/Num/26/65':
     expect(card.locator('.layer-direct button.active')).to_have_count(1)
     expect(card.locator('.layer-original button.active')).to_have_count(1)
+   exact_new={('mt/wlc/Isa/36/6', '10'): ('23k8D/1', '23k8D/2'), ('mt/wlc/Isa/36/6', '11'): ('23DwY/1', '23DwY/2'), ('mt/wlc/Isa/36/6', '12'): ('23d6q/1', '23d6q/2'), ('mt/wlc/Ezek/20/9', '24'): ('26MMi/1', '26MMi/2'), ('mt/wlc/Ezek/20/9', '25'): ('26TuB/1', '26MMi/3'), ('mt/wlc/Ezek/36/7', '17'): ('26cgf/1', '26cgf/2'), ('mt/wlc/Ezek/36/7', '18'): ('26Kud/1', '26Kud/2')}
+   if (r,target) in exact_new:
+    active=card.locator('.layer-original button.active').evaluate_all("(ts) => ts.map(n => n.dataset.token)")
+    assert set(active)=={r+'/src/'+src_id for src_id in exact_new[r,target]},active
+    expect(card.locator('.layer-direct button.active')).to_have_count(1)
    if r=='lxx/swete/Isa/36/6':
     expected={'7':{'11/1'},'8':{'9/1','10/1'},'9':{'7/1','8/1'},'10':{'5/1','6/1'}}[target]
     active=card.locator('.layer-original button.active').evaluate_all("(ts) => ts.map(n => n.dataset.token)")

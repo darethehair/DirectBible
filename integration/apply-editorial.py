@@ -244,6 +244,7 @@ CASES={
  *MORE_LINKS,*NOUN_EDGE_ADDITIONS,*RANGE_OCCURRENCES,
  'lxx/swete/Num/26/65',
  'lxx/swete/Exod/36/38','lxx/swete/Num/13/21','lxx/swete/2Kgs/2/11','lxx/swete/Isa/36/6',
+ 'mt/wlc/Isa/36/6','mt/wlc/Ezek/20/9','mt/wlc/Ezek/36/7',
 }
 
 def confirmed(v):
@@ -297,6 +298,18 @@ def confirmed(v):
         move(v,['20/1'],[29],[],[31],31,'supplied')
     elif ref=='lxx/swete/Mal/2/14':
         move(v,['25/1'],[33],['26/1'],[34,35],35)
+    elif ref=='mt/wlc/Isa/36/6':
+        obj=exact_edge(v,'direct',['23d6q/1','23DwY/1','23k8D/1','23k8D/2'],[10])
+        obj['source_ids']=[ref+'/src/'+s for s in ['23k8D/1','23k8D/2']]
+        for article,noun,target in [('23DwY/1','23DwY/2',11),('23d6q/1','23d6q/2',12)]:
+            exact_edge(v,'direct',[noun],[target])
+            v['edges'].append(edge(v,'direct',[article],[target],'grammatical'))
+    elif ref=='mt/wlc/Ezek/20/9':
+        v['edges'].remove(exact_edge(v,'direct',['26TuB/1','26MMi/1','26MMi/2','26MMi/3'],[24,25]))
+        v['edges'].extend([edge(v,'direct',['26MMi/1','26MMi/2'],[24]),edge(v,'direct',['26TuB/1','26MMi/3'],[25],'grammatical')])
+    elif ref=='mt/wlc/Ezek/36/7':
+        v['edges'].remove(exact_edge(v,'direct',['26Kud/1','26Kud/2','26cgf/1','26cgf/2'],[17,18]))
+        v['edges'].extend([edge(v,'direct',['26cgf/1','26cgf/2'],[17]),edge(v,'direct',['26Kud/1','26Kud/2'],[18],'grammatical')])
     elif ref=='lxx/swete/Isa/36/6':
         demonstrative=exact_edge(v,'direct',['5/1','7/1','9/1','11/1'],[7])
         token_words={x['id']:x['surface'] for x in v['layers']['direct']['tokens']}
@@ -579,7 +592,7 @@ def apply(base,out,pins):
         require({k for k in con if con[k]!=old_con[k]}=={'indexes','refs'},'unexpected NT concordance changes')
         require({k for k in con['indexes'] if con['indexes'][k]!=old_con['indexes'][k]}=={'english'},'non-English concordance changed')
         refs={(a[0],a[1],a[2]) for a,b in zip(con['refs'],old_con['refs'],strict=True) if a!=b}
-        require(refs=={('1corinthians',2,1),('hebrews',2,9),('colossians',1,22),('hebrews',12,3),('acts',13,33)},refs)
+        require(refs=={('1corinthians',2,1),('hebrews',2,9),('colossians',1,22),('hebrews',12,3),('acts',13,33),('acts',21,23)},refs)
         subprocess.run(['python3',str(Path(__file__).with_name('reconcile-variant-concordance.py')),str(root),str(tmp),str(variant_path)],check=True)
         con=read(tmp)
         # Original concordance build does not trust synthetic auxiliary tags. Overlay

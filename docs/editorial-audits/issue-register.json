@@ -158,7 +158,7 @@
   ],
   "potential_editorial_notes": "08-translation-notes.md",
   "unresolved_correspondence_review": "correspondence-review-queue.json",
-  "private_main_verified": "ee17e9da1aee9441636c994fe0b58fe34304d81b",
+  "private_main_verified": "a5dcd1edf651b130fe0023196f7d81731cb3e623",
   "open_queue_notes": {
     "shared_content": "Wider OT shared or partial-link candidates require context. A screen signal is not a defect. The repeated-target follow-up and book-specific review records enumerate exact adjudications.",
     "native_nt": "The original carry-through shortlist was adjudicated. Two Aramaic components intentionally retain their pinned surfaces; unresolved metadata identifiers are not inferred from a different witness. This does not imply every conceivable NT issue has been sampled.",
@@ -171,5 +171,232 @@
     "retained_grammatical_links": "wide-grammatical-dispositions.json",
     "pinned_nt_reading_corrections": "20-pinned-passive-and-reflexive.md",
     "outstanding": "Narrow remaining OT shared-target and wide-edge shortlist; do not count raw screen flags as errors."
+  },
+  "private_checkpoint": {
+    "last_reviewed_baseline": "a5dcd1edf651b130fe0023196f7d81731cb3e623",
+    "further_evidence": [
+      "24-witnessed-variant-spillover.md",
+      "25-variant-spillover-follow-through.md"
+    ],
+    "release_status": "Integrate candidate changes only after exact native reader and structural verification."
+  },
+  "confirmed_variant_spillover": [
+    {
+      "book": "acts",
+      "chapter": 13,
+      "verse": 33,
+      "occurrence": "w9",
+      "scope": "literal + direct + derived metadata"
+    },
+    {
+      "book": "luke",
+      "chapter": 5,
+      "verse": 33,
+      "occurrence": "w7",
+      "scope": "literal + derived metadata"
+    },
+    {
+      "book": "luke",
+      "chapter": 19,
+      "verse": 5,
+      "occurrence": "w10",
+      "scope": "literal + derived metadata"
+    },
+    {
+      "book": "luke",
+      "chapter": 20,
+      "verse": 5,
+      "occurrence": "w15",
+      "scope": "literal + derived metadata"
+    },
+    {
+      "book": "mark",
+      "chapter": 14,
+      "verse": 46,
+      "occurrence": "w6",
+      "scope": "literal + derived metadata"
+    },
+    {
+      "book": "mark",
+      "chapter": 7,
+      "verse": 36,
+      "occurrence": "w9",
+      "scope": "literal + derived metadata"
+    },
+    {
+      "book": "1corinthians",
+      "chapter": 7,
+      "verse": 15,
+      "occurrence": "w21",
+      "scope": "literal + derived metadata"
+    },
+    {
+      "book": "colossians",
+      "chapter": 1,
+      "verse": 7,
+      "occurrence": "w14",
+      "scope": "literal + derived metadata"
+    },
+    {
+      "book": "1john",
+      "chapter": 4,
+      "verse": 3,
+      "occurrence": "w10",
+      "scope": "literal + derived metadata"
+    },
+    {
+      "book": "1john",
+      "chapter": 5,
+      "verse": 18,
+      "occurrence": "w18",
+      "scope": "literal + derived metadata"
+    },
+    {
+      "book": "2john",
+      "chapter": 1,
+      "verse": 12,
+      "occurrence": "w24",
+      "scope": "literal + derived metadata"
+    },
+    {
+      "book": "revelation",
+      "chapter": 2,
+      "verse": 13,
+      "occurrence": "w4",
+      "scope": "literal + derived metadata"
+    },
+    {
+      "book": "matthew",
+      "chapter": 6,
+      "verse": 10,
+      "occurrence": "w14",
+      "scope": "literal + derived metadata"
+    },
+    {
+      "book": "matthew",
+      "chapter": 7,
+      "verse": 14,
+      "occurrence": "w1",
+      "scope": "literal + derived metadata"
+    },
+    {
+      "book": "matthew",
+      "chapter": 13,
+      "verse": 23,
+      "occurrence": "w6",
+      "scope": "literal + derived metadata"
+    },
+    {
+      "book": "mark",
+      "chapter": 14,
+      "verse": 43,
+      "occurrence": "w12",
+      "scope": "literal + derived metadata"
+    },
+    {
+      "book": "luke",
+      "chapter": 19,
+      "verse": 15,
+      "occurrence": "w23",
+      "scope": "literal + derived metadata"
+    },
+    {
+      "book": "luke",
+      "chapter": 23,
+      "verse": 55,
+      "occurrence": "w3",
+      "scope": "literal + derived metadata"
+    },
+    {
+      "book": "acts",
+      "chapter": 21,
+      "verse": 23,
+      "occurrence": "w13",
+      "scope": "literal + direct + derived metadata"
+    },
+    {
+      "book": "acts",
+      "chapter": 24,
+      "verse": 20,
+      "occurrence": "w5",
+      "scope": "literal + derived metadata"
+    },
+    {
+      "book": "acts",
+      "chapter": 24,
+      "verse": 23,
+      "occurrence": "w2",
+      "scope": "literal + derived metadata"
+    },
+    {
+      "book": "1corinthians",
+      "chapter": 8,
+      "verse": 5,
+      "occurrence": "w12",
+      "scope": "literal + derived metadata"
+    },
+    {
+      "book": "2corinthians",
+      "chapter": 5,
+      "verse": 14,
+      "occurrence": "w11",
+      "scope": "literal + derived metadata"
+    },
+    {
+      "book": "galatians",
+      "chapter": 3,
+      "verse": 29,
+      "occurrence": "w10",
+      "scope": "literal + derived metadata"
+    },
+    {
+      "book": "hebrews",
+      "chapter": 11,
+      "verse": 9,
+      "occurrence": "w4",
+      "scope": "literal + derived metadata"
+    },
+    {
+      "book": "hebrews",
+      "chapter": 12,
+      "verse": 25,
+      "occurrence": "w12",
+      "scope": "literal + derived metadata"
+    },
+    {
+      "book": "hebrews",
+      "chapter": 12,
+      "verse": 27,
+      "occurrence": "w6",
+      "scope": "literal + derived metadata"
+    }
+  ],
+  "ot_exact_follow_through": {
+    "links_refined": [
+      "lxx/swete/Isa/36/6",
+      "mt/wlc/Isa/36/6",
+      "mt/wlc/Ezek/20/9",
+      "mt/wlc/Ezek/36/7"
+    ],
+    "checked_and_retained": [
+      "mt/wlc/Deut/4/28",
+      "mt/wlc/Josh/22/29"
+    ],
+    "scope_note": "Original and English texts are unchanged in these link cases."
+  },
+  "known_inherited_transliteration": {
+    "examples": [
+      "John 1:34",
+      "John 2:15",
+      "Revelation 16:18"
+    ],
+    "status": "Confirmed display mismatches; this release preserves pinned transliteration rather than copying alternate witness aliases. The screen is not an exhaustive error inventory."
+  },
+  "wide_follow_through": {
+    "prior_records": 51,
+    "new_contextual_dispositions": 74,
+    "still_open_among_selected_wide_rows": 82,
+    "record": "wide-follow-through.json",
+    "limits": "Counts refer to the selected 207-row wide shortlist. The broader shared-target list is a separate open queue."
   }
 }

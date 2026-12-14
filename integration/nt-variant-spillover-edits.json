@@ -728,5 +728,889 @@
         "synthetic": false
       }
     }
+  },
+  {
+    "book": "matthew",
+    "chapter": 6,
+    "verse": 10,
+    "position": 13,
+    "source": {
+      "text": "γῆς·",
+      "after": "",
+      "ids": [
+        "w14"
+      ],
+      "gloss": "the",
+      "strongs": "G3588",
+      "morph": "T-GSF"
+    },
+    "correctedMetadata": {
+      "strongs": "G1093G",
+      "morph": "N-GSF",
+      "gloss": "earth"
+    },
+    "literal": {
+      "at": 13,
+      "old": [
+        {
+          "text": "the",
+          "after": "",
+          "ids": [
+            "w14"
+          ]
+        }
+      ],
+      "new": [
+        {
+          "text": "earth.",
+          "after": "",
+          "ids": [
+            "w14"
+          ]
+        }
+      ]
+    },
+    "aux": {
+      "name": "step-matthew-06.json",
+      "sha256": "09c4a3846b823b5451c168e4accb9ef922af8bf05da8a1f06f7140974b2fea85",
+      "entry": {
+        "original": "γῆς·",
+        "translit": "tēs",
+        "strongs": "G3588",
+        "morph": "T-GSF",
+        "gloss": "the",
+        "synthetic": false
+      }
+    }
+  },
+  {
+    "book": "matthew",
+    "chapter": 7,
+    "verse": 14,
+    "position": 0,
+    "source": {
+      "text": "ὅτι",
+      "after": " ",
+      "ids": [
+        "w1"
+      ],
+      "gloss": "Which",
+      "strongs": "G5101",
+      "morph": "I-NSN"
+    },
+    "correctedMetadata": {
+      "strongs": "G3754H",
+      "morph": "CONJ",
+      "gloss": "Because"
+    },
+    "literal": {
+      "at": 0,
+      "old": [
+        {
+          "text": "Which",
+          "after": " ",
+          "ids": [
+            "w1"
+          ]
+        }
+      ],
+      "new": [
+        {
+          "text": "Because",
+          "after": " ",
+          "ids": [
+            "w1"
+          ]
+        }
+      ]
+    },
+    "aux": {
+      "name": "step-matthew-07.json",
+      "sha256": "aa7568f64dbffc52ca350eada2c210ec8b5ac0775f251e080806211c33f5dadb",
+      "entry": {
+        "original": "ὅτι",
+        "translit": "ti",
+        "strongs": "G5101",
+        "morph": "I-NSN",
+        "gloss": "Which",
+        "synthetic": false
+      }
+    }
+  },
+  {
+    "book": "matthew",
+    "chapter": 13,
+    "verse": 23,
+    "position": 5,
+    "source": {
+      "text": "γῆν",
+      "after": " ",
+      "ids": [
+        "w6"
+      ],
+      "gloss": "the",
+      "strongs": "G3588",
+      "morph": "T-ASF"
+    },
+    "correctedMetadata": {
+      "strongs": "G1093I",
+      "morph": "N-ASF",
+      "gloss": "soil"
+    },
+    "literal": {
+      "at": 5,
+      "old": [
+        {
+          "text": "the",
+          "after": " ",
+          "ids": [
+            "w6"
+          ]
+        }
+      ],
+      "new": [
+        {
+          "text": "soil",
+          "after": " ",
+          "ids": [
+            "w6"
+          ]
+        }
+      ]
+    },
+    "aux": {
+      "name": "step-matthew-13.json",
+      "sha256": "df7ed8ee1be6027d409f4939658c6ba02f3c39a650509e2d0ff8646bee75bee4",
+      "entry": {
+        "original": "γῆν",
+        "translit": "tēn",
+        "strongs": "G3588",
+        "morph": "T-ASF",
+        "gloss": "the",
+        "synthetic": false
+      }
+    }
+  },
+  {
+    "book": "mark",
+    "chapter": 14,
+    "verse": 43,
+    "position": 8,
+    "source": {
+      "text": "τῶν",
+      "after": " ",
+      "ids": [
+        "w12"
+      ],
+      "gloss": "being",
+      "strongs": "G1510",
+      "morph": "V-PAP-NSM"
+    },
+    "correctedMetadata": {
+      "strongs": "G3588",
+      "morph": "T-GPM",
+      "gloss": "of the"
+    },
+    "literal": {
+      "at": 8,
+      "old": [
+        {
+          "text": "being",
+          "after": " ",
+          "ids": [
+            "w12"
+          ]
+        }
+      ],
+      "new": [
+        {
+          "text": "of the",
+          "after": " ",
+          "ids": [
+            "w12"
+          ]
+        }
+      ]
+    },
+    "aux": {
+      "name": "step-mark-14.json",
+      "sha256": "eb2f9307896c3d147ee605c3cbdcf75a4d1140052afec2b1cd1eb232e960417d",
+      "entry": {
+        "original": "τῶν",
+        "translit": "ōn",
+        "strongs": "G1510",
+        "morph": "V-PAP-NSM",
+        "gloss": "being",
+        "synthetic": false
+      }
+    }
+  },
+  {
+    "book": "luke",
+    "chapter": 19,
+    "verse": 15,
+    "position": 22,
+    "source": {
+      "text": "τί",
+      "after": " ",
+      "ids": [
+        "w23"
+      ],
+      "gloss": "who",
+      "strongs": "G5101",
+      "morph": "I-NSM"
+    },
+    "correctedMetadata": {
+      "strongs": "G5101",
+      "morph": "I-ASN",
+      "gloss": "what"
+    },
+    "literal": {
+      "at": 22,
+      "old": [
+        {
+          "text": "who",
+          "after": " ",
+          "ids": [
+            "w23"
+          ]
+        }
+      ],
+      "new": [
+        {
+          "text": "what",
+          "after": " ",
+          "ids": [
+            "w23"
+          ]
+        }
+      ]
+    },
+    "aux": {
+      "name": "step-luke-19.json",
+      "sha256": "30fe28282e11aa61fc2dc0c7712a3f90b984af530c4b65da8251cbad6de31b9b",
+      "entry": {
+        "original": "τί",
+        "translit": "tis",
+        "strongs": "G5101",
+        "morph": "I-NSM",
+        "gloss": "who",
+        "synthetic": false
+      }
+    }
+  },
+  {
+    "book": "luke",
+    "chapter": 23,
+    "verse": 55,
+    "position": 2,
+    "source": {
+      "text": "αἱ",
+      "after": " ",
+      "ids": [
+        "w3"
+      ],
+      "gloss": "and",
+      "strongs": "G2532",
+      "morph": "CONJ"
+    },
+    "correctedMetadata": {
+      "strongs": "G3588",
+      "morph": "T-NPF",
+      "gloss": "the"
+    },
+    "literal": {
+      "at": 2,
+      "old": [
+        {
+          "text": "and",
+          "after": " ",
+          "ids": [
+            "w3"
+          ]
+        }
+      ],
+      "new": [
+        {
+          "text": "the",
+          "after": " ",
+          "ids": [
+            "w3"
+          ]
+        }
+      ]
+    },
+    "aux": {
+      "name": "step-luke-23.json",
+      "sha256": "50637e5067a2be0a5040a2d948c6c3522bf298b71c52f75f1f671b40337bc720",
+      "entry": {
+        "original": "αἱ",
+        "translit": "kai",
+        "strongs": "G2532",
+        "morph": "CONJ",
+        "gloss": "and",
+        "synthetic": false
+      }
+    }
+  },
+  {
+    "book": "acts",
+    "chapter": 21,
+    "verse": 23,
+    "position": 12,
+    "source": {
+      "text": "ἀφʼ",
+      "after": " ",
+      "ids": [
+        "w13"
+      ],
+      "gloss": "on",
+      "strongs": "G1909",
+      "morph": "PREP"
+    },
+    "correctedMetadata": {
+      "strongs": "G0575",
+      "morph": "PREP",
+      "gloss": "from"
+    },
+    "literal": {
+      "at": 12,
+      "old": [
+        {
+          "text": "on",
+          "after": " ",
+          "ids": [
+            "w13"
+          ]
+        }
+      ],
+      "new": [
+        {
+          "text": "from",
+          "after": " ",
+          "ids": [
+            "w13"
+          ]
+        }
+      ]
+    },
+    "aux": {
+      "name": "step-acts-21.json",
+      "sha256": "cb0e448f7713a610efd26a098d281fb0256a0289fa0f7a38b36aac370ff6c2ae",
+      "entry": {
+        "original": "ἀφʼ",
+        "translit": "eph᾽",
+        "strongs": "G1909",
+        "morph": "PREP",
+        "gloss": "on",
+        "synthetic": false
+      }
+    },
+    "direct": {
+      "at": 17,
+      "old": [
+        {
+          "text": "upon",
+          "ids": [
+            "w13"
+          ],
+          "after": " ",
+          "confidence": "acts-reviewed-precision"
+        },
+        {
+          "text": "themselves.",
+          "ids": [
+            "w14"
+          ],
+          "after": "",
+          "confidence": "authored-auto-precise"
+        }
+      ],
+      "new": [
+        {
+          "text": "of their own.",
+          "ids": [
+            "w13",
+            "w14"
+          ],
+          "after": "",
+          "confidence": "authored-auto-precise"
+        }
+      ]
+    }
+  },
+  {
+    "book": "acts",
+    "chapter": 24,
+    "verse": 20,
+    "position": 4,
+    "source": {
+      "text": "τί",
+      "after": " ",
+      "ids": [
+        "w5"
+      ],
+      "gloss": "if",
+      "strongs": "G1487G",
+      "morph": "COND"
+    },
+    "correctedMetadata": {
+      "strongs": "G5101",
+      "morph": "I-ASN",
+      "gloss": "what"
+    },
+    "literal": {
+      "at": 4,
+      "old": [
+        {
+          "text": "if",
+          "after": " ",
+          "ids": [
+            "w5"
+          ]
+        }
+      ],
+      "new": [
+        {
+          "text": "what",
+          "after": " ",
+          "ids": [
+            "w5"
+          ]
+        }
+      ]
+    },
+    "aux": {
+      "name": "step-acts-24.json",
+      "sha256": "a986e9b8d1755e641f41f62ebebaf03718b13ef7eec03c7abe6614ce81952c42",
+      "entry": {
+        "original": "τί",
+        "translit": "ei",
+        "strongs": "G1487G",
+        "morph": "COND",
+        "gloss": "if",
+        "synthetic": false
+      }
+    }
+  },
+  {
+    "book": "acts",
+    "chapter": 24,
+    "verse": 23,
+    "position": 1,
+    "source": {
+      "text": "τῷ",
+      "after": " ",
+      "ids": [
+        "w2"
+      ],
+      "gloss": "also",
+      "strongs": "G5037",
+      "morph": "CONJ"
+    },
+    "correctedMetadata": {
+      "strongs": "G3588",
+      "morph": "T-DSM",
+      "gloss": "the"
+    },
+    "literal": {
+      "at": 1,
+      "old": [
+        {
+          "text": "also",
+          "after": " ",
+          "ids": [
+            "w2"
+          ]
+        }
+      ],
+      "new": [
+        {
+          "text": "the",
+          "after": " ",
+          "ids": [
+            "w2"
+          ]
+        }
+      ]
+    },
+    "aux": {
+      "name": "step-acts-24.json",
+      "sha256": "a986e9b8d1755e641f41f62ebebaf03718b13ef7eec03c7abe6614ce81952c42",
+      "entry": {
+        "original": "τῷ",
+        "translit": "te",
+        "strongs": "G5037",
+        "morph": "CONJ",
+        "gloss": "also",
+        "synthetic": false
+      }
+    }
+  },
+  {
+    "book": "1corinthians",
+    "chapter": 8,
+    "verse": 5,
+    "position": 11,
+    "source": {
+      "text": "γῆς,",
+      "after": " ",
+      "ids": [
+        "w12"
+      ],
+      "gloss": "the",
+      "strongs": "G3588",
+      "morph": "T-GSF"
+    },
+    "correctedMetadata": {
+      "strongs": "G1093G",
+      "morph": "N-GSF",
+      "gloss": "earth"
+    },
+    "literal": {
+      "at": 11,
+      "old": [
+        {
+          "text": "the",
+          "after": " ",
+          "ids": [
+            "w12"
+          ]
+        }
+      ],
+      "new": [
+        {
+          "text": "earth,",
+          "after": " ",
+          "ids": [
+            "w12"
+          ]
+        }
+      ]
+    },
+    "aux": {
+      "name": "step-1corinthians-08.json",
+      "sha256": "46a1369ccc2ba73ad21e03f797fd3c7129b10a535cd5aacbb1d3708683b8bdd3",
+      "entry": {
+        "original": "γῆς,",
+        "translit": "tēs",
+        "strongs": "G3588",
+        "morph": "T-GSF",
+        "gloss": "the",
+        "synthetic": false
+      }
+    }
+  },
+  {
+    "book": "2corinthians",
+    "chapter": 5,
+    "verse": 14,
+    "position": 10,
+    "source": {
+      "text": "εἷς",
+      "after": " ",
+      "ids": [
+        "w11"
+      ],
+      "gloss": "if",
+      "strongs": "G1487G",
+      "morph": "COND"
+    },
+    "correctedMetadata": {
+      "strongs": "G1520",
+      "morph": "A-NSM",
+      "gloss": "one"
+    },
+    "literal": {
+      "at": 10,
+      "old": [
+        {
+          "text": "if",
+          "after": " ",
+          "ids": [
+            "w11"
+          ]
+        }
+      ],
+      "new": [
+        {
+          "text": "one",
+          "after": " ",
+          "ids": [
+            "w11"
+          ]
+        }
+      ]
+    },
+    "aux": {
+      "name": "step-2corinthians-05.json",
+      "sha256": "4c13f10101091a78f0c63c93ed4927bda27ab7040919f0cfdd823ada4df21a94",
+      "entry": {
+        "original": "εἷς",
+        "translit": "ei",
+        "strongs": "G1487G",
+        "morph": "COND",
+        "gloss": "if",
+        "synthetic": false
+      }
+    }
+  },
+  {
+    "book": "galatians",
+    "chapter": 3,
+    "verse": 29,
+    "position": 9,
+    "source": {
+      "text": "κατʼ",
+      "after": " ",
+      "ids": [
+        "w10"
+      ],
+      "gloss": "and",
+      "strongs": "G2532",
+      "morph": "CONJ"
+    },
+    "correctedMetadata": {
+      "strongs": "G2596",
+      "morph": "PREP",
+      "gloss": "according to"
+    },
+    "literal": {
+      "at": 9,
+      "old": [
+        {
+          "text": "and",
+          "after": " ",
+          "ids": [
+            "w10"
+          ]
+        },
+        {
+          "text": "the promise",
+          "after": " ",
+          "ids": [
+            "w12"
+          ]
+        }
+      ],
+      "new": [
+        {
+          "text": "according to",
+          "after": " ",
+          "ids": [
+            "w10"
+          ]
+        },
+        {
+          "text": "promise",
+          "after": " ",
+          "ids": [
+            "w12"
+          ]
+        }
+      ]
+    },
+    "aux": {
+      "name": "step-galatians-03.json",
+      "sha256": "28f481f7c5256054319e11b0f4a1b8359d52f0ad88303c8a0b9465b66efb4f18",
+      "entry": {
+        "original": "κατʼ",
+        "translit": "kai",
+        "strongs": "G2532",
+        "morph": "CONJ",
+        "gloss": "and",
+        "synthetic": false
+      }
+    }
+  },
+  {
+    "book": "hebrews",
+    "chapter": 11,
+    "verse": 9,
+    "position": 3,
+    "source": {
+      "text": "γῆν",
+      "after": " ",
+      "ids": [
+        "w4"
+      ],
+      "gloss": "the",
+      "strongs": "G3588",
+      "morph": "T-ASF"
+    },
+    "correctedMetadata": {
+      "strongs": "G1093H",
+      "morph": "N-ASF",
+      "gloss": "the land"
+    },
+    "literal": {
+      "at": 3,
+      "old": [
+        {
+          "text": "the",
+          "after": " ",
+          "ids": [
+            "w4"
+          ]
+        }
+      ],
+      "new": [
+        {
+          "text": "the land",
+          "after": " ",
+          "ids": [
+            "w4"
+          ]
+        }
+      ]
+    },
+    "aux": {
+      "name": "step-hebrews-11.json",
+      "sha256": "ffc8f15842d064fb059521d6ceaae0786b81ceee90a69b88a597194447c80f49",
+      "entry": {
+        "original": "γῆν",
+        "translit": "tēn",
+        "strongs": "G3588",
+        "morph": "T-ASF",
+        "gloss": "the",
+        "synthetic": false
+      }
+    }
+  },
+  {
+    "book": "hebrews",
+    "chapter": 12,
+    "verse": 25,
+    "position": 11,
+    "source": {
+      "text": "γῆς",
+      "after": " ",
+      "ids": [
+        "w12"
+      ],
+      "gloss": "the",
+      "strongs": "G3588",
+      "morph": "T-GSF"
+    },
+    "correctedMetadata": {
+      "strongs": "G1093G",
+      "morph": "N-GSF",
+      "gloss": "earth"
+    },
+    "literal": {
+      "at": 11,
+      "old": [
+        {
+          "text": "the",
+          "after": " ",
+          "ids": [
+            "w12"
+          ]
+        }
+      ],
+      "new": [
+        {
+          "text": "earth",
+          "after": " ",
+          "ids": [
+            "w12"
+          ]
+        }
+      ]
+    },
+    "aux": {
+      "name": "step-hebrews-12.json",
+      "sha256": "50f97197573fa17f4699de50d63d77150b0a9f0dd14511672a83c4c5c8104ea2",
+      "entry": {
+        "original": "γῆς",
+        "translit": "tēs",
+        "strongs": "G3588",
+        "morph": "T-GSF",
+        "gloss": "the",
+        "synthetic": false
+      }
+    }
+  },
+  {
+    "book": "hebrews",
+    "chapter": 12,
+    "verse": 27,
+    "position": 5,
+    "source": {
+      "text": "τῶν",
+      "after": " ",
+      "ids": [
+        "w6"
+      ],
+      "gloss": "that",
+      "strongs": "G3588",
+      "morph": "T-ASF"
+    },
+    "correctedMetadata": {
+      "strongs": "G3588",
+      "morph": "T-GPN",
+      "gloss": "of the things"
+    },
+    "literal": {
+      "at": 5,
+      "old": [
+        {
+          "text": "that",
+          "after": " ",
+          "ids": [
+            "w6"
+          ]
+        },
+        {
+          "text": "being shaken",
+          "after": " ",
+          "ids": [
+            "w8"
+          ]
+        },
+        {
+          "text": "removing",
+          "after": " ",
+          "ids": [
+            "w9"
+          ]
+        }
+      ],
+      "new": [
+        {
+          "text": "the removal",
+          "after": " ",
+          "ids": [
+            "w9"
+          ]
+        },
+        {
+          "text": "of the things",
+          "after": " ",
+          "ids": [
+            "w6"
+          ]
+        },
+        {
+          "text": "being shaken",
+          "after": " ",
+          "ids": [
+            "w8"
+          ]
+        }
+      ]
+    },
+    "aux": {
+      "name": "step-hebrews-12.json",
+      "sha256": "50f97197573fa17f4699de50d63d77150b0a9f0dd14511672a83c4c5c8104ea2",
+      "entry": {
+        "original": "τῶν",
+        "translit": "tēn",
+        "strongs": "G3588",
+        "morph": "T-ASF",
+        "gloss": "that",
+        "synthetic": false
+      }
+    }
   }
 ]
