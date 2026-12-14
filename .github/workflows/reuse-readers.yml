@@ -113,7 +113,11 @@ jobs:
         with:
           node-version: '22'
       - name: Apply approved DirectBible editorial corrections
-        run: python3 integration/apply-editorial.py integrated integrated
+        run: |
+          cp -al integrated pinned-original
+          python3 integration/apply-editorial.py pinned-original integrated
+          python3 integration/verify-source-identity.py pinned-original integrated
+
       - uses: actions/upload-artifact@v4
         with:
           name: editorial-provenance
