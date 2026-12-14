@@ -32,24 +32,24 @@ export function publicationSections(doc,title){
  const visit=node=>{
   if(node.nodeType!==1){if(node.textContent.trim())group.nodes.push(node.cloneNode(true));return}
   if(node.matches('button,nav,footer,script,style,figure,img,svg'))return;
-  if(node.matches('h1,h2.chapter-heading')&&group.nodes.length){group={title:node.textContent,nodes:[]};groups.push(group)}
-  if(node.matches('div')&&!node.classList.contains('source-attribution')&&!node.classList.contains('publication-notes')&&!node.querySelector(':scope > section.verse-block')&&node.querySelector('h1,h2.chapter-heading')){for(const child of node.childNodes)visit(child);return}
+  if(node.matches('h1,h2.chapter-heading,.publication-notes,.source-attribution')&&group.nodes.length){group={title:node.matches('h1,h2')?node.textContent:node.querySelector('h2')?.textContent||'Study material',nodes:[]};groups.push(group)}
+  if(node.matches('div')&&!node.classList.contains('source-attribution')&&!node.classList.contains('publication-notes')&&node.querySelector('h1,h2.chapter-heading')){for(const child of node.childNodes)visit(child);return}
   if(node.matches('div')&&node.querySelector(':scope > h2.chapter-heading')){for(const child of node.childNodes)visit(child);return}
   group.nodes.push(node.cloneNode(true));
  };
  for(const node of doc.body.childNodes)visit(node);
- const anchors=new Map();const duplicate=new Set();
+ const anchors=new Map();
  for(const [i,g] of groups.entries()){
   const wrapper=doc.createElement('div');wrapper.append(...g.nodes);g.wrapper=wrapper;
   for(const e of wrapper.querySelectorAll('[id]')){
-   const original=e.id;if(anchors.has(original)){e.removeAttribute('id');duplicate.add(original);continue}
+   const original=e.id;if(anchors.has(original)){e.removeAttribute('id');continue}
    const id='a'+i+'-'+anchors.size;anchors.set(original,{file:'section-'+(i+1)+'.xhtml',id});e.id=id;
   }
  }
  for(const g of groups){
   for(const e of g.wrapper.querySelectorAll('*')){
    for(const a of [...e.attributes])if(!['id','class','dir','lang','href'].includes(a.name))e.removeAttribute(a.name);
-   if(e.matches('.original-mt span')){e.setAttribute('dir','rtl');e.setAttribute('lang','he')}
+   if(e.matches('.original-mt span')){e.setAttribute('dir','rtl');e.removeAttribute('lang')}
    if(e.tagName==='A'){
     const h=e.getAttribute('href')||'';
     if(h.startsWith('#')){let key=h.slice(1);try{key=decodeURIComponent(key)}catch{}const a=anchors.get(key);if(a)e.setAttribute('href',a.file+'#'+a.id);else e.removeAttribute('href')}
