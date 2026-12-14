@@ -395,11 +395,12 @@
   "wide_follow_through": {
     "prior_records": 51,
     "new_contextual_dispositions": 156,
-    "still_open_among_selected_wide_rows": 1,
+    "still_open_among_selected_wide_rows": 0,
     "record": "wide-follow-through.json",
-    "limits": "All 207 selected rows have documented review; MT Job 18:15 remains unresolved. The broader shared-target list is separate.",
+    "limits": "All 207 selected alignment rows have documented dispositions. MT Job 18:15 retains its joint link; the English interpretation remains a separate wording hold. The broader shared-target list is separate.",
     "not_yet_context_reviewed_selected_rows": 0,
-    "reviewed_unresolved_holds": [
+    "reviewed_unresolved_holds": [],
+    "reviewed_unresolved_wording_holds": [
       "mt/wlc/Job/18/15"
     ]
   },
@@ -739,5 +740,17 @@
       "lxx/swete/2Chr/1/11"
     ],
     "evidence": "44-separated-articles-and-dative-links.md"
+  },
+  "ot_cross_layer_article_scope": {
+    "review_signals": 14,
+    "native_verses": 13,
+    "exact": [
+      "mt/wlc/Lev/24/22",
+      "mt/wlc/Neh/7/72",
+      "lxx/swete/Esth/1/20",
+      "lxx/swete/Neh/13/25"
+    ],
+    "retained_signals": 10,
+    "evidence": "45-distinct-article-scope.md"
   }
 }

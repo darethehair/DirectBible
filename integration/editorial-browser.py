@@ -415,6 +415,30 @@ SCOPED_ARTICLES_AND_DATIVE_CASES={'mt/wlc/Josh/14/14': ('Joshua 14:14',
                          '15/1': [27],
                          '31/1': [49],
                          '29/1': [47]})}
+ARTICLE_SCOPE_RESOLUTION_CASES={'mt/wlc/Lev/24/22': ('Leviticus 24:22',
+                      {12: 'the',
+                       13: 'same',
+                       14: 'for',
+                       15: 'the',
+                       16: 'sojourner',
+                       17: 'and',
+                       18: 'the',
+                       19: 'native'},
+                      {'03VnZ/1': [12, 13, 14, 15], '03mHA/1': [12, 13, 14, 18], '03VnZ/2': [16], '03mHA/2': [19]},
+                      {'03VnZ/1': [8, 9], '03mHA/1': [11, 12], '03VnZ/2': [10], '03mHA/2': [13]}),
+ 'lxx/swete/Neh/13/25': ('Nehemiah 13:25',
+                         {27: 'by', 28: 'the', 29: 'court', 30: 'of', 31: 'the', 32: 'guard'},
+                         {'20/1': [27], '21/1': [28], '22/1': [29], '23/1': [30, 31], '24/1': [32]},
+                         {'20/1': [23, 24], '21/1': [25, 26], '22/1': [27], '23/1': [28, 29], '24/1': [30]}),
+ 'mt/wlc/Neh/7/72': ('Nehemiah 7:72',
+                     {31: 'the', 32: 'seventh', 33: 'month'},
+                     {'16EPL/1': [], '16frz/1': [31], '16EPL/2': [32], '16frz/2': [33]},
+                     {'16EPL/1': [35], '16frz/1': [33], '16EPL/2': [36], '16frz/2': [34]}),
+ 'lxx/swete/Esth/1/20': ('Esther 1:20',
+                         {3: 'the', 4: 'law', 5: 'from', 6: 'the', 7: 'king'},
+                         {'5/1': [], '6/1': [5], '7/1': [6], '3/1': [3], '4/1': [4], '8/1': [7]},
+                         {'5/1': [7, 8], '6/1': [9], '7/1': [10], '3/1': [5], '4/1': [6], '8/1': [11]})}
+SCOPED_ARTICLES_AND_DATIVE_CASES.update(ARTICLE_SCOPE_RESOLUTION_CASES)
 with sync_playwright() as w:
  b=w.chromium.launch(executable_path=os.getenv('CHROMIUM'))
  for width in (1280,390):

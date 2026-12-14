@@ -779,6 +779,36 @@ OT_SCOPED_ARTICLES_AND_DATIVE={'mt/wlc/Josh/14/14': ({3: 'became', 4: 'an', 5: '
                                  'separate article.',
                          '30/1': 'The article introducing the postpositive adjective is represented by English '
                                  'attributive order.'})}
+OT_SCOPED_ARTICLES_AND_DATIVE.update({'mt/wlc/Lev/24/22': ({12: 'the',
+                       13: 'same',
+                       14: 'for',
+                       15: 'the',
+                       16: 'sojourner',
+                       17: 'and',
+                       18: 'the',
+                       19: 'native'},
+                      [(['03VnZ/1', '03mHA/1'], [12, 13, 14], 'lexical'),
+                       ([], [15], 'supplied'),
+                       ([], [17, 18], 'supplied')],
+                      [(['03VnZ/1', '03mHA/1'], [12, 13, 14], 'lexical'),
+                       (['03VnZ/1'], [15], 'grammatical'),
+                       (['03mHA/1'], [18], 'grammatical'),
+                       ([], [17], 'supplied')],
+                      {}),
+ 'mt/wlc/Neh/7/72': ({31: 'the', 32: 'seventh', 33: 'month'},
+                     [(['16frz/1', '16EPL/1', '16EPL/2'], [31, 32], 'lexical')],
+                     [(['16frz/1'], [31], 'grammatical'), (['16EPL/2'], [32], 'lexical')],
+                     {'16EPL/1': 'The repeated article on the ordinal is not expressed separately in English '
+                                 'pre-nominal order.'}),
+ 'lxx/swete/Esth/1/20': ({3: 'the', 4: 'law', 5: 'from', 6: 'the', 7: 'king'},
+                         [(['5/1', '6/1', '7/1'], [5, 6], 'lexical')],
+                         [(['6/1'], [5], 'grammatical'), (['7/1'], [6], 'grammatical')],
+                         {'5/1': 'The article introducing the qualifying phrase is represented by English '
+                                 'attributive order, not by a separate article.'}),
+ 'lxx/swete/Neh/13/25': ({27: 'by', 28: 'the', 29: 'court', 30: 'of', 31: 'the', 32: 'guard'},
+                         [(['20/1', '21/1'], [27, 28], 'lexical')],
+                         [(['20/1'], [27], 'grammatical'), (['21/1'], [28], 'grammatical')],
+                         {})})
 CASES={
  *OT_SCOPED_ARTICLES_AND_DATIVE,
  'mt/wlc/Ps/45/18',
@@ -841,9 +871,15 @@ def confirmed(v):
         require(all(tokens[tid(v,'direct',n)]==word for n,word in words.items()),ref)
         require({n for _,tt,_ in old for n in tt}=={n for _,tt,_ in new for n in tt},ref)
         require({s for ss,_,_ in old for s in ss}=={s for ss,_,_ in new for s in ss}|set(omissions),ref)
-        for ss,tt,kind in old:
-            v['edges'].remove(exact_edge(v,'direct',ss,tt,kind))
-        v['edges'].extend(edge(v,'direct',ss,tt,kind) for ss,tt,kind in new)
+        previous=[exact_edge(v,'direct',ss,tt,kind) for ss,tt,kind in old]
+        for e in previous:
+            v['edges'].remove(e)
+        for ss,tt,kind in new:
+            e=edge(v,'direct',ss,tt,kind)
+            if kind=='supplied':
+                prior,=[x for x in previous if x['relation']=='supplied' and set(e['target_ids'])<=set(x['target_ids'])]
+                e={**prior,**e}
+            v['edges'].append(e)
         for sid,reason in omissions.items():
             a,=[a for a in v['accounting'] if a['id']==ref+'/src/'+sid and a['layer']=='direct']
             require(a['status']=='linked',a)
