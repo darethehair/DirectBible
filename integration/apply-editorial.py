@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build private DirectBible editorial data from the verified, unmodified upstream inputs."""
 import argparse
-from collections import defaultdict
+from collections import defaultdict, Counter
 from copy import deepcopy
 import gzip
 import hashlib
@@ -9,6 +9,7 @@ import json
 import re
 import subprocess
 from pathlib import Path
+from mt_titles import apply_names, cat
 
 def require(condition, message):
     if not condition:
@@ -87,19 +88,23 @@ def move(v, ss, src_targets, old, old_targets, n, former='lexical'):
 def rewrite(v,k,changes):
     """Replace or remove exact rendered tokens without renumbering unaffected occurrences."""
     l=v['layers'][k]
-    at=0; parts=[]; count=0; keep=[]; length=0
+    at=0; parts=[]; count=0; keep=[]; length=0; trim=False
     for t in l['tokens']:
         start,end=t['start'],t['end']
         surface=t['surface']
         gap=l['text'][at:start]
         require(l['text'][start:end]==surface,(v['id'],t['id'],'invalid offset'))
         at=end
+        if trim:
+            require(gap.startswith(' '),(v['id'],t['id'],'expected following space'))
+            gap=gap[1:]; trim=False
         if t['id'] in changes:
             old,new=changes[t['id']]
             require(surface==old,(v['id'],t['id'],old,surface))
             count+=1
             if new is None:
-                require(gap==' ',(v['id'],t['id'],'unexpected deletion gap',gap))
+                if gap!=' ':
+                    parts.append(gap);length+=len(gap);trim=True
                 continue
             surface=new
         parts.extend((gap,surface))
@@ -135,6 +140,7 @@ def validate_ot(v):
 CASES={
  'mt/wlc/Josh/24/31','mt/wlc/Neh/7/69','lxx/swete/Neh/20/33','lxx/swete/Exod/23/13',
  'lxx/swete/2Chr/28/25','lxx/swete/Job/6/10','lxx/swete/Mal/2/14','lxx/swete/Isa/40/10','mt/wlc/1Sam/20/25',
+ 'mt/wlc/Isa/47/1','mt/wlc/Isa/47/5',
 }
 
 def confirmed(v):
@@ -166,6 +172,14 @@ def confirmed(v):
     elif ref=='mt/wlc/1Sam/20/25':
         v['edges'].remove(exact_edge(v,'direct',[],[12],'supplied'))
         change(v,'direct',{12:('the',None)})
+    elif ref=='mt/wlc/Isa/47/1':
+        e=exact_edge(v,'direct',['2357j/1','23q4X/1','23UZE/1','23UZE/2'],[28])
+        exact_edge(v,'direct',['23q4X/1'],[32,33])
+        e['source_ids'].remove(ref+'/src/23q4X/1')
+    elif ref=='mt/wlc/Isa/47/5':
+        e=exact_edge(v,'direct',['23fVc/1','23tt5/1','23Cjr/1','23Cjr/2'],[14])
+        exact_edge(v,'direct',['23tt5/1'],[18,19])
+        e['source_ids'].remove(ref+'/src/23tt5/1')
     else:
         raise ValueError(ref)
 
@@ -191,21 +205,63 @@ def apply(base,out,pins):
     files[key]=dump(d);manifest['nt'][key]={'input':sha(raw),'output':sha(files[key]),'verse':'2:9'}
     ck='ot/corpus/index.json'; idxraw=(base/ck).read_bytes()
     require(sha(idxraw)==pins['files'][ck],ck)
-    idx=json.loads(idxraw); oldidx=deepcopy(idx); changed=set()
+    idx=json.loads(idxraw); oldidx=deepcopy(idx); changed=set(); changed_cases=set(); corrected_meta=set()
+    tally=Counter(); names=Counter()
+    metadata=read(Path(__file__).with_name('swete-metadata-corrections.json'))
+    prose=read(Path(__file__).with_name('prose-duplicate-corrections.json'))
+    corrected_prose=set()
+    stripped_metadata=lambda t: [{**{k:v for k,v in w.items() if k not in ('morphology','components')},
+        'components':[{k:v for k,v in c.items() if k not in ('morphology','lemma_id')} for c in w['components']]} for w in t]
+
     for part in idx['parts']['verses']:
         key='ot/corpus/'+part['file']
-        if key not in pins['files']: continue
+        require(re.fullmatch(r'verses-[0-9a-f]{64}\.json\.gz',part['file']),key)
         raw=(base/key).read_bytes()
-        require(sha(raw)==pins['files'][key],key)
+        require(sha(raw)==part['file'][7:71],key)
         rows=json.loads(gzip.decompress(raw)); found=[]
         require(len(rows)==part['count'],key)
         for v in rows:
             ref=v['id']
-            if ref not in CASES: continue
+            if ref.startswith('mt/wlc/'):
+                names.update(cat(c) for c in sources(v).values())
+            original_identity=lambda: (v['id'],v['native_reference'],v['source_artifact'],v['source_text'],stripped_metadata(v['source_tokens']),v['layers']['transliteration'])
+            pinned=original_identity()
+            did_change=False
+            if ref in CASES:
+                confirmed(v); changed_cases.add(ref);did_change=True
+            if ref in metadata:
+                cs=sources(v)
+                parents={w['id']:w for w in v['source_tokens']}
+                for row in metadata[ref]:
+                    c=cs[row['id']]
+                    require(c['surface']==row['surface'] and c['lemma_id']==row['old'],row)
+                    c['lemma_id']=row['new']
+                    if row.get('morphology'):
+                        c['morphology']=row['morphology']
+                        w=parents[c['parent_id']]
+                        if len(w['components'])==1:
+                            w['morphology']=row['morphology']
+                    corrected_meta.add(row['id'])
+                did_change=True
+            if ref in prose:
+                tok={t['id']:t for t in v['layers']['direct']['tokens']}
+                fixes={}
+                for row in prose[ref]:
+                    drop,keep=row['remove'],row['keep']
+                    require(tok[drop]['surface']==row['old'] and tok[keep]['surface']==row['kept'],row)
+                    inbound=lambda tid:[e for e in v['edges'] if e['target_layer']=='direct' and tid in e['target_ids']]
+                    es=inbound(drop)
+                    require(es and all(e['relation']=='supplied' and e['target_ids']==[drop] for e in es),row)
+                    require(inbound(keep) and all(e['source_ids'] for e in inbound(keep)),row)
+                    for e in es: v['edges'].remove(e)
+                    fixes[drop]=(row['old'],None)
+                    corrected_prose.add(drop)
+                rewrite(v,'direct',fixes)
+                did_change=True
+            title=apply_names(v,rewrite,require,tally)
+            if not (did_change or title): continue
             require(ref not in changed,ref)
-            pinned={k:deepcopy(v[k]) for k in ('id','native_reference','source_artifact','source_text','source_tokens')}
-            confirmed(v)
-            require(all(v[k]==vv for k,vv in pinned.items()),(ref,'pinned source changed'))
+            require(original_identity()==pinned,(ref,'pinned source changed'))
             validate_ot(v)
             changed.add(ref);found.append(ref)
         if not found: continue
@@ -214,7 +270,14 @@ def apply(base,out,pins):
         files['ot/corpus/'+new]=zr
         part['file']=new
         manifest['ot'][key]={'input':sha(raw),'output':sha(zr),'file':new,'verses':found}
-    require(changed==CASES,('missing OT verses',CASES-changed))
+    require(changed_cases==CASES,('missing OT verses',CASES-changed_cases))
+    require(corrected_meta=={r['id'] for rows in metadata.values() for r in rows},'incomplete metadata corrections')
+    require(names['YHWH']==6828 and names['Yah']==50,names)
+    manifest['mt_title_occurrences']={k:v for k,v in names.items() if k}
+    manifest['mt_title_edits']={' / '.join(k):v for k,v in sorted(tally.items())}
+    manifest['swete_metadata_corrections']=sorted(corrected_meta)
+    require(corrected_prose=={r['remove'] for rows in prose.values() for r in rows},'incomplete duplicate-word corrections')
+    manifest['removed_redundant_supplied_tokens']=sorted(corrected_prose)
     require(idx['navigation']==oldidx['navigation'] and idx['parts']['correspondence']==oldidx['parts']['correspondence'],'native navigation changed')
     files[ck]=dump(idx)
     manifest['ot_index']={'input':sha(idxraw),'output':sha(files[ck])}
