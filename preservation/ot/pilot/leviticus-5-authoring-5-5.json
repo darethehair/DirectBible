@@ -1,0 +1,64 @@
+{
+  "5": {
+    "mt": {
+      "transliteration": "wə|hāyāh|ḵî|yeʾšam|lə|ʾaḥaṯ|mē|ʾēlleh|wə|hiṯwaddāh|ʾăšer|ḥāṭāʾ|ʿālê|hā",
+      "literal": "and|it shall be|when|he incurs guilt|for|one|from|these|and|he shall confess|which|he sinned|upon|it",
+      "direct": "1:And|2:it shall be|3:when|4:he incurs guilt|5:for|6:one|7:of|8:these|,|9:then|10:he shall confess|11:what|12:he sinned|13:upon|14:it|.",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "kai|exagoreusei|tēn|hamartian|peri|hōn|hēmartēken|kat|autēs",
+      "literal": "and|he will confess|the|sin|concerning|which things|he has sinned|against|it",
+      "direct": "1:And|2:he will confess|3:the|4:sin|5:concerning|6:which matters|7:he has sinned|8:against|9:it|.",
+      "omit": {},
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐξαγορεύω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἁμαρτία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "ὅς",
+          "REL.GEN.PL.N"
+        ],
+        [
+          "ἁμαρτάνω",
+          "V.PERF.ACT.IND.3SG"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ],
+      "source_ref": [
+        5,
+        5,
+        null
+      ],
+      "notes": [
+        "The final κατ αὐτῆς has an uncertain referent; retained without adding the MT conditional clause."
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek has confession but lacks the MT opening conditional."
+  }
+}

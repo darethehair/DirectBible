@@ -1,0 +1,90 @@
+name: Build pinned Acts DGT batch
+on:
+  push:
+    paths:
+      - 'scripts/extract-stepbible-acts.mjs'
+      - 'scripts/build-acts.py'
+      - 'scripts/audit-acts.py'
+      - 'scripts/repair-acts-final.py'
+      - 'scripts/apply-master-reviewed-batch26.py'
+      - 'scripts/audit-acts-hover-review.py'
+      - 'scripts/epistle_common.py'
+      - 'scripts/alignment_repair.py'
+      - 'scripts/preserve-reviewed-alignments.py'
+      - 'data/authoring/acts-*-dgt.tsv'
+  workflow_dispatch:
+    inputs:
+      start_chapter:
+        required: true
+        default: '1'
+      end_chapter:
+        required: true
+        default: '28'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: dgt-acts-authoring
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      START_CHAPTER: ${{ github.event.inputs.start_chapter || '1' }}
+      END_CHAPTER: ${{ github.event.inputs.end_chapter || '28' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Determine authored Acts range on push
+        if: github.event_name == 'push'
+        run: |
+          latest=$(find data/authoring -maxdepth 1 -type f -name 'acts-??-dgt.tsv' -printf '%f\n' | sed -E 's/^acts-([0-9]{2})-dgt\.tsv$/\1/' | sort -n | tail -1)
+          test -n "$latest"
+          echo "START_CHAPTER=1" >> "$GITHUB_ENV"
+          echo "END_CHAPTER=$((10#$latest))" >> "$GITHUB_ENV"
+      - name: Snapshot reviewed Acts alignments
+        run: python scripts/preserve-reviewed-alignments.py save acts /tmp/acts-reviewed.json
+      - name: Extract pinned SBLGNT and TAGNT
+        run: node scripts/extract-stepbible-acts.mjs
+      - name: Build Acts range
+        run: python scripts/preserve-certification.py python scripts/build-acts.py
+      - name: Apply reviewed alignment quality overrides
+        run: python scripts/preserve-certification.py python scripts/apply-quality-overrides.py
+      - name: Repair deterministic/reviewed Acts links after overrides
+        run: python scripts/preserve-certification.py python scripts/repair-acts-final.py
+      - name: Reapply reviewed master narrowing corrections
+        run: python scripts/preserve-certification.py python scripts/apply-master-reviewed-batch26.py
+      - name: Restore reviewed Acts alignments before final audit
+        run: python scripts/preserve-certification.py python scripts/preserve-reviewed-alignments.py restore acts /tmp/acts-reviewed.json
+      - name: Audit Acts range
+        run: python scripts/audit-acts.py
+      - name: Produce structural Acts hover review queue
+        run: python scripts/audit-acts-hover-review.py
+      - name: Commit clean generated Acts range
+        id: publish-authoring
+        run: |
+          git config user.name "DGTBible authoring bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/acts/*.json data/sources/step-acts-*.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate QA-clean Acts $START_CHAPTER-$END_CHAPTER batch"
+            git reset --hard HEAD
+            for attempt in 1 2 3; do
+              if git pull --rebase origin main && python scripts/preserve-certification.py --check && git push; then
+                echo "pushed=true" >> "$GITHUB_OUTPUT"
+                break
+              fi
+              if [ "$attempt" = 3 ]; then exit 1; fi
+              sleep 2
+            done
+          fi
+      - name: Dispatch conservative master cleanup
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run conservative-master-cleanup.yml --ref main
+
+      - name: Dispatch Pages deployment
+        if: steps.publish-authoring.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

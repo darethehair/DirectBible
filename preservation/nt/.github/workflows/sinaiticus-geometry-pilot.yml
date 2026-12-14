@@ -1,0 +1,31 @@
+name: Sinaiticus geometry pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/sinaiticus-geometry-pilot.*'
+      - 'scripts/sinaiticus-geometry-joint.mjs'
+      - 'scripts/sinaiticus-geometry-joint-v3.mjs'
+      - '.github/workflows/sinaiticus-geometry-pilot.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install Pillow
+      - run: python scripts/sinaiticus-geometry-pilot.py --full
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sinaiticus-geometry-full-nt
+          path: geometry-pilot/

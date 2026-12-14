@@ -1,0 +1,571 @@
+{
+  "6": {
+    "mt": {
+      "transliteration": "wə|hip̄šîṭ|ʾeṯ|hā|ʿōlāh|wə|nittaḥ|ʾōṯā|h|li|nəṯāḥê|hā",
+      "literal": "and|he shall skin|~Direct object marker|the|burnt offering|and|he shall cut up|~Direct object marker|it|into|pieces|its",
+      "direct": "1:And|2:he shall skin|4:the|5:burnt offering|6:and|7:he shall cut|9:it|7:up|10:into|12:its|11:pieces|.",
+      "omit": {
+        "3": "Direct object marker",
+        "8": "Direct object marker"
+      }
+    },
+    "lxx": {
+      "transliteration": "ekdeirantes|ekdeirantes|to|holokautōma|meliousin|auto|kata|melē",
+      "literal": "having skinned|having skinned|the|whole burnt offering|they will cut up|it|according to|pieces",
+      "direct": "1:Having skinned|3:the|4:whole burnt offering|,|2:having skinned|+:it~Supplied for English syntax|,|5:they will cut|6:it|5:up|7:into|8:pieces|.",
+      "omit": {},
+      "morphology": [
+        [
+          "ἐκδέρω",
+          "V.AOR.ACT.PTCP.NOM.PL.M"
+        ],
+        [
+          "ἐκδέρω",
+          "V.AOR.ACT.PTCP.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὁλοκαύτωμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "μελίζω",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.N"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "μέλος",
+          "N.ACC.PL.N"
+        ]
+      ],
+      "source_ref": [
+        1,
+        6,
+        null
+      ],
+      "notes": [
+        "The pinned Greek repeats ἐκδείραντες; both occurrences are retained."
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek repeats the skinning participle and uses a plural subject."
+  },
+  "7": {
+    "mt": {
+      "transliteration": "wə|nāṯənû|bənê|ʾahărōn|ha|kōhēn|ʾēš|ʿal|ha|mmizbēaḥ|wə|ʿārəḵû|ʿēṣîm|ʿal|hā|ʾēš",
+      "literal": "and|shall put|sons of|Aaron|the|priest|fire|on|the|altar|and|shall arrange|wood|on|the|fire",
+      "direct": "1:And|3:the sons of|4:Aaron|,|5:the|6:priest|,|2:shall put|7:fire|8:on|9:the|10:altar|11:and|12:shall arrange|13:wood|14:on|15:the|16:fire|.",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "kai|epithēsousin|hoi|hyioi|Aarōn|hoi|hierais|pyr|epi|to|thysiastērion|kai|epistoibasousin|xyla|epi|to|pyr",
+      "literal": "and|will put|the|sons|of Aaron|the|priests|fire|on|the|altar|and|will arrange|wood|on|the|fire",
+      "direct": "1:And|3:the|4:sons|5:of Aaron|,|6:the|7:priests|,|2:will put|8:fire|9:on|10:the|11:altar|12:and|13:will arrange|14:wood|15:on|16:the|17:fire|.",
+      "omit": {},
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιτίθημι",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἀαρὼν",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.PL.M"
+        ],
+        [
+          "πῦρ",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "θυσιαστήριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιστοιβάζω",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "ξύλον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πῦρ",
+          "N.ACC.SG.N"
+        ]
+      ],
+      "source_ref": [
+        1,
+        7,
+        null
+      ],
+      "notes": [
+        "Pinned ἱεραῖς is understood contextually as priests."
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "MT has Aaron the priest; Greek identifies the sons as priests."
+  },
+  "8": {
+    "mt": {
+      "transliteration": "wə|ʿārəḵû|bənê|ʾahărōn|ha|kōhănîm|ʾēṯ|ha|nnəṯāḥîm|ʾeṯ|hā|rōʾš|wə|ʾeṯ|ha|pāḏer|ʿal|hā|ʿēṣîm|ʾăšer|ʿal|hā|ʾēš|ʾăšer|ʿal|ha|mmizbēaḥ",
+      "literal": "and|shall arrange|sons of|Aaron|the|priests|~Direct object marker|the|pieces|~Direct object marker|the|head|and|~Direct object marker|the|fat|on|the|wood|which|on|the|fire|which|on|the|altar",
+      "direct": "1:And|3:the sons of|4:Aaron|,|5:the|6:priests|,|2:shall arrange|8:the|9:pieces|,|11:the|12:head|13:and|15:the|16:fat|17:on|18:the|19:wood|20:which|+:is~Supplied for English syntax|21:on|22:the|23:fire|24:which|+:is~Supplied for English syntax|25:on|26:the|27:altar|.",
+      "omit": {
+        "7": "Direct object marker",
+        "10": "Direct object marker",
+        "14": "Direct object marker"
+      }
+    },
+    "lxx": {
+      "transliteration": "kai|epistoibasousin|hoi|hyioi|Aarōn|hoi|hierais|ta|dichotomēmata|kai|tēn|kephalēn|kai|to|stear|epi|ta|xyla|ta|epi|tou|pyros|ta|onta|epi|tou|thysiastēriou",
+      "literal": "and|will arrange|the|sons|of Aaron|the|priests|the|cut pieces|and|the|head|and|the|fat|on|the|wood|the|on|the|fire|the|being|on|the|altar",
+      "direct": "1:And|3:the|4:sons|5:of Aaron|,|6:the|7:priests|,|2:will arrange|8:the|9:cut pieces|10:and|11:the|12:head|13:and|14:the|15:fat|16:on|17:the|18:wood|19:that is|20:on|21:the|22:fire|23:that|24:is|25:on|26:the|27:altar|.",
+      "omit": {},
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιστοιβάζω",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ααρὼν",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "διχοτόμημα",
+          "N.ACC.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "κεφαλή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "στέαρ",
+          "N.NOM.SG.N"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ξύλον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.N"
+        ],
+        [
+          "πυρός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.PTCP.ACC.PL.N"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.N"
+        ],
+        [
+          "θυσιαστήριον",
+          "N.GEN.SG.N"
+        ]
+      ],
+      "source_ref": [
+        1,
+        8,
+        null
+      ],
+      "notes": [
+        "Pinned ἱεραῖς is understood as priests."
+      ]
+    }
+  },
+  "9": {
+    "mt": {
+      "transliteration": "wə|qirb|ô|û|ḵərāʿāy|w|yirḥaṣ|ba|mmāyim|wə|hiqṭîr|ha|kōhēn|ʾeṯ|ha|kkōl|ha|mmizbēḥā|āh|ʿōlāh|ʾiššēh|rêaḥ|nîḥôaḥ|la|YHWH",
+      "literal": "and|inner parts|its|and|legs|its|he shall wash|in the|water|and|shall burn as smoke|the|priest|~Direct object marker|the|all|the|altar|toward|a burnt offering|a fire offering|aroma of|soothing|to|Yahweh",
+      "direct": "1:And|7:he shall wash|3:its|2:inner parts|4:and|6:its|5:legs|8:in|9:water|,|10:and|12:the|13:priest|11:shall burn as smoke|16:everything|19:on|17:the|18:altar|,|20:a burnt offering|,|21:a fire offering|,|22:an aroma of|23:soothing|24:to|25:Yahweh|.",
+      "omit": {
+        "14": "Direct object marker",
+        "15": "Article absorbed into everything"
+      }
+    },
+    "lxx": {
+      "transliteration": "ta|de|ia|autou|kai|tous|podas|plynousin|hydati|kai|epithēsousin|hoi|ta|panta|epi|to|thysiastērion|karpōma|estin|thysia|osmē|euōdias|tōi|kyriōi",
+      "literal": "the|but|~Unresolved fragment|its|and|the|feet|they will wash|with water|and|will put|the|the|all|on|the|altar|an offering|it is|a sacrifice|an aroma|of fragrance|to the|Lord",
+      "direct": "2:But|8:they will wash|1:the|+:thing~Supplied for incomplete nominal phrase|4:of it|5:and|6:the|7:feet|9:with water|,|10:and|12:the|+:ones~Supplied to express the incomplete subject|11:will put|14:everything|15:on|16:the|17:altar|;|19:it is|18:an offering|,|20:a sacrifice|,|21:an aroma|22:of fragrance|23:to the|24:Lord|.",
+      "omit": {
+        "3": "Unresolved fragment",
+        "13": "Article absorbed into everything"
+      },
+      "morphology": [
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "ἴα",
+          "FRAGMENT"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "πούς",
+          "N.ACC.PL.M"
+        ],
+        [
+          "πλύνω",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "ὕδωρ",
+          "N.DAT.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιτίθημι",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "θυσιαστήριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "κάρπωμα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "θυσία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ὀσμή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "εὐωδία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.DAT.SG.M"
+        ]
+      ],
+      "source_ref": [
+        1,
+        9,
+        null
+      ],
+      "notes": [
+        "The pinned ἴα fragment and incomplete subject οἱ are retained. The English supplies only a generic noun to represent the incomplete clause; the Hebrew parallel suggests inner parts but that noun is not restored in Greek."
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek has fragmentary wording in the washing and placement clauses."
+  },
+  "10": {
+    "mt": {
+      "transliteration": "wə|ʾim|min|ha|ṣṣōʾn|qorbān|ô|min|ha|kəśāḇîm|ʾô|min|hā|ʿizzîm|lə|ʿōlāh|zāḵār|tāmîm|yaqrîḇe|nnû",
+      "literal": "and|if|from|the|flock|offering|his|from|the|sheep|or|from|the|goats|for|a burnt offering|a male|unblemished|he shall bring|it",
+      "direct": "1:And|2:if|7:his|6:offering|+:is~Supplied for English syntax|3:from|4:the|5:flock|,|8:from|9:the|10:sheep|11:or|12:from|13:the|14:goats|15:for|16:a burnt offering|,|19:he shall bring|20:it|+:as an~Supplied for English syntax|18:unblemished|17:male|.",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "Ean|de|apo|tōn|probatōn|to|dōron|autou|tōi|kyriōi|apo|te|tōn|arnōn|kai|tōn|eriphōn|eis|holokautōma|arsen|amōmon|prosaxei|auto|kai|epithēsei|tēn|cheira|epi|tēn|kephalēn|autou",
+      "literal": "if|but|from|the|sheep|the|gift|his|to the|Lord|from|both|the|lambs|and|the|kids|for|a whole burnt offering|a male|unblemished|he will bring|it|and|he will lay|the|hand|on|the|head|its",
+      "direct": "2:But|1:if|8:his|7:gift|+:is~Supplied for English syntax|3:from|4:the|5:sheep|9:to the|10:Lord|,|11:from|12:both|13:the|14:lambs|15:and|16:the|17:kids|18:for|19:a whole burnt offering|,|22:he will bring|23:it|+:as an~Supplied for English syntax|21:unblemished|20:male|24:and|25:he will lay|26:the|27:hand|28:on|31:its|30:head|.",
+      "omit": {
+        "6": "Article absorbed by possessive",
+        "29": "Article absorbed by possessive"
+      },
+      "morphology": [
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.N"
+        ],
+        [
+          "πρόβατον",
+          "N.GEN.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "δῶρον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "τε",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἀρήν",
+          "N.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἔριφος",
+          "N.GEN.PL.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁλοκαύτωμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἄρσην",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "ἄμωμος",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "προσάγω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιτίθημι",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "χείρ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "κεφαλή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.N"
+        ]
+      ],
+      "source_ref": [
+        1,
+        10,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek adds the laying of the hand on the head."
+  }
+}

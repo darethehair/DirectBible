@@ -1,0 +1,48 @@
+{
+ "6":{
+  "mt":{
+    "transliteration":"wa|yyōʾmer|ʾĕlōhîm|yəhî|rāqîaʿ|bə|ṯôḵ|ha|mmāyim|wi|hî|maḇdîl|bên|mayim|lā|māyim",
+    "literal":"And|said|God|Let there be|an expanse|in|the midst of|the|waters|and|let it be|separating|between|waters|from|waters",
+    "direct":"1:And|3:God|2:said|,|“|4:Let there be|+:an~English indefinite article|5:expanse|6:in|7:the midst of|8:the|9:waters|,|10:and|11:let it|12:separate|14:waters|15:from|16:waters|.”",
+    "omit":{"13":"Between expressed by the English separate-from construction"}
+  },
+  "lxx":{
+    "morphology":[["καί","CONJ"],["λέγω","V.AOR.ACT.IND.3SG"],["ὁ","ART.NOM.SG.M"],["θεός","N.NOM.SG.M"],["γίνομαι","V.AOR.PASS.IMP.3SG"],["στερέωμα","N.NOM.SG.N"],["ἐν","PREP"],["μέσος","ADJ.DAT.SG.N"],["ὁ","ART.GEN.SG.N"],["ὕδωρ","N.GEN.SG.N"],["καί","CONJ"],["εἰμί","V.PRES.ACT.IMP.3SG"],["διαχωρίζω","V.PRES.ACT.PTCP.NOM.SG.N"],["ἀνά","PREP"],["μέσος","ADJ.ACC.SG.N"],["ὕδωρ","N.GEN.SG.N"],["καί","CONJ"],["ὕδωρ","N.GEN.SG.N"],["καί","CONJ"],["γίνομαι","V.AOR.MID.IND.3SG"],["οὕτως","ADV"]],
+    "transliteration":"Kai|eipen|ho|theos|Genēthētō|stereōma|en|mesōi|tou|hydatos|kai|estō|diachōrizon|ana|meson|hydatos|kai|hydatos|kai|egeneto|houtōs",
+    "literal":"And|said|the|God|Let there come to be|a firm structure|in|the midst of|the|water|and|let it be|separating|in|the midst of|water|and|water|and|it came to be|so",
+    "direct":"1:And|4:God|2:said|,|“|5:Let there come to be|+:a~English indefinite article|6:firm structure|7:in|8:the midst of|9:the|10:water|,|11:and|12:let it|13:separate|16:water|14:from|18:water|.”|19:And|20:it came to be|21:so|.",
+    "omit":{"3":"Article before God unexpressed in English","15":"Directional noun absorbed in the English separate-from construction","17":"English from replaces the Greek and construction"},
+    "notes":["Swete has “and it came to be so” in verse 6. The MT has the corresponding statement in verse 7."]
+  }
+ },
+ "7":{
+  "mt":{
+    "transliteration":"wa|yyaʿaś|ʾĕlōhîm|ʾeṯ|hā|rāqîaʿ|wa|yyaḇdēl|bên|ha|mmayim|ʾăšer|mi|ttaḥaṯ|lā|rāqîaʿ|û|ḇên|ha|mmayim|ʾăšer|mē|ʿal|lā|rāqîaʿ|wa|yəhî|ḵēn",
+    "literal":"And|made|God|~Direct-object marker|the|expanse|and|separated|between|the|waters|which|from|under|the|expanse|and|between|the|waters|which|from|above|the|expanse|and|it was|so",
+    "direct":"1:And|3:God|2:made|5:the|6:expanse|7:and|8:separated|10:the|11:waters|12:that|+:were~English copula supplied in the Hebrew relative clause|14:under|15:the|16:expanse|18:from|19:the|20:waters|21:that|+:were~English copula supplied in the Hebrew relative clause|23:above|24:the|25:expanse|.|26:And|27:it was|28:so|.",
+    "omit":{"4":"Direct-object marker","9":"First between absorbed in the English separated-from construction","13":"Source prefix forms the spatial expression with under","17":"English from replaces the Hebrew and-between construction","22":"Source prefix forms the spatial expression with above"}
+  },
+  "lxx":{
+    "morphology":[["καί","CONJ"],["ποιέω","V.AOR.ACT.IND.3SG"],["ὁ","ART.NOM.SG.M"],["θεός","N.NOM.SG.M"],["ὁ","ART.ACC.SG.N"],["στερέωμα","N.ACC.SG.N"],["καί","CONJ"],["διαχωρίζω","V.AOR.ACT.IND.3SG"],["ὁ","ART.NOM.SG.M"],["θεός","N.NOM.SG.M"],["ἀνά","PREP"],["μέσος","ADJ.ACC.SG.N"],["ὁ","ART.GEN.SG.N"],["ὕδωρ","N.GEN.SG.N"],["ὅς","REL.NOM.SG.N"],["εἰμί","V.IMPF.ACT.IND.3SG"],["ὑποκάτω","PREP"],["ὁ","ART.GEN.SG.N"],["στερέωμα","N.GEN.SG.N"],["καί","CONJ"],["ἀνά","PREP"],["μέσος","ADJ.ACC.SG.N"],["ὁ","ART.GEN.SG.N"],["ὕδωρ","N.GEN.SG.N"],["ὁ","ART.GEN.SG.N"],["ἐπάνω","PREP"],["ὁ","ART.GEN.SG.N"],["στερέωμα","N.GEN.SG.N"]],
+    "transliteration":"kai|epoiēsen|ho|theos|to|stereōma|kai|diechōrisen|ho|theos|ana|meson|tou|hydatos|ho|ēn|hypokatō|tou|stereōmatos|kai|ana|meson|tou|hydatos|tou|epanō|tou|stereōmatos",
+    "literal":"And|made|the|God|the|firm structure|and|separated|the|God|in|the midst of|the|water|which|was|under|the|firm structure|and|in|the midst of|the|water|the one|above|the|firm structure",
+    "direct":"1:And|4:God|2:made|5:the|6:firm structure|.|7:And|10:God|8:separated|13:the|14:water|15:that|16:was|17:under|18:the|19:firm structure|21:from|23:the|24:water|26:above|27:the|28:firm structure|.",
+    "omit":{"3":"Article before God unexpressed in English","9":"Article before God unexpressed in English","11":"First preposition absorbed in the English separated-from construction","12":"First directional noun absorbed in the English separated-from construction","20":"English from replaces the Greek coordination","22":"Second directional noun absorbed in the English separated-from construction","25":"The repeated article introduces the modifying phrase and is unexpressed in English"}
+  }
+ },
+ "8":{
+  "mt":{
+    "transliteration":"wa|yyiqrāʾ|ʾĕlōhîm|lā|rāqîaʿ|šāmayim|wa|yəhî|ʿereḇ|wa|yəhî|ḇōqer|yôm|šēnî",
+    "literal":"And|called|God|to the|expanse|heavens|and|there was|evening|and|there was|morning|day|second",
+    "direct":"1:And|3:God|2:called|4:the|5:expanse|6:Heavens|.|7:And|8:there was|9:evening|,|10:and|11:there was|12:morning|—|+:the~English definite article before the ordinal|14:second|13:day|."
+  },
+  "lxx":{
+    "morphology":[["καί","CONJ"],["καλέω","V.AOR.ACT.IND.3SG"],["ὁ","ART.NOM.SG.M"],["θεός","N.NOM.SG.M"],["ὁ","ART.ACC.SG.N"],["στερέωμα","N.ACC.SG.N"],["οὐρανός","N.ACC.SG.M"],["καί","CONJ"],["ὁράω","V.AOR.ACT.IND.3SG"],["ὁ","ART.NOM.SG.M"],["θεός","N.NOM.SG.M"],["ὅτι","CONJ"],["καλός","ADJ.NOM.SG.N"],["καί","CONJ"],["γίνομαι","V.AOR.MID.IND.3SG"],["ἑσπέρα","N.NOM.SG.F"],["καί","CONJ"],["γίνομαι","V.AOR.MID.IND.3SG"],["πρωί","ADV"],["ἡμέρα","N.NOM.SG.F"],["δεύτερος","ADJ.NOM.SG.F"]],
+    "transliteration":"kai|ekalesen|ho|theos|to|stereōma|ouranon|kai|iden|ho|theos|hoti|kalon|kai|egeneto|hespera|kai|egeneto|prōi|hēmera|deutera",
+    "literal":"And|called|the|God|the|firm structure|heaven|and|saw|the|God|that|good|and|came|evening|and|came|morning|day|second",
+    "direct":"1:And|4:God|2:called|5:the|6:firm structure|7:Heaven|.|8:And|11:God|9:saw|12:that|+:it was~English subject and copula in the Greek verbless clause|13:good|.|14:And|16:evening|15:came|,|17:and|19:morning|18:came|—|+:the~English definite article before the ordinal|21:second|20:day|.",
+    "omit":{"3":"Article before God unexpressed in English","10":"Article before God unexpressed in English"},
+    "notes":["The judgment that it was good is present here in Swete and absent from the MT."]
+  }
+ }
+}

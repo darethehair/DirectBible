@@ -1,0 +1,465 @@
+{
+  "6": {
+    "mt": {
+      "transliteration": "pāṯôṯ|ʾōṯā|h|pittîm|wə|yāṣaqtā|ʿālê|hā|šāmen|minḥā|hîʾ",
+      "literal": "break|~Direct object marker|it|pieces|and|you shall pour|upon|it|oil|a grain offering|it",
+      "direct": "1:Break|3:it|+:into~Supplied for English syntax|4:pieces|5:and|6:you shall pour|9:oil|7:upon|8:it|;|11:it|+:is~Supplied for English syntax|10:a grain offering|.",
+      "omit": {
+        "2": "Direct object marker"
+      }
+    },
+    "lxx": {
+      "transliteration": "kai|diathrypseis|auta|klasmata|kai|epicheeis|ep|auta|elaion|thysia|estin|Tyriōi",
+      "literal": "and|you will break up|them|pieces|and|you will pour|upon|them|oil|a sacrifice|it is|to a Tyrian",
+      "direct": "1:And|2:you will break|3:them|2:up|+:into~Supplied for English syntax|4:pieces|5:and|6:you will pour|9:oil|7:upon|8:them|;|11:it is|10:a sacrifice|12:to a Tyrian|.",
+      "omit": {},
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "διαθρύπτω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.N"
+        ],
+        [
+          "κλάσμα",
+          "N.ACC.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιχέω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.N"
+        ],
+        [
+          "ἔλαιον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "θυσία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "Τύριος",
+          "ADJ.DAT.SG.M"
+        ]
+      ],
+      "source_ref": [
+        2,
+        6,
+        null
+      ],
+      "notes": [
+        "The pinned Τυρίῳ is retained as 'to a Tyrian'; it appears anomalous in context."
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek has plural objects and anomalous concluding wording."
+  },
+  "7": {
+    "mt": {
+      "transliteration": "wə|ʾim|minḥaṯ|marḥešeṯ|qorbāne|ḵā|sōleṯ|ba|ššemen|tēʿāśeh",
+      "literal": "and|if|a grain offering of|a pan|offering|your|fine flour|in the|oil|it shall be made",
+      "direct": "1:And|2:if|6:your|5:offering|+:is~Supplied for English syntax|3:a grain offering of|4:a pan|,|10:it shall be made|+:of~Supplied for English syntax|7:fine flour|8:with|9:oil|.",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "ean|de|thysia|apo|escharas|to|dōron|sou|en|elaiōi|poiēthēsetai",
+      "literal": "if|but|a sacrifice|from|a hearth|the|gift|your|in|oil|it will be made",
+      "direct": "2:But|1:if|8:your|7:gift|+:is~Supplied for English syntax|3:a sacrifice|4:from|5:a hearth|,|11:it will be made|9:in|10:oil|.",
+      "omit": {
+        "6": "Article absorbed by possessive"
+      },
+      "morphology": [
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "θυσία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ἐσχάρα",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "δῶρον",
+          "N.NOM.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ἔλαιον",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ποιέω",
+          "V.FUT.PASS.IND.3SG"
+        ]
+      ],
+      "source_ref": [
+        2,
+        7,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek mentions a hearth and lacks fine flour."
+  },
+  "8": {
+    "mt": {
+      "transliteration": "wə|hēḇēʾṯā|ʾeṯ|ha|mminḥāh|ʾăšer|yēʿāśeh|mē|ʾēlleh|la|YHWH|wə|hiqrîḇā|h|ʾel|ha|kōhēn|wə|higgîšā|h|ʾel|ha|mmizbēaḥ",
+      "literal": "and|you shall bring|~Direct object marker|the|grain offering|which|is made|from|these|to|Yahweh|and|he shall bring near|it|to|the|priest|and|he shall present|it|to|the|altar",
+      "direct": "1:And|2:you shall bring|4:the|5:grain offering|6:which|7:is made|8:from|9:these|10:to|11:Yahweh|,|12:and|13:he shall bring|14:it|15:to|16:the|17:priest|18:and|19:he shall present|20:it|21:to|22:the|23:altar|.",
+      "omit": {
+        "3": "Direct object marker"
+      }
+    },
+    "lxx": {
+      "transliteration": "kai|prosoisei|tēn|thysian|ēn|an|poiēi|ek|toutōn|tōi|kyriōi|kai|prosoisei|pros|ton|hierea|kai|p|rosengisas|pros|to|thysiastērion",
+      "literal": "and|he will bring|the|sacrifice|which|~Modal particle|he makes|from|these|to the|Lord|and|he will bring|to|the|priest|and|having approached|+|to|the|altar",
+      "direct": "1:And|2:he will bring|3:the|4:sacrifice|5:which|7:he makes|8:from|9:these|10:to the|11:Lord|,|12:and|13:he will bring|+:it~Supplied for English syntax|14:to|15:the|16:priest|,|17:and|18,19:having approached|20:to|21:the|22:altar|.",
+      "omit": {
+        "6": "Modal particle"
+      },
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "προσφέρω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "θυσία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.SG.F"
+        ],
+        [
+          "ἄν",
+          "PARTICLE"
+        ],
+        [
+          "ποιέω",
+          "V.PRES.ACT.SUBJ.3SG"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "οὗτος",
+          "DEM.GEN.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "προσφέρω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "προσεγγίζω",
+          "FRAGMENT"
+        ],
+        [
+          "προσεγγίζω",
+          "FRAGMENT"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "θυσιαστήριον",
+          "N.ACC.SG.N"
+        ]
+      ],
+      "source_ref": [
+        2,
+        8,
+        null
+      ],
+      "notes": [
+        "The split π / ροσεγγίσας is retained as two linked slots of one participle. Greek concludes with a participle that continues into the next verse."
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek has a third-person bring verb and a participle continuing into verse 9."
+  },
+  "9": {
+    "mt": {
+      "transliteration": "wə|hērîm|ha|kōhēn|min|ha|mminḥāh|ʾeṯ|ʾazkārāṯā|h|wə|hiqṭîr|ha|mmizbēḥā|āh|ʾiššēh|rêaḥ|nîḥōaḥ|la|YHWH",
+      "literal": "and|shall lift off|the|priest|from|the|grain offering|~Direct object marker|memorial portion|its|and|shall burn as smoke|the|altar|toward|a fire offering|aroma of|soothing|to|Yahweh",
+      "direct": "1:And|3:the|4:priest|2:shall remove|10:its|9:memorial portion|5:from|6:the|7:grain offering|11:and|12:shall burn|+:it~Supplied for English syntax|12:as smoke|15:on|13:the|14:altar|,|16:a fire offering|,|17:an aroma of|18:soothing|19:to|20:Yahweh|.",
+      "omit": {
+        "8": "Direct object marker"
+      }
+    },
+    "lxx": {
+      "transliteration": "aphelei|ho|hiereus|apo|tēs|thysias|to|mnēmosynon|autēs|kai|epithēsei|ho|hiereus|epi|to|thysiastērion|karpōma|osmē|euōdias|Kyriōi",
+      "literal": "he will remove|the|priest|from|the|sacrifice|the|memorial|its|and|will put|the|priest|on|the|altar|an offering|an aroma|of fragrance|to the Lord",
+      "direct": "2:The|3:priest|1:will remove|9:its|8:memorial|4:from|5:the|6:sacrifice|,|10:and|12:the|13:priest|11:will put|+:it~Supplied for English syntax|14:on|15:the|16:altar|,|17:an offering|,|18:an aroma|19:of fragrance|20:to the Lord|.",
+      "omit": {
+        "7": "Article absorbed by possessive"
+      },
+      "morphology": [
+        [
+          "ἀφαιρέω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "θυσία",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "μνημόσυνον",
+          "N.NOM.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιτίθημι",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "θυσιαστήριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "κάρπωμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὀσμή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "εὐωδία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "κύριος",
+          "N.DAT.SG.M"
+        ]
+      ],
+      "source_ref": [
+        2,
+        9,
+        null
+      ]
+    }
+  },
+  "10": {
+    "mt": {
+      "transliteration": "wə|ha|nnôṯereṯ|min|ha|mminḥāh|lə|ʾahărōn|û|lə|ḇānāy|w|qōḏeš|qāḏāšîm|mē|ʾiššê|YHWH",
+      "literal": "and|the|remaining|from|the|grain offering|for|Aaron|and|for|sons|his|holiness of|holy things|from|fire offerings of|Yahweh",
+      "direct": "1:And|2:the|3:remainder|4:from|5:the|6:grain offering|+:is~Supplied for English syntax|7:for|8:Aaron|9:and|10:for|12:his|11:sons|,|13,14:most holy|,|15:from|16:the fire offerings of|17:Yahweh|.",
+      "omit": {}
+    },
+    "lxx": {
+      "transliteration": "to|de|kataleiphthen|apo|tēs|thysias|Aarōn|kai|tois|hyiois|autou|hagia|tōn|hagiōn|apo|tōn|karpōmatōn|Kyriou",
+      "literal": "the|but|remaining|from|the|sacrifice|for Aaron|and|for the|sons|his|holy things|of the|holy things|from|the|offerings|of the Lord",
+      "direct": "2:But|1:the|3:remainder|4:from|5:the|6:sacrifice|+:is~Supplied for English syntax|7:for Aaron|8:and|9:for|11:his|10:sons|,|12,13,14:most holy things|,|15:from|16:the|17:offerings|18:of the Lord|.",
+      "omit": {},
+      "morphology": [
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "καταλείπω",
+          "V.AOR.PASS.PTCP.NOM.SG.N"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "θυσία",
+          "N.ACC.PL.F"
+        ],
+        [
+          "Ἀαρὼν",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἅγιος",
+          "ADJ.NOM.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.N"
+        ],
+        [
+          "ἅγιος",
+          "ADJ.GEN.PL.N"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.N"
+        ],
+        [
+          "κάρπωμα",
+          "N.GEN.PL.N"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        2,
+        10,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek calls the remainder holy things and uses a different term for offerings."
+  }
+}

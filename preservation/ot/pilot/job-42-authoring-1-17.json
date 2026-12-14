@@ -1,0 +1,2627 @@
+{
+  "1": {
+    "mt": {
+      "literal": "and|answered|Job|∅|Yahweh|and|he said",
+      "direct": "1:And|3:Job|2:answered|5:Yahweh|6:and|7:said|,",
+      "omit": {
+        "4": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wa|yyaʿan|ʾiyyôḇ|ʾeṯ|YHWH|wa|yyōʾmar"
+    },
+    "lxx": {
+      "literal": "having answered|and|Job|says|to the|Lord",
+      "direct": "2:And|1:in reply|3:Job|4:says|5:to the|6:Lord|,",
+      "omit": {},
+      "transliteration": "‘ypolabōn|de|Iaōb|legei|tōi|kyriōi",
+      "morphology": [
+        [
+          "ὑπολαμβάνω",
+          "V.AOR.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "Ἰώβ",
+          "N.INDECL"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.DAT.SG.M"
+        ]
+      ],
+      "source_ref": [
+        42,
+        1,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "you knew|that|everything|you can do|and|not|is withheld|from|you|a purpose",
+      "direct": "“|1:You know|2:that|4:you can do|3:everything|,|5:and|6:no|10:purpose|7:is withheld|8:from|9:you|.",
+      "omit": {},
+      "transliteration": "yāḏaʿtā|kî|ḵol|tûḵāl|wə|lōʾ|yibbāṣēr|mimmə|ḵā|məzimmā",
+      "notes": [
+        "The written consonants are tagged second person by OSHB and retained in the translation. The separate oral reading is first person, I know."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "I know|that|all things|you can do|is impossible|and|for you|nothing",
+      "direct": "“|1:I know|2:that|4:you can do|3:all things|;|6:and|8:nothing|5:is impossible|7:for you|.",
+      "omit": {},
+      "transliteration": "Ouda|hoti|panta|dynasai|adynatei|de|soi|outhen",
+      "morphology": [
+        [
+          "οἶδα",
+          "V.PERF.ACT.IND.1SG"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "δύναμαι",
+          "V.PRES.MID.IND.2SG"
+        ],
+        [
+          "ἀδυνατέω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ],
+        [
+          "οὐδείς",
+          "ADJ.ACC.SG.N"
+        ]
+      ],
+      "notes": [
+        "The irregular first-person spelling in the pin is kept; its sense matches the Hebrew oral reading, not the tagged written form."
+      ],
+      "source_ref": [
+        42,
+        2,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "who|this|hiding|counsel|without|knowledge|for|this|I declared|and|not|I understand|wonders|beyond|me|and|not|I know",
+      "direct": "1:Who|+:is~Supplied for English syntax|2:this|3:who hides|4:counsel|5:without|6:knowledge|?|7,8:Therefore|9:I declared|+:things~Supplied for English syntax|10:that|12:I did|11:not|12:understand|,|13:wonders|14:beyond|15:me|16:that|18:I did|17:not|18:know|.",
+      "omit": {},
+      "transliteration": "mî|zeh|maʿlîm|ʿēṣā|bəlî|ḏāʿaṯ|lā|ḵēn|higgadtî|wə|lōʾ|ʾāḇîn|nip̄lāʾôṯ|mimme|nnî|wə|lōʾ|ʾēḏāʿ"
+    },
+    "lxx": {
+      "literal": "who|for|is|the one|concealing|you|counsel|sparing|and|words|and|you|thinks|to conceal|who|and|will announce|to me|the things that|not|I knew|great things|and|marvelous|which|not|I understood",
+      "direct": "2:For|1:who|3:is|4,5:the one concealing|7:counsel|6:from you|,|9:and|8:sparing|10:words|11:and|13:thinks|14:to conceal|12:you|?|16:And|15:who|17:will announce|18:to me|19:the things that|21:I did|20:not|21:know|,|22:great things|23:and|24:marvels|25:which|27:I did|26:not|27:understand|?",
+      "omit": {},
+      "transliteration": "tis|gar|estin|ho|kryptaann|se|boulēn|pheidomenos|de|rhēmatōn|kai|se|oietai|kryptein|tis|de|anangelei|moi|ha|ouk|ēidein|megala|kai|thaumasta|ha|ouk|hēpistamēns",
+      "morphology": [
+        [
+          "τις",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "γάρ",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "κρύπτω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "βουλή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "φείδομαι",
+          "V.PRES.MID.PTCP.NOM.SG.M"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "ῥῆμα",
+          "N.GEN.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "οἴομαι",
+          "V.PRES.MID.IND.3SG"
+        ],
+        [
+          "κρύπτω",
+          "V.PRES.ACT.INF"
+        ],
+        [
+          "τις",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "ἀναγγέλλω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ἐγώ",
+          "PRON.DAT.SG.1"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.PL.N"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "οἶδα",
+          "V.PLUP.ACT.IND.1SG"
+        ],
+        [
+          "μέγας",
+          "ADJ.NOM.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "θαυμαστός",
+          "ADJ.NOM.PL.N"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.PL.N"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἐπίσταμαι",
+          "V.IMPF.MID.IND.1SG"
+        ]
+      ],
+      "notes": [
+        "The Greek uses you twice and puts the next line as a question about who will tell Job the things he did not know."
+      ],
+      "source_ref": [
+        42,
+        3,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "hear|please|and|I|will speak|I will ask|you|and|make known|to me",
+      "direct": "2:Please|1:hear|,|3:and|4:I|5:will speak|;|6:I will ask|7:you|,|8:and|9:make it known|10:to me|.",
+      "omit": {},
+      "transliteration": "šəmaʿ|nāʾ|wə|ʾānōḵî|ʾăḏabbēr|ʾešʾāl|ḵā|wə|hôdîʿē|nî"
+    },
+    "lxx": {
+      "literal": "listen to|and|me|Lord|so that|I too|may speak|I will ask|and|you|and|me|teach",
+      "direct": "2:And|1:listen to|3:me|,|4:Lord|,|5:so that|6:I too|7:may speak|;|9:and|8:I will ask|10:you|,|11:and|13:teach|12:me|.",
+      "omit": {},
+      "transliteration": "akouson|de|mou|Kyrie|hina|kagō|lalēsō|erōtēsō|de|sy|de|me|didaxon",
+      "morphology": [
+        [
+          "ἀκούω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "κύριος",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ἵνα",
+          "CONJ"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.SBJV.1SG"
+        ],
+        [
+          "ἐρωτάω",
+          "V.FUT.ACT.IND.1SG"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "σύ",
+          "PRON.NOM.SG.2"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "διδάσκω",
+          "V.AOR.ACT.IMP.2SG"
+        ]
+      ],
+      "source_ref": [
+        42,
+        4,
+        null
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "by|a hearing of|ear|I heard|you|and|now|eye of|my|has seen|you",
+      "direct": "1:By|+:the~Supplied for English syntax|2:hearing of|+:the~Supplied for English syntax|3:ear|4:I heard|5:you|,|6:but|7:now|9:my|8:eye|10:has seen|11:you|.",
+      "omit": {},
+      "transliteration": "lə|šēmaʿ|ʾōzen|šəmaʿtî|ḵā|wə|ʿattāh|ʿên|y|rāʾāṯ|ḵā"
+    },
+    "lxx": {
+      "literal": "hearing|indeed|of an ear|I heard|of you|the|before|now|and|the|eye|my|has seen|you",
+      "direct": "2:Indeed|,|6,7:formerly|4:I heard|5:of you|+:by~Supplied for English syntax|1:hearing|3:of an ear|;|9:but|8:now|10,12:my|11:eye|13:has seen|14:you|.",
+      "omit": {},
+      "transliteration": "akoēn|men|ōtos|ēkouon|sou|to|proteron|nyni|de|ho|ophthalmos|mou|heoraken|se",
+      "morphology": [
+        [
+          "ἀκοή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "μέν",
+          "PARTICLE"
+        ],
+        [
+          "οὖς",
+          "N.GEN.SG.N"
+        ],
+        [
+          "ἀκούω",
+          "V.IMPF.ACT.IND.1SG"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πρότερος",
+          "ADV"
+        ],
+        [
+          "νυνί",
+          "ADV"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ὀφθαλμός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ὁράω",
+          "V.PERF.ACT.IND.3SG"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ]
+      ],
+      "source_ref": [
+        42,
+        5,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "upon|thus|I reject|and|I relent|concerning|dust|and|ashes",
+      "direct": "1,2:Therefore|3:I retract|4:and|5:I relent|6:concerning|7:dust|8:and|9:ashes|.|”",
+      "omit": {},
+      "transliteration": "ʿal|kēn|ʾemʾas|wə|niḥamtî|ʿal|ʿāp̄ār|wā|ʾēp̄er",
+      "notes": [
+        "The object of reject or retract is unstated. The last clause can be read as repenting in dust and ashes, or changing one’s mind concerning dust and ashes. The direct preserves the latter construction without specifying a rejected object."
+      ]
+    },
+    "lxx": {
+      "literal": "therefore|I held in contempt|myself|and|I melted|I regard|and|I|myself|earth|and|ashes",
+      "direct": "1:Therefore|2:I held|3:myself|2:in contempt|4:and|5:I melted|;|7:and|8:I|6:regard|9:myself|+:as~Supplied for English syntax|10:earth|11:and|12:ashes|.|”",
+      "omit": {},
+      "transliteration": "dio|ephaulisa|emauton|kai|etakēn|hēgēmai|de|egō|emauton|gēn|kai|spodon",
+      "morphology": [
+        [
+          "διό",
+          "CONJ"
+        ],
+        [
+          "φαυλίζω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "ἐμαυτοῦ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τήκω",
+          "V.AOR.PASS.IND.1SG"
+        ],
+        [
+          "ἡγέομαι",
+          "V.PERF.MID.IND.1SG"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "ἐμαυτοῦ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "γῆ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "σποδός",
+          "N.ACC.SG.F"
+        ]
+      ],
+      "notes": [
+        "The two Greek objects myself are both explicit. The Hebrew does not supply that object in 42:6."
+      ],
+      "source_ref": [
+        42,
+        6,
+        null
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "and|it came to pass|after|spoke|Yahweh|∅|the|words|the|these|to|Job|and|said|Yahweh|to|Eliphaz|the|Temanite|burned|anger of|my|against|you|and|against|two|friends of|your|because|not|you spoke|to|me|what is right|as|servant of|my|Job",
+      "direct": "1:And|2:it came to pass|3:after|5:Yahweh|4:spoke|7,9,10:these|8:words|11:to|12:Job|,|13:that|15:Yahweh|14:said|16:to|17:Eliphaz|18:the|19:Temanite|,|“|22:My|21:anger|20:burns|23:against|24:you|25:and|26:against|29:your|27:two|28:friends|30:because|32:you have|31:not|32:spoken|33:to|34:me|35:what is right|36:as|38:my|37:servant|39:Job|+:has~Supplied for English syntax|.",
+      "omit": {
+        "6": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wa|yəhî|ʾaḥar|dibbēr|YHWH|ʾeṯ|ha|ddəḇārîm|hā|ʾēlle|ʾel|ʾiyyôḇ|wa|yyōʾmer|YHWH|ʾel|ʾĕlîp̄az|ha|têmānî|ḥārā|ʾappî|y|ḇə|ḵā|û|ḇi|šənê|rēʿe|ḵā|kî|lōʾ|dibbartem|ʾēla|y|nəḵônā|kə|ʿaḇdî|y|ʾiyyôḇ"
+    },
+    "lxx": {
+      "literal": "it happened|and|after|the|speaking|the|Lord|all|the|words|these|to the|Job|said|the|Lord|Eliphas|to the|Baimanite|you sinned|you|and|the|friends|yours|not|for|you spoke|before|me|true|nothing|just as|the|servant|my|Job",
+      "direct": "2:And|1:it happened|3,4:after|6:the|7:Lord|5:spoke|8:all|9,11:these|10:words|12:to|13:Job|,|15:the|16:Lord|14:said|+:to~Supplied for English syntax|17:Eliphas|18:the|19:Baimanite|,|“|21:You|22:and|23,25:your|24:friends|20:have sinned|;|27:for|28:you spoke|26,32:nothing|31:true|29:before|30:me|33:just as|34,36:my|35:servant|37:Job|+:did~Supplied for English syntax|.",
+      "omit": {},
+      "transliteration": "Egeneto|de|meta|to|lalēsai|ton|kyrion|panta|ta|rhēmata|tauta|tōi|Iōb|eipen|ho|kyrios|Eleiphas|tōi|baimaneitēi|Imartes|sy|kai|hoi|philoi|sou|ou|gar|elalēsate|enōpion|mou|alēthes|ouden|hōsper|ho|therapōn|mou|Iōb",
+      "morphology": [
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "μετά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ῥῆμα",
+          "N.NOM.PL.N"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἰώβ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἐλειφάς",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Βαιμανείτης",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἁμαρτάνω",
+          "V.AOR.ACT.IND.2SG"
+        ],
+        [
+          "σύ",
+          "PRON.NOM.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "φίλος",
+          "N.NOM.PL.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "γάρ",
+          "CONJ"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.2PL"
+        ],
+        [
+          "ἐνώπιον",
+          "PREP"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ἀληθής",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "οὐδείς",
+          "DEM.ACC.SG.N"
+        ],
+        [
+          "ὥσπερ",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεράπων",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "Ἰώβ",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "notes": [
+        "The edition has an irregular Baimanite in this verse, and Phaimanite in verse 9. Greek says they sinned, unlike the Hebrew declaration of anger."
+      ],
+      "source_ref": [
+        42,
+        7,
+        null
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "and|now|take|for|yourselves|seven|bulls|and|seven|rams|and|go|to|servant of|my|Job|and|offer up|a burnt offering|for|yourselves|and|Job|servant of|my|will pray|for|you|for|only|face of|his|I will lift|so as|not|do|with|you|folly|because|not|you spoke|to|me|what is right|as|servant of|my|Job",
+      "direct": "1:And|2:now|3:take|4:for|5:yourselves|6:seven|7:bulls|8:and|9:seven|10:rams|11:and|12:go|13:to|15:my|14:servant|16:Job|,|17:and|18:offer up|19:a burnt offering|20:for|21:yourselves|;|22:and|23:Job|,|25:my|24:servant|,|26:will pray|27:for|28:you|;|29:for|30:only|33:I will lift|32:his|31:face|34:so as|35:not to|36:deal|37:with|38:you|+:in~Supplied for English syntax|39:folly|,|40:because|42:you have|41:not|42:spoken|43:to|44:me|45:what is right|46:as|48:my|47:servant|49:Job|+:has~Supplied for English syntax|.|”",
+      "omit": {},
+      "transliteration": "wə|ʿattāh|qəḥû|lā|ḵem|šiḇʿā|p̄ārîm|wə|šiḇʿā|ʾêlîm|û|ləḵû|ʾel|ʿaḇdî|y|ʾiyyôḇ|wə|haʿălîṯem|ʿôlāh|baʿaḏ|ḵem|wə|ʾiyyôḇ|ʿaḇdî|y|yiṯpallēl|ʿălê|ḵem|kî|ʾim|pānāy|w|ʾeśśāʾ|lə|ḇiltî|ʿăśôṯ|ʿimmā|ḵem|nəḇālāh|kî|lōʾ|dibbartem|ʾēla|y|nəḵônā|kə|ʿaḇdî|y|ʾiyyôḇ",
+      "notes": [
+        "Lifting the face is accepting or showing favor. The threatened dealing in folly is not harmonized to the Greek explicit threat to destroy."
+      ]
+    },
+    "lxx": {
+      "literal": "now|and|take|seven|calves|and|seven|rams|and|go|to|the|servant|my|Job|and|he will make|burnt offerings|for|you|Job|and|the|servant|my|will pray|for|you|for|if|not|face|his|I will receive|if|not|for|because of|him|I destroyed|would have|you|not|for|you spoke|against|the|servant|my|Job|true",
+      "direct": "2:And|1:now|3:take|4:seven|5:calves|6:and|7:seven|8:rams|9:and|10:go|11:to|12,14:my|13:servant|15:Job|,|16:and|17:he will make|18:burnt offerings|19:for|20:you|;|22:and|21:Job|,|23,25:my|24:servant|,|26:will pray|27:for|28:you|;|29:for|30,31:only|33:his|32:face|34:will I accept|;|37:for|35,36:if it were not|38:because of|39:him|,|41,40:I would have destroyed|42:you|;|44:for|45:you did|43:not|45:speak|51:what is true|46:against|47,49:my|48:servant|50:Job|.|”",
+      "omit": {},
+      "transliteration": "nyn|de|labete|hepta|moschous|kai|hepta|krious|kai|poreuthēte|pros|ton|theraponta|mou|Iōb|kai|poiēsei|karpōseis|peri|hymōn|Iōb|de|ho|therapōn|mou|euxetai|peri|hymōn|hoti|ei|mē|prosōpon|autou|lēmpsomai|ei|mē|gar|di᾿|auton|apōlesa|an|hymas|ou|gar|elalēsate|kata|tou|therapontos|mou|Iōb|alēthes",
+      "morphology": [
+        [
+          "νῦν",
+          "ADV"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "λαμβάνω",
+          "V.AOR.ACT.IMP.2PL"
+        ],
+        [
+          "ἑπτά",
+          "NUM"
+        ],
+        [
+          "μόσχος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἑπτά",
+          "NUM"
+        ],
+        [
+          "κριός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πορεύομαι",
+          "V.AOR.PASS.IMP.2PL"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "θεράπων",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "Ἰώβ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ποιέω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "κάρπωσις",
+          "N.ACC.PL.F"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ],
+        [
+          "Ἰώβ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεράπων",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "εὔχομαι",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "εἰ",
+          "CONJ"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "λαμβάνω",
+          "V.FUT.MID.IND.1SG"
+        ],
+        [
+          "εἰ",
+          "CONJ"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "γάρ",
+          "CONJ"
+        ],
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "ἀπόλλυμι",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "ἄν",
+          "PARTICLE"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.ACC.PL.2"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "γάρ",
+          "CONJ"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.2PL"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "θεράπων",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "Ἰώβ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἀληθής",
+          "ADJ.NOM.SG.N"
+        ]
+      ],
+      "notes": [
+        "Job himself makes the Greek burnt offerings; Hebrew instructs the friends to offer them. The Greek expressly says against my servant Job in the final clause."
+      ],
+      "source_ref": [
+        42,
+        8,
+        null
+      ]
+    }
+  },
+  "9": {
+    "mt": {
+      "literal": "and|they went|Eliphaz|the|Temanite|and|Bildad|the|Shuhite|Zophar|the|Naamathite|and|they did|as|that|spoke|to|them|Yahweh|and|he lifted|Yahweh|∅|face of|Job",
+      "direct": "1:And|3:Eliphaz|4:the|5:Temanite|6:and|7:Bildad|8:the|9:Shuhite|+:and~Supplied for English syntax|10:Zophar|11:the|12:Naamathite|2:went|13:and|14:they did|15,16:as|20:Yahweh|17:spoke|18:to|19:them|,|21:and|23:Yahweh|22:lifted|+:the~Supplied for English syntax|25:face of|26:Job|.",
+      "omit": {
+        "24": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wa|yyēləḵū|ʾĕlîp̄az|ha|têmānî|û|ḇildaḏ|ha|šûḥî|ṣōp̄ar|ha|naʿămāṯî|wa|yyaʿăśû|ka|ʾăšer|dibbēr|ʾălēy|hem|YHWH|wa|yyiśśā|YHWH|ʾeṯ|pənê|ʾiyyôḇ"
+    },
+    "lxx": {
+      "literal": "went|and|Eliphas|the|Phaimanite|and|Baldad|the|Sauchite|and|Saophar|the|Minaean|and|they did|just as|ordered|them|the|Lord|and|he loosed|the|sin|for them|through|Job",
+      "direct": "2:And|3:Eliphas|4:the|5:Phaimanite|6:and|7:Baldad|8:the|9:Sauchite|10:and|11:Saophar|12:the|13:Minaean|1:went|14:and|15:they did|16:just as|19:the|20:Lord|17:ordered|18:them|;|21:and|22:he released|25:them|+:from~Supplied for English syntax|23,24:sin|26:through|27:Job|.",
+      "omit": {},
+      "transliteration": "eporeuthē|de|Eleiphas|ho|Phaimaneitēs|kai|Baldad|ho|Sauchitēs|kai|Saōphar|ho|Meinaios|kai|epoiēsan|kathōs|synetaxen|autois|ho|kyrios|kai|elysen|tēn|hamartian|autois|dia|Iōb",
+      "morphology": [
+        [
+          "πορεύομαι",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "Ἐλειφάς",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Φαιμανείτης",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Βαλδάδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Σαυχίτης",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Σαωφάρ",
+          "N.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Μειναῖος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "καθώς",
+          "CONJ"
+        ],
+        [
+          "συντάσσω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λύω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἁμαρτία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "διακόσιοι",
+          "FRAG"
+        ],
+        [
+          "Ἰώβ",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "source_ref": [
+        42,
+        9,
+        null
+      ]
+    }
+  },
+  "10": {
+    "mt": {
+      "literal": "and|Yahweh|he restored|∅|fortunes of|Job|when|praying of|his|on behalf of|friend of|his|and|he added|Yahweh|∅|all|that|belonged to|Job|to|double",
+      "direct": "1:And|2:Yahweh|3:restored|+:the~Supplied for English syntax|5:fortunes of|6:Job|7:when|9:he|8:prayed|10:on behalf of|12:his|11:friend|;|13:and|15:Yahweh|14:increased|17:all|18:that|19:belonged to|20:Job|21:to|22:double|.",
+      "omit": {
+        "4": "Direct-object marker not separately expressed in English",
+        "16": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wa|yəhwāh|šāḇ|ʾeṯ|šəḇîṯ|ʾiyyôḇ|bə|hiṯpalləl|ô|bəʿaḏ|rēʿē|hû|wa|yyōsep̄|YHWH|ʾeṯ|kol|ʾăšer|lə|ʾiyyôḇ|lə|mišneh",
+      "notes": [
+        "The written and oral forms of the noun for fortunes are separately recorded. The Hebrew says friend in the singular; Greek expressly uses friends."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "the|and|Lord|increased|the|Job|having prayed|and|he|also|for|the|friends|released|for them|the|sin|he gave|and|the|Lord|double|as much as|there was|formerly|Job|for|doubling",
+      "direct": "2:And|1:the|3:Lord|4:increased|5,6:Job|;|8:and|7:when|9:he|10:also|7:prayed|11:for|12:the|13:friends|,|14:he released|15:them|+:from~Supplied for English syntax|16:the|17:sin|.|19:And|20:the|21:Lord|18:gave|26:Job|22:double|23:what|24:there was|25:formerly|27,28:in doubling|.",
+      "omit": {},
+      "transliteration": "ho|de|kyrios|ēuxēsen|ton|Iōb|euxamenou|de|autou|kai|peri|tōn|philōn|aphēken|autois|tēn|hamartian|edōken|de|ho|kyrios|dipla|hosa|hēn|emprosthen|Iōb|eis|diplasiasmon",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐξάνω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "Ἰώβ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "εὔχομαι",
+          "V.AOR.MID.PTCP.GEN.SG.M"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "φίλος",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ἀφίημι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἁμαρτία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "διπλοῦς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ὅσος",
+          "PRON.ACC.PL.N"
+        ],
+        [
+          "εἰμί",
+          "V.IMPF.ACT.IND.3SG"
+        ],
+        [
+          "ἔμπροσθεν",
+          "PREP"
+        ],
+        [
+          "Ἰώβ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "διπλασιασμός",
+          "N.ACC.SG.M"
+        ]
+      ],
+      "notes": [
+        "The Greek recounts the friends’ forgiveness again in this verse before giving Job twice what he had."
+      ],
+      "source_ref": [
+        42,
+        10,
+        null
+      ]
+    }
+  },
+  "11": {
+    "mt": {
+      "literal": "and|came|to|him|all|brothers of|his|and|all|sisters of|his|and|all|those who knew|him|from|before|and|ate|with|him|bread|in|house of|his|and|they lamented|for|him|and|comforted|∅|him|over|all|the|calamity|that|brought|Yahweh|upon|him|and|they gave|to|him|each person|a kesitah|one|and|each person|a ring|of gold|one",
+      "direct": "1:And|5:all|7:his|6:brothers|8:and|9:all|11:his|10:sisters|12:and|13:all|14:those who knew|15:him|16,17:before|2:came|3:to|4:him|,|18:and|19:ate|22:bread|20:with|21:him|23:in|25:his|24:house|,|26:and|27:they lamented|28:for|29:him|30:and|31:comforted|33:him|34:over|35:all|36:the|37:calamity|38:that|40:Yahweh|39:brought|41:upon|42:him|;|43:and|47:each|44:gave|45:to|46:him|49:one|48:kesitah|50:and|51:each|54:one|52:ring|53:of gold|.",
+      "omit": {
+        "32": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wa|yyāḇōʾû|ʾēlāy|w|kol|ʾeḥāy|w|wə|ḵol|ʾḥyty|w|wə|ḵol|yōḏəʿāy|w|lə|p̄ānîm|wa|yyōḵəlū|ʿimm|ô|leḥem|bə|ḇêṯ|ô|wa|yānuḏû|l|ô|wa|yənaḥămû|ʾōṯ|ô|ʿal|kol|hā|rāʿāh|ʾăšer|hēḇîʾ|YHWH|ʿālāy|w|wa|yyittənû|l|ô|ʾîš|qəśîṭāh|ʾeḥāṯ|wə|ʾîš|nezem|zāhāḇ|ʾeḥāḏ",
+      "notes": [
+        "A kesitah is a named ancient unit of value, retained without a modern conversion. The written and oral forms of sisters are recorded independently."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "heard|and|all|the|brothers|his|and|the|sisters|his|all|the|things that happened|to him|and|came|to|him|and|all|as many as|knew|him|from|the beginning|having eaten|and|also|having drunk|with|him|they encouraged|him|and|they marveled|at|all|things which|he brought|upon him|the|Lord|gave|and|to him|each|a ewe lamb|one|and|a four-drachm piece|of gold|and|of silver",
+      "direct": "2:And|3:all|4,6:his|5:brothers|7:and|8,10:his|9:sisters|1:heard|11:all|12,13:that happened|14:to him|15:and|16:came|17:to|18:him|,|19:and|20,21:all who|22:knew|23:him|24:from|25:the beginning|.|27:And|26:after eating|28:and|29:drinking|30:with|31:him|,|32:they encouraged|33:him|34:and|35:they marveled|36:at|37:all|38:things which|41:the|42:Lord|39:brought|40:upon him|;|44:and|46:each|43:gave|45:to him|48:one|47:ewe lamb|49:and|50:a four-drachm piece|51:of gold|52:and|53:of silver|.",
+      "omit": {},
+      "transliteration": "ēkousan|de|pantes|hoi|adelphoi|autou|kai|hai|adelphai|autou|panta|ta|symbebēkota|autōi|kai|ēilthon|pros|auton|kai|pantes|hosoi|ēideisan|auton|ek|prōtou|phagontes|de|kai|piontes|parʼ|autōi|parekalesan|auton|kai|ethaumasan|epi|pasin|hois|epēgagen|autōi|ho|kyrios|edōken|de|autōi|hekastos|amnada|mian|kai|tetradrachmon|chrysou|kai|asēmou",
+      "morphology": [
+        [
+          "ἀκούω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἀδελφός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "ἀδελφή",
+          "N.NOM.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "συμβαίνω",
+          "V.PERF.ACT.PTCP.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἔρχομαι",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ὅσος",
+          "REL.NOM.PL.M"
+        ],
+        [
+          "οἶδα",
+          "PLUP.ACT.IND.3PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "πρῶτος",
+          "ADJ.GEN.SG.M"
+        ],
+        [
+          "ἐσθίω",
+          "V.AOR.ACT.PTCP.NOM.PL.M"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πίνω",
+          "V.AOR.ACT.PTCP.NOM.PL.M"
+        ],
+        [
+          "παρά",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "παρακαλέω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "θαυμάζω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.DAT.PL.M"
+        ],
+        [
+          "ὅς",
+          "REL.DAT.PL.N"
+        ],
+        [
+          "ἐπάγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "ἕκαστος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ἀμνάς",
+          "N.ACC.SG.F"
+        ],
+        [
+          "εἷς",
+          "NUM.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τετράδραχμον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "χρυσός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἄσημος",
+          "ADJ.GEN.SG.N"
+        ]
+      ],
+      "notes": [
+        "The Greek says they drank and marveled; each gives a ewe lamb and a four-drachm piece involving gold and silver, not the Hebrew kesitah and gold ring."
+      ],
+      "source_ref": [
+        42,
+        11,
+        null
+      ]
+    }
+  },
+  "12": {
+    "mt": {
+      "literal": "and|Yahweh|blessed|∅|latter days of|Job|more than|beginning of|his|and|there was|to|him|four|ten|thousand|sheep|and|six|thousand|camels|and|one thousand|yoke of|cattle|and|one thousand|female donkeys",
+      "direct": "1:And|2:Yahweh|3:blessed|+:the~Supplied for English syntax|5:latter days of|6:Job|7:more than|9:his|8:beginning|;|10:and|11,12,13:he had|14,15:fourteen|16:thousand|17:sheep|,|18:and|19:six|20:thousand|21:camels|,|22:and|23:one thousand|24:yokes of|25:cattle|,|26:and|27:one thousand|28:female donkeys|.",
+      "omit": {
+        "4": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wa|yəhwāh|bēraḵ|ʾeṯ|ʾaḥărîṯ|ʾiyyôḇ|mē|rēʾšîṯ|ô|wa|yəhî|l|ô|ʾarbāʿā|ʿāśār|ʾelep̄|ṣōʾn|wə|šēšeṯ|ʾălāp̄îm|gəmallîm|wə|ʾelep̄|ṣemeḏ|bāqār|wə|ʾelep̄|ʾăṯônôṯ"
+    },
+    "lxx": {
+      "literal": "the|and|Lord|blessed|the|latter things|of Job|more than|the|former things|there were|and|the|livestock|his|sheep|ten thousand|four thousand|camels|six thousand|yokes|of cattle|one thousand|donkeys|female|grazing|one thousand",
+      "direct": "2:And|1:the|3:Lord|4:blessed|5:the|6:latter things|7:of Job|8:more than|9:the|10:former things|;|12:and|13,15:his|14:livestock|11:were|17,18:fourteen thousand|16:sheep|,|20:six thousand|19:camels|,|23:one thousand|21:yokes|22:of cattle|,|27:one thousand|25:female|24:donkeys|26:grazing|.",
+      "omit": {},
+      "transliteration": "ho|de|kyrios|eulogēsen|ta|eschata|Iōb|ē|ta|emprosthen|ēn|de|ta|ktēnē|autou|probata|myria|tetrakischilia|kamēloi|exakischiliai|zeuge|boōn|chilia|onoi|thēleiai|nomades|chilōi",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "εὐλογέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἔσχατος",
+          "A.ACC.PL.N"
+        ],
+        [
+          "Ἰώβ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἔμπροσθεν",
+          "PREP"
+        ],
+        [
+          "εἰμί",
+          "V.IMPF.ACT.IND.3SG"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "κτῆνος",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "πρόβατον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "μύριοι",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "τετρακισχίλιοι",
+          "ADJ.NOM.PL.N"
+        ],
+        [
+          "κάμηλος",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ἑξακισχίλιοι",
+          "ADJ.NOM.PL.F"
+        ],
+        [
+          "ζεῦγος",
+          "N.NOM.PL.N"
+        ],
+        [
+          "βοῦς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "χίλιοι",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ὄνος",
+          "N.NOM.PL.M"
+        ],
+        [
+          "θῆλυς",
+          "ADJ.DAT.SG.F"
+        ],
+        [
+          "νομάς",
+          "ADJ.NOM.PL.F"
+        ],
+        [
+          "χίλιοι",
+          "ADJ.NOM.PL.F"
+        ]
+      ],
+      "notes": [
+        "Greek expressly describes the female donkeys as grazing."
+      ],
+      "source_ref": [
+        42,
+        12,
+        null
+      ]
+    }
+  },
+  "13": {
+    "mt": {
+      "literal": "and|there were|to|him|seven|sons|and|three|daughters",
+      "direct": "1:And|2,3,4:he had|5:seven|6:sons|7:and|8:three|9:daughters|.",
+      "omit": {},
+      "transliteration": "wa|yəhî|l|ô|šiḇʿānā|ḇānîm|wə|šālôš|bānôṯ"
+    },
+    "lxx": {
+      "literal": "are born|and|to him|sons|seven|and|daughters|three",
+      "direct": "2:And|5:seven|4:sons|6:and|8:three|7:daughters|1:are born|3:to him|.",
+      "omit": {},
+      "transliteration": "gennōntai|de|autōi|hyiri|heppa|kai|thygateres|treis",
+      "morphology": [
+        [
+          "γεννάω",
+          "V.PRES.PASS.IND.3PL"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ἑπτά",
+          "NUM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "θυγάτηρ",
+          "N.NOM.PL.F"
+        ],
+        [
+          "τρεῖς",
+          "NUM.NOM.PL.F"
+        ]
+      ],
+      "source_ref": [
+        42,
+        13,
+        null
+      ]
+    }
+  },
+  "14": {
+    "mt": {
+      "literal": "and|he named|name of|the|one|Jemimah|and|name of|the|second|Keziah|and|name of|the|third|Keren|the antimony",
+      "direct": "1:And|2,3:he named|4:the|5:first|6:Jemimah|,|7:and|8:the name of|9:the|10:second|+:was~Supplied for English syntax|11:Keziah|,|12:and|13:the name of|14:the|15:third|+:was~Supplied for English syntax|16,17:Keren-happuch|.",
+      "omit": {},
+      "transliteration": "wa|yyiqrāʾ|šēm|hā|ʾaḥaṯ|yəmîmā|wə|šēm|ha|ššēnîṯ|qəṣîʿā|wə|šēm|ha|šəlîšîṯ|qeren|happûḵ",
+      "notes": [
+        "The written compound is horn of antimony, a cosmetic, transliterated as a name in direct English."
+      ]
+    },
+    "lxx": {
+      "literal": "and|he named|the|indeed|first|Day|the|and|second|Kasia|the|and|third|of Amaltheia|horn",
+      "direct": "1:And|2:he named|3:the|4,5:first|6:Day|,|8:and|7:the|9:second|10:Kasia|,|12:and|11:the|13:third|15:the Horn|14:of Amaltheia|.",
+      "omit": {},
+      "transliteration": "kai|ekalesen|tēn|ren|prōtēn|Himeran|tēn|de|deuterou|Kasian|tēn|de|tritēn|Amaltheias|keras",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "μέν",
+          "PTCL"
+        ],
+        [
+          "πρῶτος",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "Ἡμέρα",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "δεύτερος",
+          "ADJ.GEN.SG.N"
+        ],
+        [
+          "Κασία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "τρίτος",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "Ἀμάλθεια",
+          "N.GEN.SG.F"
+        ],
+        [
+          "κέρας",
+          "N.NOM.SG.N"
+        ]
+      ],
+      "notes": [
+        "The daughter names are independently Day, Kasia, and Horn of Amaltheia. Irregular function-word spellings are preserved."
+      ],
+      "source_ref": [
+        42,
+        14,
+        null
+      ]
+    }
+  },
+  "15": {
+    "mt": {
+      "literal": "and|not|were found|women|beautiful|like|daughters of|Job|in|all|the|land|and|he gave|to|them|father of|their|an inheritance|in|midst of|brothers of|their",
+      "direct": "1:And|2:no|4:women|3:were found|5:as beautiful|6:as|+:the~Supplied for English syntax|7:daughters of|8:Job|9:in|10:all|11:the|12:land|,|13:and|18:their|17:father|14:gave|15:to|16:them|19:an inheritance|20,21:among|23:their|22:brothers|.",
+      "omit": {},
+      "transliteration": "wə|lōʾ|nimṣāʾ|nāšîm|yāp̄ôṯ|ki|ḇənôṯ|ʾiyyôḇ|bə|ḵol|hā|ʾāreṣ|wa|yyittēn|lā|hem|ʾăḇî|hem|naḥălāh|bə|ṯôḵ|ʾăḥê|hem"
+    },
+    "lxx": {
+      "literal": "and|not|were found|compared with|the|daughters|of Job|better|than them|in|the|beneath|heaven|gave|and|to them|the|father|an inheritance|among|the|brothers",
+      "direct": "1:And|2:none|3:were found|4,8,9:better than|5:the|6:daughters|7:of Job|10,11,12:under|13:heaven|;|15:and|17:the|18:father|14:gave|16:to them|19:an inheritance|20:among|21:the|22:brothers|.",
+      "omit": {},
+      "transliteration": "kai|ouch|heurethēsan|kata|tas|thygateras|Iōb|beltious|autōn|en|tēi|hypʼ|ouranon|edōken|de|autais|ho|patēr|klēronomian|en|tois|adelphois",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εὑρίσκω",
+          "V.AOR.PASS.IND.3PL"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "θυγάτηρ",
+          "N.ACC.PL.F"
+        ],
+        [
+          "Ἰώβ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "βελτίων",
+          "ADJ.NOM.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ὑπό",
+          "PREP"
+        ],
+        [
+          "οὐρανός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "πατήρ",
+          "N.NOM.SG.M"
+        ],
+        [
+          "κληρονομία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "ἀδελφός",
+          "N.DAT.PL.M"
+        ]
+      ],
+      "source_ref": [
+        42,
+        15,
+        null
+      ]
+    }
+  },
+  "16": {
+    "mt": {
+      "literal": "and|lived|Job|after|this|one hundred|and|forty|years|and|he saw|∅|sons of|his|and|∅|sons of|sons of|his|four|generations",
+      "direct": "1:And|3:Job|2:lived|4:after|5:this|6:one hundred|7:and|8:forty|9:years|;|10:and|11:he saw|14:his|13:sons|15:and|+:the~Supplied for English syntax|17:sons of|19:his|18:sons|,|20:four|21:generations|.",
+      "omit": {
+        "12": "Direct-object marker not separately expressed in English",
+        "16": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wa|yəḥî|ʾiyyôḇ|ʾaḥărê|zōʾṯ|mēʾā|wə|ʾarbāʿîm|šānā|w|yēreʾ|ʾeṯ|bānāy|w|wə|ʾeṯ|bənê|ḇānāy|w|ʾarbāʿā|dōrôṯ",
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "lived|and|Job|after|the|affliction|years|one hundred|seventy|the|and|all|years|he lived|two hundred|forty|and|saw|Job|the|sons|his|and|the|sons|of the|sons|his|fourth|generation",
+      "direct": "2:And|3:Job|1:lived|4:after|5:the|6:affliction|8,9:one hundred and seventy|7:years|,|11:and|14:he lived|15,16:two hundred and forty|13:years|10,12:in all|;|17:and|19:Job|18:saw|20,22:his|21:sons|23:and|24:the|25:sons|26:of|28:his|27:sons|,|+:to the~Supplied for English syntax|29:fourth|30:generation|.",
+      "omit": {},
+      "transliteration": "ezēsen|de|Iōb|mepa|tēn|plēgēn|etē|hekaton|hebdomēkonta|ta|de|panta|etē|ezēsen|diakosia|tesserakonta|kai|iden|Iōb|tous|hyious|autou|kai|tous|hyious|tōn|hyiōn|autou|tetartēn|geneau",
+      "morphology": [
+        [
+          "ζάω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "Ἰώβ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "μετά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "πληγή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἔτος",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ἑκατόν",
+          "NUM"
+        ],
+        [
+          "ἑβδομήκοντα",
+          "NUM"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ἔτος",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ζάω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "διακόσιοι",
+          "NUM.ACC.PL.N"
+        ],
+        [
+          "τεσσεράκοντα",
+          "NUM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁράω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ἰώβ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "τέταρτος",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "γενεά",
+          "N.ACC.SG.F"
+        ]
+      ],
+      "notes": [
+        "Swete gives 170 years after the affliction and 240 in all; the Hebrew gives 140 after this. The final Greek word retains its irregular ending."
+      ],
+      "source_ref": [
+        42,
+        16,
+        null
+      ]
+    }
+  },
+  "17": {
+    "mt": {
+      "literal": "and|died|Job|old|and|full|of days",
+      "direct": "1:And|3:Job|2:died|,|4:old|5:and|6:full|7:of days|.",
+      "omit": {},
+      "transliteration": "wa|yyāmāṯ|ʾiyyôḇ|zāqēn|û|śəḇaʿ|yāmîm"
+    },
+    "lxx": {
+      "literal": "and|died|Job|old|and|full|of days",
+      "direct": "1:And|3:Job|2:died|,|4:old|5:and|6:full|7:of days|.",
+      "omit": {},
+      "transliteration": "kai|eteleutēsen|Iōb|presbyteros|kai|plērēs|hēmerōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τελευτάω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ἰώβ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "πρεσβύτερος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πλήρης",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ἡμέρα",
+          "N.GEN.PL.F"
+        ]
+      ],
+      "source_ref": [
+        42,
+        17,
+        null
+      ]
+    },
+    "lxx_continuations": [
+      {
+        "literal": "it is written|and|he|again|will rise|with|whom|the|Lord|raises",
+        "direct": "2:And|1:it is written|+:that~Supplied for English syntax|3:he|5:will rise|4:again|6:with|+:those~Supplied for English syntax|7:whom|8:the|9:Lord|10:raises|.",
+        "omit": {},
+        "transliteration": "gegraptai|de|auton|palin|auastēsesthai|methʼ|hōn|ho|kyrios|anistēsin",
+        "morphology": [
+          [
+            "γράφω",
+            "V.PERF.PASS.IND.3SG"
+          ],
+          [
+            "δέ",
+            "CONJ"
+          ],
+          [
+            "αὐτός",
+            "PRON.ACC.SG.M"
+          ],
+          [
+            "πάλιν",
+            "ADV"
+          ],
+          [
+            "ἀνίστημι",
+            "V.FUT.MID.INF"
+          ],
+          [
+            "μετά",
+            "PREP"
+          ],
+          [
+            "ὅς",
+            "REL.GEN.PL.N"
+          ],
+          [
+            "ὁ",
+            "ART.NOM.SG.M"
+          ],
+          [
+            "κύριος",
+            "N.NOM.SG.M"
+          ],
+          [
+            "ἀνίστημι",
+            "V.PRES.ACT.IND.3SG"
+          ]
+        ],
+        "notes": [
+          "This independently numbered Greek epilogue line has no Hebrew counterpart; the native letter is editorial, not lexical."
+        ],
+        "source_ref": [
+          42,
+          "17a",
+          null
+        ]
+      },
+      {
+        "literal": "this one|is interpreted|from|the|Syrian|book|in|indeed|a land|dwelling|the|Ausitis|on|the|borders|of the|Idumea|and|Arabia|formerly existed|and|for him|name|Jobab",
+        "direct": "1:This man|2:is interpreted|3:from|4:the|5:Syrian|6:book|:|8:indeed|10:he dwelt|7:in|9,11,12:the land of Ausitis|,|13:on|14:the|15:borders|16,17:of Idumea|18:and|19:Arabia|;|21:and|22:his|23:name|20:formerly was|24:Jobab|.",
+        "omit": {},
+        "transliteration": "Houtos|hermēneuetai|ek|tēs|Syriakēs|biblou|en|men|gēi|katoikōn|tēi|Ausitidi|epi|tois|horiois|tēs|Idoumaias|kai|Arabias|proupērchen|de|autōi|onoma|Iōbab",
+        "morphology": [
+          [
+            "οὗτος",
+            "DEM.NOM.SG.M"
+          ],
+          [
+            "ἑρμηνεύω",
+            "V.PRES.PASS.IND.3SG"
+          ],
+          [
+            "ἐκ",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.SG.F"
+          ],
+          [
+            "Συριακός",
+            "ADJ.GEN.SG.F"
+          ],
+          [
+            "βίβλος",
+            "N.GEN.SG.F"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "μέν",
+            "PARTICLE"
+          ],
+          [
+            "γῆ",
+            "N.DAT.SG.F"
+          ],
+          [
+            "κατοικέω",
+            "V.PRES.ACT.PTCP.NOM.SG.M"
+          ],
+          [
+            "ὁ",
+            "ART.DAT.SG.F"
+          ],
+          [
+            "Αὐσῖτις",
+            "N.DAT.SG.F"
+          ],
+          [
+            "ἐπί",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.DAT.PL.N"
+          ],
+          [
+            "ὅριον",
+            "N.DAT.PL.N"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.SG.F"
+          ],
+          [
+            "Ἰδουμαία",
+            "N.PROPER.GEN.SG.F"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "Ἀραβίας",
+            "PROPN"
+          ],
+          [
+            "προϋπάρχω",
+            "V.IMPF.ACT.IND.3SG"
+          ],
+          [
+            "δέ",
+            "CONJ"
+          ],
+          [
+            "αὐτός",
+            "PRON.DAT.SG.M"
+          ],
+          [
+            "ὄνομα",
+            "N.NOM.SG.N"
+          ],
+          [
+            "Ἰωβάβ",
+            "PROPN"
+          ]
+        ],
+        "notes": [
+          "The epilogue identifies Job as Jobab and cites a Syrian book. The reading and names are retained as this witness gives them."
+        ],
+        "source_ref": [
+          42,
+          "17b",
+          null
+        ]
+      },
+      {
+        "literal": "having taken|and|a woman|an Arab woman|he begets|a son|to whom|a name|Enon|he was|and|himself|of father|indeed|Zare|from|the|of Esau|sons|a son|of mother|and|Bosorra|so that|to be|he|fifth|from|Abraham",
+        "direct": "2:And|1:having taken|3,4:an Arab wife|,|5:he begets|6:a son|7:whose|8:name|+:was~Supplied for English syntax|9:Enon|.|11:And|12:he himself|10:was|20:a son|13:with|14:indeed|15:Zare|+:as his father~Supplied for English syntax|,|16:from|17:the|19:sons|18:of Esau|,|22:and|23:Bosorra|21:as his mother|,|24:so that|26:he|25:was|27:fifth|28:from|29:Abraham|.",
+        "omit": {},
+        "transliteration": "labōn|de|gynaika|Arabissan|gennai|hyion|hōi|onoma|Enōn|ēn|de|autos|patros|min|Zare|ek|tōn|Ēsou|hyiōn|hyios|mētros|de|Bosorras|hōste|einai|auton|pempton|apo|Abraam",
+        "morphology": [
+          [
+            "λαμβάνω",
+            "V.AOR.ACT.PTCP.NSM"
+          ],
+          [
+            "δέ",
+            "CONJ"
+          ],
+          [
+            "γυνή",
+            "N.ACC.SG.F"
+          ],
+          [
+            "Ἀράβισσα",
+            "N.ACC.SG.F"
+          ],
+          [
+            "γεννάω",
+            "V.PRES.ACT.IND.3SG"
+          ],
+          [
+            "υἱός",
+            "N.ACC.SG.M"
+          ],
+          [
+            "ὅς",
+            "REL.DAT.SG.M"
+          ],
+          [
+            "ὄνομα",
+            "N.NOM.SG.N"
+          ],
+          [
+            "ένων",
+            "FRAG"
+          ],
+          [
+            "εἰμί",
+            "V.IMPF.ACT.IND.3SG"
+          ],
+          [
+            "δέ",
+            "CONJ"
+          ],
+          [
+            "αὐτός",
+            "PRON.NOM.SG.M"
+          ],
+          [
+            "πατήρ",
+            "N.GEN.SG.M"
+          ],
+          [
+            "μέν",
+            "PTCL"
+          ],
+          [
+            "Ζάρε",
+            "PROPN"
+          ],
+          [
+            "ἐκ",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.PL.M"
+          ],
+          [
+            "Ἠσού",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "υἱός",
+            "N.NOM.PL.M"
+          ],
+          [
+            "υἱός",
+            "N.NOM.SG.M"
+          ],
+          [
+            "μήτηρ",
+            "N.GEN.SG.F"
+          ],
+          [
+            "δέ",
+            "CONJ"
+          ],
+          [
+            "Βοσόρρας",
+            "PROPN"
+          ],
+          [
+            "ὥστε",
+            "CONJ"
+          ],
+          [
+            "εἰμί",
+            "V.PRES.ACT.INF"
+          ],
+          [
+            "αὐτός",
+            "PRON.ACC.SG.M"
+          ],
+          [
+            "πέμπτος",
+            "ADJ.ACC.SG.M"
+          ],
+          [
+            "ἀπό",
+            "PREP"
+          ],
+          [
+            "Ἀβραὰμ",
+            "PROPN"
+          ]
+        ],
+        "notes": [
+          "The family relationships and names are transcribed and translated according to this Greek epilogue, not made to match Genesis."
+        ],
+        "source_ref": [
+          42,
+          "17c",
+          null
+        ]
+      },
+      {
+        "literal": "and|these|the|kings|the|having reigned|in|Edom|of which|also|he himself|ruled|country|first|Balak|the one|of the|Beor|and|a name|the|to a city|its|Dennaba|after|and|Balak|Jobab|the one|being called|Job|after|and|this one|Asom|the one|being|governor|from|the|Thaimanite|country|after|and|this one|Adad|son|of Barad|the one|having struck down|Madiam|in|the|plain|of Moab|and|a name|the|to a city|its|Geththaim",
+        "direct": "1:And|2:these|+:are~Supplied for English syntax|3:the|4:kings|5,6:who reigned|7:in|8:Edom|,|13:a country|9:which|11:he himself|10:also|12:ruled|:|14:first|15:Balak|,|16,17:son of|18:Beor|,|19:and|23:his|21,22:city|20:was named|24:Dennaba|;|26:and|25:after|27:Balak|,|28:Jobab|,|29,30:called|31:Job|;|33:and|32:after|34:this one|,|35:Asom|,|36,37:who was|+:a~Supplied for English syntax|38:governor|39:from|40:the|41:Thaimanite|42:country|;|44:and|43:after|45:this one|,|46:Adad|,|47:son|48:of Barad|,|49,50:who struck down|51:Madiam|52:in|53:the|54:plain|55:of Moab|,|56:and|60:his|58,59:city|57:was named|61:Geththaim|.",
+        "omit": {},
+        "transliteration": "kai|houtoi|hoi|basrleis|hoi|basileusantes|en|Edōm|hēs|kai|autos|ērxen|chōras|prōtos|Balak|ho|tou|Beōr|kai|onoma|tē|polei|autou|Dennaba|meta|de|Balak|Iōbab|ho|kaloumenos|Iōb|meta|de|touton|Asom|ho|hyparchōn|hēgemōn|ek|tēs|thaimineitidos|chōras|meta|de|touton|Adad|hyios|Barad|ho|ekkopsas|Madiam|en|tōi|pediōi|Mōab|kai|onoma|tēi|polei|autou|Geththaim",
+        "morphology": [
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "οὗτος",
+            "DEM.NOM.PL.M"
+          ],
+          [
+            "ὁ",
+            "ART.NOM.PL.M"
+          ],
+          [
+            "βασιλεύς",
+            "N.NOM.PL.M"
+          ],
+          [
+            "ὁ",
+            "ART.NOM.PL.M"
+          ],
+          [
+            "βασιλεύω",
+            "V.AOR.ACT.PTCP.NOM.PL.M"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "Ἐδώμ",
+            "PROPN"
+          ],
+          [
+            "ὅς",
+            "REL.GEN.SG.F"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "αὐτός",
+            "PRON.NOM.SG.M"
+          ],
+          [
+            "ἄρχω",
+            "V.AOR.ACT.IND.3SG"
+          ],
+          [
+            "χώρα",
+            "N.GEN.SG.F"
+          ],
+          [
+            "πρῶτος",
+            "ADJ.NOM.SG.M"
+          ],
+          [
+            "Βαλὰκ",
+            "PROPN"
+          ],
+          [
+            "ὁ",
+            "ART.NOM.SG.M"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.SG.M"
+          ],
+          [
+            "Βεὼρ",
+            "PROPN"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ὄνομα",
+            "N.NOM.SG.N"
+          ],
+          [
+            "ὁ",
+            "ART.DAT.SG.F"
+          ],
+          [
+            "πόλις",
+            "N.DAT.SG.F"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.SG.M"
+          ],
+          [
+            "Δεννάβα",
+            "PROPN"
+          ],
+          [
+            "μετά",
+            "PREP"
+          ],
+          [
+            "δέ",
+            "CONJ"
+          ],
+          [
+            "Βαλὰκ",
+            "PROPN"
+          ],
+          [
+            "Ἰωβάβ",
+            "PROPN"
+          ],
+          [
+            "ὁ",
+            "ART.NOM.SG.M"
+          ],
+          [
+            "καλέω",
+            "V.PRES.PASS.PTCP.NOM.SG.M"
+          ],
+          [
+            "Ἰώβ",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "μετά",
+            "PREP"
+          ],
+          [
+            "δέ",
+            "CONJ"
+          ],
+          [
+            "οὗτος",
+            "DEM.ACC.SG.M"
+          ],
+          [
+            "Ἁσὸμ",
+            "PROPN"
+          ],
+          [
+            "ὁ",
+            "ART.NOM.SG.M"
+          ],
+          [
+            "ὑπάρχω",
+            "V.PRES.ACT.PTCP.NOM.SG.M"
+          ],
+          [
+            "ἡγεμών",
+            "N.NOM.SG.M"
+          ],
+          [
+            "ἐκ",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.SG.F"
+          ],
+          [
+            "Θαιμινῖτις",
+            "ADJ.GEN.SG.F"
+          ],
+          [
+            "χώρα",
+            "N.GEN.SG.F"
+          ],
+          [
+            "μετά",
+            "PREP"
+          ],
+          [
+            "δέ",
+            "CONJ"
+          ],
+          [
+            "οὗτος",
+            "DEM.ACC.SG.M"
+          ],
+          [
+            "Ἁδὰδ",
+            "PROPN"
+          ],
+          [
+            "υἱός",
+            "N.NOM.SG.M"
+          ],
+          [
+            "Βάραδ",
+            "PROPN"
+          ],
+          [
+            "ὁ",
+            "ART.NOM.SG.M"
+          ],
+          [
+            "ἐκκόπτω",
+            "V.AOR.ACT.PTCP.NOM.SG.M"
+          ],
+          [
+            "Μαδιὰμ",
+            "PROPN"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.DAT.SG.N"
+          ],
+          [
+            "πεδίον",
+            "N.DAT.SG.N"
+          ],
+          [
+            "Μωὰβ",
+            "PROPN"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ὄνομα",
+            "N.NOM.SG.N"
+          ],
+          [
+            "ὁ",
+            "ART.DAT.SG.F"
+          ],
+          [
+            "πόλις",
+            "N.DAT.SG.F"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.SG.M"
+          ],
+          [
+            "Γεθθάιμ",
+            "N.PROPER.INDECL"
+          ]
+        ],
+        "notes": [
+          "The exact divided place adjective is rejoined across its printed line break; the sequence of Edomite rulers is peculiar to this epilogue."
+        ],
+        "source_ref": [
+          42,
+          "17d",
+          null
+        ]
+      },
+      {
+        "literal": "the|and|having come|to|him|friends|Eliphas|of the|Sao|sons|of the Thaimonites|king|Baldad|the|of the Sauchaians|ruler|Sophar|the|of the Minaeans|king",
+        "direct": "2:And|1:the|6:friends|3:who came|4:to|5:him|+:were~Supplied for English syntax|7:Eliphas|8:of the|10:sons|9:of Sao|,|12:king|11:of the Thaimonites|;|13:Baldad|,|14:the|16:ruler|15:of the Sauchaians|;|17:Sophar|,|18:the|20:king|19:of the Minaeans|.",
+        "omit": {},
+        "transliteration": "hoi|de|elthontes|pros|auton|philoi|Eleiphas|tōn|sao|hyiōn|thaimonōn|basileus|Baldad|ho|Sauchaiōn|tyrannos|Sōphar|ho|Meinaiōn|basileus",
+        "morphology": [
+          [
+            "ὁ",
+            "ART.NOM.PL.M"
+          ],
+          [
+            "δέ",
+            "CONJ"
+          ],
+          [
+            "ἔρχομαι",
+            "V.AOR.ACT.PTCP.NOM.PL.M"
+          ],
+          [
+            "πρός",
+            "PREP"
+          ],
+          [
+            "αὐτός",
+            "PRON.ACC.SG.M"
+          ],
+          [
+            "φίλος",
+            "N.NOM.PL.M"
+          ],
+          [
+            "Ἐλειφάς",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.PL.M"
+          ],
+          [
+            "Σαό",
+            "N.INDECL"
+          ],
+          [
+            "υἱός",
+            "N.NOM.PL.M"
+          ],
+          [
+            "Θαιμονός",
+            "N.GEN.PL.M"
+          ],
+          [
+            "βασιλεύς",
+            "N.NOM.SG.M"
+          ],
+          [
+            "Βαλδάδ",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "ὁ",
+            "ART.NOM.SG.M"
+          ],
+          [
+            "Σαυχαῖοι",
+            "N.GEN.PL.M"
+          ],
+          [
+            "τύραννος",
+            "N.NOM.SG.M"
+          ],
+          [
+            "Σωφάρ",
+            "PROPN"
+          ],
+          [
+            "ὁ",
+            "ART.NOM.SG.M"
+          ],
+          [
+            "Μειναῖος",
+            "N.GEN.PL.M"
+          ],
+          [
+            "βασιλεύς",
+            "N.NOM.SG.M"
+          ]
+        ],
+        "notes": [
+          "The Greek epilogue assigns the friends rulers’ titles. Its source spellings and names are not harmonized with chapter 2 or the Hebrew."
+        ],
+        "source_ref": [
+          42,
+          "17e",
+          null
+        ]
+      }
+    ],
+    "mapping_relation": "span",
+    "mapping_provenance": "Native Greek 42:17 corresponds to the Hebrew death notice. Native Greek Job 42:17a–e is the immediately following witness-only epilogue, preserved under its own native refs without asserting any equivalent Hebrew line."
+  }
+}

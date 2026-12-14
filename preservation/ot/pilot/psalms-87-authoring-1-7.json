@@ -1,0 +1,501 @@
+{
+  "1": {
+    "mt": {
+      "literal": "for|sons of|Korah|a psalm|a song|foundation of|his|in|mountains of|holiness",
+      "direct": "4:A psalm|,|5:a song|,|1:for|+:the~Supplied for English syntax|2:sons of|3:Korah|.|7:His|6:foundation|+:is~Supplied for English syntax|8:in|+:the~Supplied for English syntax|10:holy|9:mountains|.",
+      "omit": {},
+      "transliteration": "li|ḇənê|qōraḥ|mizmôr|šîr|yəsûḏāṯ|ô|bə|harrê|qōḏeš"
+    },
+    "lxx": {
+      "literal": "the|foundations|his|in|the|mountains|the|holy",
+      "direct": "1,3:His|2:foundations|+:are~Supplied for English syntax|4:in|5:the|8:holy|6:mountains|.",
+      "omit": {
+        "7": "The second article marks the attributive adjective; English uses one article for the noun phrase."
+      },
+      "transliteration": "Hoi|themelioi|autou|en|tois|oresin|tois|hagiois",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "θεμέλιος",
+          "N.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "ὄρος",
+          "N.DAT.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "ἅγιος",
+          "ADJ.DAT.PL.M"
+        ]
+      ],
+      "notes": [
+        "Unnumbered Greek heading before native 86:1: Τοῖς υἱοῖς Κόρε ψαλμὸς ᾠδῆς (“For the sons of Korah, a psalm of song”). Hebrew includes its heading in verse 1."
+      ],
+      "source_ref": [
+        86,
+        1,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "loves|Yahweh|gates of|Zion|more than|all|dwellings of|Jacob",
+      "direct": "2:Yahweh|1:loves|+:the~Supplied for English syntax|3:gates of|4:Zion|5:more than|6:all|+:the~Supplied for English syntax|7:dwellings of|8:Jacob|.",
+      "omit": {},
+      "transliteration": "ʾōhēḇ|YHWH|šaʿărê|ṣiyyôn|mi|kol|miškənôṯ|yaʿăqōḇ"
+    },
+    "lxx": {
+      "literal": "loves|Lord|the|gates|of Zion|above|all|the|dwellings|of Jacob",
+      "direct": "2:The Lord|1:loves|3:the|4:gates|5:of Zion|6:more than|7:all|8:the|9:dwellings|10:of Jacob|.",
+      "omit": {},
+      "transliteration": "agapai|Kyrios|tas|pylas|Seiōn|hyper|panta|ta|skēnōmata|Iakōb",
+      "morphology": [
+        [
+          "ἀγαπάω",
+          "V-PAI-3S"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "πύλη",
+          "N.ACC.PL.F"
+        ],
+        [
+          "Σείων",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὑπέρ",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "σκήνωμα",
+          "N.ACC.PL.N"
+        ],
+        [
+          "Ἰακὼβ",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "The pinned spelling ἀγαπᾄ is understood as ἀγαπᾷ (“loves”); the raw spelling is retained."
+      ],
+      "source_ref": [
+        86,
+        2,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "glorious things|are spoken|about|you|city of|the|God|Selah",
+      "direct": "1:Glorious things|2:are spoken|3:about|4:you|,|5:city of|6,7:God|.|8:Selah|.",
+      "omit": {},
+      "transliteration": "niḵbāḏôṯ|məḏubbār|bā|ḵ|ʿîr|hā|ʾĕlōhîm|selā"
+    },
+    "lxx": {
+      "literal": "glorious things|were spoken|about|you|the|city|of the|God|interlude",
+      "direct": "1:Glorious things|2:were spoken|3:about|4:you|,|5,6:city|7,8:of God|.|9:Interlude|.",
+      "omit": {},
+      "transliteration": "dedoxasmena|elalēthē|peri|sou|hē|polis|tou|theou|diapsalma",
+      "morphology": [
+        [
+          "δοξάζω",
+          "V-RPP-NPN"
+        ],
+        [
+          "λαλέω",
+          "V-API-3S"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "πόλις",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "θεός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "διάψαλμα",
+          "N.NOM.SG.N"
+        ]
+      ],
+      "source_ref": [
+        86,
+        3,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "I will mention|Rahab|and|Babylon|to|ones knowing|me|look|Philistia|and|Tyre|with|Cush|this one|was born|there",
+      "direct": "1:I will mention|2:Rahab|3:and|4:Babylon|5:to|6:those who know|7:me|.|8:Look|,|9:Philistia|10:and|11:Tyre|12:with|13:Cush|:|14:this one|15:was born|16:there|.",
+      "omit": {},
+      "transliteration": "ʾazkîr|rahaḇ|û|bābel|lə|yōḏəʿā|y|hinnēh|p̄elešeṯ|wə|ṣôr|ʿim|kûš|zeh|yullaḏ|šām",
+      "notes": [
+        "Rahab here is a poetic name for Egypt, not the name of the woman in Joshua. Hebrew names Philistia and Cush; Swete has “foreigners” and “the people of the Ethiopians,” the latter the Greek designation here for Cush."
+      ]
+    },
+    "lxx": {
+      "literal": "I will remember|Rahab|and|Babylon|to the|ones knowing|me|and|look|foreigners|and|Tyre|and|a people|of Ethiopians|these|were born|there",
+      "direct": "1:I will mention|2:Rahab|3:and|4:Babylon|5:to those|6:who know|7:me|.|8:And|9:look|,|+:the~Supplied for English syntax|10:foreigners|11:and|12:Tyre|13:and|14:the people|15:of the Ethiopians|:|16:these|17:were born|18:there|.",
+      "omit": {},
+      "transliteration": "mnēsthēsomai|Rhaab|kai|Babylōnos|tois|ginōskousin|me|kai|idou|allophyloi|kai|Tyros|kai|laos|Aithiopōn|houtoi|egenēthēsan|ekei",
+      "morphology": [
+        [
+          "μιμνῄσκομαι",
+          "V.FUT.PASS.IND.1SG"
+        ],
+        [
+          "Ῥαάβ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Βαβυλών",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "γινώσκω",
+          "V.PRES.ACT.IND.3PL"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἰδού",
+          "FRAGMENT"
+        ],
+        [
+          "ἀλλόφυλος",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Τύρος",
+          "N-NSF"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Αἰθίοψ",
+          "N.GEN.PL.M"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.PL.M"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.PASS.IND.3PL"
+        ],
+        [
+          "ἐκεῖ",
+          "ADV"
+        ]
+      ],
+      "notes": [
+        "Rahab here is a poetic name for Egypt, not the name of the woman in Joshua. Hebrew names Philistia and Cush; Swete has “foreigners” and “the people of the Ethiopians,” the latter the Greek designation here for Cush. The initial T in the pinned Tύρος is Latin; the city is Tyre."
+      ],
+      "source_ref": [
+        86,
+        4,
+        null
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "and|of|Zion|it will be said|a man|and|a man|was born|in|her|and|he himself|will establish|her|Most High",
+      "direct": "1:And|2:of|3:Zion|4:it will be said|:|5,6,7:One after another|8:was born|9:in|10:her|.|11:And|15:the Most High|12:himself|13:will establish|14:her|.",
+      "omit": {},
+      "transliteration": "û|la|ṣiyyôn|yēʾāmar|ʾîš|wə|ʾîš|yullaḏ|bā|h|wə|hûʾ|yəḵônəne|hā|ʿelyôn",
+      "notes": [
+        "Hebrew says of Zion that one person after another was born in her. Swete explicitly has a man call her “Mother Zion.”"
+      ]
+    },
+    "lxx": {
+      "literal": "mother|Zion|will say|a man|and|a man|was born|in|her|and|himself|established|her|the|Most High",
+      "direct": "4:A man|3:will say|,|1:Mother|2:Zion|;|5:and|6:a man|7:was born|8:in|9:her|.|10:And|14:the|15:Most High|11:himself|12:established|13:her|.",
+      "omit": {},
+      "transliteration": "Mētēr|Seiōn|erei|anthrōpos|kai|Anthrōpos|egenēthē|en|autēi|kai|Autos|ethemeliōsen|autēn|ho|hypsistos",
+      "morphology": [
+        [
+          "μήτηρ",
+          "N.NOM.SG.F"
+        ],
+        [
+          "Σείων",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "λέγω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "αὐτός",
+          "PRON.NOM.SG.M"
+        ],
+        [
+          "θεμελιόω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ὕψιστος",
+          "ADJ.NOM.SG.M"
+        ]
+      ],
+      "notes": [
+        "Hebrew says of Zion that one person after another was born in her. Swete explicitly has a man call her “Mother Zion.”"
+      ],
+      "source_ref": [
+        86,
+        5,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "Yahweh|will count|when|writing|peoples|this one|was born|there|Selah",
+      "direct": "1:Yahweh|2:will count|3:when|4:he registers|+:the~Supplied for English syntax|5:peoples|:|6:This one|7:was born|8:there|.|9:Selah|.",
+      "omit": {},
+      "transliteration": "YHWH|yispōr|bi|ḵəṯôḇ|ʿammîm|zeh|yullaḏ|šām|selā",
+      "notes": [
+        "Both texts picture a register, but Hebrew singles out one born there, while Swete includes peoples and their rulers among those born in Zion."
+      ]
+    },
+    "lxx": {
+      "literal": "Lord|will recount|in|a register|of peoples|and|of rulers|of these|of the ones|having been born|in|her|interlude",
+      "direct": "1:The Lord|2:will recount|3:in|4:a register|5:of peoples|6:and|7:of|8:these|7:rulers|9:who|10:were born|11:in|12:her|.|13:Interlude|.",
+      "omit": {},
+      "transliteration": "Kyrios|diēgēsetai|en|graphēi|laōn|kai|archontōn|toutōn|tōn|gegenēmenaōn|en|autēi|diapsalma",
+      "morphology": [
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "διηγέομαι",
+          "V-FMI-3S"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "γραφή",
+          "N.DAT.SG.F"
+        ],
+        [
+          "λαός",
+          "N.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἄρχων",
+          "N.GEN.PL.M"
+        ],
+        [
+          "οὗτος",
+          "DEM.GEN.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "γίνομαι",
+          "V-RMP-GPM"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.F"
+        ],
+        [
+          "διάψαλμα",
+          "N.NOM.SG.N"
+        ]
+      ],
+      "notes": [
+        "Swete adds rulers to the register. The pinned γεγενημέναων is read as γεγενημένων (“having been born”), with the displayed spelling preserved."
+      ],
+      "source_ref": [
+        86,
+        6,
+        null
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "and|singers|like|dancers|all|springs of|my|in|you",
+      "direct": "1:And|2:singers|+:and~Supplied for English syntax|4:dancers|3:alike|+:say~Supplied for English syntax|,|5:All|7:my|6:springs|+:are~Supplied for English syntax|8:in|9:you|.",
+      "omit": {},
+      "transliteration": "wə|šārîm|kə|ḥōləlîm|kol|maʿyānay|y|bā|ḵ",
+      "notes": [
+        "Hebrew has singers and dancers declaring that all their springs are in Zion. Swete instead uses an elliptical comparison about a dwelling in Zion and all who rejoice. The word translated “dancers” can also be understood of pipers; “say” is supplied in the direct English."
+      ]
+    },
+    "lxx": {
+      "literal": "as|of ones rejoicing|of all|the|dwelling|in|you",
+      "direct": "4:The|5:dwelling|+:is~Supplied for English syntax|6:in|7:you|,|1:as|+:that~Supplied for English syntax|3:of all|2:who rejoice|.",
+      "omit": {},
+      "transliteration": "hōs|euphrainomenōn|pantōn|hē|katoikia|en|soi",
+      "morphology": [
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "εὐφραίνω",
+          "V-PMP-GPM"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "κατοικία",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ]
+      ],
+      "notes": [
+        "Hebrew has singers and dancers declaring that all their springs are in Zion. Swete instead uses an elliptical comparison about a dwelling in Zion and all who rejoice. The Greek has no explicit verb here; the connective “that” makes the comparison readable in English."
+      ],
+      "source_ref": [
+        86,
+        7,
+        null
+      ]
+    }
+  }
+}

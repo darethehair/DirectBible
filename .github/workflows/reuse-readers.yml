@@ -31,41 +31,12 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Restore pinned reader archive cache
-        id: reader-cache
-        uses: actions/cache@v4
-        with:
-          path: pinned-readers.zip
-          key: directbible-readers-b40bf92f58ca60c579d996ed649141eaf03fb2254695b31d9596a8f290a82b69
-      - name: Restore pinned OT snapshot cache
-        id: ot-cache
-        uses: actions/cache/restore@v4
-        with:
-          path: integrated/ot
-          key: directbible-ot-${{ hashFiles('integration/pinned-ot-manifest.json') }}
-      - name: Retrieve verified original NT reader distribution
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Verify and stage permanent DirectBible reader inputs
         run: |
-          if ! echo 'b40bf92f58ca60c579d996ed649141eaf03fb2254695b31d9596a8f290a82b69  pinned-readers.zip' | sha256sum -c --status 2>/dev/null; then
-            gh api repos/darethehair/DirectBible/actions/artifacts/16649853614/zip > pinned-readers.zip
-          fi
-          echo 'b40bf92f58ca60c579d996ed649141eaf03fb2254695b31d9596a8f290a82b69  pinned-readers.zip' | sha256sum -c -
-          unzip -q pinned-readers.zip nt.zip
-          echo '4dfd7f80f3aaed2bc54e6de477e8884f4e9420f2a964dbd9edfdd177acc49e00  nt.zip' | sha256sum -c -
-          mkdir -p archives/nt integrated/nt
-          unzip -q nt.zip -d archives/nt
-          tarfile=$(find archives/nt -type f -name '*.tar' -print -quit)
-          test -n "$tarfile"
-          tar -xf "$tarfile" -C integrated/nt
-      - name: Stage the certified complete OT snapshot
-        run: python3 integration/fetch-pinned-ot.py integration/pinned-ot-manifest.json integrated/ot
-      - name: Save the unmodified OT snapshot
-        if: steps.ot-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: integrated/ot
-          key: directbible-ot-${{ hashFiles('integration/pinned-ot-manifest.json') }}
+          python3 preservation/verify-inputs.py
+          mkdir -p integrated
+          cp -a preservation/reader-baseline/nt integrated/nt
+          cp -a preservation/reader-baseline/ot integrated/ot
       - name: Verify existing reader assets and record provenance
         run: |
           test -f integrated/nt/reader-lab.html

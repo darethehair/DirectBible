@@ -1,0 +1,1366 @@
+{
+  "1": {
+    "mt": {
+      "literal": "and|was|the|king|Solomon|king|over|all|Israel",
+      "direct": "1:And|3:the|4:king|5:Solomon|2,6:reigned|7:over|8:all|9:Israel|.",
+      "omit": {},
+      "transliteration": "wa|yəhî|ha|mmeleḵ|šəlōmō|meleḵ|ʿal|kol|yiśrāʾēl"
+    },
+    "lxx": {
+      "literal": "and|was|the|king|Salomon|reigning|over|Israel",
+      "direct": "1:And|3:the|4:king|5:Salomon|2:was|6:reigning|7:over|8:Israel|.",
+      "omit": {},
+      "transliteration": "Kai|ēn|ho|basileus|Salōmōn|basileuōn|epi|Israēl",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.IMPF.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Σαλωμών",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "βασιλεύω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ]
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "and|these|the|officials|who|to|him|Azariah|son of|Zadok|the|priest",
+      "direct": "1:And|2:these|+:were~Supplied for English syntax|3:the|4:officials|5:who|+:belonged~Supplied for English syntax|6:to|7:him|:|8:Azariah|,|+:the~Supplied for English syntax|9:son of|10:Zadok|11:the|12:priest|;",
+      "omit": {},
+      "transliteration": "wə|ʾēlle|ha|śśārîm|ʾăšer|l|ô|ʿăzaryāhû|ḇen|ṣāḏôq|ha|kōhēn",
+      "notes": [
+        "The title priest follows Zadok; the Hebrew construction leaves the exact attachment open."
+      ]
+    },
+    "lxx": {
+      "literal": "and|these|officials|who|were|his|Azarei|son|of Sadok",
+      "direct": "1:And|2:these|5:were|6:his|3:officials|:|7:Azarei|,|+:the~Supplied for English syntax|8:son|9:of Sadok|;",
+      "omit": {
+        "4": "relative construction expressed as simple possession"
+      },
+      "transliteration": "kai|outoi|archontes|hoi|ēsan|autou|Azarei|hyios|Sadōk",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.PL.M"
+        ],
+        [
+          "ἄρχων",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "εἰμί",
+          "V.IMPF.ACT.IND.3PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "Ἀζαρεί",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Σαδώκ",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "notes": [
+        "The Greek omits the Hebrew title priest at this point."
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "Elihoreph|and|Ahijah|sons of|Shisha|scribes|Jehoshaphat|son of|Ahilud|the|recorder",
+      "direct": "1:Elihoreph|2:and|3:Ahijah|,|+:the~Supplied for English syntax|4:sons of|5:Shisha|,|6:scribes|;|7:Jehoshaphat|,|+:the~Supplied for English syntax|8:son of|9:Ahilud|,|10:the|11:recorder|;",
+      "omit": {},
+      "transliteration": "ʾĕlîḥōrep̄|wa|ʾăḥiyyāh|bənê|šîšāʾ|sōp̄ərîm|yəhôšāp̄āṭ|ben|ʾăḥîlûḏ|ha|mazkîr"
+    },
+    "lxx": {
+      "literal": "and|Eliaph|and|Acheia|son|of Saba|scribes|and|Iosaphath|son|of Acheiliad|recorder",
+      "direct": "1:And|2:Eliaph|3:and|4:Acheia|,|+:the~Supplied for English syntax|5:son|6:of Saba|,|+:were~Supplied for English syntax|7:scribes|;|8:and|9:Iosaphath|,|+:the~Supplied for English syntax|10:son|11:of Acheiliad|,|+:the~Supplied for English syntax|12:recorder|;",
+      "omit": {},
+      "transliteration": "kai|Eliaph|kai|Acheia|hyios|Saba|grammateis|kai|Iōsaphath|hyios|Acheiliad|hypomimnēskōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἐλιάφ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἀχειά",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Σαβᾶ",
+          "PROPN"
+        ],
+        [
+          "γραμματεύς",
+          "N.NOM.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἰωσαφάθ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἀχειλιάδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὑπομιμνῄσκω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ]
+      ],
+      "notes": [
+        "The Greek uses singular son after the second name."
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "and|Benaiah|son of|Jehoiada|over|the|army|and|Zadok|and|Abiathar|priests",
+      "direct": "1:And|2:Benaiah|,|+:the~Supplied for English syntax|3:son of|4:Jehoiada|,|+:was~Supplied for English syntax|5:over|6:the|7:army|,|8:and|9:Zadok|10:and|11:Abiathar|+:were~Supplied for English syntax|12:priests|;",
+      "omit": {},
+      "transliteration": "û|ḇənāyāhû|ḇen|yəhôyāḏāʿ|ʿal|ha|ṣāḇāʾ|wə|ṣāḏôq|wə|ʾeḇyāṯār|kōhănîm"
+    },
+    "lxx": {
+      "literal": "and|Sadouch|and|Abiathar|priests",
+      "direct": "1:And|2:Sadouch|3:and|4:Abiathar|+:were~Supplied for English syntax|5:priests|;",
+      "omit": {},
+      "transliteration": "kai|Sadouch|kai|Abiathar|hiereis",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Σαδούχ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἀβιαθάρ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.PL.M"
+        ]
+      ],
+      "notes": [
+        "Greek does not name Benaiah in this verse."
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "The Hebrew includes Benaiah’s position over the army; Swete here names only the priests."
+  },
+  "5": {
+    "mt": {
+      "literal": "and|Azariah|son of|Nathan|over|the|appointed officials|and|Zabud|son of|Nathan|priest|friend of|the|king",
+      "direct": "1:And|2:Azariah|,|+:the~Supplied for English syntax|3:son of|4:Nathan|,|+:was~Supplied for English syntax|5:over|6:the|7:appointed officials|,|8:and|9:Zabud|,|+:the~Supplied for English syntax|10:son of|11:Nathan|,|+:was~Supplied for English syntax|+:a~Supplied for English syntax|12:priest|+:and~Supplied for English syntax|+:a~Supplied for English syntax|13:friend of|14:the|15:king|;",
+      "omit": {},
+      "transliteration": "wa|ʿăzaryāhû|ḇen|nātān|ʿal|ha|niṣṣāḇîm|wə|zāḇûḏ|ben|nātān|kōhēn|rēʿe|ha|mmeleḵ"
+    },
+    "lxx": {
+      "literal": "and|Orneia|son|of Nathan|over|the|appointed ones|and|Zabouth|son|of Nathan|companion|of the|king",
+      "direct": "1:And|2:Orneia|,|+:the~Supplied for English syntax|3:son|4:of Nathan|,|+:was~Supplied for English syntax|5:over|6:the|7:appointed ones|,|8:and|9:Zabouth|,|+:the~Supplied for English syntax|10:son|11:of Nathan|,|+:was~Supplied for English syntax|+:a~Supplied for English syntax|12:companion|13:of the|14:king|;",
+      "omit": {},
+      "transliteration": "kai|Orneia|hyios|Nathan|epi|tōn|kathestamenōn|kai|Zabouth|hyios|nathan|hetairos|tou|basileōs",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ὀρνειά",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ναθάν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "καθίστημι",
+          "V.PERF.PASS.PTCP.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ζαβούθ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ναθάν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἑταῖρος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "Orneia is distinct from Azariah; Greek omits the title priest for Zabouth."
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "and|Ahishar|over|the|house|and|Adoniram|son of|Abda|over|the|forced service",
+      "direct": "1:And|2:Ahishar|+:was~Supplied for English syntax|3:over|4:the|5:household|,|6:and|7:Adoniram|,|+:the~Supplied for English syntax|8:son of|9:Abda|,|+:was~Supplied for English syntax|10:over|11:the|12:forced service|.",
+      "omit": {},
+      "transliteration": "wa|ʾăḥîšār|ʿal|ha|bāyiṯ|wa|ʾăḏōnîrām|ben|ʿaḇdāʾ|ʿal|ha|mas"
+    },
+    "lxx": {
+      "literal": "and|Achei|was|steward|and|Eliak|the|steward|and|Eliab|son|of Saph|over|the|clan|and|Adoneiram|son|of Ephra|over|the|tributes",
+      "direct": "1:And|2:Achei|3:was|4:steward|;|5:and|6:Eliak|,|7:the|8:steward|;|9:and|10:Eliab|,|+:the~Supplied for English syntax|11:son|12:of Saph|,|+:was~Supplied for English syntax|13:over|14:the|15:clan|;|16:and|17:Adoneiram|,|+:the~Supplied for English syntax|18:son|19:of Ephra|,|+:was~Supplied for English syntax|20:over|21:the|22:tributes|.",
+      "omit": {},
+      "transliteration": "kai|Achei|ēn|oikonomos|kai|eliak|ho|oikonomos|kai|Eliab|hyios|Saph|epi|tēs|patrias|kai|Adōneiram|hyios|Ephra|epi|tōn|phorōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἄχει",
+          "N.DAT.SG.N"
+        ],
+        [
+          "εἰμί",
+          "V.IMPF.ACT.IND.3SG"
+        ],
+        [
+          "οἰκονόμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἐλιάκ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "οἰκονόμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἐλιάβ",
+          "PROPN.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Σάφ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "πατριά",
+          "N.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἀδωνειράμ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἐφρά",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "φόρος",
+          "N.GEN.PL.M"
+        ]
+      ],
+      "notes": [
+        "Greek adds Eliak and Eliab and gives Ephra as Adoneiram’s father."
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "and|to|Solomon|two|ten|appointed officials|over|all|Israel|and|they provided for|~object marker|the|king|and|~object marker|house of|his|a month|in the|year|it was|upon|one|to|provide",
+      "direct": "1:And|3:Solomon|2:had|4,5:twelve|6:appointed officials|7:over|8:all|9:Israel|10:and|11:they provided for|13:the|14:king|15:and|18:his|17:household|.|24:Each one|22:was|23:responsible|25:to|26:provide|+:for~Supplied for English syntax|19:a month|20:in the|21:year|.",
+      "omit": {
+        "12": "object marker",
+        "16": "object marker"
+      },
+      "transliteration": "wə|li|šəlōmō|šənêm|ʿāśār|niṣṣāḇîm|ʿal|kol|yiśrāʾēl|wə|ḵilkəlû|ʾeṯ|ha|mmeleḵ|wə|ʾeṯ|bêṯ|ô|ḥōḏeš|ba|ššānāh|yihye|ʿal|ʾḥḏ|lə|ḵalkēl",
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "and|to the|Salomen|twelve|appointed officials|over|all|Israel|to supply|to the|king|and|to the|house|his|a month|in|the|year|it fell|upon|the|one|to supply",
+      "direct": "1:And|3:Salomen|2:had|4:twelve|5:appointed officials|6:over|7:all|8:Israel|9:to supply|10:the|11:king|12:and|15:his|14:household|.|16:A month|17:in|18:the|19:year|20:it fell|21:upon|22,23:each one|24:to supply|.",
+      "omit": {
+        "13": "possessive replaces dative article"
+      },
+      "transliteration": "kai|tōi|Salōmen|dōdeka|kathestamenoi|epi|panta|Israēl|chorēgein|tōi|basilei|kai|tōi|oikōi|autou|mēna|en|tōi|eniautōi|egineto|epi|ton|hena|chorēgein",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Σαλωμέν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "δώδεκα",
+          "NUM"
+        ],
+        [
+          "καθίστημι",
+          "V.PERF.MIDPASS.PTCP.NOM.PL.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "χορηγέω",
+          "V.PRES.ACT.INF"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "βασιλεύς",
+          "N.DAT.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "οἶκος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "μήν",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ἐνιαυτός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "γίνομαι",
+          "V.IMPF.MID.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "εἷς",
+          "ADJ.ACC.SG.M"
+        ],
+        [
+          "χορηγέω",
+          "V.PRES.ACT.INF"
+        ]
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "and|these|names of|their|son of|Hur|in|hill country of|Ephraim",
+      "direct": "1:And|2:these|+:were~Supplied for English syntax|4:their|3:names|:|5,6:Ben-Hur|7:in|+:the~Supplied for English syntax|8:hill country of|9:Ephraim|;",
+      "omit": {},
+      "transliteration": "wə|ʾēlle|šəmôṯā|m|ben|ḥûr|bə|har|ʾep̄rāyim"
+    },
+    "lxx": {
+      "literal": "and|these|the|names|their|Baior|in|hill country|of Ephraim|one",
+      "direct": "1:And|2:these|+:are~Supplied for English syntax|5:their|4:names|:|6:Baior|7:in|+:the~Supplied for English syntax|8:hill country|9:of Ephraim|;|10:one",
+      "omit": {
+        "3": "possessive replaces article"
+      },
+      "transliteration": "kai|tauta|ta|onomata|autōn|Baiōr|en|orei|Ephraim|heis",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὄνομα",
+          "N.NOM.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "Βαιώρ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὄρος",
+          "N.DAT.SG.N"
+        ],
+        [
+          "Ἐφράιμ",
+          "PROPN"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ]
+      ],
+      "notes": [
+        "The Greek numeral is retained at the end of this native verse, immediately before the next verse’s son."
+      ]
+    },
+    "lxx_continuations": [
+      {
+        "literal": "son|of Rhechas|in|Machemas|and|Bethalamei|and|Baithsamys|and|Elm|as far as|Baithlaman|one",
+        "direct": "1:son|2:of Rhechas|3:in|4:Machemas|5:and|6:Bethalamei|7:and|8:Baithsamys|9:and|10:Elm|11:as far as|12:Baithlaman|;|13:one",
+        "omit": {},
+        "transliteration": "hyios|Rhēchas|en|Machemas|kai|Bēthalamei|kai|baithsamys|kai|El]m|heōs|Baithlaman|heis",
+        "morphology": [
+          [
+            "υἱός",
+            "N.NOM.SG.M"
+          ],
+          [
+            "Ῥῆχας",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "Μαχεμάς",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "Βηθαλαμεί",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "Βαιθσάμυς",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "Ἐλμ",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "ἕως",
+            "PREP"
+          ],
+          [
+            "Βαιθλαμάν",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "εἰς",
+            "PREP"
+          ]
+        ],
+        "notes": [
+          "The uncertain place spelling Ἐλ]μ is retained in the source; English represents its surviving letters."
+        ],
+        "source_ref": [
+          4,
+          9,
+          null
+        ]
+      },
+      {
+        "literal": "son|of Hesoth|Bernemalousamencha|and|Rhespharachein",
+        "direct": "1:son|2:of Hesoth|,|3:Bernemalousamencha|4:and|5:Rhespharachein",
+        "omit": {},
+        "transliteration": "hyios|Hesōth|Bērnemalousamēncha|kai|‘rēspharachein",
+        "morphology": [
+          [
+            "υἱός",
+            "N.NOM.SG.M"
+          ],
+          [
+            "Ἕσωθ",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "Βηρνεμαλουσαμηνχά",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "Ῥησφαραχείν",
+            "N.PROPER.INDECL"
+          ]
+        ],
+        "notes": [
+          "The long Greek place designation has uncertain internal divisions and is kept together."
+        ],
+        "source_ref": [
+          4,
+          10,
+          null
+        ]
+      },
+      {
+        "literal": "through|Dan|and|through|Phathei|husband|of Tablethei|daughter|of Salomon|she was|to him|as|wife|one",
+        "direct": "1:through|2:Dan|3:and|4:through|5:Phathei|;|6:husband|7:of Tablethei|,|+:the~Supplied for English syntax|8:daughter|9:of Salomon|:|10:she was|11:to him|12:as|+:a~Supplied for English syntax|13:wife|;|14:one",
+        "omit": {},
+        "transliteration": "ana|Dan|kai|ana|Phathei|anēr|Tablēthei|thygatēr|Salōmōn|ēn|autōi|eis|gynaika|heis",
+        "morphology": [
+          [
+            "ἀνά",
+            "PREP"
+          ],
+          [
+            "Δάν",
+            "PROPN"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ἀνά",
+            "PREP"
+          ],
+          [
+            "Φαθεί",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "ἀνήρ",
+            "N.NOM.SG.M"
+          ],
+          [
+            "Ταβληθεί",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "θυγάτηρ",
+            "N.NOM.SG.F"
+          ],
+          [
+            "Σαλωμών",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "εἰμί",
+            "V.IMPF.ACT.IND.3SG"
+          ],
+          [
+            "αὐτός",
+            "PRON.DAT.SG.M"
+          ],
+          [
+            "εἰς",
+            "PREP"
+          ],
+          [
+            "γυνή",
+            "N.ACC.SG.F"
+          ],
+          [
+            "εἰς",
+            "PREP"
+          ]
+        ],
+        "notes": [
+          "The Greek opening follows the preceding place list; its husband and daughter wording is not normalized to the Hebrew names."
+        ],
+        "source_ref": [
+          4,
+          11,
+          null
+        ]
+      }
+    ],
+    "mt_through": 11,
+    "mapping_relation": "span",
+    "mapping_provenance": "The Greek lists and counting words continue across verse divisions, with different district and personal names; both native sequences are retained."
+  },
+  "9": {
+    "mt": {
+      "literal": "son of|Deker|in|Makaz|and|in|Shaalbim|and|house of|Shemesh|and|Elon|house of|Hanan",
+      "direct": "1,2:Ben-Deker|3:in|4:Makaz|5:and|6:in|7:Shaalbim|8:and|9,10:Beth-shemesh|11:and|12,13,14:Elon-beth-hanan|;",
+      "omit": {},
+      "transliteration": "ben|deqer|bə|māqaṣ|û|ḇə|šaʿalḇîm|û|ḇêṯ|šāmeš|wə|ʾêlôn|bêṯ|ḥānān"
+    }
+  },
+  "10": {
+    "mt": {
+      "literal": "son of|Hesed|in the|Arubboth|to|him|Socoh|and|all|land of|Hepher",
+      "direct": "1,2:Ben-Hesed|3:in|4:Arubboth|;|7:Socoh|8:and|9:all|+:the~Supplied for English syntax|10:land of|11:Hepher|+:belonged~Supplied for English syntax|5:to|6:him|;",
+      "omit": {},
+      "transliteration": "ben|ḥeseḏ|bā|ʾărubbôṯ|l|ô|śōḵōh|wə|ḵol|ʾereṣ|ḥēper"
+    }
+  },
+  "11": {
+    "mt": {
+      "literal": "son of|Abinadab|all|district of|Dor|Taphath|daughter of|Solomon|was|to|him|as|wife",
+      "direct": "1,2:Ben-Abinadab|+:had~Supplied for English syntax|3:all|+:the~Supplied for English syntax|4:district of|5:Dor|;|6:Taphath|,|+:the~Supplied for English syntax|7:daughter of|8:Solomon|,|9:was|10:to|11:him|12:as|+:a~Supplied for English syntax|13:wife|;",
+      "omit": {},
+      "transliteration": "ben|ʾăḇînāḏāḇ|kol|nāp̄aṯ|dōʾr|ṭāp̄aṯ|baṯ|šəlōmō|hāyəṯāh|ll|ô|lə|ʾiššāh"
+    }
+  },
+  "12": {
+    "mt": {
+      "literal": "Baana|son of|Ahilud|Taanach|and|Megiddo|and|all|house of|Shean|which|beside|Zarethan|toward|from|under|to|Jezreel|from|house of|Shean|as far as|Abel|Meholah|as far as|from|beyond|to|Jokmeam",
+      "direct": "1:Baana|,|+:the~Supplied for English syntax|2:son of|3:Ahilud|,|+:had~Supplied for English syntax|4:Taanach|5:and|6:Megiddo|7:and|8:all|9,10:Beth-shean|11:which|+:is~Supplied for English syntax|12:beside|13,14:Zarethan|,|15,16,17:below|18:Jezreel|,|19:from|20,21:Beth-shean|22:as far as|23,24:Abel-meholah|25:as far as|26,27,28:beyond|29:Jokmeam|;",
+      "omit": {},
+      "transliteration": "baʿănāʾ|ben|ʾăḥîlûḏ|taʿnaḵ|û|məḡiddô|wə|ḵol|bêṯ|šəʾān|ʾăšer|ʾēṣel|ṣārəṯanā|h|mi|taḥaṯ|lə|yizrəʿeʾl|mi|bêṯ|šəʾān|ʿaḏ|ʾāḇēl|məḥôlā|ʿaḏ|mē|ʿēḇer|lə|yāqəmŏʿām"
+    },
+    "lxx": {
+      "literal": "Bakcha|son|of Acheimach|Polamach|and|Mekedo|and|all|the|house|of Dan|the one|beside|Sesathan|below|the|Esrae|and|from|Baisaphout|Ebelmaola|as far as|Ma eber|Loukam|one",
+      "direct": "1:Bakcha|,|+:the~Supplied for English syntax|2:son|3:of Acheimach|:|4:Polamach|5:and|6:Mekedo|7:and|8:all|9:the|10:house|11:of Dan|12:which is|13:beside|14:Sesathan|15:below|17:Esrae|,|18:and|19:from|20:Baisaphout|,|21:Ebelmaola|22:as far as|23:Maeber|24:Loukam|;|25:one",
+      "omit": {
+        "16": "article with proper name"
+      },
+      "transliteration": "Bakcha|hyios|Acheimach|polamach|kai|Mekedō|kai|pas|ho|oikos|Dan|ho|para|Sesathan|hypokatō|tou|Esrae|kai|ek|Baisaphout|Ebelmaōla|heōs|Maeber|Loukam|heis",
+      "morphology": [
+        [
+          "Βακχά",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἀχειμάχ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "Πολαμάχ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Μεκεδώ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Δάν",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "παρά",
+          "PREP"
+        ],
+        [
+          "Σεσαθάν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὑποκάτω",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "Ἐσρᾶε",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "Βαισαφούτ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "Ἐβελμαωλά",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "Μαέβερ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "Λουκάμ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ]
+      ],
+      "notes": [
+        "The Greek names and order here differ from the Hebrew list; the uncertain Maeber and Loukam spellings are retained."
+      ]
+    }
+  },
+  "13": {
+    "mt": {
+      "literal": "son of|Geber|in|Ramoth|Gilead|to|him|villages of|Jair|son of|Manasseh|which|in the|Gilead|to|him|district of|Argob|which|in the|Bashan|sixty|cities|great|wall|and|bar of|bronze",
+      "direct": "1,2:Ben-Geber|3:in|4,5:Ramoth-gilead|;|6,7:he had|+:the~Supplied for English syntax|8:villages of|9:Jair|,|+:the~Supplied for English syntax|10:son of|11:Manasseh|,|12:which|+:are~Supplied for English syntax|13:in|14:Gilead|;|15,16:he had|+:the~Supplied for English syntax|17:district of|18:Argob|,|19:which|+:is~Supplied for English syntax|20:in|21:Bashan|,|22:sixty|24:great|23:cities|+:with~Supplied for English syntax|25:walls|26:and|28:bronze|27:bars|;",
+      "omit": {},
+      "transliteration": "ben|gever|bə|rāmōṯ|gilʿāḏ|l|ô|ḥawōṯ|yāʾîr|ben|mənaššeh|ʾăšer|ba|gilʿāḏ|l|ô|ḥeḇel|ʾargōḇ|ʾăšer|ba|bāšān|šiššîm|ʿārîm|gəḏōlôṯ|ḥômāh|û|ḇərîaḥ|nəḥōšeṯ"
+    },
+    "lxx": {
+      "literal": "son|of Gaber|Eremath|Galaath|to him|district|of Eretabam|in|the|Basan|sixty|cities|great|walled|and|bars|bronze|one",
+      "direct": "1:son|2:of Gaber|,|+:in~Supplied for English syntax|3:Eremath|4:Galaath|;|5:he had|+:the~Supplied for English syntax|6:district|7:of Eretabam|8:in|10:Basan|,|11:sixty|13:great|14:walled|12:cities|15:with|17:bronze|16:bars|;|18:one",
+      "omit": {
+        "9": "article with place name"
+      },
+      "transliteration": "hyios|Gaber|Eremath|Galaath|toutōi|schoinisma|Eretabam|en|tēi|Basan|hexēkonta|poleis|megalai|teichēreis|kai|mochloi|chalkoi|heis",
+      "morphology": [
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Γάβερ",
+          "PN.INDECL"
+        ],
+        [
+          "Ἐρεμάθ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "Γαλαάθ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "οὗτος",
+          "DEM.DAT.SG.N"
+        ],
+        [
+          "σχοίνισμα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "Ἐρεταβάμ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "Βασάν",
+          "PN.INDECL"
+        ],
+        [
+          "ἑξήκοντα",
+          "NUM"
+        ],
+        [
+          "πόλις",
+          "N.ACC.PL.F"
+        ],
+        [
+          "μέγας",
+          "ADJ.NOM.PL.F"
+        ],
+        [
+          "τειχήρης",
+          "ADJ.ACC.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "μοχλός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "χαλκοῦς",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ]
+      ],
+      "notes": [
+        "Greek differs in the district names and does not repeat the Hebrew reference to Jair and Manasseh."
+      ]
+    }
+  },
+  "14": {
+    "mt": {
+      "literal": "Ahinadab|son of|Iddo|Mahanaim|toward",
+      "direct": "1:Ahinadab|,|+:the~Supplied for English syntax|2:son of|3:Iddo|,|5:at|4:Mahanaim|;",
+      "omit": {},
+      "transliteration": "ʾăḥînādāḇ|ben|ʿiddōʾ|maḥănāyəmā|h"
+    },
+    "lxx": {
+      "literal": "Acheinaab|son|of Achel|Maanaieion",
+      "direct": "1:Acheinaab|,|+:the~Supplied for English syntax|2:son|3:of Achel|,|+:at~Supplied for English syntax|4:Maanaieion|;",
+      "omit": {},
+      "transliteration": "Acheinaab|hyios|Achel|Maanaieion",
+      "morphology": [
+        [
+          "Ἀχειναάβ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἁχέλ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "Μααναιεῖον",
+          "N.PROPER.INDECL"
+        ]
+      ]
+    }
+  },
+  "15": {
+    "mt": {
+      "literal": "Ahimaaz|in|Naphtali|also|he|took|~object marker|Basemath|daughter of|Solomon|as|wife",
+      "direct": "1:Ahimaaz|2:in|3:Naphtali|;|5:he|4:also|6:took|8:Basemath|,|+:the~Supplied for English syntax|9:daughter of|10:Solomon|,|11:as|+:a~Supplied for English syntax|12:wife|;",
+      "omit": {
+        "7": "object marker"
+      },
+      "transliteration": "ʾăḥîmaʿaṣ|bə|nap̄tālî|gam|hûʾ|lāqaḥ|ʾeṯ|bāśəmaṯ|baṯ|šəlōmō|lə|ʾiššāh"
+    },
+    "lxx": {
+      "literal": "Acheimaas|in|Nephthalei|and|this one|took|the|Basemmath|daughter|of Salomon|one",
+      "direct": "1:Acheimaas|2:in|3:Nephthalei|;|4:and|5:he|6:took|8:Basemmath|,|+:the~Supplied for English syntax|9:daughter|10:of Salomon|;|11:one",
+      "omit": {
+        "7": "article with proper name"
+      },
+      "transliteration": "Acheimaas|en|Nephthalei|kai|houtos|elaben|tēn|Basemmath|thygatera|Salōmōn|heis",
+      "morphology": [
+        [
+          "Ἀχειμάας",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "Νεφθαλεί",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.SG.M"
+        ],
+        [
+          "λαμβάνω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Βασεμμὰθ",
+          "PROPN"
+        ],
+        [
+          "θυγάτηρ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "Σαλωμών",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ]
+      ],
+      "notes": [
+        "The Greek has no explicit phrase as a wife here."
+      ]
+    }
+  },
+  "16": {
+    "mt": {
+      "literal": "Baana|son of|Hushai|in|Asher|and|Bealoth",
+      "direct": "1:Baana|,|+:the~Supplied for English syntax|2:son of|3:Hushai|,|4:in|5:Asher|6:and|7:Bealoth|;",
+      "omit": {},
+      "transliteration": "baʿănāʾ|ben|ḥûšāy|bə|ʾāšēr|û|ḇəʿālôṯ"
+    },
+    "lxx": {
+      "literal": "Baana|son|of Chousei|in|the|Maala|one",
+      "direct": "1:Baana|,|+:the~Supplied for English syntax|2:son|3:of Chousei|,|4:in|6:Maala|;|7:one",
+      "omit": {
+        "5": "article with place name"
+      },
+      "transliteration": "Baana|hnios|Chousei|en|tēi|Maala|heis",
+      "morphology": [
+        [
+          "Βαανά",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Χουσεί",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "Μααλά",
+          "PN.INDECL"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ]
+      ],
+      "notes": [
+        "Maala is the Greek place name here, without the Hebrew Asher."
+      ]
+    }
+  },
+  "17": {
+    "mt": {
+      "literal": "Jehoshaphat|son of|Paruah|in|Issachar",
+      "direct": "1:Jehoshaphat|,|+:the~Supplied for English syntax|2:son of|3:Paruah|,|4:in|5:Issachar|;",
+      "omit": {},
+      "transliteration": "yəhôšāp̄āṭ|ben|pārûaḥ|bə|yiśāśḵār"
+    },
+    "lxx": {
+      "literal": "son|of Ela|in|the|Beniamein",
+      "direct": "1:son|2:of Ela|3:in|5:Beniamein|;",
+      "omit": {
+        "4": "article with place name"
+      },
+      "transliteration": "hyios|Ēla|en|tōi|Beniamein",
+      "morphology": [
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἠλά",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Βενιαμεὶν",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "This native Greek verse corresponds to the Benjamin entry at Hebrew 4:18."
+      ]
+    },
+    "lxx_continuations": [
+      {
+        "literal": "son|of Adai|in|the|land|of Gad|the|of Seon|king|of the|Esebon|and|Og|king|of the|Basamn|and|naseph|one|in|land|of Iouda",
+        "direct": "1:son|2:of Adai|,|3:in|4:the|5:land|6:of Gad|,|+:the~Supplied for English syntax|7:land|8:of Seon|,|9:king|10:of|11:Esebon|,|12:and|13:Og|,|14:king|15:of|16:Basamn|;|17:and|19:one|18:naseph|20:in|+:the~Supplied for English syntax|21:land|22:of Iouda|;",
+        "omit": {},
+        "transliteration": "hyios|Adai|en|tēi|gēi|Gad|tēi|Sēōn|basileōs|tou|Hesebōn|kai|Ōg|basileōs|tou|Basamn|kai|naseph|heis|en|gēi|Iouda",
+        "morphology": [
+          [
+            "υἱός",
+            "N.NOM.SG.M"
+          ],
+          [
+            "Ἀδαί",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.DAT.SG.F"
+          ],
+          [
+            "γῆ",
+            "N.DAT.SG.F"
+          ],
+          [
+            "Γάδ",
+            "PROPN"
+          ],
+          [
+            "ὁ",
+            "ART.DAT.SG.F"
+          ],
+          [
+            "Σηών",
+            "PN.INDECL"
+          ],
+          [
+            "βασιλεύς",
+            "N.GEN.SG.M"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.SG.M"
+          ],
+          [
+            "Ἑσεβών",
+            "PN.INDECL"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "Ὤγ",
+            "PN.INDECL"
+          ],
+          [
+            "βασιλεύς",
+            "N.GEN.SG.M"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.SG.M"
+          ],
+          [
+            "Βασάμν",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "νασέφ",
+            "N.INDECL"
+          ],
+          [
+            "εἰς",
+            "PREP"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "γῆ",
+            "N.DAT.SG.F"
+          ],
+          [
+            "Ἰούδα",
+            "PROPN"
+          ]
+        ],
+        "notes": [
+          "Gad and Iouda are explicit in the Greek. The term naseph is retained as an uncertain title rather than silently replaced with the Hebrew office."
+        ],
+        "source_ref": [
+          4,
+          18,
+          null
+        ]
+      },
+      {
+        "literal": "Iosaphath|son|of Phouasoud|in|Issachar",
+        "direct": "1:Iosaphath|,|+:the~Supplied for English syntax|2:son|3:of Phouasoud|,|4:in|5:Issachar|.",
+        "omit": {},
+        "transliteration": "Iōsaphat|hyios|phouasoud|en|Issachar",
+        "morphology": [
+          [
+            "Ἰωσαφάτ",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "υἱός",
+            "N.NOM.SG.M"
+          ],
+          [
+            "Φουασούδ",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "Ἰσσαχάρ",
+            "PROPN"
+          ]
+        ],
+        "notes": [
+          "The Issachar entry comes after the Benjamin and Gad entries in Greek, unlike the Hebrew order."
+        ],
+        "source_ref": [
+          4,
+          19,
+          null
+        ]
+      }
+    ],
+    "mt_through": 19,
+    "mapping_relation": "span",
+    "mapping_provenance": "The Issachar entry comes first in Hebrew and last in Greek; the Benjamin and Gilead/Gad entries also differ in titles and places. This passage mapping preserves each witness’s order."
+  },
+  "18": {
+    "mt": {
+      "literal": "Shimei|son of|Ela|in|Benjamin",
+      "direct": "1:Shimei|,|+:the~Supplied for English syntax|2:son of|3:Ela|,|4:in|5:Benjamin|;",
+      "omit": {},
+      "transliteration": "šimʿî|ḇen|ʾēlāʾ|bə|ḇinyāmîn"
+    }
+  },
+  "19": {
+    "mt": {
+      "literal": "Geber|son of|Uri|in|land of|Gilead|land of|Sihon|king of|the|Amorite|and|Og|king of|the|Bashan|and|appointed official|one|who|in the|land",
+      "direct": "1:Geber|,|+:the~Supplied for English syntax|2:son of|3:Uri|,|4:in|+:the~Supplied for English syntax|5:land of|6:Gilead|,|+:the~Supplied for English syntax|7:land of|8:Sihon|,|9:king of|10:the|11:Amorite|,|12:and|13:Og|,|14:king of|16:Bashan|;|17:and|+:there was~Supplied for English syntax|19:one|18:appointed official|20:who|+:was~Supplied for English syntax|21:in the|22:land|.",
+      "omit": {
+        "15": "article before proper place name"
+      },
+      "transliteration": "gever|ben|ʾurî|bə|ʾereṣ|gilʿāḏ|ʾereṣ|sîḥôn|meleḵ|hā|ʾĕmōrî|wə|ʿōḡ|meleḵ|ha|bāšān|û|nəṣîḇ|ʾeḥāḏ|ʾăšer|bā|ʾāreṣ",
+      "notes": [
+        "The final clause can refer to a sole official in the territory or to one official over the land. The direct rendering retains the numeral without identifying his territory more narrowly."
+      ]
+    }
+  },
+  "20": {
+    "mt": {
+      "literal": "Judah|and|Israel|numerous|as|sand|which|on|the|sea|in|multitude|eating|and|drinking|and|rejoicing",
+      "direct": "1:Judah|2:and|3:Israel|+:were~Supplied for English syntax|+:as~Supplied for English syntax|4,11,12:numerous|5:as|+:the~Supplied for English syntax|6:sand|7:which|+:is~Supplied for English syntax|8:by|9:the|10:sea|,|13:eating|14:and|15:drinking|16:and|17:rejoicing|.",
+      "omit": {},
+      "transliteration": "yəhûḏāh|wə|yiśrāʾēl|rabbîm|ka|ḥôl|ʾăšer|ʿal|ha|yyām|lā|rōḇ|ʾōḵəlîm|wə|šōtîm|û|śəmēḥîm",
+      "notes": [
+        "Swete 2:46a contains related material. Native Swete 4:20 goes on to the officials supplying Salomon, corresponding to Hebrew 5:7."
+      ]
+    },
+    "mapping_relation": "unmatched",
+    "mapping_provenance": "Related population language occurs at native Swete 2:46a, already retained there. Native Swete 4:20 begins a different passage, matched with Hebrew 5:7."
+  }
+}

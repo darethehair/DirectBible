@@ -1,0 +1,51 @@
+name: Build pinned Romans DGT batch
+on:
+  push:
+    paths:
+      - 'scripts/extract-stepbible-romans.mjs'
+      - 'scripts/build-romans.py'
+      - 'scripts/audit-romans.py'
+      - 'scripts/epistle_common.py'
+      - 'scripts/john_batch_dgt.py'
+      - 'scripts/repair-alignments.py'
+      - 'scripts/alignment_repair.py'
+      - 'data/authoring/romans-*-dgt.tsv'
+  workflow_dispatch:
+    inputs:
+      start_chapter:
+        required: true
+        default: '9'
+      end_chapter:
+        required: true
+        default: '16'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      START_CHAPTER: ${{ github.event.inputs.start_chapter || '9' }}
+      END_CHAPTER: ${{ github.event.inputs.end_chapter || '16' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract pinned SBLGNT and TAGNT
+        run: node scripts/extract-stepbible-romans.mjs
+      - name: Build Romans range
+        run: python scripts/preserve-certification.py python scripts/build-romans.py
+      - name: Apply reviewed alignment quality overrides
+        run: python scripts/preserve-certification.py python scripts/apply-quality-overrides.py
+      - name: Audit Romans range
+        run: python scripts/audit-romans.py
+      - name: Commit clean generated Romans range
+        run: |
+          git config user.name "DGTBible authoring bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/romans/*.json data/sources/step-romans-*.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate QA-clean Romans $START_CHAPTER-$END_CHAPTER batch"
+            for attempt in 1 2 3; do
+              git pull --rebase origin main && python scripts/preserve-certification.py --check && git push && break
+              if [ "$attempt" = 3 ]; then exit 1; fi
+              sleep 2
+            done
+          fi

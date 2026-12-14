@@ -1,0 +1,2573 @@
+{
+  "1": {
+    "mt": {
+      "literal": "the|word|that|came|to|Jeremiah|from|the presence of|Yahweh|to|say",
+      "direct": "1:The|2:word|3:that|4:came|5:to|6:Jeremiah|7:from|9:Yahweh|,|11:saying|,",
+      "omit": {
+        "8": "English from already introduces the personal source",
+        "10": "English uses a participle in the speech formula"
+      },
+      "transliteration": "ha|ddāḇār|ʾăšer|hāyā|ʾel|yirməyāhû|mē|ʾēṯ|YHWH|lē|ʾmōr"
+    },
+    "lxx": {
+      "literal": "the|word|the one|having come|from|the Lord|to|Jeremiah|saying",
+      "direct": "1:The|2:word|3:that|4:came|5:from|6:the Lord|7:to|8:Jeremiah|,|9:saying|,",
+      "omit": {},
+      "transliteration": "Ho|logos|ho|genomenos|para|Kyriou|pros|Ieremian|legōn",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "λόγος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "γίνομαι",
+          "V-2AMP-NSM"
+        ],
+        [
+          "παρά",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "Ἰερεμίας",
+          "PROPN"
+        ],
+        [
+          "λέγω",
+          "V-PAP-NSM"
+        ]
+      ],
+      "source_ref": [
+        18,
+        1,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "arise|and|go down|house of|the|potter|and|there|~Hebrew locative suffix expressed by there|I will make hear|you|[marks the object]|words of|my",
+      "direct": "1:Arise|2:and|3:go down|+:to~English supplies the destination marker|5:the|6:potter’s|4:house|,|7:and|8:there|11:you|10:will hear|14:my|13:words|.",
+      "omit": {
+        "9": "Hebrew locative suffix expressed by there",
+        "12": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "qûm|wə|yāraḏtā|bêṯ|ha|yyôṣēr|wə|šāmmā|h|ʾašmîʿă|ḵā|ʾeṯ|dəḇārā|y"
+    },
+    "lxx": {
+      "literal": "arise|and|go down|into|house|of the|potter|and|there|you will hear|the|words|of me",
+      "direct": "1:Arise|2:and|3:go down|4:to|6:the|7:potter’s|5:house|,|8:and|9:there|10:you will hear|13:my|12:words|.",
+      "omit": {
+        "11": "English possessive replaces article"
+      },
+      "transliteration": "Anastēthi|kai|katabēthi|eis|oikon|tou|kerameōs|kai|ekei|akousēi|tous|logous|mou",
+      "morphology": [
+        [
+          "ἀνίστημι",
+          "V-2AAM-2S"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καταβαίνω",
+          "V-2AAM-2S"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "κεραμεύς",
+          "N-GSM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐκεῖ",
+          "ADV"
+        ],
+        [
+          "ἀκούω",
+          "V-FMI-2S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "λόγος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ]
+      ],
+      "source_ref": [
+        18,
+        2,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "and|I went down|house of|the|potter|and|look|he|working|a work|upon|the|pair of stones",
+      "direct": "1:And|2:I went down|+:to~English supplies the destination marker|4:the|5:potter’s|3:house|,|6:and|7:look|,|8:he|9:was working|11:upon|12:the|13:potter’s wheel|.",
+      "omit": {
+        "10": "English combines the cognate noun and verb in working"
+      },
+      "transliteration": "wā|ʾērēḏ|bêṯ|ha|yyôṣēr|w|hn|hw|ʿōśe|məlāʾḵāh|ʿal|hā|ʾoḇnāyim",
+      "notes": [
+        "The Hebrew dual means “pair of stones” and is rendered by the tool’s name in direct English; Swete says “stones.” The written/oral forms of “and look, he” are both preserved."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "and|I went down|into|house|of the|potter|and|look|he himself|was doing|work|upon|the|stones",
+      "direct": "1:And|2:I went down|3:to|5:the|6:potter’s|4:house|,|7:and|8:look|,|9:he|10:was doing|11:work|12:upon|13:the|14:stones|.",
+      "omit": {},
+      "transliteration": "kai|katebēn|eis|oikon|tou|kerameōs|kai|idou|autos|epoiei|ergon|epi|tōn|lithōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καταβαίνω",
+          "V-2AAI-1S"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "κεραμεύς",
+          "N-GSM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἰδού",
+          "PRT"
+        ],
+        [
+          "αὐτός",
+          "PRON.NOM.SG.M"
+        ],
+        [
+          "ποιέω",
+          "V-IAI-3S"
+        ],
+        [
+          "ἔργον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "λίθος",
+          "N-GPM"
+        ]
+      ],
+      "notes": [
+        "Swete says “stones,” the surface on which the potter was working."
+      ],
+      "source_ref": [
+        18,
+        3,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "and|was spoiled|the|vessel|which|he|was making|in the|clay|in|hand of|the|potter|and|he returned|and|made|it|vessel|another|as|which|was right|in|eyes of|the|potter|to|make",
+      "direct": "1:And|3:the|4:vessel|5:which|6:he|7:was making|8:in the|9:clay|2:was spoiled|10:in|11:the hand of|12:the|13:potter|,|14:and|15:again|17:he made|18:it|+:into~English supplies the result marker|20:another|19:vessel|,|21,22:as|23:seemed right|24:in|25:the eyes of|26:the|27:potter|28:to|29:make|.",
+      "omit": {
+        "16": "English coordinates only the independent action"
+      },
+      "transliteration": "wə|nišḥaṯ|ha|kəlî|ʾăšer|hûʾ|ʿōśe|ba|ḥōmer|bə|yaḏ|ha|yyôṣēr|wə|šāḇ|wa|yaʿăśēh|hû|kəlî|ʾaḥēr|ka|ʾăšer|yāšar|bə|ʿênê|ha|yyôṣēr|la|ʿăśôṯ",
+      "notes": [
+        "Hebrew identifies the clay and says the vessel was spoiled; Swete says the vessel fell in his hands."
+      ]
+    },
+    "lxx": {
+      "literal": "and|fell|the|vessel|which|he himself|was making|in|the|hands|of him|and|again|he himself|made|it|a vessel|another|as|it pleased|before|him|to make",
+      "direct": "1:And|3:the|4:vessel|5:which|6:he|7:was making|2:fell|8:in|11:his|10:hands|,|12:and|13:again|14:he|15:made|16:it|+:into~English supplies the result marker|18:another|17:vessel|,|19:as|20:seemed pleasing|21:to|22:him|23:to make|.",
+      "omit": {
+        "9": "English possessive replaces article"
+      },
+      "transliteration": "kai|epesen|to|angion|ho|autos|epoiei|en|tais|chersin|autou|kai|palin|autos|epoiēsen|auto|angion|heteron|kathōs|ēresen|enōpion|autou|poiēsai",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πίπτω",
+          "V-2AAI-3S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἀγγεῖον",
+          "N-NSN"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.NOM.SG.M"
+        ],
+        [
+          "ποιέω",
+          "V-IAI-3S"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.F"
+        ],
+        [
+          "χείρ",
+          "N.DAT.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πάλιν",
+          "ADV"
+        ],
+        [
+          "αὐτός",
+          "PRON.NOM.SG.M"
+        ],
+        [
+          "ποιέω",
+          "V-AAI-3S"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.N"
+        ],
+        [
+          "ἀγγεῖον",
+          "N-ASN"
+        ],
+        [
+          "ἕτερος",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "καθώς",
+          "CONJ"
+        ],
+        [
+          "ἀρέσκω",
+          "V-AAI-3S"
+        ],
+        [
+          "ἐνώπιον",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ποιέω",
+          "V-AAN"
+        ]
+      ],
+      "source_ref": [
+        18,
+        4,
+        null
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "and|came|word of|Yahweh|to|me|to|say",
+      "direct": "1:And|3:the word of|4:Yahweh|2:came|5:to|6:me|,|8:saying|,",
+      "omit": {
+        "7": "English participle does not need an infinitive marker"
+      },
+      "transliteration": "wa|yəhî|dəḇar|YHWH|ʾēla|y|lē|ʾmôr"
+    },
+    "lxx": {
+      "literal": "and|came|a word|of the Lord|to|me|saying",
+      "direct": "1:And|3:the word|4:of the Lord|2:came|5:to|6:me|,|7:saying|,",
+      "omit": {},
+      "transliteration": "kai|egeneto|logos|Kyriou|pros|me|legōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V-2AMI-3S"
+        ],
+        [
+          "λόγος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "λέγω",
+          "V-PAP-NSM"
+        ]
+      ],
+      "source_ref": [
+        18,
+        5,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "[marks a question]|like|potter|the|this|not|can I|to|do|to|you|house of|Israel|declaration of|Yahweh|look|like|clay|in|hand of|the|potter|so|you|in|hand of|my|house of|Israel",
+      "direct": "7:Can I|6:not|9:do|10:to|11:you|2:like|5:this|3:potter|,|12:house of|13:Israel|?|14:declares|15:Yahweh|.|16:Look|,|17:like|18:clay|19:in|20:the hand of|21:the|22:potter|,|23:so|24:you|+:are~English copula|25:in|27:my|26:hand|,|28:house of|29:Israel|.",
+      "omit": {
+        "1": "English inversion marks question",
+        "4": "English demonstrative replaces article",
+        "8": "English modal takes a bare infinitive"
+      },
+      "transliteration": "hă|ḵa|yyôṣēr|ha|zzeh|lōʾ|ʾûḵal|la|ʿăśôṯ|lā|ḵem|bêṯ|yiśrāʾēl|nəʾum|YHWH|hinnēh|ḵa|ḥōmer|bə|yaḏ|ha|yyôṣēr|kēn|ʾattem|bə|yāḏî|y|bêṯ|yiśrāʾēl"
+    },
+    "lxx": {
+      "literal": "if|as|the|potter|this|not|will I be able|the|to make|you|house|of Israel|look|as|the|clay|of the|potter|you|are|in|hands|of me",
+      "direct": "7:Will I|6:not|7:be able|9:to shape|10:you|2:as|5:this|4:potter|,|11:house|12:of Israel|?|13:Look|,|14:like|15:the|16:clay|17:of the|18:potter|,|19:you|20:are|21:in|23:my|22:hands|.",
+      "omit": {
+        "1": "English renders the initial particle as a question",
+        "3": "English demonstrative replaces article",
+        "8": "English articular infinitive needs no article"
+      },
+      "transliteration": "Ei|kathōs|ho|kerameus|houtos|ou|dynēsomai|tou|poiēsai|hymas|oikos|Israēl|idou|hōs|ho|pēlos|tou|kerameōs|hymeis|este|en|chersin|mou",
+      "morphology": [
+        [
+          "εἰ",
+          "CONJ"
+        ],
+        [
+          "καθώς",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "κεραμεύς",
+          "N-NSM"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.SG.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "δύναμαι",
+          "V-FMI-1S"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ποιέω",
+          "V-AAN"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.ACC.PL.2"
+        ],
+        [
+          "οἶκος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ἰδού",
+          "PRT"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "πηλός",
+          "N-NSM"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "κεραμεύς",
+          "N-GSM"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.NOM.PL.2"
+        ],
+        [
+          "εἰμί",
+          "V-PAI-2P"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "χείρ",
+          "N.DAT.PL.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ]
+      ],
+      "notes": [
+        "The opening particle introduces a question here. Swete has one address to the house of Israel, while Hebrew repeats it."
+      ],
+      "source_ref": [
+        18,
+        6,
+        null
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "a moment|I speak|about|a nation|or|about|a kingdom|to|uproot|and|to|tear down|and|to|destroy",
+      "direct": "1:At a moment|2:I may speak|3:about|4:a nation|5:and|6:about|7:a kingdom|8:to|9:uproot|10:and|11:to|12:tear down|13:and|14:to|15:destroy|,",
+      "omit": {},
+      "transliteration": "reḡaʿ|ʾăḏabbēr|ʿal|ggôy|wə|ʿal|mamlāḵā|li|nəṯôš|wə|li|nəṯôṣ|û|lə|haʾăḇîḏ"
+    },
+    "lxx": {
+      "literal": "a limit|I will speak|against|a nation|or|against|a kingdom|the|to remove|them|and|the|to destroy",
+      "direct": "1:At a limit|2:I will speak|3:against|4:a nation|5:or|6:against|7:a kingdom|9:to remove|10:them|11:and|13:to destroy|,",
+      "omit": {
+        "8": "English articular infinitives need no articles",
+        "12": "English articular infinitives need no articles"
+      },
+      "transliteration": "peras|lalēsō|epi|ethnos|ē|epi|basileian|tou|exarai|autous|kai|tou|apollyein",
+      "morphology": [
+        [
+          "πέρας",
+          "N-ASN"
+        ],
+        [
+          "λαλέω",
+          "V-FAI-1S"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ἔθνος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "βασιλεία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἐξαίρω",
+          "V-AAN"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἀπόλλυμι",
+          "V-PAN"
+        ]
+      ],
+      "notes": [
+        "Greek uses πέρας, a limit or end, where Hebrew speaks of a moment. The same difference recurs in verse 9."
+      ],
+      "source_ref": [
+        18,
+        7,
+        null
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "and|turns|the|nation|the|that|from|evil of|its|which|I spoke|against|it|and|I will relent|concerning|the|disaster|which|I planned|to|do|to|it",
+      "direct": "1:and|+:if~English expresses the condition|6:that|4:nation|10:against which|11:I spoke|2:turns|7:from|9:its|8:evil|,|14:then|15:I will relent|16:concerning|17:the|18:disaster|19:which|20:I planned|21:to|22:do|23:to|24:it|.",
+      "omit": {
+        "3": "English demonstrative replaces articles",
+        "5": "English demonstrative replaces articles",
+        "12": "English relative absorbs Hebrew resumptive phrase",
+        "13": "English relative absorbs Hebrew resumptive phrase"
+      },
+      "transliteration": "wə|šāḇ|ha|ggôy|ha|hûʾ|mē|rāʿāṯ|ô|ʾăšer|dibbartî|ʿālāy|w|wə|niḥamtî|ʿal|hā|rāʿāh|ʾăšer|ḥāšaḇtî|la|ʿăśôṯ|l|ô",
+      "notes": [
+        "The same Hebrew root describes the nation’s moral evil and the threatened disaster; the two senses are rendered separately."
+      ]
+    },
+    "lxx": {
+      "literal": "and|turns back|the|nation|that|from|all|the|evils|of them|and|I will change my mind|about|the|disasters|which|I planned|the|to do|to them",
+      "direct": "1:and|+:if~English expresses the condition|5:that|4:nation|2:turns back|6:from|7:all|10:its|9:evils|,|11:then|12:I will change my mind|13:about|14:the|15:disasters|16:which|17:I planned|19:to do|20:to them|.",
+      "omit": {
+        "3": "English demonstrative replaces article",
+        "8": "English possessive replaces article",
+        "18": "English articular infinitive needs no article"
+      },
+      "transliteration": "kai|epistraphēi|to|ethnos|ekeino|apo|pantōn|tōn|kakōn|autōn|kai|metanoēsō|peri|tōn|kakōn|hōn|elogisamēn|tou|poiēsai|autois",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιστρέφω",
+          "V-2APS-3S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἔθνος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἐκεῖνος",
+          "DEM.ACC.SG.N"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "κακός",
+          "A-GPN"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "μετανοέω",
+          "V-FAI-1S"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "κακός",
+          "A-GPN"
+        ],
+        [
+          "ὅς",
+          "REL.GEN.PL.N"
+        ],
+        [
+          "λογίζομαι",
+          "V-AMI-1S"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ποιέω",
+          "V-AAN"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ]
+      ],
+      "source_ref": [
+        18,
+        8,
+        null
+      ]
+    }
+  },
+  "9": {
+    "mt": {
+      "literal": "and|a moment|I speak|about|a nation|and|about|a kingdom|to|build|and|to|plant",
+      "direct": "1:And|2:at a moment|3:I may speak|4:about|5:a nation|6:and|7:about|8:a kingdom|9:to|10:build|11:and|12:to|13:plant|,",
+      "omit": {},
+      "transliteration": "wə|reḡaʿ|ʾăḏabbēr|ʿal|ggôy|wə|ʿal|mamlāḵā|li|ḇənōṯ|wə|li|nəṭōaʿ"
+    },
+    "lxx": {
+      "literal": "and|a limit|I will speak|about|a nation|and|a kingdom|the|to be built up|and|the|to be planted",
+      "direct": "1:And|2:at a limit|3:I will speak|4:about|5:a nation|6:and|7:a kingdom|9:to be built up|10:and|12:to be planted|,",
+      "omit": {
+        "8": "English articular infinitives need no articles",
+        "11": "English articular infinitives need no articles"
+      },
+      "transliteration": "kai|peras|lalēsō|epi|ethnos|kai|basileian|tou|anoikodomeisthai|kai|tou|kataphyteuesthai",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πέρας",
+          "N-ASN"
+        ],
+        [
+          "λαλέω",
+          "V-FAI-1S"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ἔθνος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "βασιλεία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἀνοικοδομέω",
+          "V-PPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "καταφυτεύω",
+          "V-PPN"
+        ]
+      ],
+      "source_ref": [
+        18,
+        9,
+        null
+      ]
+    }
+  },
+  "10": {
+    "mt": {
+      "literal": "and|it does|the|evil|in|eyes of|my|so as|not|to listen|to|voice of|my|and|I will relent|concerning|the|good|which|I said|to|do good|[marks the object]|to it",
+      "direct": "1:and|+:if~English expresses the condition|2:it does|3:the|4:evil|5:in|7:my|6:eyes|,|9:not|10:listening|11:to|13:my|12:voice|,|14:then|15:I will relent|16:concerning|17:the|18:good|19:which|20:I said|21:to|22:do|24:to it|.",
+      "omit": {
+        "8": "English subordinates the negative clause directly",
+        "23": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wə|ʿāśā|h|rʿh|bə|ʿênay|y|lə|ḇiltî|šəmōaʿ|bə|qôlî|y|wə|niḥamtî|ʿal|ha|ṭôḇāh|ʾăšer|ʾāmartî|lə|hêṭîḇ|ʾôṯ|ô",
+      "notes": [
+        "The written feminine and oral masculine form of “evil” are both preserved."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "and|they do|the|evil things|before|me|the|not|to listen to|the|voice|of me|and|I will change my mind|about|the|good things|which|I spoke|the|to do|to them",
+      "direct": "1:and|+:if~English expresses the condition|2:they do|3:the|4:evil things|5:before|6:me|,|8:not|9:listening to|12:my|11:voice|,|13:then|14:I will change my mind|15:about|16:the|17:good things|18:which|19:I spoke|21:to do|22:to them|.",
+      "omit": {
+        "7": "English articular infinitives need no articles",
+        "20": "English articular infinitives need no articles",
+        "10": "English possessive replaces article"
+      },
+      "transliteration": "kai|poiēsōsin|ta|ponēra|enantion|mou|tou|mē|akouein|tēs|phōnēs|mou|kai|metanoēsō|peri|tōn|agathōn|hōn|elalēsa|tou|poiēsai|autois",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ποιέω",
+          "V-AAS-3P"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "πονηρός",
+          "A-APN"
+        ],
+        [
+          "ἐναντίον",
+          "PREP"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἀκούω",
+          "V-PAN"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "φωνή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "μετανοέω",
+          "V-FAI-1S"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἀγαθός",
+          "A-GPN"
+        ],
+        [
+          "ὅς",
+          "REL.GEN.PL.N"
+        ],
+        [
+          "λαλέω",
+          "V-AAI-1S"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ποιέω",
+          "V-AAN"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ]
+      ],
+      "source_ref": [
+        18,
+        10,
+        null
+      ]
+    }
+  },
+  "11": {
+    "mt": {
+      "literal": "and|now|say|please|to|man of|Judah|and|to|inhabitants of|Jerusalem|to|say|thus|says|Yahweh|look|I|shaping|against|you|disaster|and|planning|against|you|a plan|turn|please|each man|from|way of|his|the|evil|and|improve|ways of|your|and|deeds of|your",
+      "direct": "1:And|2:now|,|4:please|3:say|5:to|6:the men of|7:Judah|8:and|9:to|10:the inhabitants of|11:Jerusalem|,|13:saying|,|14:Thus|15:says|16:Yahweh|:|17:Look|,|18:I|+:am~English auxiliary|19:shaping|22:disaster|20:against|21:you|23:and|+:am~English auxiliary|24:planning|27:a plan|25:against|26:you|.|29:Please|28:turn|,|30:each of you|,|31:from|33:his|35:evil|32:way|36:and|37:improve|39:your|38:ways|40:and|42:your|41:deeds|.",
+      "omit": {
+        "12": "English uses a participle in speech formula",
+        "34": "English possessive replaces article"
+      },
+      "transliteration": "wə|ʿattāh|ʾĕmār|nāʾ|ʾel|ʾîš|yəhûḏāh|wə|ʿal|yôšəḇê|yərûšālayim|lē|ʾmōr|kōh|ʾāmar|YHWH|hinnēh|ʾānōḵî|yôṣēr|ʿălê|ḵem|rāʿāh|wə|ḥōšēḇ|ʿălê|ḵem|maḥăšāḇāh|šûḇû|nāʾ|ʾîš|mi|darkk|ô|hā|rāʿāh|wə|hêṭîḇû|ḏarḵê|ḵem|û|maʿaləlê|ḵem",
+      "notes": [
+        "“Shaping” recalls the Hebrew word for the potter; Greek also uses a shaping verb. Threatened disaster and the people’s evil way use the same Hebrew root."
+      ]
+    },
+    "lxx": {
+      "literal": "and|now|say|to|men|of Judah|and|to|the ones|dwelling in|Jerusalem|look|I|shape|against|you|disasters|and|I am devising|against|you|a plan|let turn away|now|each one|from|way|of him|the|evil|and|better|you will make|the|practices|of you",
+      "direct": "1:And|2:now|3:say|4:to|5:the men|6:of Judah|7:and|8:to|9:those|10:dwelling in|11:Jerusalem|,|“|12:Look|,|13:I|14:am shaping|17:disasters|15:against|16:you|18:and|19:I am devising|22:a plan|20:against|21:you|.|23:Let|25:each one|23:turn away|24:now|26:from|28:his|30:evil|27:way|31:and|33:you will make|36:your|35:practices|32:better|.”",
+      "omit": {
+        "29": "English possessive replaces articles",
+        "34": "English possessive replaces articles"
+      },
+      "transliteration": "kai|nyn|eipon|pros|andras|Iouda|kai|pros|tous|katoikountas|Ierousalēm|Idou|egō|plassō|ephʼ|hymas|kaka|kai|logizomai|ephʼ|hymas|logismon|apostraphētō|dē|hekastos|apo|hodou|autou|tēs|ponēras|kai|kalliona|poiēsete|ta|epitēdeumata|hymōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "νῦν",
+          "ADV"
+        ],
+        [
+          "λέγω",
+          "V-2AAM-2S"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ἀνήρ",
+          "N.ACC.PL.M"
+        ],
+        [
+          "Ἰούδα",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "κατοικέω",
+          "V-PAP-APM"
+        ],
+        [
+          "Ἰερουσαλήμ",
+          "PROPN"
+        ],
+        [
+          "ἰδού",
+          "PRT"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "πλάσσω",
+          "V-PAI-1S"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.ACC.PL.2"
+        ],
+        [
+          "κακός",
+          "ADJ.NOM.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λογίζομαι",
+          "V-PMI-1S"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.ACC.PL.2"
+        ],
+        [
+          "λογισμός",
+          "N-ASM"
+        ],
+        [
+          "ἀποστρέφω",
+          "V-2APM-3S"
+        ],
+        [
+          "δή",
+          "PARTICLE"
+        ],
+        [
+          "ἕκαστος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁδός",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "πονηρός",
+          "ADJ.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καλός",
+          "A-APN-C"
+        ],
+        [
+          "ποιέω",
+          "V-FAI-2P"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἐπιτήδευμα",
+          "N-APN"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ]
+      ],
+      "source_ref": [
+        18,
+        11,
+        null
+      ]
+    }
+  },
+  "12": {
+    "mt": {
+      "literal": "and|they said|it is hopeless|for|after|plans of|our|we will go|and|each person|stubbornness of|heart of|his|the|evil|we will do",
+      "direct": "1:But|2:they said|,|“|3:It is hopeless|!|4:For|8:we will go|5:after|7:our|6:plans|,|9:and|10:each of us|16:will do|+:as~English supplies the comparison|11:the stubbornness of|13:his|15:evil|12:heart|+:dictates~English completes the comparison|.”",
+      "omit": {
+        "14": "English possessive replaces article"
+      },
+      "transliteration": "wə|ʾāmərû|nôʾāš|kî|ʾaḥărê|maḥšəḇôṯê|nū|nēlēḵ|wə|ʾîš|šərirûṯ|libb|ô|hā|rāʿ|naʿăśe",
+      "notes": [
+        "The response begins “It is hopeless” in Hebrew; Swete begins “We will be bold.”"
+      ]
+    },
+    "lxx": {
+      "literal": "and|they said|we will be bold|because|after|the|turnings away|of us|we will go|and|each one|the|things pleasing|of the|heart|of him|the|evil|we will do",
+      "direct": "1:And|2:they said|,|“|3:We will be bold|,|4:because|9:we will go|5:after|8:our|7:turnings away|,|10:and|11:each of us|19:will do|12:the|13:things pleasing to|16:his|18:evil|15:heart|.”",
+      "omit": {
+        "6": "English possessives replace articles",
+        "14": "English possessives replace articles",
+        "17": "English possessives replace articles"
+      },
+      "transliteration": "kai|eipan|Andrioumetha|hoti|opisō|tōn|apostrophōn|hēmōn|poreusometha|kai|hekastos|ta|aresta|tēs|kardias|autou|tēs|ponēras|poiēsomen",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V-2AAI-3P"
+        ],
+        [
+          "ἀνδρίζομαι",
+          "V-FMI-1P"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ὀπίσω",
+          "ADV"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἀποστροφή",
+          "N-GPF"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.GEN.PL.1"
+        ],
+        [
+          "πορεύομαι",
+          "V-FMI-1P"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἕκαστος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἀρεστός",
+          "A-APN"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "καρδία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "πονηρός",
+          "ADJ.GEN.SG.F"
+        ],
+        [
+          "ποιέω",
+          "V-FAI-1P"
+        ]
+      ],
+      "source_ref": [
+        18,
+        12,
+        null
+      ]
+    }
+  },
+  "13": {
+    "mt": {
+      "literal": "to|thus|thus|says|Yahweh|ask|please|among the|nations|who|heard|like|these|a horror|has done|exceedingly|virgin of|Israel",
+      "direct": "1,2:Therefore|3:thus|4:says|5:Yahweh|:|7:Please|6:ask|8:among the|9:nations|:|10:Who|11:has heard|+:anything~English supplies the object|12:like|13:these things|?|17:The virgin of|18:Israel|15:has done|16:an exceedingly|14:appalling thing|.",
+      "omit": {},
+      "transliteration": "lā|ḵēn|kōh|ʾāmar|YHWH|šaʾălû|nāʾ|ba|gôyim|mî|šāmaʿ|kā|ʾēlle|šaʿăruriṯ|ʿāśəṯāh|məʾōḏ|bəṯûlaṯ|yiśrāʾēl"
+    },
+    "lxx": {
+      "literal": "on account of|this|these things|says|the Lord|ask|now|among|nations|who|heard|such things|horrible|which|did|exceedingly|a virgin|Israel",
+      "direct": "1,2:Therefore|3:thus|4:says|5:the Lord|:|6:Ask|7:now|8:among|9:the nations|:|10:Who|11:has heard|12:such|16:exceedingly|13:horrible things|14:as|17:the virgin|18:Israel|15:has done|?",
+      "omit": {},
+      "transliteration": "Dia|touto|tade|legei|Kyrios|Erōtēsate|dē|en|ethnesin|Tis|ēkousen|toiauta|phrikta|ha|epoiēsen|sphodra|parthenos|Israēl",
+      "morphology": [
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.N"
+        ],
+        [
+          "ὅδε",
+          "DEM.ACC.PL.N"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐρωτάω",
+          "V-AAM-2P"
+        ],
+        [
+          "δή",
+          "PARTICLE"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ἔθνος",
+          "N.DAT.PL.N"
+        ],
+        [
+          "τις",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "ἀκούω",
+          "V-AAI-3S"
+        ],
+        [
+          "τοιοῦτος",
+          "D-APN"
+        ],
+        [
+          "φρικτός",
+          "A-APN"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.PL.N"
+        ],
+        [
+          "ποιέω",
+          "V-AAI-3S"
+        ],
+        [
+          "σφόδρα",
+          "ADV"
+        ],
+        [
+          "παρθένος",
+          "N-NSF"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ]
+      ],
+      "source_ref": [
+        18,
+        13,
+        null
+      ]
+    }
+  },
+  "14": {
+    "mt": {
+      "literal": "[marks a question]|does it leave|from|rock of|the field|snow of|Lebanon|or|are they uprooted|waters|foreign|cold|flowing",
+      "direct": "2:Does|6:the snow of|7:Lebanon|2:leave|3:from|4:the rock of|5:the field|?|8:Or|9:are|11:foreign|,|12:cold|,|13:flowing|10:waters|9:cut off|?",
+      "omit": {
+        "1": "English inversion marks question"
+      },
+      "transliteration": "hă|yaʿăzōḇ|mi|ṣûr|śāḏay|šeleḡ|ləbānôn|ʾim|yinnāṯəšû|mayim|zārîm|qārîm|nôzəlîm",
+      "notes": [
+        "The compact terrain expression is difficult; “rock of the field” keeps the Hebrew wording. Swete distinguishes rock outcrops and the snow, and describes wind-driven rather than cold flowing water."
+      ]
+    },
+    "lxx": {
+      "literal": "surely not|will fail|from|a rock|breasts|or|snow|from|the|Lebanon|surely not|will turn aside|water|violently|by wind|being carried",
+      "direct": "1:Will|5:breasts|2:fail|3:from|4:the rock|,|6:or|7:snow|8:from|10:Lebanon|?|11:Will|13:water|16:carried|14:violently|15:by the wind|12:turn aside|?",
+      "omit": {
+        "9": "English uses no article before the place name"
+      },
+      "transliteration": "mē|ekleipsousin|apo|petras|mastoi|ē|chiōn|apo|tou|Libanou|mē|ekklinei|hydōr|biaiōs|anemōi|pheromenon",
+      "morphology": [
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἐκλείπω",
+          "V-FAI-3P"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "πέτρα",
+          "N.GEN.SG.F"
+        ],
+        [
+          "μαστός",
+          "N-NPM"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "χιών",
+          "N-NSF"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "λίβανος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἐκκλίνω",
+          "V-FAI-3S"
+        ],
+        [
+          "ὕδωρ",
+          "N.ACC.SG.N"
+        ],
+        [
+          "βιαίως",
+          "ADV"
+        ],
+        [
+          "ἄνεμος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "φέρω",
+          "V-PPP-NSN"
+        ]
+      ],
+      "notes": [
+        "Both questions expect a negative answer. Rock “breasts” may refer to projecting parts of the rock; the literal image is retained."
+      ],
+      "source_ref": [
+        18,
+        14,
+        null
+      ]
+    }
+  },
+  "15": {
+    "mt": {
+      "literal": "because|have forgotten|me|people of|my|to the|vanity|they burn incense|and|they made stumble|them|in|ways of|their|paths of|long ago|to|walk|tracks|a way|not|built up",
+      "direct": "1:For|5:my|4:people|2:have forgotten|3:me|;|8:they burn incense|6:to the|7:worthless things|,|9:and|10:they made|11:them|10:stumble|12:in|14:their|13:ways|,|15:the paths of|16:long ago|,|17:to|18:walk|+:on~English supplies the route marker|19:tracks|,|20:a way|21:not|22:built up|.",
+      "omit": {},
+      "transliteration": "kî|šəḵēḥû|nî|ʿammî|y|la|šāwʾ|yəqaṭṭērû|wa|yyakšil|m|bə|ḏarḵê|hem|šəḇîlê|ʿôlām|lā|leḵeṯ|nəṯîḇôṯ|dereḵ|lōʾ|səlûlāh"
+    },
+    "lxx": {
+      "literal": "because|they forgot|me|people|of me|for|emptiness|they burned incense|and|they will become weak|in|the|ways|of them|measuring lines|age-long|the|to set foot on|tracks|not|having|a road|for|travel",
+      "direct": "1:For|5:my|4:people|2:forgot|3:me|;|8:they burned incense|6:for|7:emptiness|,|9:and|10:they will become weak|11:in|14:their|13:ways|,|16:age-long|15:measuring lines|,|18:to set foot on|19:tracks|20:not|21:having|22:a road|23:for|24:travel|.",
+      "omit": {
+        "12": "English possessive replaces article",
+        "17": "English articular infinitive needs no article"
+      },
+      "transliteration": "hoti|epelathonto|mou|laos|mou|eis|kenon|ethymiasan|kai|asthenēsousin|en|tais|hodois|autōn|schoinous|aiōnious|tou|epibēnai|tribous|ouk|echontas|hodon|eis|poreian",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἐπιλανθάνομαι",
+          "V-2AMI-3P"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "λαός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "κενός",
+          "A-ASN"
+        ],
+        [
+          "θυμιάω",
+          "V-AAI-3P"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀσθενέω",
+          "V-FAI-3P"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.F"
+        ],
+        [
+          "ὁδός",
+          "N.DAT.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "σχοῖνος",
+          "N-APM"
+        ],
+        [
+          "αἰώνιος",
+          "A-APM"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἐπιβαίνω",
+          "V-2AAN"
+        ],
+        [
+          "τρίβος",
+          "N-APF"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἔχω",
+          "V-PAP-APM"
+        ],
+        [
+          "ὁδός",
+          "N.ACC.SG.F"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "πορεία",
+          "N-ASF"
+        ]
+      ],
+      "notes": [
+        "The Greek “measuring lines” can mean surveyed routes or distances here. Its compressed placement after “ways” is retained rather than importing the Hebrew “ancient paths.”"
+      ],
+      "source_ref": [
+        18,
+        15,
+        null
+      ]
+    }
+  },
+  "16": {
+    "mt": {
+      "literal": "to|make|land of|their|into|a desolation|hissings|of an age|all|passing|over|it|will be appalled|and|will shake|with|head of|his",
+      "direct": "1:So as|2:to make|4:their|3:land|5:into|6:a desolation|,|+:an object of~English supplies the descriptive frame|8:perpetual|7:hissing|.|9:Everyone|10:passing|11:over|12:it|13:will be appalled|14:and|15:will shake|18:his|17:head|.",
+      "omit": {
+        "16": "English shake takes a direct object"
+      },
+      "transliteration": "lā|śûm|ʾarṣā|m|lə|šammāh|šrwqṯ|ʿôlām|kol|ʿôḇēr|ʿālê|hā|yiššōm|wə|yānîḏ|bə|rōš|ô",
+      "notes": [
+        "The oral reading gives the plural “hissings,” expressed as a collective in direct English."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "the|to make|the|land|of them|into|a desolation|and|a hissing|age-long|all|the ones|passing through|it|will be astounded|and|will move|the|head|of them",
+      "direct": "2:So as to make|5:their|4:land|6:into|7:a desolation|8:and|10:an everlasting|9:hissing|.|11:All|12:who|13:pass through|14:it|15:will be astounded|16:and|17:will shake|20:their|19:head|.",
+      "omit": {
+        "1": "English articular infinitive needs no article",
+        "3": "English possessives replace articles",
+        "18": "English possessives replace articles"
+      },
+      "transliteration": "tou|taxai|tēn|gēn|autōn|eis|aphanismon|kai|syrigma|aiōnion|pantes|hoi|diaporeuomenoi|autēs|ekstēsontai|kai|kinēsousin|tēn|kephalēn|autōn",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "τάσσω",
+          "V-AAN"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἀφανισμός",
+          "N-ASM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "σύριγμα",
+          "N-ASN"
+        ],
+        [
+          "αἰώνιος",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "διαπορεύομαι",
+          "V-PMP-NPM"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "ἐξίστημι",
+          "V-FMI-3P"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κινέω",
+          "V-FAI-3P"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "κεφαλή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "source_ref": [
+        18,
+        16,
+        null
+      ]
+    }
+  },
+  "17": {
+    "mt": {
+      "literal": "like|a wind|east|I will scatter|them|to|face of|an enemy|back|and|not|face|I will show|them|on|day of|disaster of|their",
+      "direct": "1:Like|3:an east|2:wind|,|4:I will scatter|5:them|6,7:before|8:an enemy|.|13:I will show|14:them|+:my~English supplies the implicit possessor|9:back|10:and|11:not|+:my~English supplies the implicit possessor|12:face|15:on|16:the day of|18:their|17:disaster|.",
+      "omit": {},
+      "transliteration": "kə|rûaḥ|qāḏîm|ʾăp̄îṣē|m|li|p̄ənê|ʾôyēḇ|ʿōrep̄|wə|lōʾ|p̄ānîm|ʾerʾē|m|bə|yôm|ʾêḏā|m",
+      "notes": [
+        "Hebrew refers to showing the back, not the face. Swete has “I will show them the day of their destruction.”"
+      ]
+    },
+    "lxx": {
+      "literal": "as|a wind|scorching|I will scatter|them|before|the face of|enemies|of them|I will show|to them|a day|of destruction|of them",
+      "direct": "1:Like|3:a scorching|2:wind|,|4:I will scatter|5:them|6,7:before|9:their|8:enemies|.|10:I will show|12:the day|14:of their|13:destruction|11:to them|.",
+      "omit": {},
+      "transliteration": "hōs|anemon|kausōna|diasperō|autous|kata|prosōpon|echthrōn|autōn|deixō|autois|hēmeran|apōleias|autōn",
+      "morphology": [
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "ἄνεμος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καύσων",
+          "N-ASM"
+        ],
+        [
+          "διασπείρω",
+          "V-FAI-1S"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἐχθρός",
+          "N.GEN.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "δείκνυμι",
+          "V-FAI-1S"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "ἡμέρα",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἀπώλεια",
+          "N-GSF"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "source_ref": [
+        18,
+        17,
+        null
+      ]
+    }
+  },
+  "18": {
+    "mt": {
+      "literal": "and|they said|come|and|let us plan|against|Jeremiah|plans|because|not|will perish|instruction|from|a priest|and|counsel|from|a wise person|and|a word|from|a prophet|come|and|let us strike|him|with the|tongue|and|let not|let us heed|to|all|words of|his",
+      "direct": "1:And|2:they said|,|“|3:Come|4:and|5:let us devise|8:plans|6:against|7:Jeremiah|,|9:because|12:instruction|11:will|10:not|11:perish|13:from|14:a priest|,|15:nor|16:counsel|17:from|18:a wise person|,|19:nor|20:a word|21:from|22:a prophet|.|23:Come|24:and|25:let us strike|26:him|27:with the|28:tongue|29:and|31:let us|30:not|31:heed|33:any of|35:his|34:words|.”",
+      "omit": {
+        "32": "English heed takes a direct object"
+      },
+      "transliteration": "wa|yyōʾmərū|ləḵû|wə|naḥšəḇāh|ʿal|yirməyāhû|maḥăšāḇôṯ|kî|lōʾ|ṯōʾḇaḏ|tôrāh|mi|kōhēn|wə|ʿēṣā|mē|ḥāḵām|wə|ḏāḇār|mi|nāḇîʾ|ləḵû|wə|nakkē|hû|ḇa|llāšôn|wə|ʾal|naqšîḇāh|ʾel|kol|dəḇārāy|w",
+      "notes": [
+        "Hebrew says not to heed his words; Swete has the positive future “we will hear all his words.”"
+      ]
+    },
+    "lxx": {
+      "literal": "and|they said|come|let us devise|against|Jeremiah|a plan|because|not|will perish|law|from|a priest|and|counsel|from|a discerning person|and|a word|from|a prophet|come|and|let us strike|him|with|a tongue|and|we will hear|all|the|words|of him",
+      "direct": "1:And|2:they said|,|“|3:Come|,|4:let us devise|7:a plan|5:against|6:Jeremiah|,|8:because|11:law|10:will|9:not|10:perish|12:from|13:a priest|,|14:nor|15:counsel|16:from|17:a discerning person|,|18:nor|19:a word|20:from|21:a prophet|.|22:Come|23:and|24:let us strike|25:him|26:with|27:a tongue|28:and|29:we will hear|30:all|33:his|32:words|.”",
+      "omit": {
+        "31": "English possessive replaces article"
+      },
+      "transliteration": "Kai|eipan|Deute|logisōmetha|epi|Ieremian|logismon|hoti|ouk|apoleitai|nomos|apo|hiereōs|kai|boulē|apo|synetou|kai|logos|apo|prophētou|deute|kai|pataxōmen|auton|en|glōssēi|kai|akousometha|pantas|tous|logous|autou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V-2AAI-3P"
+        ],
+        [
+          "δεῦτε",
+          "INTERJ"
+        ],
+        [
+          "λογίζομαι",
+          "V-AMS-1P"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Ἰερεμίας",
+          "PROPN"
+        ],
+        [
+          "λογισμός",
+          "N-ASM"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἀπόλλυμι",
+          "V-FMI-3S"
+        ],
+        [
+          "νόμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ἱερεύς",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "βουλή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "συνετός",
+          "A-GSM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λόγος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "προφήτης",
+          "N.GEN.SG.M"
+        ],
+        [
+          "δεῦτε",
+          "INTERJ"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πατάσσω",
+          "V-AAS-1P"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "γλῶσσα",
+          "N.DAT.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀκούω",
+          "V-FMI-1P"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "λόγος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        18,
+        18,
+        null
+      ]
+    }
+  },
+  "19": {
+    "mt": {
+      "literal": "pay attention|~Hebrew emphatic imperative ending expressed by the base verb|Yahweh|to|me|and|hear|to|voice of|contenders of|my",
+      "direct": "1:Pay attention|4:to|5:me|,|3:Yahweh|,|6:and|7:hear|9:the voice of|11:my|10:opponents|.",
+      "omit": {
+        "8": "English hear takes a direct object",
+        "2": "Hebrew emphatic imperative ending expressed by the base verb"
+      },
+      "transliteration": "haqšîḇā|h|YHWH|ʾēlā|y|û|šəmaʿ|lə|qōl|yərîḇā|y"
+    },
+    "lxx": {
+      "literal": "listen to|me|Lord|and|listen to|the|voice|of the|just cause|of me",
+      "direct": "1:Listen to|2:me|,|3:Lord|,|4:and|5:listen to|6:the|7:voice|10:of my|9:just cause|.",
+      "omit": {
+        "8": "English genitive with a possessive needs no article"
+      },
+      "transliteration": "Eisakouson|mou|Kyrie|kai|eisakouson|tēs|phōnēs|tou|dikaiōmatos|mou",
+      "morphology": [
+        [
+          "εἰσακούω",
+          "V-AAM-2S"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "κύριος",
+          "N-VSM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰσακούω",
+          "V-AAM-2S"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "φωνή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "δικαίωμα",
+          "N-GSN"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ]
+      ],
+      "source_ref": [
+        18,
+        19,
+        null
+      ]
+    }
+  },
+  "20": {
+    "mt": {
+      "literal": "[marks a question]|is it repaid|in place of|good|evil|for|they dug|a pit|for|life of|my|remember|standing of|my|before|face of|your|to|speak|on behalf of|them|good|to|turn away|[marks the object]|wrath of|your|from|them",
+      "direct": "2:Is|5:evil|2:repaid|3:in place of|4:good|?|6:For|7:they dug|8:a pit|9:for|11:my|10:life|.|12:Remember|14:my|13:standing|15,16:before|17:you|18:to|19:speak|22:good|20,21:on their behalf|23:to|24:turn away|27:your|26:wrath|28:from|29:them|.",
+      "omit": {
+        "1": "English inversion marks question",
+        "25": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "ha|yəšullam|taḥaṯ|ṭôḇāh|rāʿāh|kî|ḵārû|šûḥāh|lə|nap̄šî|y|zəḵōr|ʿomḏî|y|lə|p̄āne|ḵā|lə|ḏabbēr|ʿălê|hem|ṭôḇāh|lə|hāšîḇ|ʾeṯ|ḥămāṯ|ḵā|mē|hem",
+      "notes": [
+        "Hebrew pictures a pit dug for his life; Swete speaks of words spoken against his life and punishment hidden from him."
+      ]
+    },
+    "lxx": {
+      "literal": "whether|is repaid|instead of|good things|bad things|because|they spoke together|words|against|the|life|of me|and|the|punishment|of them|they hid|from me|remember|having stood|of me|before|the face of|you|the|to speak|on behalf of|them|good things|the|to turn away|the|wrath|of you|from|them",
+      "direct": "2:Are|5:bad things|2:repaid|3:instead of|4:good things|?|6:For|7:they spoke together|8:words|9:against|12:my|11:life|13:and|17:they hid|16:their|15:punishment|18:from me|.|19:Remember|21:me|20:standing|22,23:before|24:you|26:to speak|29:good things|27,28:on their behalf|31:to turn away|34:your|33:wrath|35:from|36:them|.",
+      "omit": {
+        "1": "English inversion marks question",
+        "10": "English possessives replace articles",
+        "14": "English possessives replace articles",
+        "32": "English possessives replace articles",
+        "25": "English articular infinitives need no articles",
+        "30": "English articular infinitives need no articles"
+      },
+      "transliteration": "ei|antapodidotai|anti|agathōn|kaka|hoti|synelalēsan|rhēmata|kata|tēs|psychēs|mou|kai|tēn|kolasin|autōn|ekrypsan|moi|mnēsthēti|hestēkotos|mou|kata|prosōpon|sou|tou|lalēsai|hyper|autōn|agatha|tou|apostrepsai|ton|thymon|sou|apʼ|autōn",
+      "morphology": [
+        [
+          "εἰ",
+          "CONJ"
+        ],
+        [
+          "ἀνταποδίδωμι",
+          "V-PPI-3S"
+        ],
+        [
+          "ἀντί",
+          "PREP"
+        ],
+        [
+          "ἀγαθός",
+          "ADJ.GEN.PL.N"
+        ],
+        [
+          "κακός",
+          "ADJ.NOM.PL.N"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "συλλαλέω",
+          "V-AAI-3P"
+        ],
+        [
+          "ῥῆμα",
+          "N.NOM.PL.N"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ψυχή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "κόλασις",
+          "N-ASF"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "κρύπτω",
+          "V-AAI-3P"
+        ],
+        [
+          "ἐγώ",
+          "PRON.DAT.SG.1"
+        ],
+        [
+          "μιμνήσκομαι",
+          "V-APM-2S"
+        ],
+        [
+          "ἵστημι",
+          "V-RAP-GSM"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "λαλέω",
+          "V-AAN"
+        ],
+        [
+          "ὑπέρ",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἀγαθός",
+          "ADJ.NOM.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἀποστρέφω",
+          "V-AAN"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "θυμός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "source_ref": [
+        18,
+        20,
+        null
+      ]
+    }
+  },
+  "21": {
+    "mt": {
+      "literal": "to|thus|give|[marks the object]|children of|their|to the|famine|and|pour out|them|into|hands of|a sword|and|let be|wives of|their|bereaved|and|widows|and|men of|their|let be|slain ones of|death|young men of|their|struck ones of|the sword|in the|battle",
+      "direct": "1,2:Therefore|3:give|6:their|5:children|7:to|8:famine|9:and|10:pour|11:them|10:out|12:into|13:the hands of|14:a sword|.|16:Let|18:their|17:wives|16:be|19:bereaved|20:and|21:widows|,|22:and|25:let|24:their|23:men|25:be|26:slain|27:by death|,|29:their|28:young men|30:struck|31:by the sword|32:in|33:battle|.",
+      "omit": {
+        "15": "English begins a new sentence",
+        "4": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "lā|ḵēn|tēn|ʾeṯ|bənê|hem|lā|rāʿāḇ|wə|haggirē|m|ʿal|yəḏê|ḥereḇ|wə|ṯihyênāh|nəšê|hem|šakkulôṯ|wə|ʾalmānôṯ|wə|ʾanšê|hem|yihyû|hărugê|māweṯ|baḥûrê|hem|mukkê|ḥereḇ|ba|mmilḥāmāh"
+    },
+    "lxx": {
+      "literal": "on account of|this|give|the|sons|of them|into|famine|and|gather|them|into|hands|of a sword|let become|the|wives|of them|childless|and|widows|and|the|men|of them|let become|slain|by death|and|the|young men|of them|fallen|by a sword|in|battle",
+      "direct": "1,2:Therefore|3:give|6:their|5:sons|7:to|8:famine|9:and|10:gather|11:them|12:into|13:the hands|14:of a sword|.|15:Let|18:their|17:wives|15:become|19:childless|20:and|21:widows|22:and|26:let|25:their|24:men|26:be|27:slain|28:by death|,|29:and|32:their|31:young men|33:fallen|34:by a sword|35:in|36:battle|.",
+      "omit": {
+        "4": "English possessives replace articles",
+        "16": "English possessives replace articles",
+        "23": "English possessives replace articles",
+        "30": "English possessives replace articles"
+      },
+      "transliteration": "dia|touto|dos|tous|hyious|autōn|eis|limon|kai|athroison|autous|eis|cheiras|machairas|genesthōsan|hai|gynaikes|autōn|ateknoi|kai|chērai|kai|hoi|andres|autōn|genesthōsan|anēirēmenoi|thanatōi|kai|hoi|yeaniskoi|autōn|peptōkotes|machairai|en|polemōi",
+      "morphology": [
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.N"
+        ],
+        [
+          "δίδωμι",
+          "V-2AAM-2S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "λιμός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀθροίζω",
+          "V-AAM-2S"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "χείρ",
+          "N.ACC.PL.F"
+        ],
+        [
+          "μάχαιρα",
+          "N.GEN.SG.F"
+        ],
+        [
+          "γίνομαι",
+          "V-2AMM-3P"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "γυνή",
+          "N.NOM.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἄτεκνος",
+          "A-NPF"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "χήρα",
+          "N.NOM.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἀνήρ",
+          "N.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "γίνομαι",
+          "V-2AMM-3P"
+        ],
+        [
+          "ἀναιρέω",
+          "V-RPP-NPM"
+        ],
+        [
+          "θάνατος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "νεανίσκος",
+          "N-NPM"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "πίπτω",
+          "V-RAP-NPM"
+        ],
+        [
+          "μάχαιρα",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "πόλεμος",
+          "N.DAT.SG.M"
+        ]
+      ],
+      "notes": [
+        "The pinned Swete form υεανίσκοι is reproduced as written; the lexical identification is νεανίσκος, young man."
+      ],
+      "source_ref": [
+        18,
+        21,
+        null
+      ]
+    }
+  },
+  "22": {
+    "mt": {
+      "literal": "let be heard|a cry|from|houses of|their|when|you bring|upon|them|a raiding band|suddenly|because|they dug|a pit|to|capture|me|and|snares|they hid|for|feet of|my",
+      "direct": "1:Let|2:a cry|1:be heard|3:from|5:their|4:houses|6:when|7:you bring|10:a raiding band|11:suddenly|8:upon|9:them|,|12:because|13:they dug|14:a pit|15:to|16:capture|17:me|18:and|20:they hid|19:snares|21:for|23:my|22:feet|.",
+      "omit": {},
+      "transliteration": "tiššāmaʿ|zəʿāqā|mi|bāttê|hem|kî|ṯāḇîʾ|ʿălê|hem|gəḏûḏ|pitʾōm|kî|ḵārû|šyḥh|lə|lāḵəḏē|nî|û|paḥîm|ṭāmənû|lə|raḡlā|y",
+      "notes": [
+        "The oral form is read “pit” here. Swete has a spoken attempt to seize him and snares hidden for him."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "let arise|an outcry|in|the|houses|of them|you will bring|upon|them|robbers|suddenly|because|they undertook|a word|for|seizing|of me|and|snares|they hid|against|me",
+      "direct": "1:Let|2:an outcry|1:arise|3:in|6:their|5:houses|;|7:you will bring|10:robbers|11:suddenly|8:upon|9:them|,|12:because|13:they undertook|14:a word|15:for|16:seizing|17:me|18:and|20:they hid|19:snares|21:against|22:me|.",
+      "omit": {
+        "4": "English possessive replaces article"
+      },
+      "transliteration": "genēthētō|kraugē|en|tais|oikiais|autōn|epaxeis|epʼ|autous|lēistas|aphnō|hoti|enecheirēsan|logon|eis|synlēmpsin|mou|kai|pagidas|ekrypsan|epʼ|eme",
+      "morphology": [
+        [
+          "γίνομαι",
+          "V-2APM-3S"
+        ],
+        [
+          "κραυγή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.F"
+        ],
+        [
+          "οἰκία",
+          "N.DAT.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἐπάγω",
+          "V-FAI-2S"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "λῃστής",
+          "N-APM"
+        ],
+        [
+          "ἄφνω",
+          "ADV"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἐγχειρέω",
+          "V-AAI-3P"
+        ],
+        [
+          "λόγος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "σύλληψις",
+          "N-ASF"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "παγίς",
+          "N-APF"
+        ],
+        [
+          "κρύπτω",
+          "V-AAI-3P"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ]
+      ],
+      "notes": [
+        "Swete’s “undertook a word” and its stated purpose of seizing Jeremiah stand alongside the Hebrew’s dug pit."
+      ],
+      "source_ref": [
+        18,
+        22,
+        null
+      ]
+    }
+  },
+  "23": {
+    "mt": {
+      "literal": "and|you|Yahweh|you know|[marks the object]|all|counsel of|their|against|me|for the|death|do not|atone|for|iniquity of|their|and|sin of|their|from|before|face of|your|do not|blot out|and|let them be|made to stumble|before|face of|your|in|time of|anger of|your|act|against|them",
+      "direct": "1:But|2:you|,|3:Yahweh|,|4:know|6:all|8:their|7:counsel|9:against|10:me|11:for|12:death|.|13:Do not|14:atone|15:for|17:their|16:iniquity|,|18:and|25:do not|26:blot out|20:their|19:sin|21:from|22,23:before|24:you|.|27:And|28:let them be|29:made to stumble|30,31:before|32:you|;|33:in|34:the time of|36:your|35:anger|,|37:act|38:against|39:them|.",
+      "omit": {
+        "5": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wə|ʾattā|YHWH|yāḏaʿtā|ʾeṯ|kol|ʿăṣāṯā|m|ʿāla|y|la|māweṯ|ʾal|təḵappēr|ʿal|ʿăwōnā|m|wə|ḥaṭṭāʾṯā|m|mi|llə|p̄āne|ḵā|ʾal|temḥî|w|hyw|muḵšālîm|lə|p̄āne|ḵā|bə|ʿēṯ|ʾappə|ḵā|ʿăśēh|ḇā|hem",
+      "notes": [
+        "The oral form makes the verb “let them be” explicit. Hebrew asks for them to stumble; Swete asks for their weakness to be before the Lord."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "and|you|Lord|knew|all|the|counsel|of them|against|me|for|death|do not|acquit|the|injustices|of them|and|the|sins|of them|from|the face of|you|do not|wipe out|let be|the|weakness|of them|before|you|in|a time|of anger|of you|act|among|them",
+      "direct": "1:But|2:you|,|3:Lord|,|4:knew|5:all|8:their|7:counsel|9:against|10:me|11:for|12:death|.|13:Do not|14:absolve|+:them of~English completes the construction|17:their|16:injustices|18:and|25:do not|26:wipe out|21:their|20:sins|22:from|23:before|24:you|.|27:Let|30:their|29:weakness|27:be|31:before|32:you|;|33:in|34:the time|36:of your|35:anger|,|37:act|38:among|39:them|.",
+      "omit": {
+        "6": "English possessives replace articles",
+        "15": "English possessives replace articles",
+        "19": "English possessives replace articles",
+        "28": "English possessives replace articles"
+      },
+      "transliteration": "kai|sy|Kyrie|egnōs|apasan|tēn|boulēn|autōn|epʼ|eme|eis|thanaton|mē|athōiōsēis|tas|adikias|autōn|kai|tas|hamartias|autōn|apo|prosōpou|sou|mē|exaleipsēis|genesthō|hē|astheneia|autōn|enantion|sou|en|kairōi|thymou|sou|poiēson|en|autois",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "σύ",
+          "PRON.NOM.SG.2"
+        ],
+        [
+          "κύριος",
+          "N-VSM"
+        ],
+        [
+          "γινώσκω",
+          "V-2AAI-2S"
+        ],
+        [
+          "ἅπας",
+          "A-ASF"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "βουλή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "θάνατος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἀθῳόω",
+          "V-AAS-2S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "ἀδικία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "ἁμαρτία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἐξαλείφω",
+          "V-AAS-2S"
+        ],
+        [
+          "γίνομαι",
+          "V-2AMM-3S"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ἀσθένεια",
+          "N-NSF"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἐναντίον",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "καιρός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "θυμός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ποιέω",
+          "V-AAM-2S"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ]
+      ],
+      "source_ref": [
+        18,
+        23,
+        null
+      ]
+    }
+  }
+}

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="dgt-deployment" content="__DGT_DEPLOYMENT__"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#18251f">
+<script>
+(()=>{try{const saved=localStorage.getItem('dgt-theme')||'system';const dark=saved==='dark'||(saved==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.dataset.themePreference=saved}catch{}})();
+</script>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><title>DGTBible</title><style>html[data-width="wide"] body>main{max-width:min(100%,max(900px,80vw))}html[data-width="full"] body>main{max-width:none}html[data-width="wide"] body>header{padding-inline:max(1rem,min(10vw,calc((100% - 900px)/2)))}html[data-width="full"] body>header{padding-inline:1.2rem}html[data-width="wide"] .audio-panel{max-width:min(100%,max(690px,80vw))}html[data-width="full"] .audio-panel{max-width:100%}</style><script>
+(()=>{const key='dgt-width', root=document.documentElement;let width='standard';try{width=localStorage.getItem(key)||width}catch{};if(!['standard','wide','full'].includes(width))width='standard';root.dataset.width=width;document.addEventListener('DOMContentLoaded',()=>{const select=document.getElementById('widthSelect');select.value=width;select.addEventListener('change',()=>{root.dataset.width=select.value;try{localStorage.setItem(key,select.value)}catch{}})})})();
+</script>
+</head>
+<body>
+<header><div class="brand"><div class="mark">DGT</div><div><div class="title-row"><h1>DGTBible</h1><span id="appVersion" class="app-version"></span><span id="version-status" hidden aria-live="polite" style="font:normal .75rem system-ui;margin-inline:.5rem"><style>#version-status button{margin-inline:.4rem;padding:.2rem .5rem;font:inherit}</style></span></div><p>Direct translation from the biblical languages</p></div></div></header>
+<main>
+<section class="lookup">
+  <form id="refForm"><label for="ref">Verse lookup</label><div class="search"><input id="ref" placeholder="Enter a scripture reference" autocomplete="off" spellcheck="false"><button>Go</button></div></form>
+  <div class="selectors"><label>Book<select id="book"><option value="john">John</option><option value="1john">1 John</option></select></label><label>Chapter<select id="chapter"><option>1</option><option>2</option></select></label><label>Verse<select id="verse" disabled><option>1</option></select></label></div>
+  <div class="view-controls">
+    <div class="mode-switch" aria-label="Reading mode"><button type="button" data-mode="study">Study</button><button type="button" data-mode="chapter">Chapter</button><button type="button" data-mode="compact">Compact</button><button type="button" data-mode="chronological">Chronological</button></div>
+    <a class="ghost audio-launch" href="geography/nt.html" title="The world of the New Testament" style="display:inline-flex;align-items:center;text-decoration:none;padding:.45rem .7rem;border:1px solid currentColor;border-radius:.4rem">NT World</a>
+    <button id="openTodayReading" class="ghost audio-launch" type="button" aria-controls="readingPlan" disabled>Today’s reading</button>
+    <button id="openAudio" class="ghost audio-launch" type="button" aria-controls="audioDock" aria-expanded="false" disabled>Recorded audio</button>
+    
+    <label class="theme-control" for="grammarOverlay"><span data-grammar-help="Grammar" tabindex="0">Grammar</span> <select id="grammarOverlay"><option value="off">Off</option><option value="combined">Combined verbs</option><option value="pos">Word type</option><option value="case">Case</option><option value="tense">Tense</option><option value="voice">Voice</option><option value="mood">Mood</option><option value="number">Number</option><option value="gender">Gender</option></select></label>
+    
+  </div>
+<details id="appearancePanel" class="plan-panel"><summary>Appearance</summary><div class="appearance-grid"><label class="theme-control" for="widthSelect">Width <select id="widthSelect"><option value="standard">Standard</option><option value="wide">Wide</option><option value="full">Full</option></select></label><label class="theme-control" for="themeSelect">Theme
+      <select id="themeSelect" aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+    </label><label>Greek font <select id="greekFont"><option value="default">Original</option><option value="gentium">Gentium (if installed)</option><option value="sbl">SBL Greek (if installed)</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="times">Times / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option></select></label><label>English font <select id="englishFont"><option value="default">Original</option><option value="gentium">Gentium (if installed)</option><option value="atkinson">Atkinson Hyperlegible (if installed)</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="times">Times / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option></select></label><label>Greek size <output id="greekSizeValue" for="greekSize">100%</output><input type="range" id="greekSize" min="75" max="175" step="5" value="100"></label><label>English size <output id="englishSizeValue" for="englishSize">100%</output><input type="range" id="englishSize" min="75" max="175" step="5" value="100"></label></div><label class="continuous-number-toggle"><input type="checkbox" data-continuous-verse-numbers checked> Show verse numbers in continuous reading</label><p class="appearance-note">Transliteration follows the English font and size. Named fonts use installed versions when available, with local fallbacks; no online font requests.</p><div class="appearance-preview"><div class="greek" lang="grc">Ἐν ἀρχῇ ἦν ὁ λόγος.</div><div class="translit">En archē ēn ho logos.</div><div class="english">In the beginning was the Word.</div></div><button type="button" id="resetTypography">Restore default fonts and sizes</button></details>
+<div id="grammarCombinedOptions" hidden><label><input type="checkbox" data-grammar-mark="tense" checked> Tense colours</label> <label><input type="checkbox" data-grammar-mark="mood" checked> Mood backgrounds</label> <label><input type="checkbox" data-grammar-mark="voice" checked> Passive underline</label></div>
+<div id="grammarLegend" hidden aria-label="Grammar colour legend"></div>
+<details id="grammarHelp" class="plan-panel"><summary>Grammar help</summary><p>Hover, focus or tap an underlined term to see its meaning. Definitions are beginner-friendly summaries; context determines the exact force of Greek forms.</p><div id="grammarHelpTerms"></div></details>
+</section>
+<details id="offlineAudio" class="plan-panel offline-panel">
+ <summary>Offline audio</summary>
+ <div class="plan-fields">
+  <label>Narrator <select id="offlineNarrator"></select></label>
+  <label>Download <select id="offlineScope">
+   <option value="chapter">Chapter</option><option value="book">Book</option>
+   <option value="today">Today’s assignment</option><option value="week">Next seven days</option>
+   <option value="nt">Entire New Testament</option>
+  </select></label>
+  <label>Book <select id="offlineBook"></select></label>
+  <label>Chapter <select id="offlineChapter"></select></label>
+ </div>
+ <p id="offlineSelection"></p>
+ <p id="offlineQuota"></p>
+ <div class="plan-fields">
+  <button type="button" id="offlineDownload">Download selection</button>
+  <button type="button" id="offlineAudit">Check downloads for changes</button>
+  <button type="button" id="offlineUpdate">Update affected recordings</button>
+  <button type="button" id="offlineRefresh">Refresh library</button>
+  <button type="button" id="offlinePause">Pause</button>
+  <button type="button" id="offlineResume">Resume</button>
+  <button type="button" id="offlineCancel">Cancel download</button>
+ </div>
+ <progress id="offlineProgress" aria-label="Audio download progress" hidden></progress>
+ <p id="offlineMessage" role="status"></p>
+ <ul id="offlineTotals"></ul>
+ <div class="plan-fields">
+  <button type="button" id="offlineRemove">Remove selection</button>
+  <button type="button" id="offlineRemoveNarrator">Remove narrator</button>
+  <button type="button" id="offlineRemoveAll">Remove all offline audio</button>
+ </div>
+ <details class="personal-audio">
+  <summary>Personal narrators</summary>
+  <div class="plan-fields">
+   <label>Import narrator ZIP <input id="personalImport" type="file" accept=".zip,application/zip"></label>
+   <label><span><input id="personalReplace" type="checkbox"> Replace different recordings with matching references</span></label>
+  </div>
+  <div class="plan-fields">
+   <label>Personal narrator <select id="personalNarrator"></select></label>
+   <button id="personalExport" type="button">Export narrator ZIP</button>
+   <button id="personalRemove" type="button">Remove personal narrator</button>
+  </div>
+  <progress id="personalAudioProgress" aria-label="Personal audio package progress" hidden></progress>
+  <p id="personalAudioStatus" role="status"></p>
+ </details>
+</details>
+<details id="readingPlan" class="plan-panel">
+ <summary>Reading plans</summary>
+ <p id="planMessage" role="status"></p>
+ <details id="planSetup" open>
+  <summary>Plan settings</summary>
+ <form id="planForm" class="plan-fields">
+  <label>Order <select id="planOrder"><option value="canonical">Canonical</option><option value="chronological" selected>Chronological</option></select></label>
+  <label>Duration <select id="planDays"><option>30</option><option>60</option><option selected>90</option><option>180</option><option>365</option><option value="custom">Custom</option></select></label>
+  <label id="customDaysLabel" hidden>Days <input type="number" id="planCustomDays" min="1" max="7939" value="90"></label>
+  <label>Start <input id="planStart" type="date" required></label>
+  <label>Format <select id="planFormat"><option value="read">Reading only</option><option value="listen">Reading with audio</option></select></label>
+  <label>Narrator <select id="planNarrator"></select></label>
+  <button type="submit">Create plan</button>
+ </form>
+ </details>
+ <section id="planDashboard" hidden>
+  <h2 id="planTitle"></h2>
+  <progress id="planProgress" max="100" value="0" aria-label="Plan completion"></progress>
+  <p id="planTotals"></p>
+  <p id="planTodayStatus"></p>
+  <label>Assignment <select id="planAssignment"></select></label>
+  <button type="button" id="planToday">Today</button>
+  <p id="planDetail"></p>
+  <label id="activePlanNarratorLabel">Plan narrator <select id="activePlanNarrator"></select></label>
+  <div class="plan-fields">
+   <button type="button" id="planRead">Read from start</button>
+   <button type="button" id="planResume">Resume reading</button>
+   <button type="button" id="planMarkVerse" disabled>Mark selected verse read</button>
+   <button type="button" id="planListen">Listen to unread verses</button>
+   <button type="button" id="planNextVerse" disabled>Next assigned verse →</button>
+   <button type="button" id="planComplete">Mark assignment complete</button>
+  </div>
+  <details id="planVerseDetails"><summary>Individual verse progress</summary><div id="planVerseList"></div></details>
+  <form id="planReschedule" class="plan-fields">
+   <label>Finish by <input id="planEnd" type="date" required></label>
+   <button type="submit">Reschedule unread verses</button>
+  </form>
+  <button type="button" id="planExport">Export progress</button>
+  <button type="button" id="planRemove">Remove plan</button>
+ </section>
+ <label class="plan-import">Import progress <input id="planImport" type="file" accept=".json,application/json"></label>
+</details>
+<details id="wordStudy" class="plan-panel"><summary>Word study / Concordance</summary>
+<p>Type a word or exact phrase, or choose Pick a word from a verse and then click or tap an actual word. Hover to highlight links. Click for word information; on touchscreens, tap once to highlight and tap the same word again for information.</p>
+<button type="button" id="wordPick" aria-pressed="false">Pick a word from a verse</button><p id="wordPickHint" hidden>Click or tap a Greek, transliterated or English word below. Press Escape to cancel.</p>
+<form class="plan-fields"><label>Word or phrase <input id="wordQuery" type="search" placeholder="love, σὺ εἶπας, G0026" required></label><label>Search <select id="wordKind"><option value="auto">Automatic (all word types)</option><option value="english">DGT English word</option><option value="greek">Greek exact form</option><option value="roman">Transliteration exact form</option><option value="lexical">Lexical ID / related inflections</option></select></label><button type="submit">Find verses</button></form>
+<section id="wordDetails" hidden aria-label="Selected word information"></section><p id="wordStatus" role="status"></p><div id="wordChoices" class="plan-fields"></div><button type="button" id="wordBack" hidden>Return to original verse</button><p id="wordShown" aria-live="polite"></p><ul id="wordResults" role="list"></ul><button type="button" id="wordMore" hidden>More results</button>
+<p>Grammatical information is decoded from the source morphology; any unrecognized codes are preserved. Exact words and phrases ignore case and accents. Phrases match consecutive whole words within a verse, ignoring intervening punctuation. Related inflections accept a single word or lexical ID. Lexical IDs derive from pinned STEPBible TAGNT (CC BY 4.0); uncertain and synthetic source matches are excluded.</p></details>
+<section id="status" class="status"></section>
+<section id="studyView"><section id="verseCard" class="verse-card" hidden>
+ <div class="verse-head"><div><span id="reference"></span><span class="badge">DGT</span></div><button id="copyLink" class="ghost">Copy link</button></div>
+ <div id="alignmentNotice" class="alignment-notice" hidden></div>
+ <div class="language-label">Greek · SBLGNT</div><div id="greek" class="greek"></div>
+ <div class="language-label">Transliteration</div><div id="translit" class="translit"></div>
+ <div class="language-label">Literal Greek-order English</div><div id="literal" class="literal"></div>
+ <div class="language-label">Direct Greek Translation</div><div id="english" class="english"></div>
+ <details id="notesWrap"><summary>Translation notes</summary><div id="notes"></div></details>
+ <div id="geographyLinks" class="geography-links" hidden aria-label="Biblical geography"></div>
+ <label class="ms-toggle"><input id="showManuscript" type="checkbox" autocomplete="off"> Show manuscript <small>· Codex Sinaiticus</small></label>
+ <section id="manuscriptPanel" class="ms-panel" hidden aria-label="Codex Sinaiticus manuscript"><div id="manuscriptContent" aria-live="polite"></div></section>
+</section>
+<nav class="verse-nav" aria-label="Verse navigation"><button id="prevVerse">← Previous</button><span id="studyPosition">John 1:1</span><button id="nextVerse">Next →</button></nav>
+</section>
+<section id="chapterView" hidden>
+  <div class="chapter-toolbar">
+    <h2 id="chapterHeading">John 1</h2>
+    <div class="layer-toggles" aria-label="Chapter layers">
+      <label><input type="checkbox" data-layer="greek"> Greek</label>
+      <label><input type="checkbox" data-layer="translit"> Transliteration</label>
+      <label><input type="checkbox" data-layer="literal"> Literal</label>
+      <label><input type="checkbox" data-layer="dgt"> DGT</label>
+      <label><input type="checkbox" data-layer="notes"> Notes</label>
+    </div>
+  </div>
+  <nav class="chapter-nav" aria-label="Chapter navigation">
+    <button id="prevChapterTop" type="button">← Previous chapter</button>
+    <span id="chapterPositionTop">John 1</span>
+    <button id="nextChapterTop" type="button">Next chapter →</button>
+  </nav>
+  <div id="chapterReading" class="chapter-reading"></div>
+  <nav class="chapter-nav" aria-label="Chapter navigation">
+    <button id="prevChapterBottom" type="button">← Previous chapter</button>
+    <span id="chapterPositionBottom">John 1</span>
+    <button id="nextChapterBottom" type="button">Next chapter →</button>
+  </nav>
+</section>
+<section id="rangeView" hidden>
+<div class="chapter-toolbar"><div class="verse-head"><h2 id="rangeHeading">Selected passage</h2><button type="button" id="rangeCopy" class="ghost">Copy link</button></div><p id="rangeCount"></p><div class="layer-toggles" aria-label="Passage layers"><label><input type="checkbox" data-layer="greek"> Greek</label><label><input type="checkbox" data-layer="translit"> Transliteration</label><label><input type="checkbox" data-layer="literal"> Literal</label><label><input type="checkbox" data-layer="dgt"> DGT</label><label><input type="checkbox" data-layer="notes"> Notes</label></div></div><div id="rangeReading" class="chapter-reading"></div>
+<section class="verse-card ms-range-card" aria-label="Manuscript passage"><label class="ms-toggle"><input id="showRangeManuscript" type="checkbox" autocomplete="off"> Show manuscript <small>· Codex Sinaiticus</small></label><section id="rangeManuscriptPanel" class="ms-panel" hidden aria-label="Codex Sinaiticus passage"><div id="rangeManuscriptContent" aria-live="polite"></div></section></section>
+</section>
+<section id="compactView" hidden>
+  <div class="compact-toolbar"><h2 id="compactHeading">John 1</h2><span>Continuous DGT reading · editorial paragraphing</span></div>
+  <nav class="chapter-nav" aria-label="Chapter navigation">
+    <button id="prevCompactChapterTop" type="button">← Previous chapter</button>
+    <span id="compactPositionTop">John 1</span>
+    <button id="nextCompactChapterTop" type="button">Next chapter →</button>
+  </nav>
+  <div id="compactReading" class="compact-reading"></div>
+  <nav class="chapter-nav" aria-label="Chapter navigation">
+    <button id="prevCompactChapterBottom" type="button">← Previous chapter</button>
+    <span id="compactPositionBottom">John 1</span>
+    <button id="nextCompactChapterBottom" type="button">Next chapter →</button>
+  </nav>
+</section>
+<section id="chronologicalView" hidden>
+  <div class="compact-toolbar"><h2 id="chronologyHeading" tabindex="-1">Chronological reading</h2><span id="chronologyDate"></span></div>
+  <nav class="chapter-nav" aria-label="Chronological passages">
+    <button id="chronologyPrev" type="button" disabled>← Previous passage</button>
+    <span id="chronologyPosition"></span>
+    <button id="chronologyNext" type="button" disabled>Next passage →</button>
+  </nav>
+  <div id="chronologyReading" class="compact-reading"></div>
+  <nav class="chapter-nav chronology-bottom" aria-label="Chronological passages after reading">
+    <button id="chronologyPrevBottom" type="button" disabled>← Previous passage</button>
+    <button id="chronologyNextBottom" type="button" disabled>Next passage →</button>
+  </nav>
+  <nav class="chronology-timeline" aria-labelledby="chronologyTimelineTitle">
+    <h3 id="chronologyTimelineTitle">New Testament timeline</h3>
+    <ol id="chronologyEras"></ol>
+  </nav>
+</section>
+<section id="chapterVerseSelector"><h2 id="chapterTitle">John 1</h2><div id="verseGrid" class="verse-grid"></div></section>
+<section class="about"><h2>About this experiment</h2><p>DGTBible is an experimental original-language study Bible. The English DGT text is translated directly from Greek with AI assistance rather than revised from an existing English Bible. The embedded New Testament base text is the SBL Greek New Testament (SBLGNT), used under CC BY 4.0. Difficult readings are intended to be checked against modern critical editions and manuscript evidence.</p></section>
+</main>
+<footer class="project-footer">Experimental study edition · DGTBible · Created by <a href="https://github.com/darethehair" target="_blank" rel="noopener noreferrer">Darethehair</a> with assistance from ChatGPT · <a href="https://github.com/darethehair/DGTBible" target="_blank" rel="noopener noreferrer">GitHub repository</a> · <a href="https://darethehair.github.io/DGTBible-OT/" target="_blank" rel="noopener noreferrer">Old Testament app</a></footer>
+<aside id="audioDock" class="audio-dock" aria-label="Recorded Scripture audio" hidden>
+ <details id="audioPanel" class="audio-panel">
+  <summary>Recorded audio <span id="audioSummary"></span></summary>
+  <div class="audio-content">
+   <div class="audio-selection">
+    <label>Passage <input id="audioPassage" autocomplete="off" spellcheck="false" placeholder="John 1:1–10 or NT"></label>
+    <label>Narrator <select id="audioNarrator"></select></label>
+   </div>
+   <p id="audioAvailability" class="audio-message"></p><p class="audio-message"><a href="NOTICE.md#neural-speech" target="_blank" rel="noopener">Live speech model credits and licenses</a> · <a href="pronunciation-lab/english.html" target="_blank" rel="noopener">English voice experiment</a></p>
+   <div class="audio-controls">
+    <button id="audioPrevious" type="button" aria-label="Previous audio verse" disabled>‹</button>
+    <button id="audioPlay" type="button">Play</button>
+    <button id="audioNext" type="button" aria-label="Next audio verse" disabled>›</button>
+    <button id="audioStop" type="button" disabled>Stop</button>
+    <label>Speed <select id="audioRate"></select></label>
+    <label class="audio-scroll"><input id="audioScroll" type="checkbox" checked> Auto-scroll</label>
+   </div>
+   <div class="audio-timeline" id="audioTimeline" hidden>
+    <progress id="audioProgress" max="1" value="0" aria-label="Progress through current recording"></progress>
+    <span id="audioTime"></span>
+   </div>
+   <p id="audioStatus" class="audio-message" role="status"></p>
+   <div class="audio-actions">
+    <button id="audioRetry" class="ghost" type="button" hidden>Retry</button>
+    <button id="audioHide" class="ghost" type="button">Hide</button>
+   </div>
+  </div>
+ </details>
+ <audio id="recordedAudio" preload="none"></audio>
+</aside>
+<dialog id="geographyDialog" class="geography-dialog" aria-label="Biblical geography"><div class="geography-dialog-head"><strong>Biblical geography</strong><button id="closeGeography" type="button" autofocus>Close</button></div><iframe id="geographyFrame" title="Biblical geography atlas"></iframe></dialog>
+<script src="references.js" defer></script>
+<script src="chronology.js" defer></script>
+<script src="reading-plans.js" defer></script>
+<script src="reading-dashboard.js" defer></script>
+<script src="narrator-registry.js" defer></script>
+<script src="audio-storage.js" defer></script>
+<script src="audio-player.js" defer></script>
+<script src="offline-audio.js" defer></script>
+<script src="vendor/zip-native.min.js" defer></script>
+<script src="narrator-packages.js" defer></script>
+<aside id="variant-note" class="variant-note" aria-labelledby="variant-title" tabindex="-1" hidden>
+ <div class="variant-note-heading">
+  <strong id="variant-title"></strong>
+  <button id="variant-close" type="button" aria-label="Close textual note">×</button>
+ </div>
+ <p id="variant-explanation"></p>
+ <div id="variant-sources"></div>
+</aside>
+<script src="textual-variants.js" defer></script>
+<script src="geography/verse-links.js" defer></script>
+<script src="app.js" defer></script>
+<script src="concordance.js" defer></script>
+<script defer src="version-check.js"></script>
+</body></html>

@@ -1,0 +1,334 @@
+name: Deploy DGTBible to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'scripts/apply-master-reviewed-batch*.py'
+      - '.github/workflows/apply-master-reviewed-batch*.yml'
+      - 'master-review/**'
+      - 'data/master-review-progress.json'
+      - 'scripts/run-master-cleanup.py'
+      - '.github/workflows/conservative-master-cleanup.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Enforce the permanent reviewed NT baseline
+        env:
+          BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          guard="$RUNNER_TEMP/check-reviewed-baseline.py"
+          tag=$(git rev-parse --verify refs/tags/v0.93-reviewed-nt)
+          if [[ "$tag" != 2e85deb2b58bf6684424ac53dabe446fa2ffd2e7 ]]; then
+            echo "::error::The permanent reviewed NT tag was replaced."
+            exit 1
+          fi
+          git show "$tag:scripts/check-reviewed-baseline.py" > "$guard"
+          args=(--root "$GITHUB_WORKSPACE" --approval-repo "$GITHUB_REPOSITORY")
+          if [[ -n "$BEFORE" ]]; then
+            args+=(--against "$BEFORE")
+          fi
+          python "$guard" "${args[@]}"
+      - name: Validate Luke
+        env:
+          START_CHAPTER: '1'
+          END_CHAPTER: '24'
+        run: python scripts/audit-luke.py
+      - name: Audit Luke hover breadth
+        run: python scripts/audit-luke-hover-breadth.py
+      - name: Validate Acts
+        env:
+          START_CHAPTER: '1'
+          END_CHAPTER: '28'
+        run: python scripts/audit-acts.py
+      - name: Produce structural Acts hover review queue
+        run: python scripts/audit-acts-hover-review.py
+      - name: Validate Gospel of John
+        run: node scripts/validate-john.mjs
+      - name: Semantic alignment audit for John
+        continue-on-error: true
+        run: node scripts/audit-alignments.mjs
+      - name: Validate 1 John
+        run: python scripts/audit-1john.py
+      - name: Validate 2 and 3 John
+        run: python scripts/audit-2-3john.py
+      - name: Validate Jude
+        run: python scripts/audit-jude.py
+      - name: Validate 1 and 2 Peter
+        run: python scripts/audit-peter.py
+      - name: Verify reviewed 1 Peter alignment
+        run: python scripts/audit-reviewed-book.py 1peter
+      - name: Verify reviewed 2 Peter alignment
+        run: python scripts/audit-reviewed-book.py 2peter
+      - name: Verify reviewed 1 John alignment
+        run: python scripts/audit-reviewed-book.py 1john
+      - name: Verify reviewed 2 John alignment
+        run: python scripts/audit-reviewed-book.py 2john
+      - name: Verify reviewed 3 John alignment
+        run: python scripts/audit-reviewed-book.py 3john
+      - name: Verify reviewed Jude alignment
+        run: python scripts/audit-reviewed-book.py jude
+      - name: Verify reviewed Revelation alignment
+        run: python scripts/audit-reviewed-book.py revelation
+      - name: Validate James
+        run: python scripts/audit-james.py
+      - name: Validate Hebrews
+        run: python scripts/audit-hebrews.py
+      - name: Validate Romans
+        run: python scripts/audit-romans.py
+      - name: Validate 1 Corinthians
+        env:
+          START_CHAPTER: '1'
+          END_CHAPTER: '16'
+        run: python scripts/audit-1corinthians.py
+      - name: Validate 2 Corinthians
+        env:
+          START_CHAPTER: '1'
+          END_CHAPTER: '13'
+        run: python scripts/audit-2corinthians.py
+      - name: Validate Galatians
+        env:
+          START_CHAPTER: '1'
+          END_CHAPTER: '6'
+        run: python scripts/audit-galatians.py
+      - name: Validate Ephesians
+        env:
+          START_CHAPTER: '1'
+          END_CHAPTER: '6'
+        run: python scripts/audit-ephesians.py
+      - name: Validate Philippians
+        env:
+          START_CHAPTER: '1'
+          END_CHAPTER: '4'
+        run: python scripts/audit-philippians.py
+      - name: Validate Colossians
+        env:
+          START_CHAPTER: '1'
+          END_CHAPTER: '4'
+        run: python scripts/audit-colossians.py
+      - name: Validate 1 Thessalonians
+        env:
+          START_CHAPTER: '1'
+          END_CHAPTER: '5'
+        run: python scripts/audit-1thessalonians.py
+      - name: Validate 2 Thessalonians
+        env:
+          START_CHAPTER: '1'
+          END_CHAPTER: '3'
+        run: python scripts/audit-2thessalonians.py
+      - name: Validate 1 Timothy
+        env:
+          START_CHAPTER: '1'
+          END_CHAPTER: '6'
+        run: python scripts/audit-1timothy.py
+      - name: Validate 2 Timothy
+        env:
+          START_CHAPTER: '1'
+          END_CHAPTER: '4'
+        run: python scripts/audit-2timothy.py
+      - name: Validate Titus
+        env:
+          START_CHAPTER: '1'
+          END_CHAPTER: '3'
+        run: python scripts/audit-titus.py
+      - name: Validate Philemon
+        run: python scripts/audit-philemon.py
+      - name: Corpus semantic alignment audit
+        continue-on-error: true
+        run: python scripts/audit-alignment-quality.py
+      - name: Verify supplied article regression
+        run: python scripts/audit-supplied-words.py --strict
+      - name: Critical alignment sanity gate
+        run: python scripts/critical-alignment-sanity.py
+      - name: Audit orphan DGT content words
+        continue-on-error: true
+        run: python scripts/audit-orphan-content.py
+      - name: Audit unused meaningful Greek source tokens
+        continue-on-error: true
+        run: python scripts/audit-unused-greek.py
+      - name: Validate multi-book catalog
+        run: |
+          test -f data/books.json
+          test -f data/1john/manifest.json
+          test -f data/1john/editorial-notes.json
+          test -f data/1john/paragraphs.json
+          test -f data/2john/manifest.json
+          test -f data/2john/editorial-notes.json
+          test -f data/2john/paragraphs.json
+          test -f data/3john/manifest.json
+          test -f data/3john/editorial-notes.json
+          test -f data/3john/paragraphs.json
+          test -f data/jude/manifest.json
+          test -f data/jude/editorial-notes.json
+          test -f data/jude/paragraphs.json
+          test -f data/1peter/manifest.json
+          test -f data/1peter/editorial-notes.json
+          test -f data/1peter/paragraphs.json
+          test -f data/2peter/manifest.json
+          test -f data/2peter/editorial-notes.json
+          test -f data/2peter/paragraphs.json
+          test -f data/james/manifest.json
+          test -f data/james/editorial-notes.json
+          test -f data/james/paragraphs.json
+          test -f data/hebrews/manifest.json
+          test -f data/hebrews/editorial-notes.json
+          test -f data/hebrews/paragraphs.json
+          test -f data/romans/manifest.json
+          test -f data/romans/editorial-notes.json
+          test -f data/romans/paragraphs.json
+          test -f data/1corinthians/manifest.json
+          test -f data/1corinthians/editorial-notes.json
+          test -f data/1corinthians/paragraphs.json
+          test -f data/luke/manifest.json
+          test -f data/luke/editorial-notes.json
+          test -f data/luke/paragraphs.json
+          test -f data/luke/01.json
+          test -f data/luke/24.json
+          test -f data/acts/manifest.json
+          test -f data/acts/editorial-notes.json
+          test -f data/acts/paragraphs.json
+          test -f data/acts/01.json
+          test -f data/acts/28.json
+      - name: Build derived concordance
+        run: |
+          python scripts/build-concordance.py
+          python scripts/build-nt-lexicon.py
+          node --check concordance.js
+      - name: Test manuscript engine and integration syntax
+        run: |
+          node --check app.js
+          node --check sw.js
+          for f in manuscript-engine/*.mjs; do node --check "$f"; done
+          node manuscript-engine/test.mjs
+          if test -f manuscript-engine/geometry-index.json; then
+            python -c 'import json; d=json.load(open("manuscript-engine/geometry-index.json")); assert d["schema"]==1 and len(d["pages"])==267'
+          fi
+          python scripts/build-sinaiticus-index.py --self-test
+      - name: Test geography pilot
+        run: |
+          node --check geography/atlas.mjs
+          node --check geography/verse-links.js
+          node geography/test.mjs
+      - name: Set up regional elevation build
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and test full NT geography atlas
+        run: |
+          python -m pip install numpy==2.2.6 pillow==11.3.0
+          python scripts/build-nt-geography.py --source "$RUNNER_TEMP/ancient-geography.jsonl"
+          python scripts/review-nt-geography.py --source "$RUNNER_TEMP/ancient-geography.jsonl" --output "$RUNNER_TEMP/association-review.json" --publish
+          python scripts/build-nt-atlas-context.py
+          python scripts/build-nt-atlas-relief.py
+          node --check geography/nt-atlas-data.mjs
+          node geography/test-nt-atlas.mjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build independent streaming speech lab
+        run: bash scripts/build-streaming-lab.sh
+      - name: Prepare browser regression runtime
+        timeout-minutes: 5
+        run: |
+          npm install --prefix "$RUNNER_TEMP/dgt-browser" playwright@1.57.0
+          "$RUNNER_TEMP/dgt-browser/node_modules/.bin/playwright" install --with-deps chromium firefox
+          python -m http.server 8765 > "$RUNNER_TEMP/dgt-server.log" 2>&1 &
+          for i in {1..30}; do if curl -fsS http://localhost:8765/ >/dev/null; then exit 0; fi; sleep 1; done
+          cat "$RUNNER_TEMP/dgt-server.log"
+          exit 1
+      - name: Verify geography atlas in browser
+        timeout-minutes: 5
+        run: NODE_PATH="$RUNNER_TEMP/dgt-browser/node_modules" timeout --kill-after=10s 180s node geography/browser-test.cjs
+      - name: Verify quick word study in browser
+        timeout-minutes: 5
+        run: NODE_PATH="$RUNNER_TEMP/dgt-browser/node_modules" timeout --kill-after=10s 180s node scripts/test-quick-word-browser.cjs
+      - name: Verify map modes in Chromium and Firefox
+        timeout-minutes: 5
+        run: NODE_PATH="$RUNNER_TEMP/dgt-browser/node_modules" timeout --kill-after=10s 180s node scripts/test-word-map-modes.cjs
+      - name: Verify lexicon and offline reader in browser
+        timeout-minutes: 5
+        run: NODE_PATH="$RUNNER_TEMP/dgt-browser/node_modules" timeout --kill-after=10s 240s node scripts/test-nt-lexicon-browser.cjs
+      - name: Cache pinned manuscript line index
+        id: manuscript-cache
+        uses: actions/cache@v4
+        with:
+          path: manuscript-engine/data
+          key: sinaiticus-v195-${{ hashFiles('scripts/build-sinaiticus-index.py', 'data/books.json') }}
+      - name: Build compact NT manuscript index
+        if: steps.manuscript-cache.outputs.cache-hit != 'true'
+        run: python scripts/build-sinaiticus-index.py
+      - name: Verify NT manuscript index
+        run: python scripts/build-sinaiticus-index.py --verify
+      - name: Test manuscript passage range in browser
+        timeout-minutes: 5
+        run: NODE_PATH="$RUNNER_TEMP/dgt-browser/node_modules" node scripts/test-manuscript-range-browser.cjs
+      - name: Package standalone neural pronunciation experiment
+        run: |
+          node pronunciation-lab/test.mjs
+          node --check pronunciation-lab/lab.mjs
+          node --check pronunciation-lab/engine.js
+          node --check pronunciation-lab/pocket-core.mjs
+          node --check pronunciation-lab/sw.js
+          mkdir -p pronunciation-lab/runtime
+          npm pack onnxruntime-web@1.22.0 --pack-destination "$RUNNER_TEMP" --silent
+          tar -xzf "$RUNNER_TEMP/onnxruntime-web-1.22.0.tgz" -C "$RUNNER_TEMP" package/dist/ort.wasm.min.js package/dist/ort-wasm-simd-threaded.mjs package/dist/ort-wasm-simd-threaded.wasm
+          cp "$RUNNER_TEMP"/package/dist/ort.wasm.min.js "$RUNNER_TEMP"/package/dist/ort-wasm-simd-threaded.* pronunciation-lab/runtime/
+          cp pronunciation-lab/ONNXRUNTIME-LICENSE.txt pronunciation-lab/runtime/LICENSE
+          test -s pronunciation-lab/runtime/ort.wasm.min.js
+          test -s pronunciation-lab/runtime/ort-wasm-simd-threaded.mjs
+          test -s pronunciation-lab/runtime/ort-wasm-simd-threaded.wasm
+          test -s pronunciation-lab/runtime/LICENSE
+      - uses: actions/configure-pages@v5
+      - name: Verify protected data immediately before artifact upload
+        run: python "$RUNNER_TEMP/check-reviewed-baseline.py" --root "$GITHUB_WORKSPACE"
+      - name: Stamp deployed version metadata
+        run: |
+          node --check version-check.js
+          python - <<'PY'
+          import os, json, re
+          from pathlib import Path
+          sha = os.environ["GITHUB_SHA"]
+          version = re.search(r"APP_VERSION\s*=\s*[\x27\x22]([^\x27\x22]+)", Path("app.js").read_text()).group(1)
+          for name in ("index.html", "reader-lab.html"):
+              p = Path(name)
+              html = p.read_text()
+              assert "__DGT_DEPLOYMENT__" in html
+              p.write_text(html.replace("__DGT_DEPLOYMENT__", sha))
+          Path("version.json").write_text(json.dumps({"commit":sha,"version":version}))
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+# deployment retry for Matthew 15-20
+
+# final Matthew deployment retry

@@ -1,0 +1,882 @@
+{
+  "1": {
+    "mt": {
+      "literal": "and|it came|word of|Yahweh|to|me|for|saying",
+      "direct": "1:And|3:the word of|4:Yahweh|2:came|5:to|6:me|,|8:saying|:",
+      "omit": {
+        "7": "English speech introduction uses one participle without for"
+      },
+      "transliteration": "wa|yəhî|dəḇar|YHWH|ʾēla|y|lē|ʾmōr"
+    },
+    "lxx": {
+      "literal": "and|it came|word of|the Lord|to|me|saying",
+      "direct": "1:And|3:the word of|4:the Lord|2:came|5:to|6:me|,|7:saying|:",
+      "omit": {},
+      "transliteration": "Kai|egeneto|logos|Kyriou|pros|me|legōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "λόγος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ]
+      ],
+      "source_ref": [
+        15,
+        1,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "son of|a human|what|will be|wood of|the|vine|from|all|wood|the|branch|which|was|among the|trees of|the|forest",
+      "direct": "“|1:Son of|2:a human|,|3:what|4:will|5:the wood of|6:the|7:vine|4:be|8:compared with|9:all|10:wood|,|11:the|12:branch|13:which|14:was|15:among the|16:trees of|17:the|18:forest|?",
+      "omit": {},
+      "transliteration": "ben|ʾāḏām|mah|yihye|ʿēṣ|ha|gep̄en|mi|kol|ʿēṣ|ha|zəmôrāh|ʾăšer|hāyā|ba|ʿăṣê|ha|yāʿar",
+      "notes": [
+        "Hebrew has an appositive vine branch and a comparison introduced by “from.” Greek omits a separate word for branch and speaks of wood among the forest trees."
+      ]
+    },
+    "lxx": {
+      "literal": "and|you|son of|a human|what|might|become|the|wood of|the|vine|from|all|the|trees|the|being|among|the|trees of|the|forest",
+      "direct": "“|1:And|2:you|,|3:son of|4:a human|,|5:what|6:might|8:the|9:wood of|10:the|11:vine|7:amount to|12:compared with|13:all|14:the|15:trees|16,17:that are|18:among|19:the|20:trees of|21:the|22:forest|?",
+      "omit": {},
+      "transliteration": "Kai|sy|hyie|anthrōpou|ti|an|genoito|to|xylon|tēs|ampelou|ek|pantōn|tōn|xylōn|tōn|ontōn|en|tois|xylois|tou|drymou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "σύ",
+          "PRON.NOM.SG.2"
+        ],
+        [
+          "υἱός",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "τίς",
+          "I-NSN"
+        ],
+        [
+          "ἄν",
+          "PARTICLE"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.OPT.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ξύλον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ἄμπελος",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ξύλον",
+          "N.GEN.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.PTCP.GEN.PL.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "ξύλον",
+          "N.DAT.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "δρυμός",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        15,
+        2,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "The Greek comparison does not have a separate vine branch equivalent."
+  },
+  "3": {
+    "mt": {
+      "literal": "whether|it will be taken|from|it|wood|to|make|for|work|or if|they will take|from|it|a peg|to|hang|on|it|any|vessel",
+      "direct": "1,2:Will|5:wood|2:be taken|3:from|4:it|6:to|7:make|8:something for|9:work|?|10:Or|11:will they take|14:a peg|12:from|13:it|15:to|16:hang|19:any|20:vessel|17:on|18:it|?",
+      "omit": {},
+      "transliteration": "hă|yuqqaḥ|mimme|nnû|ʿēṣ|la|ʿăśôṯ|li|məlāʾḵāh|ʾim|yiqḥû|mimme|nnû|yāṯēḏ|li|ṯəlôṯ|ʿālāy|w|kol|kelî",
+      "notes": [
+        "Hebrew asks first in the passive, then with an unspecified plural actor; both Greek questions are active."
+      ]
+    },
+    "lxx": {
+      "literal": "whether|they will take|from|it|wood|for the|making|for|work|whether|they will take|from|it|a peg|for the|hanging|on|it|any|vessel",
+      "direct": "1,2:Will|2:they take|5:wood|3:from|4:it|6:to|7:make|8:something for|9:work|?|10,11:Will|11:they take|14:a peg|12:from|13:it|15:to|16:hang|19:any|20:vessel|17:on|18:it|?",
+      "omit": {},
+      "transliteration": "ei|lēmpsontai|ex|autēs|xylon|tou|poiēsai|eis|ergasian|ei|lēmpsontai|ex|autēs|passalon|tou|kremasai|epʼ|auton|pan|skeuos",
+      "morphology": [
+        [
+          "εἰ",
+          "CONJ"
+        ],
+        [
+          "λαμβάνω",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "ξύλον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἐργασία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "εἰ",
+          "CONJ"
+        ],
+        [
+          "λαμβάνω",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "πάσσαλος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "κρεμάννυμι",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "σκεῦος",
+          "N.NOM-ACC.SG.N"
+        ]
+      ],
+      "source_ref": [
+        15,
+        3,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "look|to the|fire|it was given|for|consuming|[marks the object]|both|ends of|its|has consumed|the|fire|and|middle of|its|was charred|whether|it will be useful|for|work",
+      "direct": "1:Look|,|4:it was given|2:to the|3:fire|5:for|6:consuming|.|12:The|13:fire|11:has consumed|8:both|10:its|9:ends|,|14:and|16:its|15:middle|17:was charred|.|18,19:Will|19:it be useful|20:for|21:work|?",
+      "omit": {
+        "7": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "hinnēh|lā|ʾēš|nittan|lə|ʾoḵlā|ʾēṯ|šənê|qəṣôṯāy|w|ʾoḵlā|hā|ʾēš|wə|ṯôḵ|ô|nāḥār|hă|yiṣlaḥ|li|məlāʾḵāh",
+      "notes": [
+        "Hebrew names both ends and the middle. Swete describes the yearly clearing or pruning from the vine, not these parts of the wood."
+      ]
+    },
+    "lxx": {
+      "literal": "apart|to fire|it has been given|for|consumption|the|according to|a year|clearing|from|it|consumes|the|fire|and|it gives out|to|the end|surely not|useful|it will be|for|work",
+      "direct": "1:Apart from that|,|3:it has been given|2:to fire|4:for|5:consumption|.|13:The|14:fire|12:consumes|6:the|7,8:annual|9:pruning|10:from|11:it|,|15:and|16:it is gone|17,18:completely|.|19:Surely|21:it will|19:not|21:be|20:useful|22:for|23:work|?",
+      "omit": {},
+      "transliteration": "parex|pyri|dedotai|eis|analōsin|tēn|katʼ|eniauton|katharsin|apʼ|autēs|analiskei|to|pyr|kai|ekleipei|eis|telos|mē|chrēsimon|estai|eis|ergasian",
+      "morphology": [
+        [
+          "παρέξ",
+          "PREP"
+        ],
+        [
+          "πῦρ",
+          "N.DAT.SG.N"
+        ],
+        [
+          "δίδωμι",
+          "V.PERF.PASS.IND.3SG"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἀνάλωσις",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ἐνιαυτός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "κάθαρσις",
+          "N-ASF"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "ἀναλίσκω",
+          "V-PAI-3S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πῦρ",
+          "N.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐκλείπω",
+          "V-PAI-3S"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "τέλος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "χρήσιμος",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἐργασία",
+          "N.ACC.SG.F"
+        ]
+      ],
+      "notes": [
+        "The yearly katharsis is a clearing, here what is pruned from the vine. The final Greek negative expects a negative answer."
+      ],
+      "source_ref": [
+        15,
+        4,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Hebrew ends and middle and Greek annual clearing are kept distinct."
+  },
+  "5": {
+    "mt": {
+      "literal": "look|when|being|it|whole|not|it will be made|for|work|how much less|when|fire|has consumed|it|and|it was charred|and|it will be made|still|for|work",
+      "direct": "1:Look|,|2:when|4:it|3:was|5:whole|,|7:it was|6:not|7:made|8:for|9:work|.|10:How much less|11:when|12:fire|13:has consumed|14:it|15:and|16:it was charred|—|17:then|18:can it|19:still|18:be made|20:for|21:work|?",
+      "omit": {},
+      "transliteration": "hinnēh|bi|hyôṯ|ô|ṯāmîm|lōʾ|yēʿāśeh|li|məlāʾḵāh|ʾap̄|kî|ʾēš|ʾăḵālaṯ|hû|wa|yēḥār|wə|naʿăśāh|ʿôḏ|li|məlāʾḵāh",
+      "notes": [
+        "Two occurrences of the workmanship clause are represented separately, including the second one with “still.”"
+      ]
+    },
+    "lxx": {
+      "literal": "not even|still|it|being|whole|not|it will be|for|work|not|that|if|even|fire|it|consumes|to|the end|whether|it will be|still|for|work",
+      "direct": "1:Not even|+:when~English introduces the genitive absolute|3:it|4:was|2:still|5:whole|7:would it be|8:for|9:work|.|10,11:Much less|12:if|13:even|14:fire|16:consumes|15:it|17,18:completely|—|19,20:will|20:it|21:still|20:be|22:for|23:work|?",
+      "omit": {
+        "6": "The second Greek negative reinforces the first and is not independently repeated in English"
+      },
+      "transliteration": "oude|eti|autou|ontos|holoklērou|ouk|estai|eis|ergasian|mē|hoti|ean|kai|pyr|auto|analōsēi|eis|telos|ei|estai|eti|eis|ergasian",
+      "morphology": [
+        [
+          "οὐδέ",
+          "CONJ"
+        ],
+        [
+          "ἔτι",
+          "ADV"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.PTCP.GSN"
+        ],
+        [
+          "ὁλόκληρος",
+          "A-GSN"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἐργασία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πῦρ",
+          "N.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.N"
+        ],
+        [
+          "ἀναλίσκω",
+          "V-AAS-3S"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "τέλος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "εἰ",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἔτι",
+          "ADV"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἐργασία",
+          "N.ACC.SG.F"
+        ]
+      ],
+      "notes": [
+        "The Greek adds complete consumption here and repeats its workmanship question, while Hebrew mentions being charred."
+      ],
+      "source_ref": [
+        15,
+        5,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "for|so|thus|says|Lord|~Divine title ending|Yahweh|as|which|wood of|the|vine|among|wood of|the|forest|which|I gave|it|to the|fire|for|consuming|so|I gave|[marks the object]|inhabitants of|Jerusalem",
+      "direct": "1,2:Therefore|3:thus|4:says|5:Lord|7:Yahweh|:|8,9:As with|10:the wood of|11:the|12:vine|13:among|14:the trees of|15:the|16:forest|,|17,19:which|18:I gave|20:to the|21:fire|22:for|23:consuming|,|24:so|25:I gave|27:the inhabitants of|28:Jerusalem|.",
+      "omit": {
+        "6": "English renders Adonai as one title",
+        "26": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "lā|ḵēn|kōh|ʾāmar|ʾăḏōnā|y|YHWH|ka|ʾăšer|ʿēṣ|ha|gep̄en|bə|ʿēṣ|ha|yyaʿar|ʾăšer|nəṯattî|w|lā|ʾēš|lə|ʾoḵlā|kēn|nāṯattî|ʾeṯ|yōšəḇê|yərûšālayim"
+    },
+    "lxx": {
+      "literal": "because of|this|say|these things|says|the Lord|which|way|the|wood of|the|vine|among|the|trees of|the|forest|which|I have given|it|to fire|for|consumption|so|I have given|the|inhabiting|Jerusalem",
+      "direct": "1,2:Therefore|3:say|,|‘|4:Thus|5:says|6:the Lord|:|7,8:Just as with|9:the|10:wood of|11:the|12:vine|13:among|14:the|15:trees of|16:the|17:forest|,|18,20:which|19:I have given|21:to fire|22:for|23:consumption|,|24:so|25:I have given|26:those|27:inhabiting|28:Jerusalem|.",
+      "omit": {},
+      "transliteration": "dia|touto|eipon|Tade|legei|Kyrios|Hon|tropon|to|xylon|tēs|ampelou|en|tois|xylois|tou|drymou|ho|dedōka|auto|pyri|eis|analōsin|houtōs|dedōka|tous|katoikountas|Ierousalēm",
+      "morphology": [
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.N"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ὅδε",
+          "DEM.ACC.PL.N"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.SG.M"
+        ],
+        [
+          "τρόπος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ξύλον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ἄμπελος",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "ξύλον",
+          "N.DAT.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "δρυμός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "δίδωμι",
+          "V.PERF.ACT.IND.1SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.N"
+        ],
+        [
+          "πῦρ",
+          "N.DAT.SG.N"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἀνάλωσις",
+          "N.ACC.SG.F"
+        ],
+        [
+          "οὕτως",
+          "ADV"
+        ],
+        [
+          "δίδωμι",
+          "V.PERF.ACT.IND.1SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "κατοικέω",
+          "V.PRES.ACT.PTCP.ACC.PL.M"
+        ],
+        [
+          "Ἰερουσαλήμ",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "The Greek speech introduction adds a separate imperative to speak, absent from the Hebrew."
+      ],
+      "source_ref": [
+        15,
+        6,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek adds an imperative of saying."
+  },
+  "7": {
+    "mt": {
+      "literal": "and|I will set|[marks the object]|face of|my|against|them|out of|the|fire|they have gone out|and|the|fire|will consume|them|and|you will know|that|I|Yahweh|when|setting|my|[marks the object]|face of|my|against|them",
+      "direct": "1:And|2:I will set|5:my|4:face|6:against|7:them|.|11:They have come|8:out of|9:the|10:fire|,|12:and|13:the|14:fire|15:will consume|16:them|.|17:And|18:you will know|19:that|20:I|+:am~English copula|21:Yahweh|22:when|24:I|23:set|27:my|26:face|28:against|29:them|.",
+      "omit": {
+        "3": "Direct-object marker not separately expressed in English",
+        "25": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wə|nāṯattî|ʾeṯ|pānay|y|bā|hem|mē|hā|ʾēš|yāṣāʾû|wə|hā|ʾēš|tōʾḵəlē|m|wi|yəḏaʿtem|kî|ʾănî|YHWH|bə|śûmi|y|ʾeṯ|pānay|y|bā|hem",
+      "notes": [
+        "Hebrew first uses the completed form “have gone out,” while Swete has “will go out.” Both repeat the setting of the face with distinct links."
+      ]
+    },
+    "lxx": {
+      "literal": "and|I will set|the|face of|my|against|them|out of|the|fire|they will go out|and|fire|them|will devour|and|they will know|that|I|the Lord|in|the|setting firmly|me|the|face of|my|against|them",
+      "direct": "1:And|2:I will set|5:my|4:face|6:against|7:them|.|11:They will go|8:out of|9:the|10:fire|,|12:and|13:fire|15:will devour|14:them|.|16:And|17:they will know|18:that|19:I|+:am~English copula|20:the Lord|21,22:when|24:I|23:firmly set|27:my|26:face|28:against|29:them|.",
+      "omit": {
+        "3": "English possessives replace articles",
+        "25": "English possessives replace articles"
+      },
+      "transliteration": "kai|dōsō|to|prosaopon|mou|epʼ|autous|ek|tou|pyros|exeleusontai|kai|pyr|autous|kataphagetai|kai|epignōsontai|hoti|egō|Kyrios|en|tōi|stērisai|me|to|prosōpon|mou|epʼ|autous",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δίδωμι",
+          "V.FUT.ACT.IND.1SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πρόσωπον",
+          "N-ASN"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "πυρός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐξέρχομαι",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πῦρ",
+          "N.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "κατεσθίω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιγινώσκω",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "στηρίζω",
+          "V-AAN"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ]
+      ],
+      "notes": [
+        "The pinned πρόσαοπόν is understood in context as πρόσωπον, written normally in the second occurrence. The knowing is third person here, while Hebrew addresses the hearers."
+      ],
+      "source_ref": [
+        15,
+        7,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Hebrew and Greek differ in tense and in the person of the knowing clause."
+  },
+  "8": {
+    "mt": {
+      "literal": "and|I will make|[marks the object]|the|land|a desolation|because|they have acted unfaithfully|an unfaithful act|declaration of|Lord|~Divine title ending|Yahweh",
+      "direct": "1:And|2:I will make|4:the|5:land|6:a desolation|,|7:because|8,9:they have acted unfaithfully|,|10:declares|11:Lord|13:Yahweh|.”",
+      "omit": {
+        "12": "English renders Adonai as one title",
+        "3": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wə|nāṯattî|ʾeṯ|hā|ʾāreṣ|šəmāmāh|yaʿan|māʿălû|maʿal|nəʾum|ʾăḏōnā|y|YHWH",
+      "notes": [
+        "The Hebrew uses a verb and cognate noun of unfaithfulness. Greek likewise uses a verb and cognate noun, of transgression."
+      ]
+    },
+    "lxx": {
+      "literal": "and|I will give|the|land|into|destruction|in return for|which things|they transgressed|by a transgression|says|the Lord",
+      "direct": "1:And|2:I will give|3:the|4:land|5:over to|6:destruction|,|7,8:because|9:they transgressed|10:by a transgression|,|11:says|12:the Lord|.’”",
+      "omit": {},
+      "transliteration": "kai|dōsō|tēn|gēn|eis|aphanismon|anthʼ|hōn|parepeson|paraptōmati|legei|Kyrios",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δίδωμι",
+          "V.FUT.ACT.IND.1SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἀφανισμός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἀντί",
+          "PREP"
+        ],
+        [
+          "ὅς",
+          "REL.GEN.PL.N"
+        ],
+        [
+          "παραπίπτω",
+          "V-AAI-3P"
+        ],
+        [
+          "παράπτωμα",
+          "N-DSN"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ]
+      ],
+      "source_ref": [
+        15,
+        8,
+        null
+      ]
+    }
+  }
+}

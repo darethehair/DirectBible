@@ -1,0 +1,166 @@
+{
+  "1": {
+    "mt": {
+      "literal": "praise|∅|Yahweh|all|nations|commend|him|all|the|peoples",
+      "direct": "1:Praise|3:Yahweh|,|4:all|5:nations|!|6:Extol|7:him|,|8:all|9:the|10:peoples|!",
+      "omit": {
+        "2": "Direct object marker has no independent English word."
+      },
+      "transliteration": "haləlû|ʾeṯ|YHWH|kol|gôyim|šabbəḥû|hû|kol|hā|ʾummîm",
+      "notes": [
+        "This two-verse psalm is Hebrew 117 and Greek 116. Swete has an unnumbered Hallelujah heading; Hebrew closes with “Praise Yah.” Romans 15:11 cites the invitation to the nations and peoples. Both Hebrew commands address the audience directly."
+      ]
+    },
+    "lxx": {
+      "literal": "praise|the|Lord|all|the|nations|let praise|him|all|the|peoples",
+      "direct": "1:Praise|2:the|3:Lord|,|4:all|5:the|6:nations|!|7:Let|9:all|10:the|11:peoples|7:praise|8:him|!",
+      "omit": {},
+      "transliteration": "Aineite|ton|kyrion|panta|ta|ethnē|ainesatōsan|autou|pantes|hoi|laoi",
+      "morphology": [
+        [
+          "αἰνέω",
+          "V.PRES.ACT.IMP.2PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἔθνος",
+          "N.NOM.PL.N"
+        ],
+        [
+          "αἰνέω",
+          "V-AAM-3P"
+        ],
+        [
+          "αὐτός",
+          "P-ASM"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "λαός",
+          "N.NOM.PL.M"
+        ]
+      ],
+      "notes": [
+        "This two-verse psalm is Hebrew 117 and Greek 116. Swete has an unnumbered Hallelujah heading; Hebrew closes with “Praise Yah.” Romans 15:11 cites the invitation to the nations and peoples. Greek shifts from second-person “praise” to third-person “let ... praise.” Swete’s pinned αὐτὸυ is retained and read in context as the object “him.”"
+      ],
+      "source_ref": [
+        116,
+        1,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "for|has prevailed|over|us|steadfast love of|his|and|faithfulness of|Yahweh|for|ever|praise|Yah",
+      "direct": "1:For|6:his|5:steadfast love|2:has prevailed|3:over|4:us|,|7:and|8:the faithfulness of|9:Yahweh|+:is~Supplied for English syntax|10,11:forever|.|12:Praise|13:Yah|!",
+      "omit": {},
+      "transliteration": "kî|gāḇar|ʿāley|nū|ḥasd|ô|we|ʾĕmeṯ|YHWH|lə|ʿôlām|haləlû|yāh",
+      "notes": [
+        "Hebrew has no explicit verb in the clause about Yahweh’s faithfulness. Greek supplies its own verb “remains” and does not repeat Hallelujah at the end."
+      ]
+    },
+    "lxx": {
+      "literal": "for|became strong|the|mercy|his|upon|us|and|the|truth|of the|Lord|remains|for|the|age",
+      "direct": "1:For|3,5:his|4:mercy|2:became strong|6:over|7:us|,|8:and|9:the|10:truth|11:of the|12:Lord|13:remains|14,15,16:forever|.",
+      "omit": {},
+      "transliteration": "hoti|ekrataiōthē|to|eleos|autou|ephʼ|hēmas|kai|hē|alētheia|tou|kyriou|menei|eis|ton|aiōna",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "κραταιόω",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἔλεος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.ACC.PL.1"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ἀλήθεια",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "μένω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "αἰών",
+          "N.ACC.SG.M"
+        ]
+      ],
+      "notes": [
+        "Greek explicitly says the Lord’s truth “remains,” and there is no closing Hallelujah in the numbered verse."
+      ],
+      "source_ref": [
+        116,
+        2,
+        null
+      ]
+    }
+  }
+}

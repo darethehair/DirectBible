@@ -1,0 +1,19 @@
+{
+  "mt": {
+    "edition": "wlc",
+    "transliteration": [["bə","01xeN:1"],["rēʾšîṯ","01xeN:2"],["bārāʾ","01Nvk:1"],["ʾĕlōhîm","01TyA:1"],["ʾēṯ","01vuQ:1"],["ha","01TSc:1"],["ššāmayim","01TSc:2"],["wə","01k5P:1"],["ʾēṯ","01k5P:2"],["hā","01nPh:1"],["ʾāreṣ","01nPh:2"]],
+    "literal": [["In","01xeN:1"],["beginning","01xeN:2"],["created","01Nvk:1"],["God","01TyA:1"],["the","01TSc:1"],["heavens","01TSc:2"],["and","01k5P:1"],["the","01nPh:1"],["earth","01nPh:2"],[".",null]],
+    "direct": [["In","01xeN:1"],["the",null,"English article supplied for the temporal phrase"],["beginning","01xeN:2"],["God","01TyA:1"],["created","01Nvk:1"],["the","01TSc:1"],["heavens","01TSc:2"],["and","01k5P:1"],["the","01nPh:1"],["earth","01nPh:2"],[".",null]],
+    "omissions": {"literal":{"01vuQ:1":"Direct-object marker","01k5P:2":"Direct-object marker"},"direct":{"01vuQ:1":"Direct-object marker","01k5P:2":"Direct-object marker"}},
+    "notes": ["The opening temporal phrase also admits a dependent-clause reading."]
+  },
+  "lxx": {
+    "edition": "swete",
+    "morphology": [["ἐν","PREP"],["ἀρχή","N.DAT.SG.F"],["ποιέω","V.AOR.ACT.IND.3SG"],["ὁ","ART.NOM.SG.M"],["θεός","N.NOM.SG.M"],["ὁ","ART.ACC.SG.M"],["οὐρανός","N.ACC.SG.M"],["καί","CONJ"],["ὁ","ART.ACC.SG.F"],["γῆ","N.ACC.SG.F"]],
+    "transliteration": [["EN","1:1"],["ARCHĒ","2:1"],["epoiēsen","3:1"],["ho","4:1"],["theos","5:1"],["ton","6:1"],["ouranon","7:1"],["kai","8:1"],["tēn","9:1"],["gēn","10:1"]],
+    "literal": [["In","1:1"],["beginning","2:1"],["made","3:1"],["the","4:1"],["God","5:1"],["the","6:1"],["heaven","7:1"],["and","8:1"],["the","9:1"],["earth","10:1"],[".",null]],
+    "direct": [["In","1:1"],["the",null,"English article supplied for the temporal phrase"],["beginning","2:1"],["God","5:1"],["made","3:1"],["the","6:1"],["heaven","7:1"],["and","8:1"],["the","9:1"],["earth","10:1"],[".",null]],
+    "omissions": {"literal":{},"direct":{"4:1":"Greek article before God is idiomatically unexpressed in English"}},
+    "notes": ["Swete prints the opening two words in capitals without breathings, accents or a subscript."]
+  }
+}

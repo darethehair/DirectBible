@@ -1,0 +1,930 @@
+{
+  "1": {
+    "mt": {
+      "literal": "and|answered|Job|and|he said",
+      "direct": "1:And|3:Job|2:answered|4:and|5:said|,",
+      "omit": {},
+      "transliteration": "wa|yyaʿan|ʾiyyôḇ|wa|yyōʾmar"
+    },
+    "lxx": {
+      "literal": "having answered|and|Job|he says",
+      "direct": "2:And|3:Job|1:answered|4:saying|,",
+      "omit": {},
+      "transliteration": "Hypolabōn|de|Iōb|legei",
+      "morphology": [
+        [
+          "ὑπολαμβάνω",
+          "V.AOR.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "Ἰώβ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ]
+      ],
+      "source_ref": [
+        26,
+        1,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "how|you have helped|to|without|strength|you have saved|an arm|without|power",
+      "direct": "“|1:How|2:you have helped|3:the one|4:without|5:strength|,|6:you have saved|7:an arm|8:without|9:power|!",
+      "omit": {},
+      "transliteration": "meh|ʿāzartā|lə|lōʾ|ḵōaḥ|hôšaʿtā|zərôaʿ|lōʾ|ʿōz"
+    },
+    "lxx": {
+      "literal": "to whom|you stand close|or|whom|you are about|to help|whether|not|to whom|great|strength|and|to whom|arm|mighty|is",
+      "direct": "“|1:To whom|2:do you stand close|,|3:or|4:whom|5:are you about|6:to help|?|7,8:Is it not|9:one who has|10:great|11:strength|,|12:and|13:whose|14:arm|16:is|15:mighty|?",
+      "omit": {},
+      "transliteration": "Tini|proskeisai|ē|tini|melleis|boēthein|poteron|ouch|ōi|pollē|ischys|kai|ōi|brachiōn|krataios|estin",
+      "morphology": [
+        [
+          "τις",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "πρόσκειμαι",
+          "V.PRES.MID.IND.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "τις",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "μέλλω",
+          "V.PRES.ACT.IND.2SG"
+        ],
+        [
+          "βοηθέω",
+          "V.PRES.ACT.INF"
+        ],
+        [
+          "πότερος",
+          "ADV"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ὅς",
+          "REL.DAT.SG.M"
+        ],
+        [
+          "πολύς",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "ἰσχύς",
+          "N.NOM.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὅς",
+          "REL.DAT.SG.M"
+        ],
+        [
+          "βραχίων",
+          "N.NOM.SG.M"
+        ],
+        [
+          "κραταιός",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ]
+      ],
+      "notes": [
+        "Greek suggests helping someone with great strength; Hebrew addresses help to one without strength."
+      ],
+      "source_ref": [
+        26,
+        2,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "how|you have counseled|to|without|wisdom|and|sound wisdom|for|abundance|you have made known",
+      "direct": "1:How|2:you have counseled|3:the one|4:without|5:wisdom|,|6:and|10:you have made known|7:sound wisdom|8,9:in abundance|!",
+      "omit": {},
+      "transliteration": "mah|yāʿaṣtā|lə|lōʾ|ḥoḵmāh|wə|ṯûšiyyā|lā|rōḇ|hôḏāʿtā"
+    },
+    "lxx": {
+      "literal": "whom|you have counseled|not|to whom|all|wisdom|whom|you will follow|not|to whom|greatest|power",
+      "direct": "1:Whom|2:have you counseled|?|3:Is it not|4:one who has|5:all|6:wisdom|?|7:Whom|8:will you follow|?|9:Is it not|10:one who has|+:the~Supplied for English syntax|11:greatest|12:power|?",
+      "omit": {},
+      "transliteration": "tini|symbeboulensai|ouch|ōi|pasa|sophia|tini|epakolouthēseis|ouch|ōi|meuistiē|dynamis",
+      "morphology": [
+        [
+          "τις",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "συμβουλεύω",
+          "V.PERF.MID.IND.2SG"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ὅς",
+          "REL.DAT.SG.M"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "σοφία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "τις",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "ἐπακολουθέω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ὅς",
+          "REL.DAT.SG.M"
+        ],
+        [
+          "μέγιστος",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "δύναμις",
+          "N.NOM.SG.F"
+        ]
+      ],
+      "notes": [
+        "The pinned adjective for greatest is irregular. The Greek speaks of all wisdom and the greatest power, whereas Hebrew speaks of the one without wisdom."
+      ],
+      "source_ref": [
+        26,
+        3,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "with|whom|you told|words|and|breath of|whom|came out|from|you",
+      "direct": "1,2:To whom|3:did you tell|4:words|,|5:and|7:whose|6:breath|8:came out|9:from|10:you|?",
+      "omit": {},
+      "transliteration": "ʾeṯ|mî|higgaḏtā|millîn|wə|nišmaṯ|mî|yāṣʾāh|mimme|kkā"
+    },
+    "lxx": {
+      "literal": "to whom|you announced|words|breath|and|whose|is|the one|that came out|from|you",
+      "direct": "1:To whom|2:did you announce|3:words|,|5:and|6:whose|4:breath|7:is|8,9:it that came out|10:from|11:you|?",
+      "omit": {},
+      "transliteration": "tini|anēngeilas|rhēmata|pnoē|de|tinos|estin|hē|exelthousa|ek|sou",
+      "morphology": [
+        [
+          "τις",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "ἀναγγέλλω",
+          "V.AOR.ACT.IND.2SG"
+        ],
+        [
+          "ῥῆμα",
+          "N.NOM.PL.N"
+        ],
+        [
+          "πνοή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "τίς",
+          "REL.GEN.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ἐξέρχομαι",
+          "V.AOR.ACT.PTCP.NOM.SG.F"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "source_ref": [
+        26,
+        4,
+        null
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "the|shades|tremble|from|beneath|waters|and|dwellers of|their",
+      "direct": "1:The|2:shades|3:tremble|4,5:from beneath|+:the~Supplied for English syntax|6:waters|7:and|9:their|8:dwellers|.",
+      "omit": {},
+      "transliteration": "hā|rəp̄āʾîm|yəḥôlālû|mi|taḥaṯ|mayim|wə|šōḵənê|hem",
+      "notes": [
+        "The Hebrew Rephaim are understood here as the shades of the dead."
+      ]
+    },
+    "lxx": {
+      "literal": "whether|giants|will be brought to birth|from underneath|water|and|the|neighbors|its",
+      "direct": "1:Will|2:giants|3:be brought to birth|4:from underneath|+:the~Supplied for English syntax|5:water|6:and|7:the|8:neighbors|9:of it|?",
+      "omit": {},
+      "transliteration": "mē|gigantes|maiōthēsontai|hypokatōthen|hydatos|kai|tōn|geitonōn|autou",
+      "morphology": [
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "γίγας",
+          "N.NOM.PL.M"
+        ],
+        [
+          "μαιόω",
+          "V.FUT.PASS.IND.3PL"
+        ],
+        [
+          "ὑποκάτωθεν",
+          "PREP"
+        ],
+        [
+          "ὕδωρ",
+          "N.GEN.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "γείτων",
+          "N.GEN.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "Swete has giants being brought to birth, rather than shades trembling."
+      ],
+      "source_ref": [
+        26,
+        5,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "naked|Sheol|before|him|and|there is no|covering|for|Abaddon",
+      "direct": "2:Sheol|+:is~Supplied for English syntax|1:naked|3:before|4:him|,|5:and|6:there is no|7:covering|8:for|9:Abaddon|.",
+      "omit": {},
+      "transliteration": "ʿārôm|šəʾôl|neḡd|ô|wə|ʾên|kəsûṯ|lā|ʾăḇaddôn"
+    },
+    "lxx": {
+      "literal": "naked|the|Hades|before|him|and|not|there is|a covering|for the|destruction",
+      "direct": "2,3:Hades|+:is~Supplied for English syntax|1:naked|4:before|5:him|,|6:and|8:there is|7:no|9:covering|10:for the|11:destruction|.",
+      "omit": {},
+      "transliteration": "gymnos|ho|haidēs|enōpion|autou|kai|ouk|estin|peribolaion|tēi|apōleiai",
+      "morphology": [
+        [
+          "γυμνός",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ᾅδης",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐνώπιον",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "περιβόλαιον",
+          "N.NOM.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ἀπώλεια",
+          "N.DAT.SG.F"
+        ]
+      ],
+      "source_ref": [
+        26,
+        6,
+        null
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "stretching|the north|over|emptiness|hanging|earth|over|without|anything",
+      "direct": "+:He~Supplied for English syntax|1:stretches|2:the north|3:over|4:emptiness|,|+:and~Supplied for English syntax|5:hangs|+:the~Supplied for English syntax|6:earth|7:over|8,9:nothing|.",
+      "omit": {},
+      "transliteration": "nōṭe|ṣāp̄ôn|ʿal|tōhû|tōle|ʾereṣ|ʿal|bəlî|māh"
+    },
+    "lxx": {
+      "literal": "stretching out|the north|over|nothing|hanging|earth|upon|nothing",
+      "direct": "+:He~Supplied for English syntax|1:stretches out|2:the north|3:over|4:nothing|,|+:and~Supplied for English syntax|5:hangs|+:the~Supplied for English syntax|6:earth|7:upon|8:nothing|.",
+      "omit": {},
+      "transliteration": "ekteinōn|borean|epʼ|ouden|kremazōn|gēn|epi|oudenos",
+      "morphology": [
+        [
+          "ἐκτείνω",
+          "V.PRES.ACT.PTCP.NSM"
+        ],
+        [
+          "βορέας",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "οὐδείς",
+          "DEM.ACC.SG.N"
+        ],
+        [
+          "κρεμάζω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "γῆ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "οὐδείς",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        26,
+        7,
+        null
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "binding up|waters|in|clouds of|his|and|not|is torn|a cloud|under|them",
+      "direct": "+:He~Supplied for English syntax|1:binds up|+:the~Supplied for English syntax|2:waters|3:in|5:his|4:clouds|,|6:and|9:the cloud|8:does|7:not|8:tear|10:under|11:them|.",
+      "omit": {},
+      "transliteration": "ṣōrēr|mayim|bə|ʿāḇāy|w|wə|lōʾ|niḇqaʿ|ʿānān|taḥtā|m"
+    },
+    "lxx": {
+      "literal": "binding|water|in|clouds|his|and|not|burst|a cloud|underneath|it",
+      "direct": "+:He~Supplied for English syntax|1:binds|2:water|3:in|5:his|4:clouds|,|6:and|9:a cloud|8:did|7:not|8:burst|10:underneath|11:it|.",
+      "omit": {},
+      "transliteration": "desmeuōn|hydōr|en|nephelais|autou|kai|ouk|erragē|nephos|hypokatō|autou",
+      "morphology": [
+        [
+          "δεσμεύω",
+          "V.PRES.ACT.PTCP.NSM"
+        ],
+        [
+          "ὕδωρ",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "νεφέλη",
+          "N.DAT.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ῥήγνυμι",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "νέφος",
+          "N.NOM.SG.N"
+        ],
+        [
+          "ὑποκάτω",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        26,
+        8,
+        null
+      ]
+    }
+  },
+  "9": {
+    "mt": {
+      "literal": "holding fast|face of|a throne|he spreads|over|it|cloud of|his",
+      "direct": "+:He~Supplied for English syntax|1:holds fast|+:the~Supplied for English syntax|2:face of|3:a throne|,|4:spreading|8:his|7:cloud|5:over|6:it|.",
+      "omit": {},
+      "transliteration": "məʾaḥēz|pənê|ḵissē|paršēz|ʿālāy|w|ʿănān|ô",
+      "notes": [
+        "The terse Hebrew may mean that he conceals the face of the throne. Greek uses holding or grasping."
+      ]
+    },
+    "lxx": {
+      "literal": "the one|holding|face|of a throne|spreading out|over|it|cloud|his",
+      "direct": "1:He is the one|2:holding|+:the~Supplied for English syntax|3:face|4:of a throne|,|5:spreading out|9:his|8:cloud|6:over|7:it|.",
+      "omit": {},
+      "transliteration": "ho|kratōn|prosōpon|thronou|ekpetazōn|epʼ|auton|nephos|autou",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "κρατέω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "θρόνος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἐκπετάζω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "νέφος",
+          "N.NOM.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        26,
+        9,
+        null
+      ]
+    }
+  },
+  "10": {
+    "mt": {
+      "literal": "a boundary|he inscribed as a circle|on|face of|waters|to|limit of|light|with|darkness",
+      "direct": "2:He circled|1:a boundary|3:on|+:the~Supplied for English syntax|4:face of|5:waters|,|6:to|+:the~Supplied for English syntax|7:limit of|8:light|9:with|10:darkness|.",
+      "omit": {},
+      "transliteration": "ḥōq|ḥāg|ʿal|pənê|māyim|ʿaḏ|taḵlîṯ|ʾôr|ʿim|ḥōšeḵ"
+    },
+    "lxx": {
+      "literal": "a command|he encircled|upon|surface|of water|until|end|of light|with|darkness",
+      "direct": "2:He marked out|1:a command|3:upon|+:the~Supplied for English syntax|4:surface|5:of water|,|6:until|+:the~Supplied for English syntax|7:end|8:of light|9:with|10:darkness|.",
+      "omit": {},
+      "transliteration": "prostagma|egyrōsen|epi|prosōpon|hydatos|mechri|synteleias|phōtos|meta|skotous",
+      "morphology": [
+        [
+          "πρόσταγμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "γυρόω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὕδωρ",
+          "N.GEN.SG.N"
+        ],
+        [
+          "μέχρι",
+          "CONJ"
+        ],
+        [
+          "συντέλεια",
+          "N.GEN.SG.F"
+        ],
+        [
+          "φῶς",
+          "N.GEN.SG.N"
+        ],
+        [
+          "μετά",
+          "PREP"
+        ],
+        [
+          "σκότος",
+          "N.GEN.SG.N"
+        ]
+      ],
+      "notes": [
+        "Swete uses a command or decree; Hebrew uses a boundary."
+      ],
+      "source_ref": [
+        26,
+        10,
+        null
+      ]
+    }
+  },
+  "11": {
+    "mt": {
+      "literal": "pillars of|heavens|shake|and|are astonished|from|rebuke of|his",
+      "direct": "+:The~Supplied for English syntax|1:pillars of|2:heavens|3:shake|4:and|5:are astonished|6:at|8:his|7:rebuke|.",
+      "omit": {},
+      "transliteration": "ʿammûḏê|šāmayim|yərôp̄āp̄û|wə|yiṯməhû|mi|gaʿărāṯ|ô"
+    },
+    "lxx": {
+      "literal": "pillars|of heaven|were spread out|and|were astonished|from|the|rebuke|his",
+      "direct": "+:The~Supplied for English syntax|1:pillars|2:of heaven|3:were spread out|4:and|5:were astonished|6:at|7,9:his|8:rebuke|.",
+      "omit": {},
+      "transliteration": "styloi|ouranou|epetasthēsan|kai|exestēsan|apo|tēs|epitimēseōs|autou",
+      "morphology": [
+        [
+          "στῦλος",
+          "N.NOM.PL.M"
+        ],
+        [
+          "οὐρανός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "πετάννυμι",
+          "V.AOR.PASS.IND.3PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐξίστημι",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ἐπιτίμησις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "Greek has the pillars spreading out, rather than trembling."
+      ],
+      "source_ref": [
+        26,
+        11,
+        null
+      ]
+    }
+  },
+  "12": {
+    "mt": {
+      "literal": "by|power of|his|he stilled|the|sea|and|by|understanding of|his|he crushed|Rahab",
+      "direct": "1:By|3:his|2:power|4:he stilled|5:the|6:sea|,|7:and|8:by|10:his|9:understanding|11:he crushed|12:Rahab|.",
+      "omit": {},
+      "transliteration": "bə|ḵōaḥ|ô|rāgaʿ|ha|yyām|w|ḇ|ṯwḇnṯ|w|māḥaṣ|rāhaḇ",
+      "notes": [
+        "The Hebrew verb can be read as stilling or stirring the sea. Rahab is retained as the name rather than replaced by the Greek sea creature."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "by strength|he stilled|the|sea|by knowledge|and|has been laid low|the|sea creature",
+      "direct": "1:By strength|2:he stilled|3:the|4:sea|;|6:and|5:by knowledge|8:the|9:sea creature|7:has been laid low|.",
+      "omit": {},
+      "transliteration": "ischyi|katepausen|tēn|thalassan|epistēmēi|de|estrōtai|to|kētos",
+      "morphology": [
+        [
+          "ἰσχύς",
+          "N.DAT.SG.F"
+        ],
+        [
+          "καταπαύω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "θάλασσα",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐπιστήμη",
+          "N.DAT.SG.F"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "στρώννυμι",
+          "V.PERF.PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "κῆτος",
+          "N.ACC.SG.N"
+        ]
+      ],
+      "notes": [
+        "Swete uses a sea creature rather than the name Rahab, and has it laid low."
+      ],
+      "source_ref": [
+        26,
+        12,
+        null
+      ]
+    }
+  },
+  "13": {
+    "mt": {
+      "literal": "by|breath of|his|heavens|were made fair|pierced|hand of|his|a serpent|fleeing",
+      "direct": "1:By|3:his|2:breath|+:the~Supplied for English syntax|4:heavens|5:were made fair|;|8:his|7:hand|6:pierced|+:the~Supplied for English syntax|10:fleeing|9:serpent|.",
+      "omit": {},
+      "transliteration": "bə|rûaḥ|ô|šāmayim|šip̄râ|ḥōlălā|yāḏ|ô|nāḥāš|bārîaḥ",
+      "notes": [
+        "The word for breath can also mean wind or spirit. A different analysis of the verb rendered pierced would give brought forth."
+      ]
+    },
+    "lxx": {
+      "literal": "bars|and|of heaven|are afraid|of him|by a command|and|he killed|a dragon|rebellious",
+      "direct": "2:And|+:the~Supplied for English syntax|1:bars|3:of heaven|4:are afraid|5:of him|;|7:and|6:by a command|8:he killed|10:a rebellious|9:dragon|.",
+      "omit": {},
+      "transliteration": "kleithra|de|ouranou|dedoikasin|auton|prostagmati|de|ethanatōsen|drakonta|apostatēn",
+      "morphology": [
+        [
+          "κλεῖθρον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "οὐρανός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "δείδω",
+          "V.PERF.ACT.IND.3PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "πρόσταγμα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "θανατόω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "δράκων",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἀποστάτης",
+          "N.ACC.SG.M"
+        ]
+      ],
+      "notes": [
+        "Greek has the bars of heaven fearing him and his command killing a rebellious dragon, rather than the heavens made fair and the pierced fleeing serpent."
+      ],
+      "source_ref": [
+        26,
+        13,
+        null
+      ]
+    }
+  },
+  "14": {
+    "mt": {
+      "literal": "look|these|edges of|ways of|his|and|how|a whisper of|a word|is heard|of|him|and|thunder of|might of|his|who|understands",
+      "direct": "1:Look|,|2:these|+:are~Supplied for English syntax|+:the~Supplied for English syntax|3:edges of|5:his|4:ways|;|6:and|7:what|8:a whisper of|9:a word|10:is heard|11:about|12:him|!|13:But|17:who|18:understands|+:the~Supplied for English syntax|14:thunder of|16:his|15:might|?|”",
+      "omit": {},
+      "transliteration": "hen|ʾēlle|qəṣôṯ|drḵ|w|û|mah|šēmeṣ|ddāḇār|nišmaʿ|b|ô|wə|raʿam|gḇwrṯ|w|mî|yiṯbônān",
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "look|these|parts|of a way|his|and|upon|a drop|of a word|we will hear|in|him|strength|and|of thunder|his|who|knows|when|he will make",
+      "direct": "1:Look|,|2:these|+:are~Supplied for English syntax|3:parts|4,5:of his way|;|6:and|10:we will hear|7,8:just a drop|9:of a word|11:about|12:him|.|14:But|17:who|18:knows|19:when|20:he will unleash|+:the~Supplied for English syntax|13:strength|16:of his|15:thunder|?|”",
+      "omit": {},
+      "transliteration": "idou|tauta|merē|hodou|autou|kai|epi|ikmada|logou|akousometha|en|autōi|sthenos|de|brontēs|autou|tis|oiden|hopote|poiēsei",
+      "morphology": [
+        [
+          "ἰδού",
+          "FRAGMENT"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.PL.N"
+        ],
+        [
+          "μέρος",
+          "N.NOM.PL.N"
+        ],
+        [
+          "ὁδός",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ἰκμάς",
+          "N.ACC.SG.F"
+        ],
+        [
+          "λόγος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἀκούω",
+          "V.FUT.MID.IND.1PL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "σθένος",
+          "N.NOM.SG.N"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "βροντή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "τις",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "οἶδα",
+          "V.PERF.ACT.IND.3SG"
+        ],
+        [
+          "ὁπότε",
+          "ADV"
+        ],
+        [
+          "ποιέω",
+          "V.FUT.ACT.IND.3SG"
+        ]
+      ],
+      "notes": [
+        "Greek compares what is heard to a drop and has a question about when he will make thunder. Hebrew has a whisper and asks who understands the thunder of his might."
+      ],
+      "source_ref": [
+        26,
+        14,
+        null
+      ]
+    }
+  }
+}

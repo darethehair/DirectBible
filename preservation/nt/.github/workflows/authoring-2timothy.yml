@@ -1,0 +1,60 @@
+name: Build pinned 2 Timothy DGT batch
+on:
+  push:
+    paths:
+      - 'scripts/extract-stepbible-2timothy.mjs'
+      - 'scripts/build-2timothy.py'
+      - 'scripts/audit-2timothy.py'
+      - 'scripts/epistle_common.py'
+      - 'scripts/alignment_repair.py'
+      - 'data/authoring/2timothy-*-dgt.tsv'
+  workflow_dispatch:
+    inputs:
+      start_chapter:
+        required: true
+        default: '1'
+      end_chapter:
+        required: true
+        default: '4'
+permissions:
+  contents: write
+  actions: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      START_CHAPTER: ${{ github.event.inputs.start_chapter || '1' }}
+      END_CHAPTER: ${{ github.event.inputs.end_chapter || '4' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract pinned SBLGNT and TAGNT
+        run: node scripts/extract-stepbible-2timothy.mjs
+      - name: Build 2 Timothy range
+        run: python scripts/preserve-certification.py python scripts/build-2timothy.py
+      - name: Apply reviewed alignment quality overrides
+        run: python scripts/preserve-certification.py python scripts/apply-quality-overrides.py
+      - name: Audit 2 Timothy range
+        run: python scripts/audit-2timothy.py
+      - name: Commit clean generated 2 Timothy range
+        id: publish-authoring
+        run: |
+          git config user.name "DGTBible authoring bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/2timothy/*.json data/sources/step-2timothy-*.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate QA-clean 2 Timothy $START_CHAPTER-$END_CHAPTER batch"
+            for attempt in 1 2 3; do
+              if git pull --rebase origin main && python scripts/preserve-certification.py --check && git push; then
+                echo "pushed=true" >> "$GITHUB_OUTPUT"
+                break
+              fi
+              if [ "$attempt" = 3 ]; then exit 1; fi
+              sleep 2
+            done
+          fi
+
+      - name: Dispatch Pages deployment
+        if: steps.publish-authoring.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

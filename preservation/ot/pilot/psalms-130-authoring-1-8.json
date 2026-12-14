@@ -1,0 +1,533 @@
+{
+  "1": {
+    "mt": {
+      "literal": "a song|the|ascents|from|the depths|I called to|you|Yahweh",
+      "direct": "1:A song|+:of~Supplied for English syntax|2,3:ascents|.|4:Out of|5:the depths|6:I called to|7:you|,|8:Yahweh|.",
+      "omit": {},
+      "transliteration": "šîr|ha|mmaʿălôṯ|mi|mmaʿămaqqîm|qərāʾtî|ḵā|YHWH",
+      "notes": [
+        "Swete’s title is unnumbered before Greek Psalm 129:1, where Hebrew includes the title within verse 1."
+      ]
+    },
+    "lxx": {
+      "literal": "out of|depths|I cried to|you|Lord",
+      "direct": "1:Out of|+:the~Supplied for English syntax|2:depths|3:I cried to|4:you|,|5:Lord|.",
+      "omit": {},
+      "transliteration": "Ek|batheōn|ekekraxa|se|Kyrie",
+      "morphology": [
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "βαθύς",
+          "A-GPN"
+        ],
+        [
+          "κράζω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "κύριος",
+          "N.VOC.SG.M"
+        ]
+      ],
+      "notes": [
+        "Swete’s title is unnumbered before Greek Psalm 129:1, where Hebrew includes the title within verse 1."
+      ],
+      "source_ref": [
+        129,
+        1,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "Lord of|my|listen|∅|to|voice of|my|let be|ears of|your|attentive|to|sound of|pleas of|my",
+      "direct": "1,2:Lord|,|3:listen|5:to|7:my|6:voice|.|8:Let|10:your|9:ears|8:be|11:attentive|12:to|+:the~Supplied for English syntax|13:sound of|15:my|14:pleas|.",
+      "omit": {
+        "4": "Extended imperative ending has no independent English word."
+      },
+      "transliteration": "ʾăḏōnā|y|šimʿā|h|ḇə|qôlî|y|tihyênāh|ʾoznê|ḵā|qaššuḇôṯ|lə|qōl|taḥănûnā|y"
+    },
+    "lxx": {
+      "literal": "Lord|listen to|the|voice|my|let be|the|ears|your|attentive|to|the|voice|of the|petition|my",
+      "direct": "1:Lord|,|2:listen to|3,5:my|4:voice|.|6:Let|7,9:your|8:ears|6:be|10:attentive|11:to|12:the|13:voice|14:of|16:my|15:petition|.",
+      "omit": {},
+      "transliteration": "Kyrie|eisakouson|tēs|phōnēs|mou|genēthētō|ta|ōta|sou|prosechonta|eis|tēn|phōnēn|tēs|deēseōs|mou",
+      "morphology": [
+        [
+          "κύριος",
+          "N.VOC.SG.M"
+        ],
+        [
+          "εἰσακούω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "φωνή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.PASS.IMP.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "οὖς",
+          "N.ACC.PL.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "προσέχω",
+          "V.PRES.ACT.PTCP.NOM.PL.N"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "φωνή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "δέησις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ]
+      ],
+      "source_ref": [
+        129,
+        2,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "if|iniquities|you keep|Yah|Lord of|my|who|could stand",
+      "direct": "1:If|3:you kept account of|2:iniquities|,|4:Yah|,|5,6:Lord|,|7:who|8:could stand|?",
+      "omit": {},
+      "transliteration": "ʾim|ʿăwōnôṯ|tišmār|yāh|ʾăḏōnā|y|mî|yaʿămōḏ"
+    },
+    "lxx": {
+      "literal": "if|lawless acts|you might closely watch|Lord|Lord|who|could stand",
+      "direct": "1:If|3:you kept account of|2:lawless acts|,|4:Lord|,|5:Lord|,|6:who|7:could stand|?",
+      "omit": {},
+      "transliteration": "ean|anomiass|paratērēsēi|Kyrie|Kyrie|tis|hypostēsētai",
+      "morphology": [
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "ἀνομία",
+          "N-APF"
+        ],
+        [
+          "παρατηρέω",
+          "V-AAS-2S"
+        ],
+        [
+          "κύριος",
+          "N.VOC.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.VOC.SG.M"
+        ],
+        [
+          "τις",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "ὑφίστημι",
+          "V-2AMS-3S"
+        ]
+      ],
+      "notes": [
+        "The pinned ἀνομίαςς keeps its extra sigma; it is understood as the plural of “lawless act.” Both Greek vocatives are “Lord,” whereas Hebrew uses Yah and then the title Lord."
+      ],
+      "source_ref": [
+        129,
+        3,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "for|with|you|the|forgiveness|so that|you may be feared",
+      "direct": "1:For|4,5:forgiveness|+:is~Supplied for English syntax|2:with|3:you|,|6:so that|7:you may be feared|.",
+      "omit": {},
+      "transliteration": "kî|ʿimmə|ḵā|ha|ssəlîḥāh|ləmaʿan|tiwwārēʾ",
+      "notes": [
+        "The Hebrew connects forgiveness with reverence. Greek has atonement and ends this native verse with “for the sake of your name.”"
+      ]
+    },
+    "lxx": {
+      "literal": "for|with|you|the|atonement|is|for the sake of|the|name|your",
+      "direct": "1:For|4,5:atonement|6:is|2:with|3:you|;|7:for the sake of|8,10:your|9:name|,",
+      "omit": {},
+      "transliteration": "hoti|para|soi|ho|hilasmos|estin|heneken|tou|onomatos|sou",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "παρά",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἱλασμός",
+          "N-NSM"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "ἕνεκα",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ὄνομα",
+          "N.GEN.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "notes": [
+        "Swete places “for the sake of your name” at the end of verse 4; the forward connection to waiting is natural, without relocating the words to verse 5."
+      ],
+      "source_ref": [
+        129,
+        4,
+        null
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "I wait for|Yahweh|waits|soul of|my|and|for|word of|his|I hope",
+      "direct": "1:I wait for|2:Yahweh|;|5:my|4:soul|3:waits|,|6:and|10:I hope|7:for|9:his|8:word|.",
+      "omit": {},
+      "transliteration": "qiwwîṯî|YHWH|qiwwəṯāh|nap̄šî|y|wə|li|ḏəḇār|ô|hôḥālətî",
+      "notes": [
+        "The Hebrew waits for Yahweh and hopes for his word. Greek addresses “Lord” and says the soul waited for his law."
+      ]
+    },
+    "lxx": {
+      "literal": "I waited|Lord|waited|the|soul|my|for|the|law|his",
+      "direct": "1:I waited|,|2:Lord|;|4,6:my|5:soul|3:waited|7:for|8,10:his|9:law|.",
+      "omit": {},
+      "transliteration": "hypemeina|Kyrie|hypemeinen|hē|psychē|mou|eis|ton|nomon|autou",
+      "morphology": [
+        [
+          "ὑπομένω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "κύριος",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ὑπομένω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ψυχή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "νόμος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        129,
+        5,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "soul of|my|for the|Lord of|my|more than|watchmen|for the|morning|watchmen|for the|morning",
+      "direct": "2:My|1:soul|+:waits~Supplied for English syntax|3:for|4,5:the Lord|6:more than|7:watchmen|8:for the|9:morning|,|10:watchmen|11:for the|12:morning|.",
+      "omit": {},
+      "transliteration": "nap̄šî|y|la|ʾăḏōnā|y|mi|ššōmərîm|la|bōqer|šōmərîm|la|bōqer",
+      "notes": [
+        "Hebrew repeats “watchmen for the morning.” In Swete the watch phrase is “from the morning watch until night,” at the end of Greek 129:7, not in 129:6. The call for Israel to hope in Hebrew 130:7 is not explicit there in Greek."
+      ]
+    },
+    "lxx": {
+      "literal": "hoped|the|soul|my|in|the|Lord",
+      "direct": "2,4:My|3:soul|1:hoped|5:in|6:the|7:Lord|.",
+      "omit": {},
+      "transliteration": "ēlpisen|hē|psychē|mou|epi|ton|kyrion",
+      "morphology": [
+        [
+          "ἐλπίζω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ψυχή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.ACC.SG.M"
+        ]
+      ],
+      "notes": [
+        "Hebrew repeats “watchmen for the morning.” In Swete the watch phrase is “from the morning watch until night,” at the end of Greek 129:7, not in 129:6. The call for Israel to hope in Hebrew 130:7 is not explicit there in Greek."
+      ],
+      "source_ref": [
+        129,
+        6,
+        null
+      ]
+    },
+    "lxx_continuations": [
+      {
+        "literal": "for|with|the|Lord|the|mercy|and|abundant|with|him|redemption|from|watch|of morning|until|night",
+        "direct": "1:For|5,6:mercy|+:is~Supplied for English syntax|2:with|3:the|4:Lord|7:and|8:abundant|11:redemption|+:is~Supplied for English syntax|9:with|10:him|;|12:from|+:the~Supplied for English syntax|13:watch|14:of morning|15:until|16:night|.",
+        "omit": {},
+        "transliteration": "hoti|para|tōi|kyriōi|to|eleos|kai|pollē|par᾿|autōi|lytrōsis|apo|phylakēs|prōias|mechri|nyktos",
+        "morphology": [
+          [
+            "ὅτι",
+            "CONJ"
+          ],
+          [
+            "παρά",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.DAT.SG.N"
+          ],
+          [
+            "κύριος",
+            "N.DAT.SG.M"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.SG.N"
+          ],
+          [
+            "ἔλεος",
+            "N.ACC.SG.N"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "πολύς",
+            "ADJ.NOM.SG.F"
+          ],
+          [
+            "παρά",
+            "PREP"
+          ],
+          [
+            "αὐτός",
+            "PRON.DAT.SG.M"
+          ],
+          [
+            "λύτρωσις",
+            "N.NOM.SG.F"
+          ],
+          [
+            "ἀπό",
+            "PREP"
+          ],
+          [
+            "φυλακή",
+            "N.GEN.SG.F"
+          ],
+          [
+            "πρωία",
+            "N.GEN.SG.F"
+          ],
+          [
+            "μέχρι",
+            "CONJ"
+          ],
+          [
+            "νύξ",
+            "N.GEN.SG.F"
+          ]
+        ],
+        "notes": [
+          "Hebrew repeats “watchmen for the morning.” In Swete the watch phrase is “from the morning watch until night,” at the end of Greek 129:7, not in 129:6. The call for Israel to hope in Hebrew 130:7 is not explicit there in Greek. The final time expression is kept in its pinned position."
+        ],
+        "source_ref": [
+          129,
+          7,
+          null
+        ]
+      }
+    ],
+    "mt_through": 7,
+    "mapping_relation": "span",
+    "mapping_provenance": "Greek places the morning-watch expression at the end of 129:7, while the Hebrew watchmen image belongs to 130:6 before the call for Israel to hope in 130:7. A shared 6–7 span preserves both native verse boundaries and records the shifted imagery."
+  },
+  "7": {
+    "mt": {
+      "literal": "let hope|Israel|in|Yahweh|for|with|Yahweh|the|steadfast love|and|abundant|with|him|redemption",
+      "direct": "1:Let|2:Israel|1:hope|3:in|4:Yahweh|,|5:for|8,9:steadfast love|+:is~Supplied for English syntax|6:with|7:Yahweh|10:and|11:abundant|14:redemption|+:is~Supplied for English syntax|12:with|13:him|.",
+      "omit": {},
+      "transliteration": "yaḥēl|yiśrāʾēl|ʾel|YHWH|kî|ʿim|YHWH|ha|ḥeseḏ|wə|harbē|ʿimm|ô|p̄əḏûṯ",
+      "notes": [
+        "Hebrew repeats “watchmen for the morning.” In Swete the watch phrase is “from the morning watch until night,” at the end of Greek 129:7, not in 129:6. The call for Israel to hope in Hebrew 130:7 is not explicit there in Greek."
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "and|he himself|will redeem|∅|Israel|from|all|iniquities of|his",
+      "direct": "1:And|2:he himself|3:will redeem|5:Israel|6:from|7:all|9:its|8:iniquities|.",
+      "omit": {
+        "4": "Direct object marker has no independent English word."
+      },
+      "transliteration": "wə|hûʾ|yip̄deh|ʾeṯ|yiśrāʾēl|mi|kol|ʿăwōnōṯāy|w"
+    },
+    "lxx": {
+      "literal": "and|he himself|will redeem|the|Israel|from|all|the|lawless acts|his",
+      "direct": "1:And|2:he himself|3:will redeem|4,5:Israel|6:from|7:all|8,10:its|9:lawless acts|.",
+      "omit": {},
+      "transliteration": "kai|autos|lytrōsetai|ton|Israēl|ek|pasōn|tōn|anomiōn|autou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "αὐτός",
+          "PRON.NOM.SG.M"
+        ],
+        [
+          "λυτρόω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἀνομία",
+          "N-GPF"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        129,
+        8,
+        null
+      ]
+    }
+  }
+}

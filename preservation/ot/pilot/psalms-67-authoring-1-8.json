@@ -1,0 +1,555 @@
+{
+  "1": {
+    "mt": {
+      "literal": "for the|director|with|stringed instruments|a psalm|a song",
+      "direct": "1:For the|2:director|.|3:With|4:stringed instruments|.|5:A psalm|.|6:A song|.",
+      "omit": {},
+      "transliteration": "la|mənaṣṣēaḥ|bi|nəḡînōṯ|mizmôr|šîr"
+    },
+    "lxx": {
+      "literal": "for|the|end|with|hymns|a psalm|for|David",
+      "direct": "1:For|2:the|3:end|.|4:With|5:hymns|.|6:A psalm|7:for|8:David|.",
+      "omit": {},
+      "transliteration": "Eis|to|telos|en|dmnois|psalmos|tōi|Daueid",
+      "morphology": [
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "τέλος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὕμνος",
+          "N-DPM"
+        ],
+        [
+          "ψαλμός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "notes": [
+        "The pinned Greek reads δμνοις, retained in the original and understood as ὕμνοις, “hymns.” The Hebrew instead names stringed instruments."
+      ],
+      "source_ref": [
+        66,
+        1,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "God|may he be gracious to|us|and|may he bless|us|may he make shine|face of|his|with|us|Selah",
+      "direct": "2:May|1:God|2:be gracious to|3:us|4:and|5:bless|6:us|.|7:May he make|9:his|8:face|7:shine|10:with|11:us|.|12:Selah|.",
+      "omit": {},
+      "transliteration": "ʾĕlōhîm|yəḥonnē|nū|wi|yəḇārəḵē|nū|yāʾēr|pānāy|w|ʾittā|nū|selā"
+    },
+    "lxx": {
+      "literal": "the|God|may he pity|us|and|may he bless|us|may he make shine|the|face|his|upon|us|interlude",
+      "direct": "3:May|1,2:God|3:have pity on|4:us|5:and|6:bless|7:us|.|8:May he make|9,11:his|10:face|8:shine|12:upon|13:us|.|14:Interlude|.",
+      "omit": {},
+      "transliteration": "Ho|theos|oikteirēsai|hēmas|kai|eulogēsai|hēmas|epiphanai|to|prosōpon|autou|ephʼ|hēmas|diapsalma",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "οἰκτείρω",
+          "V-AAO-3S"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.ACC.PL.1"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εὐλογέω",
+          "V.AOR.ACT.OPT.3SG"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.ACC.PL.1"
+        ],
+        [
+          "ἐπιφαίνω",
+          "V.AOR.ACT.OPT.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.ACC.PL.1"
+        ],
+        [
+          "διάψαλμα",
+          "N.NOM.SG.N"
+        ]
+      ],
+      "source_ref": [
+        66,
+        2,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "to|know|in the|earth|way of|your|among|all|nations|salvation of|your",
+      "direct": "1,2:So that|+:people may~Supplied for English syntax|2:know|6:your|5:way|3:on the|4:earth|,|11:your|10:salvation|7:among|8:all|+:the~Supplied for English syntax|9:nations|.",
+      "omit": {},
+      "transliteration": "lā|ḏaʿaṯ|bā|ʾāreṣ|darke|ḵā|bə|ḵol|gôyim|yəšûʿāṯe|ḵā"
+    },
+    "lxx": {
+      "literal": "of the|to know|in|the|earth|the|way|your|and|among|all|nations|the|salvation|your",
+      "direct": "1,2:So that|+:people may~Supplied for English syntax|2:know|6,8:your|7:way|3:on|4:the|5:earth|9:and|13,15:your|14:salvation|10:among|11:all|+:the~Supplied for English syntax|12:nations|.",
+      "omit": {},
+      "transliteration": "tou|gnōnai|en|tēi|gēi|tēn|hodon|sou|kai|en|pasin|ethnesin|to|sōtērion|sou",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "γινώσκω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ὁδός",
+          "N.ACC.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.DAT.PL.M"
+        ],
+        [
+          "ἔθνος",
+          "N.DAT.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "σωτήριος",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "source_ref": [
+        66,
+        3,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "may they give thanks to|you|peoples|God|may they give thanks to|you|peoples|all of|them",
+      "direct": "1:May|+:the~Supplied for English syntax|3:peoples|1:give thanks to|2:you|,|4:God|;|5:may|8,9:all|+:the~Supplied for English syntax|7:peoples|5:give thanks to|6:you|.",
+      "omit": {},
+      "transliteration": "yôḏû|ḵā|ʿammîm|ʾĕlōhîm|yôḏû|ḵā|ʿammîm|kullā|m",
+      "notes": [
+        "Swete’s first refrain lacks the explicit “you” found twice in the Hebrew. The Greek second refrain (66:6) does use “to you” twice. The prayers keep their native wording."
+      ]
+    },
+    "lxx": {
+      "literal": "let them give thanks|peoples|the|God|let them give thanks|peoples|all",
+      "direct": "1:Let|+:the~Supplied for English syntax|2:peoples|1:give thanks|,|3,4:God|;|5:let|7:all|+:the~Supplied for English syntax|6:peoples|5:give thanks|.",
+      "omit": {},
+      "transliteration": "exomologēsasthōsan|laoi|ho|theos|exomologēsasthōsan|laoi|pantes",
+      "morphology": [
+        [
+          "ἐξομολογέομαι",
+          "V-AMM-3P"
+        ],
+        [
+          "λαός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐξομολογέομαι",
+          "V-AMM-3P"
+        ],
+        [
+          "λαός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.M"
+        ]
+      ],
+      "notes": [
+        "Swete’s first refrain lacks the explicit “you” found twice in the Hebrew. The Greek second refrain (66:6) does use “to you” twice. The prayers keep their native wording."
+      ],
+      "source_ref": [
+        66,
+        4,
+        null
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "may they rejoice|and|may they shout for joy|nations|for|you will judge|peoples|with equity|and|nations|on the|earth|you will guide|them|Selah",
+      "direct": "1:May|+:the~Supplied for English syntax|4:nations|1:rejoice|2:and|3:shout for joy|,|5:for|6:you will judge|+:the~Supplied for English syntax|7:peoples|8:with equity|,|9:and|13:you will guide|+:the~Supplied for English syntax|10:nations|11:on the|12:earth|.|15:Selah|.",
+      "omit": {
+        "14": "The Hebrew pronoun repeats the fronted object “the nations”; English names them only once."
+      },
+      "transliteration": "yiśməḥû|wi|yərannənû|ləʾummîm|kî|ṯišpōṭ|ʿammîm|mîšôr|û|ləʾummîm|bā|ʾāreṣ|tanḥē|m|selā"
+    },
+    "lxx": {
+      "literal": "let them be glad|and|let them exult|nations|for|you will judge|peoples|with|uprightness|and|nations|on|the|earth|you will guide|interlude",
+      "direct": "1:Let|+:the~Supplied for English syntax|4:nations|1:be glad|2:and|3:exult|,|5:for|6:you will judge|+:the~Supplied for English syntax|7:peoples|8:with|9:uprightness|10:and|15:you will guide|+:the~Supplied for English syntax|11:nations|12:on|13:the|14:earth|.|16:Interlude|.",
+      "omit": {},
+      "transliteration": "euphranthētōsan|kai|agalliasthōsan|ethnē|hoti|krineis|laous|en|euthytēti|kai|ethnē|en|tē|gēi|hodēgēseis|diapsalma",
+      "morphology": [
+        [
+          "εὐφραίνω",
+          "V.AOR.PASS.IMP.3PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀγαλλιάω",
+          "V-PMM-3P"
+        ],
+        [
+          "ἔθνος",
+          "N.NOM.PL.N"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "κρίνω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "λαός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "εὐθύτης",
+          "N.DAT.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἔθνος",
+          "N.NOM.PL.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ὁδηγέω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "διάψαλμα",
+          "N.NOM.SG.N"
+        ]
+      ],
+      "source_ref": [
+        66,
+        5,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "may they give thanks to|you|peoples|God|may they give thanks to|you|peoples|all of|them",
+      "direct": "1:May|+:the~Supplied for English syntax|3:peoples|1:give thanks to|2:you|,|4:God|;|5:may|8,9:all|+:the~Supplied for English syntax|7:peoples|5:give thanks to|6:you|.",
+      "omit": {},
+      "transliteration": "yôḏû|ḵā|ʿammîm|ʾĕlōhîm|yôḏû|ḵā|ʿammîm|kullā|m"
+    },
+    "lxx": {
+      "literal": "let them give thanks|to you|peoples|the|God|let them give thanks|to you|peoples|all",
+      "direct": "1:Let|+:the~Supplied for English syntax|3:peoples|1:give thanks|2:to you|,|4,5:God|;|6:let|9:all|+:the~Supplied for English syntax|8:peoples|6:give thanks|7:to you|.",
+      "omit": {},
+      "transliteration": "exomologēsasthōsan|soi|laoi|ho|theos|exomologēsasthōsan|soi|laoi|pantes",
+      "morphology": [
+        [
+          "ἐξομολογέομαι",
+          "V-AMM-3P"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ],
+        [
+          "λαός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐξομολογέομαι",
+          "V-AMM-3P"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ],
+        [
+          "λαός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.M"
+        ]
+      ],
+      "source_ref": [
+        66,
+        6,
+        null
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "earth|has given|yield of|its|may he bless|us|God|God of|our",
+      "direct": "+:The~Supplied for English syntax|1:earth|2:has given|4:its|3:yield|.|5:May|7:God|,|9:our|8:God|,|5:bless|6:us|.",
+      "omit": {},
+      "transliteration": "ʾereṣ|nāṯənā|yəḇûlā|h|yəḇārăḵē|nū|ʾĕlōhîm|ʾĕlōhê|nū"
+    },
+    "lxx": {
+      "literal": "earth|gave|the|fruit|its|may he bless|us|the|God|the|God|our",
+      "direct": "+:The~Supplied for English syntax|1:earth|2:gave|3,5:its|4:fruit|.|6:May|8,9:God|,|10,12:our|11:God|,|6:bless|7:us|.",
+      "omit": {},
+      "transliteration": "gē|edōken|ton|karpon|autēs|eulogēsai|hēmas|ho|theos|ho|theos|hēmōn",
+      "morphology": [
+        [
+          "γῆ",
+          "N.DAT.SG.F"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "καρπός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "εὐλογέω",
+          "V.AOR.ACT.OPT.3SG"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.ACC.PL.1"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.GEN.PL.1"
+        ]
+      ],
+      "source_ref": [
+        66,
+        7,
+        null
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "may he bless|us|God|and|may they fear|∅|him|all|ends of|earth",
+      "direct": "1:May|3:God|1:bless|2:us|,|4:and|5:may|8:all|+:the~Supplied for English syntax|9:ends of|+:the~Supplied for English syntax|10:earth|5:fear|7:him|.",
+      "omit": {
+        "6": "Direct-object marker has no separate English word."
+      },
+      "transliteration": "yəḇārăḵē|nū|ʾĕlōhîm|wə|yîrəʾû|ʾōṯ|ô|kol|ʾap̄sê|ʾāreṣ"
+    },
+    "lxx": {
+      "literal": "may he bless|us|the|God|and|let them fear|him|all|the|ends|of the|earth",
+      "direct": "1:May|3,4:God|1:bless|2:us|,|5:and|6:let|8:all|9:the|10:ends|11:of the|12:earth|6:fear|7:him|.",
+      "omit": {},
+      "transliteration": "eulogēsai|hēmas|ho|theos|kai|phobēthētōsan|auton|panta|ta|perata|tēs|gēs",
+      "morphology": [
+        [
+          "εὐλογέω",
+          "V.AOR.ACT.OPT.3SG"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.ACC.PL.1"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "φοβέομαι",
+          "V.AOR.PASS.IMP.3PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "πέρας",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ]
+      ],
+      "source_ref": [
+        66,
+        8,
+        null
+      ]
+    }
+  }
+}

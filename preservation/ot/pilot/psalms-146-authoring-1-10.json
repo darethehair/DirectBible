@@ -1,0 +1,757 @@
+{
+  "1": {
+    "mt": {
+      "literal": "praise|Yah|praise|soul of|my|[direct object]|Yahweh",
+      "direct": "1:Praise|2:Yah|!|3:Praise|7:Yahweh|,|5:my|4:soul|!",
+      "omit": {
+        "6": "Hebrew direct-object marker has no separate English word"
+      },
+      "transliteration": "haləlû|yāh|halləlî|nap̄šî|y|ʾeṯ|YHWH",
+      "notes": [
+        "Hebrew numbers the opening and closing “Praise Yah.” Swete has an unnumbered Alleluia followed by a heading naming Haggai and Zechariah; its last numbered verse has no additional Alleluia."
+      ]
+    },
+    "lxx": {
+      "literal": "praise|the|soul|my|the|Lord",
+      "direct": "1:Praise|5:the|6:Lord|,|2,4:my|3:soul|!",
+      "omit": {},
+      "transliteration": "Ainei|hē|psychē|mou|ton|kyrion",
+      "morphology": [
+        [
+          "αἰνέω",
+          "V-PAM-2S"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ψυχή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.ACC.SG.M"
+        ]
+      ],
+      "notes": [
+        "Hebrew numbers the opening and closing “Praise Yah.” Swete has an unnumbered Alleluia followed by a heading naming Haggai and Zechariah; its last numbered verse has no additional Alleluia."
+      ],
+      "source_ref": [
+        145,
+        1,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "I will praise|Yahweh|in|life of|my|I will sing praise|to|God of|my|in|continuance of|my",
+      "direct": "1:I will praise|2:Yahweh|3,4,5:while I live|;|6:I will sing praise|7:to|9:my|8:God|10,11,12:as long as I live|.",
+      "omit": {},
+      "transliteration": "ʾăhalləlâ|YHWH|bə|ḥayyā|y|ʾăzammərā|lē|ʾlōha|y|bə|ʿôḏ|y"
+    },
+    "lxx": {
+      "literal": "I will praise|Lord|in|life|my|I will sing praise|to the|God|my|as long as|I exist",
+      "direct": "1:I will praise|+:the~Supplied for English syntax|2:Lord|3:in|5:my|4:life|;|6:I will sing praise|7:to|9:my|8:God|10:as long as|11:I exist|.",
+      "omit": {},
+      "transliteration": "aiaesō|Kyrion|en|zōēi|mou|psalō|tōi|theōi|mou|heōs|hyparchō",
+      "morphology": [
+        [
+          "αἰνέω",
+          "V-FAI-1S"
+        ],
+        [
+          "κύριος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ζωή",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ψάλλω",
+          "V.FUT.ACT.IND.1SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "θεός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "ὑπάρχω",
+          "V-PAI-1S"
+        ]
+      ],
+      "notes": [
+        "The pinned αἰὰέσω is understood as the future “I will praise,” without changing the source letters."
+      ],
+      "source_ref": [
+        145,
+        2,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "do not|trust|in|nobles|in|a son of|a human|who|there is not|for|him|deliverance",
+      "direct": "1:Do not|2:trust|3:in|4:nobles|,|5:in|6:a son|+:of~Supplied for English syntax|7:a human|8:for whom|9:there is no|12:deliverance|.",
+      "omit": {
+        "10": "Dative reference expressed by the relative whom",
+        "11": "Dative reference expressed by the relative whom"
+      },
+      "transliteration": "ʾal|tiḇṭəḥû|ḇi|nəḏîḇîm|bə|ḇen|ʾāḏām|še|ʾên|l|ô|təšûʿā"
+    },
+    "lxx": {
+      "literal": "do not|trust|in|rulers|and|in|sons|of humans|for whom|not|there is|deliverance",
+      "direct": "1:Do not|2:trust|3:in|4:rulers|5:and|6:in|7:sons|8:of humans|9:for whom|10,11:there is no|12:deliverance|.",
+      "omit": {},
+      "transliteration": "mē|pepoithate|epʼ|archontas|kai|ephʼ|hyious|anthrōpōn|hois|ouk|estin|sōtēria",
+      "morphology": [
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "πείθω",
+          "V.PERF.ACT.IND.2PL"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ἄρχων",
+          "N.ACC.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "υἱός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ὅς",
+          "REL.DAT.PL.N"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "σωτήριον",
+          "N.ACC.PL.N"
+        ]
+      ],
+      "source_ref": [
+        145,
+        3,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "goes out|breath of|his|he returns|to|ground of|his|on the|day|the|that|perish|plans of|his",
+      "direct": "3:His|2:breath|1:goes out|;|4:he returns|5:to|7:his|6:ground|.|8:On|10,11:that|9:day|14:his|13:plans|12:perish|.",
+      "omit": {},
+      "transliteration": "tēṣēʾ|rûaḥ|ô|yāšuḇ|lə|ʾaḏmāṯ|ô|ba|yyôm|ha|hûʾ|ʾāḇəḏû|ʿeštōnōṯāy|w",
+      "notes": [
+        "Hebrew continues with a singular person and “his plans.” Swete begins with a singular person but says “all their plans” at the end."
+      ]
+    },
+    "lxx": {
+      "literal": "will go out|the|spirit|his|and|he will return|to|the|earth|his|on|that|the|day|they will perish|all|the|plans|their",
+      "direct": "2,4:His|3:spirit|1:will go out|,|5:and|6:he will return|7:to|8,10:his|9:earth|.|11:On|12,13:that|14:day|16:all|17,19:their|18:plans|15:will perish|.",
+      "omit": {},
+      "transliteration": "exeleusetai|to|pneuma|autou|kai|epistrepsei|eis|tēn|gēn|autou|en|ekeinēi|tēi|hēmerai|apolountai|pantes|hoi|dialogismoi|autōn",
+      "morphology": [
+        [
+          "ἐξέρχομαι",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πνεῦμα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιστρέφω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ἐκεῖνος",
+          "DEM.DAT.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἀπόλλυμι",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "διαλογισμός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "notes": [
+        "Hebrew continues with a singular person and “his plans.” Swete begins with a singular person but says “all their plans” at the end."
+      ],
+      "source_ref": [
+        145,
+        4,
+        null
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "happy|whose|God of|Jacob|in|help of|his|hope of|his|on|Yahweh|God of|his",
+      "direct": "1:Happy|+:is the one~Supplied for English syntax|2:whom|3:the God|+:of~Supplied for English syntax|4:Jacob|5,6,7:helps|,|9:whose|8:hope|+:is~Supplied for English syntax|10:in|11:Yahweh|,|13:his|12:God|.",
+      "omit": {},
+      "transliteration": "ʾašrê|še|ʾēl|yaʿăqōḇ|bə|ʿezr|ô|śiḇr|ô|ʿal|YHWH|ʾĕlōhāy|w"
+    },
+    "lxx": {
+      "literal": "happy|whose|the|God|of Jacob|helper|the|hope|his|upon|Lord|the|God|his",
+      "direct": "1:Happy|+:is the one~Supplied for English syntax|2:whom|3:the|4:God|5:of Jacob|6:helps|,|7,9:whose|8:hope|+:is~Supplied for English syntax|10:in|+:the~Supplied for English syntax|11:Lord|,|12,14:his|13:God|.",
+      "omit": {},
+      "transliteration": "makarios|hou|ho|theos|Iakōb|boēthos|hē|elpis|autou|epi|Kyrion|ton|theon|autou",
+      "morphology": [
+        [
+          "μακάριος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἰακὼβ",
+          "PROPN"
+        ],
+        [
+          "βοηθός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ἐλπίς",
+          "N.NOM.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "θεός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        145,
+        5,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "making|heavens|and|earth|[direct object]|the|sea|and|[direct object]|all|which|in|them|the one|keeping|truth|to|perpetuity",
+      "direct": "1:Who made|+:the~Supplied for English syntax|2:heavens|3:and|+:the~Supplied for English syntax|4:earth|,|6:the|7:sea|8:and|10:all|11:that|+:is~Supplied for English syntax|12:in|13:them|;|14,15:who keeps|16:faithfulness|17,18:forever|.",
+      "omit": {
+        "5": "Hebrew direct-object marker has no separate English word",
+        "9": "Hebrew direct-object marker has no separate English word"
+      },
+      "transliteration": "ʿōśe|šāmayim|wā|ʾāreṣ|ʾeṯ|ha|yyām|wə|ʾeṯ|kol|ʾăšer|bā|m|ha|ššōmēr|ʾĕmeṯ|lə|ʿôlām"
+    },
+    "lxx": {
+      "literal": "the one|having made|the|heaven|and|the|earth|the|sea|and|all|the things|in|them|the one|keeping|truth|unto|the|age",
+      "direct": "1,2:Who made|3:the|4:heaven|5:and|6:the|7:earth|,|8:the|9:sea|10:and|11:everything|12,13:that is in|14:them|;|15,16:who keeps|17:truth|18,19,20:forever|.",
+      "omit": {},
+      "transliteration": "ton|poiēsanta|ton|ouranon|kai|tēn|gēn|tēn|thalassan|kai|panta|ta|en|autois|ton|phylassonta|alētheian|eis|ton|aiōna",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.PTCP.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οὐρανός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "θάλασσα",
+          "N.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "φυλάσσω",
+          "V-PAP-ASM"
+        ],
+        [
+          "ἀλήθεια",
+          "N.ACC.SG.F"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "αἰών",
+          "N.ACC.SG.M"
+        ]
+      ],
+      "source_ref": [
+        145,
+        6,
+        null
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "doing|justice|for the|oppressed|giving|bread|to the|hungry|Yahweh|loosening|bound ones",
+      "direct": "1:Who does|2:justice|3:for the|4:oppressed|,|5:who gives|6:bread|7:to the|8:hungry|.|9:Yahweh|10:sets free|+:the~Supplied for English syntax|11:prisoners|.",
+      "omit": {},
+      "transliteration": "ʿōśe|mišpāṭ|lā|ʿăšûqîm|nōṯēn|leḥem|lā|rəʿēḇîm|YHWH|mattîr|ʾăsûrîm"
+    },
+    "lxx": {
+      "literal": "doing|justice|for the|wronged|giving|food|to the|hungry|Lord|loosens|those bound",
+      "direct": "1:Who does|2:justice|3:for the|4:wronged|,|5:who gives|6:food|7:to the|8:hungry|.|+:The~Supplied for English syntax|9:Lord|10:sets free|11:those bound|.",
+      "omit": {},
+      "transliteration": "poiounta|krima|tois|adikoumenois|didonta|trophēn|tois|peinōsin|Kyrios|lyei|pepedēmenous",
+      "morphology": [
+        [
+          "ποιέω",
+          "V.PRES.ACT.PTCP.ACC.SG.M"
+        ],
+        [
+          "κρίμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "ἀδικέω",
+          "V-PPP-DPM"
+        ],
+        [
+          "δίδωμι",
+          "V.PRES.ACT.PTCP.ACC.SG.M"
+        ],
+        [
+          "τροφή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "πεινάω",
+          "V-PAP-DPM"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "λύω",
+          "V-PAI-3S"
+        ],
+        [
+          "πεδάω",
+          "V.PERF.PASS.PTCP.ACC.PL.M"
+        ]
+      ],
+      "source_ref": [
+        145,
+        7,
+        null
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "Yahweh|opening|blind ones|Yahweh|raising upright|bowed ones|Yahweh|loving|righteous ones",
+      "direct": "1:Yahweh|2:opens the eyes|+:of the~Supplied for English syntax|3:blind|;|4:Yahweh|5:raises up|+:those~Supplied for English syntax|6:bowed down|;|7:Yahweh|8:loves|+:the~Supplied for English syntax|9:righteous|.",
+      "omit": {},
+      "transliteration": "YHWH|pōqēaḥ|ʿiwrîm|YHWH|zōqēp̄|kəp̄ûp̄îm|YHWH|ʾōhēḇ|ṣaddîqîm",
+      "notes": [
+        "Hebrew first opens the eyes of the blind and then raises the bowed. Swete reverses the order and says the Lord makes the blind wise. Its first Κύρος is understood as the title “Lord.”"
+      ]
+    },
+    "lxx": {
+      "literal": "Lord|raises upright|broken ones|Lord|makes wise|blind ones|Lord|loves|righteous ones",
+      "direct": "+:The~Supplied for English syntax|1:Lord|2:raises upright|3:those broken down|;|+:the~Supplied for English syntax|4:Lord|5:makes|+:the~Supplied for English syntax|6:blind|5:wise|;|+:the~Supplied for English syntax|7:Lord|8:loves|+:the~Supplied for English syntax|9:righteous|.",
+      "omit": {},
+      "transliteration": "Kyros|anorthoi|katerragmenous|Kyrios|sophoi|typhlous|Kyrios|agapai|dikaious",
+      "morphology": [
+        [
+          "κύριος",
+          "N-NSM"
+        ],
+        [
+          "ἀνορθόω",
+          "V-PAI-3S"
+        ],
+        [
+          "καταρρήγνυμι",
+          "V-RPP-APM"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "σοφός",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "τυφλός",
+          "ADJ.ACC.PL.M"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἀγαπάω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "δίκαιος",
+          "ADJ.ACC.PL.M"
+        ]
+      ],
+      "notes": [
+        "Hebrew first opens the eyes of the blind and then raises the bowed. Swete reverses the order and says the Lord makes the blind wise. Its first Κύρος is understood as the title “Lord.”"
+      ],
+      "source_ref": [
+        145,
+        8,
+        null
+      ]
+    }
+  },
+  "9": {
+    "mt": {
+      "literal": "Yahweh|guarding|[direct object]|resident foreigners|orphan|and|widow|he sustains|and|way of|wicked ones|he twists",
+      "direct": "1:Yahweh|2:guards|+:the~Supplied for English syntax|4:resident foreigners|;|8:he sustains|+:the~Supplied for English syntax|5:orphan|6:and|+:the~Supplied for English syntax|7:widow|,|9:but|12:he twists|10:the way|+:of the~Supplied for English syntax|11:wicked|.",
+      "omit": {
+        "3": "Hebrew direct-object marker has no separate English word"
+      },
+      "transliteration": "YHWH|šōmēr|ʾeṯ|gērîm|yāṯôm|wə|ʾalmānāh|yəʿôḏēḏ|wə|dereḵ|rəšāʿîm|yəʿawwēṯ"
+    },
+    "lxx": {
+      "literal": "Lord|guards|the|newcomers|orphan|and|widow|he will take up|and|way|of sinners|he will abolish",
+      "direct": "+:The~Supplied for English syntax|1:Lord|2:guards|3:the|4:newcomers|;|8:he will take up|+:the~Supplied for English syntax|5:orphan|6:and|+:the~Supplied for English syntax|7:widow|,|9:but|12:he will abolish|10:the way|11:of sinners|.",
+      "omit": {},
+      "transliteration": "Kyrios|phylassei|tous|prosēlytous|orphanon|kai|chēran|analēmpsetai|kai|hodon|hamartōlōn|aphaniei",
+      "morphology": [
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "φυλάσσω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "προσήλυτος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "ὀρφανός",
+          "ADJ.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "χήρα",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἀναλαμβάνω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁδός",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἁμαρτωλός",
+          "ADJ.GEN.PL.M"
+        ],
+        [
+          "ἀφανίζω",
+          "V.FUT.ACT.IND.3SG"
+        ]
+      ],
+      "source_ref": [
+        145,
+        9,
+        null
+      ]
+    }
+  },
+  "10": {
+    "mt": {
+      "literal": "will reign|Yahweh|to|perpetuity|God of|your|Zion|to|generation|and|generation|praise|Yah",
+      "direct": "2:Yahweh|1:will reign|3,4:forever|,|6:your|5:God|,|7:Zion|,|8:through|9,10,11:all generations|.|12:Praise|13:Yah|!",
+      "omit": {},
+      "transliteration": "yimlōḵ|YHWH|lə|ʿôlām|ʾĕlōhayi|ḵ|ṣiyyôn|lə|ḏōr|wā|ḏōr|haləlû|yāh",
+      "notes": [
+        "Hebrew numbers the opening and closing “Praise Yah.” Swete has an unnumbered Alleluia followed by a heading naming Haggai and Zechariah; its last numbered verse has no additional Alleluia."
+      ]
+    },
+    "lxx": {
+      "literal": "will reign|Lord|unto|the|age|the|God|your|Zion|unto|generation|and|generation",
+      "direct": "+:The~Supplied for English syntax|2:Lord|1:will reign|3,4,5:forever|,|6,8:your|7:God|,|9:Zion|,|10:through|11,12,13:all generations|.",
+      "omit": {},
+      "transliteration": "basileusei|Kyrios|eis|ton|aiōna|ho|theos|sou|Siōn|eis|genean|kai|genean",
+      "morphology": [
+        [
+          "βασιλεύω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "αἰών",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "Σιών",
+          "PROPN"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "γενεά",
+          "N.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γενεά",
+          "N.ACC.SG.F"
+        ]
+      ],
+      "notes": [
+        "Hebrew numbers the opening and closing “Praise Yah.” Swete has an unnumbered Alleluia followed by a heading naming Haggai and Zechariah; its last numbered verse has no additional Alleluia."
+      ],
+      "source_ref": [
+        145,
+        10,
+        null
+      ]
+    }
+  }
+}

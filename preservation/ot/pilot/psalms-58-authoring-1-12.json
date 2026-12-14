@@ -1,0 +1,899 @@
+{
+  "1": {
+    "mt": {
+      "literal": "for the|director|do not|destroy|of|David|a miktam",
+      "direct": "1:For the|2:director|,|“|3:Do not|4:destroy|.|”|7:A miktam|5:of|6:David|.",
+      "omit": {},
+      "transliteration": "la|mənaṣṣēaḥ|ʾal|tašḥēṯ|lə|ḏāwiḏ|miḵtām"
+    },
+    "lxx": {
+      "literal": "for|the|end|do not|destroy|for the|David|for|engraving on a pillar",
+      "direct": "1:For|2:the|3:end|,|“|4:Do not|5:destroy|.|”|6:For|7:David|,|8:for|9:engraving on a pillar|.",
+      "omit": {},
+      "transliteration": "Eis|to|telos|mē|diaphtheirēs|tōi|Daueid|eis|stēlographian",
+      "morphology": [
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "τέλος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "διαφθείρω",
+          "V-AAS-2S"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "στηλογραφία",
+          "N-ASF"
+        ]
+      ],
+      "source_ref": [
+        57,
+        1,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "question|indeed|silence|righteousness|you speak|∅|uprightly|you judge|sons of|humankind",
+      "direct": "1:Do|2:you indeed|5:speak|4:righteousness|+:in~Supplied for English syntax|3:silence|?|+:Do~Supplied for English syntax|8:you judge|9:sons of|10:humankind|7:uprightly|?",
+      "omit": {
+        "6": "Extended verbal ending not separately expressed in English"
+      },
+      "transliteration": "ha|ʾumnām|ʾēlem|ṣeḏeq|təḏabbērû|n|mêšārîm|tišpəṭû|bənê|ʾāḏām",
+      "notes": [
+        "The pointed Hebrew אֵלֶם is “silence”; an alternative reading often takes it as an address to gods or rulers. The pinned form is retained."
+      ]
+    },
+    "lxx": {
+      "literal": "if|truly|then|righteousness|you speak|uprightly|you judge|the|sons|of the|humans",
+      "direct": "1,3:Do|2:you truly|5:speak|4:righteousness|?|+:Do~Supplied for English syntax|7:you judge|8:the|9:sons|10:of|11:humankind|6:uprightly|?",
+      "omit": {},
+      "transliteration": "Ei|alēthōs|ara|dikaiosynēn|laleite|eutheia|krinete|hoi|hyioi|tōn|anthrōpōn",
+      "morphology": [
+        [
+          "εἰ",
+          "CONJ"
+        ],
+        [
+          "ἀληθῶς",
+          "ADV"
+        ],
+        [
+          "ἄρα",
+          "PARTICLE"
+        ],
+        [
+          "δικαιοσύνη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "λαλέω",
+          "V.PRES.ACT.IMP.2PL"
+        ],
+        [
+          "εὐθύς",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "κρίνω",
+          "V.PRES.ACT.IND.2PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.GEN.PL.M"
+        ]
+      ],
+      "source_ref": [
+        57,
+        2,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "indeed|in|heart|wrongs|you work|∅|in the|earth|violence|hands of|your|you weigh out|∅",
+      "direct": "1:Indeed|,|5:you work|4:wrongs|2:in|+:the~Supplied for English syntax|3:heart|;|7:in the|8:earth|12:you weigh out|+:the~Supplied for English syntax|9:violence of|11:your|10:hands|.",
+      "omit": {
+        "6": "Extended verbal endings not separately expressed in English",
+        "13": "Extended verbal endings not separately expressed in English"
+      },
+      "transliteration": "ʾap̄|bə|lēḇ|ʿôlōṯ|tip̄ʿālû|n|bā|ʾāreṣ|ḥămas|yəḏê|ḵem|təp̄allēsû|n"
+    },
+    "lxx": {
+      "literal": "and|for|in|a heart|lawless acts|you work|in|the|earth|injustice|the|hands|your|weave together",
+      "direct": "1,2:For indeed|6:you work|5:lawless acts|3:in|4:a heart|;|7:in|8:the|9:earth|11,13:your|12:hands|14:weave together|10:injustice|.",
+      "omit": {},
+      "transliteration": "kai|gar|en|kardiai|anomias|ergazesthe|en|tēi|gē|adikian|hai|cheires|hymōn|synplekousin",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γάρ",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "καρδία",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἀνομία",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ἐργάζομαι",
+          "V.PRES.MID.IMP.2PL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἀδικία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "χείρ",
+          "N.NOM.PL.F"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ],
+        [
+          "συμπλέκω",
+          "V-PAI-3P"
+        ]
+      ],
+      "source_ref": [
+        57,
+        3,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "were estranged|wicked ones|from|womb|went astray|from|belly|speakers of|falsehood",
+      "direct": "+:The~Supplied for English syntax|2:wicked ones|1:were estranged|3:from|+:the~Supplied for English syntax|4:womb|;|8:those speaking|9:falsehood|5:went astray|6:from|+:the~Supplied for English syntax|7:belly|.",
+      "omit": {},
+      "transliteration": "zōrû|rəšāʿîm|mē|rāḥem|tāʿû|mi|beṭen|dōḇərê|ḵāzāḇ"
+    },
+    "lxx": {
+      "literal": "became estranged|the|sinners|from|the womb|went astray|from|the belly|they spoke|falsehoods",
+      "direct": "2:The|3:sinners|1:became estranged|4:from|5:the womb|;|6:they went astray|7:from|8:the belly|;|9:they spoke|10:falsehoods|.",
+      "omit": {},
+      "transliteration": "apēllotriōthēsan|hoi|hamartōloi|apo|mētras|eplanēthēsan|apo|gastros|elalēsan|pseudē",
+      "morphology": [
+        [
+          "ἀπαλλοτριόω",
+          "V-API-3P"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἁμαρτωλός",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "μήτρα",
+          "N.GEN.SG.F"
+        ],
+        [
+          "πλανάω",
+          "V-API-3P"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "γαστήρ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ψευδής",
+          "ADJ.ACC.SG.F"
+        ]
+      ],
+      "source_ref": [
+        57,
+        4,
+        null
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "venom|for|them|like|likeness of|venom of|a snake|like|a cobra|deaf|it stops up|ear of|its",
+      "direct": "3:They|2:have|1:venom|4,5:like|+:the~Supplied for English syntax|6:venom of|7:a snake|,|8:like|+:a~Supplied for English syntax|10:deaf|9:cobra|+:that~Supplied for English syntax|11:stops up|13:its|12:ear|.",
+      "omit": {},
+      "transliteration": "ḥămaṯ|lā|mô|ki|ḏəmûṯ|ḥămaṯ|nāḥāš|kəmô|p̄eṯen|ḥērēš|yaʾṭēm|ʾozn|ô"
+    },
+    "lxx": {
+      "literal": "venom|for them|according to|the|likeness|of the|snake|like|a viper|deaf|and|stopping up|the|ears|its",
+      "direct": "2:They have|1:venom|3,4,5:like|6:that of the|7:snake|,|8:like|+:a~Supplied for English syntax|10:deaf|9:viper|+:that~Supplied for English syntax|11:also|12:stops up|13,15:its|14:ears|.",
+      "omit": {},
+      "transliteration": "thymos|autois|kata|tēn|homoiōsin|tou|opheōs|hōsei|aspidos|kōphēs|kai|byousēs|ta|ōta|autēs",
+      "morphology": [
+        [
+          "θυμός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ὁμοίωσις",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ὄφις",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὡσεί",
+          "CONJ"
+        ],
+        [
+          "ἀσπίς",
+          "N.GEN.SG.F"
+        ],
+        [
+          "κωφός",
+          "A-GSF"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "βύω",
+          "V-PAP-GSF"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "οὖς",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ],
+      "source_ref": [
+        57,
+        5,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "which|not|it hears|to|voice of|charmers|one binding|spells|skillfully",
+      "direct": "1:Which|3:does|2:not|3:listen|4:to|+:the~Supplied for English syntax|5:voice of|6:charmers|,|7:one binding|8:spells|9:skillfully|.",
+      "omit": {},
+      "transliteration": "ʾăšer|lōʾ|yišmaʿ|lə|qōl|məlaḥăšîm|ḥôḇēr|ḥăḇārîm|məḥukkām"
+    },
+    "lxx": {
+      "literal": "which|not|will listen|voice|of enchanters|a charm|and|being charmed|by|a wise person",
+      "direct": "1:Which|3:will|2:not|3:listen to|+:the~Supplied for English syntax|4:voice|5:of enchanters|,|7:or|6:a charm|8:being cast|9:by|10:a wise person|.",
+      "omit": {},
+      "transliteration": "hētis|ouk|eisakousetai|phōnēn|epaidontōn|pharmakou|te|pharmakeuomenou|para|sophou",
+      "morphology": [
+        [
+          "ὅστις",
+          "REL.NOM.SG.F"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εἰσακούω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "φωνή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐπᾴδω",
+          "V-PAP-GPM"
+        ],
+        [
+          "φάρμακον",
+          "N-GSN"
+        ],
+        [
+          "τε",
+          "CONJ"
+        ],
+        [
+          "φαρμακεύω",
+          "V-PPP-GSN"
+        ],
+        [
+          "παρά",
+          "PREP"
+        ],
+        [
+          "σοφός",
+          "A-GSM"
+        ]
+      ],
+      "source_ref": [
+        57,
+        6,
+        null
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "God|break|teeth of|their|in|mouth of|their|fangs of|young lions|shatter|Yahweh",
+      "direct": "1:God|,|2:break|4:their|3:teeth|5:in|7:their|6:mouth|;|10:shatter|+:the~Supplied for English syntax|8:fangs of|9:young lions|,|11:Yahweh|.",
+      "omit": {},
+      "transliteration": "ʾĕlōhîm|hărās|šinnê|mô|bə|p̄î|mô|maltəʿôṯ|kəp̄îrîm|nəṯōṣ|YHWH"
+    },
+    "lxx": {
+      "literal": "the|God|crushed|the|teeth|their|in|the|mouth|their|the|molars|of the|lions|shattered|Lord",
+      "direct": "1,2:God|3:crushed|4,6:their|5:teeth|7:in|8,10:their|9:mouth|;|+:the~Supplied for English syntax|16:Lord|15:shattered|11:the|12:molars|13:of the|14:lions|.",
+      "omit": {},
+      "transliteration": "ho|theos|synetripsen|tous|odontas|autōn|en|tōi|stomati|autōn|tas|mylas|tōn|leontōn|synethlasen|Kyrios",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "συντρίβω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "ὀδούς",
+          "N.ACC.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "στόμα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "μύλη",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "λέων",
+          "N.GEN.PL.M"
+        ],
+        [
+          "συνθλάω",
+          "V-AAI-3S"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ]
+      ],
+      "source_ref": [
+        57,
+        7,
+        null
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "let them melt away|like|water|flowing away|for|them|he treads|arrow of|his|as if|they are cut off",
+      "direct": "1:Let them melt away|2:like|3:water|4:flowing away|5,6:by itself|.|7:He draws back|9:his|8:arrow|;|10:let them be as if|11:cut off|.",
+      "omit": {},
+      "transliteration": "yimmāʾăsû|ḵəmô|mayim|yiṯhalləḵû|lā|mô|yiḏrōḵ|ḥṣ|w|kəmô|yiṯmōlālû",
+      "notes": [
+        "The written form has the consonants of the singular arrow with its suffix; the pointed oral reading explicitly has “his arrows.” “Draws back” interprets the idiom of treading to prepare to shoot."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "they will be brought to nothing|like|water|passing away|he will stretch|the|bow|his|until|which|they will grow weak",
+      "direct": "1:They will be nullified|2:like|3:water|4:passing away|.|5:He will stretch|6,8:his|7:bow|9,10:until|11:they grow weak|.",
+      "omit": {},
+      "transliteration": "exoudenōthēsontai|hōs|hydōr|diaporeuomenon|entenei|to|toxon|autou|heōs|hou|asthenēsousin",
+      "morphology": [
+        [
+          "ἐξουδενόω",
+          "V-FPI-3P"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "ὕδωρ",
+          "N.ACC.SG.N"
+        ],
+        [
+          "διαπορεύομαι",
+          "V-PMP-NSN"
+        ],
+        [
+          "ἐντείνω",
+          "V-FAI-3S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "τόξον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἀσθενέω",
+          "V.FUT.ACT.IND.3PL"
+        ]
+      ],
+      "source_ref": [
+        57,
+        8,
+        null
+      ]
+    }
+  },
+  "9": {
+    "mt": {
+      "literal": "like|a snail|dissolving|it goes|a stillbirth of|a woman|not|they saw|sun",
+      "direct": "1:Like|2:a snail|3:dissolving|+:as~Supplied for English syntax|4:it goes|,|+:like~Supplied for English syntax|5:a stillbirth of|6:a woman|;|8:they have|7:not|8:seen|+:the~Supplied for English syntax|9:sun|.",
+      "omit": {},
+      "transliteration": "kəmô|šaḇlûl|temes|yahălōḵ|nēp̄el|ʾēšeṯ|bal|ḥāzû|šāmeš",
+      "notes": [
+        "The Hebrew piles up the melting snail and the stillborn child without an explicit finite bridge."
+      ]
+    },
+    "lxx": {
+      "literal": "like|wax|the|melted|they will be taken away|fell upon|fire|and|not|they saw|the|sun",
+      "direct": "1:Like|3,4:melted|2:wax|,|5:they will be taken away|.|7:Fire|6:fell upon|+:them~Supplied for English syntax|,|8:and|10:they did|9:not|10:see|11:the|12:sun|.",
+      "omit": {},
+      "transliteration": "hōsei|kēros|ho|takeis|antanairethēsontai|epepese|pyr|kai|ouk|eidon|ton|hēlion",
+      "morphology": [
+        [
+          "ὡσεί",
+          "CONJ"
+        ],
+        [
+          "κηρός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "τήκω",
+          "V-APP-NSM"
+        ],
+        [
+          "ἀνταναιρέω",
+          "V-FPI-3P"
+        ],
+        [
+          "ἐπιπίπτω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "πῦρ",
+          "N.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ὁράω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "ἥλιος",
+          "N.ACC.SG.M"
+        ]
+      ],
+      "source_ref": [
+        57,
+        9,
+        null
+      ]
+    }
+  },
+  "10": {
+    "mt": {
+      "literal": "in|before|they perceive|pots of|your|thorn|like|living|like|burning wrath|he will sweep away|it",
+      "direct": "1,2:Before|5:your|4:pots|3:perceive|+:the~Supplied for English syntax|6:thorn|,|7,8:like what is living|,|9:like|10:burning wrath|,|11:he will sweep|12:it|11:away|.",
+      "omit": {},
+      "transliteration": "bə|ṭerem|yāḇînû|sîrōṯê|ḵem|ʾāṭāḏ|kəmô|ḥay|kəmô|ḥārôn|yiśʿāre|nnû",
+      "notes": [
+        "The image is compressed. “Living” and “burning wrath” are retained as distinct comparisons rather than supplying green and burning branches as explicit source nouns."
+      ]
+    },
+    "lxx": {
+      "literal": "before|the|to understand|the|thorns|your|the|bramble|like|living ones|like|in|wrath|he will swallow|you",
+      "direct": "1,2:Before|4,6:your|5:thorns|3:perceive|7:the|8:bramble|,|9:like|10:living ones|11,12:as in|13:wrath|,|14:he will swallow|15:you|.",
+      "omit": {},
+      "transliteration": "pro|tou|syneinai|tas|akanthas|hymōn|tēn|rhamnon|hōsei|zōntas|hōsei|en|orgēi|katapietai|hymas",
+      "morphology": [
+        [
+          "πρό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "συνίημι",
+          "V-AAN"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "ἄκανθα",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ῥάμνος",
+          "N-ASF"
+        ],
+        [
+          "ὡσεί",
+          "CONJ"
+        ],
+        [
+          "ζάω",
+          "V.PRES.ACT.PTCP.ACC.PL.M"
+        ],
+        [
+          "ὡσεί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὀργή",
+          "N.DAT.SG.F"
+        ],
+        [
+          "καταπίνω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.ACC.PL.2"
+        ]
+      ],
+      "source_ref": [
+        57,
+        10,
+        null
+      ]
+    }
+  },
+  "11": {
+    "mt": {
+      "literal": "will rejoice|a righteous one|when|he sees|vengeance|feet of|his|he washes|in|blood of|the|wicked one",
+      "direct": "+:The~Supplied for English syntax|2:righteous one|1:will rejoice|3:when|4:he sees|5:vengeance|;|8:he washes|7:his|6:feet|9:in|+:the~Supplied for English syntax|10:blood of|11:the|12:wicked one|.",
+      "omit": {},
+      "transliteration": "yiśmaḥ|ṣaddîq|kî|ḥāzâ|nāqām|pəʿāmāy|w|yirḥaṣ|bə|ḏam|hā|rāšāʿ"
+    },
+    "lxx": {
+      "literal": "will rejoice|a righteous one|when|he sees|vengeance|of the impious|the|hands|his|he will wash|in|the|blood|of the|sinner",
+      "direct": "+:The~Supplied for English syntax|2:righteous one|1:will rejoice|3:when|4:he sees|5:vengeance|6:of the impious|;|10:he will wash|7,9:his|8:hands|11:in|12:the|13:blood|14:of the|15:sinner|.",
+      "omit": {},
+      "transliteration": "euphranthēsetai|dikaios|hotan|idēi|ekdikēsin|asebōn|tas|cheiras|autou|nipsetai|en|tōi|haimati|tou|hamartōlou",
+      "morphology": [
+        [
+          "εὐφραίνω",
+          "V.FUT.PASS.IND.3SG"
+        ],
+        [
+          "δίκαιος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ὅταν",
+          "CONJ"
+        ],
+        [
+          "ὁράω",
+          "V.AOR.ACT.SUBJ.3SG"
+        ],
+        [
+          "ἐκδίκησις",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἀσεβέω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "χείρ",
+          "N.ACC.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "νίπτω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "αἷμα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἁμαρτωλός",
+          "ADJ.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        57,
+        11,
+        null
+      ]
+    }
+  },
+  "12": {
+    "mt": {
+      "literal": "and|will say|a human|surely|fruit|for the|righteous one|surely|there is|God|judging|in the|earth",
+      "direct": "1:And|3:a human|2:will say|,|“|4:Surely|+:there is~Supplied for English syntax|5:fruit|6:for the|7:righteous one|;|8:surely|9:there is|+:a~Supplied for English syntax|10:God|11:who judges|12:on the|13:earth|.|”",
+      "omit": {},
+      "transliteration": "wə|yōʾmar|ʾāḏām|ʾaḵ|pərî|la|ṣṣaddîq|ʾaḵ|yēš|ʾĕlōhîm|šōp̄əṭîm|bā|ʾāreṣ",
+      "notes": [
+        "The participle “judging” is plural in form alongside ’elohim. The direct layer reads the subject as God, without changing the source morphology."
+      ]
+    },
+    "lxx": {
+      "literal": "and|will say|a human|if|then|there is|fruit|for the|righteous one|then|there is|the|God|judging|them|on|the|earth",
+      "direct": "1:And|3:a human|2:will say|,|“|4:If|5:indeed|6:there is|7:fruit|8:for the|9:righteous one|,|10:then|11:there is|12,13:God|14:who judges|15:them|16:on|17:the|18:earth|.|”",
+      "omit": {},
+      "transliteration": "kai|erei|anthrōpos|Ei|ara|estin|karpos|tōi|dikaiōi|ara|estin|ho|theos|krinōn|autous|en|tēi|gē",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "εἰ",
+          "CONJ"
+        ],
+        [
+          "ἄρα",
+          "PARTICLE"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "καρπός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "δίκαιος",
+          "ADJ.DAT.SG.M"
+        ],
+        [
+          "ἄρα",
+          "PARTICLE"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "κρίνω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.DAT.SG.F"
+        ]
+      ],
+      "source_ref": [
+        57,
+        12,
+        null
+      ]
+    }
+  }
+}

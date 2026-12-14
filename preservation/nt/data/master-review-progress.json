@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "purpose": "Persistent checkpoint for the conservative full-NT master alignment cleanup",
+  "summary": {
+    "books_expected": 27,
+    "books_scanned": 27,
+    "verses_scanned": 7939,
+    "dgt_tokens_scanned": 174528,
+    "suspicious_interactions": 565,
+    "by_kind": {
+      "precise-fanout": 152,
+      "precise-scattered": 326,
+      "unique-unlinked-content": 27,
+      "unused-greek-with-rendering": 60
+    },
+    "by_book": {
+      "Matthew": {
+        "precise_scattered": 78,
+        "unused_greek_with_rendering": 4,
+        "precise_fanout": 1
+      },
+      "Mark": {
+        "precise_scattered": 30,
+        "precise_fanout": 6,
+        "unique_unlinked_content": 8,
+        "unlinked_content_no_candidate": 29,
+        "unused_greek_with_rendering": 2,
+        "ambiguous_unlinked_content": 1
+      },
+      "Luke": {
+        "precise_scattered": 55,
+        "precise_fanout": 20,
+        "unused_greek_with_rendering": 23,
+        "unlinked_content_no_candidate": 134,
+        "unique_unlinked_content": 10,
+        "ambiguous_unlinked_content": 3
+      },
+      "John": {
+        "unused_greek_with_rendering": 12,
+        "unlinked_content_no_candidate": 27,
+        "precise_fanout": 7,
+        "precise_scattered": 28,
+        "unique_unlinked_content": 9,
+        "ambiguous_unlinked_content": 2
+      },
+      "Acts": {
+        "precise_scattered": 23,
+        "precise_fanout": 24,
+        "unused_greek_with_rendering": 1
+      },
+      "Romans": {
+        "precise_fanout": 9,
+        "precise_scattered": 16,
+        "unused_greek_with_rendering": 2
+      },
+      "1 Corinthians": {
+        "precise_fanout": 19,
+        "precise_scattered": 22,
+        "unused_greek_with_rendering": 5
+      },
+      "2 Corinthians": {
+        "precise_fanout": 13,
+        "precise_scattered": 11,
+        "unused_greek_with_rendering": 3
+      },
+      "Galatians": {
+        "precise_fanout": 6,
+        "precise_scattered": 9
+      },
+      "Ephesians": {
+        "precise_fanout": 1,
+        "precise_scattered": 8
+      },
+      "Philippians": {
+        "precise_scattered": 4,
+        "precise_fanout": 3,
+        "unused_greek_with_rendering": 1
+      },
+      "Colossians": {
+        "precise_scattered": 2,
+        "precise_fanout": 1,
+        "unused_greek_with_rendering": 3
+      },
+      "1 Thessalonians": {
+        "precise_fanout": 1,
+        "unused_greek_with_rendering": 1,
+        "precise_scattered": 3
+      },
+      "1 Timothy": {
+        "precise_scattered": 3,
+        "precise_fanout": 1
+      },
+      "2 Timothy": {
+        "precise_fanout": 2,
+        "precise_scattered": 1
+      },
+      "Titus": {
+        "precise_fanout": 1,
+        "precise_scattered": 4
+      },
+      "Philemon": {
+        "precise_scattered": 1
+      },
+      "Hebrews": {
+        "precise_scattered": 7,
+        "precise_fanout": 15,
+        "unused_greek_with_rendering": 2
+      },
+      "James": {
+        "precise_scattered": 6,
+        "precise_fanout": 2
+      },
+      "1 Peter": {
+        "precise_fanout": 10,
+        "precise_scattered": 8
+      },
+      "2 Peter": {
+        "precise_fanout": 2,
+        "precise_scattered": 1
+      },
+      "1 John": {
+        "precise_fanout": 4,
+        "precise_scattered": 2
+      },
+      "3 John": {
+        "precise_fanout": 1
+      },
+      "Jude": {
+        "precise_scattered": 2,
+        "precise_fanout": 2
+      },
+      "Revelation": {
+        "precise_fanout": 1,
+        "unused_greek_with_rendering": 1,
+        "precise_scattered": 2
+      }
+    }
+  }
+}\n

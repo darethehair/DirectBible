@@ -1,0 +1,4363 @@
+{
+  "1": {
+    "mt": {
+      "literal": "for|sons of|Ammon|thus|said|Yahweh|[question]|sons|there are none|to|Israel|or|heir|there is none|to|him|why|has inherited|king of|their|[marks the object]|Gad|and|people of|his|in|cities of|his|dwelt",
+      "direct": "1:Concerning|2:the sons of|3:Ammon|:|4:Thus|5:says|6:Yahweh|:|“|9:Does|11:Israel|9:have no|8:sons|,|12:or|14:is there no|13:heir|15:for|16:him|?|17:Why|18:has|20:their|19:king|18:taken possession of|22:Gad|23:and|25:his|24:people|29:lived|26:in|28:his|27:cities|?",
+      "omit": {
+        "7": "English uses interrogative word order",
+        "10": "English possessive construction takes no preposition",
+        "21": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "li|ḇənê|ʿammôn|kōh|ʾāmar|YHWH|hă|ḇānîm|ʾên|lə|yiśrāʾēl|ʾim|yôrēš|ʾên|l|ô|madduaʿ|yāraš|malkā|m|ʾeṯ|gāḏ|wə|ʿamm|ô|bə|ʿārāy|w|yāšāḇ",
+      "notes": [
+        "Hebrew names Gad and has “their king” as pointed. Swete instead names Galaad and Melchol."
+      ]
+    },
+    "lxx": {
+      "literal": "to the|sons of|Ammon",
+      "direct": "1:For the|2:sons of|3:Ammon|:",
+      "omit": {},
+      "transliteration": "Tois|hyiois|Ammōn",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "υἱός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "Ἀμμών",
+          "PROPN"
+        ]
+      ],
+      "source_ref": [
+        30,
+        1,
+        1
+      ]
+    },
+    "mapping_provenance": "Swete 30:1 has the Ammon title and oracle beginning in two separate native paragraphs.",
+    "lxx_continuations": [
+      {
+        "literal": "thus|said|the Lord|[question]|sons|not|are there|in|Israel|[feminine article]|one who will inherit|not|is there|for them|because of|what|took possession|Melchol|the|Galaad|and|the|people of|their|in|cities of|their|will dwell",
+        "direct": "1:Thus|2:says|3:the Lord|:|“|7:Are there|6:no|5:sons|8:in|9:Israel|?|13:Is there|12:no|11:one who will inherit|14:for them|?|15,16:Why|17:did|18:Melchol|17:take possession of|20:Galaad|,|21:and|24:their|23:people|28:will dwell|25:in|27:their|26:cities|?",
+        "omit": {
+          "4": "English expresses the interrogative by word order",
+          "10": "English one expresses the otherwise anomalous article",
+          "19": "English proper name takes no article",
+          "22": "English possessive replaces the article"
+        },
+        "transliteration": "Houtōs|eipen|Kyrios|Mē|hyioi|ouk|eisin|en|Israēl|hē|paralēmpsomenos|ouk|estin|autois|dia|ti|parelaben|Melchol|tēn|Galaad|kai|ho|laos|autōn|en|polesin|autōn|enoikēsei",
+        "morphology": [
+          [
+            "οὕτως",
+            "ADV"
+          ],
+          [
+            "λέγω",
+            "V.AOR.ACT.IND.3SG"
+          ],
+          [
+            "κύριος",
+            "N.NOM.SG.M"
+          ],
+          [
+            "μή",
+            "PARTICLE"
+          ],
+          [
+            "υἱός",
+            "N.NOM.PL.M"
+          ],
+          [
+            "οὐ",
+            "PARTICLE"
+          ],
+          [
+            "εἰμί",
+            "V.PRES.ACT.IND.3PL"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "Ἰσραὴλ",
+            "PROPN"
+          ],
+          [
+            "ὁ",
+            "ART.NOM.SG.F"
+          ],
+          [
+            "παραλαμβάνω",
+            "V-FMP-NSM"
+          ],
+          [
+            "οὐ",
+            "PARTICLE"
+          ],
+          [
+            "εἰμί",
+            "V.PRES.ACT.IND.3SG"
+          ],
+          [
+            "αὐτός",
+            "PRON.DAT.PL.M"
+          ],
+          [
+            "διά",
+            "PREP"
+          ],
+          [
+            "τίς",
+            "I-NSN"
+          ],
+          [
+            "παραλαμβάνω",
+            "V.AOR.ACT.IND.3SG"
+          ],
+          [
+            "Μελχόλ",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.SG.F"
+          ],
+          [
+            "Γαλαάδ",
+            "PROPN"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ὁ",
+            "ART.NOM.SG.M"
+          ],
+          [
+            "λαός",
+            "N.NOM.SG.M"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.PL.M"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "πόλις",
+            "N.DAT.PL.F"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.PL.M"
+          ],
+          [
+            "ἐνοικέω",
+            "V-FAI-3S"
+          ]
+        ],
+        "notes": [
+          "Swete retains the printed feminine article before a masculine participle; Greek names Melchol and Galaad."
+        ],
+        "source_ref": [
+          30,
+          1,
+          2
+        ]
+      }
+    ],
+    "mapping_relation": "span"
+  },
+  "2": {
+    "mt": {
+      "literal": "to|thus|look|days|are coming|declaration of|Yahweh|and|I will make hear|against|Rabbah of|sons of|Ammon|alarm of|war|and|she will become|as|a mound of|desolation|and|daughters of|her|in the|fire|will be set ablaze|and|will dispossess|Israel|[marks the object]|ones dispossessing|him|said|Yahweh",
+      "direct": "1,2:Therefore|3:look|,|4:days|5:are coming|,”|6:declares|7:Yahweh|,|“|8:and|9:I will sound|14:the alarm of|15:war|10:against|11:Rabbah of|12:the sons of|13:Ammon|,|16:and|17:she will become|19:a mound of|20:desolation|.|21:And|23:her|22:daughters|26:will be set ablaze|24:with|25:fire|,|27:and|29:Israel|28:will dispossess|31:those dispossessing|32:him|,”|33:says|34:Yahweh|.",
+      "omit": {
+        "18": "English become takes its noun complement directly",
+        "30": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "lā|ḵēn|hinnēh|yāmîm|bāʾîm|nəʾum|YHWH|wə|hišmaʿtî|ʾel|rabbaṯ|bənê|ʿammôn|tərûʿaṯ|milḥāmā|wə|hāyəṯāh|lə|tēl|šəmāmāh|û|ḇənōṯey|hā|bā|ʾēš|tiṣṣaṯnāh|wə|yāraš|yiśrāʾēl|ʾeṯ|yôrəšāy|w|ʾāmar|YHWH",
+      "notes": [
+        "The daughters are Rabbah’s outlying communities. Swete has altars burning and a clause about Israel taking his rule."
+      ]
+    },
+    "lxx": {
+      "literal": "because of|this|look|days|are coming|says|the Lord|and|I will make heard|against|Rabbath|noise of|wars|and|they will be|as|an impassable place|and|as|destruction|and|altars of|her|in|fire|will be consumed|and|will take|Israel|the|rule of|his",
+      "direct": "1,2:Therefore|3:look|,|4:days|5:are coming|,”|6:says|7:the Lord|,|“|8:and|9:I will sound|12:a noise of|13:wars|10:against|11:Rabbath|,|14:and|15:they will become|17:an impassable place|18:and|20:destruction|.|21:And|23:her|22:altars|26:will be consumed|24:in|25:fire|,|27:and|29:Israel|28:will take|32:his|31:rule|.",
+      "omit": {
+        "16": "English become takes the resulting nouns directly",
+        "19": "English become takes the resulting nouns directly",
+        "30": "English possessive replaces article"
+      },
+      "transliteration": "dia|touto|idou|hēmerai|erchontai|phēsin|Kyrios|kai|akoutiō|epi|Rhabbath|thorybon|polemōn|kai|esontai|eis|abaton|kai|eis|apōleian|kai|bōmoi|autēs|en|pyri|katakauthēsontai|kai|paralēmpsetai|Israēl|tēn|archēn|autou",
+      "morphology": [
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.N"
+        ],
+        [
+          "ἰδού",
+          "PRT"
+        ],
+        [
+          "ἡμέρα",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἔρχομαι",
+          "V.PRES.MID.IND.3PL"
+        ],
+        [
+          "φημί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀκουτίζω",
+          "V-FAI-1S"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Ῥαββάθ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "θόρυβος",
+          "N-ASM"
+        ],
+        [
+          "πολεμέω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἄβατος",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἀπώλεια",
+          "N.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "βωμός",
+          "N-NPM"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "πῦρ",
+          "N.DAT.SG.N"
+        ],
+        [
+          "κατακαίω",
+          "V-FPI-3P"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "παραλαμβάνω",
+          "V-FMI-3S"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἀρχή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        30,
+        2,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete order and references within this oracle are distinct from Hebrew Jeremiah 49."
+  },
+  "3": {
+    "mt": {
+      "literal": "wail|Heshbon|for|is devastated|Ai|cry out|daughters of|Rabbah|gird yourselves|with sackcloth|lament|and|roam|in the|enclosures|for|king of|their|into the|exile|will go|priests of|his|and|officials of|his|together",
+      "direct": "“|1:Wail|,|2:Heshbon|,|3:for|5:Ai|4:is devastated|!|6:Cry out|,|7:daughters of|8:Rabbah|!|9:Gird yourselves|10:with sackcloth|;|11:lament|12:and|13:roam|14:among the|15:enclosures|,|16:for|18:their|17:king|21:will go|19:into|20:exile|,|23:his|22:priests|24:and|26:his|25:officials|27:together|.",
+      "omit": {},
+      "transliteration": "hêlîlî|ḥešbôn|kî|šuddəḏāh|ʿay|ṣəʿaqnāh|bənôṯ|rabbā|ḥăḡōrnāh|śaqqîm|səp̄ōḏnāh|wə|hiṯšôṭaṭnāh|ba|gəḏērôṯ|kî|malkā|m|ba|gôlâ|yēlēḵ|kōhănāy|w|wə|śārāy|w|yaḥdāyw",
+      "notes": [
+        "Swete lacks the place name Ai and the command about the enclosures. The Hebrew king wording corresponds to Greek Melchol."
+      ]
+    },
+    "lxx": {
+      "literal": "wail|Hesebon|because|it perished|cry out|daughters of|Rabbath|gird yourselves|with sackcloths|and|mourn|because|Melchol|in|exile|will go|the|priests of|his|and|the|officials of|his|together",
+      "direct": "1:Wail|,|2:Hesebon|,|3:because|4:it perished|!|5:Cry out|,|6:daughters of|7:Rabbath|,|8:gird yourselves|9:with sackcloth|10:and|11:mourn|,|12:because|13:Melchol|16:will go|14:into|15:exile|,|19:his|18:priests|20:and|23:his|22:officials|24:together|.",
+      "omit": {
+        "17": "English possessives replace articles",
+        "21": "English possessives replace articles"
+      },
+      "transliteration": "alalaxon|Hesebōn|hoti|ōleto|kekraxate|thygateres|Rhabbath|perizōsasthe|sakkous|kai|kopsasthe|hoti|Melchol|en|apoikiai|badieitai|hoi|hiereis|autou|kai|hoi|archontes|autou|ama",
+      "morphology": [
+        [
+          "ἀλαλάζω",
+          "V-AAM-2S"
+        ],
+        [
+          "Ἑσεβών",
+          "PN.INDECL"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ὄλλυμι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "κράζω",
+          "V.AOR.ACT.IMP.2PL"
+        ],
+        [
+          "θυγάτηρ",
+          "N.NOM.PL.F"
+        ],
+        [
+          "Ῥαββάθ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "περιζώννυμι",
+          "V.AOR.MID.IMP.2PL"
+        ],
+        [
+          "σάκκος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κόπτω",
+          "V-AMM-2P"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "Μελχόλ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ἀποικία",
+          "N-DSF"
+        ],
+        [
+          "βαδίζω",
+          "V-FMI-3S"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἄρχων",
+          "N.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἅμα",
+          "ADV"
+        ]
+      ],
+      "notes": [
+        "There is no expressed subject after the verb “it perished.” Greek names Melchol."
+      ],
+      "source_ref": [
+        30,
+        3,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete order and references within this oracle are distinct from Hebrew Jeremiah 49."
+  },
+  "4": {
+    "mt": {
+      "literal": "why|do you boast|in the|valleys|flows|valley of|your|the|daughter|the|turning away|the one|trusting|in|treasures of|her|who|will come|against|me",
+      "direct": "1:Why|2:do you boast|3:in the|4:valleys|?|7:Your|6:valley|5:flows|,|11:turning-away|9:daughter|,|12:you who|13:trust|14:in|16:your|15:treasures|:|‘|17:Who|18:will come|19:against|20:me|?’",
+      "omit": {
+        "8": "English vocative address takes no article",
+        "10": "English vocative address takes no article"
+      },
+      "transliteration": "mah|tiṯhalləlî|bā|ʿămāqîm|zāḇ|ʿimqē|ḵ|ha|baṯ|ha|šôḇēḇāh|ha|bōṭəḥāh|bə|ʾōṣərōṯê|hā|mî|yāḇôʾ|ʾēlā|y",
+      "notes": [
+        "The flowing valley is in Hebrew. Swete names the plain of Enakeim instead and adds an explicit speech participle."
+      ]
+    },
+    "lxx": {
+      "literal": "why|do you rejoice|in|the|plains of|Enakeim|daughter of|impudence|the one|trusting|in|treasures of|her|the one|saying|who|will come in|against|me",
+      "direct": "1:Why|2:do you rejoice|3:in|4:the|5:plains of|6:Enakeim|,|7:daughter of|8:impudence|,|9:you who|10:trust|11:in|13:your|12:treasures|14:and|15:say|,|‘|16:Who|17:will come in|18:against|19:me|?’",
+      "omit": {},
+      "transliteration": "ti|agalliasthe|en|tois|pediois|Enakeim|thygater|itamias|hē|pepoithyia|epi|thēsaurois|autēs|hē|legousa|Tis|eiseleusetai|epʼ|eme",
+      "morphology": [
+        [
+          "τίς",
+          "I-NSN"
+        ],
+        [
+          "ἀγαλλιάω",
+          "V.PRES.MID.IMP.2PL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "πεδίον",
+          "N.DAT.PL.N"
+        ],
+        [
+          "Ἐνακείμ",
+          "PN.INDECL"
+        ],
+        [
+          "θυγάτηρ",
+          "N.VOC.SG.F"
+        ],
+        [
+          "ἰταμία",
+          "N-GSF"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "πείθω",
+          "V.PERF.ACT.PTCP.NOM.SG.F"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "θησαυρός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.F"
+        ],
+        [
+          "τις",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "εἰσέρχομαι",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ]
+      ],
+      "notes": [
+        "Greek addresses a “daughter of impudence,” names Enakeim and has an explicit “saying.”"
+      ],
+      "source_ref": [
+        30,
+        4,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete order and references within this oracle are distinct from Hebrew Jeremiah 49."
+  },
+  "5": {
+    "mt": {
+      "literal": "look|I|am bringing|upon|you|terror|declaration of|Lord|of my|Yahweh|of armies|from|all|around|you|and|you will be driven away|each person|to|face of|his|and|there is no one|gathering|for the|fugitive",
+      "direct": "1:Look|,|2:I|3:am bringing|6:terror|4:upon|5:you|12:from|13:all|14:around|15:you|,”|7:declares|8,9:Lord|10:Yahweh|11:of Armies|,|“|16:and|17:you will be driven away|,|18:each|19,20:straight|21:ahead of him|,|22:and|23:there is no one|24:to gather|25:the|26:fugitive|.",
+      "omit": {},
+      "transliteration": "hin|nî|mēḇîʾ|ʿālayi|ḵ|paḥaḏ|nəʾum|ʾăḏōnā|y|YHWH|ṣəḇāʾôṯ|mi|kol|səḇîḇāyi|ḵ|wə|niddaḥtem|ʾîš|lə|p̄ānāy|w|wə|ʾên|məqabbēṣ|la|nōḏēḏ",
+      "notes": [
+        "Hebrew’s final clause names the fugitive; the Greek leaves the one to be gathered implicit."
+      ]
+    },
+    "lxx": {
+      "literal": "look|I|am bringing|terror|upon|you|said|the Lord|from|all|the|region around|your|and|you will be scattered|each|toward|face of|his|not|there is|the one|gathering",
+      "direct": "1:Look|,|2:I|3:am bringing|4:terror|5:upon|6:you|9:from|10:all|13:your|12:surrounding region|,”|7:says|8:the Lord|,|“|14:and|15:you will be scattered|,|16:each|17,18:straight|19:ahead of him|;|21:there is|20:no|22:one|23:to gather|.”",
+      "omit": {
+        "11": "English possessive replaces article"
+      },
+      "transliteration": "idou|egō|pherō|phobon|epi|se|eipen|Kyrios|apo|pasēs|tēs|perioikou|sou|kai|diasparēsesthe|hekastos|eis|prosaōpon|autou|ouk|estin|ho|synagōn",
+      "morphology": [
+        [
+          "ἰδού",
+          "PRT"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "φέρω",
+          "V.PRES.ACT.IND.1SG"
+        ],
+        [
+          "φόβος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "περίοικος",
+          "N.GEN.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "διασπείρω",
+          "V-FPI-2P"
+        ],
+        [
+          "ἕκαστος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "N-ASN"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "συνάγω",
+          "PTCP.PRES.ACT.NOM.SG.M"
+        ]
+      ],
+      "notes": [
+        "Pinned πρόσαωπον is contextually face. No separate noun for a fugitive appears."
+      ],
+      "source_ref": [
+        30,
+        5,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete order and references within this oracle are distinct from Hebrew Jeremiah 49."
+  },
+  "6": {
+    "mt": {
+      "literal": "and|after|thus|I will restore|[marks the object]|fortunes of|sons of|Ammon|declaration of|Yahweh",
+      "direct": "1:And|2:after|3:that|4:I will restore|6:the fortunes of|7:the sons of|8:Ammon|,”|9:declares|10:Yahweh|.",
+      "omit": {
+        "5": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wə|ʾaḥărê|ḵēn|ʾāšîḇ|ʾeṯ|šəḇûṯ|bənê|ʿammôn|nəʾum|YHWH",
+      "notes": [
+        "The Ammon restoration is present in Hebrew and lacks a separate running counterpart in Swete."
+      ]
+    },
+    "mapping_relation": "unmatched",
+    "mapping_provenance": "Hebrew Ammon restoration has no native Swete counterpart after 30:5."
+  },
+  "7": {
+    "mt": {
+      "literal": "for|Edom|thus|said|Yahweh|of armies|[question]|there is not|any more|wisdom|in|Teman|has perished|counsel|from|sons|has spoiled|wisdom of|their",
+      "direct": "1:Concerning|2:Edom|:|3:Thus|4:says|5:Yahweh|6:of Armies|:|“|8:Is there no|9:longer|10:wisdom|11:in|12:Teman|?|13:Has|14:counsel|13:perished|15:from|16:the sons|?|17:Has|19:their|18:wisdom|17:spoiled|?",
+      "omit": {
+        "7": "English uses interrogative word order"
+      },
+      "transliteration": "le|ʾĕḏôm|kōh|ʾāmar|YHWH|ṣəḇāʾôṯ|ha|ʾên|ʿôḏ|ḥoḵmāh|bə|ṯêmān|ʾāḇəḏāh|ʿēṣā|mi|bānîm|nisrəḥāh|ḥoḵmāṯā|m",
+      "notes": [
+        "Swete explicitly calls the former counselors discerning persons rather than sons."
+      ]
+    },
+    "lxx": {
+      "literal": "for the|Idumea",
+      "direct": "1:For|2:Idumea|:",
+      "omit": {},
+      "transliteration": "Tēi|Idoumaiai",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "Ἰδουμαία",
+          "ADJ.DAT.SG.F"
+        ]
+      ],
+      "source_ref": [
+        29,
+        8,
+        1
+      ]
+    },
+    "mapping_provenance": "Swete 29:8 preserves the Edom title (Idumea) and opening oracle as two native paragraphs.",
+    "lxx_continuations": [
+      {
+        "literal": "these things|says|the Lord|not|there is|any longer|wisdom|in|Thaiman|was lost|counsel|from|discerning ones|has departed|wisdom of|their",
+        "direct": "1:Thus|2:says|3:the Lord|:|“|5:Is there|4:no|6:longer|7:wisdom|8:in|9:Thaiman|?|10:Has|11:counsel|10:been lost|12:from|13:discerning ones|?|14:Has|16:their|15:wisdom|14:departed|?",
+        "omit": {},
+        "transliteration": "Tade|legei|Kyrios|Ouk|estin|eti|sophia|en|Thaiman|apōleto|boulē|ek|synetōn|ōcheto|sophia|autōn",
+        "morphology": [
+          [
+            "ὅδε",
+            "DEM.ACC.PL.N"
+          ],
+          [
+            "λέγω",
+            "V.PRES.ACT.IND.3SG"
+          ],
+          [
+            "κύριος",
+            "N.NOM.SG.M"
+          ],
+          [
+            "οὐ",
+            "PARTICLE"
+          ],
+          [
+            "εἰμί",
+            "V.PRES.ACT.IND.3SG"
+          ],
+          [
+            "ἔτι",
+            "ADV"
+          ],
+          [
+            "σοφία",
+            "N.NOM.SG.F"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "Θαιμὰν",
+            "PROPN"
+          ],
+          [
+            "ἀπόλλυμι",
+            "V.AOR.MID.IND.3SG"
+          ],
+          [
+            "βουλή",
+            "N.NOM.SG.F"
+          ],
+          [
+            "ἐκ",
+            "PREP"
+          ],
+          [
+            "συνετός",
+            "A-GPM"
+          ],
+          [
+            "οἴχομαι",
+            "V-IMI-3S"
+          ],
+          [
+            "σοφία",
+            "N.NOM.SG.F"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.PL.M"
+          ]
+        ],
+        "source_ref": [
+          29,
+          8,
+          2
+        ]
+      }
+    ],
+    "mapping_relation": "span"
+  },
+  "8": {
+    "mt": {
+      "literal": "flee|turn back|go deep|to|dwell|inhabitants of|Dedan|for|calamity of|Esau|I brought|upon|him|time when|I visited|him",
+      "direct": "1:Flee|,|2:turn back|,|3:go deep|4:to|5:dwell|,|6:inhabitants of|7:Dedan|,|8:for|11:I brought|9:the calamity of|10:Esau|12:upon|13:him|,|14:when|15:I visited judgment on|16:him|.",
+      "omit": {},
+      "transliteration": "nusû|hop̄nû|heʿmîqû|lā|šeḇeṯ|yōšəḇê|dəḏān|kî|ʾêḏ|ʿēśāw|hēḇēʾṯî|ʿālāy|w|ʿēṯ|pəqaḏtî|w",
+      "notes": [
+        "The Greek opening says their place was deceived and lacks the explicit Hebrew flight command here."
+      ]
+    },
+    "lxx": {
+      "literal": "was deceived|the|place of|their|go deep|for|dwelling|the ones|dwelling in|in|Daidam|because|hard things|he did|they brought|upon|him|in|a time|when|I visited|upon|him",
+      "direct": "4:Their|3:place|1:was deceived|.|5:Go deep|6:for|7:dwelling|,|8:you who|9:dwell|10:in|11:Daidam|,|12:because|14:he did|13:hard things|;|15:they brought|+:them~English supplies the inferred object|16:upon|17:him|18:in|19:a time|20:when|21:I visited judgment|22:upon|23:him|.",
+      "omit": {
+        "2": "English possessive replaces article"
+      },
+      "transliteration": "ēpatēthē|ho|topos|autōn|bathynate|eis|kathisin|hoi|katoikountes|en|Daidam|hoti|dyskola|epoiēsen|ēgagon|epʼ|auton|en|chronōi|hōi|epeskepsamēn|epʼ|auton",
+      "morphology": [
+        [
+          "ἀπατάω",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "τόπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "βαθύνω",
+          "V-AAM-2P"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "κάθισις",
+          "N-ASF"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "κατοικέω",
+          "V.PRES.ACT.PTCP.NPM"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "Δαιδάμ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "δύσκολος",
+          "A-APN"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἄγω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "χρόνος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.DAT.SG.M"
+        ],
+        [
+          "ἐπισκέπτομαι",
+          "V-AMI-1S"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ]
+      ],
+      "notes": [
+        "Greek shifts subjects in the printed sequence “he did / they brought / I visited.”"
+      ],
+      "source_ref": [
+        29,
+        9,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete order and references within this oracle are distinct from Hebrew Jeremiah 49."
+  },
+  "9": {
+    "mt": {
+      "literal": "if|grape gatherers|came|to|you|not|would leave|gleanings|if|thieves|in the|night|destroyed|enough for|them",
+      "direct": "1:If|2:grape gatherers|3:came|4:to|5:you|,|7:would they|6:not|7:leave|8:gleanings|?|9:If|10:thieves|11:in the|12:night|,|13:they destroy|14:enough for|15:them|.",
+      "omit": {},
+      "transliteration": "ʾim|bōṣərîm|bāʾû|lā|ḵ|lōʾ|yašʾirû|ʿôlēlôṯ|ʾim|ḡannāḇîm|ba|llaylāh|hišḥîṯû|day|m",
+      "notes": [
+        "Hebrew asks about remaining gleanings and limits the thieves’ haul. Swete says the gatherers will not leave a remainder and compares them to thieves putting out their hand."
+      ]
+    },
+    "lxx": {
+      "literal": "because|grape gatherers|came|who|not|will leave|to you|a remainder|like|thieves|in|night|will put out|hand of|their",
+      "direct": "1:For|2:grape gatherers|3:came|4:who|6:will|5:not|6:leave|7:you|8:a remainder|;|9:like|10:thieves|11:in|12:the night|+:they~English resumes the subject|13:will put out|15:their|14:hand|.",
+      "omit": {},
+      "transliteration": "hoti|trygētai|ēlthon|hoi|ou|kataleipsousin|soi|katalimma|hōs|kleptai|en|nykti|epithēsousin|cheira|autōn",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "τρυγητής",
+          "N-NPM"
+        ],
+        [
+          "ἔρχομαι",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "καταλείπω",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ],
+        [
+          "κατάλιμμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "κλέπτης",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "νύξ",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἐπιτίθημι",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "χείρ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "source_ref": [
+        29,
+        10,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete order and references within this oracle are distinct from Hebrew Jeremiah 49."
+  },
+  "10": {
+    "mt": {
+      "literal": "for|I|have stripped|[marks the object]|Esau|revealed|[marks the object]|hiding places of|his|and|to hide|not|can|was devastated|offspring of|his|and|brothers of|his|and|neighbors of|his|and|there is not|he",
+      "direct": "1:For|2:I|3:have stripped|5:Esau|;|6:I revealed|9:his|8:hiding places|,|10:and|12,13:he cannot|11:hide|.|16:His|15:offspring|14:was devastated|,|17:and|19:his|18:brothers|20:and|22:his|21:neighbors|,|23:and|25:he|24:is no more|.",
+      "omit": {
+        "4": "Direct-object marker not separately expressed in English",
+        "7": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "kî|ʾănî|ḥāśap̄tî|ʾeṯ|ʿēśāw|gillêṯî|ʾeṯ|mistārāy|w|wə|neḥbāh|lōʾ|yûḵāl|šuddaḏ|zarʿ|ô|wə|ʾeḥāy|w|û|šəḵēnāy|w|wə|ʾêne|nnû",
+      "notes": [
+        "Swete has plural possessives and a clause involving the hand of his brother and my neighbor. Compare the continuation into Greek 29:12."
+      ]
+    },
+    "lxx": {
+      "literal": "because|I|dragged down|the|Esau|I uncovered|the|hidden things of|their|to hide|not|not|can they|they perished|through|hand of|brother of|his|neighbor of|my|and|not|there is",
+      "direct": "1:For|2:I|3:dragged down|5:Esau|,|6:I uncovered|9:their|8:hidden things|;|11,12:no way|13:can they|10:hide|.|14:They perished|15:through|16:the hand of|18:his|17:brother|,|20:my|19:neighbor|,|21:and|23:there is|22:no one",
+      "omit": {
+        "4": "English proper name takes no article",
+        "7": "English possessive replaces article"
+      },
+      "transliteration": "hoti|egō|katesyra|ton|Ēsou|anekalypsa|ta|krypta|autōn|krybēnai|ou|mē|dynōntai|ōlonto|dia|cheira|adelphou|autou|geitonos|mou|kai|ouk|estin",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "κατασύρω",
+          "V-AAI-1S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "Ἠσού",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἀνακαλύπτω",
+          "V-AAI-1S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "κρυπτός",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "κρύπτω",
+          "V.AOR.PASS.INF"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "δύναμαι",
+          "V.PRES.MID.SUBJ.3PL"
+        ],
+        [
+          "ὄλλυμι",
+          "V-AMI-3P"
+        ],
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "χείρ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἀδελφός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "γείτων",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ]
+      ],
+      "source_ref": [
+        29,
+        11,
+        null
+      ]
+    },
+    "mapping_provenance": "MT49:10–11 and Swete 29:11–12 share the Edom and orphan passage, with the Greek infinitive continuing the preceding clause.",
+    "lxx_continuations": [
+      {
+        "literal": "to leave behind|orphan of|your|so that|he will live|and|I|will live|and|widows|upon|me|have trusted",
+        "direct": "1:to leave behind|3:your|2:orphan|4:so that|5:he will live|;|6:and|7:I|8:will live|,|9:and|10:widows|13:have trusted|11:upon|12:me|.",
+        "omit": {},
+        "transliteration": "hypolipesthai|orphanon|sou|hina|zēsetai|kai|egō|zēsomai|kai|chērai|epʼ|eme|pepoithasin",
+        "morphology": [
+          [
+            "ὑπολείπω",
+            "V-AMN"
+          ],
+          [
+            "ὀρφανός",
+            "ADJ.ACC.SG.M"
+          ],
+          [
+            "σύ",
+            "PRON.GEN.SG.2"
+          ],
+          [
+            "ἵνα",
+            "CONJ"
+          ],
+          [
+            "ζάω",
+            "V.FUT.MID.IND.3SG"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ἐγώ",
+            "PRON.NOM.SG.1"
+          ],
+          [
+            "ζάω",
+            "V.FUT.MID.IND.1SG"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "χήρα",
+            "N.NOM.PL.F"
+          ],
+          [
+            "ἐπί",
+            "PREP"
+          ],
+          [
+            "ἐγώ",
+            "PRON.ACC.SG.1"
+          ],
+          [
+            "πείθω",
+            "V-RAI-3P"
+          ]
+        ],
+        "notes": [
+          "The Greek infinitive can follow “there is no one” at the close of the prior native verse. Keep the native boundaries and the separate Greek first-person promise."
+        ],
+        "source_ref": [
+          29,
+          12,
+          null
+        ]
+      }
+    ],
+    "mapping_relation": "span",
+    "mt_through": 11
+  },
+  "11": {
+    "mt": {
+      "literal": "leave|~Spelling ending|orphans of|your|I|will keep alive|and|widows of|your|upon|me|will trust",
+      "direct": "1:Leave|4:your|3:orphans|;|5:I|6:will keep|+:them~English supplies the understood object|6:alive|,|7:and|9:your|8:widows|12:will trust|10:upon|11:me|.",
+      "omit": {
+        "2": "Written imperative ending does not stand alone"
+      },
+      "transliteration": "ʿāzəḇā|h|yəṯōmê|ḵā|ʾănî|ʾăḥayyeh|wə|ʾalmənōṯê|ḵā|ʿāla|y|tiḇṭāḥû",
+      "notes": [
+        "Hebrew puts the promise on the first-person speaker and expresses the widows’ trust as future. Greek keeps the speaker’s “I will live” and the widows’ perfect trust."
+      ]
+    }
+  },
+  "12": {
+    "mt": {
+      "literal": "for|thus|said|Yahweh|look|those who|there is no|judgment of|their|to|drink|the|cup|drinking|they will drink|and|you|are the one|acquitted|will you be acquitted|not|will you be acquitted|for|drinking|you will drink",
+      "direct": "1:For|2:thus|3:says|4:Yahweh|:|“|5:Look|,|6,9:those whose|8:sentence|7:is not|10:to|11:drink|12:the|13:cup|15:will|14:surely|15:drink|.|16:And|17:you|18:yourself|20:will|19:surely|20:be acquitted|?|22:You will|21:not|22:be acquitted|,|23:for|25:you will|24:surely|25:drink|.",
+      "omit": {},
+      "transliteration": "kî|ḵōh|ʾāmar|YHWH|hinnēh|ʾăšer|ʾên|mišpāṭā|m|li|šəṯôṯ|ha|kôs|šāṯô|yištû|wə|ʾattā|hûʾ|nāqōh|tinnāqeh|lōʾ|tinnāqeh|kî|šāṯō|tišteh",
+      "notes": [
+        "Hebrew intensifies both drinking clauses and the proposed acquittal; Swete omits the second drinking clause."
+      ]
+    },
+    "lxx": {
+      "literal": "for|these things|said|the Lord|those to whom|not|there was|law|to drink|the|cup|they drank|and|you|being cleared|not|not|will be cleared",
+      "direct": "1:For|2:thus|3:says|4:the Lord|:|“|5:Those for whom|7:there was|6:no|8:law|9:to drink|10:the|11:cup|12:drank|,|13:and|14:you|,|15:as for being cleared|,|16,17,18:will certainly not be cleared|.",
+      "omit": {},
+      "transliteration": "hoti|tade|eipen|Kyrios|Hois|ouk|ēn|nomos|piein|to|potērion|epion|kai|sy|athōiōmenē|ou|mē|athōiōthēis",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ὅδε",
+          "DEM.ACC.PL.N"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.DAT.PL.N"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εἰμί",
+          "V.IMPF.ACT.IND.3SG"
+        ],
+        [
+          "νόμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "πίνω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ποτήριον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "πίνω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "σύ",
+          "PRON.NOM.SG.2"
+        ],
+        [
+          "ἀθῳόω",
+          "V-RPP-NSF"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἀθῳόω",
+          "V-APS-2S"
+        ]
+      ],
+      "notes": [
+        "Swete ends with a strong denial of acquittal, not another drinking clause."
+      ],
+      "source_ref": [
+        29,
+        13,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete order and references within this oracle are distinct from Hebrew Jeremiah 49."
+  },
+  "13": {
+    "mt": {
+      "literal": "for|by|myself|I have sworn|declaration of|Yahweh|that|as|a desolation|as|a reproach|as|a ruin|and|as|a curse|will become|Bozrah|and|all|cities of|her|will become|as|ruins of|perpetuity",
+      "direct": "1:For|4:I have sworn|2:by|3:myself|,”|5:declares|6:Yahweh|,|“|7:that|18:Bozrah|17:will become|9:a desolation|,|11:a reproach|,|13:a ruin|14:and|16:a curse|,|19:and|20:all|22:her|21:cities|23:will become|25:ruins|26:forever|.”",
+      "omit": {
+        "8": "English become introduces the resulting nouns directly",
+        "10": "English become introduces the resulting nouns directly",
+        "12": "English become introduces the resulting nouns directly",
+        "15": "English become introduces the resulting nouns directly",
+        "24": "English become introduces the resulting nouns directly"
+      },
+      "transliteration": "kî|ḇi|y|nišbaʿtî|nəʾum|YHWH|kî|lə|šammāh|lə|ḥerpāh|lə|ḥōreḇ|wə|li|qəlālāh|tihye|ḇoṣrāh|wə|ḵol|ʿārê|hā|ṯihyênāh|lə|ḥorḇôṯ|ʿôlām",
+      "notes": [
+        "Hebrew explicitly names Bozrah. In Swete the speaker addresses a singular “you” and says “in her midst.”"
+      ]
+    },
+    "lxx": {
+      "literal": "for|by|myself|I swore|says|the Lord|that|as|an impassable place|and|as|a reproach|and|as|a curse|you will become|in|midst of|her|and|all|the|cities of|her|will be|desolate|for|an age",
+      "direct": "1:For|4:I swore|2:by|3:myself|,”|5:says|6:the Lord|,|“|7:that|16:you will become|9:an impassable place|10:and|12:a reproach|13:and|15:a curse|17:in|18:the midst of|19:her|,|20:and|21:all|24:her|23:cities|25:will be|26:desolate|27,28:forever|.”",
+      "omit": {
+        "8": "English become takes the resulting nouns directly",
+        "11": "English become takes the resulting nouns directly",
+        "14": "English become takes the resulting nouns directly",
+        "22": "English possessive replaces article"
+      },
+      "transliteration": "hoti|katʼ|emautou|ōmosa|legei|Kyrios|hoti|eis|abaton|kai|eis|oneidismon|kai|eis|katarasin|esēi|en|mesōi|autēs|kai|pasai|hai|poleis|autēs|esontai|erēmoi|eis|aiōna",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ἐμαυτοῦ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ὄμνυμι",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἄβατος",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὀνειδισμός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "κατάρασις",
+          "N.ACC.SG.F"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.2SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "μέσος",
+          "N.DAT.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "πόλις",
+          "N.ACC.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "ἔρημος",
+          "ADJ.NOM.PL.F"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "αἰών",
+          "N.ACC.SG.M"
+        ]
+      ],
+      "source_ref": [
+        29,
+        14,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete order and references within this oracle are distinct from Hebrew Jeremiah 49."
+  },
+  "14": {
+    "mt": {
+      "literal": "a report|I heard|from|presence of|Yahweh|and|an envoy|among the|nations|was sent|gather yourselves|and|come|against|her|and|rise|for the|battle",
+      "direct": "2:I heard|1:a report|3,4:from|5:Yahweh|,|6:and|7:an envoy|10:was sent|8:among the|9:nations|:|“|11:Gather yourselves|12:and|13:come|14:against|15:her|,|16:and|17:rise|18:for|19:battle|!”",
+      "omit": {},
+      "transliteration": "šəmûʿâ|šāmaʿtî|mē|ʾēṯ|YHWH|wə|tsir|ba|gôyim|šālûaḥ|hiṯqabbəṣû|û|bōʾû|ʿālê|hā|wə|qūmū|la|mmilḥāmāh",
+      "notes": [
+        "Hebrew has one envoy and a passive “was sent.” Swete has messengers in the plural and says he sent them."
+      ]
+    },
+    "lxx": {
+      "literal": "a report|I heard|from|the Lord|and|messengers|to|nations|he sent|gather together|and|come|against|her|rise|to|war",
+      "direct": "2:I heard|1:a report|3:from|4:the Lord|,|5:and|9:he sent|6:messengers|7:to|8:nations|:|“|10:Gather together|11:and|12:come|13:against|14:her|;|15:rise|16:for|17:war|!”",
+      "omit": {},
+      "transliteration": "akoēn|ēkousa|para|Kyriou|kai|angelous|eis|ethnē|apesteilen|Synachthēte|kai|paragenesthe|eis|autēn|anastēte|eis|polemon",
+      "morphology": [
+        [
+          "ἀκοή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἀκούω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "παρά",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἄγγελος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἔθνος",
+          "N.NOM.PL.N"
+        ],
+        [
+          "ἀποστέλλω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "συνάγω",
+          "V.AOR.PASS.IMP.2PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "παραγίνομαι",
+          "V-AMM-2P"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "ἀνίστημι",
+          "V.AOR.ACT.IMP.2PL"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "πόλεμος",
+          "N.ACC.SG.M"
+        ]
+      ],
+      "source_ref": [
+        29,
+        15,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete order and references within this oracle are distinct from Hebrew Jeremiah 49."
+  },
+  "15": {
+    "mt": {
+      "literal": "for|look|small|I made|you|among the|nations|despised|among the|people",
+      "direct": "“|1:For|2:look|,|4:I made|5:you|3:small|6:among the|7:nations|,|8:despised|9:among the|10:people|.",
+      "omit": {},
+      "transliteration": "kî|hinnēh|qāṭōn|nəṯattî|ḵā|ba|gôyim|bāzûy|bā|ʾāḏām"
+    },
+    "lxx": {
+      "literal": "small|I made|you|among|nations|easily despised|among|people",
+      "direct": "“|2:I made|3:you|1:small|4:among|5:nations|,|6:easily despised|7:among|8:people|.",
+      "omit": {},
+      "transliteration": "mikron|edōka|se|en|ethnesin|eukataphronēton|en|anthrōpois",
+      "morphology": [
+        [
+          "μικρός",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ἔθνος",
+          "N.DAT.PL.N"
+        ],
+        [
+          "εὐκαταφρόνητος",
+          "A-ASM"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.DAT.PL.M"
+        ]
+      ],
+      "source_ref": [
+        29,
+        16,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete order and references within this oracle are distinct from Hebrew Jeremiah 49."
+  },
+  "16": {
+    "mt": {
+      "literal": "terror of|your|has deceived|[marks the object]|you|arrogance of|heart of|your|you dwelling|in|clefts of|the|rock|you holding|height of|a hill|though|you make high|like the|eagle|nest of|your|from|there|I will bring down|you|declaration of|Yahweh",
+      "direct": "2:Your|1:terror|3:has deceived|5:you|,|6:the arrogance of|8:your|7:heart|,|9:you dwelling|10:in|11:the clefts of|12:the|13:rock|,|14:you holding|15:the height of|16:a hill|.|17:Though|18:you raise|22:your|21:nest|19:like the|20:eagle|,|23:from|24:there|25:I will bring|26:you|25:down|,”|27:declares|28:Yahweh|.",
+      "omit": {
+        "4": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "tip̄laṣtə|ḵā|hiššîʾ|ʾōṯā|ḵ|zəḏôn|libbe|ḵā|šōḵənî|bə|ḥaḡwê|ha|sselaʿ|tōp̄əśî|mərôm|giḇʿāh|kî|ṯaḡbîah|ka|nnešer|qinne|ḵā|mi|ššām|ʾôrîḏə|ḵā|nəʾum|YHWH",
+      "notes": [
+        "Hebrew directly addresses the inhabitant: your terror deceived you, and you raise your nest. Greek refers to levity and insolence, and switches to third person in the nesting clause."
+      ]
+    },
+    "lxx": {
+      "literal": "the|levity of|your|attempted|upon you|impudence of|heart of|your|has lodged|holes of|rocks|has taken hold of|strength of|a hill|high|for|he raised|like|an eagle|nest of|his|from there|I will bring down|you",
+      "direct": "3:Your|2:levity|4:has made an attempt|5:against you|;|8:your|7:heart’s|6:impudence|9:has lodged|+:in~English adds the location marker|10:the holes of|11:rocks|;|+:it~English repeats the subject|12:has taken hold of|13:the strength of|15:a high|14:hill|.|16:For|17:he raised|21:his|20:nest|18:like|19:an eagle|;|22:from there|23:I will bring|24:you|23:down|.",
+      "omit": {
+        "1": "English possessive replaces article"
+      },
+      "transliteration": "hē|paignia|sou|enecheirēsen|soi|itamia|kardias|sou|katelysen|trymalias|petrōn|synelaben|ischyn|bounou|hypsēlou|hoti|hypsōsen|hōsper|aetos|nossian|autou|ekeithen|kathelō|se",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "παιγνία",
+          "N-NSF"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἐγχειρέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ],
+        [
+          "ἰταμία",
+          "N-NSF"
+        ],
+        [
+          "καρδία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καταλύω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "τρυμαλιά",
+          "N.ACC.PL.F"
+        ],
+        [
+          "πέτρα",
+          "N.GEN.PL.F"
+        ],
+        [
+          "συλλαμβάνω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἰσχύς",
+          "N.ACC.SG.F"
+        ],
+        [
+          "βουνός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὑψηλός",
+          "A-GSN"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ὑψόω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὥσπερ",
+          "CONJ"
+        ],
+        [
+          "ἀετός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "νοσσιά",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐκεῖθεν",
+          "ADV"
+        ],
+        [
+          "καθαιρέω",
+          "V-FAI-1S"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ]
+      ],
+      "notes": [
+        "Swete has a shift from “your” to “he raised his nest.” The opening verb means make an attempt, unlike Hebrew “deceived.”"
+      ],
+      "source_ref": [
+        29,
+        17,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete order and references within this oracle are distinct from Hebrew Jeremiah 49."
+  },
+  "17": {
+    "mt": {
+      "literal": "and|will become|Edom|as|a desolation|all|one passing|by|her|will be appalled|and|will hiss|at|all|wounds of|her",
+      "direct": "“|1:And|3:Edom|2:will become|5:a desolation|.|6:Everyone|7:passing|8:by|9:her|10:will be appalled|11:and|12:will hiss|13:at|14:all|16:her|15:wounds|.",
+      "omit": {
+        "4": "English become takes the resulting noun directly"
+      },
+      "transliteration": "wə|hāyəṯāh|ʾĕḏôm|lə|šammāh|kol|ʿōḇēr|ʿālê|hā|yiššōm|wə|yišrōq|ʿal|kol|makkôṯê|hā",
+      "notes": [
+        "The Hebrew names astonishment and wounds in addition to hissing; Swete has a shorter statement."
+      ]
+    },
+    "lxx": {
+      "literal": "and|will be|the|Idumea|as|an impassable place|everyone|the one|passing by|by|her|will hiss",
+      "direct": "1:And|4:Idumea|2:will become|6:an impassable place|;|7:everyone|9:passing|10:by|11:her|12:will hiss|.",
+      "omit": {
+        "3": "English proper name takes no article",
+        "5": "English become takes its resulting noun directly",
+        "8": "English adjectival participle takes no separate article"
+      },
+      "transliteration": "kai|estai|hē|Idoumaia|eis|abaton|pas|ho|paraporeuomenos|epʼ|autēn|syriei",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "Ἰδουμαία",
+          "N-NSF"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἄβατος",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "παραπορεύομαι",
+          "V.PRES.MID.PTCP.NOM.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "συρίζω",
+          "V.FUT.ACT.IND.3SG"
+        ]
+      ],
+      "source_ref": [
+        29,
+        18,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete order and references within this oracle are distinct from Hebrew Jeremiah 49."
+  },
+  "18": {
+    "mt": {
+      "literal": "like|overthrow of|Sodom|and|Gomorrah|and|neighbors of|her|said|Yahweh|not|will dwell|there|a man|and|not|will sojourn|in|her|son of|man",
+      "direct": "1:Like|2:the overthrow of|3:Sodom|4:and|5:Gomorrah|6:and|8:her|7:neighbors|,”|9:says|10:Yahweh|,|“|11:no|14:man|12:will dwell|13:there|15:and|16:no|20:son of|21:man|17:will sojourn|18:in|19:her|.",
+      "omit": {},
+      "transliteration": "kə|mahpēḵaṯ|səḏōm|wa|ʿămōrā|û|šəḵēnê|hā|ʾāmar|YHWH|lōʾ|yēšēḇ|šām|ʾîš|wə|lōʾ|yāḡûr|bā|h|ben|ʾāḏām",
+      "notes": [
+        "Swete gives the Lord the additional title Almighty and repeats “there” rather than the second “in her.”"
+      ]
+    },
+    "lxx": {
+      "literal": "just as|was overturned|Sodom|and|Gomorrah|and|the|neighbors of|her|said|the Lord|Almighty|not|not|will dwell|there|a person|and|not|not|will inhabit|there|son of|a person",
+      "direct": "1:Just as|3:Sodom|4:and|5:Gomorrah|6:and|9:her|8:neighbors|2:were overturned|,”|10:says|11:the Lord|12:Almighty|,|“|13,14:no|17:person|15:will dwell|16:there|,|18:and|19,20:no|23:son of|24:a person|21:will inhabit|22:there|.",
+      "omit": {
+        "7": "English possessive replaces article"
+      },
+      "transliteration": "hōsper|katestraphē|Sodoma|kai|Gomorra|kai|hai|paroikoi|autēs|eipen|Kyrios|Pantokratōr|ou|mē|kathisēi|ekei|anthrōpos|kai|ou|mē|enoikēsei|ekei|hyios|anthrōpou",
+      "morphology": [
+        [
+          "ὥσπερ",
+          "CONJ"
+        ],
+        [
+          "καταστρέφω",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "Σόδομα",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Γόμορρα",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "πάροικος",
+          "N.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "παντοκράτωρ",
+          "N.NOM.SG.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "καθίζω",
+          "V.AOR.ACT.SUBJ.3SG"
+        ],
+        [
+          "ἐκεῖ",
+          "ADV"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἐνοικέω",
+          "V-FAI-3S"
+        ],
+        [
+          "ἐκεῖ",
+          "ADV"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        29,
+        19,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete order and references within this oracle are distinct from Hebrew Jeremiah 49."
+  },
+  "19": {
+    "mt": {
+      "literal": "look|like|a lion|he will come up|from|thicket of|the|Jordan|to|pasture of|permanence|for|suddenly|I will make run|him|from|upon|her|and|who|chosen|over|her|will I appoint|for|who|like|me|and|who|will summon|me|and|who|this|shepherd|who|will stand|before|face of|me",
+      "direct": "1:Look|,|2:like|3:a lion|4:he will come up|5:from|6:the thicket of|7:the|8:Jordan|9:to|11:lasting|10:pasture|,|12:for|13:suddenly|14:I will drive|15:him|14:away|16,17:from|18:her|;|19:and|20:whomever|21:I choose|24:I will appoint|22:over|23:her|.|25:For|26:who|+:is~English copula|27:like|28:me|,|29:and|30:who|31:will summon|32:me|?|33:And|34:who|+:is~English copula|35:this|36:shepherd|37:who|38:will stand|39,40:before|41:me|?",
+      "omit": {},
+      "transliteration": "hinnēh|kə|ʾaryēh|yaʿăle|mi|gəʾôn|ha|yyardēn|ʾel|nəwēh|ʾêṯān|kî|ʾargiʿah|ʾărîṣe|nnû|mē|ʿālê|hā|û|mî|ḇāḥûr|ʾēley|hā|ʾep̄qōḏ|kî|mî|ḵāmô|nî|û|mî|yôʿîḏe|nnî|û|mî|zeh|rōʿeh|ʾăšer|yaʿămōḏ|lə|p̄ānā|y",
+      "notes": [
+        "Hebrew speaks of a lasting pasture and a choice appointed over her; Swete names Aitham and commands others to appoint young men over her."
+      ]
+    },
+    "lxx": {
+      "literal": "look|like|a lion|he will come up|from|midst of|the|Jordan|to|place of|Aitham|for|quickly|I will drive out|them|from|her|and|the|young men|over|her|appoint|for|who|like|I|and|who|will stand against|me|and|who|this|shepherd|who|will stand|before|face of|my",
+      "direct": "1:Look|,|2:like|3:a lion|4:he will come up|5:from|6:the midst of|7:the|8:Jordan|9:to|10:the place of|11:Aitham|,|12:for|13:quickly|14:I will drive out|15:them|16:from|17:her|.|18:And|23:appoint|19:the|20:young men|21:over|22:her|.|24:For|25:who|+:is~English copula|26:like|27:me|,|28:and|29:who|30:will stand against|31:me|?|32:And|33:who|+:is~English copula|34:this|35:shepherd|36:who|37:will stand|38,39:before|40:me|?",
+      "omit": {},
+      "transliteration": "idou|hōsper|leōn|anabēsetai|ek|mesou|tou|Iordanou|eis|topon|Aitham|hoti|tachy|ekdiōxō|autous|apʼ|autēs|kai|tous|neaniskous|epʼ|autēn|epistēsate|hoti|tis|hōsper|egō|kai|tis|antistēsetai|moi|kai|tis|houtos|poimēn|hos|stēsetai|kata|prosōpon|mou",
+      "morphology": [
+        [
+          "ἰδού",
+          "PRT"
+        ],
+        [
+          "ὥσπερ",
+          "CONJ"
+        ],
+        [
+          "λέων",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἀναβαίνω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "μέσος",
+          "N.GEN.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "Ἰορδάνου",
+          "PROPN"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "τόπος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "Αἰθὰμ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ταχύς",
+          "ADV"
+        ],
+        [
+          "ἐκδιώκω",
+          "V-FAI-1S"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "νεανίσκος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "ἐφίστημι",
+          "V-AAM-2P"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "τις",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "ὥσπερ",
+          "CONJ"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τις",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "ἀνθίστημι",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἐγώ",
+          "PRON.DAT.SG.1"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τις",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.SG.M"
+        ],
+        [
+          "ποιμήν",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.NOM.SG.M"
+        ],
+        [
+          "ἵστημι",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ]
+      ],
+      "notes": [
+        "Swete has “place of Aitham,” plural them, and a second-person plural imperative appoint."
+      ],
+      "source_ref": [
+        29,
+        20,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete order and references within this oracle are distinct from Hebrew Jeremiah 49."
+  },
+  "20": {
+    "mt": {
+      "literal": "to|thus|hear|counsel of|Yahweh|which|he planned|against|Edom|and|plans of|his|which|he devised|against|inhabitants of|Teman|if|not|will drag|them|least of|the|flock|if|not|he will make desolate|upon|them|pasture of|their",
+      "direct": "1,2:Therefore|3:hear|4:the counsel of|5:Yahweh|6:which|7:he planned|8:against|9:Edom|10:and|12:his|11:plans|13:which|14:he devised|15:against|16:the inhabitants of|17:Teman|.|18,19:Surely|22:the least of|23:the|24:flock|20:will drag|21:them|;|25,26:surely|27:he will make desolate|31:their|30:pasture|28:because of|29:them|.",
+      "omit": {},
+      "transliteration": "lā|ḵēn|šimʿû|ʿăṣaṯ|YHWH|ʾăšer|yāʿaṣ|ʾel|ʾĕḏôm|û|maḥšəḇôṯāy|w|ʾăšer|ḥāšaḇ|ʾel|yōšəḇê|ṯêmān|ʾim|lōʾ|yisḥāḇû|m|ṣəʿîrê|ha|ṣṣōʾn|ʾim|lōʾ|yaššîm|ʿălê|hem|nəwê|hem",
+      "notes": [
+        "Hebrew uses two emphatic oath-style “if not” clauses. Greek retains the conditional wording and has a cooking verb rather than “drag.”"
+      ]
+    },
+    "lxx": {
+      "literal": "because of|this|hear|counsel of|the Lord|which|he planned|against|the|Idumea|and|plan of|his|which|he devised|against|the ones|dwelling in|Thaiman|if|not|are boiled together|the|least of|the|sheep|if|not|is made impassable|upon|her|lodging of|their",
+      "direct": "1,2:Therefore|3:hear|4:the counsel of|5:the Lord|6:which|7:he planned|8:against|10:Idumea|11:and|13:his|12:plan|14:which|15:he devised|16:against|17:those|18:dwelling in|19:Thaiman|.|20:If|23:the|24:least of|25:the|26:sheep|+:are~English auxiliary|21:not|22:boiled together|,|27:if|33:their|32:lodging|+:is~English auxiliary|28:not|29:made impassable|30:upon|31:her|.",
+      "omit": {
+        "9": "English proper name takes no article"
+      },
+      "transliteration": "dia|touto|akousate|boulēn|Kyriou|hēn|ebouleusato|epi|tēn|Idoumaian|kai|logismon|autou|hon|elogisato|epi|tous|katoikountas|Thaiman|Ean|mē|synpsēthōsin|ta|elachista|tōn|probatōn|ean|mē|abatōthēi|epʼ|autēn|katalysis|autōn",
+      "morphology": [
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.N"
+        ],
+        [
+          "ἀκούω",
+          "V.AOR.ACT.IMP.2PL"
+        ],
+        [
+          "βουλή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.IMPF.ACT.IND.3SG"
+        ],
+        [
+          "βουλεύομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "Ἰδουμαία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λογισμός",
+          "N-ASM"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.SG.M"
+        ],
+        [
+          "λογίζομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "κατοικέω",
+          "V.PRES.ACT.PTCP.ACC.PL.M"
+        ],
+        [
+          "Θαιμὰν",
+          "PROPN"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "συνέψω",
+          "V-APS-3P"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἐλάχιστος",
+          "A-NPN-S"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "πρόβατον",
+          "N.GEN.PL.N"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἀβατόω",
+          "V-APS-3S"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "κατάλυσις",
+          "N.NOM.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "notes": [
+        "The Greek preserves two if-not formulas and a passive cooking verb. Its wording is left unusual instead of harmonizing it to Hebrew dragging."
+      ],
+      "source_ref": [
+        29,
+        21,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete order and references within this oracle are distinct from Hebrew Jeremiah 49."
+  },
+  "21": {
+    "mt": {
+      "literal": "from|sound of|fall of|their|quaked|the|earth|a cry|at|sea of|reeds|was heard|sound of|her",
+      "direct": "1:At|2:the sound of|4:their|3:fall|,|6:the|7:earth|5:quaked|;|8:a cry|,|14:its|13:sound|12:was heard|9:at|10:the Sea of|11:Reeds|.",
+      "omit": {},
+      "transliteration": "mi|qqôl|nip̄lā|m|rāʿăšāh|hā|ʾāreṣ|ṣəʿāqāh|bə|yam|sûp̄|nišmaʿ|qôlā|h",
+      "notes": [
+        "Hebrew says the cry was heard at the Sea of Reeds. Swete has a negated hearing clause."
+      ]
+    },
+    "lxx": {
+      "literal": "because|from|sound of|fall of|their|was afraid|the|earth|and|a cry of|sea|not|was heard",
+      "direct": "1:For|2:at|3:the sound of|5:their|4:fall|,|7:the|8:earth|6:was afraid|,|9:and|10:a cry of|11:the sea|13:was|12:not|13:heard|.",
+      "omit": {},
+      "transliteration": "hoti|apo|phōnēs|ptōseōs|autōn|ephobēthē|hē|gē|kai|kraugē|thalassēs|ouk|ēkousthē",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "φωνή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "πτῶσις",
+          "N-GSF"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "φοβέω",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.DAT.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κραυγή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "θάλασσα",
+          "N.GEN.SG.F"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἀκούω",
+          "V.AOR.PASS.IND.3SG"
+        ]
+      ],
+      "notes": [
+        "In the pinned Swete sequence the cry is not heard; no Sea of Reeds name appears."
+      ],
+      "source_ref": [
+        29,
+        22,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete order and references within this oracle are distinct from Hebrew Jeremiah 49."
+  },
+  "22": {
+    "mt": {
+      "literal": "look|like the|eagle|he will rise|and|will swoop|and|will spread|wings of|his|over|Bozrah|and|will be|heart of|warriors of|Edom|in the|day|the|that|like|heart of|a woman|in distress",
+      "direct": "1:Look|,|4:he will rise|2:like an|3:eagle|5:and|6:will swoop|7:and|8:will spread|10:his|9:wings|11:over|12:Bozrah|.|13:And|15:the heart of|16:the warriors of|17:Edom|14:will be|18:on|21:that|19:day|22:like|23:the heart of|24:a woman|25:in distress|.”",
+      "omit": {
+        "20": "English demonstrative replaces article"
+      },
+      "transliteration": "hinnēh|ḵa|nnešer|yaʿăle|wə|yiḏʾeh|wə|yip̄rōś|kənāp̄āy|w|ʿal|bāṣərāh|wə|hāyā|lēḇ|gibbôrê|ʾĕḏôm|ba|yyôm|ha|hûʾ|kə|lēḇ|ʾiššāh|məṣērāh",
+      "notes": [
+        "Swete speaks of seeing like an eagle, extends wings over her strongholds and uses a specific word for labor pains."
+      ]
+    },
+    "lxx": {
+      "literal": "look|like|an eagle|he will see|and|he extends|the|wings|over|strongholds of|her|and|will be|the|heart of|the|strong men of|the|Idumea|on|the|day|that|like|heart of|a woman|in labor",
+      "direct": "1:Look|,|4:he will see|2:like|3:an eagle|5:and|6:he stretches out|7:the|8:wings|9:over|11:her|10:strongholds|.|12:And|14:the|15:heart of|16:the|17:strong men of|19:Idumea|13:will be|20:on|23:that|22:day|24:like|25:the heart of|26:a woman|27:in labor|.”",
+      "omit": {
+        "18": "English proper name takes no article",
+        "21": "English demonstrative replaces article"
+      },
+      "transliteration": "idou|hōsper|aetos|opsetai|kai|ekteinei|tas|pterygas|epʼ|ochyrōmata|autēs|kai|estai|hē|kardia|tōn|ischyrōn|tēs|Idoumaias|en|tēi|hēmerai|ekeinēi|hōs|kardia|gynaikos|ōdinousēs",
+      "morphology": [
+        [
+          "ἰδού",
+          "PRT"
+        ],
+        [
+          "ὥσπερ",
+          "CONJ"
+        ],
+        [
+          "ἀετός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁράω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐκτείνω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "πτέρυξ",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὀχύρωμα",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "καρδία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἰσχυρός",
+          "A-GPM"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "Ἰδουμαία",
+          "N.PROPER.GEN.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἐκεῖνος",
+          "DEM.DAT.SG.F"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "καρδία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "γυνή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὠδίνω",
+          "V-PAP-GSF"
+        ]
+      ],
+      "notes": [
+        "Greek says he will see and stretch out the wings over her strongholds. The final woman is specifically in labor."
+      ],
+      "source_ref": [
+        29,
+        23,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete order and references within this oracle are distinct from Hebrew Jeremiah 49."
+  },
+  "23": {
+    "mt": {
+      "literal": "for|Damascus|was ashamed|Hamath|and|Arpad|for|a report|bad|they heard|they melted|in the|sea|anxiety|quieten|not|it can",
+      "direct": "1:Concerning|2:Damascus|:|4:Hamath|5:and|6:Arpad|3:were ashamed|,|7:for|10:they heard|9:a bad|8:report|;|11:they melted|.|12:In the|13:sea|+:there is~English existential|14:anxiety|;|+:it~English resumes the restless sea or anxiety|16,17:cannot|15:be quiet|.",
+      "omit": {},
+      "transliteration": "lə|dammeśeq|bôšāh|ḥămāt|wə|ʾarpād|kî|šəmuʿāh|rāʿāh|šāməʿû|nāmōḡû|ba|yyām|dəʾāḡâ|hašqēṭ|lōʾ|yûḵāl",
+      "notes": [
+        "The Hebrew names the sea, anxiety and inability to be quiet. Greek names being beside oneself and anger, without an explicit sea."
+      ]
+    },
+    "lxx": {
+      "literal": "for the|Damascus",
+      "direct": "1:For|2:Damascus|:",
+      "omit": {},
+      "transliteration": "Tēi|Damaskōi",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "Δαμασκός",
+          "N.PROPER.DAT.SG.F"
+        ]
+      ],
+      "source_ref": [
+        30,
+        12,
+        1
+      ]
+    },
+    "mapping_provenance": "Swete 30:12 has a native Damascus title in paragraph 1 and oracle text in paragraph 2.",
+    "lxx_continuations": [
+      {
+        "literal": "was put to shame|Themar|and|Arphad|because|they heard|a report|evil|were beside themselves|became angry|to rest|not|not|they are able",
+        "direct": "2:Themar|3:and|4:Arphad|1:were put to shame|5:because|6:they heard|8:an evil|7:report|;|9:they were beside themselves|,|10:grew angry|,|+:and~English coordinates the clauses|14:can|12,13:certainly not|11:rest|.",
+        "omit": {},
+        "transliteration": "Katēischynthē|Thēmar|kai|Arphad|hoti|ēkousan|akoēn|ponēran|exestēsan|ethymōthēsan|anapausasthai|ou|mē|dynōntai",
+        "morphology": [
+          [
+            "καταισχύνω",
+            "V-API-3S"
+          ],
+          [
+            "Θημάρ",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "Ἀρφάδ",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "ὅτι",
+            "CONJ"
+          ],
+          [
+            "ἀκούω",
+            "V.AOR.ACT.IND.3PL"
+          ],
+          [
+            "ἀκοή",
+            "N.ACC.SG.F"
+          ],
+          [
+            "πονηρός",
+            "ADJ.ACC.SG.F"
+          ],
+          [
+            "ἐξίστημι",
+            "V.AOR.ACT.IND.3PL"
+          ],
+          [
+            "θυμόω",
+            "V.AOR.PASS.IND.3PL"
+          ],
+          [
+            "ἀναπαύω",
+            "V.AOR.MID.INF"
+          ],
+          [
+            "οὐ",
+            "PARTICLE"
+          ],
+          [
+            "μή",
+            "PARTICLE"
+          ],
+          [
+            "δύναμαι",
+            "V.PRES.MID.SUBJ.3PL"
+          ]
+        ],
+        "notes": [
+          "Greek names Themar and anger; Hebrew names Hamath and an anxious sea."
+        ],
+        "source_ref": [
+          30,
+          12,
+          2
+        ]
+      }
+    ],
+    "mapping_relation": "span"
+  },
+  "24": {
+    "mt": {
+      "literal": "became weak|Damascus|turned|to|flee|and|trembling|took hold|distress|and|pangs|seized|her|like the|woman giving birth",
+      "direct": "2:Damascus|1:became weak|;|3:she turned|4:to|5:flee|,|6:and|7:trembling|8:took hold|+:of her~English supplies the understood complement|.|9:Distress|10:and|11:pangs|12:seized|13:her|14:like a|15:woman giving birth|.",
+      "omit": {},
+      "transliteration": "rāp̄əṯā|dammeśeq|hip̄nəṯāh|lā|nûs|wə|reṭeṭ|heḥĕzîqāh|ṣārāh|wa|ḥăḇālîm|ʾăḥāzaṯṯā|h|ka|yôlēḏâ",
+      "notes": [
+        "Swete’s text ends after trembling took hold; the further labor image is Hebrew here."
+      ]
+    },
+    "lxx": {
+      "literal": "was weakened|Damascus|turned away|toward|flight|tremor|took hold|of her",
+      "direct": "2:Damascus|1:was weakened|;|3:she turned|4:toward|5:flight|,|+:and~English coordinates the clauses|6:tremor|7:took hold|8:of her|.",
+      "omit": {},
+      "transliteration": "exelythē|Damaskos|apestraphē|eis|phygēn|tromos|epelabeto|autēs",
+      "morphology": [
+        [
+          "ἐκλύω",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "Δαμασκὸς",
+          "PROPN"
+        ],
+        [
+          "ἀποστρέφω",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "φυγή",
+          "N-ASF"
+        ],
+        [
+          "τρόμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐπιλαμβάνομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ]
+      ],
+      "source_ref": [
+        30,
+        13,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete order and references within this oracle are distinct from Hebrew Jeremiah 49."
+  },
+  "25": {
+    "mt": {
+      "literal": "how|not|was abandoned|city of|praise|town of|joy of|my",
+      "direct": "1:How|3:was|4:the city of|5:praise|2:not|3:abandoned|,|6:the town of|8:my|7:joy|?",
+      "omit": {},
+      "transliteration": "ʾêḵ|lōʾ|ʿuzzəḇāh|ʿîr|təhîllāh|qiryaṯ|məśôśî|y",
+      "notes": [
+        "Hebrew poetically asks “how was [it] not abandoned,” and calls it the town of my joy. Swete preserves the negation but prints “my city” and then “the village they loved.”"
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "how|not|did he forsake|city|my|village|they loved",
+      "direct": "1:How|3:did he|2:not|3:forsake|5:my|4:city|,|6:the village|7:they loved|?",
+      "omit": {},
+      "transliteration": "pōs|ouchi|enkatelipen|polin|emēn|kōmēn|ēgapēsan",
+      "morphology": [
+        [
+          "πῶς",
+          "ADV"
+        ],
+        [
+          "οὐχί",
+          "PARTICLE"
+        ],
+        [
+          "ἐγκαταλείπω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "πόλις",
+          "N-ASF"
+        ],
+        [
+          "ἐμός",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "κώμη",
+          "N-ASF"
+        ],
+        [
+          "ἀγαπάω",
+          "V-AAI-3P"
+        ]
+      ],
+      "notes": [
+        "Greek shifts from the singular subject of forsake to the plural “they loved,” with unaccented πολιν retained."
+      ],
+      "source_ref": [
+        30,
+        14,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete order and references within this oracle are distinct from Hebrew Jeremiah 49."
+  },
+  "26": {
+    "mt": {
+      "literal": "to|thus|will fall|young men of|her|in|squares of|her|and|all|men of|the|war|will be silenced|in the|day|the|that|declaration of|Yahweh|of armies",
+      "direct": "“|1,2:Therefore|5:her|4:young men|3:will fall|6:in|8:her|7:squares|,|9:and|10:all|11:the men of|13:war|14:will be silenced|15:on|18:that|16:day|,”|19:declares|20:Yahweh|21:of Armies|.",
+      "omit": {
+        "12": "English men of war takes no object article",
+        "17": "English demonstrative replaces article"
+      },
+      "transliteration": "lā|ḵēn|yippəlû|ḇaḥûrê|hā|bi|rəḥōḇōṯê|hā|wə|ḵol|ʾanšê|ha|mmilḥāmāh|yiddammû|ba|yyôm|ha|hûʾ|nəʾum|YHWH|ṣəḇāʾôṯ",
+      "notes": [
+        "Hebrew shifts from fall to be silenced. Swete twice uses fall and addresses the city with “your.”"
+      ]
+    },
+    "lxx": {
+      "literal": "because of|this|will fall|young men|in|squares of|your|and|all|the|men|the|warriors of|your|will fall|says|the Lord",
+      "direct": "1,2:Therefore|4:young men|3:will fall|5:in|7:your|6:squares|,|8:and|9:all|14:your|11:men|13:of war|15:will fall|,”|16:says|17:the Lord|.",
+      "omit": {
+        "10": "English possessive replaces articles",
+        "12": "English possessive replaces articles"
+      },
+      "transliteration": "dia|touto|pesountai|neaniskoi|en|plateiais|sou|kai|pantes|hoi|andres|hoi|polemistai|sou|pesountai|phēsin|Kyrios",
+      "morphology": [
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.N"
+        ],
+        [
+          "πίπτω",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "νεανίσκος",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "πλατεῖα",
+          "N.DAT.PL.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἀνήρ",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "πολεμιστής",
+          "N.NOM.PL.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "πίπτω",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "φημί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ]
+      ],
+      "notes": [
+        "Greek repeats “will fall.” The first “young men” has no explicit possessive."
+      ],
+      "source_ref": [
+        30,
+        15,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete order and references within this oracle are distinct from Hebrew Jeremiah 49."
+  },
+  "27": {
+    "mt": {
+      "literal": "and|I will kindle|a fire|in|wall of|Damascus|and|it will devour|palaces of|son of|Hadad",
+      "direct": "“|1:And|2:I will kindle|3:a fire|4:in|5:the wall of|6:Damascus|7:and|8:it will devour|9:the palaces of|10,11:Ben-hadad|.”",
+      "omit": {},
+      "transliteration": "wə|hiṣṣattî|ʾēš|bə|ḥômaṯ|dammāśeq|wə|ʾāḵlāh|ʾarmənôṯ|ben|hăḏāḏ",
+      "notes": [
+        "Greek uses a noun for streets or districts and preserves its own name Hader."
+      ]
+    },
+    "lxx": {
+      "literal": "and|I will kindle|a fire|in|wall of|Damascus|and|it will devour|districts of|son of|Hader",
+      "direct": "“|1:And|2:I will kindle|3:a fire|4:in|5:the wall of|6:Damascus|7:and|8:it will devour|9:the districts of|10:the son of|11:Hader|.”",
+      "omit": {},
+      "transliteration": "kai|kausō|pyr|en|teichei|Damaskou|kai|kataphagetai|amphoda|hyiou|Hader",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καίω",
+          "V-FAI-1S"
+        ],
+        [
+          "πῦρ",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "τεῖχος",
+          "N.DAT.SG.N"
+        ],
+        [
+          "Δαμάσκου",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κατεσθίω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἄμφοδον",
+          "N-APN"
+        ],
+        [
+          "υἱός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Ἁδέρ",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "source_ref": [
+        30,
+        16,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete order and references within this oracle are distinct from Hebrew Jeremiah 49."
+  },
+  "28": {
+    "mt": {
+      "literal": "for|Kedar|and|for|kingdoms of|Hazor|which|struck|Nebuchadrezzar|king of|Babylon|thus|said|Yahweh|rise|go up|against|Kedar|and|devastate|[marks the object]|sons of|east",
+      "direct": "1:Concerning|2:Kedar|3:and|4:concerning|5:the kingdoms of|6:Hazor|,|7:which|9:Nebuchadrezzar|,|10:king of|11:Babylon|,|8:struck|:|12:Thus|13:says|14:Yahweh|:|“|15:Rise|,|16:go up|17:against|18:Kedar|19:and|20:devastate|22:the sons of|23:the east|.",
+      "omit": {
+        "21": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "lə|qēḏār|û|lə|mamləḵôṯ|ḥāṣôr|ʾăšer|hikkāh|nəḇûḵaḏrāʾṣûr|meleḵ|bāḇel|kōh|ʾāmar|YHWH|qūmū|ʿălû|ʾel|qēḏār|wə|šāḏəḏû|ʾeṯ|bənê|qeḏem",
+      "notes": [
+        "The WLC written and oral king-name forms differ. Swete’s heading is “Kedar, queen of the court,” not the Hebrew reference to Hazor’s kingdoms."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "for the|Kedar|queen|of the|court|whom|struck|Nebuchadnezzar|king of|Babylon",
+      "direct": "1:For|2:Kedar|,|3:queen|4:of the|5:court|,|6:whom|8:Nebuchadnezzar|,|9:king of|10:Babylon|,|7:struck|:",
+      "omit": {},
+      "transliteration": "Tēi|Kēdar|basilissēi|tēs|aulēs|hēn|epataxen|Nabouchodonosor|basileus|Babylōnos",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "Κηδὰρ",
+          "PROPN"
+        ],
+        [
+          "βασίλισσα",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "αὐλή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "εἰμί",
+          "V.IMPF.ACT.IND.3SG"
+        ],
+        [
+          "πατάσσω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ναβουχοδονοσόρ",
+          "PROPN.INDECL"
+        ],
+        [
+          "βασιλεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Βαβυλών",
+          "N.GEN.SG.F"
+        ]
+      ],
+      "source_ref": [
+        30,
+        6,
+        1
+      ]
+    },
+    "mapping_provenance": "Swete 30:6 has a separate Kedar royal heading and oracle paragraph.",
+    "lxx_continuations": [
+      {
+        "literal": "thus|said|the Lord|rise|and|go up|against|Kedar|and|fill|the|sons of|Kedem",
+        "direct": "1:Thus|2:says|3:the Lord|:|“|4:Rise|5:and|6:go up|7:against|8:Kedar|9:and|10:fill|11:the|12:sons of|13:Kedem|.",
+        "omit": {},
+        "transliteration": "Houtōs|eipen|Kyrios|Anastēte|kai|anabēte|epi|Kēdar|kai|plēsate|tous|hyious|Kedem",
+        "morphology": [
+          [
+            "οὕτως",
+            "ADV"
+          ],
+          [
+            "λέγω",
+            "V.AOR.ACT.IND.3SG"
+          ],
+          [
+            "κύριος",
+            "N.NOM.SG.M"
+          ],
+          [
+            "ἀνίστημι",
+            "V.AOR.ACT.IMP.2PL"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ἀναβαίνω",
+            "V.AOR.ACT.IMP.2PL"
+          ],
+          [
+            "ἐπί",
+            "PREP"
+          ],
+          [
+            "Κηδὰρ",
+            "PROPN"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "πίμπλημι",
+            "V.AOR.ACT.IMP.2PL"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.PL.M"
+          ],
+          [
+            "υἱός",
+            "N.ACC.PL.M"
+          ],
+          [
+            "Κέδεμ",
+            "N.PROPER.INDECL"
+          ]
+        ],
+        "notes": [
+          "Swete literally has “fill the sons of Kedem”; Hebrew says devastate the sons of the east."
+        ],
+        "source_ref": [
+          30,
+          6,
+          2
+        ]
+      }
+    ],
+    "mapping_relation": "span"
+  },
+  "29": {
+    "mt": {
+      "literal": "tents of|their|and|flocks of|their|they will take|curtains of|their|and|all|vessels of|their|and|camels of|their|they will carry|for|themselves|and|they will call|against|them|terror|from|all around",
+      "direct": "6:They will take|2:their|1:tents|3:and|5:their|4:flocks|;|16:they will carry off|8:their|7:curtains|9:and|10:all|12:their|11:vessels|13:and|15:their|14:camels|17:for|18:themselves|.|19:And|20:they will call|21:against|22:them|,|‘|23:Terror|24,25:all around|!’|”",
+      "omit": {},
+      "transliteration": "ʾoholê|hem|wə|ṣōʾnā|m|yiqqāḥû|yərîʿôṯê|hem|wə|ḵol|kəlê|hem|û|ḡəmallê|hem|yiśʾû|lā|hem|wə|qārəʾû|ʿălê|hem|māḡôr|mi|ssāvîv",
+      "notes": [
+        "Swete has garments for curtains and destruction rather than terror in the final call."
+      ]
+    },
+    "lxx": {
+      "literal": "tents of|their|and|sheep of|their|they will take|garments of|their|and|all|the|vessels of|their|and|camels of|their|they will take|for themselves|and|call|upon|them|destruction|from all around",
+      "direct": "6:They will take|2:their|1:tents|3:and|5:their|4:sheep|,|8:their|7:garments|9:and|10:all|13:their|12:vessels|14:and|16:their|15:camels|17:they will take|18:for themselves|.|19:And|20:call|23:destruction|21:upon|22:them|24:from all around|!”",
+      "omit": {
+        "11": "English possessive replaces article"
+      },
+      "transliteration": "skēnas|autōn|kai|probata|autōn|lēmpsontai|himatia|autōn|kai|panta|ta|skeuē|autōn|kai|kamēlous|autōn|lēmpsontai|heautois|kai|kalesate|epʼ|autous|apōleian|kyklothen",
+      "morphology": [
+        [
+          "σκηνή",
+          "N.ACC.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πρόβατον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "λαμβάνω",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "ἱμάτιον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "σκεῦος",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κάμηλος",
+          "N.ACC.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "λαμβάνω",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "ἑαυτοῦ",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καλέω",
+          "V.AOR.ACT.IMP.2PL"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "ἀπώλεια",
+          "N.ACC.SG.F"
+        ],
+        [
+          "κυκλόθεν",
+          "ADV"
+        ]
+      ],
+      "source_ref": [
+        30,
+        7,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete order and references within this oracle are distinct from Hebrew Jeremiah 49."
+  },
+  "30": {
+    "mt": {
+      "literal": "flee|wander|very far|go deep|to|dwell|inhabitants of|Hazor|declaration of|Yahweh|because|has planned|against|you|Nebuchadrezzar|king of|Babylon|a plan|and|devised|against|them|a design",
+      "direct": "“|1:Flee|,|2:wander|3:far|,|4:go deep|5:to|6:dwell|,|7:inhabitants of|8:Hazor|,”|9:declares|10:Yahweh|,|“|11:because|15:Nebuchadrezzar|,|16:king of|17:Babylon|,|12:has planned|18:a plan|13:against|14:you|19:and|20:devised|23:a design|21:against|22:them|.",
+      "omit": {},
+      "transliteration": "nusû|nuddû|məʾōḏ|heʿmîqû|lā|šeḇeṯ|yōšəḇê|ḥāṣôr|nəʾum|YHWH|kî|yāʿaṣ|ʿălê|ḵem|nəḇûḵaḏreʾṣṣar|meleḵ|bāḇel|ʿēṣā|wə|ḥāšaḇ|ʿălê|hm|maḥăšāḇāh",
+      "notes": [
+        "The second target is “against them” in the written Hebrew, “against you” in the oral reading. Greek has no separate target on its second verb and calls the residents those seated in the court."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "flee|exceedingly|you went deep|for|dwelling|those seated|in|the|court|for|he devised|against|you|king of|Babylon|a plan|and|he considered|a calculation",
+      "direct": "“|1:Flee|2:far|!|3:You went deep|4:for|5:dwelling|,|6:you who sit|7:in|8:the|9:court|,|10:for|14:the king of|15:Babylon|11:devised|16:a plan|12:against|13:you|17:and|18:he considered|19:a calculation|.",
+      "omit": {},
+      "transliteration": "pheugete|lian|ebathynate|eis|kathisin|kathēmenoi|en|tēi|aulēi|hoti|ebouleusato|ephʼ|hymas|basileus|Babylōnos|boulēn|kai|elogisato|logismon",
+      "morphology": [
+        [
+          "φεύγω",
+          "V-PAM-2P"
+        ],
+        [
+          "λίαν",
+          "ADV"
+        ],
+        [
+          "βαθύνω",
+          "V-AAI-2P"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "κάθισις",
+          "N-ASF"
+        ],
+        [
+          "κάθημαι",
+          "V.PRES.MP.PTCP.NOM.PL.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "αὐλή",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "βουλεύομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.ACC.PL.2"
+        ],
+        [
+          "βασιλεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Βαβυλών",
+          "N.GEN.SG.F"
+        ],
+        [
+          "βουλή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λογίζομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "λογισμός",
+          "N-ASM"
+        ]
+      ],
+      "notes": [
+        "In Swete “you went deep” is an indicative, not the parallel Hebrew imperative; the Babylonian king is not named."
+      ],
+      "source_ref": [
+        30,
+        8,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete order and references within this oracle are distinct from Hebrew Jeremiah 49."
+  },
+  "31": {
+    "mt": {
+      "literal": "rise|go up|against|a nation|at ease|dwelling|in|security|declaration of|Yahweh|not|doors|and|not|a bar|to|it|alone|they dwell",
+      "direct": "1:Rise|,|2:go up|3:against|4:a nation|5:at ease|,|6:dwelling|7:in|8:security|,”|9:declares|10:Yahweh|,|“|16,17:it has|11:no|12:doors|13:and|14:no|15:bar|;|19:they dwell|18:alone|.",
+      "omit": {},
+      "transliteration": "qūmū|ʿălû|ʾel|ggôy|šəlêw|yôšēḇ|lā|ḇeṭaḥ|nəʾum|YHWH|lōʾ|ḏəlāṯayim|wə|lōʾ|ḇərîaḥ|l|ô|bāḏāḏ|yiškōnû",
+      "notes": [
+        "Greek addresses a single person in its rise commands and names three items: doors, bolts and bars."
+      ]
+    },
+    "lxx": {
+      "literal": "rise|and|go up|against|a nation|being secure|dwelling|for|refreshment|who|not|have|doors|not|bolts|not|bars|alone|they lodge",
+      "direct": "1:Rise|2:and|3:go up|4:against|5:a nation|6:stable|7:dwelling|8:for|9:refreshment|,|10:who|12:have|11:no|13:doors|,|14:no|15:bolts|,|16:no|17:bars|;|19:they lodge|18:alone|.",
+      "omit": {},
+      "transliteration": "anastēthi|kai|anabēthi|ep᾿|ethnos|eustathoun|kathēmenon|eis|anapsychēn|hois|ouk|eisin|thyrai|ou|balanoi|ou|mochloi|monoi|katalyousin",
+      "morphology": [
+        [
+          "ἀνίστημι",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀναβαίνω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ἔθνος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "εὐσταθέω",
+          "V-PAP-ASN"
+        ],
+        [
+          "κάθημαι",
+          "V.PRES.MID.PTCP.ACC.SG.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἀναψυχή",
+          "N-ASF"
+        ],
+        [
+          "ὅς",
+          "REL.DAT.PL.N"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3PL"
+        ],
+        [
+          "θύρα",
+          "N.DAT.SG.F"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "βάλανος",
+          "N-NPF"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "μοχλός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "μόνος",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "καταλύω",
+          "V-PAI-3P"
+        ]
+      ],
+      "source_ref": [
+        30,
+        9,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete order and references within this oracle are distinct from Hebrew Jeremiah 49."
+  },
+  "32": {
+    "mt": {
+      "literal": "and|will become|camels of|their|as|plunder|and|multitude of|livestock of|their|as|spoil|and|I will scatter|them|to|every|wind|those clipped of|edge|and|from|all|sides of|his|I will bring|[marks the object]|calamity of|their|declaration of|Yahweh",
+      "direct": "1:And|4:their|3:camels|2:will become|6:plunder|7:and|8:the multitude of|10:their|9:livestock|+:will become~English repeats the understood verb|12:spoil|.|13:And|14:I will scatter|15:them|16:to|17:every|18:wind|,|19:those clipped at|20:the edges|;|21:and|22:from|23:all|25:his|24:sides|26:I will bring|29:their|28:calamity|,”|30:declares|31:Yahweh|.",
+      "omit": {
+        "5": "English become takes the resulting nouns directly",
+        "11": "English become takes the resulting nouns directly",
+        "27": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wə|hāyû|ḡəmallê|hem|lā|vaz|wa|hămôn|miqnê|hem|lə|šālāl|wə|zērîṯî|m|lə|ḵol|rûaḥ|qəṣûṣê|p̄ēʾā|û|mi|kol|ʿăḇārāy|w|ʾāḇîʾ|ʾeṯ|ʾêḏā|m|nəʾum|YHWH",
+      "notes": [
+        "Hebrew refers to those with clipped edges of hair. Greek has the unusual expression “mixed before their face” and uses a different word for what happens to the livestock."
+      ]
+    },
+    "lxx": {
+      "literal": "and|will be|camels of|their|as|plunder|and|multitude of|animals of|their|as|destruction|and|I will winnow|them|to every|wind|having been mixed|before|face of|their|from|every|far side of|their|I will bring|the|rout of|their|said|the Lord",
+      "direct": "1:And|4:their|3:camels|2:will become|6:plunder|7:and|8:the multitude of|10:their|9:animals|+:will become~English repeats the understood verb|12:destruction|.|13:And|14:I will winnow|15:them|16:to every|17:wind|,|18:having been mixed|19,20:before|21:them|;|22:from|23:all|25:their|24:far sides|26:I will bring|29:their|28:rout|,”|30:says|31:the Lord|.",
+      "omit": {
+        "5": "English become takes its resulting nouns directly",
+        "11": "English become takes its resulting nouns directly",
+        "27": "English possessive replaces article"
+      },
+      "transliteration": "kai|esontai|kamēloi|autōn|eis|pronomēn|kai|plēthos|ktēnōn|autōn|eis|apōleian|kai|likmēsō|autous|panti|pneumati|kekramenous|pro|prosōpou|autōn|ek|pantos|peran|autōn|oisō|tēn|tropēn|autōn|eipen|Kyrios",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "κάμηλος",
+          "N.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "προνομή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πλῆθος",
+          "N.NOM.SG.N"
+        ],
+        [
+          "κτῆνος",
+          "N.GEN.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἀπώλεια",
+          "N.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λικμάω",
+          "V-FAI-1S"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "πᾶς",
+          "ADJ.DAT.SG.M"
+        ],
+        [
+          "πνεῦμα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "κεράννυμι",
+          "V-RPP-APM"
+        ],
+        [
+          "πρό",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.SG.M"
+        ],
+        [
+          "πέραν",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "φέρω",
+          "V-FAI-1S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "τροπή",
+          "N-ASF"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ]
+      ],
+      "notes": [
+        "Swete has the exact unusual mixed-participle phrase and “rout” rather than Hebrew “calamity.”"
+      ],
+      "source_ref": [
+        30,
+        10,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete order and references within this oracle are distinct from Hebrew Jeremiah 49."
+  },
+  "33": {
+    "mt": {
+      "literal": "and|will become|Hazor|as|a dwelling of|jackals|a desolation|until|perpetuity|not|will dwell|there|anyone|and|not|will sojourn|in|it|son of|man",
+      "direct": "“|1:And|3:Hazor|2:will become|5:a dwelling of|6:jackals|,|7:a desolation|8,9:forever|.|10:No|13:one|11:will dwell|12:there|14:and|15:no|19:son of|20:man|16:will sojourn|17:in|18:it|.”",
+      "omit": {
+        "4": "English become introduces the resulting noun directly"
+      },
+      "transliteration": "wə|hāyəṯāh|ḥāṣôr|li|məʿôn|tannîm|šəmāmāh|ʿaḏ|ʿôlām|lōʾ|yēšēḇ|šām|ʾîš|wə|lōʾ|yāḡûr|bā|h|ben|ʾāḏām",
+      "notes": [
+        "Hebrew has Hazor and jackals; Swete calls it the court and names birds."
+      ]
+    },
+    "lxx": {
+      "literal": "and|will be|the|court|haunt of|birds|and|impassable|until|an age|not|not|will dwell|there|a person|and|not|not|will inhabit|there|son of|a person",
+      "direct": "“|1:And|3:the|4:court|2:will become|5:a haunt of|6:birds|7:and|8:impassable|9,10:forever|.|11,12:No|15:person|13:will dwell|14:there|16:and|17,18:no|21:son of|22:a person|19:will inhabit|20:there|.”",
+      "omit": {},
+      "transliteration": "kai|estai|hē|aulē|diatribē|strouthōn|kai|abatos|heōs|aiōnos|ou|mē|kathisēi|ekei|anthrōpos|kai|ou|mē|katoikēsei|ekei|hyios|anthrōpou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "αὐλή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "διατριβή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "στρουθός",
+          "N.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἄβατος",
+          "A-NSF"
+        ],
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "αἰών",
+          "N.GEN.SG.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "καθίζω",
+          "V.AOR.ACT.SUBJ.3SG"
+        ],
+        [
+          "ἐκεῖ",
+          "ADV"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "κατοικέω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ἐκεῖ",
+          "ADV"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "The Greek names a court and birds; the Hebrew names Hazor and jackals."
+      ],
+      "source_ref": [
+        30,
+        11,
+        null
+      ]
+    },
+    "mapping_provenance": "Native Swete order and references within this oracle are distinct from Hebrew Jeremiah 49."
+  },
+  "34": {
+    "mt": {
+      "literal": "which|came|word of|Yahweh|to|Jeremiah|the|prophet|concerning|Elam|in|beginning of|reign of|Zedekiah|king of|Judah|to|say",
+      "direct": "3:The word of|4:Yahweh|1:that|2:came|5:to|6:Jeremiah|7:the|8:prophet|9:concerning|10:Elam|,|11:in|12:the beginning of|13:the reign of|14:Zedekiah|,|15:king of|16:Judah|,|18:saying|:",
+      "omit": {
+        "17": "English uses a speech participle"
+      },
+      "transliteration": "ʾăšer|hāyā|dəḇar|YHWH|ʾel|yirməyāhû|ha|nāḇîʾ|ʾel|ʿêlām|bə|rēʾšîṯ|malḵûṯ|ṣiḏqiyyā|meleḵ|yəhûḏāh|lē|ʾmōr",
+      "notes": [
+        "Hebrew puts the date before the oracle. Swete has a short prophetic heading at 25:14 and the date notice after its Elam oracle at native 26:1."
+      ]
+    },
+    "lxx": {
+      "literal": "what things|prophesied|Jeremiah|against|the|nations|the|Elam",
+      "direct": "1:What|3:Jeremiah|2:prophesied|4:against|5:the|6:nations|+:concerning~English relates the attached Elam heading|8:Elam|:",
+      "omit": {
+        "7": "English proper name takes no article"
+      },
+      "transliteration": "Ha|eprophēteusen|Ieremias|epi|ta|hethnē|ta|Ailam",
+      "morphology": [
+        [
+          "ὅς",
+          "REL.ACC.PL.N"
+        ],
+        [
+          "προφητεύω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ἱερεμίας",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἔθνος",
+          "N.NOM.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "Αἰλὰμ",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "Swete introduces the oracle here and gives the Zedekiah date later, in native 26:1."
+      ],
+      "source_ref": [
+        25,
+        14,
+        null
+      ]
+    },
+    "mapping_provenance": "The Elam oracle is a reordered passage: MT49:34 dates the prophecy up front; Swete 25:14 heads its oracle and native 26:1 follows with the date. Preserve the full independent sequences without pairing a heading to a restoration line.",
+    "lxx_continuations": [
+      {
+        "literal": "these things|says|the Lord|was broken|the|bow of|Elam|beginning of|power of|their",
+        "direct": "1:Thus|2:says|3:the Lord|:|“|5:The|6:bow of|7:Elam|4:was broken|,|8:the foremost of|10:their|9:power|.",
+        "omit": {},
+        "transliteration": "Tade|legei|Kyrios|Synetribē|to|toxon|Ailam|archē|dynasteias|autōn",
+        "morphology": [
+          [
+            "ὅδε",
+            "DEM.ACC.PL.N"
+          ],
+          [
+            "λέγω",
+            "V.PRES.ACT.IND.3SG"
+          ],
+          [
+            "κύριος",
+            "N.NOM.SG.M"
+          ],
+          [
+            "συντρίβω",
+            "V.AOR.PASS.IND.3SG"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.SG.N"
+          ],
+          [
+            "τόξον",
+            "N.ACC.SG.N"
+          ],
+          [
+            "Αἰλὰμ",
+            "PROPN"
+          ],
+          [
+            "ἀρχή",
+            "N.NOM.SG.F"
+          ],
+          [
+            "δυναστεία",
+            "N.GEN.SG.F"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.PL.M"
+          ]
+        ],
+        "source_ref": [
+          25,
+          15,
+          null
+        ]
+      },
+      {
+        "literal": "and|I will bring|upon|Elam|four|winds|from|the|four|ends of|the|heaven|and|I will scatter|them|in|all|the|winds|these|and|not|there will be|nation|where|not|will come|there|the ones|driven out of|Elam",
+        "direct": "1:And|2:I will bring|3:upon|4:Elam|5:four|6:winds|7:from|8:the|9:four|10:ends of|11:the|12:heaven|13:and|14:I will scatter|15:them|16:in|17:all|20:these|19:winds|.|21:And|23:there will be|22:no|24:nation|25:where|29:those|30:driven out of|31:Elam|27:will|26:not|27:come|.",
+        "omit": {
+          "18": "English demonstrative replaces article",
+          "28": "English where expresses the resumed location"
+        },
+        "transliteration": "kai|epaxō|epi|Ailam|tessaras|anemous|ek|tōn|tessarōn|akrōn|tou|ouranou|kai|diasperō|autous|en|pasin|tois|anemois|toutois|kai|ouk|estai|ethnos|ho|ouch|ēxei|ekei|hoi|exōsmenoi|Ailam",
+        "morphology": [
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ἐπάγω",
+            "V.FUT.ACT.IND.1SG"
+          ],
+          [
+            "ἐπί",
+            "PREP"
+          ],
+          [
+            "Αἰλὰμ",
+            "PROPN"
+          ],
+          [
+            "τέσσαρες",
+            "NUM.ACC.PL.F"
+          ],
+          [
+            "ἄνεμος",
+            "N.ACC.PL.M"
+          ],
+          [
+            "ἐκ",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.PL.M"
+          ],
+          [
+            "τέσσαρες",
+            "NUM"
+          ],
+          [
+            "ἄκρον",
+            "N.GEN.PL.N"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.SG.M"
+          ],
+          [
+            "οὐρανός",
+            "N.GEN.SG.M"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "διασπείρω",
+            "V.FUT.ACT.IND.1SG"
+          ],
+          [
+            "αὐτός",
+            "PRON.ACC.PL.M"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "πᾶς",
+            "ADJ.DAT.PL.M"
+          ],
+          [
+            "ὁ",
+            "ART.DAT.PL.N"
+          ],
+          [
+            "ἄνεμος",
+            "N-DPM"
+          ],
+          [
+            "οὗτος",
+            "DEM.DAT.PL.N"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "οὐ",
+            "PARTICLE"
+          ],
+          [
+            "εἰμί",
+            "V.FUT.MID.IND.3SG"
+          ],
+          [
+            "ἔθνος",
+            "N.ACC.SG.N"
+          ],
+          [
+            "ὁ",
+            "ART.NOM.SG.M"
+          ],
+          [
+            "οὐ",
+            "PARTICLE"
+          ],
+          [
+            "ἥκω",
+            "V.FUT.ACT.IND.3SG"
+          ],
+          [
+            "ἐκεῖ",
+            "ADV"
+          ],
+          [
+            "ὁ",
+            "ART.NOM.PL.M"
+          ],
+          [
+            "ἐξωθέω",
+            "V-RPP-NPM"
+          ],
+          [
+            "Αἰλὰμ",
+            "PROPN"
+          ]
+        ],
+        "source_ref": [
+          25,
+          16,
+          null
+        ]
+      },
+      {
+        "literal": "and|I will terrify|them|before|the|enemies of|their|those|seeking|the|life of|their|and|I will bring|upon|them|according to|the|anger of|the|wrath of|my|and|I will send after|behind|them|the|sword of|my|until|the|to consume utterly|them",
+        "direct": "1:And|2:I will terrify|3:them|4:before|7:their|6:enemies|,|8:those|9:seeking|12:their|11:lives|,|13:and|14:I will bring|+:judgment~English supplies the unexpressed object|15:upon|16:them|17:according to|18:the|19:anger of|22:my|21:wrath|.|23:And|24:I will send|29:my|28:sword|25:behind|26:them|30:until|+:I~English supplies first-person subject of infinitive|32:utterly consume|33:them|.",
+        "omit": {
+          "5": "English possessives replace articles",
+          "10": "English possessives replace articles",
+          "20": "English possessives replace articles",
+          "27": "English possessives replace articles",
+          "31": "English uses a finite clause and no article"
+        },
+        "transliteration": "kai|ptoēsō|autous|enantion|tōn|echthrōn|autōn|tōn|zētountōn|tēn|psychēn|autōn|kai|epaxō|epʼ|autous|kata|tēn|orgēn|tou|thymou|mou|kai|epapostelō|opisō|autōn|tēn|machairan|mou|heōs|tou|exanalōsai|autous",
+        "morphology": [
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "πτοέω",
+            "V-FAI-1S"
+          ],
+          [
+            "αὐτός",
+            "PRON.ACC.PL.M"
+          ],
+          [
+            "ἐναντίον",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.PL.M"
+          ],
+          [
+            "ἐχθρός",
+            "N.GEN.PL.M"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.PL.M"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.PL.M"
+          ],
+          [
+            "ζητέω",
+            "V.PRES.ACT.PTCP.GEN.PL.M"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.SG.F"
+          ],
+          [
+            "ψυχή",
+            "N.ACC.SG.F"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.PL.M"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ἐπάγω",
+            "V.FUT.ACT.IND.1SG"
+          ],
+          [
+            "ἐπί",
+            "PREP"
+          ],
+          [
+            "αὐτός",
+            "PRON.ACC.PL.M"
+          ],
+          [
+            "κατά",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.SG.F"
+          ],
+          [
+            "ὀργή",
+            "N.ACC.SG.F"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.SG.M"
+          ],
+          [
+            "θυμός",
+            "N.GEN.SG.M"
+          ],
+          [
+            "ἐγώ",
+            "PRON.GEN.SG.1"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ἐπαποστέλλω",
+            "V-FAI-1S"
+          ],
+          [
+            "ὀπίσω",
+            "ADV"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.PL.M"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.SG.F"
+          ],
+          [
+            "μάχαιρα",
+            "N.ACC.SG.F"
+          ],
+          [
+            "ἐγώ",
+            "PRON.GEN.SG.1"
+          ],
+          [
+            "ἕως",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.SG.M"
+          ],
+          [
+            "ἐξαναλίσκω",
+            "V.AOR.ACT.INF"
+          ],
+          [
+            "αὐτός",
+            "PRON.ACC.PL.M"
+          ]
+        ],
+        "notes": [
+          "Greek marks the degree by the anger of my wrath but does not repeat a word for harmful events. It calls the sword “my sword.”"
+        ],
+        "source_ref": [
+          25,
+          17,
+          null
+        ]
+      },
+      {
+        "literal": "and|I will set|the|throne of|my|in|Elam|and|I will send away|from there|a king|and|nobles",
+        "direct": "1:And|2:I will set|5:my|4:throne|6:in|7:Elam|8:and|9:I will send away|11:a king|12:and|13:nobles|10:from there|.",
+        "omit": {
+          "3": "English possessive replaces article"
+        },
+        "transliteration": "kai|thēsō|ton|thronoi|mou|en|Ailam|kai|exapostelō|ekeithen|basilea|kai|megistanas",
+        "morphology": [
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "τίθημι",
+            "V.FUT.ACT.IND.1SG"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.SG.M"
+          ],
+          [
+            "θρόνος",
+            "N-NSM"
+          ],
+          [
+            "ἐγώ",
+            "PRON.GEN.SG.1"
+          ],
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "Αἰλὰμ",
+            "PROPN"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ἐξαποστέλλω",
+            "V.FUT.ACT.IND.1SG"
+          ],
+          [
+            "ἐκεῖθεν",
+            "ADV"
+          ],
+          [
+            "βασιλεύς",
+            "N.ACC.SG.M"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "μεγιστάν",
+            "N-APM"
+          ]
+        ],
+        "notes": [
+          "Pinned θρόνοι is read contextually as a singular throne after the masculine singular article. Greek says send away rather than destroy."
+        ],
+        "source_ref": [
+          25,
+          18,
+          null
+        ]
+      },
+      {
+        "literal": "and|it will be|at|last part of|the|days|and|I will return|the|captivity of|Elam|says|the Lord",
+        "direct": "1:And|2:it will happen|3:at|4:the latter part of|5:the|6:days|:|8:I will return|9:the|10:captivity of|11:Elam|,”|12:says|13:the Lord|.",
+        "omit": {
+          "7": "English colon introduces the following clause"
+        },
+        "transliteration": "kai|estai|epʼ|eschatou|tōn|hēmerōn|kai|apostrepsō|tēn|aichmalōsian|Ailam|legei|Kyrios",
+        "morphology": [
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "εἰμί",
+            "V.FUT.MID.IND.3SG"
+          ],
+          [
+            "ἐπί",
+            "PREP"
+          ],
+          [
+            "ἔσχατος",
+            "ADJ.GEN.SG.N"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.PL.M"
+          ],
+          [
+            "ἡμέρα",
+            "N.GEN.PL.F"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ἀποστρέφω",
+            "V.FUT.ACT.IND.1SG"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.SG.F"
+          ],
+          [
+            "αἰχμαλωσία",
+            "N.ACC.SG.F"
+          ],
+          [
+            "Αἰλὰμ",
+            "PROPN"
+          ],
+          [
+            "λέγω",
+            "V.PRES.ACT.IND.3SG"
+          ],
+          [
+            "κύριος",
+            "N.NOM.SG.M"
+          ]
+        ],
+        "notes": [
+          "The explicit object in Greek is Elam’s captivity, in the idiom of restoration."
+        ],
+        "source_ref": [
+          25,
+          19,
+          null
+        ]
+      },
+      {
+        "literal": "in|beginning of|reigning of|Zedekiah|king|came|the|word|this|concerning|Elam",
+        "direct": "1:In|2:the beginning of|4:Zedekiah|3:reigning|5:as king|,|9:this|8:word|6:came|10:concerning|11:Elam|.",
+        "omit": {
+          "7": "English demonstrative replaces article"
+        },
+        "transliteration": "en|archēi|basileuontos|Sedekion|basileōs|egeneto|ho|logos|houtos|peri|Ailam",
+        "morphology": [
+          [
+            "ἐν",
+            "PREP"
+          ],
+          [
+            "ἀρχή",
+            "N.DAT.SG.F"
+          ],
+          [
+            "βασιλεύω",
+            "V.PRES.ACT.PTCP.GEN.SG.M"
+          ],
+          [
+            "Σεδεκίας",
+            "N-GSM"
+          ],
+          [
+            "βασιλεύς",
+            "N.GEN.SG.M"
+          ],
+          [
+            "γίνομαι",
+            "V.AOR.MID.IND.3SG"
+          ],
+          [
+            "ὁ",
+            "ART.NOM.SG.M"
+          ],
+          [
+            "λόγος",
+            "N.NOM.SG.M"
+          ],
+          [
+            "οὗτος",
+            "DEM.NOM.SG.M"
+          ],
+          [
+            "περί",
+            "PREP"
+          ],
+          [
+            "Αἰλὰμ",
+            "PROPN"
+          ]
+        ],
+        "notes": [
+          "Keep the date notice here after the Elam oracle in Swete. Hebrew gives it before its Elam oracle, includes “king of Judah,” and has a fuller introduction."
+        ],
+        "source_ref": [
+          26,
+          1,
+          null
+        ]
+      }
+    ],
+    "mapping_relation": "span",
+    "mt_through": 39
+  },
+  "35": {
+    "mt": {
+      "literal": "thus|said|Yahweh|of armies|look|I|am breaking|[marks the object]|bow of|Elam|first of|might of|their",
+      "direct": "1:Thus|2:says|3:Yahweh|4:of Armies|:|“|5:Look|,|6:I|7:am breaking|9:the bow of|10:Elam|,|11:the foremost of|13:their|12:might|.",
+      "omit": {
+        "8": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "kōh|ʾāmar|YHWH|ṣəḇāʾôṯ|hin|nî|šōḇēr|ʾeṯ|qešeṯ|ʿêlām|rēʾšîṯ|gəḇûrāṯā|m",
+      "notes": [
+        "Hebrew actively says “I am breaking”; Swete reads “the bow ... was broken.”"
+      ]
+    }
+  },
+  "36": {
+    "mt": {
+      "literal": "and|I will bring|upon|Elam|four|winds|from|four|ends of|the|heavens|and|I will scatter|them|to|all|the|winds|the|these|and|not|there will be|the|nation|where|not|will come|there|outcasts of|long duration",
+      "direct": "1:And|2:I will bring|3:upon|4:Elam|5:four|6:winds|7:from|8:the four|9:ends of|10:the|11:heavens|,|12:and|13:I will scatter|14:them|15:to|16:all|20:these|18:winds|.|21:And|23:there will be|22:no|25:nation|26:where|30:outcasts of|31:Elam|28:will|27:not|28:come|.",
+      "omit": {
+        "17": "English demonstrative replaces articles",
+        "19": "English demonstrative replaces articles",
+        "24": "English no replaces article",
+        "29": "English where expresses the resumed location"
+      },
+      "transliteration": "wə|hēḇēʾṯî|ʾel|ʿêlām|ʾarbaʿ|rûḥôṯ|mē|ʾarbaʿ|qəṣôṯ|ha|ššāmayim|wə|zērîṯî|m|lə|ḵol|hā|ruḥôṯ|hā|ʾēlle|wə|lōʾ|yihye|ha|ggôy|ʾăšer|lōʾ|yāḇôʾ|šām|niddəḥê|ʿôlām",
+      "notes": [
+        "The written last form עולם looks like “long duration,” while the WLC oral reading and Swete explicitly say Elam. The direct line reflects the oral and contextual place name; the written form remains visible."
+      ],
+      "export_readings": true
+    }
+  },
+  "37": {
+    "mt": {
+      "literal": "and|I will terrify|[marks the object]|Elam|before|face of|enemies of|their|and|before|face of|those seeking|lives of|their|and|I will bring|upon|them|harm|[marks the object]|heat of|anger of|my|declaration of|Yahweh|and|I will send|after|them|[marks the object]|the|sword|until|consuming of|my|[marks the object]|them",
+      "direct": "1:And|2:I will terrify|4:Elam|5,6:before|8:their|7:enemies|9:and|10,11:before|12:those seeking|14:their|13:lives|.|15:And|16:I will bring|19:harm|17:upon|18:them|,|21:the heat of|23:my|22:anger|,”|24:declares|25:Yahweh|,|“|26:and|27:I will send|31:the|32:sword|28:after|29:them|33:until|35:I|34:consume|37:them|.",
+      "omit": {
+        "3": "Direct-object marker not separately expressed in English",
+        "20": "Direct-object marker not separately expressed in English",
+        "30": "Direct-object marker not separately expressed in English",
+        "36": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wə|haḥtattî|ʾeṯ|ʿêlām|li|p̄ənê|ʾōyḇê|hem|wə|li|p̄ənê|məḇaqqəšê|nap̄šā|m|wə|hēḇēʾṯî|ʿălê|hem|rāʿāh|ʾeṯ|ḥărôn|ʾappî|y|nəʾum|YHWH|wə|šillaḥttî|ʾaḥărê|hem|ʾeṯ|ha|ḥereḇ|ʿaḏ|kallôṯî|y|ʾôṯā|m",
+      "notes": [
+        "Hebrew names harm, apposed by the heat of Yahweh’s anger; Greek has “according to the anger of my wrath” and explicitly identifies the sword as his."
+      ]
+    }
+  },
+  "38": {
+    "mt": {
+      "literal": "and|I will set|throne of|my|in|Elam|and|I will destroy|from|there|a king|and|officials|declaration of|Yahweh",
+      "direct": "1:And|2:I will set|4:my|3:throne|5:in|6:Elam|7:and|8:I will destroy|11:a king|12:and|13:officials|9:from|10:there|,”|14:declares|15:Yahweh|.",
+      "omit": {},
+      "transliteration": "wə|śamtî|ḵisʾî|y|bə|ʿêlām|wə|haʾăḇaḏttî|mi|ššām|meleḵ|wə|śārîm|nəʾum|YHWH",
+      "notes": [
+        "Swete speaks of sending away the king and nobles instead of destroying them."
+      ]
+    }
+  },
+  "39": {
+    "mt": {
+      "literal": "and|it will happen|in|latter part of|the|days|I will return|[marks the object]|captivity of|Elam|declaration of|Yahweh",
+      "direct": "“|1:And|2:it will happen|3:in|4:the latter part of|5:the|6:days|:|7:I will restore|9:the fortunes of|10:Elam|,”|11:declares|12:Yahweh|.",
+      "omit": {
+        "8": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wə|hāyā|bə|ʾaḥărîṯ|ha|yyāmîm|ʾāšûḇ|ʾeṯ|šəḇîṯ|ʿêlām|nəʾum|YHWH",
+      "notes": [
+        "The WLC written form of return is more simply “I will return,” while its oral reading is causative “I will restore.” The paired form of captivity is also retained. Greek explicitly speaks of returning Elam’s captivity."
+      ],
+      "export_readings": true
+    }
+  }
+}
