@@ -158,7 +158,7 @@
   ],
   "potential_editorial_notes": "08-translation-notes.md",
   "unresolved_correspondence_review": "correspondence-review-queue.json",
-  "private_main_verified": "bd63a9fefae833948898373bb5bd40be593eb05f",
+  "private_main_verified": "784d3ab9a6c918131c6eaabecbaa202e5ef77d11",
   "open_queue_notes": {
     "shared_content": "Wider OT shared or partial-link candidates require context. A screen signal is not a defect. The repeated-target follow-up and book-specific review records enumerate exact adjudications.",
     "native_nt": "The original carry-through shortlist was adjudicated. Two Aramaic components intentionally retain their pinned surfaces; unresolved metadata identifiers are not inferred from a different witness. This does not imply every conceivable NT issue has been sampled.",
@@ -394,10 +394,16 @@
   },
   "wide_follow_through": {
     "prior_records": 51,
-    "new_contextual_dispositions": 151,
-    "still_open_among_selected_wide_rows": 5,
+    "new_contextual_dispositions": 156,
+    "still_open_among_selected_wide_rows": 3,
     "record": "wide-follow-through.json",
-    "limits": "Counts refer to the selected 207-row wide shortlist. The broader shared-target list is a separate open queue."
+    "limits": "All 207 selected rows have documented review; three remain unresolved. The broader shared-target list is a separate open queue.",
+    "not_yet_context_reviewed_selected_rows": 0,
+    "reviewed_unresolved_holds": [
+      "mt/wlc/Deut/4/42",
+      "mt/wlc/Job/18/15",
+      "mt/wlc/Eccl/5/15"
+    ]
   },
   "ot_relative_and_possessive_follow_through": {
     "exact": [
@@ -471,5 +477,27 @@
     "reviewed_shortlist_open": 5,
     "evidence": "28-offering-and-relative-alignments.md",
     "scope": "Direct alignment edges only; no original, transliteration, literal or direct wording changes."
+  },
+  "ot_emphatic_follow_through": {
+    "exact": [
+      "mt/wlc/1Chr/14/4",
+      "lxx/swete/Ps/103/33",
+      "mt/wlc/Lev/20/15",
+      "mt/wlc/Lev/20/16",
+      "mt/wlc/Lev/20/27",
+      "mt/wlc/Judg/13/22",
+      "mt/wlc/Judg/15/13",
+      "mt/wlc/Ezek/3/18"
+    ],
+    "retained_context": "mt/wlc/Judg/15/13 negative killing construction, separate from surely bind",
+    "evidence": "29-wide-review-and-emphasis.md",
+    "scope": "Eight direct alignment-only refinements. No English or pinned witness text changes."
+  },
+  "ot_swete_attested_fragment_sample": {
+    "grouped_dispositions": 86,
+    "distinct_native_verses": 41,
+    "wider_screen_groups": 358,
+    "evidence": "swete-fragment-shared-retained.json",
+    "scope": "Selected note-backed shared groups retained. No corpus-wide conclusion or new source correction."
   }
 }

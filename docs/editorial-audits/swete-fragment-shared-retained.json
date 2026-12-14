@@ -1,0 +1,3086 @@
+{
+  "scope": "First note-backed Greek sample; one grouped source/target decision per layer. This is not a census, not a distinct-verse count, and may overlap earlier focus audits. No wording, metadata or alignment modifications for these retained cases.",
+  "candidate_screen_groups": 358,
+  "screen_sha256": "b5334624dcd1f9b842c9e85bd0230b835c2b35a202036c227432deeb6b0ac84e",
+  "distinct_refs": 41,
+  "shared_rows_represented": 133,
+  "records": [
+    {
+      "ref": "lxx/swete/Gen/4/9",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Gen/4/9/src/23/1",
+        "lxx/swete/Gen/4/9/src/24/1"
+      ],
+      "lemma": "pilot-grc:εἰμί",
+      "source": [
+        "εἰ",
+        "μί"
+      ],
+      "morph": [
+        "V.PRES.ACT.IND.1SG",
+        "V.PRES.ACT.IND.1SG"
+      ],
+      "targets": [
+        "Am"
+      ],
+      "edges": [
+        [
+          [
+            "25"
+          ],
+          [
+            "Am"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pinned transcription splits the last copula as εἰ μί’. Those two fragments are read together for translation and have separate source offsets."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/9/20",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Gen/9/20/src/4/1",
+        "lxx/swete/Gen/9/20/src/5/1"
+      ],
+      "lemma": "pilot-grc:ἄνθρωπος",
+      "source": [
+        "ἄνθρω",
+        "πος"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "man"
+      ],
+      "edges": [
+        [
+          [
+            "5"
+          ],
+          [
+            "man"
+          ]
+        ]
+      ],
+      "notes": [
+        "The source splits ἄνθρωπος across a line. Both parts link to ‘man’."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/9/20",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Gen/9/20/src/4/1",
+        "lxx/swete/Gen/9/20/src/5/1"
+      ],
+      "lemma": "pilot-grc:ἄνθρωπος",
+      "source": [
+        "ἄνθρω",
+        "πος"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "man"
+      ],
+      "edges": [
+        [
+          [
+            "4"
+          ],
+          [
+            "man"
+          ]
+        ]
+      ],
+      "notes": [
+        "The source splits ἄνθρωπος across a line. Both parts link to ‘man’."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/15/8",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Gen/15/8/src/10/1",
+        "lxx/swete/Gen/15/8/src/9/1"
+      ],
+      "lemma": "pilot-grc:κληρονομέω",
+      "source": [
+        "ρονομήσω",
+        "κλη"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "I",
+        "will",
+        "inherit"
+      ],
+      "edges": [
+        [
+          [
+            "14",
+            "15",
+            "16"
+          ],
+          [
+            "I",
+            "will",
+            "inherit"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pin splits the inheritance verb across a line. Both pieces link to the direct translation."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/15/8",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Gen/15/8/src/10/1",
+        "lxx/swete/Gen/15/8/src/9/1"
+      ],
+      "lemma": "pilot-grc:κληρονομέω",
+      "source": [
+        "ρονομήσω",
+        "κλη"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "I",
+        "will",
+        "inherit"
+      ],
+      "edges": [
+        [
+          [
+            "12",
+            "13",
+            "14"
+          ],
+          [
+            "I",
+            "will",
+            "inherit"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pin splits the inheritance verb across a line. Both pieces link to the direct translation."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/15/17",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Gen/15/17/src/23/1",
+        "lxx/swete/Gen/15/17/src/24/1"
+      ],
+      "lemma": "pilot-grc:οὗτος",
+      "source": [
+        "τού",
+        "τῶν"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "these"
+      ],
+      "edges": [
+        [
+          [
+            "26"
+          ],
+          [
+            "these"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek text has a flame and plural torches rather than the Hebrew darkness and singular torch. The final demonstrative is split across a line."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/15/17",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Gen/15/17/src/23/1",
+        "lxx/swete/Gen/15/17/src/24/1"
+      ],
+      "lemma": "pilot-grc:οὗτος",
+      "source": [
+        "τού",
+        "τῶν"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "these"
+      ],
+      "edges": [
+        [
+          [
+            "26"
+          ],
+          [
+            "these"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek text has a flame and plural torches rather than the Hebrew darkness and singular torch. The final demonstrative is split across a line."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/16/11",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Gen/16/11/src/25/1",
+        "lxx/swete/Gen/16/11/src/26/1"
+      ],
+      "lemma": "pilot-grc:ταπείνωσις",
+      "source": [
+        "ταπει",
+        "νώσει"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "humiliation"
+      ],
+      "edges": [
+        [
+          [
+            "39"
+          ],
+          [
+            "humiliation"
+          ]
+        ]
+      ],
+      "notes": [
+        "The word for humiliation is split across lines. Both fragments are retained and linked. The pin spells ‘you will call’ κολέσεις."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/16/11",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Gen/16/11/src/25/1",
+        "lxx/swete/Gen/16/11/src/26/1"
+      ],
+      "lemma": "pilot-grc:ταπείνωσις",
+      "source": [
+        "ταπει",
+        "νώσει"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "abasement"
+      ],
+      "edges": [
+        [
+          [
+            "34"
+          ],
+          [
+            "abasement"
+          ]
+        ]
+      ],
+      "notes": [
+        "The word for humiliation is split across lines. Both fragments are retained and linked. The pin spells ‘you will call’ κολέσεις."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/18/2",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Gen/18/2/src/24/1",
+        "lxx/swete/Gen/18/2/src/25/1"
+      ],
+      "lemma": "pilot-grc:σκηνή",
+      "source": [
+        "σκη",
+        "νῆς"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "tent"
+      ],
+      "edges": [
+        [
+          [
+            "38"
+          ],
+          [
+            "tent"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pin spells the word for ‘above’ ἐράνω and splits the word for ‘tent’. Both fragments have the same direct-English link."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/18/2",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Gen/18/2/src/24/1",
+        "lxx/swete/Gen/18/2/src/25/1"
+      ],
+      "lemma": "pilot-grc:σκηνή",
+      "source": [
+        "σκη",
+        "νῆς"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "tent"
+      ],
+      "edges": [
+        [
+          [
+            "30"
+          ],
+          [
+            "tent"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pin spells the word for ‘above’ ἐράνω and splits the word for ‘tent’. Both fragments have the same direct-English link."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/18/5",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Gen/18/5/src/10/1",
+        "lxx/swete/Gen/18/5/src/9/1"
+      ],
+      "lemma": "pilot-grc:παρέρχομαι",
+      "source": [
+        "λεύσεσθε",
+        "παρε"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "you",
+        "will",
+        "continue"
+      ],
+      "edges": [
+        [
+          [
+            "16",
+            "17",
+            "18"
+          ],
+          [
+            "you",
+            "will",
+            "continue"
+          ]
+        ]
+      ],
+      "notes": [
+        "Swete says ‘you will eat’ and uses a singular ‘he said’ for the reply. The pin splits ‘you will pass on’."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/18/5",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Gen/18/5/src/10/1",
+        "lxx/swete/Gen/18/5/src/9/1"
+      ],
+      "lemma": "pilot-grc:παρέρχομαι",
+      "source": [
+        "λεύσεσθε",
+        "παρε"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "you",
+        "will",
+        "pass"
+      ],
+      "edges": [
+        [
+          [
+            "13",
+            "14",
+            "15"
+          ],
+          [
+            "you",
+            "will",
+            "pass"
+          ]
+        ]
+      ],
+      "notes": [
+        "Swete says ‘you will eat’ and uses a singular ‘he said’ for the reply. The pin splits ‘you will pass on’."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/18/8",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Gen/18/8/src/3/1",
+        "lxx/swete/Gen/18/8/src/4/1"
+      ],
+      "lemma": "pilot-grc:βούτυρον",
+      "source": [
+        "βού",
+        "τυρον"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "butter"
+      ],
+      "edges": [
+        [
+          [
+            "4"
+          ],
+          [
+            "butter"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pin splits ‘butter’. The Greek places the visitors' eating before the description of Abraham standing beside them."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/18/8",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Gen/18/8/src/3/1",
+        "lxx/swete/Gen/18/8/src/4/1"
+      ],
+      "lemma": "pilot-grc:βούτυρον",
+      "source": [
+        "βού",
+        "τυρον"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "butter"
+      ],
+      "edges": [
+        [
+          [
+            "4"
+          ],
+          [
+            "butter"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pin splits ‘butter’. The Greek places the visitors' eating before the description of Abraham standing beside them."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/20/14",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Gen/20/14/src/11/1",
+        "lxx/swete/Gen/20/14/src/12/1"
+      ],
+      "lemma": "pilot-grc:παιδίσκη",
+      "source": [
+        "παι",
+        "δίσκας"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "female",
+        "servants"
+      ],
+      "edges": [
+        [
+          [
+            "13",
+            "14"
+          ],
+          [
+            "female",
+            "servants"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pin includes didrachms here with an unclear preceding fragment, splits ‘female servants’, and names Abram in the giving clause."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/20/14",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Gen/20/14/src/11/1",
+        "lxx/swete/Gen/20/14/src/12/1"
+      ],
+      "lemma": "pilot-grc:παιδίσκη",
+      "source": [
+        "παι",
+        "δίσκας"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "female",
+        "servants"
+      ],
+      "edges": [
+        [
+          [
+            "11",
+            "12"
+          ],
+          [
+            "female",
+            "servants"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pin includes didrachms here with an unclear preceding fragment, splits ‘female servants’, and names Abram in the giving clause."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/25/17",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Gen/25/17/src/10/1",
+        "lxx/swete/Gen/25/17/src/9/1"
+      ],
+      "lemma": "pilot-grc:τριάκοντα",
+      "source": [
+        "κοντα",
+        "τριά"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "137"
+      ],
+      "edges": [
+        [
+          [
+            "12"
+          ],
+          [
+            "137"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek divides the number thirty into two pieces."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/25/17",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Gen/25/17/src/10/1",
+        "lxx/swete/Gen/25/17/src/9/1"
+      ],
+      "lemma": "pilot-grc:τριάκοντα",
+      "source": [
+        "κοντα",
+        "τριά"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "thirty"
+      ],
+      "edges": [
+        [
+          [
+            "12"
+          ],
+          [
+            "thirty"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek divides the number thirty into two pieces."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/25/18",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Gen/25/18/src/10/1",
+        "lxx/swete/Gen/25/18/src/11/1"
+      ],
+      "lemma": "pilot-grc:πρόσωπον",
+      "source": [
+        "πρόσ",
+        "ωπον"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "opposite"
+      ],
+      "edges": [
+        [
+          [
+            "13"
+          ],
+          [
+            "opposite"
+          ]
+        ]
+      ],
+      "notes": [
+        "Swete has singular settlement verbs and splits the first occurrence of ‘face’."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/25/18",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Gen/25/18/src/10/1",
+        "lxx/swete/Gen/25/18/src/11/1"
+      ],
+      "lemma": "pilot-grc:πρόσωπον",
+      "source": [
+        "πρόσ",
+        "ωπον"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "face"
+      ],
+      "edges": [
+        [
+          [
+            "12"
+          ],
+          [
+            "face"
+          ]
+        ]
+      ],
+      "notes": [
+        "Swete has singular settlement verbs and splits the first occurrence of ‘face’."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/25/34",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Gen/25/34/src/21/1",
+        "lxx/swete/Gen/25/34/src/22/1"
+      ],
+      "lemma": "pilot-grc:πρωτοτοκεῖα",
+      "source": [
+        "π",
+        "ρωτοτοκεῖα"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "birthright"
+      ],
+      "edges": [
+        [
+          [
+            "25"
+          ],
+          [
+            "birthright"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pin splits the final Greek word for birthright. Both parts support one English occurrence."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/25/34",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Gen/25/34/src/21/1",
+        "lxx/swete/Gen/25/34/src/22/1"
+      ],
+      "lemma": "pilot-grc:πρωτοτοκεῖα",
+      "source": [
+        "π",
+        "ρωτοτοκεῖα"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "birthright"
+      ],
+      "edges": [
+        [
+          [
+            "25"
+          ],
+          [
+            "birthright"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pin splits the final Greek word for birthright. Both parts support one English occurrence."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/26/7",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Gen/26/7/src/1/1",
+        "lxx/swete/Gen/26/7/src/2/1"
+      ],
+      "lemma": "pilot-grc:ἐπερωτάω",
+      "source": [
+        "ἐπηρώ",
+        "τησαν"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "asked"
+      ],
+      "edges": [
+        [
+          [
+            "7"
+          ],
+          [
+            "asked"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pin splits the opening verb and runs the article into the word for place in the second occurrence."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/26/7",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Gen/26/7/src/1/1",
+        "lxx/swete/Gen/26/7/src/2/1"
+      ],
+      "lemma": "pilot-grc:ἐπερωτάω",
+      "source": [
+        "ἐπηρώ",
+        "τησαν"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "asked"
+      ],
+      "edges": [
+        [
+          [
+            "1"
+          ],
+          [
+            "asked"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pin splits the opening verb and runs the article into the word for place in the second occurrence."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/26/18",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Gen/26/18/src/30/1",
+        "lxx/swete/Gen/26/18/src/31/1"
+      ],
+      "lemma": "pilot-grc:ἐπονομάζω",
+      "source": [
+        "ἐπω",
+        "νόμασεν"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "gave"
+      ],
+      "edges": [
+        [
+          [
+            "37"
+          ],
+          [
+            "gave"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pin splits the first occurrence of the verb for naming."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/26/18",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Gen/26/18/src/30/1",
+        "lxx/swete/Gen/26/18/src/31/1"
+      ],
+      "lemma": "pilot-grc:ἐπονομάζω",
+      "source": [
+        "ἐπω",
+        "νόμασεν"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "named"
+      ],
+      "edges": [
+        [
+          [
+            "34"
+          ],
+          [
+            "named"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pin splits the first occurrence of the verb for naming."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/27/15",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Gen/27/15/src/11/1",
+        "lxx/swete/Gen/27/15/src/12/1"
+      ],
+      "lemma": "pilot-grc:πρεσβύτερος",
+      "source": [
+        "πρέσβυ",
+        "τέρου"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "elder"
+      ],
+      "edges": [
+        [
+          [
+            "11"
+          ],
+          [
+            "elder"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pin splits the word for elder."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/27/15",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Gen/27/15/src/11/1",
+        "lxx/swete/Gen/27/15/src/12/1"
+      ],
+      "lemma": "pilot-grc:πρεσβύτερος",
+      "source": [
+        "πρέσβυ",
+        "τέρου"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "elder"
+      ],
+      "edges": [
+        [
+          [
+            "13"
+          ],
+          [
+            "elder"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pin splits the word for elder."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/28/3",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Gen/28/3/src/5/1",
+        "lxx/swete/Gen/28/3/src/6/1"
+      ],
+      "lemma": "pilot-grc:εὐλογέω",
+      "source": [
+        "εὐλο",
+        "γήσαι"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "may",
+        "bless"
+      ],
+      "edges": [
+        [
+          [
+            "2"
+          ],
+          [
+            "may"
+          ]
+        ],
+        [
+          [
+            "5"
+          ],
+          [
+            "bless"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pin splits the verb for blessing. Greek has “my God” and plural assemblies."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/28/3",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Gen/28/3/src/5/1",
+        "lxx/swete/Gen/28/3/src/6/1"
+      ],
+      "lemma": "pilot-grc:εὐλογέω",
+      "source": [
+        "εὐλο",
+        "γήσαι"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "may",
+        "bless"
+      ],
+      "edges": [
+        [
+          [
+            "5",
+            "6"
+          ],
+          [
+            "may",
+            "bless"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pin splits the verb for blessing. Greek has “my God” and plural assemblies."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/29/24",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Gen/29/24/src/10/1",
+        "lxx/swete/Gen/29/24/src/11/1"
+      ],
+      "lemma": "pilot-grc:παιδίσκη",
+      "source": [
+        "παι",
+        "δίσκην"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "servant"
+      ],
+      "edges": [
+        [
+          [
+            "7"
+          ],
+          [
+            "servant"
+          ]
+        ]
+      ],
+      "notes": [
+        "The first occurrence of the word for servant is split across two tokens."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/29/24",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Gen/29/24/src/10/1",
+        "lxx/swete/Gen/29/24/src/11/1"
+      ],
+      "lemma": "pilot-grc:παιδίσκη",
+      "source": [
+        "παι",
+        "δίσκην"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "servant"
+      ],
+      "edges": [
+        [
+          [
+            "11"
+          ],
+          [
+            "servant"
+          ]
+        ]
+      ],
+      "notes": [
+        "The first occurrence of the word for servant is split across two tokens."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/29/30",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Gen/29/30/src/15/1",
+        "lxx/swete/Gen/29/30/src/16/1"
+      ],
+      "lemma": "pilot-grc:ἕτερος",
+      "source": [
+        "ἕτε",
+        "ῥα"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "another"
+      ],
+      "edges": [
+        [
+          [
+            "20"
+          ],
+          [
+            "another"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pin splits “other” across two tokens."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/29/30",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Gen/29/30/src/15/1",
+        "lxx/swete/Gen/29/30/src/16/1"
+      ],
+      "lemma": "pilot-grc:ἕτερος",
+      "source": [
+        "ἕτε",
+        "ῥα"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "other"
+      ],
+      "edges": [
+        [
+          [
+            "18"
+          ],
+          [
+            "other"
+          ]
+        ]
+      ],
+      "notes": [
+        "The pin splits “other” across two tokens."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/30/43",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Gen/30/43/src/17/1",
+        "lxx/swete/Gen/30/43/src/18/1"
+      ],
+      "lemma": "pilot-grc:παιδίσκη",
+      "source": [
+        "παι",
+        "δίσκοι"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "female",
+        "servants"
+      ],
+      "edges": [
+        [
+          [
+            "19",
+            "20"
+          ],
+          [
+            "female",
+            "servants"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek explicitly adds cattle and splits the word for female servants across two tokens."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/30/43",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Gen/30/43/src/17/1",
+        "lxx/swete/Gen/30/43/src/18/1"
+      ],
+      "lemma": "pilot-grc:παιδίσκη",
+      "source": [
+        "παι",
+        "δίσκοι"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "female",
+        "servants"
+      ],
+      "edges": [
+        [
+          [
+            "21",
+            "22"
+          ],
+          [
+            "female",
+            "servants"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek explicitly adds cattle and splits the word for female servants across two tokens."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/36/2",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Gen/36/2/src/13/1",
+        "lxx/swete/Gen/36/2/src/14/1"
+      ],
+      "lemma": "pilot-grc:θυγάτηρ",
+      "source": [
+        "θυγα",
+        "τέρα"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "daughter"
+      ],
+      "edges": [
+        [
+          [
+            "17"
+          ],
+          [
+            "daughter"
+          ]
+        ]
+      ],
+      "notes": [
+        "The first Greek word for daughter is split across two source tokens. Both parts share that English rendering."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/36/2",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Gen/36/2/src/13/1",
+        "lxx/swete/Gen/36/2/src/14/1"
+      ],
+      "lemma": "pilot-grc:θυγάτηρ",
+      "source": [
+        "θυγα",
+        "τέρα"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "daughter"
+      ],
+      "edges": [
+        [
+          [
+            "15"
+          ],
+          [
+            "daughter"
+          ]
+        ]
+      ],
+      "notes": [
+        "The first Greek word for daughter is split across two source tokens. Both parts share that English rendering."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/36/18",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Gen/36/18/src/14/1",
+        "lxx/swete/Gen/36/18/src/15/1"
+      ],
+      "lemma": "pilot-grc:ἡγεμών",
+      "source": [
+        "ἦγε",
+        "μόνες"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "chiefs"
+      ],
+      "edges": [
+        [
+          [
+            "25"
+          ],
+          [
+            "chiefs"
+          ]
+        ]
+      ],
+      "notes": [
+        "The word for wife survives as an ending. The final word for chiefs is split across tokens."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/36/18",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Gen/36/18/src/14/1",
+        "lxx/swete/Gen/36/18/src/15/1"
+      ],
+      "lemma": "pilot-grc:ἡγεμών",
+      "source": [
+        "ἦγε",
+        "μόνες"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "chiefs"
+      ],
+      "edges": [
+        [
+          [
+            "16"
+          ],
+          [
+            "chiefs"
+          ]
+        ]
+      ],
+      "notes": [
+        "The word for wife survives as an ending. The final word for chiefs is split across tokens."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/40/17",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Gen/40/17/src/22/1",
+        "lxx/swete/Gen/40/17/src/23/1"
+      ],
+      "lemma": "pilot-grc:οὐρανός",
+      "source": [
+        "οὐρα",
+        "νοῦ"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "sky"
+      ],
+      "edges": [
+        [
+          [
+            "28"
+          ],
+          [
+            "sky"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek word for sky is split between two source tokens."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/40/17",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Gen/40/17/src/22/1",
+        "lxx/swete/Gen/40/17/src/23/1"
+      ],
+      "lemma": "pilot-grc:οὐρανός",
+      "source": [
+        "οὐρα",
+        "νοῦ"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "sky"
+      ],
+      "edges": [
+        [
+          [
+            "25"
+          ],
+          [
+            "sky"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek word for sky is split between two source tokens."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/41/34",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Gen/41/34/src/11/1",
+        "lxx/swete/Gen/41/34/src/12/1"
+      ],
+      "lemma": "pilot-grc:ἀποπεμπτόω",
+      "source": [
+        "ἀπο",
+        "πεμπτωσάτωσαν"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "let",
+        "them",
+        "collect",
+        "a",
+        "fifth"
+      ],
+      "edges": [
+        [
+          [
+            "14",
+            "15",
+            "16",
+            "17",
+            "18"
+          ],
+          [
+            "let",
+            "them",
+            "collect",
+            "a",
+            "fifth"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek verb for taking a fifth is split across two source tokens."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/41/34",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Gen/41/34/src/11/1",
+        "lxx/swete/Gen/41/34/src/12/1"
+      ],
+      "lemma": "pilot-grc:ἀποπεμπτόω",
+      "source": [
+        "ἀπο",
+        "πεμπτωσάτωσαν"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "let",
+        "them",
+        "take",
+        "a",
+        "fifth"
+      ],
+      "edges": [
+        [
+          [
+            "14",
+            "15",
+            "16",
+            "17",
+            "18"
+          ],
+          [
+            "let",
+            "them",
+            "take",
+            "a",
+            "fifth"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek verb for taking a fifth is split across two source tokens."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/41/42",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Gen/41/42/src/20/1",
+        "lxx/swete/Gen/41/42/src/21/1"
+      ],
+      "lemma": "pilot-grc:βύσσινος",
+      "source": [
+        "βυσ",
+        "σίνην"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "fine",
+        "linen"
+      ],
+      "edges": [
+        [
+          [
+            "27",
+            "28"
+          ],
+          [
+            "fine",
+            "linen"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek word for fine linen is split. The standalone printer marker stays in the original only."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/41/42",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Gen/41/42/src/20/1",
+        "lxx/swete/Gen/41/42/src/21/1"
+      ],
+      "lemma": "pilot-grc:βύσσινος",
+      "source": [
+        "βυσ",
+        "σίνην"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "fine",
+        "linen"
+      ],
+      "edges": [
+        [
+          [
+            "22",
+            "23"
+          ],
+          [
+            "fine",
+            "linen"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek word for fine linen is split. The standalone printer marker stays in the original only."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/48/7",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Gen/48/7/src/35/1",
+        "lxx/swete/Gen/48/7/src/36/1"
+      ],
+      "lemma": "pilot-grc:ἱππόδρομος",
+      "source": [
+        "ἱππο",
+        "δρόμου"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "horse",
+        "track"
+      ],
+      "edges": [
+        [
+          [
+            "52",
+            "53"
+          ],
+          [
+            "horse",
+            "track"
+          ]
+        ]
+      ],
+      "notes": [
+        "Greek names Mesopotamia of Syria and a horse track. The second Greek occurrence of horse track is split across source tokens."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Gen/48/7",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Gen/48/7/src/35/1",
+        "lxx/swete/Gen/48/7/src/36/1"
+      ],
+      "lemma": "pilot-grc:ἱππόδρομος",
+      "source": [
+        "ἱππο",
+        "δρόμου"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "horse",
+        "track"
+      ],
+      "edges": [
+        [
+          [
+            "49",
+            "50"
+          ],
+          [
+            "horse",
+            "track"
+          ]
+        ]
+      ],
+      "notes": [
+        "Greek names Mesopotamia of Syria and a horse track. The second Greek occurrence of horse track is split across source tokens."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/3/15",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Exod/3/15/src/37/1",
+        "lxx/swete/Exod/3/15/src/38/1"
+      ],
+      "lemma": "pilot-grc:μνημόσυνον",
+      "source": [
+        "μνη",
+        "μόσυνον"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "memorial"
+      ],
+      "edges": [
+        [
+          [
+            "59"
+          ],
+          [
+            "memorial"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek word for memorial spans two pinned pieces, linked as one occurrence."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/3/15",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Exod/3/15/src/37/1",
+        "lxx/swete/Exod/3/15/src/38/1"
+      ],
+      "lemma": "pilot-grc:μνημόσυνον",
+      "source": [
+        "μνη",
+        "μόσυνον"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "memorial"
+      ],
+      "edges": [
+        [
+          [
+            "47"
+          ],
+          [
+            "memorial"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek word for memorial spans two pinned pieces, linked as one occurrence."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/13/20",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Exod/13/20/src/8/1",
+        "lxx/swete/Exod/13/20/src/9/1"
+      ],
+      "lemma": "pilot-grc:στρατοπεδεύω",
+      "source": [
+        "ἐστρατο",
+        "πέδευσαν"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "camped"
+      ],
+      "edges": [
+        [
+          [
+            "11"
+          ],
+          [
+            "camped"
+          ]
+        ]
+      ],
+      "notes": [
+        "The camp verb is broken across two written forms. Both pieces retain distinct source positions."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/13/20",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Exod/13/20/src/8/1",
+        "lxx/swete/Exod/13/20/src/9/1"
+      ],
+      "lemma": "pilot-grc:στρατοπεδεύω",
+      "source": [
+        "ἐστρατο",
+        "πέδευσαν"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "camped"
+      ],
+      "edges": [
+        [
+          [
+            "11"
+          ],
+          [
+            "camped"
+          ]
+        ]
+      ],
+      "notes": [
+        "The camp verb is broken across two written forms. Both pieces retain distinct source positions."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/18/16",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Exod/18/16/src/13/1",
+        "lxx/swete/Exod/18/16/src/14/1"
+      ],
+      "lemma": "pilot-grc:συμβιβάζω",
+      "source": [
+        "συμβι",
+        "βάζω"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "teach"
+      ],
+      "edges": [
+        [
+          [
+            "19"
+          ],
+          [
+            "teach"
+          ]
+        ]
+      ],
+      "notes": [
+        "The source writes the teaching verb as two pieces."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/18/16",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Exod/18/16/src/13/1",
+        "lxx/swete/Exod/18/16/src/14/1"
+      ],
+      "lemma": "pilot-grc:συμβιβάζω",
+      "source": [
+        "συμβι",
+        "βάζω"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "I",
+        "teach"
+      ],
+      "edges": [
+        [
+          [
+            "18",
+            "19"
+          ],
+          [
+            "I",
+            "teach"
+          ]
+        ]
+      ],
+      "notes": [
+        "The source writes the teaching verb as two pieces."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/19/9",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Exod/19/9/src/8/1",
+        "lxx/swete/Exod/19/9/src/9/1"
+      ],
+      "lemma": "pilot-grc:παραγίνομαι",
+      "source": [
+        "παραγί",
+        "νομαι"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "am",
+        "coming"
+      ],
+      "edges": [
+        [
+          [
+            "12",
+            "13"
+          ],
+          [
+            "am",
+            "coming"
+          ]
+        ]
+      ],
+      "notes": [
+        "The verb for arriving is written in two pieces in the pin."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/19/9",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Exod/19/9/src/8/1",
+        "lxx/swete/Exod/19/9/src/9/1"
+      ],
+      "lemma": "pilot-grc:παραγίνομαι",
+      "source": [
+        "παραγί",
+        "νομαι"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "am",
+        "coming"
+      ],
+      "edges": [
+        [
+          [
+            "9",
+            "10"
+          ],
+          [
+            "am",
+            "coming"
+          ]
+        ]
+      ],
+      "notes": [
+        "The verb for arriving is written in two pieces in the pin."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/19/13",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Exod/19/13/src/25/1",
+        "lxx/swete/Exod/19/13/src/26/1"
+      ],
+      "lemma": "pilot-grc:σάλπιγξ",
+      "source": [
+        "σάλ",
+        "πιγγες"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "trumpets"
+      ],
+      "edges": [
+        [
+          [
+            "41"
+          ],
+          [
+            "trumpets"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek mentions sounds, trumpets and cloud before ascent. Its word for trumpets is split in the pin."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/19/13",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Exod/19/13/src/25/1",
+        "lxx/swete/Exod/19/13/src/26/1"
+      ],
+      "lemma": "pilot-grc:σάλπιγξ",
+      "source": [
+        "σάλ",
+        "πιγγες"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "trumpets"
+      ],
+      "edges": [
+        [
+          [
+            "38"
+          ],
+          [
+            "trumpets"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek mentions sounds, trumpets and cloud before ascent. Its word for trumpets is split in the pin."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/19/16",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Exod/19/16/src/1/1",
+        "lxx/swete/Exod/19/16/src/2/1"
+      ],
+      "lemma": "pilot-grc:γίνομαι",
+      "source": [
+        "Ἐγέ",
+        "νετο"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "it",
+        "happened"
+      ],
+      "edges": [
+        [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "it",
+            "happened"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek opening verb is divided in the pin and the final word for the camp is truncated."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/20/6",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Exod/20/6/src/13/1",
+        "lxx/swete/Exod/20/6/src/14/1"
+      ],
+      "lemma": "pilot-grc:πρόσταγμα",
+      "source": [
+        "προσ",
+        "τάγματά"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "commandments"
+      ],
+      "edges": [
+        [
+          [
+            "15"
+          ],
+          [
+            "commandments"
+          ]
+        ]
+      ],
+      "notes": [
+        "The word for commandments is divided in the pinned source."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/20/6",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Exod/20/6/src/13/1",
+        "lxx/swete/Exod/20/6/src/14/1"
+      ],
+      "lemma": "pilot-grc:πρόσταγμα",
+      "source": [
+        "προσ",
+        "τάγματά"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "commandments"
+      ],
+      "edges": [
+        [
+          [
+            "17"
+          ],
+          [
+            "commandments"
+          ]
+        ]
+      ],
+      "notes": [
+        "The word for commandments is divided in the pinned source."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/20/11",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Exod/20/11/src/18/1",
+        "lxx/swete/Exod/20/11/src/19/1"
+      ],
+      "lemma": "pilot-grc:καταπαύω",
+      "source": [
+        "κατέ",
+        "παῦσεν"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "rested"
+      ],
+      "edges": [
+        [
+          [
+            "21"
+          ],
+          [
+            "rested"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek names the seventh day and omits the sea from the creation list. The verb for resting is divided in the source."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/20/11",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Exod/20/11/src/18/1",
+        "lxx/swete/Exod/20/11/src/19/1"
+      ],
+      "lemma": "pilot-grc:καταπαύω",
+      "source": [
+        "κατέ",
+        "παῦσεν"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "rested"
+      ],
+      "edges": [
+        [
+          [
+            "20"
+          ],
+          [
+            "rested"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek names the seventh day and omits the sea from the creation list. The verb for resting is divided in the source."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/20/17",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Exod/20/17/src/2/1",
+        "lxx/swete/Exod/20/17/src/3/1"
+      ],
+      "lemma": "pilot-grc:ἐπιθυμέω",
+      "source": [
+        "ἔπι",
+        "θυμήσεις"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "You",
+        "shall",
+        "covet"
+      ],
+      "edges": [
+        [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "You",
+            "shall"
+          ]
+        ],
+        [
+          [
+            "4"
+          ],
+          [
+            "covet"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek puts the neighbor’s wife before his house and names the field separately. The first verb is divided."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/20/17",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Exod/20/17/src/2/1",
+        "lxx/swete/Exod/20/17/src/3/1"
+      ],
+      "lemma": "pilot-grc:ἐπιθυμέω",
+      "source": [
+        "ἔπι",
+        "θυμήσεις"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "you",
+        "shall",
+        "desire"
+      ],
+      "edges": [
+        [
+          [
+            "2",
+            "3",
+            "4"
+          ],
+          [
+            "you",
+            "shall",
+            "desire"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek puts the neighbor’s wife before his house and names the field separately. The first verb is divided."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/21/5",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Exod/21/5/src/19/1",
+        "lxx/swete/Exod/21/5/src/20/1"
+      ],
+      "lemma": "pilot-grc:ἐλεύθερος",
+      "source": [
+        "ἕλεν",
+        "θέρος"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "free"
+      ],
+      "edges": [
+        [
+          [
+            "26"
+          ],
+          [
+            "free"
+          ]
+        ]
+      ],
+      "notes": [
+        "The last word is split and malformed in the pin. The pieces are read together as “free.”"
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/21/5",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Exod/21/5/src/19/1",
+        "lxx/swete/Exod/21/5/src/20/1"
+      ],
+      "lemma": "pilot-grc:ἐλεύθερος",
+      "source": [
+        "ἕλεν",
+        "θέρος"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "free"
+      ],
+      "edges": [
+        [
+          [
+            "23"
+          ],
+          [
+            "free"
+          ]
+        ]
+      ],
+      "notes": [
+        "The last word is split and malformed in the pin. The pieces are read together as “free.”"
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/21/14",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Exod/21/14/src/7/1",
+        "lxx/swete/Exod/21/14/src/8/1"
+      ],
+      "lemma": "pilot-grc:ἀποκτείνω",
+      "source": [
+        "ἀπο",
+        "κτεῖναι"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "to",
+        "kill"
+      ],
+      "edges": [
+        [
+          [
+            "7",
+            "8"
+          ],
+          [
+            "to",
+            "kill"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek explicitly mentions flight to the altar. The verb for killing is written in two pieces."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/21/14",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Exod/21/14/src/7/1",
+        "lxx/swete/Exod/21/14/src/8/1"
+      ],
+      "lemma": "pilot-grc:ἀποκτείνω",
+      "source": [
+        "ἀπο",
+        "κτεῖναι"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "to",
+        "kill"
+      ],
+      "edges": [
+        [
+          [
+            "7",
+            "8"
+          ],
+          [
+            "to",
+            "kill"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek explicitly mentions flight to the altar. The verb for killing is written in two pieces."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/24/5",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Exod/24/5/src/2/1",
+        "lxx/swete/Exod/24/5/src/3/1"
+      ],
+      "lemma": "pilot-grc:ἐξαποστέλλω",
+      "source": [
+        "ἐξαπέ",
+        "στειλεν"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "he",
+        "sent"
+      ],
+      "edges": [
+        [
+          [
+            "2",
+            "3"
+          ],
+          [
+            "he",
+            "sent"
+          ]
+        ]
+      ],
+      "notes": [
+        "The sent and burnt offering forms are split in the pinned Greek."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/24/5",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Exod/24/5/src/11/1",
+        "lxx/swete/Exod/24/5/src/12/1"
+      ],
+      "lemma": "pilot-grc:ὁλοκαύτωμα",
+      "source": [
+        "ὁλοκαυ",
+        "τώματα"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "burnt",
+        "offerings"
+      ],
+      "edges": [
+        [
+          [
+            "16",
+            "17"
+          ],
+          [
+            "burnt",
+            "offerings"
+          ]
+        ]
+      ],
+      "notes": [
+        "The sent and burnt offering forms are split in the pinned Greek."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/24/5",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Exod/24/5/src/2/1",
+        "lxx/swete/Exod/24/5/src/3/1"
+      ],
+      "lemma": "pilot-grc:ἐξαποστέλλω",
+      "source": [
+        "ἐξαπέ",
+        "στειλεν"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "sent"
+      ],
+      "edges": [
+        [
+          [
+            "2"
+          ],
+          [
+            "sent"
+          ]
+        ]
+      ],
+      "notes": [
+        "The sent and burnt offering forms are split in the pinned Greek."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/24/5",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Exod/24/5/src/11/1",
+        "lxx/swete/Exod/24/5/src/12/1"
+      ],
+      "lemma": "pilot-grc:ὁλοκαύτωμα",
+      "source": [
+        "ὁλοκαυ",
+        "τώματα"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "burnt",
+        "offerings"
+      ],
+      "edges": [
+        [
+          [
+            "15",
+            "16"
+          ],
+          [
+            "burnt",
+            "offerings"
+          ]
+        ]
+      ],
+      "notes": [
+        "The sent and burnt offering forms are split in the pinned Greek."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/24/8",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Exod/24/8/src/15/1",
+        "lxx/swete/Exod/24/8/src/16/1"
+      ],
+      "lemma": "pilot-grc:διαθήκη",
+      "source": [
+        "δια",
+        "θήκης"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "covenant"
+      ],
+      "edges": [
+        [
+          [
+            "22"
+          ],
+          [
+            "covenant"
+          ]
+        ]
+      ],
+      "notes": [
+        "The word for covenant is written in two pieces."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/24/8",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Exod/24/8/src/15/1",
+        "lxx/swete/Exod/24/8/src/16/1"
+      ],
+      "lemma": "pilot-grc:διαθήκη",
+      "source": [
+        "δια",
+        "θήκης"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "covenant"
+      ],
+      "edges": [
+        [
+          [
+            "18"
+          ],
+          [
+            "covenant"
+          ]
+        ]
+      ],
+      "notes": [
+        "The word for covenant is written in two pieces."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/24/12",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Exod/24/12/src/29/1",
+        "lxx/swete/Exod/24/12/src/30/1"
+      ],
+      "lemma": "pilot-grc:νομοθετέω",
+      "source": [
+        "νομο",
+        "θετῆσαι"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "to",
+        "give",
+        "laws"
+      ],
+      "edges": [
+        [
+          [
+            "37",
+            "38",
+            "39"
+          ],
+          [
+            "to",
+            "give",
+            "laws"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek retains the remainder of the chapter in a single record. It uses a plural subject for writing the tablets, repeats Joshua as a companion at the second ascent, and omits ‘days’ after the first forty. The Greek has several split or malformed words, which remain as written."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/24/12",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Exod/24/12/src/129/1",
+        "lxx/swete/Exod/24/12/src/130/1"
+      ],
+      "lemma": "pilot-grc:ἐναντίον",
+      "source": [
+        "ἐναν",
+        "τίον"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "before"
+      ],
+      "edges": [
+        [
+          [
+            "173"
+          ],
+          [
+            "before"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek retains the remainder of the chapter in a single record. It uses a plural subject for writing the tablets, repeats Joshua as a companion at the second ascent, and omits ‘days’ after the first forty. The Greek has several split or malformed words, which remain as written."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/24/12",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Exod/24/12/src/29/1",
+        "lxx/swete/Exod/24/12/src/30/1"
+      ],
+      "lemma": "pilot-grc:νομοθετέω",
+      "source": [
+        "νομο",
+        "θετῆσαι"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "to",
+        "give",
+        "laws"
+      ],
+      "edges": [
+        [
+          [
+            "35",
+            "36",
+            "37"
+          ],
+          [
+            "to",
+            "give",
+            "laws"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek retains the remainder of the chapter in a single record. It uses a plural subject for writing the tablets, repeats Joshua as a companion at the second ascent, and omits ‘days’ after the first forty. The Greek has several split or malformed words, which remain as written."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Exod/24/12",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Exod/24/12/src/129/1",
+        "lxx/swete/Exod/24/12/src/130/1"
+      ],
+      "lemma": "pilot-grc:ἐναντίον",
+      "source": [
+        "ἐναν",
+        "τίον"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "before"
+      ],
+      "edges": [
+        [
+          [
+            "159"
+          ],
+          [
+            "before"
+          ]
+        ]
+      ],
+      "notes": [
+        "The Greek retains the remainder of the chapter in a single record. It uses a plural subject for writing the tablets, repeats Joshua as a companion at the second ascent, and omits ‘days’ after the first forty. The Greek has several split or malformed words, which remain as written."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/1/5",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Lev/1/5/src/8/1",
+        "lxx/swete/Lev/1/5/src/9/1"
+      ],
+      "lemma": "pilot-grc:προσφέρω",
+      "source": [
+        "προσ",
+        "οίσουσιν"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "will",
+        "bring"
+      ],
+      "edges": [
+        [
+          [
+            "20",
+            "21"
+          ],
+          [
+            "will",
+            "bring"
+          ]
+        ]
+      ],
+      "notes": [
+        "Pinned split προσ / οίσουσιν and μὰ / τυρίου each denote one word. The Greek slaughter verb is plural, unlike the MT."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/1/5",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Lev/1/5/src/32/1",
+        "lxx/swete/Lev/1/5/src/33/1"
+      ],
+      "lemma": "pilot-grc:μαρτύριον",
+      "source": [
+        "μὰ",
+        "τυρίου"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "testimony"
+      ],
+      "edges": [
+        [
+          [
+            "42"
+          ],
+          [
+            "testimony"
+          ]
+        ]
+      ],
+      "notes": [
+        "Pinned split προσ / οίσουσιν and μὰ / τυρίου each denote one word. The Greek slaughter verb is plural, unlike the MT."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/1/5",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Lev/1/5/src/8/1",
+        "lxx/swete/Lev/1/5/src/9/1"
+      ],
+      "lemma": "pilot-grc:προσφέρω",
+      "source": [
+        "προσ",
+        "οίσουσιν"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "will",
+        "bring"
+      ],
+      "edges": [
+        [
+          [
+            "11",
+            "12"
+          ],
+          [
+            "will",
+            "bring"
+          ]
+        ]
+      ],
+      "notes": [
+        "Pinned split προσ / οίσουσιν and μὰ / τυρίου each denote one word. The Greek slaughter verb is plural, unlike the MT."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/1/5",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Lev/1/5/src/32/1",
+        "lxx/swete/Lev/1/5/src/33/1"
+      ],
+      "lemma": "pilot-grc:μαρτύριον",
+      "source": [
+        "μὰ",
+        "τυρίου"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "testimony"
+      ],
+      "edges": [
+        [
+          [
+            "39"
+          ],
+          [
+            "testimony"
+          ]
+        ]
+      ],
+      "notes": [
+        "Pinned split προσ / οίσουσιν and μὰ / τυρίου each denote one word. The Greek slaughter verb is plural, unlike the MT."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/2/8",
+      "layer": "direct",
+      "ids": [
+        "lxx/swete/Lev/2/8/src/18/1",
+        "lxx/swete/Lev/2/8/src/19/1"
+      ],
+      "lemma": "pilot-grc:προσεγγίζω",
+      "source": [
+        "π",
+        "ροσεγγίσας"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "having",
+        "approached"
+      ],
+      "edges": [
+        [
+          [
+            "26",
+            "27"
+          ],
+          [
+            "having",
+            "approached"
+          ]
+        ]
+      ],
+      "notes": [
+        "The split π / ροσεγγίσας is retained as two linked slots of one participle. Greek concludes with a participle that continues into the next verse."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    },
+    {
+      "ref": "lxx/swete/Lev/2/8",
+      "layer": "literal",
+      "ids": [
+        "lxx/swete/Lev/2/8/src/18/1",
+        "lxx/swete/Lev/2/8/src/19/1"
+      ],
+      "lemma": "pilot-grc:προσεγγίζω",
+      "source": [
+        "π",
+        "ροσεγγίσας"
+      ],
+      "morph": [
+        "FRAGMENT",
+        "FRAGMENT"
+      ],
+      "targets": [
+        "having",
+        "approached"
+      ],
+      "edges": [
+        [
+          [
+            "23",
+            "24"
+          ],
+          [
+            "having",
+            "approached"
+          ]
+        ]
+      ],
+      "notes": [
+        "The split π / ροσεγγίσας is retained as two linked slots of one participle. Greek concludes with a participle that continues into the next verse."
+      ],
+      "disposition": "retain_single_lexical_occurrence_across_pinned_fragments"
+    }
+  ]
+}
