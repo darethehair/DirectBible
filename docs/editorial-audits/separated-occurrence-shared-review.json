@@ -1,0 +1,218 @@
+{
+  "scope": "Twelve contextual groups from the archived 19-signal queue where distinct source positions are substantially separated. Not evidence that every shared association is correct. No new changes to these groups.",
+  "groups": [
+    {
+      "ref": "lxx/swete/Deut/22/1",
+      "layer": "direct",
+      "source_occurrences": [
+        "lxx/swete/Deut/22/1/src/1/1",
+        "lxx/swete/Deut/22/1/src/16/1"
+      ],
+      "source_forms": [
+        "Μὴ",
+        "μὴ"
+      ],
+      "target_signals": [
+        "pilot-grc:μή -> do",
+        "pilot-grc:μή -> not"
+      ],
+      "disposition": "retain",
+      "reason": "The initial negative participial setup and the resumed finite negative express a single prohibition against overlooking the animals after seeing them. Direct English does not contain two prohibitions."
+    },
+    {
+      "ref": "mt/wlc/Num/34/14",
+      "layer": "direct",
+      "source_occurrences": [
+        "mt/wlc/Num/34/14/src/04Csm/1",
+        "mt/wlc/Num/34/14/src/04daa/1"
+      ],
+      "source_forms": [
+        "לָקְח֞וּ",
+        "לָקְח֖וּ"
+      ],
+      "target_signals": [
+        "oshb:3947 -> have",
+        "oshb:3947 -> taken"
+      ],
+      "disposition": "retain",
+      "reason": "The initial finite “they took” is resumed after the long coordinated subject; both refer to the same inheritance-taking, not two independent actions in direct English."
+    },
+    {
+      "ref": "mt/wlc/Isa/7/23",
+      "layer": "direct",
+      "source_occurrences": [
+        "mt/wlc/Isa/7/23/src/23fKo/1",
+        "mt/wlc/Isa/7/23/src/23wEY/1"
+      ],
+      "source_forms": [
+        "יִֽהְיֶ֣ה",
+        "יִֽהְיֶֽה"
+      ],
+      "target_signals": [
+        "oshb:1961 -> become",
+        "oshb:1961 -> will"
+      ],
+      "disposition": "retain",
+      "reason": "The first main-clause verb is resumed at the closing result; the intervening “there are now” verb is a distinct occurrence and is not in this shared target."
+    },
+    {
+      "ref": "mt/wlc/Gen/14/23",
+      "layer": "direct",
+      "source_occurrences": [
+        "mt/wlc/Gen/14/23/src/01HFs/2",
+        "mt/wlc/Gen/14/23/src/01WgN/1"
+      ],
+      "source_forms": [
+        "אִם",
+        "אִם"
+      ],
+      "target_signals": [
+        "oshb:518 a -> nothing"
+      ],
+      "disposition": "retain",
+      "reason": "Two oath markers delimit one negative commitment expressed by “nothing”; the direct reading does not insert two negations."
+    },
+    {
+      "ref": "lxx/swete/2Chr/7/14",
+      "layer": "direct",
+      "source_occurrences": [
+        "lxx/swete/2Chr/7/14/src/13/1",
+        "lxx/swete/2Chr/7/14/src/7/1"
+      ],
+      "source_forms": [
+        "ἐπʼ",
+        "ἐφʼ"
+      ],
+      "target_signals": [
+        "pilot-grc:ἐπί -> upon"
+      ],
+      "disposition": "retain",
+      "reason": "The first prepositional relative and its resumed prepositional counterpart both express the same relationship to the people. The single target “upon” is appropriate for both prepositions; a separate exact edge already aligns “whom” to the two original pronoun occurrences."
+    },
+    {
+      "ref": "lxx/swete/2Kgs/7/2",
+      "layer": "direct",
+      "source_occurrences": [
+        "lxx/swete/2Kgs/7/2/src/10/1",
+        "lxx/swete/2Kgs/7/2/src/5/1"
+      ],
+      "source_forms": [
+        "ἐπὶ",
+        "ἐφ"
+      ],
+      "target_signals": [
+        "pilot-grc:ἐπί -> on"
+      ],
+      "disposition": "retain",
+      "reason": "The initial prepositional relative and the repeated preposition with “hand” produce just one English relation, “leaning on.” Neither original preposition points to a second prepositional action."
+    },
+    {
+      "ref": "lxx/swete/Ezek/23/22",
+      "layer": "direct",
+      "source_occurrences": [
+        "lxx/swete/Ezek/23/22/src/15/1",
+        "lxx/swete/Ezek/23/22/src/21/1"
+      ],
+      "source_forms": [
+        "ἀφʼ",
+        "ἀπʼ"
+      ],
+      "target_signals": [
+        "pilot-grc:ἀπό -> from"
+      ],
+      "disposition": "retain",
+      "reason": "Both occurrences of the preposition express withdrawal from the same group, once in the relative and once in the resumed phrase. No second English “from” is warranted there; later “from all around” is independent."
+    },
+    {
+      "ref": "lxx/swete/Ezek/23/28",
+      "layer": "direct",
+      "source_occurrences": [
+        "lxx/swete/Ezek/23/28/src/14/1",
+        "lxx/swete/Ezek/23/28/src/20/1"
+      ],
+      "source_forms": [
+        "ἀφʼ",
+        "ἀπʼ"
+      ],
+      "target_signals": [
+        "pilot-grc:ἀπό -> from"
+      ],
+      "disposition": "retain",
+      "reason": "The initial relative and resumed object each express withdrawal from the same people; both prepositions properly share one English “from.”"
+    },
+    {
+      "ref": "lxx/swete/Amos/9/12",
+      "layer": "direct",
+      "source_occurrences": [
+        "lxx/swete/Amos/9/12/src/11/1",
+        "lxx/swete/Amos/9/12/src/17/1"
+      ],
+      "source_forms": [
+        "ἐφʼ",
+        "ἐπʼ"
+      ],
+      "target_signals": [
+        "pilot-grc:ἐπί -> upon",
+        "pilot-grc:ἐπί -> whom"
+      ],
+      "disposition": "already_refined",
+      "reason": "The shared “upon” association correctly reflects the two prepositions; their overbroad association with “whom” was removed in verified 784d3ab. Keep the pronouns on “whom.”"
+    },
+    {
+      "ref": "lxx/swete/1Sam/14/16",
+      "layer": "direct",
+      "source_occurrences": [
+        "lxx/swete/1Sam/14/16/src/14/1",
+        "lxx/swete/1Sam/14/16/src/16/1"
+      ],
+      "source_forms": [
+        "τετα",
+        "ραγμένη"
+      ],
+      "target_signals": [
+        "pilot-grc:ταράσσω -> disorder",
+        "pilot-grc:ταράσσω -> into",
+        "pilot-grc:ταράσσω -> thrown"
+      ],
+      "disposition": "retain_with_pinned_damage",
+      "reason": "The dispersed printed pieces support one contextual disturbance expression rather than two events. Do not repair or reconstruct the damaged Swete surfaces; this documents the existing alignment only."
+    },
+    {
+      "ref": "lxx/swete/Judg/4/24",
+      "layer": "direct",
+      "source_occurrences": [
+        "lxx/swete/Judg/4/24/src/2/1",
+        "lxx/swete/Judg/4/24/src/7/1"
+      ],
+      "source_forms": [
+        "ἐπορεύετο",
+        "πορευομένη"
+      ],
+      "target_signals": [
+        "pilot-grc:πορεύομαι -> on",
+        "pilot-grc:πορεύομαι -> went"
+      ],
+      "disposition": "retain",
+      "reason": "A finite movement verb and a cognate participle express ongoing motion in “went on.” The following hardening verb stays independently linked."
+    },
+    {
+      "ref": "mt/wlc/Num/2/9",
+      "layer": "direct",
+      "source_occurrences": [
+        "mt/wlc/Num/2/9/src/043V4/1",
+        "mt/wlc/Num/2/9/src/04mSF/1",
+        "mt/wlc/Num/2/9/src/04rWk/1"
+      ],
+      "source_forms": [
+        "אֶ֜לֶף",
+        "אֲלָפִ֥ים",
+        "אֶ֛לֶף"
+      ],
+      "target_signals": [
+        "oshb:505 -> thousand"
+      ],
+      "disposition": "retain",
+      "reason": "Three components for thousand combine in one additive Hebrew quantity. English expresses the coefficient once; splitting would imply extra numerical factors or distinct groups."
+    }
+  ]
+}
