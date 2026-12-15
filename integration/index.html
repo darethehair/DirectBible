@@ -1321,12 +1321,23 @@ const records=new Map();
 const showEntry=id=>{const e=records.get(id);if(!e)return;$dn('dn-filter').value='';$dn('dn-type').value='';filter();e.open=true;e.scrollIntoView({block:'start'});e.querySelector('summary').focus({preventScroll:true})};
 let searchToken=0,wasReader=false;
 function open(){searchToken++;remember();wasReader=!reader.hidden;reader.hidden=true;startup.hidden=true;page.hidden=false;page.scrollTop=0;$dn('dn-close').focus()}
-function close(){searchToken++;page.hidden=true;if(wasReader&&active)reader.hidden=false;else{startup.hidden=false;document.getElementById('dn-start').focus()}}
+function close(){searchToken++;page.hidden=true;if(wasReader&&active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus()}else{startup.hidden=false;document.getElementById('resume').focus()}}
 $dn('dn-close').onclick=close;
 page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-const startupButton=make('button','Divine Names & Titles');startupButton.id='dn-start';startupButton.type='button';startupButton.style.marginBottom='.5rem';startupButton.onclick=open;
-document.getElementById('startup-choices').after(startupButton);
-reader.addEventListener('load',()=>{try{const d=reader.contentDocument,quick=d.getElementById('directbible-quick-picker');if(!quick||d.getElementById('dn-reader-link'))return;const b=d.createElement('button');b.id='dn-reader-link';b.type='button';b.className='db-picker';b.textContent='Divine names';b.onclick=open;quick.after(b)}catch{}});
+// Shared reader study menu: no auxiliary pages on the welcome screen.
+reader.addEventListener('load',()=>{try{
+ const d=reader.contentDocument,bar=d.getElementById('db-reading-bar');
+ if(!bar||d.getElementById('db-study-tools'))return;
+ const menu=d.createElement('dialog');menu.id='db-study-menu';menu.setAttribute('aria-labelledby','db-study-heading');
+ menu.style.cssText='width:min(420px,90vw);max-height:80vh;overflow:auto;background:var(--paper,var(--card,#fff));color:var(--ink,inherit);border:1px solid var(--line,#888);border-radius:12px;padding:1rem';
+ const title=d.createElement('h2');title.id='db-study-heading';title.textContent='Study reference';menu.append(title);
+ const actions=d.createElement('div');actions.style.cssText='display:grid;gap:.6rem';menu.append(actions);
+ const add=(id,label,action)=>{const b=d.createElement('button');b.id=id;b.type='button';b.textContent=label;b.onclick=()=>{menu.close();action()};actions.append(b);return b};
+ add('dn-reader-link','Divine Names & Titles',open);
+ add('j-reader-link','Jerusalem · location prototype',()=>document.dispatchEvent(new Event('directbible-open-jerusalem')));
+ add('db-study-close','Close',()=>{});
+ const b=d.createElement('button');b.id='db-study-tools';b.type='button';b.textContent='Study reference';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls',menu.id);b.onclick=()=>menu.showModal();bar.append(b);d.body.append(menu);
+ }catch{}});
 async function searchNative(tr,query,mode){
  const token=++searchToken,key=tr==='nt'?'nt':'ot',nt=key==='nt';
  page.hidden=true;openReader(key);
@@ -1386,17 +1397,17 @@ section.innerHTML=`<style>
 #db-jerusalem .j-top{justify-content:space-between}
 #db-jerusalem .j-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,22rem);gap:1rem;align-items:start}
 #db-jerusalem .j-panel{padding:.8rem;border:1px solid var(--line);border-radius:12px;background:var(--paper);min-width:0}
-#db-jerusalem svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
-#db-jerusalem svg text{fill:var(--ink);font:12px system-ui,sans-serif;pointer-events:none}
+#db-jerusalem svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#f4efe3;color:#514b42}
+#db-jerusalem svg text{fill:#312c25;font:12px system-ui,sans-serif;pointer-events:none}
 #db-jerusalem svg .j-marker{cursor:pointer}
-#db-jerusalem svg .j-marker circle{fill:var(--accent);stroke:var(--paper);stroke-width:2}
-#db-jerusalem svg .j-marker[data-uncertain=true] circle{fill:var(--paper);stroke:var(--accent);stroke-width:2.5}
+#db-jerusalem svg .j-marker circle{fill:#365e77;stroke:#f4efe3;stroke-width:2}
+#db-jerusalem svg .j-marker[data-uncertain=true] circle{fill:#f4efe3;stroke:#365e77;stroke-width:2.5}
 #db-jerusalem svg .j-marker:focus circle,#db-jerusalem svg .j-marker:hover circle{stroke:#b89b56;stroke-width:4}
 #db-jerusalem .j-sites{display:grid;gap:.35rem;margin:.6rem 0}
 #db-jerusalem .j-sites button{text-align:left}
 #db-jerusalem .j-small{font-size:.82rem;opacity:.85}
 @media(max-width:760px){#db-jerusalem .j-grid{grid-template-columns:1fr}}
-</style><div class="j-wrap"><div class="j-top"><span class="j-small">DirectBible · Historical geography</span><button type="button" id="j-close">← Return to Bible</button></div><h1 id="db-jerusalem-title">Jerusalem · c. AD 30</h1><p>Location-map pilot for the time of Jesus. North is up. Markers use approximate modern geographic coordinates for ancient sites or traditional candidates. This is not yet a reconstruction of the city's walls, streets, or buildings.</p><div class="j-grid"><div class="j-panel"><div class="j-tools"><button type="button" id="j-zoom-in" aria-label="Zoom in">+</button><button type="button" id="j-zoom-out" aria-label="Zoom out">−</button><button type="button" id="j-reset">Reset / all sites</button><label><input type="checkbox" id="j-names" checked> Place names</label></div><svg id="j-map" viewBox="0 0 700 660" role="group" aria-label="Interactive location map of Jerusalem"></svg><p class="j-small">● Established site or geographic feature · ○ Traditional or uncertain candidate. Coordinates locate a vicinity, not necessarily a specific biblical event.</p></div><aside class="j-panel"><h2>Explore a place</h2><div id="j-sites" class="j-sites"></div><div id="j-detail" aria-live="polite"></div></aside></div><h2>Historical reconstruction</h2><p>A planned city reconstruction will distinguish attested features from conjectural boundaries. Agrippa I began the Third Wall after AD 30 (Josephus, Jewish War 5.4.2), so it must not be depicted as an existing AD 30 wall. The First and Second Wall routes need source review. No exact Passion route is asserted.</p><p><a href="https://commons.wikimedia.org/wiki/File:Jerusalem_in_the_First_Century_CE.svg" target="_blank" rel="noopener">First-century Jerusalem vector reference (Mariamnei, CC0; later Third Wall included)</a> · <a href="https://penelope.uchicago.edu/Josephus/war-5.html" target="_blank" rel="noopener">Josephus, Jewish War V</a> · <a href="https://library.biblicalarchaeology.org/book/the-new-encyclopedia-of-archaeological-excavations-in-the-holy-land/jerusalem/" target="_blank" rel="noopener">Archaeological reference</a></p><p class="j-small">Future layers: David's Jerusalem; Solomon's Jerusalem; Nehemiah's Jerusalem; Jerusalem before AD 70. Each needs independent archaeological review and period-specific evidence.</p></div>`;
+</style><div class="j-wrap"><div class="j-top"><span class="j-small">DirectBible · Historical geography</span><button type="button" id="j-close">← Return to Bible</button></div><h1 id="db-jerusalem-title">Jerusalem · c. AD 30</h1><p>Location prototype only — historical cartography is not yet available. North is up. Markers use approximate modern geographic coordinates for ancient sites or traditional candidates. This is not yet a reconstruction of the city's walls, streets, or buildings.</p><div class="j-grid"><div class="j-panel"><div class="j-tools"><button type="button" id="j-zoom-in" aria-label="Zoom in">+</button><button type="button" id="j-zoom-out" aria-label="Zoom out">−</button><button type="button" id="j-reset">Reset / all sites</button><label><input type="checkbox" id="j-names" checked> Place names</label></div><svg id="j-map" viewBox="0 0 700 660" role="group" aria-label="Interactive location map of Jerusalem"></svg><p class="j-small">● Established site or geographic feature · ○ Traditional or uncertain candidate. Coordinates locate a vicinity, not necessarily a specific biblical event.</p></div><aside class="j-panel"><h2>Explore a place</h2><div id="j-sites" class="j-sites"></div><div id="j-detail" aria-live="polite"></div></aside></div><h2>Historical reconstruction</h2><p>A planned city reconstruction will distinguish attested features from conjectural boundaries. Agrippa I began the Third Wall after AD 30 (Josephus, Jewish War 5.4.2), so it must not be depicted as an existing AD 30 wall. The First and Second Wall routes need source review. No exact Passion route is asserted.</p><p><a href="https://commons.wikimedia.org/wiki/File:Jerusalem_in_the_First_Century_CE.svg" target="_blank" rel="noopener">First-century Jerusalem vector reference (Mariamnei, CC0; later Third Wall included)</a> · <a href="https://penelope.uchicago.edu/Josephus/war-5.html" target="_blank" rel="noopener">Josephus, Jewish War V</a> · <a href="https://library.biblicalarchaeology.org/book/the-new-encyclopedia-of-archaeological-excavations-in-the-holy-land/jerusalem/" target="_blank" rel="noopener">Archaeological reference</a></p><p class="j-small">Future layers: David's Jerusalem; Solomon's Jerusalem; Nehemiah's Jerusalem; Jerusalem before AD 70. Each needs independent archaeological review and period-specific evidence.</p></div>`;
 document.body.append(section);
 const $j=id=>section.querySelector('#'+id), svg=$j('j-map'), ns='http://www.w3.org/2000/svg';
 const node=(tag,attrs,text)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text)e.textContent=text;return e};
@@ -1429,9 +1440,7 @@ $j('j-reset').onclick=()=>{zoom=1;center=[350,330];view()};
 function open(){remember();wasReader=!reader.hidden;reader.hidden=true;startup.hidden=true;section.hidden=false;draw();select(selected);$j('j-close').focus()}
 function close(){section.hidden=true;if(wasReader&&active)reader.hidden=false;else startup.hidden=false;try{if(oldDialog&&!oldDialog.open)oldDialog.showModal()}catch{}oldDialog=null}
 $j('j-close').onclick=close;section.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-const home=htmlNode('button','Historical maps · Jerusalem');home.id='j-home';home.type='button';home.onclick=open;document.getElementById('startup-choices').after(home);
-reader.addEventListener('load',()=>{try{if(active!=='nt')return;const d=reader.contentDocument,explore=d.getElementById('openPlaces');if(!explore||d.getElementById('j-reader-link'))return;
-const b=d.createElement('button');b.type='button';b.id='j-reader-link';b.textContent='Jerusalem · AD 30';b.onclick=()=>{oldDialog=b.closest('dialog');if(oldDialog?.open)oldDialog.close();open()};explore.after(b)}catch{}});
+document.addEventListener('directbible-open-jerusalem',open);
 })();
 </script>
 </html>
