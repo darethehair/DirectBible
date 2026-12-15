@@ -1,0 +1,21 @@
+# Public release rights audit — 2026-12-15
+
+Status: preliminary evidence review, NOT public-release authorization. Keep Pages disabled. This is an application-development handoff; no editorial records or shared workflow changes.
+
+## Evidence and component boundaries
+- NT: preservation/nt/NOTICE.md records SBLGNT and STEP TAGNT/TBESG CC BY 4.0, zip.js BSD, neural-runtime notices. Preserve credits, changes and component licenses.
+- OT: private-preview/ot/SOURCE-PINS.md and pilot-lock.json record WLC public-domain text, OSHB CC BY 4.0 annotations, First1KGreek Swete CC BY-SA 4.0, Old Greek Daniel, and source-specific provenance. OpenLXX Ecclesiastes CC0 per existing export acknowledgement. Verify exact deployed edition manifests and exclude rejected Rahlfs/CCAT candidate material. Explicitly license adapted Swete datasets and translations under applicable ShareAlike terms.
+- OT dictionaries: private-preview/ot/OT-LEXICONS.md documents STEP CC BY 4.0 and exclusion of TBESH restricted Meaning column.
+- Manuscripts: private-preview/nt/manuscript-engine/README.md records Sinaiticus derived index CC BY-NC-SA 3.0, remote photos. private-preview/ot/OT-MANUSCRIPTS.md records project-specific Masoretica Alexandrinus permission dated Dec 6, independent Swete-derived coordinates CC BY-SA 4.0, Leningrad TEI MIT, remote Leningrad photos. Retrieve original permission correspondence; verify DirectBible successor scope, Leningrad HTR coordinates separately, image display/export conditions, and notify provider on launch. Never redistribute full Masoretica source JSON or apply blanket MIT to indexes.
+- Atlas: private-preview/nt/geography/README.md records OpenBible CC BY 4.0, Natural Earth public domain, OSM geometry ODbL, Mapzen terrain attribution and optional online OSM tiles. Review actual generated data/database share-alike obligations and provider policies, including service-worker cache behavior. Jerusalem map source not yet established.
+- Audio: private-preview/nt/narrator-registry.js has hosted Paul, Anna, Darren and transliteration options (Opus), plus local personal imports. Verify original TTS/output rights and explicit consent for public Darren voice; exclude unverified hosted options from public build. Pinned live Greek model in nt/live-greek.mjs; verify production model and all streaming weights/runtime notices. Experimental Hebrew and other lab models are not automatically approved.
+- Fonts: no standalone WOFF/TTF observed in inspected private-preview tree; check other formats, CSS, embedded assets, remote dependencies and export behavior.
+- Export: private-preview/index.html has conditional source acknowledgments; integration/epub.mjs carries attribution sections. Verify self-contained license notices and scope for all export modes, including related verses, manuscript images and maps. Do not embed uncleared photos.
+
+## Public packaging gate
+Private-preview tree includes NT authoring source files, scripts and labs; do not deploy wholesale. Build a separate deterministic allowlisted public artifact from verified inputs. Inventory each shipped file (path, size, digest, component, source revision, license or permission reference). Inventory network dependencies and generated derivatives as well. Fail closed on unknown assets. Keep internal/private material and experimental models outside artifact; update offline cache lists consistently. Preserve all verified Scripture data and existing full release checks. Test public artifact independently (navigation, offline, maps, narration, manuscripts, PDF/EPUB); do not trigger repeated full verification for documentation-only work.
+
+Provide public Sources, Credits & Licenses page and bundled license texts, not only private repository links. Confirm GitHub Pages plan, artifact size limits, hosting configuration, and owner approval before activation. Decide whether public source access is required by project-specific permission; private repository does not by itself satisfy an open-source promise.
+
+## Outstanding
+Upstream terms have not all been independently verified. Actual public artifact not yet built. No legal certification claimed. No visibility change, Pages activation or production publication authorized by this document.
