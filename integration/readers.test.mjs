@@ -305,9 +305,76 @@ try {
  await oldGreekReport.close();
 
 
+ // Inline manuscript slots attach to the exact native verse sections.
+ await frame.locator('[data-view="chapter"]').click();
+ await frame.locator("#show-leningrad").check();
+ await frame.locator("#show-alexandrinus").check();
+ await frame.locator(".study-card [data-tradition=mt] .db-inline-manuscript").first().waitFor();
+ assert.ok(await frame.locator(".study-card [data-tradition=mt] .db-inline-manuscript").count()>1);
+ assert.ok(await frame.locator(".study-card [data-tradition=lxx] .db-inline-manuscript").count()>1);
+ assert.equal(await frame.locator("#manuscript-range").isVisible(),false);
+ assert.ok(await frame.locator(".db-inline-manuscript").evaluateAll(nodes=>nodes.every(n=>n.dataset.nativeId===n.parentElement.dataset.verseId)));
+ await frame.locator("#passage-query").fill("Genesis 1:1-3");
+ await frame.locator("#find-passage").click();
+ await frame.locator("body.range-mode").waitFor();
+ const otLayout=frame.locator("#db-ot-manuscript-layout");
+ assert.equal(await otLayout.inputValue(),"combined");
+ await frame.locator("#manuscript-range").waitFor({state:"visible"});
+ assert.equal(await frame.locator(".db-inline-manuscript").count(),0);
+ await otLayout.selectOption("inline");
+ await frame.locator(".study-card [data-tradition=mt] .db-inline-manuscript").first().waitFor();
+ assert.equal(await frame.locator(".study-card [data-tradition=mt] .db-inline-manuscript").count(),3);
+ await otLayout.selectOption("combined");
+ await frame.locator("#manuscript-range").waitFor({state:"visible"});
+ assert.equal(await frame.locator(".db-inline-manuscript").count(),0);
+ await frame.locator("#show-leningrad").uncheck();
+ await frame.locator("#show-alexandrinus").uncheck();
+ assert.equal(await frame.locator(".db-inline-manuscript").count(),0);
  await frame.locator("#passage-query").fill("John 1:1");
  await frame.locator("#find-passage").click();
- await frame.locator("#ref").waitFor({timeout:60000});
+ // The shell forwards cross-testament lookups only after the native reader is
+ // initialized. A visible input is not proof that the forwarded lookup finished.
+ await page.waitForFunction(()=>{
+  const d=document.querySelector("#reader")?.contentDocument;
+  return document.querySelector("#lookup-status")?.textContent==="Reference sent to NT reader."&&
+   d?.querySelector("#openTodayReading")?.disabled===false&&
+   d?.querySelector("#book")?.value==="john"&&
+   d?.querySelector("#studyPosition")?.textContent==="John 1:1"&&
+   d?.querySelector("#studyView")?.hidden===false;
+ },null,{timeout:120000});
+ await frame.locator('[data-mode="chapter"]').click();
+ await frame.locator("#chapterView").waitFor({state:"visible"});
+ await frame.locator("#showChapterManuscript").check();
+ await frame.locator("#chapterReading .db-inline-manuscript").first().waitFor();
+ assert.equal(await frame.locator("#chapterReading .db-inline-manuscript").count(),51);
+ assert.equal(await frame.locator("#chapterReading #v1 .db-inline-manuscript").getAttribute("data-native-id"),"john/1/1");
+ await frame.locator("#ref").fill("John 1:1-3");
+ await frame.locator("#refForm").getByRole("button",{name:"Go",exact:true}).click();
+ try{
+  await frame.locator("#rangeView").waitFor({state:"visible"});
+ }catch(error){
+  const diagnostic=await page.evaluate(()=>{
+   const d=document.querySelector("#reader").contentDocument;
+   return {lookup:d.querySelector("#ref")?.value,status:d.querySelector("#status")?.textContent,book:d.querySelector("#book")?.value,chapter:d.querySelector("#chapter")?.value,hash:d.defaultView.location.hash,rangeRows:d.querySelectorAll("#rangeReading .range-verse").length};
+  });
+  throw new Error("NT manuscript range lookup failed: "+JSON.stringify(diagnostic),{cause:error});
+ }
+ const ntLayout=frame.locator("#db-nt-range-manuscript-layout");
+ assert.equal(await ntLayout.inputValue(),"combined");
+ await frame.locator("#rangeManuscriptPanel").waitFor({state:"visible"});
+ assert.equal(await frame.locator("#rangeReading .db-inline-manuscript").count(),0);
+ await ntLayout.selectOption("inline");
+ await frame.locator("#rangeReading .db-inline-manuscript").first().waitFor();
+ assert.equal(await frame.locator("#rangeReading .db-inline-manuscript").count(),3);
+ assert.equal(await frame.locator("#rangeManuscriptPanel").isVisible(),false);
+ await ntLayout.selectOption("combined");
+ await frame.locator("#rangeManuscriptPanel").waitFor({state:"visible"});
+ assert.equal(await frame.locator("#rangeReading .db-inline-manuscript").count(),0);
+ await frame.locator("#showRangeManuscript").uncheck();
+ assert.equal(await frame.locator("#rangeReading .db-inline-manuscript").count(),0);
+ await frame.locator("#ref").fill("John 1:1");
+ await frame.locator("#refForm").getByRole("button",{name:"Go",exact:true}).click();
+ await frame.locator("#studyView").waitFor({state:"visible"});
  const lookup=async ref=>{
    await page.evaluate(ref=>{document.querySelector("#reference").value=ref;document.querySelector("#lookup").requestSubmit()},ref);
  };
