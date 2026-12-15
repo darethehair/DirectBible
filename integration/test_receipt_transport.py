@@ -87,6 +87,21 @@ class TestTransport(unittest.TestCase):
         self.assertIsNone(calls[-1].get_header('Authorization'))
         self.assertIsNone(calls[-1].get_header('X-github-api-version'))
 
+    def test_bearer_header_accepts_opaque_and_stateless_forms(self):
+        for token in ('test-token','ghs_123_'+('x'*550)+'.payload.signature'):
+            with self.subTest():
+                fake=Fake([response('workflow_runs',[])])
+                self.assertIsNone(rt.Actions(token,fake).find(self.ctx,self.now))
+                self.assertEqual(fake.calls[0].get_header('Authorization'),'Bearer '+token)
+
+    def test_invalid_bearer_header_rejected_before_network(self):
+        for token in ('', 't\nok', 'bad value', 'bad\r\nvalue', 'caf\N{LATIN SMALL LETTER E WITH ACUTE}', 'x'*4097):
+            with self.subTest():
+                fake=Fake([])
+                with self.assertRaises(ValueError):
+                    rt.Actions(token,fake)
+                self.assertEqual(fake.calls,[])
+
     def test_no_calls_for_unqualified_consumer(self):
         for patch in [dict(event='workflow_dispatch'),dict(forced_cold=True),dict(scope='study'),
                       dict(ref='refs/heads/dot/foo'),dict(repository_id=18)]:

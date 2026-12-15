@@ -43,7 +43,7 @@ def allow_storage(url):
 
 class Actions:
     def __init__(self, token, opener=None):
-        if not token or len(token) > 512 or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-' for c in token):
+        if not isinstance(token, str) or len(token) > 4096 or not re.fullmatch(r'[A-Za-z0-9._~+/-]+=*', token):
             raise ValueError('missing or invalid Actions token')
         self.token = token
         self.opener = opener or build_opener(NoRedirect())

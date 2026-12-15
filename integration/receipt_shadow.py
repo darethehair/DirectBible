@@ -1,4 +1,5 @@
 """Produce/read exact cold evidence in shadow; never control the current audit."""
+import base64
 import hashlib
 import importlib.metadata
 import json
@@ -13,20 +14,43 @@ import editorial_receipt as proof
 import receipt_transport as transport
 
 HERE=Path(__file__).resolve().parent
-RECEIPT_FINGERPRINT_VERSION='directbible-cold-shadow-fingerprint-v1'
+RECEIPT_FINGERPRINT_VERSION='directbible-cold-shadow-fingerprint-v2'
 
-def fingerprint(root, legacy):
+
+def stable_playwright_record(record, launcher, interpreter):
+    """Canonicalize only pip's verified run-local Python shebang."""
+    row = rb'(?m)^\.\./\.\./\.\./bin/playwright,sha256=([A-Za-z0-9_-]{43}),([1-9][0-9]{0,5})(\r?\n|$)'
+    matches = list(re.finditer(row, record))
+    if len(matches) != 1 or record.count(b'../../../bin/playwright,') != 1:
+        raise ValueError('unexpected Playwright launcher inventory')
+    def entry(data):
+        return (base64.urlsafe_b64encode(hashlib.sha256(data).digest()).rstrip(b'='),
+                str(len(data)).encode('ascii'))
+    match = matches[0]
+    prefix = b'#!' + os.fsencode(interpreter) + b'\n'
+    if not launcher.startswith(prefix) or entry(launcher) != match.group(1, 2):
+        raise ValueError('unverified Playwright launcher')
+    digest, size = entry(b'#!<verified-venv-python>\n' + launcher[len(prefix):])
+    return (record[:match.start(1)] + digest + b',' + size + record[match.end(2):])
+
+def fingerprint(root, legacy, *, diagnostics=False):
     from playwright.sync_api import sync_playwright
     if not re.fullmatch('[0-9a-f]{64}',legacy):
         raise ValueError('invalid legacy audit digest')
     h=hashlib.sha256()
+    sections={}
+    def add(label, digest):
+        record=label.encode()+b'\0'+digest
+        h.update(record)
+        group=label.split('/',1)[0] if '/' in label else 'control'
+        sections.setdefault(group,hashlib.sha256()).update(record)
     def data(label,value):
-        h.update(label.encode()+b'\0'+hashlib.sha256(value).digest())
+        add(label,hashlib.sha256(value).digest())
     def file(label,p):
         if p.is_symlink() or not p.is_file():
             raise ValueError('missing or symlinked fingerprint input')
         with p.open('rb') as f:
-            h.update(label.encode()+b'\0'+hashlib.file_digest(f,'sha256').digest())
+            add(label,hashlib.file_digest(f,'sha256').digest())
     def tree(prefix,root):
         if not root.is_dir() or root.is_symlink():
             raise ValueError('invalid fingerprint directory')
@@ -57,10 +81,24 @@ def fingerprint(root, legacy):
         data('package/'+package,dist.version.encode())
         if not dist.files:
             raise ValueError('unrecorded dependency files')
+        normalized_record=False
         for rel in sorted(dist.files):
             if '..' in rel.parts or rel.suffix in ('.pyc','.pyo'):
                 continue
-            file('distribution/'+package+'/'+rel.as_posix(),Path(dist.locate_file(rel)))
+            label='distribution/'+package+'/'+rel.as_posix()
+            installed=Path(dist.locate_file(rel))
+            if package=='playwright' and len(rel.parts)==2 and rel.name=='RECORD' and rel.parts[0].startswith('playwright-') and rel.parts[0].endswith('.dist-info'):
+                launcher=Path(dist.locate_file('../../../bin/playwright'))
+                if (normalized_record or installed.is_symlink() or launcher.is_symlink()
+                        or not installed.is_file() or not launcher.is_file()
+                        or installed.stat().st_size>1_048_576 or launcher.stat().st_size>65_536):
+                    raise ValueError('invalid Playwright launcher or inventory file')
+                data(label,stable_playwright_record(installed.read_bytes(),launcher.read_bytes(),sys.executable))
+                normalized_record=True
+            else:
+                file(label,installed)
+        if package=='playwright' and not normalized_record:
+            raise ValueError('unrecorded Playwright launcher inventory')
     if os.environ.get('CHROMIUM') or os.environ.get('PLAYWRIGHT_NODEJS_PATH'):
         raise ValueError('unsupported executable override in proof')
     with sync_playwright() as api:
@@ -72,6 +110,8 @@ def fingerprint(root, legacy):
             raise ValueError('unrecorded headless browser bundle')
         for folder in shells:
             tree('headless/'+folder.name+'/',folder)
+    if diagnostics:
+        return {**{key:value.hexdigest() for key,value in sorted(sections.items())},'overall':h.hexdigest()}
     return h.hexdigest()
 
 def context(digest,scope,forced):
@@ -115,9 +155,20 @@ def cli(argv):
     command=argv[0]
     if command=='fingerprint' and len(argv)==3:
         print(fingerprint(Path(argv[1]),argv[2]))
+    elif command=='fingerprint-sections' and len(argv)==3:
+        print(json.dumps(fingerprint(Path(argv[1]),argv[2],diagnostics=True),sort_keys=True))
     elif command=='lookup' and len(argv)==4:
-        ctx=context(*argv[1:])
-        result=transport.Actions(os.environ.get('ACTIONS_READ_TOKEN','')).find(ctx)
+        try:
+            ctx=context(*argv[1:])
+        except ValueError:
+            print('Receipt shadow: unsupported consumer context; normal editorial gate unchanged.')
+            return
+        try:
+            actions=transport.Actions(os.environ.get('ACTIONS_READ_TOKEN',''))
+        except ValueError:
+            print('Receipt shadow: missing or invalid Actions bearer header; normal editorial gate unchanged.')
+            return
+        result=actions.find(ctx)
         if result is None:
             print('Receipt shadow: no verified exact pass; normal editorial gate unchanged.')
         else:
