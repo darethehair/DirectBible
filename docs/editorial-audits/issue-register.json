@@ -102,9 +102,11 @@
       "id": "ot-direct-grammar-stacking",
       "type": "wording",
       "observed": "Targeted screen and context triage found 74 visible issues, with separate legitimate and lower-confidence groups. Resolve source and edges before proposing ordinary English cleanup.",
-      "disposition": "confirmed_examples_applied_verified_private_main; remaining_candidates_open",
+      "disposition": "confirmed_examples_applied_verified_private_main; original_grammar_stacking_queue_adjudicated",
       "approval": "authorized",
-      "first_integrated": "f0d956b548d9369a8943108898104c6c259c08c0"
+      "first_integrated": "f0d956b548d9369a8943108898104c6c259c08c0",
+      "followup_evidence": "69-ot-direct-grammar-stacking-closeout.md",
+      "followup_scope": "Original 84 records only; 74 visible-pattern records, five context-review records and five intentional grammar records. Unrelated direct English, pinned material and textual anomalies are not normalized."
     },
     {
       "id": "nt-1cor-2-1-reading-mismatch",

@@ -5680,7 +5680,67 @@ def verify_swete_foot(p,width):
   print(width,r,'Swete foot fragment control',flush=True)
 
 
-OT_DIRECT_STACK_CASES={'lxx/swete/Num/5/14': {'source': 'lxx/swete/Num/5/14/src/8/1',
+OT_DIRECT_STACK_CASES={"lxx/swete/Exod/12/42": {
+  "source": "lxx/swete/Exod/12/42/src/18/1",
+  "original": "πᾶσι",
+  "target": "lxx/swete/Exod/12/42/direct/31",
+  "surface": "all",
+  "forward": [
+   "lxx/swete/Exod/12/42/direct/31"
+  ],
+  "reverse": [
+   "lxx/swete/Exod/12/42/src/18/1"
+  ],
+  "old": "for the Lord for for all the sons",
+  "new": "for the Lord for all the sons"
+ },
+ "lxx/swete/Deut/2/37": {
+  "source": "lxx/swete/Deut/2/37/src/10/1",
+  "original": "χειμάρρου",
+  "target": "lxx/swete/Deut/2/37/direct/16",
+  "surface": "of",
+  "forward": [
+   "lxx/swete/Deut/2/37/direct/16",
+   "lxx/swete/Deut/2/37/direct/19",
+   "lxx/swete/Deut/2/37/direct/20"
+  ],
+  "reverse": [
+   "lxx/swete/Deut/2/37/src/10/1"
+  ],
+  "old": "lands of the of wadi of Iabok",
+  "new": "lands of the wadi of Iabok"
+ },
+ "lxx/swete/2Kgs/23/10": {
+  "source": "lxx/swete/2Kgs/23/10/src/7/1",
+  "original": "υἱοῦ",
+  "target": "lxx/swete/2Kgs/23/10/direct/10",
+  "surface": "of",
+  "forward": [
+   "lxx/swete/2Kgs/23/10/direct/10",
+   "lxx/swete/2Kgs/23/10/direct/13"
+  ],
+  "reverse": [
+   "lxx/swete/2Kgs/23/10/src/7/1"
+  ],
+  "old": "valley of the of son of Hennom",
+  "new": "valley of the son of Hennom"
+ },
+ "mt/wlc/Prov/11/29": {
+  "source": "mt/wlc/Prov/11/29/src/2059X/2",
+  "original": "חֲכַם",
+  "target": "mt/wlc/Prov/11/29/direct/19",
+  "surface": "person",
+  "forward": [
+   "mt/wlc/Prov/11/29/direct/19",
+   "mt/wlc/Prov/11/29/direct/20"
+  ],
+  "reverse": [
+   "mt/wlc/Prov/11/29/src/2059X/2"
+  ],
+  "old": "servant to the a person wise of heart",
+  "new": "servant to the person wise of heart"
+ },
+'lxx/swete/Num/5/14': {'source': 'lxx/swete/Num/5/14/src/8/1',
                         'original': 'γυναῖκα',
                         'target': 'lxx/swete/Num/5/14/direct/12',
                         'surface': 'wife',
@@ -5720,7 +5780,7 @@ OT_DIRECT_STACK_CASES={'lxx/swete/Num/5/14': {'source': 'lxx/swete/Num/5/14/src/
                          'reverse': ['lxx/swete/Ezek/44/3/src/24/1'],
                          'old': 'along the its way',
                          'new': 'along its way'}}
-OT_DIRECT_STACK_LABELS={'1Kgs':'1 Kings','2Chr':'2 Chronicles','Ps':'Psalms'}
+OT_DIRECT_STACK_LABELS={'1Kgs':'1 Kings','2Chr':'2 Chronicles','Ps':'Psalms','Deut':'Deuteronomy','2Kgs':'2 Kings','Prov':'Proverbs','Exod':'Exodus'}
 def verify_ot_direct_stacks(p,width):
  def engage(el,kind):
   if width==390:el.tap()

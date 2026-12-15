@@ -5536,6 +5536,10 @@ OT_SCOPED_ARTICLES_AND_DATIVE.update({'lxx/swete/Ps/119/2': ({4: 'my', 5: 'soul'
 
 
 OT_DIRECT_STACKS={
+ 'lxx/swete/Deut/2/37':({18: ('of', None)}, [([], [16, 17], 'supplied'), (['10/1'], [18, 19, 20], 'lexical')], [([], [17], 'supplied'), (['10/1'], [16, 19, 20], 'lexical')], {}, 'lands of the of wadi of Iabok', 'lands of the wadi of Iabok'),
+ 'lxx/swete/2Kgs/23/10':({12: ('of', None)}, [([], [10, 11], 'supplied'), (['7/1'], [12, 13], 'lexical')], [([], [11], 'supplied'), (['7/1'], [10, 13], 'lexical')], {}, 'valley of the of son of Hennom', 'valley of the son of Hennom'),
+ 'mt/wlc/Prov/11/29':({18: ('a', None)}, [(['2059X/2'], [18, 19, 20], 'lexical')], [(['2059X/2'], [19, 20], 'lexical')], {}, 'servant to the a person wise of heart', 'servant to the person wise of heart'),
+ 'lxx/swete/Exod/12/42':({30: ('for', None)}, [(['18/1'], [30, 31], 'lexical')], [(['18/1'], [31], 'lexical')], {}, 'for the Lord for for all the sons', 'for the Lord for all the sons'),
  'lxx/swete/Num/5/14':({11:('the',None)},[(['7/1'],[11],'grammatical')],[],{'7/1':'The noun is determined by the English possessive; the Greek article is not separately rendered.'},'his the wife…','his wife…'),
  'lxx/swete/1Kgs/22/53':({35:('the','of'),36:('house','the'),37:('of','house')},[([],[35],'supplied'),(['26/1'],[36,37],'lexical')],[([],[36],'supplied'),(['26/1'],[35,37],'lexical')],{},'sins the house of of Ieroboam','sins of the house of Ieroboam'),
  'lxx/swete/2Chr/33/2':({24:('of',None),28:('of',None)},[(['18/1'],[24,25],'lexical'),(['20/1'],[28,29],'lexical')],[(['18/1'],[25],'grammatical'),(['20/1'],[29],'lexical')],{},'from before of the sons of of Israel','from before the sons of Israel'),
