@@ -146,7 +146,8 @@ jobs:
           echo "Exact editorial audit fingerprint: $digest"
       - name: Restore previously passed identical editorial audit
         id: editorial-cache
-        if: github.event_name == 'push' && !startsWith(github.event.head_commit.message, 'Request private preview: ')
+        if: >-
+          ${{ github.event_name == 'push' && !startsWith(github.event.head_commit.message, 'Request private preview: ') }}
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/directbible-editorial-cache/pass.json
@@ -157,7 +158,8 @@ jobs:
         env:
           AUDIT_DIGEST: ${{ steps.editorial-key.outputs.digest }}
           EXACT_CACHE_HIT: ${{ steps.editorial-cache.outputs.cache-hit }}
-          FORCE_FULL_AUDIT: ${{ github.event_name != 'push' || startsWith(github.event.head_commit.message, 'Request private preview: ') }}
+          FORCE_FULL_AUDIT: >-
+            ${{ github.event_name != 'push' || startsWith(github.event.head_commit.message, 'Request private preview: ') }}
         run: |
           set -euo pipefail
           marker="$RUNNER_TEMP/directbible-editorial-cache/pass.json"
