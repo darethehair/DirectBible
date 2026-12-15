@@ -262,8 +262,18 @@ try {
  assert.equal(await frame.locator(".db-inline-manuscript").count(),0);
  await frame.locator("#passage-query").fill("John 1:1");
  await frame.locator("#find-passage").click();
- await frame.locator("#ref").waitFor({timeout:60000});
+ // The shell forwards cross-testament lookups only after the native reader is
+ // initialized. A visible input is not proof that the forwarded lookup finished.
+ await page.waitForFunction(()=>{
+  const d=document.querySelector("#reader")?.contentDocument;
+  return document.querySelector("#lookup-status")?.textContent==="Reference sent to NT reader."&&
+   d?.querySelector("#openTodayReading")?.disabled===false&&
+   d?.querySelector("#book")?.value==="john"&&
+   d?.querySelector("#studyPosition")?.textContent==="John 1:1"&&
+   d?.querySelector("#studyView")?.hidden===false;
+ },null,{timeout:120000});
  await frame.locator('[data-mode="chapter"]').click();
+ await frame.locator("#chapterView").waitFor({state:"visible"});
  await frame.locator("#showChapterManuscript").check();
  await frame.locator("#chapterReading .db-inline-manuscript").first().waitFor();
  assert.equal(await frame.locator("#chapterReading .db-inline-manuscript").count(),51);
