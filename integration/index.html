@@ -1187,15 +1187,9 @@ function remember(){
    const view=saved[3]||'study',reading=d.querySelector('#reading-mode')?.value||saved[5]||'parallel';
    if(view==='range'&&saved[4])label=saved[4];
    else if(view==='chapter'||view==='compact')label=b.selectedOptions[0].textContent+' '+c.value;
-   // Use the native range selection's tradition, including a range selected
-   // in LXX mode and subsequently viewed in parallel.
-   const rangeKey='directbible.ot.rangeTradition';
-   let tr=reading==='lxx'?'lxx':'mt';
-   if(view==='range'){
-     const prior=JSON.parse(sessionStorage.getItem(rangeKey)||'null');
-     if(prior?.ref===label)tr=prior.tr;
-     else sessionStorage.setItem(rangeKey,JSON.stringify({ref:label,tr}));
-   }
+   // The staged native reader persists the actual range anchor, not a
+   // reference-string heuristic that can confuse repeated MT/LXX selections.
+   const tr=view==='range'&&['mt','lxx'].includes(saved[6])?saved[6]:reading==='lxx'?'lxx':'mt';
    hash='#'+new URLSearchParams({ref:label,view,reading,anchor:b.value,rangeTradition:tr}).toString();
  }
  last={key:active,label,hash};localStorage.setItem('directbible.last',JSON.stringify(last));

@@ -482,6 +482,7 @@ try {
  await frame.locator("#passage-query").fill("Genesis 1:1-3");
  await frame.locator("#find-passage").click();
  await frame.locator("body.range-mode").waitFor({timeout:120000});
+ assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("dgt-ot-location")||"[]")[6]),"lxx","Native range anchor must reflect the new selection, even when a prior MT selection used the identical reference");
  await page.waitForFunction(()=>{
    const x=JSON.parse(localStorage.getItem("directbible.last")||"null");
    if(x?.key!=="ot")return false;
