@@ -12,6 +12,17 @@ try {
  await page.goto(process.env.DIRECTBIBLE_URL || "http://127.0.0.1:8000/");
  assert.equal(await page.locator("#reader").isVisible(),false);
  assert.equal(await page.locator("#picker").isVisible(),false);
+ await page.locator("#dn-start").click();
+ await page.locator("#divine-names-page").waitFor({state:"visible"});
+ assert.ok(await page.locator("#dn-map a").count()>=10,"Clickable relationship map missing");
+ await page.locator("#dn-filter").fill("JHWH");
+ assert.equal(await page.locator("#dn-yhwh").isVisible(),true);
+ assert.equal(await page.locator("#dn-theos").isVisible(),false);
+ await page.locator("#dn-filter").fill("");
+ await page.locator("#dn-map a[href='#dn-yhwh']").click();
+ assert.equal(await page.locator("#dn-yhwh").evaluate(e=>e.open),true);
+ await page.locator("#dn-close").click();
+ assert.equal(await page.locator("#reader").isVisible(),false);
  const a=await page.locator("#resume").boundingBox(),b=await page.locator("#quick-picker").boundingBox();
  assert.ok(Math.abs(a.width-b.width)<1&&Math.abs(a.height-b.height)<1,"Startup tiles must be equal");
  await page.locator("#quick-picker").click();
@@ -20,6 +31,15 @@ try {
  await page.locator("#picker-grid").getByRole("button",{name:"1",exact:true}).click({timeout:60000});
  await page.locator("#picker-grid").getByRole("button",{name:"1",exact:true}).click({timeout:60000});
  const frame=page.frameLocator("#reader");
+ await frame.locator("#dn-reader-link").click({timeout:60000});
+ await page.locator("#dn-map a[href='#dn-theos']").first().click();
+ await page.locator("#dn-theos").getByRole("button",{name:"NT · NT related forms",exact:true}).click();
+ await frame.locator("#wordQuery").waitFor({state:"visible",timeout:60000});
+ assert.equal(await frame.locator("#wordQuery").inputValue(),"G2316");
+ assert.equal(await frame.locator("#wordKind").inputValue(),"lexical");
+ await frame.locator("#wordResults li").first().waitFor({timeout:60000});
+ await frame.locator("#labPanel").getByRole("button",{name:"Close",exact:true}).click();
+
  await frame.locator("#book option[value=john]").waitFor({state:"attached",timeout:60000});
  await frame.locator("#ref").fill("John 1:1");
  await frame.locator("#refForm").getByRole("button",{name:"Go",exact:true}).click();
