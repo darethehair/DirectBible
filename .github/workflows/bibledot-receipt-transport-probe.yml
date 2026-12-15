@@ -1,0 +1,88 @@
+name: BibleDot receipt transport diagnostic
+on:
+  push:
+    branches: [probe/editorial-receipt-transport]
+    paths: ['.github/workflows/bibledot-receipt-transport-probe.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  read-only-receipt-probe:
+    if: ${{ github.repository == 'darethehair/DirectBible' && github.ref == 'refs/heads/probe/editorial-receipt-transport' && github.event_name == 'push' }}
+    runs-on: [self-hosted, Linux, X64, directbible]
+    timeout-minutes: 3
+    steps:
+      - name: Check dedicated runner identity
+        run: |
+          test "$(whoami)" = githubrunner
+          test "$(id -u)" != 0
+      - uses: actions/checkout@v4
+        with:
+          ref: a242222178ce35b29c0f84cff68f03fdd43b7e0f
+          persist-credentials: false
+      - name: Verify read-only transport against known prior archive
+        shell: bash
+        env:
+          ACTIONS_READ_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, sys
+          from types import ModuleType
+          from urllib.error import HTTPError
+          sys.path.insert(0, "integration")
+          import editorial_receipt as proof
+          import receipt_transport as original
+          code = Path("integration/receipt_transport.py").read_text()
+          old = "        if not token or len(token) > 512 or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-' for c in token):"
+          new = "        if not isinstance(token, str) or len(token) > 4096 or not re.fullmatch(r'[A-Za-z0-9._~+/-]+=*', token):"
+          assert code.count(old) == 1
+          candidate = ModuleType('receipt_transport_diagnostic')
+          exec(compile(code.replace(old, new), '<fixed-receipt-transport>', 'exec'), candidate.__dict__)
+          token = os.environ.get('ACTIONS_READ_TOKEN', '')
+          try:
+              original.Actions(token)
+          except ValueError:
+              print('Original bearer header validation rejected the job token.', flush=True)
+          else:
+              print('Original bearer header validation accepted the job token.', flush=True)
+          sha = 'a242222178ce35b29c0f84cff68f03fdd43b7e0f'
+          run_id, attempt, job_id, artifact_id = 49604898468, 1, 152758010395, 16912164618
+          archived_sha = 'sha256:484813486f849c053e0ec9495b22a7004c014709e8ce49078a690d96b6fdf229'
+          stage = 'candidate header validation'
+          try:
+              actions = candidate.Actions(token)
+              stage = 'workflow-run listing'
+              runs = actions.list(f'/actions/workflows/{candidate.WORKFLOW_ID}/runs','workflow_runs',head_sha=sha,event='push')
+              matches = [r for r in runs if r.get('id') == run_id]
+              assert len(matches) == 1
+              stage = 'exact attempt job listing'
+              jobs = actions.list(f'/actions/runs/{run_id}/attempts/{attempt}/jobs','jobs')
+              matches = [j for j in jobs if j.get('id') == job_id]
+              assert len(matches) == 1
+              stage = 'exact artifact listing'
+              name = proof.artifact_name(run_id,attempt)
+              artifacts = actions.list(f'/actions/runs/{run_id}/artifacts','artifacts',name=name)
+              matches = [a for a in artifacts if a.get('id') == artifact_id and a.get('digest') == archived_sha]
+              assert len(matches) == 1
+              stage = 'archive transport and digest'
+              archived = proof.read_receipt(actions.archive(artifact_id),archived_sha)
+              stage = 'strict transport match using archived digest as diagnostic fixture'
+              # Not an independent staged fingerprint. This is not certification.
+              ctx = dict(repository_id=candidate.REPOSITORY_ID,workflow_id=candidate.WORKFLOW_ID,
+                         run_id=int(os.environ['GITHUB_RUN_ID']),sha=sha,workflow_sha=sha,
+                         ref='refs/heads/main',event='push',forced_cold=False,scope='full',
+                         digest=archived['digest'])
+              assert actions.find(ctx) == dict(run_id=run_id,attempt=attempt,job_id=job_id,artifact_id=artifact_id)
+              stage = 'strict transport rejects different digest'
+              other = '0'*64 if archived['digest'] != '0'*64 else '1'*64
+              assert actions.find(ctx | dict(digest=other)) is None
+          except HTTPError as exc:
+              print('Diagnostic stopped at ' + stage + '; HTTP status ' + str(exc.code), flush=True)
+              sys.exit(1)
+          except Exception:
+              # No exception message, token, redirect URL or response body in logs.
+              print('Diagnostic stopped at ' + stage, flush=True)
+              sys.exit(1)
+          print('Known receipt transport passed, and different digest was rejected. No browser check was skipped.', flush=True)
+          PY
