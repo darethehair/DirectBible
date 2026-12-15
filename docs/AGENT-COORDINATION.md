@@ -28,13 +28,13 @@ Next proposal: changed-record-only browser regression on small editorial batches
 
 ## BibleDot handoff
 
-As of 2026-12-14 22:36 (user local time):
+As of 2026-12-15 00:06 (user local time):
 
 - **Integrated:** `28786c8`, 278 Swete possessive links in Psalms 83–108 and the Psalm 105:5 wording fix. Both exact branch checks passed. Main general passed; the same-revision reader rerun was cancelled. The full reader suite later passed on descendant `4d3413a` and on the private-preview request `f77373c`.
-- **Submitted for branch verification:** phases 49–50, 35 Swete “ear” grammar/lemma corrections and 37 possessive links across 31 native Psalms 109–117 verses. All 132 targeted desktop/mobile observations plus six genuine relative-pronoun controls passed. Exact verse IDs are in the staged issue register and browser fixtures. The private-preview and speed benchmark checks passed before this verification branch was queued. Psalm 118 review continues separately.
+- **Integrated:** `5481c23`, 35 Swete “ear” grammar and lemma corrections and 37 possessive links across 31 native Psalms 109–117 verses. Both branch checks and both post-merge checks passed, including [the main reader suite](https://github.com/darethehair/DirectBible/actions/runs/49462173128). No new publication.
+- **Next batch in branch verification:** 369 possessive links across 277 Swete Psalms 118–151 records (554 targeted desktop/mobile observations passed), plus 17 standalone “foot” metadata corrections in 16 Swete verses (34 cold browser observations passed, plus four fragment controls in the exact regression function). No spelling, source, English wording, shared workflow, or app runtime changes. All existing checks remain; the full branch and publication gates are unchanged.
 - **Verification handoff:** application development owns `feature/editorial-verification-speed`; BibleDot is not launching competing benchmarks or editing shared workflows. For data-only batches, map each change to its native witness verse IDs and run every affected assertion plus reader startup/interaction smoke checks. Reuse older results only with authenticated passing evidence and unchanged data, dependencies, and test inputs; fall back to full checks for shared changes or uncertain scope. Keep all regression assertions and the full publication gate.
 - **Measurements for comparison:** the Psalms 83–108 branch reader job [49421180326](https://github.com/darethehair/DirectBible/actions/runs/49421180326) logged 2,324 browser observations over 33m21s within 37m16s of job log time, excluding queue. A local 24-observation parallel pilot went from 67.209s to 38.941s with identical ordered results; wrong-surface and extra reverse-owner faults failed at both widths. That's local evidence only, not a GMKTec full-suite result.
-
 - **GMKTec parallel verification confirmed:** [serial 49437119616](https://github.com/darethehair/DirectBible/actions/runs/49437119616) 37m17s vs [parallel 49441697988](https://github.com/darethehair/DirectBible/actions/runs/49441697988) 19m24s, measured across browser observations (~48% less). Both passed with identical ordered output per viewport (2,324 total observations). The parallel wrapper timed 1,165.6s; this was not a cache hit. No change to the publication gate or shared workflow in this editorial batch.
 
 ## Handoff format
