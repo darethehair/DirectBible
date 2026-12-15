@@ -1,0 +1,3 @@
+# Narrow LXX shadow experiment
+
+Based on successful full partition pilot 49570924664. Deuteronomy (27 observations per viewport) and Psalms 119–123 (17) are executed independently at both widths. Frozen legacy source Git blob is checked; scope guards also apply inside ear/foot helpers. Two faults are injected into disposable browser DOM at Deut 1:43: incorrect English surface and extra active original token; the existing assertion must reject each on each viewport. No corpus file is edited. Full dependency closure and receipt reuse remain separate work; request logs are diagnostic only. Production workflow and main unchanged.

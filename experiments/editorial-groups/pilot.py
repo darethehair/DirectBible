@@ -39,13 +39,23 @@ def partition(source):
     ast.parse(head + nt + tail)
     return head, early, nt, late, tail
 
-def program(group, source):
+def program(group, source, selected=False, fault=None):
     head, early, nt, late, tail = partition(source)
     hook = '  p.set_default_timeout(30000)\n'
     if head.count(hook) != 1:
         raise ValueError('Browser setup changed')
     head = head.replace(hook, hook + '  p.on("request", _pilot_request)\n')
     tree = ast.parse(head + (nt if group == 'nt' else early + late) + tail)
+    if selected:
+        if group != 'lxx':
+            raise ValueError('Book pilot is LXX only')
+        for fn in (n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in ('verify_swete_ear','verify_swete_foot')):
+            loops = [n for n in fn.body if isinstance(n, ast.For)]
+            if len(loops) != 2 or ast.unparse(loops[0].body[0]) != "r = c['ref']":
+                raise ValueError('Metadata helper structure changed')
+            for loop, index in zip(loops, (1,0), strict=True):
+                guard = ast.parse('if not _pilot_select(r): continue').body[0]
+                loop.body.insert(index, ast.copy_location(guard, loop.body[index]))
     if group != 'nt':
         outer = tree.body[-1]
         if not isinstance(outer, ast.With) or len(outer.body) != 3:
@@ -62,7 +72,25 @@ def program(group, source):
             if isinstance(node, ast.For):
                 if not any(isinstance(x, ast.Name) and x.id == 'r' and isinstance(x.ctx, ast.Store) for x in ast.walk(node.target)):
                     raise ValueError('Unclassified loop: ' + ast.unparse(node.target))
-                guard = ast.parse("if not r.startswith(" + repr(group + '/') + "): continue").body[0]
+                guard = ast.parse("if not r.startswith(" + repr(group + '/') + ") or (" + ("not _pilot_select(r)" if selected else "False") + "): continue").body[0]
+                if fault and ast.unparse(node.iter) == 'SWETE_LOOKUP_CASES':
+                    if fault == 'wrong-surface':
+                        anchor = 'expect(dest).to_have_text(eng)'
+                        injection = """if r == 'lxx/swete/Deut/1/43':
+    dest.evaluate("(e) => {e.textContent = 'PILOT_WRONG_SURFACE'}")
+    print('PILOT_INJECTED_SURFACE', flush=True)"""
+                    elif fault == 'extra-owner':
+                        anchor = '''active = card.locator('.layer-original button.active').evaluate_all('(ts) => ts.map(n => n.dataset.token)')'''
+                        injection = """if r == 'lxx/swete/Deut/1/43':
+    card.locator('.layer-original button:not(.active)').first.evaluate("(e) => e.classList.add('active')")
+    print('PILOT_INJECTED_OWNER', flush=True)"""
+                    else:
+                        raise ValueError('Unknown fault')
+                    matches = [i for i,n in enumerate(node.body) if ast.dump(n) == ast.dump(ast.parse(anchor).body[0])]
+                    if len(matches) != 1:
+                        raise ValueError('Fault anchor changed: ' + anchor)
+                    i = matches[0]
+                    node.body[i:i] = [ast.copy_location(ast.parse(injection).body[0], node.body[i])]
                 node.body.insert(0, ast.copy_location(guard, node.body[0]))
                 kept.append(node)
             elif isinstance(node, ast.Expr) and isinstance(node.value, ast.Call) and isinstance(node.value.func, ast.Name) and node.value.func.id in ('verify_swete_ear','verify_swete_foot'):

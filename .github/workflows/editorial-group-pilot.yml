@@ -1,4 +1,4 @@
-name: Editorial group shadow pilot
+name: Editorial book and fault shadow pilot
 on:
   push:
     branches: [feature/editorial-group-pilot]
@@ -90,7 +90,7 @@ jobs:
           node --check integrated/ot/reader.mjs
       - name: Compile all partitions before launching browsers
         run: python3 experiments/editorial-groups/pilot.py check
-      - name: Run six cold groups and compare ordered legacy observations
+      - name: Run narrow book groups and deliberate faults
         shell: bash
         run: |
           set -euo pipefail
@@ -98,9 +98,8 @@ jobs:
           python3 -m venv "$venv"
           "$venv/bin/python" -m pip install playwright==1.56.0
           "$venv/bin/python" -m playwright install chromium
-          digest="$("$venv/bin/python" integration/editorial-verification.py fingerprint integrated)"
           source integration/ci-http.sh integrated
-          "$venv/bin/python" experiments/editorial-groups/pilot.py group-pilot-results "$digest"
+          "$venv/bin/python" experiments/editorial-groups/book-pilot.py group-pilot-results
       - name: Clean pilot virtual environment
         if: always()
         run: rm -rf -- "$RUNNER_TEMP/directbible-group-pilot-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
