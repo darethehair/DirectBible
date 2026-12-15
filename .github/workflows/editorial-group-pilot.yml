@@ -1,0 +1,113 @@
+name: Editorial group shadow pilot
+on:
+  push:
+    branches: [feature/editorial-group-pilot]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cold-groups:
+    if: github.ref == 'refs/heads/feature/editorial-group-pilot'
+    runs-on: [self-hosted, Linux, X64, directbible]
+    timeout-minutes: 60
+    steps:
+      - name: Check dedicated runner resources
+        shell: bash
+        run: |
+          test "$(whoami)" = githubrunner
+          test "$(id -u)" != 0
+          test "$(df --output=avail -k /data | tail -1)" -gt 10485760
+          python3 --version
+          node --version
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and stage permanent DirectBible reader inputs
+        run: |
+          python3 preservation/verify-inputs.py
+          mkdir -p integrated
+          cp -a preservation/reader-baseline/nt integrated/nt
+          cp -a preservation/reader-baseline/ot integrated/ot
+      - name: Verify existing reader assets and record provenance
+        run: |
+          test -f integrated/nt/reader-lab.html
+          test -f integrated/nt/gui-lab/reader.js
+          test -f integrated/nt/data/books.json
+          test -f integrated/ot/index.html
+          test -f integrated/ot/reader.mjs
+          test -f integrated/ot/highlight.mjs
+          test -f integrated/ot/corpus/index.json
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          result={}
+          for edition,revision in [('nt','6c388d2280b9b4bb6b65ea8704588d548cedbdea'),('ot','edc45dcd9c9eaa1b73f3e35df63eae6a16837652')]:
+              root=Path('integrated')/edition
+              files={}
+              for p in sorted(root.rglob('*')):
+                  if p.is_file():
+                      with p.open('rb') as f: files[str(p.relative_to(root))]=hashlib.file_digest(f,'sha256').hexdigest()
+              result[edition]={'revision':revision,'fileCount':len(files),'files':files}
+              print(edition,len(files),'original files staged')
+          Path('reader-provenance.json').write_text(json.dumps(result,indent=2)+'\n')
+          PY
+      - name: Stage shared navigation shell
+        run: |
+          cp integration/index.html integrated/index.html
+          cp integration/epub.mjs integrated/epub.mjs
+          test -f integrated/index.html
+      - name: Audit Scripture Connections against native data
+        run: python3 integration/audit-connections.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scripture-connection-audit
+          path: connection-audit.json
+          retention-days: 30
+      - name: Audit preservation of the divine name
+        run: python3 integration/audit-divine-names.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: divine-name-audit
+          path: divine-name-audit.json
+          retention-days: 30
+      - name: Apply approved DirectBible editorial corrections
+        run: |
+          cp -al integrated pinned-original
+          python3 integration/apply-editorial.py pinned-original integrated
+          python3 integration/verify-source-identity.py pinned-original integrated
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: editorial-provenance
+          path: integrated/editorial-provenance.json
+          retention-days: 30
+      - name: Apply DirectBible manuscript presentation adapter
+        run: |
+          python3 integration/inline-manuscripts.py integrated
+          node --check integrated/nt/app.js
+          node --check integrated/ot/reader.mjs
+      - name: Compile all partitions before launching browsers
+        run: python3 experiments/editorial-groups/pilot.py check
+      - name: Run six cold groups and compare ordered legacy observations
+        shell: bash
+        run: |
+          set -euo pipefail
+          venv="$RUNNER_TEMP/directbible-group-pilot-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          python3 -m venv "$venv"
+          "$venv/bin/python" -m pip install playwright==1.56.0
+          "$venv/bin/python" -m playwright install chromium
+          digest="$("$venv/bin/python" integration/editorial-verification.py fingerprint integrated)"
+          source integration/ci-http.sh integrated
+          "$venv/bin/python" experiments/editorial-groups/pilot.py group-pilot-results "$digest"
+      - name: Clean pilot virtual environment
+        if: always()
+        run: rm -rf -- "$RUNNER_TEMP/directbible-group-pilot-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editorial-group-shadow-results
+          path: group-pilot-results/
+          if-no-files-found: ignore
+          retention-days: 14
