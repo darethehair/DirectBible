@@ -11,7 +11,7 @@ DirectBible main is the single authoritative AIDBT development baseline. BibleDo
 5. Native reflowable EPUB: implemented, merged and privately published; all five actual exports passed strict EPUBCheck and EPUB.js rendering, including full MT and LXX Bibles. Physical e-reader checks remain optional.
 6. Scripture connections and graphical explorers: partial; expand verified relationships, arcs, networks, heatmaps.
 7. Manuscript viewer consolidation and coverage: partial; retain source provenance, geometry and uncertainty.
-8. Maps and historical timelines: NT existing, OT extension pending.
+8. Maps and historical timelines: NT existing, OT extension pending. Historical Jerusalem city maps: see staged periods below.
 9. NT/OT feature parity: statistics, concordance, lexical interfaces, manuscripts and shared settings.
 10. Live Greek/Hebrew/Aramaic narration: experimental, device and pronunciation tests required.
 11. Interface and performance: ongoing.
@@ -29,3 +29,13 @@ See preservation/README.md and the exact NT/OT snapshots. Read preserved AGENTS.
 ## Independence acceptance gate
 
 Keep both original repositories intact as historical projects. Demonstrate independence through cold builds, all active verification workflows, clean installs, full updates, runtime feature checks with legacy access blocked, and verified backup recovery. Inventory external models, images, audio, map tiles and local manuscript research separately; preserve only where permitted. Historical Git refs and untracked/conversation-only materials require separate recovery. Keep private archives and source notices intact.
+
+## Historical Jerusalem city layers (approved 2026-12-15)
+
+1. **c. AD 30 — time of Jesus:** location-map pilot; next import and review the CC0 [Mariamnei first-century SVG](https://commons.wikimedia.org/wiki/File:Jerusalem_in_the_First_Century_CE.svg), remove the later Third Wall, verify First/Second Wall routes and georeference it to the existing terrain atlas. Retain uncertainty for exact Passion locations and paths. Source SVG bytes were not retrievable during this first implementation; do not represent a location-marker pilot as a reconstruction.
+2. **David's Jerusalem (traditionally c. 1000 BCE):** City of David ridge, water sources, debated urban extent and fortifications.
+3. **Solomon's Jerusalem (traditionally 10th century BCE):** First Temple and palace traditions; distinguish textual descriptions from archaeological evidence and unresolved locations.
+4. **Nehemiah's Jerusalem (5th century BCE):** Persian-period wall and gates; distinguish proposed routes from attested remains.
+5. **Jerusalem immediately before AD 70:** later Third Wall, expanded urban area and Temple complex; separately label siege/destruction evidence and chronology.
+
+Use independently reviewed period data, source licenses, offline assets, confidence levels and Bible passage links. Do not silently reuse modern or later boundaries. Eventually offer the city layers within the regional map with timeline and route integration. Do not modify pinned preservation inputs.

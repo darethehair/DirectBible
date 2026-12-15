@@ -12,6 +12,17 @@ try {
  await page.goto(process.env.DIRECTBIBLE_URL || "http://127.0.0.1:8000/");
  assert.equal(await page.locator("#reader").isVisible(),false);
  assert.equal(await page.locator("#picker").isVisible(),false);
+ await page.locator("#j-home").click();
+ await page.locator("#db-jerusalem").waitFor({state:"visible"});
+ assert.equal(await page.locator("#j-map .j-marker").count(),7);
+ await page.locator("#j-sites button").filter({hasText:"Pool of Bethesda"}).click();
+ assert.ok((await page.locator("#j-detail").innerText()).includes("John 5:2"));
+ await page.locator("#j-zoom-in").click();
+ assert.notEqual(await page.locator("#j-map").getAttribute("viewBox"),"0 0 700 660");
+ await page.locator("#j-reset").click();
+ assert.equal(await page.locator("#j-map").getAttribute("viewBox"),"0 0 700 660");
+ await page.locator("#j-close").click();
+ assert.equal(await page.locator("#reader").isVisible(),false);
  const a=await page.locator("#resume").boundingBox(),b=await page.locator("#quick-picker").boundingBox();
  assert.ok(Math.abs(a.width-b.width)<1&&Math.abs(a.height-b.height)<1,"Startup tiles must be equal");
  await page.locator("#quick-picker").click();

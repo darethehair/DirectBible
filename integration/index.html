@@ -1266,5 +1266,66 @@ document.getElementById('lookup').addEventListener('submit',async e=>{
  }
  if(token===request)status.textContent='Reader unavailable or selection changed.';
 });
+
+(function historicalJerusalem(){
+const sites=[["temple","Temple Mount",31.77806,35.23583,"Established site","Herodian Temple precinct. The platform is known; the exact position of the sanctuary within it is debated.","Matthew 21:12; John 10:23; Acts 21:26","https://www.geonames.org/11258705","John 10:23",-1,-18],["bethesda","Pool of Bethesda",31.78139,35.23583,"Established site","Archaeological remains near St Anne's Church are generally identified with the pools in John 5.","John 5:2–9","https://jcuenod.github.io/obbd/entry/pool-of-bethesda.html","John 5:2",-1,-15],["siloam","Pool of Siloam",31.7704,35.2349,"Established site","Late Second Temple pool near the southern end of the City of David ridge. Marker indicates approximate archaeological site.","John 9:7","https://www.sacred-destinations.com/israel/jerusalem-pool-of-siloam","John 9:7",-1,20],["gihon","Gihon Spring",31.773,35.2363,"Established site","Water source on the eastern slope of the southeastern ridge. Ancient water systems changed over time.","1 Kings 1:33; 2 Chronicles 32:30","https://www.vtourmap.com/static/index/IsraelTour_en.html","1 Kings 1:33",1,-12],["golgotha","Golgotha / tomb candidate",31.77844,35.22975,"Traditional / archaeological candidate","Marker is the later Church of the Holy Sepulchre complex, not a claim of exact crucifixion or tomb coordinates.","John 19:17; John 19:41–42","https://www.visit-a-church.info/sacred-buildings/church/detail/1586656853683?lang=en","John 19:17",-1,-15],["gethsemane","Gethsemane vicinity",31.7794,35.2401,"Traditional vicinity","Traditional garden at the foot of the Mount of Olives; the exact spot of Jesus’ prayer is not established.","Matthew 26:36; John 18:1","https://www.vtourmap.com/static/index/IsraelTour_en.html","Matthew 26:36",1,-14],["olives","Mount of Olives",31.7783,35.2438,"Established geographic feature","Ridge east of Jerusalem, not a precise location of any one event.","Matthew 24:3; Acts 1:12","https://www.vtourmap.com/static/index/PalestineTour_en.html","Matthew 24:3",1,20]];
+const section=document.createElement('section');section.id='db-jerusalem';section.hidden=true;section.setAttribute('aria-labelledby','db-jerusalem-title');
+section.innerHTML=`<style>
+#db-jerusalem{flex:1;min-height:0;overflow:auto;padding:clamp(.75rem,3vw,2rem);background:var(--bg)}
+#db-jerusalem .j-wrap{max-width:78rem;margin:auto;line-height:1.5}
+#db-jerusalem h1{font:600 clamp(1.6rem,4vw,2.8rem) Georgia,serif;margin:.5rem 0}
+#db-jerusalem h2{font:600 1.25rem Georgia,serif;margin:.5rem 0}
+#db-jerusalem a{color:var(--accent)}
+#db-jerusalem .j-top,#db-jerusalem .j-tools{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+#db-jerusalem .j-top{justify-content:space-between}
+#db-jerusalem .j-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,22rem);gap:1rem;align-items:start}
+#db-jerusalem .j-panel{padding:.8rem;border:1px solid var(--line);border-radius:12px;background:var(--paper);min-width:0}
+#db-jerusalem svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+#db-jerusalem svg text{fill:var(--ink);font:12px system-ui,sans-serif;pointer-events:none}
+#db-jerusalem svg .j-marker{cursor:pointer}
+#db-jerusalem svg .j-marker circle{fill:var(--accent);stroke:var(--paper);stroke-width:2}
+#db-jerusalem svg .j-marker[data-uncertain=true] circle{fill:var(--paper);stroke:var(--accent);stroke-width:2.5}
+#db-jerusalem svg .j-marker:focus circle,#db-jerusalem svg .j-marker:hover circle{stroke:#b89b56;stroke-width:4}
+#db-jerusalem .j-sites{display:grid;gap:.35rem;margin:.6rem 0}
+#db-jerusalem .j-sites button{text-align:left}
+#db-jerusalem .j-small{font-size:.82rem;opacity:.85}
+@media(max-width:760px){#db-jerusalem .j-grid{grid-template-columns:1fr}}
+</style><div class="j-wrap"><div class="j-top"><span class="j-small">DirectBible · Historical geography</span><button type="button" id="j-close">← Return to Bible</button></div><h1 id="db-jerusalem-title">Jerusalem · c. AD 30</h1><p>Location-map pilot for the time of Jesus. North is up. Markers use approximate modern geographic coordinates for ancient sites or traditional candidates. This is not yet a reconstruction of the city's walls, streets, or buildings.</p><div class="j-grid"><div class="j-panel"><div class="j-tools"><button type="button" id="j-zoom-in" aria-label="Zoom in">+</button><button type="button" id="j-zoom-out" aria-label="Zoom out">−</button><button type="button" id="j-reset">Reset / all sites</button><label><input type="checkbox" id="j-names" checked> Place names</label></div><svg id="j-map" viewBox="0 0 700 660" role="group" aria-label="Interactive location map of Jerusalem"></svg><p class="j-small">● Established site or geographic feature · ○ Traditional or uncertain candidate. Coordinates locate a vicinity, not necessarily a specific biblical event.</p></div><aside class="j-panel"><h2>Explore a place</h2><div id="j-sites" class="j-sites"></div><div id="j-detail" aria-live="polite"></div></aside></div><h2>Historical reconstruction</h2><p>A planned city reconstruction will distinguish attested features from conjectural boundaries. Agrippa I began the Third Wall after AD 30 (Josephus, Jewish War 5.4.2), so it must not be depicted as an existing AD 30 wall. The First and Second Wall routes need source review. No exact Passion route is asserted.</p><p><a href="https://commons.wikimedia.org/wiki/File:Jerusalem_in_the_First_Century_CE.svg" target="_blank" rel="noopener">First-century Jerusalem vector reference (Mariamnei, CC0; later Third Wall included)</a> · <a href="https://penelope.uchicago.edu/Josephus/war-5.html" target="_blank" rel="noopener">Josephus, Jewish War V</a> · <a href="https://library.biblicalarchaeology.org/book/the-new-encyclopedia-of-archaeological-excavations-in-the-holy-land/jerusalem/" target="_blank" rel="noopener">Archaeological reference</a></p><p class="j-small">Future layers: David's Jerusalem; Solomon's Jerusalem; Nehemiah's Jerusalem; Jerusalem before AD 70. Each needs independent archaeological review and period-specific evidence.</p></div>`;
+document.body.append(section);
+const $j=id=>section.querySelector('#'+id), svg=$j('j-map'), ns='http://www.w3.org/2000/svg';
+const node=(tag,attrs,text)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text)e.textContent=text;return e};
+const htmlNode=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e};
+const project=(lat,lon)=>[350+(lon-35.236)*36500,330-(lat-31.776)*43000];
+let selected=sites[0],zoom=1,center=[350,330],wasReader=false,oldDialog=null;
+function view(){const w=700/zoom,h=660/zoom;svg.setAttribute('viewBox',[center[0]-w/2,center[1]-h/2,w,h].join(' '))}
+function draw(){svg.replaceChildren();
+for(let x=50;x<700;x+=100)svg.append(node('path',{d:'M'+x+' 0V660',stroke:'currentColor','stroke-opacity':'.08'}));
+for(let y=50;y<660;y+=100)svg.append(node('path',{d:'M0 '+y+'H700',stroke:'currentColor','stroke-opacity':'.08'}));
+svg.append(node('text',{x:32,y:30,'font-weight':'bold'},'N ↑'));
+svg.append(node('path',{d:'M30 620h97',stroke:'currentColor','stroke-width':'2'}),node('text',{x:30,y:611},'250 m approx.'));
+for(const site of sites){const [id,label,lat,lon,status,, ,,,side,dy]=site,[x,y]=project(lat,lon);
+const g=node('g',{class:'j-marker',tabindex:'0',role:'button','aria-label':label,'data-id':id,'data-uncertain':String(!status.startsWith('Established'))});
+g.append(node('circle',{cx:x,cy:y,r:7}));if($j('j-names').checked){const labelNode=node('text',{x:x+side*10,y:y+dy,'text-anchor':side<0?'end':'start'},label);g.append(labelNode)}
+g.addEventListener('click',()=>select(site,true));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(site,true)}});svg.append(g)}
+view()}
+function select(site,fromMap=false){selected=site;const [id,label,lat,lon,status,description,refs,source,ref]=site;
+const panel=$j('j-detail');panel.replaceChildren(htmlNode('h2',label),htmlNode('p',status),htmlNode('p',description),htmlNode('p',refs));
+const coords=htmlNode('p',lat.toFixed(4)+'° N, '+lon.toFixed(4)+'° E · approximate marker');coords.className='j-small';panel.append(coords);
+const b=htmlNode('button','Read '+ref);b.type='button';b.onclick=()=>{section.hidden=true;const key=ntBooks.some(x=>ref.startsWith(x+' '))?'nt':'ot';openReader(key);document.getElementById('reference').value=ref;document.getElementById('lookup').requestSubmit()};panel.append(b);
+const p=htmlNode('p'),a=htmlNode('a','Location source');a.href=source;a.target='_blank';a.rel='noopener';p.append(a);panel.append(p);
+for(const button of $j('j-sites').querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.id===id));
+if(!fromMap&&zoom>1){center=project(lat,lon);view()}}
+for(const site of sites){const b=htmlNode('button',site[1]);b.type='button';b.dataset.id=site[0];b.onclick=()=>select(site);$j('j-sites').append(b)}
+$j('j-names').onchange=draw;
+$j('j-zoom-in').onclick=()=>{zoom=Math.min(4,zoom*1.4);center=project(selected[2],selected[3]);view()};
+$j('j-zoom-out').onclick=()=>{zoom=Math.max(1,zoom/1.4);if(zoom===1)center=[350,330];view()};
+$j('j-reset').onclick=()=>{zoom=1;center=[350,330];view()};
+function open(){remember();wasReader=!reader.hidden;reader.hidden=true;startup.hidden=true;section.hidden=false;draw();select(selected);$j('j-close').focus()}
+function close(){section.hidden=true;if(wasReader&&active)reader.hidden=false;else startup.hidden=false;try{if(oldDialog&&!oldDialog.open)oldDialog.showModal()}catch{}oldDialog=null}
+$j('j-close').onclick=close;section.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const home=htmlNode('button','Historical maps · Jerusalem');home.id='j-home';home.type='button';home.onclick=open;document.getElementById('startup-choices').after(home);
+reader.addEventListener('load',()=>{try{if(active!=='nt')return;const d=reader.contentDocument,explore=d.getElementById('openPlaces');if(!explore||d.getElementById('j-reader-link'))return;
+const b=d.createElement('button');b.type='button';b.id='j-reader-link';b.textContent='Jerusalem · AD 30';b.onclick=()=>{oldDialog=b.closest('dialog');if(oldDialog?.open)oldDialog.close();open()};explore.after(b)}catch{}});
+})();
 </script>
 </html>
