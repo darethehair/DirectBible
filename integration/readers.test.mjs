@@ -252,6 +252,17 @@ try {
  assert.deepEqual(printPaper,screenPaper,"Print preview must retain paper and ink colors");
  await otReport.emulateMedia({colorScheme:"dark",media:"screen"});
  assert.ok(await otReport.locator(".original-mt").count()>=3,"Hebrew output missing");
+ // Physical left alignment must not change the Hebrew bidirectional reading order.
+ for(const media of ["screen","print"]){
+   await otReport.emulateMedia({colorScheme:"dark",media});
+   const hebrew=await otReport.locator(".original-mt").evaluateAll(nodes=>nodes.map(p=>({
+     align:getComputedStyle(p).textAlign,
+     direction:getComputedStyle(p).direction,
+     textDirection:getComputedStyle(p.querySelector("span")).direction
+   })));
+   assert.ok(hebrew.length>=3&&hebrew.every(x=>x.align==="left"&&x.direction==="rtl"&&x.textDirection==="rtl"),"Hebrew must be left-aligned and RTL in "+media+": "+JSON.stringify(hebrew));
+ }
+ await otReport.emulateMedia({colorScheme:"dark",media:"screen"});
  assert.ok(await otReport.locator(".editions").count()>=3,"Mapped comparison missing");
  const otText=await otReport.locator("body").innerText();
  assert.ok(otText.includes("Westminster Leningrad Codex")&&otText.includes("Swete")&&otText.includes("Scripture statistics"));
