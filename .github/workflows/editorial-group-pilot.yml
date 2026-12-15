@@ -1,4 +1,4 @@
-name: Editorial book and fault shadow pilot
+name: Editorial dependency receipt shadow pilot
 on:
   push:
     branches: [feature/editorial-group-pilot]
@@ -90,7 +90,7 @@ jobs:
           node --check integrated/ot/reader.mjs
       - name: Compile all partitions before launching browsers
         run: python3 experiments/editorial-groups/pilot.py check
-      - name: Run narrow book groups and deliberate faults
+      - name: Enforce group dependencies and test receipt invalidation
         shell: bash
         run: |
           set -euo pipefail
@@ -99,7 +99,7 @@ jobs:
           "$venv/bin/python" -m pip install playwright==1.56.0
           "$venv/bin/python" -m playwright install chromium
           source integration/ci-http.sh integrated
-          "$venv/bin/python" experiments/editorial-groups/book-pilot.py group-pilot-results
+          "$venv/bin/python" experiments/editorial-groups/dependency-pilot.py group-pilot-results
       - name: Clean pilot virtual environment
         if: always()
         run: rm -rf -- "$RUNNER_TEMP/directbible-group-pilot-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"

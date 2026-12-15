@@ -39,12 +39,12 @@ def partition(source):
     ast.parse(head + nt + tail)
     return head, early, nt, late, tail
 
-def program(group, source, selected=False, fault=None):
+def program(group, source, selected=False, fault=None, dependency=False):
     head, early, nt, late, tail = partition(source)
     hook = '  p.set_default_timeout(30000)\n'
     if head.count(hook) != 1:
         raise ValueError('Browser setup changed')
-    head = head.replace(hook, hook + '  p.on("request", _pilot_request)\n')
+    head = head.replace(hook, hook + ('  _dependency_setup(p)\n' if dependency else '  p.on("request", _pilot_request)\n'))
     tree = ast.parse(head + (nt if group == 'nt' else early + late) + tail)
     if selected:
         if group != 'lxx':
