@@ -1,0 +1,95 @@
+name: BibleDot receipt fingerprint diagnostic
+on:
+  push:
+    branches: [probe/editorial-receipt-fingerprint]
+    paths: ['.github/workflows/bibledot-receipt-fingerprint-probe.yml']
+permissions:
+  contents: read
+jobs:
+  fingerprint-only:
+    if: ${{ github.repository == 'darethehair/DirectBible' && github.ref == 'refs/heads/probe/editorial-receipt-fingerprint' && github.event_name == 'push' }}
+    runs-on: [self-hosted, Linux, X64, directbible]
+    timeout-minutes: 12
+    steps:
+      - name: Check dedicated runner identity and available disk
+        run: |
+          test "$(whoami)" = githubrunner
+          test "$(id -u)" != 0
+          test "$(df --output=avail -k /data | tail -1)" -gt 10485760
+      - uses: actions/checkout@v4
+        with:
+          ref: a242222178ce35b29c0f84cff68f03fdd43b7e0f
+          persist-credentials: false
+      - name: Stage pinned readers with existing integration commands
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 preservation/verify-inputs.py
+          mkdir -p integrated
+          cp -a preservation/reader-baseline/nt integrated/nt
+          cp -a preservation/reader-baseline/ot integrated/ot
+          cp integration/index.html integrated/index.html
+          cp integration/epub.mjs integrated/epub.mjs
+          cp -al integrated pinned-original
+          python3 integration/apply-editorial.py pinned-original integrated
+          python3 integration/verify-source-identity.py pinned-original integrated
+          python3 integration/inline-manuscripts.py integrated
+      - name: Compare actual Playwright installs and inject isolated staged changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d "$RUNNER_TEMP/directbible-fingerprint-probe-XXXXXXXX")"
+          trap 'rm -rf -- "$tmp"' EXIT
+          for name in run-one separately-named-run-two; do
+            python3 -m venv "$tmp/$name"
+            py="$tmp/$name/bin/python"
+            "$py" -m pip install playwright==1.56.0
+            "$py" -m playwright install chromium
+            "$py" integration/editorial-verification.py fingerprint integrated > "$tmp/$name.legacy"
+            "$py" integration/receipt_shadow.py fingerprint integrated "$(cat "$tmp/$name.legacy")" > "$tmp/$name.old"
+          done
+          cmp -s "$tmp/run-one.legacy" "$tmp/separately-named-run-two.legacy"
+          if cmp -s "$tmp/run-one.old" "$tmp/separately-named-run-two.old"; then
+            echo "Original fingerprint unexpectedly matched; do not promote based on this trial."
+            exit 1
+          fi
+          echo "Original supplemental fingerprints differed for two separate real virtual environments."
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          Path("integration/receipt_shadow.py").write_text(json.loads("\"\\\"\\\"\\\"Produce/read exact cold evidence in shadow; never control the current audit.\\\"\\\"\\\"\\nimport base64\\nimport hashlib\\nimport importlib.metadata\\nimport json\\nimport os\\nfrom pathlib import Path\\nimport platform\\nimport re\\nimport shutil\\nimport sys\\n\\nimport editorial_receipt as proof\\nimport receipt_transport as transport\\n\\nHERE=Path(__file__).resolve().parent\\nRECEIPT_FINGERPRINT_VERSION='directbible-cold-shadow-fingerprint-v2'\\n\\n\\ndef stable_playwright_record(record, launcher, interpreter):\\n    \\\"\\\"\\\"Canonicalize only pip's verified run-local Python shebang.\\\"\\\"\\\"\\n    row = rb'(?m)^\\\\.\\\\./\\\\.\\\\./\\\\.\\\\./bin/playwright,sha256=([A-Za-z0-9_-]{43}),([1-9][0-9]{0,5})(\\\\r?\\\\n|$)'\\n    matches = list(re.finditer(row, record))\\n    if len(matches) != 1 or record.count(b'../../../bin/playwright,') != 1:\\n        raise ValueError('unexpected Playwright launcher inventory')\\n    def entry(data):\\n        return (base64.urlsafe_b64encode(hashlib.sha256(data).digest()).rstrip(b'='),\\n                str(len(data)).encode('ascii'))\\n    match = matches[0]\\n    prefix = b'#!' + os.fsencode(interpreter) + b'\\\\n'\\n    if not launcher.startswith(prefix) or entry(launcher) != match.group(1, 2):\\n        raise ValueError('unverified Playwright launcher')\\n    digest, size = entry(b'#!<verified-venv-python>\\\\n' + launcher[len(prefix):])\\n    return (record[:match.start(1)] + digest + b',' + size + record[match.end(2):])\\n\\ndef fingerprint(root, legacy, *, diagnostics=False):\\n    from playwright.sync_api import sync_playwright\\n    if not re.fullmatch('[0-9a-f]{64}',legacy):\\n        raise ValueError('invalid legacy audit digest')\\n    h=hashlib.sha256()\\n    sections={}\\n    def add(label, digest):\\n        record=label.encode()+b'\\\\0'+digest\\n        h.update(record)\\n        group=label.split('/',1)[0] if '/' in label else 'control'\\n        sections.setdefault(group,hashlib.sha256()).update(record)\\n    def data(label,value):\\n        add(label,hashlib.sha256(value).digest())\\n    def file(label,p):\\n        if p.is_symlink() or not p.is_file():\\n            raise ValueError('missing or symlinked fingerprint input')\\n        with p.open('rb') as f:\\n            add(label,hashlib.file_digest(f,'sha256').digest())\\n    def tree(prefix,root):\\n        if not root.is_dir() or root.is_symlink():\\n            raise ValueError('invalid fingerprint directory')\\n        for p in sorted(root.rglob('*')):\\n            if p.is_symlink():\\n                raise ValueError('symlinked tree input')\\n            if p.is_file():\\n                file(prefix+p.relative_to(root).as_posix(),p)\\n    data('schema',RECEIPT_FINGERPRINT_VERSION.encode())\\n    data('legacy',legacy.encode())\\n    tree('staged/',root)\\n    for name in ('editorial-browser.py','editorial-verification.py','editorial_receipt.py',\\n                 'receipt_transport.py','receipt_shadow.py','ci-http.py','ci-http.sh'):\\n        file('integration/'+name,HERE/name)\\n    file('workflow',HERE.parent/proof.WORKFLOW_PATH)\\n    # Server launch uses system python3; editorial browser uses its independent venv.\\n    for label, exe in [('launcher/python3',shutil.which('python3')),('audit/python',sys.executable)]:\\n        file(label,Path(exe).resolve(strict=True))\\n    data('platform',platform.platform().encode())\\n    for key in ('RUNNER_NAME','RUNNER_OS','RUNNER_ARCH','LANG','LC_ALL','TZ','CHROMIUM',\\n                'PLAYWRIGHT_BROWSERS_PATH','PLAYWRIGHT_NODEJS_PATH','FONTCONFIG_FILE',\\n                'FONTCONFIG_PATH','LD_LIBRARY_PATH','DISPLAY','WAYLAND_DISPLAY'):\\n        data('environment/'+key,os.environ.get(key,'').encode())\\n    for name in ('/etc/os-release','/var/lib/dpkg/status'):\\n        file('host/'+name,Path(name).resolve(strict=True))\\n    for package in ('playwright','pyee','greenlet','typing_extensions'):\\n        dist=importlib.metadata.distribution(package)\\n        data('package/'+package,dist.version.encode())\\n        if not dist.files:\\n            raise ValueError('unrecorded dependency files')\\n        normalized_record=False\\n        for rel in sorted(dist.files):\\n            if '..' in rel.parts or rel.suffix in ('.pyc','.pyo'):\\n                continue\\n            label='distribution/'+package+'/'+rel.as_posix()\\n            installed=Path(dist.locate_file(rel))\\n            if package=='playwright' and len(rel.parts)==2 and rel.name=='RECORD' and rel.parts[0].startswith('playwright-') and rel.parts[0].endswith('.dist-info'):\\n                launcher=Path(dist.locate_file('../../../bin/playwright'))\\n                if (normalized_record or installed.is_symlink() or launcher.is_symlink()\\n                        or not installed.is_file() or not launcher.is_file()\\n                        or installed.stat().st_size>1_048_576 or launcher.stat().st_size>65_536):\\n                    raise ValueError('invalid Playwright launcher or inventory file')\\n                data(label,stable_playwright_record(installed.read_bytes(),launcher.read_bytes(),sys.executable))\\n                normalized_record=True\\n            else:\\n                file(label,installed)\\n        if package=='playwright' and not normalized_record:\\n            raise ValueError('unrecorded Playwright launcher inventory')\\n    if os.environ.get('CHROMIUM') or os.environ.get('PLAYWRIGHT_NODEJS_PATH'):\\n        raise ValueError('unsupported executable override in proof')\\n    with sync_playwright() as api:\\n        chrome=Path(api.chromium.executable_path)\\n        browser_home=chrome.parent.parent\\n        tree('chromium/',browser_home)\\n        shells=sorted(browser_home.parent.glob('chromium_headless_shell-*'))\\n        if not shells:\\n            raise ValueError('unrecorded headless browser bundle')\\n        for folder in shells:\\n            tree('headless/'+folder.name+'/',folder)\\n    if diagnostics:\\n        return {**{key:value.hexdigest() for key,value in sorted(sections.items())},'overall':h.hexdigest()}\\n    return h.hexdigest()\\n\\ndef context(digest,scope,forced):\\n    repo_id=int(os.environ.get('GITHUB_REPOSITORY_ID','0'))\\n    if os.environ.get('GITHUB_REPOSITORY','').casefold()!=transport.REPO.casefold() or repo_id!=transport.REPOSITORY_ID:\\n        raise ValueError('unexpected repository')\\n    return dict(repository_id=repo_id,workflow_id=transport.WORKFLOW_ID,\\n                run_id=int(os.environ.get('GITHUB_RUN_ID','0')),\\n                sha=os.environ.get('GITHUB_SHA',''),\\n                workflow_sha=os.environ.get('GITHUB_WORKFLOW_SHA',''),\\n                ref=os.environ.get('GITHUB_REF',''),event=os.environ.get('GITHUB_EVENT_NAME',''),\\n                forced_cold=forced!='false',scope=scope,digest=digest)\\n\\ndef emit(ctx, marker, legacy_digest, dest):\\n    if (ctx['scope']!='full' or ctx['event']!='push' or ctx['forced_cold'] is not False\\n            or not re.fullmatch(r'refs/heads/dot/[a-z0-9][a-z0-9/-]*', ctx['ref'])\\n            or ctx['sha']!=ctx['workflow_sha'] or not re.fullmatch('[0-9a-f]{40}',ctx['sha'])\\n            or not all(re.fullmatch('[0-9a-f]{64}',d) for d in (ctx['digest'],legacy_digest))\\n            or os.environ.get('GITHUB_JOB')!=proof.JOB_KEY):\\n        return False\\n    with marker.open('rb') as f:\\n        raw=f.read(4097)\\n    if len(raw)>4096:\\n        return False\\n    passed=json.loads(raw.decode('utf-8'),object_pairs_hook=proof.duplicate_free)\\n    if (passed!={'schema':1,'digest':legacy_digest,'passed_widths':proof.WIDTHS}\\n            or any(type(w) is not int for w in passed['passed_widths'])):\\n        return False\\n    attempt=int(os.environ.get('GITHUB_RUN_ATTEMPT','0'))\\n    proof.artifact_name(ctx['run_id'],attempt)\\n    record=dict(schema=proof.SCHEMA,execution='cold-full',repository_id=ctx['repository_id'],\\n                workflow_id=ctx['workflow_id'],sha=ctx['sha'],workflow_sha=ctx['workflow_sha'],\\n                run_id=ctx['run_id'],attempt=attempt,job_key=proof.JOB_KEY,digest=ctx['digest'],widths=proof.WIDTHS)\\n    dest.parent.mkdir(parents=True,exist_ok=False)\\n    with dest.open('x',encoding='utf-8') as f:\\n        json.dump(record,f,sort_keys=True)\\n        f.write('\\\\n')\\n    return True\\n\\ndef cli(argv):\\n    command=argv[0]\\n    if command=='fingerprint' and len(argv)==3:\\n        print(fingerprint(Path(argv[1]),argv[2]))\\n    elif command=='fingerprint-sections' and len(argv)==3:\\n        print(json.dumps(fingerprint(Path(argv[1]),argv[2],diagnostics=True),sort_keys=True))\\n    elif command=='lookup' and len(argv)==4:\\n        try:\\n            ctx=context(*argv[1:])\\n        except ValueError:\\n            print('Receipt shadow: unsupported consumer context; normal editorial gate unchanged.')\\n            return\\n        try:\\n            actions=transport.Actions(os.environ.get('ACTIONS_READ_TOKEN',''))\\n        except ValueError:\\n            print('Receipt shadow: missing or invalid Actions bearer header; normal editorial gate unchanged.')\\n            return\\n        result=actions.find(ctx)\\n        if result is None:\\n            print('Receipt shadow: no verified exact pass; normal editorial gate unchanged.')\\n        else:\\n            print('Receipt shadow: exact cold pass verified from run '\\n                  f'{result[\\\"run_id\\\"]}, attempt {result[\\\"attempt\\\"]}; normal editorial gate unchanged.')\\n    elif command=='emit' and len(argv)==7:\\n        digest,scope,forced,marker,legacy,dest=argv[1:]\\n        if not emit(context(digest,scope,forced),Path(marker),legacy,Path(dest)):\\n            raise ValueError('not a cold receipt producer')\\n    else:\\n        raise ValueError('invalid receipt shadow command')\\n\\nif __name__=='__main__':\\n    try:\\n        cli(sys.argv[1:])\\n    except (ImportError, IndexError, KeyError, OSError, RuntimeError, TypeError, ValueError):\\n        print('Receipt shadow: unsupported or unavailable exact evidence.',file=sys.stderr)\\n        sys.exit(1)\\n\""))
+          PY
+          for name in run-one separately-named-run-two; do
+            "$tmp/$name/bin/python" integration/receipt_shadow.py fingerprint-sections integrated "$(cat "$tmp/$name.legacy")" > "$tmp/$name.new"
+          done
+          python3 - "$tmp" <<'PY'
+          from pathlib import Path
+          import json,sys
+          tmp = Path(sys.argv[1])
+          a,b = [json.loads((tmp/f"{name}.new").read_text()) for name in ("run-one","separately-named-run-two")]
+          bad = sorted(key for key in a.keys() | b.keys() if a.get(key) != b.get(key))
+          if bad:
+              print("Still differing fingerprint sections:", ", ".join(bad))
+              sys.exit(1)
+          print("Corrected fingerprints and all sections match for both real virtual environments.")
+          PY
+          digest="$(cat "$tmp/run-one.legacy")"
+          printf 'disposable test fault\n' > integrated/.disposable-fingerprint-fault
+          "$tmp/run-one/bin/python" integration/receipt_shadow.py fingerprint-sections integrated "$digest" > "$tmp/staged-fault"
+          rm -- integrated/.disposable-fingerprint-fault
+          cp integration/ci-http.py "$tmp/launcher.original"
+          printf '\n# disposable HTTP helper mutation\n' >> integration/ci-http.py
+          "$tmp/run-one/bin/python" integration/receipt_shadow.py fingerprint-sections integrated "$digest" > "$tmp/launcher-fault"
+          cp "$tmp/launcher.original" integration/ci-http.py
+          python3 - "$tmp" <<'PY'
+          from pathlib import Path
+          import json,sys
+          tmp = Path(sys.argv[1])
+          baseline = json.loads((tmp/"run-one.new").read_text())
+          for name,expected in (("staged-fault","staged"),("launcher-fault","integration")):
+              fault = json.loads((tmp/name).read_text())
+              changed = {k for k in baseline if baseline[k] != fault[k]}
+              if changed != {expected,"overall"}:
+                  sys.exit(f"Wrong fingerprint groups for {name}: {sorted(changed)}")
+              print(f"{name} changed its own section and overall digest.")
+          PY
