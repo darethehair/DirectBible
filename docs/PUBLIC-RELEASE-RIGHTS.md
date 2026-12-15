@@ -19,3 +19,8 @@ Provide public Sources, Credits & Licenses page and bundled license texts, not o
 
 ## Outstanding
 Upstream terms have not all been independently verified. Actual public artifact not yet built. No legal certification claimed. No visibility change, Pages activation or production publication authorized by this document.
+
+## Follow-up evidence — December 15
+- Paleo-Hebrew: feature/paleo-hebrew-display at 35a3f5d4762468bdbb785ab108335aefb393ace7, integration/fonts/README.md and OFL.txt. Unmodified Noto Sans Phoenician Regular, upstream blob 7840d7a217ade6ea91c6ade6657dbdd15203ac66; SIL OFL 1.1 explicitly allows bundling and embedding with copyright and license retained. Include font and notice together if feature is shipped. No font replacement needed.
+- Hosted audio: https://github.com/darethehair/DGTBible-Audio/blob/main/README.md documents Pocket TTS, VCTK Paul p259 and Anna p228; Darren recordings licensed for personal noncommercial streaming/download/import, not general redistribution or voice cloning. Other slots have app access but no general redistribution grant. Preserve remote hosting, verify successor-app permission and model terms, do not imply general audio license. Do not change existing audio repository.
+- Jerusalem: study/historical-jerusalem at c80b274accc4420bc07d8b83a95fa02906147d36 has original SVG marker implementation and linked coordinate sources; no bundled external historical image identified. CC0 Wikimedia vector is a reference link, not an imported image. Verify coordinate/database provenance and any later reconstruction assets separately.
