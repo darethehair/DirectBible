@@ -42,3 +42,11 @@ As of 2026-12-15 00:06 (user local time):
 Date/time and agent | branch/commit/PR | paths or native reference scope | checks passed/pending | blocker or request for other agent.
 
 Use small, focused documentation updates. If another agent has edited this file, preserve its section and reconcile against current main before writing.
+
+## Proposed verification tiers (2026-12-15 — application development)
+
+Development branch `feature/verification-tiers`: opt-in `study/*` feature checks and `integration-fast/*` integration checks. Classification compares the entire branch delta against main, accepts only the shared navigation shell, native reader test file and roadmap, and falls back to full for unknown, oversized, deleted, renamed, editorial, export, workflow or other changes. API failure is full, not a skip.
+
+All tiers retain pinned source checks, editorial application, source identity, structural audits, JavaScript syntax, native reader navigation, shared settings, manuscript/connection/statistics checks and publishing-dialog interaction. Feature omits actual PDF/EPUB exports and native editorial browser audit. Integration adds sample PDF/EPUB exports, EPUBCheck and independent rendering; omits whole-Bible exports and native editorial browser audit. No reduced tier produces installable release artifacts or publishes. Main, ordinary branches, BibleDot branches, all manual dispatches and publication requests retain existing full checks and exact-cache policy; publication forces a full editorial audit. Reduced green results are development evidence only, not merge/release certification. Run full manual verification on final combined revision before merging/publishing.
+
+Classifier cases tested in authoring session; workflow and reader timing not yet measured. Existing active jobs not cancelled. Reconcile overlapping workflow and reader test changes with PR #9 before merging; no BibleDot data or runner configuration changed. Once accepted, rebase/merge the infrastructure into study branches to use the reduced tier; existing queued runs retain their original definitions. Separate modules are a subsequent refactor, not part of this commit.

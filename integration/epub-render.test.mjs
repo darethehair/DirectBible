@@ -5,6 +5,8 @@ import {readFileSync,mkdirSync} from "node:fs";
 import {join} from "node:path";
 import {createRequire} from "node:module";
 const require=createRequire(import.meta.url);
+const level=process.env.DIRECTBIBLE_TEST_LEVEL||"full";
+assert.ok(["integration","full"].includes(level),"Invalid EPUB rendering tier");
 const root=process.env.DIRECTBIBLE_EPUB_DIR;
 assert.ok(root,"Missing EPUB test directory");
 mkdirSync("epub-render-audit",{recursive:true});
@@ -16,7 +18,7 @@ try {
   ["Genesis-1-1-3","Genesis","Genesis",true],
   ["Bible-mt","Genesis","Genesis 1",false],
   ["Bible-lxx","Genesis","Genesis 1",false]
- ]){
+ ].filter(([name])=>level==="full"||!name.startsWith("Bible-"))){
   const page=await browser.newPage({viewport:{width:800,height:1000}});
   try {
    await page.setContent('<html><body><div id="reader"></div></body></html>');
