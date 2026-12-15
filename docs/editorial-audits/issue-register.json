@@ -1698,5 +1698,30 @@
     ],
     "scope": "Swete lemma and morphology only, with source, languages, English and links unchanged.",
     "evidence": "65-swete-foot-noun-versus-source-fragments.md"
+  },
+  "ot_direct_layer_duplicate_grammatical_words": {
+    "native_refs": [
+      "lxx/swete/Num/5/14",
+      "lxx/swete/1Kgs/22/53",
+      "lxx/swete/2Chr/33/2",
+      "mt/wlc/Ps/35/16",
+      "lxx/swete/Ezek/44/3",
+      "mt/wlc/2Kgs/10/6"
+    ],
+    "corrections": 6,
+    "signals_reviewed": 31,
+    "legitimate_matches": 25,
+    "scope": "Exact direct wording, affected links, and accounting only. Pinned originals, transliteration, literal English and unrelated links unchanged.",
+    "evidence": "66-ot-direct-layer-duplicate-grammatical-words.md",
+    "contextual_apposition": "mt/wlc/2Kgs/10/6"
+  },
+  "ot_swete_job_psalm_grammar_metadata": {
+    "native_refs": [
+      "lxx/swete/Job/6/13",
+      "lxx/swete/Ps/58/11"
+    ],
+    "occurrences": 4,
+    "scope": "Swete grammar and lemma metadata only; no changes to either original wording, English layer, transliteration, accounting, or edges.",
+    "evidence": "67-swete-job-and-psalm-grammar-labels.md"
   }
 }

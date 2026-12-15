@@ -1,0 +1,15 @@
+# Direct OT English: duplicate grammatical words
+
+A bounded screen of the staged direct English flagged 31 phrases for repeated articles, prepositions, or a possessive next to an article. Review against the exact source and literal English found 25 legitimate matches (for example, “gave her the child”), five straightforward corrections and one distinct construct-chain problem that required a separate contextual decision. A surface pattern is not a license to replace wording.
+
+| Native witness verse | Direct correction | Alignment decision |
+| --- | --- | --- |
+| Swete Num 5:14 | “his the wife…” → “his wife…” | Omit the separately linked article in direct English; retain the possessive and the pinned lacuna. Do not supply the missing act from MT. |
+| Swete 1 Kgs 22:53 | “sins the house of of Ieroboam” → “sins of the house of Ieroboam” | Attach the first “of” to the head noun expression; keep the supplied definite article and Ieroboam's separate possessive expression. |
+| Swete 2 Chr 33:2 | “from before of the sons of of Israel” → “from before the sons of Israel” | Keep “from before,” the article, “sons,” and the Israel construction distinct. |
+| MT Ps 35:16 | “for a a cake” → “for a cake” | Remove the supplied duplicate; retain the noun-linked English article. |
+| Swete Ezek 44:3 | “along the its way” → “along its way” | Omit the separately linked article in direct English; retain the overt Greek pronoun's distinct owner. |
+
+**MT 2 Kgs 10:6, separately reviewed.** Direct now reads “heads of the men (the sons of your lord).” The pinned Hebrew includes both אַנְשֵׁי and בְנֵי, and 10:7–8 identifies the same group as the king's sons. The parentheses signal an explanatory apposition rather than a second group attached to the sons. The literal layer still displays the awkward full construct chain. One textual explanation is that MT preserves two readings together; see [Shemaryahu Talmon, “Double Readings in the Massoretic Text,” pp. 167–168](https://bibleproject.huji.ac.il/sites/default/files/he_bible_project/files/talmon_s.pdf#page=23). This is Talmon's proposal, not a change to the pinned Hebrew or its independently translated Greek counterpart. The two English articles are supplied; original “heads,” “men,” “sons,” “lord,” and the possessive suffix keep separate source ownership. Two additional cold browser observations each checked all five owners in both directions and exclusion of the supplied articles and punctuation from linked controls.
+
+Exact replay checks the old occurrences and edges before changing them. Only direct English, its affected edges and the two omitted-article accounting records change; pinned original text, transliteration, literal English, unrelated data and edges remain unchanged. Five source-reviewed records passed exact structural replay against a disposable staged copy; the unchanged native reader passed 10 cold observations (five desktop mouse and five mobile touch), checking wording and complete active sets from the selected source and target in each record. These are targeted observations, not a substitute for full integration or publication verification.

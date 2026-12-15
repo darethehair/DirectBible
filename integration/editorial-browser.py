@@ -5680,6 +5680,181 @@ def verify_swete_foot(p,width):
   print(width,r,'Swete foot fragment control',flush=True)
 
 
+OT_DIRECT_STACK_CASES={'lxx/swete/Num/5/14': {'source': 'lxx/swete/Num/5/14/src/8/1',
+                        'original': 'γυναῖκα',
+                        'target': 'lxx/swete/Num/5/14/direct/12',
+                        'surface': 'wife',
+                        'forward': ['lxx/swete/Num/5/14/direct/12'],
+                        'reverse': ['lxx/swete/Num/5/14/src/8/1'],
+                        'old': 'his the wife…',
+                        'new': 'his wife…'},
+ 'lxx/swete/1Kgs/22/53': {'source': 'lxx/swete/1Kgs/22/53/src/26/1',
+                          'original': 'οἲκου',
+                          'target': 'lxx/swete/1Kgs/22/53/direct/37',
+                          'surface': 'house',
+                          'forward': ['lxx/swete/1Kgs/22/53/direct/35', 'lxx/swete/1Kgs/22/53/direct/37'],
+                          'reverse': ['lxx/swete/1Kgs/22/53/src/26/1'],
+                          'old': 'sins the house of of Ieroboam',
+                          'new': 'sins of the house of Ieroboam'},
+ 'lxx/swete/2Chr/33/2': {'source': 'lxx/swete/2Chr/33/2/src/20/1',
+                         'original': 'Ἰσραήλ',
+                         'target': 'lxx/swete/2Chr/33/2/direct/29',
+                         'surface': 'Israel',
+                         'forward': ['lxx/swete/2Chr/33/2/direct/29'],
+                         'reverse': ['lxx/swete/2Chr/33/2/src/20/1'],
+                         'old': 'from before of the sons of of Israel',
+                         'new': 'from before the sons of Israel'},
+ 'mt/wlc/Ps/35/16': {'source': 'mt/wlc/Ps/35/16/src/19h5c/1',
+                     'original': 'מָע֑וֹג',
+                     'target': 'mt/wlc/Ps/35/16/direct/7',
+                     'surface': 'cake',
+                     'forward': ['mt/wlc/Ps/35/16/direct/6', 'mt/wlc/Ps/35/16/direct/7'],
+                     'reverse': ['mt/wlc/Ps/35/16/src/19h5c/1'],
+                     'old': 'for a a cake',
+                     'new': 'for a cake'},
+ 'lxx/swete/Ezek/44/3': {'source': 'lxx/swete/Ezek/44/3/src/24/1',
+                         'original': 'αὐτοῦ',
+                         'target': 'lxx/swete/Ezek/44/3/direct/34',
+                         'surface': 'its',
+                         'forward': ['lxx/swete/Ezek/44/3/direct/34'],
+                         'reverse': ['lxx/swete/Ezek/44/3/src/24/1'],
+                         'old': 'along the its way',
+                         'new': 'along its way'}}
+OT_DIRECT_STACK_LABELS={'1Kgs':'1 Kings','2Chr':'2 Chronicles','Ps':'Psalms'}
+def verify_ot_direct_stacks(p,width):
+ def engage(el,kind):
+  if width==390:el.tap()
+  else:el.dispatch_event(kind,{'pointerType':'mouse'})
+ for r,c in OT_DIRECT_STACK_CASES.items():
+  book,chapter,verse=r.split('/')[-3:]
+  label=f'{OT_DIRECT_STACK_LABELS.get(book,book)} {chapter}:{verse}'
+  witness='mt' if r.startswith('mt/') else 'lxx'
+  params=urlencode(dict(ref=label,view='range',reading=witness,rangeTradition=witness))
+  p.goto(f'{BASE}/ot/?sample={quote(r)}#{params}',wait_until='domcontentloaded')
+  card=p.locator(f'[data-verse-id="{r}"]:visible').first
+  src=card.locator(f'.layer-original button[data-token="{c["source"]}"]')
+  def active(l):
+   return set(card.locator(f'.layer-{l} button.active').evaluate_all("(ts) => ts.map(t => t.dataset.token)"))
+  expect(src).to_have_text(c['original'],timeout=18000)
+  d=card.locator('.layer-direct')
+  expect(d).to_contain_text(c['new'])
+  expect(d).not_to_contain_text(c['old'])
+  engage(src,'pointerenter')
+  assert active('direct')==set(c['forward']),(width,r,c['forward'],active('direct'))
+  btn=d.locator(f'button[data-token="{c["target"]}"]')
+  expect(btn).to_have_text(c['surface'])
+  engage(btn,'pointerenter')
+  assert active('original')==set(c['reverse']),(width,r,c['reverse'],active('original'))
+  print(width,r,'direct wording and exact forward/reverse',flush=True)
+
+
+def verify_mt_2kgs_10_6(p,width):
+ def engage(el,kind):
+  if width==390:el.tap()
+  else:el.dispatch_event(kind,{'pointerType':'mouse'})
+ r='mt/wlc/2Kgs/10/6'
+ params=urlencode(dict(ref='2 Kings 10:6',view='range',reading='mt',rangeTradition='mt'))
+ p.goto(f'{BASE}/ot/?sample={quote(r)}#{params}',wait_until='domcontentloaded')
+ card=p.locator(f'[data-verse-id="{r}"]:visible').first
+ d=card.locator('.layer-direct')
+ expect(d).to_contain_text('heads of the men (the sons of your lord)',timeout=18000)
+ def active(l):
+  return set(card.locator(f'.layer-{l} button.active').evaluate_all("(ts) => ts.map(t => t.dataset.token)"))
+ for sid,slots,words in [('12cUQ/1',[29,30],['heads','of']),('124xN/1',[31],['men']),('12rXs/1',[33,34],['sons','of']),('12M3R/1',[36],['lord']),('12M3R/2',[35],['your'])]:
+  src=card.locator(f'.layer-original button[data-token="{r}/src/{sid}"]')
+  p.locator('header').first.dispatch_event('click')
+  engage(src,'pointerenter')
+  assert active('direct')=={f'{r}/direct/{n}' for n in slots},(width,sid,active('direct'))
+  for n,word in zip(slots,words,strict=True):
+   btn=d.locator(f'button[data-token="{r}/direct/{n}"]')
+   expect(btn).to_have_text(word)
+   p.locator('header').first.dispatch_event('click')
+   engage(btn,'pointerenter')
+   assert active('original')=={f'{r}/src/{sid}'},(width,n,active('original'))
+ for n in (32,72,73,74):
+  expect(d.locator(f'button[data-token="{r}/direct/{n}"]')).to_have_count(0)
+ print(width,r,'five exact owners; MT apposition and supplied articles',flush=True)
+
+
+SWETE_GRAMMAR_METADATA_CASES=[{'ref': 'lxx/swete/Job/6/13',
+  'native': 'Job 6:13',
+  'source': 'lxx/swete/Job/6/13/src/1/1',
+  'original': 'ἢ',
+  'tag': 'CONJ',
+  'links': {'literal': [{'id': 'lxx/swete/Job/6/13/literal/1',
+                         'word': 'or',
+                         'owners': ['lxx/swete/Job/6/13/src/1/1']}],
+            'direct': [{'id': 'lxx/swete/Job/6/13/direct/1',
+                        'word': 'Or',
+                        'owners': ['lxx/swete/Job/6/13/src/1/1']}]}},
+ {'ref': 'lxx/swete/Ps/58/11',
+  'native': 'Ps 58:11',
+  'source': 'lxx/swete/Ps/58/11/src/4/1',
+  'original': 'τὸ',
+  'tag': 'ART.NOM.SG.N',
+  'links': {'literal': [{'id': 'lxx/swete/Ps/58/11/literal/4',
+                         'word': 'the',
+                         'owners': ['lxx/swete/Ps/58/11/src/4/1']}],
+            'direct': []}},
+ {'ref': 'lxx/swete/Ps/58/11',
+  'native': 'Ps 58:11',
+  'source': 'lxx/swete/Ps/58/11/src/5/1',
+  'original': 'ἔλεος',
+  'tag': 'N.NOM.SG.N',
+  'links': {'literal': [{'id': 'lxx/swete/Ps/58/11/literal/5',
+                         'word': 'mercy',
+                         'owners': ['lxx/swete/Ps/58/11/src/5/1']}],
+            'direct': [{'id': 'lxx/swete/Ps/58/11/direct/5',
+                        'word': 'mercy',
+                        'owners': ['lxx/swete/Ps/58/11/src/5/1']}]}},
+ {'ref': 'lxx/swete/Ps/58/11',
+  'native': 'Ps 58:11',
+  'source': 'lxx/swete/Ps/58/11/src/15/1',
+  'original': 'τοῖς',
+  'tag': 'ART.DAT.PL.M',
+  'links': {'literal': [{'id': 'lxx/swete/Ps/58/11/literal/19',
+                         'word': 'the',
+                         'owners': ['lxx/swete/Ps/58/11/src/15/1']}],
+            'direct': [{'id': 'lxx/swete/Ps/58/11/direct/19',
+                        'word': 'my',
+                        'owners': ['lxx/swete/Ps/58/11/src/15/1', 'lxx/swete/Ps/58/11/src/17/1']}]}}]
+def verify_swete_grammar_metadata(p,width):
+ def engage(el,kind):
+  if width==390:el.tap()
+  else:el.dispatch_event(kind,{'pointerType':'mouse'})
+ for c in SWETE_GRAMMAR_METADATA_CASES:
+  r=c['ref']
+  book,chapter,verse=r.split('/')[-3:]
+  label=f'{('Psalms' if book=='Ps' else book)} {chapter}:{verse}'
+  params=urlencode(dict(ref=label,view='range',reading='lxx',rangeTradition='lxx'))
+  p.goto(f'{BASE}/ot/?sample={quote(r)}#{params}',wait_until='domcontentloaded')
+  card=p.locator(f'[data-verse-id="{r}"]:visible').first
+  src=card.locator(f'.layer-original button[data-token="{c["source"]}"]')
+  expect(src).to_have_text(c['original'],timeout=18000)
+  engage(src,'click')
+  def active(l):
+   return set(card.locator(f'.layer-{l} button.active').evaluate_all("(ts) => ts.map(t => t.dataset.token)"))
+  for layer,edges in c['links'].items():
+   assert active(layer)=={t['id'] for t in edges},(width,r,layer,active(layer),edges)
+  if width==390:src.tap()
+  panel=p.locator('#quickWordInfo')
+  expect(panel).to_be_visible()
+  info=panel.locator('.word-detail-entry')
+  expect(info).to_have_count(1)
+  lemma={'ἢ':'ἤ','τὸ':'ὁ','ἔλεος':'ἔλεος','τοῖς':'ὁ'}[c['original']]
+  expect(info).to_contain_text('Lemma: '+lemma)
+  expect(info).to_contain_text('['+c['tag']+']')
+  panel.get_by_role('button',name='Close').dispatch_event('click')
+  for layer,edges in c['links'].items():
+   for t in edges:
+    p.locator('header').first.dispatch_event('click')
+    btn=card.locator(f'.layer-{layer} button[data-token="{t["id"]}"]')
+    expect(btn).to_have_text(t['word'])
+    engage(btn,'pointerenter')
+    assert active('original')==set(t['owners']),(width,r,t,active('original'))
+  print(width,r,c['source'],'grammar, lemma and exact links',flush=True)
+
+
 with sync_playwright() as w:
  b=w.chromium.launch(executable_path=os.getenv('CHROMIUM'))
  for width in ((int(os.environ['DIRECTBIBLE_EDITORIAL_WIDTH']),) if os.getenv('DIRECTBIBLE_EDITORIAL_WIDTH') else (1280,390)):
@@ -6040,6 +6215,9 @@ with sync_playwright() as w:
 
   verify_swete_ear(p,width)
   verify_swete_foot(p,width)
+  verify_ot_direct_stacks(p,width)
+  verify_mt_2kgs_10_6(p,width)
+  verify_swete_grammar_metadata(p,width)
   last_lookup_url=None
   for label,r,sid,surface,tid,eng,expected_sources,lemma in SWETE_LOOKUP_CASES:
    params=urlencode({'ref':label,'view':'range','reading':'lxx','rangeTradition':'lxx'})

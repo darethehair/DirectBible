@@ -5535,7 +5535,74 @@ OT_SCOPED_ARTICLES_AND_DATIVE.update({'lxx/swete/Ps/119/2': ({4: 'my', 5: 'soul'
                                  'separately rendered.'})})
 
 
+OT_DIRECT_STACKS={
+ 'lxx/swete/Num/5/14':({11:('the',None)},[(['7/1'],[11],'grammatical')],[],{'7/1':'The noun is determined by the English possessive; the Greek article is not separately rendered.'},'his the wife…','his wife…'),
+ 'lxx/swete/1Kgs/22/53':({35:('the','of'),36:('house','the'),37:('of','house')},[([],[35],'supplied'),(['26/1'],[36,37],'lexical')],[([],[36],'supplied'),(['26/1'],[35,37],'lexical')],{},'sins the house of of Ieroboam','sins of the house of Ieroboam'),
+ 'lxx/swete/2Chr/33/2':({24:('of',None),28:('of',None)},[(['18/1'],[24,25],'lexical'),(['20/1'],[28,29],'lexical')],[(['18/1'],[25],'grammatical'),(['20/1'],[29],'lexical')],{},'from before of the sons of of Israel','from before the sons of Israel'),
+ 'mt/wlc/Ps/35/16':({5:('a',None)},[([],[4,5],'supplied')],[([],[4],'supplied')],{},'for a a cake','for a cake'),
+ 'lxx/swete/Ezek/44/3':({33:('the',None)},[(['22/1'],[33],'grammatical')],[],{'22/1':'The noun is determined by the English possessive; the Greek article is not separately rendered.'},'along the its way','along its way')
+}
+def correct_direct_stack(v,plan):
+ edits,old,new,suppressed,before,after=plan
+ require(v['layers']['direct']['text'].count(before)==1, (v['id'],before))
+ for ss,ts,rel in old:v['edges'].remove(exact_edge(v,'direct',ss,ts,rel))
+ for ss,ts,rel in new:v['edges'].append(edge(v,'direct',ss,ts,rel))
+ for ss,reason in suppressed.items():
+  rows=[x for x in v['accounting'] if x['id']==v['id']+'/src/'+ss and x['layer']=='direct']
+  row,=rows;require(row['status']=='linked',row)
+  row.update(status='omitted',reason=reason)
+ change(v,'direct',edits)
+ require(v['layers']['direct']['text'].count(after)==1, (v['id'],after))
+ validate_ot(v)
+
+
+def correct_mt_2kgs_10_6(v):
+ r='mt/wlc/2Kgs/10/6'
+ assert v['id']==r
+ sid=lambda c:r+'/src/'+c
+ tok=lambda n:tid(v,'direct',n)
+ source_slots=sources(v)
+ for key,word in [('12cUQ/1','רָאשֵׁי֙'),('124xN/1','אַנְשֵׁ֣י'),('12rXs/1','בְנֵֽי'),('12M3R/1','אֲדֹנֵי'),('12M3R/2','כֶ֔ם')]:
+  assert source_slots[sid(key)]['surface']==word
+ layer=v['layers']['direct']
+ tokens=layer['tokens']
+ at=next(i for i,t in enumerate(tokens) if t['id']==tok(29))
+ part=tokens[at:at+8]
+ assert [t['id'] for t in part]==[tok(n) for n in range(29,37)]
+ start,end=part[0]['start'],part[-1]['end']
+ assert layer['text'][start:end]=='heads of of the sons of your lord'
+ # Retain identifiers on every existing word; use new, unused IDs for supplied
+ # article and display punctuation. Parentheses signal the contextual apposition.
+ new_ids=list(range(max(int(t['id'].rsplit('/',1)[-1]) for t in tokens)+1,max(int(t['id'].rsplit('/',1)[-1]) for t in tokens)+4))
+ article,left,right=new_ids
+ layout=[(29,'heads',''),(30,'of',' '),(article,'the',' '),(31,'men',' '),(left,'(',' '),
+         (32,'the',''),(33,'sons',' '),(34,'of',' '),(35,'your',' '),(36,'lord',' '),(right,')','')]
+ pool={int(t['id'].rsplit('/',1)[-1]):t for t in part}
+ expected={29:'heads',30:'of',31:'of',32:'the',33:'sons',34:'of',35:'your',36:'lord'}
+ assert {i:t['surface'] for i,t in pool.items()}==expected
+ cursor=start; replacing=[]; phrase=''
+ for i,word,gap in layout:
+  cursor+=len(gap)
+  row=pool.get(i,dict(id=tok(i),kind=next(t['kind'] for t in tokens if t['id']==tok(26) and t['surface']==',') if i in (left,right) else part[0]['kind']))
+  row.update(surface=word,start=cursor,end=cursor+len(word))
+  cursor=row['end'];replacing.append(row);phrase+=gap+word
+ assert phrase=='heads of the men (the sons of your lord)'
+ delta=cursor-end
+ for row in tokens[at+8:]:
+  row['start']+=delta;row['end']+=delta
+ layer['text']=layer['text'][:start]+phrase+layer['text'][end:]
+ layer['tokens'][at:at+8]=replacing
+ old=exact_edge(v,'direct',['124xN/1','12rXs/1'],[31,32,33,34])
+ v['edges'].remove(old)
+ v['edges'] += [edge(v,'direct',['124xN/1'],[31]),
+                edge(v,'direct',['12rXs/1'],[33,34]),
+                dict(edge(v,'direct',[],[article,32],'supplied'),reason='English definiteness in the explanatory apposition; the Hebrew has no separate article here.')]
+ validate_ot(v)
+
+
 CASES={
+ 'mt/wlc/2Kgs/10/6',
+ *OT_DIRECT_STACKS,
  *OT_SCOPED_ARTICLES_AND_DATIVE,
  'mt/wlc/Ps/45/18',
  *OT_RECIPROCAL_EDGES,
@@ -5558,6 +5625,12 @@ CASES={
 
 def confirmed(v):
     ref=v['id']
+    if ref=='mt/wlc/2Kgs/10/6':
+        correct_mt_2kgs_10_6(v)
+        return
+    if ref in OT_DIRECT_STACKS:
+        correct_direct_stack(v,OT_DIRECT_STACKS[ref])
+        return
     if ref in SWETE_SUBJECT_FIXES:
         ss,surf,slots,old,new,note=SWETE_SUBJECT_FIXES[ref]
         cs=sources(v)

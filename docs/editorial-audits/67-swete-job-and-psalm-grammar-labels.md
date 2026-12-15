@@ -1,0 +1,7 @@
+# Four Swete grammar metadata corrections
+
+- **Job 6:13**: verse-initial ἢ links to “or” in both English layers and introduces a disjunctive question. It is not the nominative feminine article ἡ. Use the disjunctive lemma ἤ and the same CONJ classification as the pinned corpus uses for unambiguous occurrences elsewhere. This does not adjudicate the separate person/English issue at ἐπεποίθεν.
+- **Psalm 58:11** (Swete native numbering): τὸ ἔλεος αὐτοῦ is the neuter singular subject of προφθάσει; both article and noun take nominative labels. Accusative and nominative here share the same visible form, so use the clause, not the ending alone. The object is με. Later in the same verse, τοῖς accompanies substantival ἐχθροῖς, “enemies”; the article is masculine dative plural, not the formally identical neuter dative plural.
+- **Not changed:** ἁρπᾷ in Lev 19:13, ἐπεποίθεν in Job 6:13, and other accent-neighbor or case-syncretic candidates. Exact native IDs, visible Greek, transliteration, both English layers, and alignment edges remain unchanged. Metadata is applied to exact component IDs with verified old tags and matching parent synchronization.
+
+Exact production replay changed only the four scoped source component and parent metadata records. Eight cold native-reader observations (four per viewport) validated displayed lemma and grammar code plus exact forward and reverse active sets; no separate lexical gloss assertion.
