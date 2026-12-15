@@ -139,6 +139,55 @@ function consolidateBrand(){
  for(const [selector,control] of pairs){if(!e.target.matches?.(selector))continue;const value=e.target.value==='sblg'?'sbl':e.target.value;if([...control.options].some(o=>o.value===value)){control.value=value;const key=control.id.replace('shared-','');try{localStorage.setItem('directbible.shared.'+key,value)}catch{}if(control===theme)applyTheme()}}
  });
 }
+
+// Alternate MT script is a presentation-only projection. Preserve native text nodes,
+// token IDs and event handlers; never replace corpus strings or alignment offsets.
+const paleoLetters=Object.fromEntries(Array.from('אבגדהוזחטיכלמנסעפצקרשת',(c,i)=>[c,String.fromCodePoint(0x10900+i)]));
+for(const [final,normal] of Object.entries({'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'}))paleoLetters[final]=paleoLetters[normal];
+function displayMTScript(text,mode){
+ if(mode==='pointed')return text;
+ const plain=text.normalize('NFD').replace(/[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/gu,'');
+ if(mode==='plain')return plain;
+ return Array.from(plain,c=>paleoLetters[c]??({'־':'-','׃':':','׀':'|','׳':"'",'״':'"'}[c]??c)).join('');
+}
+function installMTScript(){
+ if(active!=='ot')return;
+ const doc=reader.contentDocument,root=doc?.querySelector('#passages'),fontControl=doc?.querySelector('#hebrew-font');
+ if(!root||!fontControl||doc.getElementById('db-mt-script'))return;
+ const label=doc.createElement('label'),select=doc.createElement('select');
+ select.id='db-mt-script';select.setAttribute('aria-label','MT script');
+ for(const [value,name] of [['pointed','Pointed Hebrew / Aramaic'],['plain','Unpointed Hebrew / Aramaic'],['paleo','Paleo-Hebrew letters']])select.add(new Option(name,value));
+ label.append('MT script ',select);fontControl.closest('label').after(label);
+ const hint=doc.createElement('p');hint.className='hint';hint.textContent='Ancient-letter display of the MT consonants, including Biblical Aramaic; not a manuscript reconstruction. Word links retain the original text.';label.after(hint);
+ try{select.value=localStorage.getItem('directbible.mt.script')||'pointed'}catch{}if(!select.value)select.value='pointed';
+ const style=doc.createElement('style');
+ const fontURL=new URL('fonts/NotoSansPhoenician-Regular.ttf',location.href).href;
+ style.textContent='@font-face{font-family:DBPhoenician;src:url('+JSON.stringify(fontURL)+') format("truetype");font-display:swap} .db-paleo-line,.db-paleo-line button,.db-paleo-line span{font-family:DBPhoenician,"Noto Sans Phoenician",sans-serif!important}';
+ doc.head.append(style);
+ const originals=new WeakMap();
+ function render(){
+  const mode=select.value;
+  for(const line of root.querySelectorAll('[data-tradition="mt"] .layer-original')){
+   line.classList.toggle('db-paleo-line',mode==='paleo');
+   const walker=doc.createTreeWalker(line,doc.defaultView.NodeFilter.SHOW_TEXT);
+   for(let n=walker.nextNode();n;n=walker.nextNode()){
+    const saved=originals.get(n),source=saved&&n.data===saved.last?saved.source:n.data;
+    const next=displayMTScript(source,mode);
+    originals.set(n,{source,last:next});if(n.data!==next)n.data=next;
+   }
+   const caption=line.previousElementSibling;
+   if(caption?.matches('.layer-label')){
+    if(!caption.dataset.dbOriginalLabel)caption.dataset.dbOriginalLabel=caption.textContent;
+    const title=caption.dataset.dbOriginalLabel+(mode==='paleo'?' · Paleo-Hebrew letters':mode==='plain'?' · unpointed':'');
+    if(caption.textContent!==title)caption.textContent=title;
+   }
+  }
+ }
+ select.onchange=()=>{try{localStorage.setItem('directbible.mt.script',select.value)}catch{}render()};
+ new doc.defaultView.MutationObserver(render).observe(root,{childList:true,subtree:true});
+ render();
+}
+
 function improveOTStudy(){
  if(active!=='ot')return;
  const doc=reader.contentDocument,passages=doc?.querySelector('#passages');
@@ -1138,7 +1187,7 @@ function installOverviews(){
  win.setInterval(sync,500);sync();
 }
 
-reader.addEventListener('load',()=>{enforceVisualStandard();installOverviews();installReadingControls();installConnections();restoreOTReadingPreference();persistManuscripts();improveOTStudy();addOTChapterGrid();consolidateBrand();unifyFooter();applyTheme();applyWidth();applyFonts();applyLayers()});
+reader.addEventListener('load',()=>{enforceVisualStandard();installOverviews();installReadingControls();installConnections();restoreOTReadingPreference();persistManuscripts();improveOTStudy();installMTScript();addOTChapterGrid();consolidateBrand();unifyFooter();applyTheme();applyWidth();applyFonts();applyLayers()});
 applyTheme();applyWidth();applyFonts();applyLayers();
 function choose(key){
  if(key===active)return;
