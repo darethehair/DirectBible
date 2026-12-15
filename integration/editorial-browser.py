@@ -3484,7 +3484,8 @@ SCOPED_ARTICLES_AND_DATIVE_CASES.update(SWETE_PS101_108_CASES)
 
 with sync_playwright() as w:
  b=w.chromium.launch(executable_path=os.getenv('CHROMIUM'))
- for width in (1280,390):
+ for width in ((int(os.environ['DIRECTBIBLE_EDITORIAL_WIDTH']),) if os.getenv('DIRECTBIBLE_EDITORIAL_WIDTH') else (1280,390)):
+  if width not in (1280,390): raise ValueError('Unsupported editorial viewport')
   p=b.new_page(viewport={'width':width,'height':850},has_touch=width<500,service_workers='block')
   p.set_default_timeout(30000)
   for r,(label,words,direct,literal) in SCOPED_ARTICLES_AND_DATIVE_CASES.items():

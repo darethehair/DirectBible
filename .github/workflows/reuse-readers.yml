@@ -125,14 +125,61 @@ jobs:
           npx playwright install chromium
           source integration/ci-http.sh integrated
           node integration/readers.test.mjs
-          python3 -m venv "$RUNNER_TEMP/directbible-playwright-$GITHUB_RUN_ID"
-          source "$RUNNER_TEMP/directbible-playwright-$GITHUB_RUN_ID/bin/activate"
-          python -m pip install playwright==1.56.0
-          python -m playwright install chromium
-          python3 integration/editorial-browser.py
           if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.visual_audit }}" == "true" ]]; then
             node integration/visual-audit.mjs
           fi
+      - name: Prepare exact editorial browser audit fingerprint
+        id: editorial-key
+        shell: bash
+        run: |
+          set -euo pipefail
+          venv="$RUNNER_TEMP/directbible-playwright-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          python3 -m venv "$venv"
+          "$venv/bin/python" -m pip install playwright==1.56.0
+          "$venv/bin/python" -m playwright install chromium
+          echo "DIRECTBIBLE_EDITORIAL_PYTHON=$venv/bin/python" >> "$GITHUB_ENV"
+          rm -f -- "$RUNNER_TEMP/directbible-editorial-cache/pass.json"
+          mkdir -p "$RUNNER_TEMP/directbible-editorial-cache"
+          digest="$("$venv/bin/python" integration/editorial-verification.py fingerprint integrated)"
+          [[ "$digest" =~ ^[a-f0-9]{64}$ ]]
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+          echo "Exact editorial audit fingerprint: $digest"
+      - name: Restore previously passed identical editorial audit
+        id: editorial-cache
+        if: github.event_name == 'push' && !startsWith(github.event.head_commit.message, 'Request private preview: ')
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/directbible-editorial-cache/pass.json
+          key: directbible-editorial-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.editorial-key.outputs.digest }}
+      - name: Verify native editorial links on desktop and mobile
+        id: editorial-audit
+        shell: bash
+        env:
+          AUDIT_DIGEST: ${{ steps.editorial-key.outputs.digest }}
+          EXACT_CACHE_HIT: ${{ steps.editorial-cache.outputs.cache-hit }}
+          FORCE_FULL_AUDIT: ${{ github.event_name != 'push' || startsWith(github.event.head_commit.message, 'Request private preview: ') }}
+        run: |
+          set -euo pipefail
+          marker="$RUNNER_TEMP/directbible-editorial-cache/pass.json"
+          if [[ "$FORCE_FULL_AUDIT" != "true" && "$EXACT_CACHE_HIT" == "true" ]] && "$DIRECTBIBLE_EDITORIAL_PYTHON" integration/editorial-verification.py check "$marker" "$AUDIT_DIGEST"; then
+            echo "Identical native reader assets, data, tests and browser environment previously passed both viewports."
+          else
+            source integration/ci-http.sh integrated
+            "$DIRECTBIBLE_EDITORIAL_PYTHON" integration/editorial-verification.py run "$marker" "$AUDIT_DIGEST"
+            echo "executed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Save successful exact editorial audit
+        if: steps.editorial-audit.outputs.executed == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/directbible-editorial-cache/pass.json
+          key: directbible-editorial-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.editorial-key.outputs.digest }}
+      - name: Clean temporary editorial browser environment
+        if: always()
+        shell: bash
+        run: |
+          rm -rf -- "$RUNNER_TEMP/directbible-playwright-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          rm -f -- "$RUNNER_TEMP/directbible-editorial-cache/pass.json"
       - name: Set up Java for EPUBCheck
         uses: actions/setup-java@v4
         with:
