@@ -232,7 +232,28 @@ try {
  await frame.locator("#labPanel").waitFor({state:"hidden"});
  const otEpub=await epubExport("Genesis 1:1-3","parallel",{"Translation notes":"yes"});
  assert.ok(otEpub.rtl>=3&&otEpub.text.includes("Westminster Leningrad Codex")&&otEpub.text.includes("Swete"));
- const otReport=await pdfPreview("Genesis 1:1-3","parallel",{"Word statistics":"yes"});
+ // The same study layers can be exported in either OT layout.
+ await frame.getByRole("button",{name:"PDF / print",exact:true}).click();
+ const otDialog=frame.locator("#db-publish-dialog");
+ const otScope=otDialog.getByRole("textbox",{name:"Verse reference"});
+ const layout=otDialog.getByLabel("OT edition layout",{exact:true});
+ const source=otDialog.getByLabel("Whole Bible OT source",{exact:true});
+ const numbering=otDialog.getByLabel("OT selection numbering",{exact:true});
+ await otScope.fill("Genesis 1:1-3");
+ assert.ok(await layout.isVisible()&&await source.isHidden()&&await numbering.isHidden());
+ await layout.selectOption("paired");assert.ok(await numbering.isVisible());
+ await otDialog.getByLabel("Greek LXX",{exact:true}).uncheck();
+ assert.ok(await layout.isHidden()&&await numbering.isHidden());
+ await otDialog.getByLabel("Greek LXX",{exact:true}).check();
+ await otScope.fill("Bible");assert.ok(await source.isVisible()&&await layout.isHidden()&&await numbering.isHidden());
+ await otScope.fill("Genesis 1:1-3");assert.ok(await source.isHidden()&&await layout.isVisible());
+ await otDialog.getByRole("button",{name:"Cancel",exact:true}).click();
+ const separateReport=await pdfPreview("Genesis 1:1-3","study");
+ assert.ok((await separateReport.locator("body").innerText()).includes("MT and LXX are printed as independent native selections"));
+ assert.ok(await separateReport.locator(".original-mt").count()===3);
+ assert.ok(await separateReport.locator('[id^="note-source-lxx/"]').count()===3);
+ await separateReport.close();
+ const otReport=await pdfPreview("Genesis 1:1-3","study",{"OT edition layout":"paired","Word statistics":"yes"});
  // A standalone about:blank publication must not inherit the browser's dark canvas.
  await otReport.emulateMedia({colorScheme:"dark",media:"screen"});
  const paperColors=()=>otReport.evaluate(()=>({

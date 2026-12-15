@@ -374,7 +374,7 @@ function installConnections(){
  function openPublication(statsOnly){
  const ref=selection(),report=doc.createElement('dialog');report.style.cssText='width:min(680px,94vw);max-height:85vh;overflow:auto;padding:1rem';
  const make=(tag,text)=>{const e=doc.createElement(tag);if(text!==undefined)e.textContent=text;return e};
- report.append(make('h2',statsOnly?'Bible statistics':'DirectBible PDF publishing'),make('p','Enter a verse, chapter, same-book passage range, whole book, NT (New Testament), OT (Old Testament), or Bible (both Testaments). Whole Bible export uses Bible Reading mode and one OT tradition. OT supports whole books, chapters and native passage ranges; select MT or LXX independently. For OT, each edition uses its own native verse number; matching numbers do not guarantee correspondence.'));
+ report.append(make('h2',statsOnly?'Bible statistics':'DirectBible PDF publishing'),make('p','Enter a verse, chapter, same-book passage range, whole book, NT (New Testament), OT (Old Testament), or Bible (both Testaments). Choose the text layers and editions to include. For OT passages, choose separate sections or mapped side-by-side comparison. Whole Bible export uses Bible Reading mode and one OT tradition.'));
  const input=make('input');input.value=ref;input.setAttribute('aria-label','Verse reference');report.append(input);
  const options=make('div'),checks=[];for(const [key,label] of [['0','Original language'],['1','Transliteration'],['2','Literal English'],['3','Direct English']]){const l=make('label'),c=make('input');c.type='checkbox';c.checked=true;checks.push(c);l.append(c,label+' ');options.append(l)}report.append(options);
  const editions=make('div'),editionChecks=[];for(const [key,label] of (nt?[['nt','Greek NT']]:[['mt','Hebrew/Aramaic MT'],['lxx','Greek LXX']])){const l=make('label'),c=make('input');c.type='checkbox';c.checked=true;editionChecks.push([key,c,label]);l.append(c,label+' ');editions.append(l)}report.append(editions);
@@ -390,6 +390,12 @@ function installConnections(){
  const relatedText=choice('Connection text',[['refs','References only'],['text','Include direct English']]);
  const notesOption=choice('Translation notes',[['no','Omit'],['yes','Include as endnotes (NT / MT / LXX)']]);
  const anchorEdition=nt?null:choice('OT selection numbering',[['mt','Hebrew MT'],['lxx','Greek LXX']]);
+ const otLayout=nt?null:choice('OT edition layout',[['separate','Separate sections (MT, then LXX)'],['paired','Side by side (mapped verses)']]);
+ const editionHint=make('p');editionHint.style.cssText='font-size:.9em;margin:.4rem 0 .65rem';editionHint.setAttribute('aria-live','polite');
+ if(otLayout)report.insertBefore(otLayout.parentElement,l);report.insertBefore(editionHint,l);
+ const showControl=(control,visible)=>{if(control){control.parentElement.hidden=!visible;control.disabled=!visible}};
+ function syncPublicationScope(){if(statsOnly)return;const whole=/^(?:bible|whole bible|entire bible)$/i.test(input.value.trim());const both=!nt&&!whole&&editionChecks.every(x=>x[1].checked);editions.hidden=whole;showControl(bibleEdition,whole);showControl(otLayout,both);showControl(anchorEdition,both&&otLayout.value==='paired');editionHint.textContent=whole?'Whole Bible: choose one OT source under Publication layout. Use Bible Reading with Direct English only.':nt?'Greek New Testament.':both?(otLayout.value==='paired'?'MT and LXX are shown side by side using mapped correspondences. Choose the native numbering under Publication layout.':'Both editions included: the complete MT selection appears first, followed by the complete LXX selection.'):'Only the checked OT edition is included, using its own native verse numbering.';}
+ input.addEventListener('input',syncPublicationScope);for(const [,checkbox] of editionChecks)checkbox.addEventListener('change',syncPublicationScope);if(otLayout)otLayout.onchange=syncPublicationScope;
  const bookSummary=choice('Book introductions',[['no','Omit'],['yes','Include']]);
  const chapterSummary=choice('Chapter summaries',[['no','Omit'],['yes','Include']]);
  const statistics=choice('Word statistics',[['no','Omit'],['yes','Include']]);
@@ -404,10 +410,10 @@ function installConnections(){
  const font=choice('Text size',[['16','Normal'],['14','Small'],['19','Large']]);
  const ink=choice('Colour',[['color','Colour'],['mono','Monochrome']]);
  const spacing=choice('Spacing',[['comfortable','Comfortable'],['compact','Compact']]);
- preset.onchange=()=>{checks.forEach((c,i)=>c.checked=preset.value==='study'||i===3||(preset.value==='parallel'&&i===0));connections.checked=preset.value==='study';notesOption.value=preset.value==='study'?'yes':'no';columns.value=preset.value==='reading'?'2':'1';ink.value=preset.value==='reading'?'mono':'color'};
+ preset.onchange=()=>{checks.forEach((c,i)=>c.checked=preset.value==='study'||i===3||(preset.value==='parallel'&&i===0));connections.checked=preset.value==='study';notesOption.value=preset.value==='study'?'yes':'no';columns.value=preset.value==='reading'?'2':'1';ink.value=preset.value==='reading'?'mono':'color';if(otLayout)otLayout.value=preset.value==='parallel'?'paired':'separate';syncPublicationScope()};
  const presetLabel=preset.parentElement;report.insertBefore(presetLabel,options);
  report.style.cssText+=';background:var(--paper,var(--card,#fff));color:var(--ink,inherit);border:1px solid var(--line,#888);border-radius:12px;box-sizing:border-box';
- const formStyle=make('style','#db-publish-dialog label{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}#db-publish-dialog select,#db-publish-dialog input:not([type=checkbox]){max-width:100%;min-width:0;box-sizing:border-box}#db-publish-dialog input[aria-label="Verse reference"]{width:100%;margin:.5rem 0}#db-publish-dialog details{margin:.6rem 0;border-top:1px solid var(--line,#aaa);padding:.65rem 0}#db-publish-dialog summary{cursor:pointer;font-weight:600}#db-publish-dialog .publish-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:.65rem;padding:.7rem 0}#db-publish-dialog .publish-options label{justify-content:space-between}#db-publish-dialog .publish-options select{font-size:.9em}#db-publish-dialog .publish-actions{display:flex;gap:.6rem;position:sticky;bottom:0;background:var(--paper,var(--card,#fff));padding:.65rem 0}');report.id='db-publish-dialog';report.append(formStyle);
+ const formStyle=make('style','#db-publish-dialog [hidden]{display:none!important}#db-publish-dialog label{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}#db-publish-dialog select,#db-publish-dialog input:not([type=checkbox]){max-width:100%;min-width:0;box-sizing:border-box}#db-publish-dialog input[aria-label="Verse reference"]{width:100%;margin:.5rem 0}#db-publish-dialog details{margin:.6rem 0;border-top:1px solid var(--line,#aaa);padding:.65rem 0}#db-publish-dialog summary{cursor:pointer;font-weight:600}#db-publish-dialog .publish-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:.65rem;padding:.7rem 0}#db-publish-dialog .publish-options label{justify-content:space-between}#db-publish-dialog .publish-options select{font-size:.9em}#db-publish-dialog .publish-actions{display:flex;gap:.6rem;position:sticky;bottom:0;background:var(--paper,var(--card,#fff));padding:.65rem 0}');report.id='db-publish-dialog';report.append(formStyle);
  function group(title,controls,open=false){const details=make('details'),grid=make('div');details.open=open;details.append(make('summary',title));grid.className='publish-options';for(const control of controls.filter(Boolean))grid.append(control.parentElement);details.append(grid);report.append(details)}
  group('Publication layout',[bibleEdition,anchorEdition,contentsOption,columns,disclaimer,verseNumbers],true);
  group('Study material and notes',[notesOption,bookSummary,chapterSummary,statistics,relatedText,timelineOption,mapOption,manuscriptOption,otManuscriptOption]);
@@ -421,10 +427,11 @@ function installConnections(){
  status.className='publish-status';status.setAttribute('role','status');actions.append(run,epub,close);report.append(status,actions);doc.body.append(report);
  report.addEventListener('close',()=>report.remove(),{once:true});
  close.onclick=dismiss.onclick=()=>report.close();report.showModal();
+ syncPublicationScope();
  if(statsOnly){
  report.id='db-statistics-dialog';
  report.querySelector('p').textContent='Count words in the installed Scripture corpus. Select a verse, chapter, range, book, NT, OT or Bible. MT and LXX retain their own numbering.';
- options.hidden=true;editions.hidden=true;l.hidden=true;presetLabel.hidden=true;epub.hidden=true;
+ options.hidden=true;editions.hidden=true;editionHint.hidden=true;if(otLayout)otLayout.parentElement.hidden=true;l.hidden=true;presetLabel.hidden=true;epub.hidden=true;
  report.querySelectorAll('details').forEach(e=>e.hidden=true);
  const quick=make('div');quick.style.cssText='display:flex;gap:.4rem;flex-wrap:wrap;margin:.5rem 0';
  const book=doc.querySelector(nt?'#book':'#book-select')?.selectedOptions[0]?.textContent.trim();
@@ -449,7 +456,7 @@ function installConnections(){
  const statsEditions=statsMode==='both'?['mt','lxx']:[statsMode];
  const selected=statsOnly?(combined||!isNT?statsEditions.map(ed=>[ed,null,ed==='mt'?'Hebrew / Aramaic MT':'Greek LXX']):[['nt',null,'Greek NT']]):combined?[[bibleEdition.value,null,bibleEdition.value==='mt'?'Hebrew/Aramaic MT':'Greek LXX']]:editionChecks.filter(x=>x[1].checked),layers=checks.map(x=>x.checked),include=connections.checked;
  if(combined&&(preset.value!=='reading'||!layers[3]||layers.filter(Boolean).length!==1)){status.textContent='Whole Bible export requires Bible Reading mode with Direct English only.';return}
- const parallel=selected.length>1||preset.value==='parallel';
+ const parallel=selected.length===2&&otLayout?.value==='paired'||preset.value==='parallel';
  const direction=orientation.value==='auto'?(parallel?'landscape':'portrait'):orientation.value;
  const paperSize=paper.value,fontSize=font.value,monochrome=ink.value==='mono',compact=spacing.value==='compact';
  const parsed=target.replace(/[–—]/g,'-').match(/^(.+?)\s+(\d+)(?::(\d+))?(?:\s*-\s*(\d+)(?::(\d+))?)?$/);
@@ -529,7 +536,7 @@ function installConnections(){
  const first=parsed?+c:0,last=parsed?(end?(v&&!ev?first:+end):first):Infinity,from=v?+v:0,to=end?(v&&!ev?+end:ev?+ev:Infinity):v?+v:Infinity;
  if(last<first||(last===first&&to<from))throw Error('Invalid passage range');
  const wrapper=el('div');d.body.append(wrapper);
- const paired=selected.length===2&&preset.value==='parallel';
+ const paired=!statsOnly&&selected.length===2&&otLayout?.value==='paired';
  if(paired){
  const anchor=anchorEdition.value,byId=new Map(idx.navigation.map(n=>[n.id,n]));
  const loadPart=async part=>{const path='ot/corpus/'+part.file;return comparisonResource(path,async()=>{const response=await fetch(path);if(!response.ok||!response.body)throw Error('Corpus part unavailable');const data=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json();if(!Array.isArray(data)||data.length!==part.count)throw Error('Incomplete corpus part');return data})};
