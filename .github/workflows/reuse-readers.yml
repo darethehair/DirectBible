@@ -158,6 +158,30 @@ jobs:
           [[ "$digest" =~ ^[a-f0-9]{64}$ ]]
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
           echo "Exact editorial audit fingerprint: $digest"
+      - name: Prepare optional receipt shadow fingerprint
+        id: receipt-shadow-key
+        if: >-
+          ${{ steps.scope.outputs.level == 'full' && github.event_name == 'push' && !startsWith(github.event.head_commit.message, 'Request private preview: ') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/dot/')) }}
+        shell: bash
+        env:
+          LEGACY_DIGEST: ${{ steps.editorial-key.outputs.digest }}
+        run: |
+          set -euo pipefail
+          if digest="$("$DIRECTBIBLE_EDITORIAL_PYTHON" integration/receipt_shadow.py fingerprint integrated "$LEGACY_DIGEST")" && [[ "$digest" =~ ^[a-f0-9]{64}$ ]]; then
+            echo "digest=$digest" >> "$GITHUB_OUTPUT"
+          else
+            echo "Receipt shadow fingerprint unavailable; normal editorial gate unchanged."
+          fi
+      - name: Look for exact cold editorial evidence in shadow only
+        if: >-
+          ${{ steps.scope.outputs.level == 'full' && github.ref == 'refs/heads/main' && github.event_name == 'push' && !startsWith(github.event.head_commit.message, 'Request private preview: ') && steps.receipt-shadow-key.outputs.digest != '' }}
+        shell: bash
+        env:
+          ACTIONS_READ_TOKEN: ${{ github.token }}
+          SHADOW_DIGEST: ${{ steps.receipt-shadow-key.outputs.digest }}
+        run: |
+          "$DIRECTBIBLE_EDITORIAL_PYTHON" integration/receipt_shadow.py lookup "$SHADOW_DIGEST" full false ||
+            echo "Receipt shadow lookup unavailable; normal editorial gate unchanged."
       - name: Restore previously passed identical editorial audit
         id: editorial-cache
         if: >-
@@ -191,11 +215,40 @@ jobs:
         with:
           path: ${{ runner.temp }}/directbible-editorial-cache/pass.json
           key: directbible-editorial-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.editorial-key.outputs.digest }}
+      - name: Record proof of both cold editorial viewports
+        # Reach this attestation only after the original audit really ran both
+        # widths successfully, never after its cache-hit branch.
+        id: cold-receipt
+        if: >-
+          ${{ steps.scope.outputs.level == 'full' && steps.editorial-audit.outputs.executed == 'true' && steps.receipt-shadow-key.outputs.digest != '' && github.event_name == 'push' && startsWith(github.ref, 'refs/heads/dot/') && !startsWith(github.event.head_commit.message, 'Request private preview: ') }}
+        shell: bash
+        env:
+          SHADOW_DIGEST: ${{ steps.receipt-shadow-key.outputs.digest }}
+          LEGACY_DIGEST: ${{ steps.editorial-key.outputs.digest }}
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/directbible-cold-editorial-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/receipt.json"
+          marker="$RUNNER_TEMP/directbible-editorial-cache/pass.json"
+          if after="$("$DIRECTBIBLE_EDITORIAL_PYTHON" integration/receipt_shadow.py fingerprint integrated "$LEGACY_DIGEST")" && [[ "$after" == "$SHADOW_DIGEST" ]] &&
+             "$DIRECTBIBLE_EDITORIAL_PYTHON" integration/receipt_shadow.py emit "$SHADOW_DIGEST" full false "$marker" "$LEGACY_DIGEST" "$dest"; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Receipt not produced; existing cold audit result unchanged."
+          fi
+      - name: Upload exact cold editorial receipt
+        if: steps.cold-receipt.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: directbible-cold-editorial-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/directbible-cold-editorial-${{ github.run_id }}-${{ github.run_attempt }}/receipt.json
+          if-no-files-found: warn
+          retention-days: 2
       - name: Clean temporary editorial browser environment
         if: always() && steps.scope.outputs.level == 'full'
         shell: bash
         run: |
           rm -rf -- "$RUNNER_TEMP/directbible-playwright-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          rm -rf -- "$RUNNER_TEMP/directbible-cold-editorial-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           rm -f -- "$RUNNER_TEMP/directbible-editorial-cache/pass.json"
       - name: Set up Java for EPUBCheck
         if: steps.scope.outputs.level == 'full' || steps.scope.outputs.level == 'integration'

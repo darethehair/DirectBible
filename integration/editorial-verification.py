@@ -40,7 +40,7 @@ def fingerprint(root):
                 file(p.relative_to(root).as_posix(), p)
 
     for name in ('editorial-browser.py', 'editorial-verification.py',
-                 'ci-http.py', 'nt-reviewed-fallbacks.json',
+                 'ci-http.py', 'ci-http.sh', 'nt-reviewed-fallbacks.json',
                  'nt-reviewed-literal-spans.json', 'nt-variant-spillover-edits.json'):
         file('test/' + name, HERE / name)
 
