@@ -55,7 +55,7 @@ try {
    await report.waitForFunction(()=>document.body.textContent.includes("Report not generated:")||[...document.querySelectorAll("button")].some(b=>b.textContent==="Print / Save PDF"&&!b.disabled),null,{timeout:120000});
    const failure=await report.locator("body").innerText();
    assert.ok(!failure.includes("Report not generated:"),failure.slice(0,500));
-   await dialog.getByRole("button",{name:"Close",exact:true}).click();
+   await dialog.getByRole("button",{name:"Cancel",exact:true}).click();
    return report;
  }
 
@@ -84,9 +84,23 @@ try {
      const name=reference.replace(/[^a-zA-Z0-9]+/g,"-")+(options["Whole Bible OT source"]?"-"+options["Whole Bible OT source"]:"")+".epub";
      copyFileSync(path,join(dir,name));
    }
-   await dialog.getByRole("button",{name:"Close",exact:true}).click();
+   await dialog.getByRole("button",{name:"Cancel",exact:true}).click();
    return JSON.parse(output);
  }
+ // Check real dialog actions rather than relying on text labels alone.
+ await frame.getByRole("button",{name:"PDF / print",exact:true}).click();
+ const publishDialog=frame.locator("#db-publish-dialog");
+ for(const label of ["Preview / print","Download EPUB","Cancel","Close publishing dialog"]){
+   const action=publishDialog.getByRole("button",{name:label,exact:true});
+   assert.ok(await action.isVisible());
+   const style=await action.evaluate(e=>({border:parseFloat(getComputedStyle(e).borderTopWidth),height:e.getBoundingClientRect().height}));
+   assert.ok(style.border>=1&&style.height>=40,"Unrecognizable action: "+label);
+ }
+ await publishDialog.getByRole("button",{name:"Close publishing dialog",exact:true}).click();
+ await publishDialog.waitFor({state:"detached"});
+ await frame.getByRole("button",{name:"PDF / print",exact:true}).click();
+ await publishDialog.getByRole("button",{name:"Cancel",exact:true}).click();
+ await publishDialog.waitFor({state:"detached"});
  const johnEpub=await epubExport("John 1-2","reading",{"Chapter summaries":"yes"});
  assert.equal(johnEpub.nt,76);assert.ok(johnEpub.chapters.includes("John 1")&&johnEpub.chapters.includes("John 2"));assert.ok(johnEpub.text.includes("In the beginning was the Word"));
  const notesEpub=await epubExport("Hebrews 2:9","reading",{"Translation notes":"yes"});
@@ -210,9 +224,33 @@ try {
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#verse-select")?.value==="2");
  await frame.locator("#directbible-verses").getByRole("button",{name:"1",exact:true}).click();
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#verse-select")?.value==="1");
+ await frame.locator(".lab-tools").getByRole("button",{name:"Appearance",exact:true}).click();
+ const appearanceClose=frame.locator("#labPanel").getByRole("button",{name:"Close",exact:true});
+ assert.ok(await appearanceClose.isVisible());
+ assert.ok(await appearanceClose.evaluate(e=>parseFloat(getComputedStyle(e).borderTopWidth)>=1&&e.getBoundingClientRect().height>=40));
+ await appearanceClose.click();
+ await frame.locator("#labPanel").waitFor({state:"hidden"});
  const otEpub=await epubExport("Genesis 1:1-3","parallel",{"Translation notes":"yes"});
  assert.ok(otEpub.rtl>=3&&otEpub.text.includes("Westminster Leningrad Codex")&&otEpub.text.includes("Swete"));
  const otReport=await pdfPreview("Genesis 1:1-3","parallel",{"Word statistics":"yes"});
+ // A standalone about:blank publication must not inherit the browser's dark canvas.
+ await otReport.emulateMedia({colorScheme:"dark",media:"screen"});
+ const paperColors=()=>otReport.evaluate(()=>({
+   root:getComputedStyle(document.documentElement).backgroundColor,
+   body:getComputedStyle(document.body).backgroundColor,
+   ink:getComputedStyle(document.body).color,
+   scheme:getComputedStyle(document.documentElement).colorScheme
+ }));
+ const expectedPaper={root:"rgb(255, 255, 255)",body:"rgb(255, 255, 255)",ink:"rgb(34, 34, 34)",scheme:"light only"};
+ const screenPaper=await paperColors();
+ assert.equal(screenPaper.root,expectedPaper.root);
+ assert.equal(screenPaper.body,expectedPaper.body);
+ assert.equal(screenPaper.ink,expectedPaper.ink);
+ assert.ok(screenPaper.scheme.includes("light")&&screenPaper.scheme.includes("only"));
+ await otReport.emulateMedia({colorScheme:"dark",media:"print"});
+ const printPaper=await paperColors();
+ assert.deepEqual(printPaper,screenPaper,"Print preview must retain paper and ink colors");
+ await otReport.emulateMedia({colorScheme:"dark",media:"screen"});
  assert.ok(await otReport.locator(".original-mt").count()>=3,"Hebrew output missing");
  assert.ok(await otReport.locator(".editions").count()>=3,"Mapped comparison missing");
  const otText=await otReport.locator("body").innerText();
@@ -306,6 +344,81 @@ try {
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#greekFont")?.value==="gentium"&&document.querySelector("#reader").contentDocument.querySelector("#englishFont")?.value==="georgia");
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#widthSelect")?.value==="full");
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#themeSelect")?.value==="light");
+ // Runtime parity: exercise native OT modes and shell resume with legacy apps blocked.
+ const legacyRequests=[];
+ await page.route(url=>{
+   const host=url.hostname.toLowerCase(),path=url.pathname.toLowerCase();
+   return (host==="darethehair.github.io"&&/^\/dgtbible(?:-ot)?(?:\/|$)/.test(path))||
+     (["github.com","raw.githubusercontent.com","api.github.com"].includes(host)&&/^\/(?:repos\/)?darethehair\/dgtbible(?:-ot)?(?:\/|$)/.test(path));
+ },route=>{legacyRequests.push(route.request().url());return route.abort()});
+ await lookup("Genesis 1:1");
+ await frame.locator(".study-card [data-tradition=mt] .layer-original").first().waitFor({timeout:120000});
+ await frame.locator("#reading-mode").selectOption("lxx");
+ await frame.locator('[data-view="chapter"]').click();
+ await frame.locator("#chapter-heading").waitFor({state:"visible"});
+ await page.waitForFunction(()=>{
+   const x=JSON.parse(localStorage.getItem("directbible.last")||"null");
+   if(x?.key!=="ot")return false;
+   const q=new URLSearchParams(x.hash.slice(1));
+   return q.get("view")==="chapter"&&q.get("reading")==="lxx"&&q.get("ref")==="Genesis 1";
+ });
+ await page.reload();
+ await page.locator("#resume").click();
+ await frame.locator('[data-view="chapter"][aria-pressed="true"]').waitFor({timeout:120000});
+ await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#reading-mode")?.value==="lxx");
+ await frame.locator(".study-card [data-tradition=lxx] .layer-original").first().waitFor({timeout:120000});
+ assert.equal(await frame.locator(".study-card [data-tradition=mt] .layer-original:visible").count(),0);
+ await frame.locator('[data-view="compact"]').click();
+ await frame.locator("#compact-prose").waitFor({state:"visible"});
+ assert.ok((await frame.locator("#compact-prose").innerText()).includes("Greek LXX"));
+ assert.ok(!(await frame.locator("#compact-prose").innerText()).includes("Hebrew MT"));
+ await page.waitForFunction(()=>{
+   const x=JSON.parse(localStorage.getItem("directbible.last")||"null");
+   return x?.key==="ot"&&new URLSearchParams(x.hash.slice(1)).get("view")==="compact";
+ });
+ await page.reload();
+ await page.locator("#resume").click();
+ await frame.locator("#compact-prose").waitFor({state:"visible",timeout:120000});
+ assert.equal(await frame.locator("#reading-mode").inputValue(),"lxx");
+ await frame.locator("#passage-query").fill("Genesis 1:1-3");
+ await frame.locator("#find-passage").click();
+ await frame.locator("body.range-mode").waitFor({timeout:120000});
+ await page.waitForFunction(()=>{
+   const x=JSON.parse(localStorage.getItem("directbible.last")||"null");
+   if(x?.key!=="ot")return false;
+   const q=new URLSearchParams(x.hash.slice(1));
+   return q.get("view")==="range"&&q.get("rangeTradition")==="lxx";
+ });
+ await frame.locator("#reading-mode").selectOption("parallel");
+ await page.waitForFunction(()=>{
+   const x=JSON.parse(localStorage.getItem("directbible.last")||"null");
+   if(x?.key!=="ot")return false;
+   const q=new URLSearchParams(x.hash.slice(1));
+   return q.get("view")==="range"&&q.get("reading")==="parallel"&&q.get("rangeTradition")==="lxx";
+ });
+ await page.reload();
+ await page.locator("#resume").click();
+ await frame.locator("body.range-mode").waitFor({timeout:120000});
+ await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#reading-mode")?.value==="parallel");
+ assert.ok(await frame.locator(".study-card [data-tradition=mt] .layer-original:visible").count()>0);
+ assert.ok(await frame.locator(".study-card [data-tradition=lxx] .layer-original:visible").count()>0);
+ await lookup("John 3:16");
+ await frame.locator("body").getByText(/For God loved the world in this way/i).first().waitFor({timeout:120000});
+ assert.deepEqual(legacyRequests,[],"Core navigation attempted to access a legacy repository");
+ console.log("OT chapter, compact and LXX-anchored parallel range resume verified with legacy URLs blocked");
+ // Shared interactive statistics use the same publication counts.
+ await frame.getByRole("button",{name:"Bible statistics",exact:true}).click();
+ const stats=frame.locator("#db-statistics-dialog");
+ await stats.getByLabel("Verse reference").fill("Genesis 1:1-3");
+ await stats.getByLabel("Statistics OT tradition").selectOption("both");
+ await stats.getByRole("button",{name:"Calculate",exact:true}).click();
+ await stats.getByText("Statistics calculated.",{exact:true}).waitFor({timeout:120000});
+ assert.match(await stats.locator("#db-statistics-results tr").nth(1).innerText(),/Native verse records\s+3\s+3/);
+ await stats.getByLabel("Verse reference").fill("John 1-2");
+ await stats.getByRole("button",{name:"Calculate",exact:true}).click();
+ await stats.getByText("Statistics calculated.",{exact:true}).waitFor({timeout:120000});
+ assert.match(await stats.locator("#db-statistics-results tr").nth(1).innerText(),/Native verse records\s+76/);
+ await stats.getByRole("button",{name:"Close",exact:true}).click();
  await page.setViewportSize({width:390,height:844});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"Mobile shell horizontal overflow");
  assert.ok(await page.locator("#reader").isVisible(),"Mobile reader missing");

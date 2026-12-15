@@ -7,8 +7,8 @@ DirectBible main is the single authoritative AIDBT development baseline. BibleDo
 1. Complete OT import: done; editorial correction continues.
 2. PDF publishing: merged and verified; practical print/device inspection outstanding.
 3. Preservation and infrastructure independence: original NT/OT trees and reader/source inputs merged into main; independent corpus audit passed; runtime dependency audit outstanding.
-4. Unified application and corrected corpus installation/update: pending; shell-only updates are insufficient.
-5. Native reflowable EPUB: pending; reuse publishing document assembly, validate EPUBCheck and readers.
+4. Unified application and corrected corpus installation/update: implemented and verified in the release workflow; real-device cache/update testing outstanding.
+5. Native reflowable EPUB: implemented, merged and privately published; all five actual exports passed strict EPUBCheck and EPUB.js rendering, including full MT and LXX Bibles. Physical e-reader checks remain optional.
 6. Scripture connections and graphical explorers: partial; expand verified relationships, arcs, networks, heatmaps.
 7. Manuscript viewer consolidation and coverage: partial; retain source provenance, geometry and uncertainty.
 8. Maps and historical timelines: NT existing, OT extension pending.
