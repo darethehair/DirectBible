@@ -4,6 +4,9 @@ import {readFileSync,copyFileSync,mkdirSync} from "node:fs";
 import {join} from "node:path";
 import {execFileSync} from "node:child_process";
 const connections=JSON.parse(readFileSync(new URL("./index.html",import.meta.url),"utf8").match(/const scriptureConnections=(\[[^\n]+\]);/)[1]);
+const level=process.env.DIRECTBIBLE_TEST_LEVEL||"full";
+assert.ok(["feature","integration","full"].includes(level),"Unknown verification tier");
+console.log("Native reader test tier:",level);
 const browser=await chromium.launch({headless:true});
 try {
  const page=await browser.newPage();
@@ -101,11 +104,12 @@ try {
  await frame.getByRole("button",{name:"PDF / print",exact:true}).click();
  await publishDialog.getByRole("button",{name:"Cancel",exact:true}).click();
  await publishDialog.waitFor({state:"detached"});
+ if(level!=="feature"){
  const johnEpub=await epubExport("John 1-2","reading",{"Chapter summaries":"yes"});
  assert.equal(johnEpub.nt,76);assert.ok(johnEpub.chapters.includes("John 1")&&johnEpub.chapters.includes("John 2"));assert.ok(johnEpub.text.includes("In the beginning was the Word"));
  const notesEpub=await epubExport("Hebrews 2:9","reading",{"Translation notes":"yes"});
  assert.ok(notesEpub.text.includes("χωρὶς θεοῦ")&&notesEpub.internalLinks>0);
- for(const [edition,count] of [["mt",23213],["lxx",22958]]){
+ if(level==="full")for(const [edition,count] of [["mt",23213],["lxx",22958]]){
    const book=await epubExport("Bible","reading",{"Whole Bible OT source":edition});
    assert.equal(book.nt,7939);assert.equal(book.ot,count);assert.ok(book.chapters.includes("Genesis 1")&&book.chapters.includes("Revelation 22"));
    console.log("Full Bible EPUB verified",edition,book.nt,book.ot,book.sections);
@@ -135,6 +139,7 @@ try {
  await studyAppendices.close();
 
 
+ if(level==="full"){
  // Full canonical reading export must use the completed installed corpus.
  const wholeBible=await pdfPreview("Bible","reading",{"Whole Bible OT source":"mt","Reading columns":"2","Word statistics":"yes"});
  const wholeText=await wholeBible.locator("body").innerText();
@@ -173,6 +178,8 @@ try {
  assert.equal(await greekBible.locator(".ot-reading-paragraph > span[id]").count(),22958,"Unexpected native OT record count");
  assert.equal(await greekBible.locator(".reading-paragraph sup").count(),7939,"Unexpected native NT verse count");
  await greekBible.close();
+ } // full whole-Bible PDF checks
+ } // sample publication checks
 
 
  await frame.locator("#ref").fill("connections Matthew");
@@ -230,6 +237,7 @@ try {
  assert.ok(await appearanceClose.evaluate(e=>parseFloat(getComputedStyle(e).borderTopWidth)>=1&&e.getBoundingClientRect().height>=40));
  await appearanceClose.click();
  await frame.locator("#labPanel").waitFor({state:"hidden"});
+ if(level!=="feature"){
  const otEpub=await epubExport("Genesis 1:1-3","parallel",{"Translation notes":"yes"});
  assert.ok(otEpub.rtl>=3&&otEpub.text.includes("Westminster Leningrad Codex")&&otEpub.text.includes("Swete"));
  // The same study layers can be exported in either OT layout.
@@ -303,6 +311,7 @@ try {
  const oldGreekReport=await pdfPreview("Daniel 7:13","parallel",{"OT manuscript material":"refs"});
  assert.ok(await oldGreekReport.locator("body").innerText().then(t=>t.includes("Alexandrinus preserves Theodotion Daniel")));
  await oldGreekReport.close();
+ } // sample OT publication checks
 
 
  // Inline manuscript slots attach to the exact native verse sections.
