@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Exact-input editorial audit reuse and bounded, independent viewport workers.
 
-Publication and manual workflows must always execute both workers. Ordinary
-workflows may reuse a successful exact fingerprint; no partial matches.
+Full workflows may reuse a successful exact fingerprint unless explicitly
+forced cold; no partial matches.
 """
 import hashlib
 import importlib.metadata
@@ -18,18 +18,36 @@ HERE = Path(__file__).resolve().parent
 WIDTHS = (1280, 390)
 SCHEMA = 1
 
-def fingerprint(root):
+def runner_identity():
+    # Only normalize disposable GitHub-hosted machines with a known image.
+    # Unknown environments retain the original machine-specific identity.
+    image = os.environ.get('ImageOS', '')
+    version = os.environ.get('ImageVersion', '')
+    if (os.environ.get('GITHUB_ACTIONS') == 'true'
+            and os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted'
+            and image and version):
+        return json.dumps(['github-hosted', image, version, os.environ.get('RUNNER_OS', ''),
+                           os.environ.get('RUNNER_ARCH', '')]).encode()
+    return json.dumps(['machine', os.environ.get('RUNNER_NAME', ''), platform.node()]).encode()
+
+
+def fingerprint(root, *, diagnostics=False):
     from playwright.sync_api import sync_playwright
     digest = hashlib.sha256()
+    sections = {}
+
+    def record(label, value):
+        row = label.encode('utf-8') + b'\0' + value
+        digest.update(row)
+        group = label.split('/', 1)[0] if '/' in label else 'environment'
+        sections.setdefault(group, hashlib.sha256()).update(row)
 
     def add(label, data):
-        digest.update(label.encode('utf-8') + b'\0')
-        digest.update(hashlib.sha256(data).digest())
+        record(label, hashlib.sha256(data).digest())
 
     def file(label, path):
         with path.open('rb') as stream:
-            digest.update(label.encode('utf-8') + b'\0')
-            digest.update(hashlib.file_digest(stream, 'sha256').digest())
+            record(label, hashlib.file_digest(stream, 'sha256').digest())
 
     for edition in ('nt', 'ot'):
         directory = root / edition
@@ -46,7 +64,7 @@ def fingerprint(root):
 
     add('python', sys.version.encode())
     add('platform', platform.platform().encode())
-    add('runner', os.environ.get('RUNNER_NAME', '').encode())
+    add('runner', runner_identity())
     for package in ('playwright', 'greenlet', 'pyee'):
         add(package, importlib.metadata.version(package).encode())
     with sync_playwright() as w:
@@ -57,6 +75,8 @@ def fingerprint(root):
         for shell in sorted(browser_dir.glob('chromium_headless_shell-*/**/chrome-headless-shell')):
             if shell.is_file():
                 file('headless/' + shell.relative_to(browser_dir).as_posix(), shell)
+    if diagnostics:
+        return {**{k: v.hexdigest() for k, v in sorted(sections.items())}, 'overall': digest.hexdigest()}
     return digest.hexdigest()
 
 def expected(digest):
@@ -113,9 +133,11 @@ if __name__ == '__main__':
     command, *args = sys.argv[1:]
     if command == 'fingerprint' and len(args) == 1:
         print(fingerprint(Path(args[0])))
+    elif command == 'fingerprint-sections' and len(args) == 1:
+        print(json.dumps(fingerprint(Path(args[0]), diagnostics=True), sort_keys=True))
     elif command == 'check' and len(args) == 2:
         sys.exit(0 if check(Path(args[0]), args[1]) else 1)
     elif command == 'run' and len(args) == 2:
         run(Path(args[0]), args[1])
     else:
-        raise SystemExit('Usage: editorial-verification.py fingerprint ROOT | check MARKER DIGEST | run MARKER DIGEST')
+        raise SystemExit('Usage: editorial-verification.py fingerprint ROOT | fingerprint-sections ROOT | check MARKER DIGEST | run MARKER DIGEST')

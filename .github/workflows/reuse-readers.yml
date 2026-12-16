@@ -159,7 +159,9 @@ jobs:
           echo "DIRECTBIBLE_EDITORIAL_PYTHON=$venv/bin/python" >> "$GITHUB_ENV"
           rm -f -- "$RUNNER_TEMP/directbible-editorial-cache/pass.json"
           mkdir -p "$RUNNER_TEMP/directbible-editorial-cache"
-          digest="$("$venv/bin/python" integration/editorial-verification.py fingerprint integrated)"
+          sections="$("$venv/bin/python" integration/editorial-verification.py fingerprint-sections integrated)"
+          echo "Editorial fingerprint sections: $sections"
+          digest="$(printf '%s\n' "$sections" | python3 -c 'import json,sys; print(json.load(sys.stdin)["overall"])')"
           [[ "$digest" =~ ^[a-f0-9]{64}$ ]]
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
           echo "Exact editorial audit fingerprint: $digest"
@@ -194,7 +196,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/directbible-editorial-cache/pass.json
-          key: directbible-editorial-hosted-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.editorial-key.outputs.digest }}
+          key: directbible-editorial-hosted-v2-${{ runner.os }}-${{ runner.arch }}-${{ steps.editorial-key.outputs.digest }}
       - name: Verify native editorial links on desktop and mobile
         if: steps.scope.outputs.level == 'full'
         id: editorial-audit
@@ -219,7 +221,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/directbible-editorial-cache/pass.json
-          key: directbible-editorial-hosted-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.editorial-key.outputs.digest }}
+          key: directbible-editorial-hosted-v2-${{ runner.os }}-${{ runner.arch }}-${{ steps.editorial-key.outputs.digest }}
       - name: Record proof of both cold editorial viewports
         # Reach this attestation only after the original audit really ran both
         # widths successfully, never after its cache-hit branch.
