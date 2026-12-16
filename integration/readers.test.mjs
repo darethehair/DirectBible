@@ -44,6 +44,14 @@ try {
  assert.ok(await page.locator("#j-city-layout").getByText("Temple precinct").count());
  await page.locator("#j-sites button").filter({hasText:"Pool of Bethesda"}).click();
  assert.ok((await page.locator("#j-detail").innerText()).includes("John 5:2"));
+ assert.equal(await page.locator('#j-map .j-marker[aria-pressed=true]').getAttribute('data-id'),'bethesda');
+ assert.equal(await page.locator('#j-map .j-marker[data-id=bethesda] .j-halo').evaluate(e=>getComputedStyle(e).opacity),'1');
+ await page.locator('#j-map .j-marker[data-id=temple] .j-hit').click();
+ assert.equal(await page.locator('#j-sites button[aria-pressed=true]').getAttribute('data-id'),'temple');
+ assert.equal(await page.locator('#j-map .j-marker[data-id=bethesda] .j-halo').evaluate(e=>getComputedStyle(e).opacity),'0');
+ await page.locator('#j-names').uncheck();
+ assert.equal(await page.locator('#j-map .j-marker[aria-pressed=true]').getAttribute('data-id'),'temple');
+ await page.locator('#j-names').check();
  await page.locator("#j-zoom-in").click();
  assert.notEqual(await page.locator("#j-map").getAttribute("viewBox"),"0 0 700 660");
  await page.locator("#j-reset").click();
