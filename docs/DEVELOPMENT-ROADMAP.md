@@ -33,3 +33,16 @@ Keep both original repositories intact as historical projects. Demonstrate indep
 ## Study references and historical Jerusalem
 
 Explore now includes Divine Names & Titles and Historical Jerusalem. The c. AD 30 city view is an original illustrative schematic with independently positioned site markers, major districts, valleys, Temple precinct and explicitly conjectural First/Second Wall routes. It omits the later Third Wall. Detailed source-map georeferencing, archaeological review and the David, Solomon, Nehemiah and pre-AD 70 layers remain future work. The schematic is not a surveyed reconstruction.
+
+## Planned: Biblical genealogy explorer (2026-12-16)
+
+Add an interactive, searchable Genealogies study reference under Explore, using the actual DirectBible source editions and clickable Scripture references. Initial scope:
+
+- Genesis 4–5: Cain and Seth lines; Adam to Noah; distinguish people with the same names.
+- Genesis 10–11: Noah's descendants (Table of Nations), Shem to Abraham, and family branches. Distinguish individual ancestors, peoples and eponymous names where the text warrants it.
+- Genesis 19, 22, 25, 29–30, 35–36, 46: extend to Lot, Abraham's family, Ishmael, Isaac, Jacob/Israel, Esau and the tribes; include women and other family relationships attested by Scripture.
+- Matthew 1:1–17 and Luke 3:23–38: side-by-side genealogies of Jesus, native order and source spellings, shared and differing branches (Solomon/Nathan), explicit textual statements and clearly labeled interpretive proposals. Do not assert that Luke is Mary's genealogy as a textual fact or silently fill Matthew's omitted generations.
+- Compare MT and Swete LXX names, recorded begetting ages and lifespans, and textual differences (including the additional Cainan in the Greek post-flood tradition and Luke). Keep source-specific records independent and show variant or uncertain readings rather than silently harmonizing. Chronological diagrams must disclose assumptions; do not impose a creation date or treat all genealogies as exhaustive.
+- Later extend to Ruth 4, 1 Chronicles 1–9, and other attested biblical genealogies.
+
+Design: zoomable and collapsible family trees; aligned parallel genealogy view; searchable individual profiles with original-language spellings, transliterations, variant names, parent/child/spouse links where attested, and verse references; optional age/lifespan chart and timeline; mobile-friendly, offline-capable, and printable. Name meanings may be included as a separate, sourced field with disputed etymologies clearly labeled. Use stable person IDs, distinguish identical names and uncertain identities, retain source provenance per relationship, and verify the structured data against the pinned texts before publishing. No changes to translation data are implied by this study feature.
