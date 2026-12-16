@@ -1,0 +1,28 @@
+name: Final publication clearance audit
+on:
+  push:
+    branches: [audit/final-publication-clearance]
+    paths: ['.github/workflows/publication-clearance.yml', 'tools/publication-clearance.py']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: [self-hosted, Linux, X64, directbible]
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch all branch, tag and pull request heads
+        run: |
+          git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*' '+refs/tags/*:refs/tags/*'
+          git fetch --no-tags origin '+refs/pull/*/head:refs/audit/pull/*'
+      - name: Read-only publication review
+        run: python3 tools/publication-clearance.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: private-publication-clearance-report
+          path: publication-clearance-report.json
+          if-no-files-found: error
+          retention-days: 14
