@@ -1,0 +1,41 @@
+name: Private history backup and remediation inventory
+on:
+  push:
+    branches: [audit/history-remediation-plan]
+    paths: ['.github/workflows/history-remediation-plan.yml','tools/history-remediation-inventory.py']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    if: github.event.repository.private == true
+    runs-on: [self-hosted, Linux, X64, directbible]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch full reference inventory
+        run: |
+          git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*' '+refs/tags/*:refs/tags/*'
+          git fetch --no-tags origin '+refs/pull/*/head:refs/audit/pull/*'
+      - name: Preserve private local recovery bundle
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(whoami)" = githubrunner
+          dest=/data/github-runner/private-publication-backups
+          mkdir -p "$dest"
+          chmod 700 "$dest"
+          bundle="$dest/DirectBible-before-cleanup-$GITHUB_RUN_ID.bundle"
+          git bundle create "$bundle" --all
+          git bundle verify "$bundle"
+          sha256sum "$bundle" > "$bundle.sha256"
+          printf 'Private recovery bundle: %s\n' "$bundle"
+          ls -lh "$bundle"
+      - name: Inventory exact obsolete Git blobs
+        run: python3 tools/history-remediation-inventory.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: private-history-remediation-inventory
+          path: espeak-history-remediation-report.json
+          retention-days: 14
