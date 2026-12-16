@@ -83,6 +83,27 @@ try {
  await page.locator("#j-close").click();
  assert.equal(await page.locator("#reader").isVisible(),true);
  await frame.locator("#db-study-tools").click();
+ await frame.locator("#g-reader-link").click();
+ await page.locator("#db-genealogies").waitFor({state:"visible"});
+ assert.equal(new URL(page.url()).hash,"#charts/genealogies");
+ assert.equal(await page.locator('#db-genealogies [data-g-view="biblical"]').getAttribute("aria-pressed"),"true");
+ assert.equal(await page.locator("#g-content .g-person").count(),119);
+ assert.ok(await page.locator('#g-content a[href="#nt/luke/3/23"]').count());
+ await page.locator('#db-genealogies [data-g-view="maternal"]').click();
+ assert.equal(new URL(page.url()).hash,"#charts/genealogies/maternal");
+ assert.ok((await page.locator("#g-content").innerText()).includes("Proposed daughter of Heli"));
+ await page.locator('#db-genealogies [data-g-view="africanus"]').click();
+ assert.equal(new URL(page.url()).hash,"#charts/genealogies/africanus");
+ assert.ok((await page.locator("#g-content").innerText()).includes("Estha"));
+ await page.goBack();
+ await page.locator('#db-genealogies [data-g-view="maternal"][aria-pressed=true]').waitFor();
+ await page.setViewportSize({width:390,height:844});
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"Genealogy mobile overflow");
+ await page.locator("#g-close").click();
+ assert.equal(await page.locator("#reader").isVisible(),true);
+ await page.setViewportSize({width:1280,height:900});
+
+ await frame.locator("#db-study-tools").click();
  await frame.locator("#dn-reader-link").click();
  await page.locator("#dn-map a[href='#dn-theos']").first().click();
  await page.locator("#dn-theos").getByRole("button",{name:"NT · NT related forms",exact:true}).click();
