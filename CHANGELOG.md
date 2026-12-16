@@ -1,0 +1,19 @@
+# DirectBible changelog
+
+Versions describe the unified application, not the pinned NT/OT source-reader revisions.
+
+## [0.3.0] — 2026-12-16
+
+First numbered public feature release after v0.2.106.
+
+- Public GitHub Pages deployment.
+- Charts menu with Divine Names & Titles and Historical Jerusalem.
+- Jerusalem schematic city context, synchronized selection and gold marker highlighting.
+- Pointed, unpointed and Paleo-Hebrew MT reader display with locally bundled OFL font.
+- Shareable fragment routes for Bible passages, reading modes and selected chart entries.
+- Single authoritative application version, used throughout the interface.
+- Browser regression tests for the new features are present but still require execution; the Jerusalem map is a schematic, not a surveyed reconstruction.
+
+## [0.2.106] — previous public baseline
+
+- Unified NT/OT reader, publishing and manuscript features.
