@@ -2,7 +2,7 @@ name: Public model compatibility audit
 on:
   push:
     branches: [audit/public-release-rights]
-    paths: [.github/workflows/public-model-audit.yml, integration/check-streaming-model-pin.py]
+    paths: [.github/workflows/public-model-audit.yml, integration/check-streaming-model-pin.py, integration/pin-streaming-model.py, integration/inventory-public-candidate.py]
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,3 +13,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 integration/check-streaming-model-pin.py
+      - name: Test release adapters against main reader inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin main
+          stage="$(mktemp -d)"
+          trap 'rm -rf "$stage"' EXIT
+          git archive FETCH_HEAD preservation/reader-baseline/nt integration/index.html integration/compress-nt-release.py | tar -x -C "$stage"
+          mv "$stage/preservation/reader-baseline/nt" "$stage/nt"
+          mv "$stage/integration/index.html" "$stage/index.html"
+          python3 "$stage/integration/compress-nt-release.py" "$stage"
+          rm -rf "$stage/preservation" "$stage/integration"
+          python3 integration/pin-streaming-model.py "$stage"
+          node --check "$stage/nt/sw.js"
+          for f in "$stage"/nt/streaming-lab/assets/worker-*.js; do node --check "$f"; done
+          python3 integration/inventory-public-candidate.py "$stage" "$stage-inventory.json"
+          rm -f "$stage-inventory.json"
+
