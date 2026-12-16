@@ -1,0 +1,33 @@
+name: NT compression experiment
+on:
+  push:
+    branches: [experiment/nt-compression]
+    paths:
+      - '.github/workflows/nt-compression-experiment.yml'
+      - 'tools/benchmark_nt_compression.py'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: private-preview
+          path: preview
+          persist-credentials: false
+          sparse-checkout: |
+            nt/data
+      - name: Compare compression methods
+        shell: bash
+        run: |
+          git -C preview rev-parse HEAD
+          python3 tools/benchmark_nt_compression.py preview/nt/data | tee compression-results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nt-compression-results
+          path: compression-results.json
