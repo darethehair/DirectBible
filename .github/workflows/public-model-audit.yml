@@ -1,0 +1,15 @@
+name: Public model compatibility audit
+on:
+  push:
+    branches: [audit/public-release-rights]
+    paths: [.github/workflows/public-model-audit.yml, integration/check-streaming-model-pin.py]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: [self-hosted, Linux, X64, directbible]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 integration/check-streaming-model-pin.py
