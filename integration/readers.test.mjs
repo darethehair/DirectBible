@@ -534,7 +534,12 @@ try {
  assert.equal(await frame.locator("#greekFont").inputValue(),"gentium");
  assert.equal(await frame.locator("#englishFont").inputValue(),"georgia");
  await page.waitForFunction(()=>JSON.parse(localStorage.getItem("directbible.last")||"null")?.label==="John 3:16");
+ // A bookmarked passage reloads directly; explicitly test the welcome-screen Resume separately.
+ await page.waitForFunction(()=>location.hash.startsWith("#nt/john/3/16"));
  await page.reload();
+ await page.waitForFunction(()=>{const d=document.querySelector("#reader").contentDocument;return d.querySelector("#openTodayReading")?.disabled===false&&d.querySelector("#book")?.value==="john"&&d.querySelector("#chapter")?.value==="3"&&d.querySelector("#verse")?.value==="16"},{},{timeout:60000});
+ await page.goto(root);
+ await page.locator("#resume").waitFor({state:"visible"});
  assert.equal(await page.locator("#last-passage").textContent(),"John 3:16");
  await page.locator("#resume").click();
  await frame.locator("#book option[value=john]").waitFor({state:"attached",timeout:60000});
@@ -565,7 +570,9 @@ try {
    const q=new URLSearchParams(x.hash.slice(1));
    return q.get("view")==="chapter"&&q.get("reading")==="lxx"&&q.get("ref")==="Genesis 1";
  });
- await page.reload();
+ // Exercise Resume from the unqualified home URL, not a bookmarked route.
+ await page.goto(root);
+ await page.locator("#resume").waitFor({state:"visible"});
  await page.locator("#resume").click();
  await frame.locator('[data-view="chapter"][aria-pressed="true"]').waitFor({timeout:120000});
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#reading-mode")?.value==="lxx");
@@ -579,7 +586,9 @@ try {
    const x=JSON.parse(localStorage.getItem("directbible.last")||"null");
    return x?.key==="ot"&&new URLSearchParams(x.hash.slice(1)).get("view")==="compact";
  });
- await page.reload();
+ // Exercise Resume from the unqualified home URL, not a bookmarked route.
+ await page.goto(root);
+ await page.locator("#resume").waitFor({state:"visible"});
  await page.locator("#resume").click();
  await frame.locator("#compact-prose").waitFor({state:"visible",timeout:120000});
  assert.equal(await frame.locator("#reading-mode").inputValue(),"lxx");
@@ -600,7 +609,9 @@ try {
    const q=new URLSearchParams(x.hash.slice(1));
    return q.get("view")==="range"&&q.get("reading")==="parallel"&&q.get("rangeTradition")==="lxx";
  });
- await page.reload();
+ // Exercise Resume from the unqualified home URL, not a bookmarked route.
+ await page.goto(root);
+ await page.locator("#resume").waitFor({state:"visible"});
  await page.locator("#resume").click();
  await frame.locator("body.range-mode").waitFor({timeout:120000});
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#reading-mode")?.value==="parallel");
