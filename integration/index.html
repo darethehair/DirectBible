@@ -1199,7 +1199,7 @@ function choose(key){
  if(key===active)return;
  if(key!=='ot')resumePending=null;
  try{if(!active)throw Error('No previous reader');const url=new URL(reader.contentWindow.location.href);const base=new URL(urls[active],location.href);if(url.origin===base.origin&&url.pathname.startsWith(base.pathname.slice(0,base.pathname.lastIndexOf('/')+1)))locations[active]=url.href}catch{}
- active=key;applyTheme();reader.src=locations[key];
+ active=key;applyTheme();nativeReplace(locations[key]);
  for(const id of ['nt','ot'])document.getElementById(id).setAttribute('aria-pressed',String(id===key));
 }
 for(const id of ['nt','ot'])document.getElementById(id).addEventListener('click',()=>choose(id));
@@ -1215,21 +1215,22 @@ document.getElementById('resume').onclick=()=>{
  if(last.hash){
    if(last.key==='ot')resumePending={hash:last.hash,reading:new URLSearchParams(last.hash.slice(1)).get('reading')||'parallel'};
    locations[last.key]=urls[last.key]+last.hash;
-   if(active===last.key)reader.src=locations[last.key];
+   if(active===last.key)nativeReplace(locations[last.key]);
  }
  openReader(last.key);
 };
 function remember(){
- if(reader.hidden||!active||resumePending)return;
+ if(reader.hidden||!active||resumePending||routePending)return;
  try{
  const d=reader.contentDocument,nt=active==='nt';
  const ready=nt?d.querySelector('#openTodayReading')?.disabled===false:!d.querySelector('#reader-controls')?.hidden;
  const b=d.querySelector(nt?'#book':'#book-select'),c=d.querySelector(nt?'#chapter':'#chapter-select'),v=d.querySelector(nt?'#verse':'#verse-select');
  if(!ready||!b?.value||!c?.value||!v?.value)return;
  let label=b.selectedOptions[0].textContent+' '+c.value+':'+v.value;
- let hash=reader.contentWindow.location.hash;
+ let hash=reader.contentWindow.location.hash,ntView='study';
  if(nt){
-   if(hash.startsWith('#range='))label=decodeURIComponent(hash.slice(7));
+   if(hash.startsWith('#range=')){label=decodeURIComponent(hash.slice(7));ntView='range'}
+   else{ntView=['chapter','compact','chronological'].find(mode=>!d.getElementById(mode+'View')?.hidden&&d.getElementById(mode+'View'))||'study';if(['chapter','compact'].includes(ntView))label=b.selectedOptions[0].textContent+' '+c.value;}
  }else{
    const saved=JSON.parse(localStorage.getItem('dgt-ot-location')||'[]');
    const view=saved[3]||'study',reading=d.querySelector('#reading-mode')?.value||saved[5]||'parallel';
@@ -1241,6 +1242,7 @@ function remember(){
    hash='#'+new URLSearchParams({ref:label,view,reading,anchor:b.value,rangeTradition:tr}).toString();
  }
  last={key:active,label,hash};localStorage.setItem('directbible.last',JSON.stringify(last));
+ syncReaderRoute(readerRoute(active,label,hash,ntView));
  }catch{}
 }
 setInterval(remember,750);
@@ -1284,8 +1286,8 @@ async function renderNativeChoices(){
  }
  if(pickerStage===stage)document.getElementById('picker-title').textContent='Reader not ready. Go back and retry.';
 }
-function returnToPicker(){remember();document.getElementById('last-passage').textContent=last.label;reader.hidden=true;startup.hidden=false;pickerStage=0;renderPicker()}
-document.getElementById('quick-picker').onclick=()=>{pickerStage=0;renderPicker()};
+function returnToPicker(){remember();routePending=null;writeRoute('#picker');document.getElementById('last-passage').textContent=last.label;reader.hidden=true;startup.hidden=false;pickerStage=0;renderPicker()}
+document.getElementById('quick-picker').onclick=()=>{writeRoute('#picker');pickerStage=0;renderPicker()};
 document.getElementById('picker-back').onclick=()=>{if(pickerStage===0){picker.hidden=true;document.getElementById('startup-choices').hidden=false;pickerStage=-1}else if(pickerStage===3){pickerStage=2;renderNativeChoices()}else{pickerStage--;renderPicker()}};
 
 document.getElementById('lookup').addEventListener('submit',async e=>{
@@ -1315,6 +1317,117 @@ document.getElementById('lookup').addEventListener('submit',async e=>{
  }
  if(token===request)status.textContent='Reader unavailable or selection changed.';
 });
+
+// Top-level shareable navigation. The embedded reader remains the source of passage state.
+let routeApplying=false,routePending=null,routeSerial=0,routeCandidate='',routeCandidateAt=0;
+const chartRoutes=new Map();
+const bookSlug=name=>name.toLowerCase().replace(/\s+/g,'-');
+function writeRoute(hash,replace=false){
+ if(routeApplying||location.hash===hash)return;
+ history[replace?'replaceState':'pushState'](null,'',location.pathname+hash);
+}
+function readerRoute(key,label,nativeHash,view){
+ const q=new URLSearchParams(),m=label.match(/^(.*?)\s+(\d+)(?::(\d+(?:-\d+)?))?$/);
+ let path='#'+key+'/';
+ if(m)path+=bookSlug(m[1])+'/'+m[2]+(m[3]?'/'+m[3]:'');
+ else{path+='range';q.set('ref',label)}
+ if(key==='ot'){
+  const native=new URLSearchParams(nativeHash.slice(1));
+  const mode=native.get('view')||'study',reading=native.get('reading')||'parallel';
+  if(mode==='compact')q.set('view',mode);
+  if(reading!=='parallel')q.set('reading',reading);
+  if(mode==='range'){if(native.get('anchor'))q.set('anchor',native.get('anchor'));if(native.get('rangeTradition'))q.set('tradition',native.get('rangeTradition'))}
+ }else if(view==='compact'||view==='chronological')q.set('view',view);
+ const tail=q.toString();return path+(tail?'?'+tail:'');
+}
+function syncReaderRoute(hash,immediate=false){
+ if(routeApplying||routePending||reader.hidden)return;
+ if(routeCandidate!==hash){routeCandidate=hash;routeCandidateAt=Date.now();if(!immediate)return}
+ if(immediate||Date.now()-routeCandidateAt>=250)writeRoute(hash);
+}
+function nativeReplace(url){
+ const target=new URL(url,location.href);
+ try{
+  const w=reader.contentWindow,old=new URL(w.location.href);
+  // A same-document OT fragment change alone does not restore its passage.
+  const same=old.origin===target.origin&&old.pathname===target.pathname&&old.search===target.search;
+  w.location.replace(target.href);
+  if(same)w.location.reload();
+ }catch{reader.src=target.href}
+}
+function hideChartPages(){for(const id of ['divine-names-page','db-jerusalem']){const el=document.getElementById(id);if(el)el.hidden=true}}
+function applyRoute(){
+ const serial=++routeSerial;routePending=null;routeCandidate='';request++;resumePending=null;
+ const hash=location.hash.slice(1);const [path,query='']=hash.split('?');const parts=path.split('/');const q=new URLSearchParams(query);
+ routeApplying=true;
+ try{
+  if(!path||path==='picker'){
+   hideChartPages();reader.hidden=true;startup.hidden=false;pickerStage=path==='picker'?0:-1;
+   if(path==='picker')renderPicker();else{picker.hidden=true;document.getElementById('startup-choices').hidden=false}
+   return;
+  }
+  if(parts[0]==='charts'&&chartRoutes.has(parts[1])){
+   hideChartPages();pickerStage=-1;picker.hidden=true;
+   chartRoutes.get(parts[1])(parts[2]||'');return;
+  }
+  const key=parts[0];if(!['nt','ot'].includes(key))return;
+  const books=key==='nt'?ntBooks:otBooks;
+  let ref,view,nativeHash;
+  if(parts[1]==='range'&&q.get('ref')){ref=q.get('ref');view='range'}
+  else{
+   const book=books.find(b=>bookSlug(b)===parts[1]);
+   if(!book||!/^[1-9]\d*$/.test(parts[2]||'')||(parts[3]&&!/^[1-9]\d*(?:-[1-9]\d*)?$/.test(parts[3])))return;
+   ref=book+' '+parts[2]+(parts[3]?':'+parts[3]:'');
+   view=parts[3]?.includes('-')?'range':parts[3]?'study':'chapter';
+   if(q.get('view')==='compact'&&view==='chapter')view='compact';
+   if(key==='nt'&&q.get('view')==='chronological'&&view!=='range')view='chronological';
+  }
+  if(!ref||ref.length>2000||!books.some(b=>ref.startsWith(b+' ')))return;
+  if(key==='ot'){
+   const reading=['mt','lxx','parallel'].includes(q.get('reading'))?q.get('reading'):'parallel';
+   const anchor=q.get('anchor')||books.find(b=>ref.startsWith(b+' '));
+   const tradition=q.get('tradition')==='lxx'?'lxx':'mt';
+   nativeHash='#'+new URLSearchParams({ref,view,reading,anchor,rangeTradition:tradition});
+  }else{
+   const m=ref.match(/^(.*?)\s+(\d+)(?::(\d+))?$/);
+   nativeHash=view==='range'?'#range='+encodeURIComponent(ref):'#'+m[1].toLowerCase().replace(/\s/g,'')+'.'+m[2]+'.'+(m[3]||1);
+  }
+  hideChartPages();pickerStage=-1;picker.hidden=true;startup.hidden=true;reader.hidden=false;
+  active=key;locations[key]=urls[key]+nativeHash;applyTheme();
+  for(const id of ['nt','ot'])document.getElementById(id).setAttribute('aria-pressed',String(id===key));
+  routePending={serial,key,view,ref,oldDoc:reader.contentDocument,deadline:Date.now()+60000};
+  nativeReplace(locations[key]);
+ }finally{routeApplying=false}
+}
+function finishRoutedReader(){
+ const p=routePending;if(!p||p.serial!==routeSerial)return;
+ if(Date.now()>p.deadline){routePending=null;return}
+ if(reader.hidden||active!==p.key)return;
+ const d=reader.contentDocument;if(!d||d===p.oldDoc)return;
+ const ready=p.key==='nt'?d.querySelector('#openTodayReading')?.disabled===false:d.querySelector('#reader-controls')?.hidden===false;
+ if(!ready)return;
+ if(p.key==='nt'&&p.view!=='range'){
+  const mode=d.querySelector('[data-mode="'+p.view+'"]');
+  if(mode&&mode.getAttribute('aria-pressed')!=='true')mode.click();
+ }
+ routePending=null;routeCandidate='';remember();
+}
+function installRouteBridge(){
+ try{
+  const w=reader.contentWindow,h=w.history;
+  // Avoid duplicate joint-session-history entries from native passage navigation.
+  const push=h.pushState.bind(h),replace=h.replaceState.bind(h);
+  h.pushState=function(state,title,url){
+   if(typeof url==='string'&&url.startsWith('#'))return replace(state,title,url);
+   return push(state,title,url);
+  };
+ }catch{}
+}
+window.addEventListener('popstate',applyRoute);
+window.addEventListener('hashchange',()=>{if(location.hash!==routeCandidate)applyRoute()});
+reader.addEventListener('load',installRouteBridge);
+setInterval(finishRoutedReader,100);
+
 (function divineNamesReference(){
 const entries=[["yhwh","Yahweh","יהוה","Personal name","Hebrew","LORD; GOD after Lord; Jehovah in some editions","Yahweh","The four-consonant proper name (YHWH or JHWH) of Israel’s God. Yahweh is a scholarly reconstruction of the ancient pronunciation, not a certainty. Exodus 3 associates the name with God’s self-identification and the verb ‘to be’; the precise etymology remains debated.","Exodus 3:15; Exodus 6:3; Psalm 83:18",[["mt","יהוה","original","Find all YHWH verses (original form)"],["mt","3068","lemma","Dictionary identity 3068"],["mt","3069","lemma","Alternate dictionary identity 3069"]]],["yah","Yah / Jah","יָהּ","Shortened personal name","Hebrew","LORD; JAH; Yah","Yah","Independent short form of YHWH, especially in poetry. Hallelu-Yah is a plural command to praise Yah, not merely an exclamation.","Exodus 15:2; Psalm 68:4; Psalm 150:6",[["mt","יה","original","Find Yah verses"]]],["nameparts","Yahu / Yah / Yeho / Yo","יָהוּ · יָה · יְהוֹ · יוֹ","Name elements","Hebrew","-iah, -jah, Jeho-, Jo-","Personal names","Theophoric name elements related to YHWH: Yahu/Yah at the end, Yeho/Yo at the beginning. They are not four independent divine titles. Isaiah (Yeshayahu), Elijah (Eliyahu), Zechariah (Zekharyah), Joshua (Yehoshua) and Jonathan (Yonatan) illustrate them. Search examples as complete personal names, not arbitrary substrings.","Isaiah 1:1; 1 Kings 17:1; Zechariah 1:1; Joshua 1:1; 1 Samuel 14:6",[["mt","ישעיהו","original","Isaiah"],["mt","אליהו","original","Elijah"],["mt","יהושע","original","Joshua"],["mt","יונתן","original","Jonathan"]]],["el","El","אֵל","Divine noun","Hebrew","God / god","God / god","An ancient Semitic word for deity, not simply an abbreviation of Elohim. It can function as a divine designation or a common noun. El appears in Daniel (God is my judge), Michael (Who is like God?), Immanuel (God with us) and Elijah (My God is Yahweh).","Genesis 14:18; Isaiah 7:14",[["mt","אֵל","original","Exact consonantal form (may include homographs)"],["mt","410","lemma","Dictionary identity 410"]]],["eloah","Eloah","אֱלוֹהַּ","Divine noun","Hebrew","God / god","God / god","Related singular divine noun, especially frequent in Job. The relationship among El, Eloah and Elohim is a lexical family, not a simple chain of abbreviations.","Deuteronomy 32:15; Job 3:4",[["mt","אלוה","original","Find original form"],["mt","433","lemma","Dictionary identity 433"]]],["elohim","Elohim","אֱלֹהִים","Divine noun","Hebrew","God / gods","God / gods","Plural in form, often singular in reference and agreement when referring to Israel’s God; plural contexts also occur. The morphology alone does not establish a theological doctrine. Ha-elohim adds the article; elohei is the construct form; elohai and eloheinu mean my God and our God. Eli is ‘my God’ from El.","Genesis 1:1; Genesis 20:13; Exodus 20:3",[["mt","אלהים","original","Find original form"],["mt","430","lemma","Dictionary identity 430"],["mt","אלהי","original","Find Elohei / Elohai consonantal forms"]]],["adon","Adon / Adoni","אָדוֹן · אֲדֹנִי","Title / relational form","Hebrew","lord, master; my lord","lord / master","Adon denotes a lord or master; adoni means my lord. It may refer to humans as well as God. Psalm 110:1 distinguishes YHWH and the psalmist’s lord.","Genesis 23:6; Psalm 110:1",[["mt","113","lemma","Adon dictionary identity"],["mt","אדני","original","Adoni / Adonai consonants (ambiguous)"]]],["adonai","Adonai","אֲדֹנָי","Divine title / reading substitute","Hebrew","Lord","Lord","A title derived from adon, not from YHWH. Jewish oral tradition reads Adonai in place of YHWH. In pointed Masoretic manuscripts, adapted vowels cue this substitution; where Adonai precedes YHWH, Elohim is generally read instead. Written name and spoken substitute must remain distinct.","Genesis 15:2; Isaiah 6:1",[["mt","136","lemma","Adonai dictionary identity"],["mt","אדני","original","Consonantal search (also Adoni)"]]],["jehovah","Jehovah / Yehovah","יְהֹוָה","Historical reading form","Hebrew / European","Jehovah","Yahweh","The later form Jehovah arose when the consonants YHWH were read with vowel signs associated with Adonai. The Masoretic pointing varies, and the initial vowel was adapted; the pointing was a reading cue, not a preservation of the original pronunciation. J and V reflect later European letter conventions.","Exodus 6:3",[["mt","יהוה","original","Find the underlying YHWH name"]]],["elah","Elah / Elaha","אֱלָהּ · אֱלָהָא","Divine noun","Aramaic","God / god","God / god","Biblical Aramaic relatives of the Hebrew divine vocabulary. Elaha is the emphatic-state form. Daniel and Ezra contain Aramaic passages; the MT search includes these.","Daniel 2:20; Ezra 5:1",[["mt","אלה","original","Elah original form"],["mt","אלהא","original","Elaha original form"],["mt","426","lemma","Aramaic dictionary identity"]]],["elyon","Elyon / Hypsistos","עֶלְיוֹן · ὕψιστος","Title","Hebrew / Greek","Most High","Most High","A designation of supreme exaltation. The Hebrew adjective may also mean upper or highest in ordinary settings; Greek hypsistos likewise depends on context.","Genesis 14:18; Psalm 91:1; Luke 1:32",[["mt","עליון","original","Hebrew form"],["lxx","ὕψιστος","lemma","LXX related forms"],["nt","G5310","lexical","NT related forms"]]],["shaddai","Shaddai","שַׁדַּי","Divine epithet","Hebrew","Almighty","Almighty","Traditional rendering Almighty is not a settled etymology. LXX translators use different renderings by context, including pantokratōr in some passages; the Greek term is not an exclusive equivalent.","Genesis 17:1; Job 5:17",[["mt","שדי","original","Find Shaddai"]]],["kyrios","Kyrios","κύριος","Title / common noun","Greek","Lord / lord / master","Lord / lord","Common in the LXX for YHWH and for Hebrew lordship vocabulary. The same Greek word in the NT can designate God, Jesus or a human master. The referent and the Hebrew equivalent cannot be inferred from the Greek lemma alone.","Matthew 22:44; Romans 10:13",[["lxx","κύριος","lemma","LXX related forms"],["lxx","κύριος","original","LXX exact form"],["nt","G2962","lexical","NT related forms"]]],["theos","Theos","θεός","Divine noun","Greek","God / god","God / god","Common Greek equivalent of El, Eloah and Elohim. Greek articles, number and context help identify the intended referent. Theos is not a Greek transliteration of Yahweh.","John 1:1; Acts 17:24",[["lxx","θεός","lemma","LXX related forms"],["nt","G2316","lexical","NT related forms"]]],["despotes","Despotēs","δεσπότης","Title","Greek","Master / Sovereign Lord","Master / Lord","A title of authority, used for God and human masters. Modern English ‘despot’ has negative connotations not intrinsic to this ancient word.","Luke 2:29; Acts 4:24",[["lxx","δεσπότης","lemma","LXX related forms"],["nt","G1203","lexical","NT related forms"]]],["pantokrator","Pantokratōr","παντοκράτωρ","Title","Greek","Almighty","Almighty","Ruler over all; occurs in the LXX and NT, notably Revelation. It sometimes represents Hebrew hosts or Shaddai expressions but the correspondence is not universal.","2 Corinthians 6:18; Revelation 1:8",[["lxx","παντοκράτωρ","lemma","LXX related forms"],["nt","G3841","lexical","NT related forms"]]],["compound","YHWH Elohim / Adonai YHWH","יהוה אלהים · אדני יהוה","Compound designation","Hebrew","LORD God / Lord GOD","Yahweh God / Lord Yahweh","Word order matters. LORD and GOD in small capitals typically signal YHWH, whereas ordinary Lord and God represent other words. These are English editorial conventions, not Hebrew capitalization.","Genesis 2:4; Genesis 15:2",[["mt","יהוה אלהים","original","YHWH Elohim phrase"],["mt","אדני יהוה","original","Adonai YHWH phrase"]]],["hosts","YHWH of Hosts","יהוה צבאות","Name + title","Hebrew","LORD of hosts","Yahweh of hosts","Tsevaot means hosts or armies; Greek renderings include Sabaoth and Lord Almighty. Romans 9:29 and James 5:4 preserve the transliterated Sabaoth.","1 Samuel 1:3; Isaiah 6:3; Romans 9:29",[["mt","יהוה צבאות","original","Hebrew phrase"],["nt","G4519","lexical","NT Sabaoth"]]],["elcomp","El Elyon / El Shaddai / El Olam / El Roi","אל עליון · אל שדי · אל עולם · אל ראי","Compound epithets","Hebrew","God Most High / God Almighty / Everlasting God / God who sees","Contextual rendering","These expressions combine El with a descriptive element. El Roi in Genesis 16:13 is traditionally understood in connection with seeing; its precise interpretation is debated.","Genesis 14:18; Genesis 16:13; Genesis 17:1; Genesis 21:33",[["mt","אל עליון","original","El Elyon"],["mt","אל שדי","original","El Shaddai"],["mt","אל עולם","original","El Olam"],["mt","אל ראי","original","El Roi"]]],["other","Ancient of Days / Holy One / Rock","עַתִּיק יוֹמִין · קדוש ישראל · צור","Descriptive / metaphorical titles","Aramaic / Hebrew","Ancient of Days / Holy One of Israel / Rock","Contextual rendering","A title may express age, holiness or protection without being a personal name. Daniel 7’s Ancient of Days is Aramaic; the Holy One of Israel recurs in Isaiah; Rock is a metaphor.","Daniel 7:9; Isaiah 1:4; Deuteronomy 32:4",[["mt","עתיק יומין","original","Ancient of Days"],["mt","קדוש ישראל","original","Holy One of Israel"],["mt","צור","original","Rock (all contexts)"]]],["jesus","Yehoshua / Yeshua / Iēsous","יְהוֹשֻׁעַ · יֵשׁוּעַ · Ἰησοῦς","Personal name","Hebrew / Greek","Joshua / Jesus","Joshua / Jesus","Yeshua is a shortened form of Yehoshua, a name associated with Yahweh’s saving action. The Greek Iēsous represents both Joshua and Jesus. English distinguishes their conventional names; Matthew 1:21 connects Jesus’ name and saving mission.","Joshua 1:1; Nehemiah 8:17; Matthew 1:21; Hebrews 4:8",[["mt","יהושע","original","Yehoshua"],["mt","ישוע","original","Yeshua"],["lxx","Ἰησοῦς","lemma","LXX related forms"],["nt","G2424","lexical","NT Jesus / Joshua"]]],["christ","Mashiach / Christos","מָשִׁיחַ · χριστός","Messianic title","Hebrew / Greek","Messiah / Christ / Anointed One","Contextual rendering","Mashiach means anointed one; Greek Christos is its translation. Christ is a title, not Jesus’ surname. The NT also transliterates Messiah as Messias in John 1:41 and 4:25.","Psalm 2:2; John 1:41",[["mt","משיח","original","Hebrew form"],["lxx","χριστός","lemma","LXX related forms"],["nt","G5547","lexical","NT Christos"],["nt","G3323","lexical","NT Messias"]]],["nttitles","Father / Son / Word / Savior","πατήρ · υἱός · λόγος · σωτήρ","Relational / descriptive titles","Greek","Father / Son / Word / Savior","Contextual rendering","These designations describe relationship, revelation and saving work. They also occur in ordinary non-divine contexts. A concordance search retrieves words, not an automatic classification of their referents.","John 1:1; John 3:16; Luke 2:11",[["nt","G3962","lexical","Father"],["nt","G5207","lexical","Son"],["nt","G3056","lexical","Word"],["nt","G4990","lexical","Savior"]]],["hallelujah","Hallelu-Yah / Hallēlouia","הַלְלוּ־יָהּ · ἁλληλουϊά","Praise expression","Hebrew / Greek","Hallelujah / Alleluia / Praise the LORD","Contextual rendering","The Hebrew phrase calls a group to praise Yah. Greek Revelation 19 preserves the expression as a transliteration, retaining the shortened divine name within it.","Psalm 150:6; Revelation 19:1,3,4,6",[["mt","הללו יה","original","Hebrew phrase"],["nt","G239","lexical","NT Hallelujah"]]],["iam","Ehyeh / Egō eimi","אֶהְיֶה · ἐγώ εἰμι","Self-identification / verbal expression","Hebrew / Greek","I am / I will be","Contextual rendering","Exodus 3:14 uses ehyeh, a first-person form of the Hebrew verb to be; the LXX uses egō eimi ho ōn. John 8:58 uses egō eimi. The expressions invite comparison, but ordinary Greek uses of ‘I am’ are not all divine claims.","Exodus 3:14; John 8:58",[["mt","אהיה","original","Hebrew form"],["lxx","ἐγώ εἰμι","original","Greek phrase"],["nt","ἐγώ εἰμι","greek","NT Greek phrase"]]]];
 const page=document.createElement('section');page.id='divine-names-page';page.hidden=true;page.setAttribute('aria-labelledby','divine-title');
@@ -1366,10 +1479,10 @@ const $dn=id=>page.querySelector('#'+id);
 const make=(tag,value)=>{const e=document.createElement(tag);if(value)e.textContent=value;return e};
 const normalize=s=>String(s).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
 const records=new Map();
-const showEntry=id=>{const e=records.get(id);if(!e)return;$dn('dn-filter').value='';$dn('dn-type').value='';filter();e.open=true;e.scrollIntoView({block:'start'});e.querySelector('summary').focus({preventScroll:true})};
+const showEntry=id=>{const e=records.get(id);if(!e)return;writeRoute('#charts/divine-names/'+id);$dn('dn-filter').value='';$dn('dn-type').value='';filter();e.open=true;e.scrollIntoView({block:'start'});e.querySelector('summary').focus({preventScroll:true})};
 let searchToken=0,wasReader=false;
-function open(){searchToken++;remember();wasReader=!reader.hidden;reader.hidden=true;startup.hidden=true;page.hidden=false;page.scrollTop=0;$dn('dn-close').focus()}
-function close(){searchToken++;page.hidden=true;if(wasReader&&active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus()}else{startup.hidden=false;document.getElementById('resume').focus()}}
+function open(){searchToken++;remember();wasReader=!reader.hidden;reader.hidden=true;startup.hidden=true;page.hidden=false;page.scrollTop=0;writeRoute('#charts/divine-names');$dn('dn-close').focus()}
+function close(){searchToken++;page.hidden=true;if(active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus();remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
 $dn('dn-close').onclick=close;
 page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 // Shared reader study menu: no auxiliary pages on the welcome screen.
@@ -1413,8 +1526,9 @@ for(const entry of entries){
  const summary=make('summary'), left=make('span',name+' — '+type), right=make('bdi',original);right.className='dn-original';summary.append(left,right);d.append(summary);
  const meta=make('p',lang+' · Traditional English: '+traditional+' · DirectBible: '+direct);meta.className='dn-meta';d.append(meta,make('p',desc),make('p','Examples: '+refs));
  if(id==='yhwh'){const p=make('p','Paleo-Hebrew: 𐤉𐤄𐤅𐤄 · Yod, He, Waw, He');p.className='dn-original';d.append(p)}
- const buttons=make('div');buttons.className='dn-actions';for(const [tr,q,m,label] of queries){const b=make('button',(tr==='mt'?'MT':tr.toUpperCase())+' · '+label);b.type='button';b.onclick=()=>searchNative(tr,q,m);buttons.append(b)}d.append(buttons);$dn('dn-entries').append(d);records.set(id,d);
+ const buttons=make('div');buttons.className='dn-actions';for(const [tr,q,m,label] of queries){const b=make('button',(tr==='mt'?'MT':tr.toUpperCase())+' · '+label);b.type='button';b.onclick=()=>searchNative(tr,q,m);buttons.append(b)}d.append(buttons);$dn('dn-entries').append(d);records.set(id,d);summary.addEventListener('click',()=>{if(!d.open)writeRoute('#charts/divine-names/'+id);else if(location.hash==='#charts/divine-names/'+id)writeRoute('#charts/divine-names')});
 }
+chartRoutes.set('divine-names',id=>{open();if(id)showEntry(id)});
 function filter(){const query=normalize($dn('dn-filter').value),type=$dn('dn-type').value;let count=0;for(const e of entries){const [id,name,orig,cl]=e;const aliases=id==='yhwh'?' YHWH JHWH YHVH JHVH Jehovah 𐤉𐤄𐤅𐤄 ':'';const t=cl.toLowerCase();const matchType=!type||(type==='name'&&/name/.test(t))||(type==='noun'&&/noun/.test(t))||(type==='title'&&/title|epithet/.test(t))||(type==='compound'&&/compound|name \+ title/.test(t))||(type==='reading'&&/reading/.test(t));const visible=matchType&&normalize(e.join(' ')+aliases).includes(query);records.get(id).hidden=!visible;if(visible)count++}$dn('dn-empty').hidden=!!count}
 $dn('dn-filter').oninput=filter;$dn('dn-type').onchange=filter;
 const svg=$dn('dn-map'),ns='http://www.w3.org/2000/svg';
@@ -1504,7 +1618,7 @@ const g=node('g',{class:'j-marker',tabindex:'0',role:'button','aria-label':label
 g.setAttribute('aria-pressed',String(selected[0]===id));g.append(node('circle',{cx:x,cy:y,r:17,class:'j-halo'}),node('circle',{cx:x,cy:y,r:7,class:'j-dot'}),node('circle',{cx:x,cy:y,r:18,class:'j-hit'}));if($j('j-names').checked){const labelNode=node('text',{x:x+side*10,y:y+dy,'text-anchor':side<0?'end':'start'},label);g.append(labelNode)}
 g.addEventListener('click',()=>select(site,true));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(site,true)}});svg.append(g)}
 view()}
-function select(site,fromMap=false){selected=site;const [id,label,lat,lon,status,description,refs,source,ref]=site;
+function select(site,fromMap=false){selected=site;if(!section.hidden)writeRoute('#charts/jerusalem/'+site[0]);const [id,label,lat,lon,status,description,refs,source,ref]=site;
 const panel=$j('j-detail');panel.replaceChildren(htmlNode('h2',label),htmlNode('p',status),htmlNode('p',description),htmlNode('p',refs));
 const coords=htmlNode('p',lat.toFixed(4)+'° N, '+lon.toFixed(4)+'° E · approximate marker');coords.className='j-small';panel.append(coords);
 const b=htmlNode('button','Read '+ref);b.type='button';b.onclick=()=>{section.hidden=true;const key=ntBooks.some(x=>ref.startsWith(x+' '))?'nt':'ot';openReader(key);document.getElementById('reference').value=ref;document.getElementById('lookup').requestSubmit()};panel.append(b);
@@ -1518,9 +1632,11 @@ $j('j-zoom-in').onclick=()=>{zoom=Math.min(4,zoom*1.4);center=project(selected[2
 $j('j-zoom-out').onclick=()=>{zoom=Math.max(1,zoom/1.4);if(zoom===1)center=[350,330];view()};
 $j('j-reset').onclick=()=>{zoom=1;center=[350,330];view()};
 function open(){remember();wasReader=!reader.hidden;reader.hidden=true;startup.hidden=true;section.hidden=false;draw();select(selected);$j('j-close').focus()}
-function close(){section.hidden=true;if(wasReader&&active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus()}else startup.hidden=false;try{if(oldDialog&&!oldDialog.open)oldDialog.showModal()}catch{}oldDialog=null}
+function close(){section.hidden=true;if(active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus();remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()};try{if(oldDialog&&!oldDialog.open)oldDialog.showModal()}catch{}oldDialog=null}
 $j('j-close').onclick=close;section.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 document.addEventListener('directbible-open-jerusalem',open);
+chartRoutes.set('jerusalem',id=>{selected=sites.find(s=>s[0]===id)||sites[0];open()});
 })();
+if(location.hash)applyRoute();
 </script>
 </html>
