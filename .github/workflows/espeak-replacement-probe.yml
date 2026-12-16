@@ -1,0 +1,22 @@
+name: Reproducible phonemizer compatibility probe
+on:
+  push:
+    branches: [audit/espeak-replacement]
+    paths: ['.github/workflows/espeak-replacement-probe.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: [self-hosted, Linux, X64, directbible]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pinned candidate and original wrapper
+        run: |
+          set -euo pipefail
+          work=/tmp/directbible-espeak-probe
+          mkdir -p "$work"
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/dimacurrentai/offline-speech/9fdb771e5bfeec518ed7e9f7afc0f27985623a97/third_party/espeak-ng/phonemizer.js -o "$work/phonemizer.mjs"
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/ianmarmour/espeak-ng.js/eec88dbcc1482b1a03a76cf9d2025a0acde8982e/src/espeak-ng.js -o "$work/old.mjs"
+      - name: Compare English pronunciation against actual bundled WASM
+        run: node tools/espeak-replacement-probe.mjs
