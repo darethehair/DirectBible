@@ -32,8 +32,15 @@ def patch(destination,module,source=SOURCE):
     shutil.copytree(source,destination)
     assets=destination/"assets"
     old=assets/OLD_WASM
-    assert digest(old)==OLD_WASM_HASH
     worker=assets/"worker-CQgztgCF.js"
+    if not old.exists():
+        text=worker.read_text(encoding="utf-8")
+        assert OLD_GLUE not in text and OLD_WASM not in text and NEW_CODE in text
+        assert "phonemizer-source-pinned.mjs" in (assets/"index-DLKONtPI.js").read_text(encoding="utf-8")
+        shutil.copyfile(module,assets/"phonemizer-source-pinned.mjs")
+        write_notice(destination)
+        return
+    assert digest(old)==OLD_WASM_HASH
     s=worker.read_text(encoding="utf-8")
     assert s.count(OLD_GLUE)==1 and s.count(OLD_URL)==1
     start=s.index(OLD_GLUE)
@@ -51,6 +58,9 @@ def patch(destination,module,source=SOURCE):
     index.write_text(s.replace(OLD_WASM,"phonemizer-source-pinned.mjs"),encoding="utf-8")
     shutil.copyfile(module,assets/"phonemizer-source-pinned.mjs")
     old.unlink()
+    write_notice(destination)
+
+def write_notice(destination):
     notices=destination/"licenses"
     (notices/"espeak-replacement-source.txt").write_text(
       "eSpeak NG phonemizer replacement, GPL-3.0-or-later.\n"
