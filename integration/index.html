@@ -112,7 +112,7 @@ function unifyFooter(){
  if(!footer)return;
  const link=(label,url)=>{const a=doc.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a};
  const picker=doc.createElement('button');picker.type='button';picker.textContent='Quick picker';picker.style.cssText='font:inherit;color:var(--accent);background:transparent;border:0;cursor:pointer;text-decoration:underline;padding:0';picker.onclick=returnToPicker;
- footer.replaceChildren('Experimental study edition · DirectBible · AI Direct Bible Translation (AIDBT) · Created by ',link('Darethehair','https://github.com/darethehair'),' with assistance from ChatGPT · ',link('DirectBible repository','https://github.com/darethehair/DirectBible'),' · ',picker);
+ footer.replaceChildren('Experimental study edition · DirectBible · AI Direct Bible Translation (AIDBT) · Created by ',link('Darethehair','https://github.com/darethehair'),' with assistance from ChatGPT · ',link('DirectBible repository','https://github.com/darethehair/DirectBible'),' · ',link('Sources & licenses',new URL('credits.html',location.href).href),' · ',picker);
  const sources=doc.createElement('div');sources.style.marginTop='.35rem';sources.append('Original reader projects: ',link('DGTBible (NT)','https://github.com/darethehair/DGTBible'),' · ',link('DGTBible-OT','https://github.com/darethehair/DGTBible-OT'));footer.append(sources);
 }
 function consolidateBrand(){

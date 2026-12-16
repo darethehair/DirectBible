@@ -19,6 +19,7 @@ on:
       - '.github/workflows/reuse-readers.yml'
       - '.github/private-preview-request.txt'
       - 'integration/**'
+      - 'tools/stage-espeak-replacement.py'
 concurrency:
   # Explicit publication requests do not compete with ordinary editorial verification.
   group: >-
@@ -347,6 +348,20 @@ jobs:
             console.log('Compressed offline cache: all 260 chapters and offline reader verified');
           } finally {await browser.close()}
           JS
+      - name: Install source-pinned streaming phonemizer and credits
+        if: steps.scope.outputs.level == 'full'
+        run: |
+          python3 integration/install-source-pinned-phonemizer.py integrated
+          cp integration/public-credits.html integrated/credits.html
+          python3 integration/pin-streaming-model.py integrated
+          node --check integrated/nt/sw.js
+          node --check integrated/nt/streaming-lab/assets/worker-CQgztgCF.js
+          node --check integrated/nt/streaming-lab/assets/index-DLKONtPI.js
+      - name: Verify actual streaming narration in browser
+        if: steps.scope.outputs.level == 'full'
+        run: |
+          source integration/ci-http.sh integrated
+          node integration/streaming-replacement.test.mjs
       - name: Prepare complete verified release
         if: steps.scope.outputs.level == 'full'
         run: |
@@ -373,7 +388,6 @@ jobs:
           ${{ steps.scope.outputs.level == 'full' && startsWith(github.event.head_commit.message, 'Request public candidate: ') }}
         run: |
           cp -a integrated public-candidate
-          python3 integration/pin-streaming-model.py public-candidate
           node --check public-candidate/nt/sw.js
           for f in public-candidate/nt/streaming-lab/assets/worker-*.js; do node --check "$f"; done
           cp integration/public-credits.html public-candidate/credits.html

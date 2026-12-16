@@ -25,10 +25,11 @@ async function Rn(e,t){
 }
 '''
 def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()
-def patch(destination,module):
+def patch(destination,module,source=SOURCE):
     assert digest(module)==HASH,"unexpected replacement module"
     assert destination.resolve()!=SOURCE.resolve()
-    shutil.copytree(SOURCE,destination)
+    assert destination.resolve()!=source.resolve()
+    shutil.copytree(source,destination)
     assets=destination/"assets"
     old=assets/OLD_WASM
     assert digest(old)==OLD_WASM_HASH
