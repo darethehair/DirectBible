@@ -1319,12 +1319,12 @@ document.getElementById('lookup').addEventListener('submit',async e=>{
 });
 
 // Top-level shareable navigation. The embedded reader remains the source of passage state.
-let routeApplying=false,routePending=null,routeSerial=0,routeCandidate='',routeCandidateAt=0;
+let routeApplying=false,routePending=null,routeSerial=0,routeCandidate='',routeCandidateAt=0,routeObservedHash=location.hash;
 const chartRoutes=new Map();
 const bookSlug=name=>name.toLowerCase().replace(/\s+/g,'-');
 function writeRoute(hash,replace=false){
  if(routeApplying||location.hash===hash)return;
- history[replace?'replaceState':'pushState'](null,'',location.pathname+hash);
+ history[replace?'replaceState':'pushState'](null,'',location.pathname+hash);routeObservedHash=hash;
 }
 function readerRoute(key,label,nativeHash,view){
  const q=new URLSearchParams(),m=label.match(/^(.*?)\s+(\d+)(?::(\d+(?:-\d+)?))?$/);
@@ -1334,10 +1334,10 @@ function readerRoute(key,label,nativeHash,view){
  if(key==='ot'){
   const native=new URLSearchParams(nativeHash.slice(1));
   const mode=native.get('view')||'study',reading=native.get('reading')||'parallel';
-  if(mode==='compact')q.set('view',mode);
+  if(mode==='compact'||(mode==='range'&&m&&!m[3]?.includes('-')))q.set('view',mode);
   if(reading!=='parallel')q.set('reading',reading);
   if(mode==='range'){if(native.get('anchor'))q.set('anchor',native.get('anchor'));if(native.get('rangeTradition'))q.set('tradition',native.get('rangeTradition'))}
- }else if(view==='compact'||view==='chronological')q.set('view',view);
+ }else if(view==='compact'||view==='chronological'||(view==='range'&&m&&!m[3]?.includes('-')))q.set('view',view);
  const tail=q.toString();return path+(tail?'?'+tail:'');
 }
 function syncReaderRoute(hash,immediate=false){
@@ -1351,12 +1351,12 @@ function nativeReplace(url){
   const w=reader.contentWindow,old=new URL(w.location.href);
   // A same-document OT fragment change alone does not restore its passage.
   const same=old.origin===target.origin&&old.pathname===target.pathname&&old.search===target.search;
-  w.location.replace(target.href);
-  if(same)w.location.reload();
+  if(same){w.history.replaceState(null,'',target.href);w.location.reload()}else w.location.replace(target.href);
  }catch{reader.src=target.href}
 }
 function hideChartPages(){for(const id of ['divine-names-page','db-jerusalem']){const el=document.getElementById(id);if(el)el.hidden=true}}
 function applyRoute(){
+ routeObservedHash=location.hash;
  const serial=++routeSerial;routePending=null;routeCandidate='';request++;resumePending=null;
  const hash=location.hash.slice(1);const [path,query='']=hash.split('?');const parts=path.split('/');const q=new URLSearchParams(query);
  routeApplying=true;
@@ -1380,6 +1380,7 @@ function applyRoute(){
    ref=book+' '+parts[2]+(parts[3]?':'+parts[3]:'');
    view=parts[3]?.includes('-')?'range':parts[3]?'study':'chapter';
    if(q.get('view')==='compact'&&view==='chapter')view='compact';
+   if(q.get('view')==='range')view='range';
    if(key==='nt'&&q.get('view')==='chronological'&&view!=='range')view='chronological';
   }
   if(!ref||ref.length>2000||!books.some(b=>ref.startsWith(b+' ')))return;
@@ -1410,7 +1411,7 @@ function finishRoutedReader(){
   const mode=d.querySelector('[data-mode="'+p.view+'"]');
   if(mode&&mode.getAttribute('aria-pressed')!=='true')mode.click();
  }
- routePending=null;routeCandidate='';remember();
+ routePending=null;routeCandidate='';remember();if(routeCandidate)writeRoute(routeCandidate,true);
 }
 function installRouteBridge(){
  try{
@@ -1423,8 +1424,9 @@ function installRouteBridge(){
   };
  }catch{}
 }
-window.addEventListener('popstate',applyRoute);
-window.addEventListener('hashchange',()=>{if(location.hash!==routeCandidate)applyRoute()});
+function routeChanged(){if(location.hash!==routeObservedHash)applyRoute()}
+window.addEventListener('popstate',routeChanged);
+window.addEventListener('hashchange',routeChanged);
 reader.addEventListener('load',installRouteBridge);
 setInterval(finishRoutedReader,100);
 
@@ -1481,7 +1483,7 @@ const normalize=s=>String(s).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase(
 const records=new Map();
 const showEntry=id=>{const e=records.get(id);if(!e)return;writeRoute('#charts/divine-names/'+id);$dn('dn-filter').value='';$dn('dn-type').value='';filter();e.open=true;e.scrollIntoView({block:'start'});e.querySelector('summary').focus({preventScroll:true})};
 let searchToken=0,wasReader=false;
-function open(){searchToken++;remember();wasReader=!reader.hidden;reader.hidden=true;startup.hidden=true;page.hidden=false;page.scrollTop=0;writeRoute('#charts/divine-names');$dn('dn-close').focus()}
+function open(){searchToken++;remember();if(!reader.hidden&&routeCandidate)writeRoute(routeCandidate);wasReader=!reader.hidden;reader.hidden=true;startup.hidden=true;page.hidden=false;page.scrollTop=0;writeRoute('#charts/divine-names');$dn('dn-close').focus()}
 function close(){searchToken++;page.hidden=true;if(active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus();remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
 $dn('dn-close').onclick=close;
 page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
@@ -1528,7 +1530,7 @@ for(const entry of entries){
  if(id==='yhwh'){const p=make('p','Paleo-Hebrew: 𐤉𐤄𐤅𐤄 · Yod, He, Waw, He');p.className='dn-original';d.append(p)}
  const buttons=make('div');buttons.className='dn-actions';for(const [tr,q,m,label] of queries){const b=make('button',(tr==='mt'?'MT':tr.toUpperCase())+' · '+label);b.type='button';b.onclick=()=>searchNative(tr,q,m);buttons.append(b)}d.append(buttons);$dn('dn-entries').append(d);records.set(id,d);summary.addEventListener('click',()=>{if(!d.open)writeRoute('#charts/divine-names/'+id);else if(location.hash==='#charts/divine-names/'+id)writeRoute('#charts/divine-names')});
 }
-chartRoutes.set('divine-names',id=>{open();if(id)showEntry(id)});
+chartRoutes.set('divine-names',id=>{for(const e of records.values())e.open=false;$dn('dn-filter').value='';$dn('dn-type').value='';filter();open();if(id)showEntry(id)});
 function filter(){const query=normalize($dn('dn-filter').value),type=$dn('dn-type').value;let count=0;for(const e of entries){const [id,name,orig,cl]=e;const aliases=id==='yhwh'?' YHWH JHWH YHVH JHVH Jehovah 𐤉𐤄𐤅𐤄 ':'';const t=cl.toLowerCase();const matchType=!type||(type==='name'&&/name/.test(t))||(type==='noun'&&/noun/.test(t))||(type==='title'&&/title|epithet/.test(t))||(type==='compound'&&/compound|name \+ title/.test(t))||(type==='reading'&&/reading/.test(t));const visible=matchType&&normalize(e.join(' ')+aliases).includes(query);records.get(id).hidden=!visible;if(visible)count++}$dn('dn-empty').hidden=!!count}
 $dn('dn-filter').oninput=filter;$dn('dn-type').onchange=filter;
 const svg=$dn('dn-map'),ns='http://www.w3.org/2000/svg';
@@ -1631,7 +1633,7 @@ $j('j-names').onchange=draw;
 $j('j-zoom-in').onclick=()=>{zoom=Math.min(4,zoom*1.4);center=project(selected[2],selected[3]);view()};
 $j('j-zoom-out').onclick=()=>{zoom=Math.max(1,zoom/1.4);if(zoom===1)center=[350,330];view()};
 $j('j-reset').onclick=()=>{zoom=1;center=[350,330];view()};
-function open(){remember();wasReader=!reader.hidden;reader.hidden=true;startup.hidden=true;section.hidden=false;draw();select(selected);$j('j-close').focus()}
+function open(){remember();if(!reader.hidden&&routeCandidate)writeRoute(routeCandidate);wasReader=!reader.hidden;reader.hidden=true;startup.hidden=true;section.hidden=false;draw();select(selected);$j('j-close').focus()}
 function close(){section.hidden=true;if(active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus();remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()};try{if(oldDialog&&!oldDialog.open)oldDialog.showModal()}catch{}oldDialog=null}
 $j('j-close').onclick=close;section.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 document.addEventListener('directbible-open-jerusalem',open);

@@ -54,3 +54,7 @@ Restored the previously unmerged Divine Names & Titles, historical Jerusalem sch
 ## Charts menu refinement (2026-12-16)
 
 The independent graphical study-reference menu is named Charts (formerly Explore); existing Explore functionality elsewhere remains unchanged. Divine Names & Titles, Historical Jerusalem and future genealogy and timeline charts belong here. Jerusalem selection is synchronized between markers and the location list, with a persistent gold halo and larger clickable hit area. The selected marker retains its established/uncertain center styling.
+
+## Shareable navigation (2026-12-16)
+
+Top-level fragment routes cover NT/OT passages, ranges, reading modes, Divine Names & Titles (individual entries), and Historical Jerusalem (individual locations). The shell uses native reader links internally, keeps the last passage preference and suppresses duplicate native fragment history entries. Future Charts should register with the same route system. Modal dialogs and transient tool states are not yet separate routes. Browser regressions for direct entry, selected chart locations, and chart Back/Forward were added; actual hosted browser execution remains pending.
