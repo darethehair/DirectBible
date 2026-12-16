@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SHELL = ROOT / "integration/index.html"
 CHANGELOG = ROOT / "CHANGELOG.md"
+HISTORY = ROOT / "HISTORY.md"
 PATTERN = re.compile(r'(<meta name="directbible-version" content=")([0-9]+\.[0-9]+\.[0-9]+)(">)')
 HEADING = re.compile(r"^## \[([0-9]+\.[0-9]+\.[0-9]+)\]", re.M)
 
@@ -30,6 +31,7 @@ def main():
     parser.add_argument("action", choices=["check", "patch", "minor", "major"])
     parser.add_argument("--note", help="Release note (required for bumps)")
     parser.add_argument("--date", help="Release date YYYY-MM-DD (required for bumps)")
+    parser.add_argument("--history-note", help="Optional significant improvement (not a bug fix)")
     args = parser.parse_args()
     current = check()
     if args.action == "check":
@@ -50,8 +52,20 @@ def main():
     if not first:
         raise ValueError("Missing changelog release")
     newlog = log[:first.start()] + f"## [{new}] — {args.date}\n\n- {args.note.strip()}\n\n" + log[first.start():]
+    history = None
+    if args.history_note:
+        note = " ".join(args.history_note.split())
+        if not note:
+            parser.error("History note must not be blank")
+        history = HISTORY.read_text()
+        marker = "<!-- HISTORY-RELEASES -->"
+        if history.count(marker) != 1 or f"### v{new} —" in history:
+            raise ValueError("Missing or duplicate history release marker/version")
+        history = history.replace(marker, marker + f"\n\n### v{new} — {args.date}\n\n- {note} ([release notes](CHANGELOG.md))", 1)
     SHELL.write_text(PATTERN.sub(lambda m: m.group(1)+new+m.group(3), text))
     CHANGELOG.write_text(newlog)
+    if history is not None:
+        HISTORY.write_text(history)
     print("v" + check())
 
 if __name__ == "__main__":

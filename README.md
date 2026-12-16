@@ -109,6 +109,8 @@ DirectBible is the authoritative ongoing development baseline. The original proj
 | [DGTBible-OT](https://github.com/darethehair/DGTBible-OT) | Original Hebrew/Aramaic and Greek Old Testament reader |
 | [DGTBible-Audio](https://github.com/darethehair/DGTBible-Audio) | Recorded narration and personal narrator packages |
 
+[Project history](HISTORY.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/DEVELOPMENT-ROADMAP.md)
+
 Created by Darethehair with assistance from ChatGPT.
 
 <div align="center">
