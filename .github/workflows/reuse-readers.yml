@@ -88,6 +88,7 @@ jobs:
         run: |
           cp integration/index.html integrated/index.html
           cp integration/epub.mjs integrated/epub.mjs
+          cp -a integration/fonts integrated/fonts
           test -f integrated/index.html
       - name: Audit Scripture Connections against native data
         run: python3 integration/audit-connections.py
@@ -408,6 +409,7 @@ jobs:
         run: |
           mkdir -p interface-update
           cp integration/index.html integration/epub.mjs integration/update.sh integration/release.py interface-update/
+          cp -a integration/fonts interface-update/fonts
           sha256sum interface-update/index.html > interface-update/checksums.txt
           printf '%s\n' "$GITHUB_SHA" > interface-update/revision.txt
       - uses: actions/upload-artifact@v4

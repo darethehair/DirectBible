@@ -272,6 +272,21 @@ try {
  const appearanceClose=frame.locator("#labPanel").getByRole("button",{name:"Close",exact:true});
  assert.ok(await appearanceClose.isVisible());
  assert.ok(await appearanceClose.evaluate(e=>parseFloat(getComputedStyle(e).borderTopWidth)>=1&&e.getBoundingClientRect().height>=40));
+ const mtScript=frame.locator("#db-mt-script");
+ const mtLine=frame.locator('.study-card [data-tradition=mt] .layer-original').first();
+ const lxxLine=frame.locator('.study-card [data-tradition=lxx] .layer-original').first();
+ const pointed=await mtLine.textContent(),greek=await lxxLine.textContent();
+ const ids=await mtLine.locator('button[data-token]').evaluateAll(nodes=>nodes.map(n=>n.dataset.token));
+ await mtScript.selectOption("paleo");
+ assert.ok((await mtLine.textContent()).includes("𐤁𐤓𐤀𐤔𐤉𐤕"));
+ assert.equal(await mtLine.getAttribute("dir"),"rtl");
+ assert.equal(await lxxLine.textContent(),greek);
+ assert.deepEqual(await mtLine.locator('button[data-token]').evaluateAll(nodes=>nodes.map(n=>n.dataset.token)),ids);
+ assert.ok(await mtLine.evaluate(async el=>{const f=await el.ownerDocument.fonts.load('20px DBPhoenician','𐤁');return f.some(x=>x.status==='loaded')}));
+ await mtScript.selectOption("plain");
+ assert.ok((await mtLine.textContent()).includes("בראשית"));
+ await mtScript.selectOption("pointed");
+ assert.equal(await mtLine.textContent(),pointed);
  await appearanceClose.click();
  await frame.locator("#labPanel").waitFor({state:"hidden"});
  if(level!=="feature"){
