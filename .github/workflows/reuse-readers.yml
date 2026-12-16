@@ -2,6 +2,10 @@ name: Existing reader integration
 on:
   workflow_dispatch:
     inputs:
+      force_editorial_audit:
+        description: 'Force a cold desktop and mobile editorial audit (ignore exact passed cache)'
+        type: boolean
+        default: false
       full_preview:
         description: 'Package the complete private ZIP'
         type: boolean
@@ -186,7 +190,7 @@ jobs:
       - name: Restore previously passed identical editorial audit
         id: editorial-cache
         if: >-
-          ${{ steps.scope.outputs.level == 'full' && github.event_name == 'push' && !startsWith(github.event.head_commit.message, 'Request private preview: ') }}
+          ${{ steps.scope.outputs.level == 'full' && !(github.event_name == 'workflow_dispatch' && inputs.force_editorial_audit == true) }}
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/directbible-editorial-cache/pass.json
@@ -199,7 +203,7 @@ jobs:
           AUDIT_DIGEST: ${{ steps.editorial-key.outputs.digest }}
           EXACT_CACHE_HIT: ${{ steps.editorial-cache.outputs.cache-hit }}
           FORCE_FULL_AUDIT: >-
-            ${{ github.event_name != 'push' || startsWith(github.event.head_commit.message, 'Request private preview: ') }}
+            ${{ github.event_name == 'workflow_dispatch' && inputs.force_editorial_audit == true }}
         run: |
           set -euo pipefail
           marker="$RUNNER_TEMP/directbible-editorial-cache/pass.json"
