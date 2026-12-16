@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.0">
+<meta name="directbible-version" content="0.3.1">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -1333,6 +1333,80 @@ function writeRoute(hash,replace=false){
  if(routeApplying||location.hash===hash)return;
  history[replace?'replaceState':'pushState'](null,'',location.pathname+hash);routeObservedHash=hash;
 }
+// Explicit display parameters make shared passages reproducible. Missing or
+// invalid parameters preserve the reader's existing preferences.
+const routeLayerNames=Object.keys(layerKeys);
+const routeScripts=['pointed','plain','paleo'];
+const routeManuscripts={nt:{sinaiticus:['showManuscript','showRangeManuscript']},ot:{leningrad:['show-leningrad'],alexandrinus:['show-alexandrinus']}};
+function parseRouteList(value,allowed){
+ if(value==='none')return [];
+ if(!value)return null;
+ const entries=value.split(',');
+ return entries.every(x=>allowed.includes(x))?[...new Set(entries)]:null;
+}
+function layerControl(doc,edition,name){
+ return doc.querySelector(edition==='nt'?'input[data-layer="'+layerKeys[name]+'"]':'input[data-toggle="'+edition+'.'+name+'"]');
+}
+function readRouteLayers(doc,edition){
+ const controls=routeLayerNames.map(n=>layerControl(doc,edition,n));
+ if(controls.some(c=>!c))return null;
+ return routeLayerNames.filter((n,i)=>controls[i].checked).join(',')||'none';
+}
+function manuscriptControlIds(key,name,view){
+ const ids=routeManuscripts[key][name];
+ return key==='nt'?[ids[view==='range'?1:0]]:ids;
+}
+function readRouteDisplay(q,key,view){
+ const doc=reader.contentDocument;
+ if(!doc)return;
+ if(key==='ot'){
+  const script=doc.getElementById('db-mt-script')?.value;
+  if(routeScripts.includes(script))q.set('script',script);
+ }
+ for(const edition of key==='nt'?['nt']:['mt','lxx']){
+  const value=readRouteLayers(doc,edition);
+  if(value!==null)q.set(edition==='nt'?'layers':edition+'layers',value);
+ }
+ const names=Object.keys(routeManuscripts[key]);
+ const controls=names.map(name=>manuscriptControlIds(key,name,view).map(id=>doc.getElementById(id)));
+ if(controls.every(c=>c.some(Boolean)))q.set('manuscripts',names.filter((n,i)=>controls[i].some(c=>c?.checked)).join(',')||'none');
+}
+function parseRouteDisplay(q,key){
+ const script=q.get('script');
+ const selected={script:key==='ot'&&routeScripts.includes(script)?script:null,layers:{},manuscripts:parseRouteList(q.get('manuscripts'),Object.keys(routeManuscripts[key]))};
+ for(const edition of key==='nt'?['nt']:['mt','lxx']){
+  selected.layers[edition]=parseRouteList(q.get(edition==='nt'?'layers':edition+'layers')??q.get('layers'),routeLayerNames);
+ }
+ return selected;
+}
+function storeRouteDisplay(selected,key){
+ try{
+  if(selected.script)localStorage.setItem('directbible.mt.script',selected.script);
+  if(selected.manuscripts!==null)for(const [name,ids] of Object.entries(routeManuscripts[key]))for(const id of ids)localStorage.setItem('directbible.manuscript.'+id,String(selected.manuscripts.includes(name)));
+ }catch{}
+}
+function applyRouteDisplay(doc,p){
+ const selected=p.display;
+ if(!selected)return;
+ if(selected.script){
+  installMTScript();
+  const script=doc.getElementById('db-mt-script');
+  if(script&&script.value!==selected.script){script.value=selected.script;script.dispatchEvent(new doc.defaultView.Event('change',{bubbles:true}))}
+ }
+ for(const [edition,names] of Object.entries(selected.layers)){
+  if(names===null)continue;
+  for(const name of routeLayerNames){
+   const control=layerControl(doc,edition,name),value=names.includes(name);
+   if(control&&control.checked!==value){control.checked=value;control.dispatchEvent(new doc.defaultView.Event('change',{bubbles:true}))}
+  }
+ }
+ if(selected.manuscripts!==null)for(const [name,ids] of Object.entries(routeManuscripts[p.key])){
+  for(const id of ids){
+   const control=doc.getElementById(id),value=selected.manuscripts.includes(name);
+   if(control&&control.checked!==value){control.checked=value;control.dispatchEvent(new doc.defaultView.Event('change',{bubbles:true}))}
+  }
+ }
+}
 function readerRoute(key,label,nativeHash,view){
  const q=new URLSearchParams(),m=label.match(/^(.*?)\s+(\d+)(?::(\d+(?:-\d+)?))?$/);
  let path='#'+key+'/';
@@ -1345,6 +1419,7 @@ function readerRoute(key,label,nativeHash,view){
   if(reading!=='parallel')q.set('reading',reading);
   if(mode==='range'){if(native.get('anchor'))q.set('anchor',native.get('anchor'));if(native.get('rangeTradition'))q.set('tradition',native.get('rangeTradition'))}
  }else if(view==='compact'||view==='chronological'||(view==='range'&&m&&!m[3]?.includes('-')))q.set('view',view);
+ readRouteDisplay(q,key,view);
  const tail=q.toString();return path+(tail?'?'+tail:'');
 }
 function syncReaderRoute(hash,immediate=false){
@@ -1403,7 +1478,8 @@ function applyRoute(){
   hideChartPages();pickerStage=-1;picker.hidden=true;startup.hidden=true;reader.hidden=false;
   active=key;locations[key]=urls[key]+nativeHash;applyTheme();
   for(const id of ['nt','ot'])document.getElementById(id).setAttribute('aria-pressed',String(id===key));
-  routePending={serial,key,view,ref,oldDoc:reader.contentDocument,deadline:Date.now()+60000};
+  const display=parseRouteDisplay(q,key);storeRouteDisplay(display,key);
+  routePending={serial,key,view,ref,display,oldDoc:reader.contentDocument,deadline:Date.now()+60000};
   nativeReplace(locations[key]);
  }finally{routeApplying=false}
 }
@@ -1418,6 +1494,7 @@ function finishRoutedReader(){
   const mode=d.querySelector('[data-mode="'+p.view+'"]');
   if(mode&&mode.getAttribute('aria-pressed')!=='true')mode.click();
  }
+ applyRouteDisplay(d,p);
  routePending=null;routeCandidate='';remember();if(routeCandidate)writeRoute(routeCandidate,true);
 }
 function installRouteBridge(){
