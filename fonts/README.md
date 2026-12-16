@@ -1,0 +1,1 @@
+Noto Sans Phoenician Regular, SIL OFL 1.1. Unmodified upstream font from https://github.com/google/fonts/tree/main/ofl/notosansphoenician . Git blob 7840d7a217ade6ea91c6ade6657dbdd15203ac66. See OFL.txt. Used for alternate MT consonantal script display, not a reconstruction of manuscript orthography. No external runtime font requests.
