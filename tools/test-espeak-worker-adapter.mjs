@@ -25,5 +25,17 @@ async function expected(text,lang){
  return out.join('');
 }
 const texts=['In the beginning, God created the heavens and the earth.','Jesus said, “I am the way.”','Yahweh — God of Abraham, Isaac, and Jacob!','The Holy Spirit; the kingdom of the heavens.','  Jerusalem,  Judea, and Samaria.  ','42','-hello','For God so loved the world.'];
-for(const lang of ['en-us','en'])for(const t of texts)assert.equal(await zn(t,lang),await expected(t,lang),t);
-console.log('Patched actual worker adapter: all 16 punctuation/whitespace/English cases match.');
+let exact=0,quoteFixes=0;const failures=[];
+for(const lang of ['en-us','en'])for(const t of texts){
+ const actual=await zn(t,lang),prior=await expected(t,lang);
+ const target=t.includes('“')?await expected(t.replace('“',''),lang):prior;
+ if(actual!==target){failures.push({lang,text:t,actual,target,prior});continue;}
+ if(actual===prior)exact++;else{
+  assert(t.includes('“'),'Only the known opening-quote defect may differ');
+  quoteFixes++;console.log(JSON.stringify({lang,text:t,prior,actual,reason:'opening curly quote no longer pronounced'}));
+ }
+}
+console.log(JSON.stringify({exact,quoteFixes,failures}));
+assert.equal(failures.length,0,'Unexpected worker phoneme changes');
+assert.equal(exact+quoteFixes,16);
+assert(quoteFixes>0,'Expected to catch the original opening-quote defect');

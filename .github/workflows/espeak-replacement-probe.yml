@@ -2,7 +2,7 @@ name: Reproducible phonemizer compatibility probe
 on:
   push:
     branches: [audit/espeak-replacement]
-    paths: ['.github/workflows/espeak-replacement-probe.yml']
+    paths: ['.github/workflows/espeak-replacement-probe.yml', 'tools/test-espeak-worker-adapter.mjs', 'tools/stage-espeak-replacement.py', 'tools/espeak-replacement-probe.mjs']
 permissions:
   contents: read
 jobs:
