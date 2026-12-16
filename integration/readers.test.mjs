@@ -31,6 +31,10 @@ try {
  const errors=[];
  page.on("pageerror",e=>{errors.push(e.message);console.error(e.message)});
  await page.goto(process.env.DIRECTBIBLE_URL || "http://127.0.0.1:8000/");
+ const appVersion=await page.locator('meta[name="directbible-version"]').getAttribute("content");
+ assert.match(appVersion,/^\d+\.\d+\.\d+$/);
+ assert.equal(await page.title(),"DirectBible — v"+appVersion);
+ assert.ok((await page.locator(".welcome-version").innerText()).includes("v"+appVersion));
  assert.equal(await page.locator("#reader").isVisible(),false);
  assert.equal(await page.locator("#picker").isVisible(),false);
  assert.equal(await page.locator("#dn-start,#j-home").count(),0,"Study references must not clutter welcome screen");
@@ -95,6 +99,7 @@ try {
  assert.ok(await frame.locator(".align-token").count(),"Original NT alignment missing");
  await frame.locator("#directbible-brand-bridge").waitFor({state:"attached"});
  assert.equal(await frame.locator("header .brand h1").isVisible(),true);
+ assert.ok((await frame.locator("header .brand p").first().innerText()).includes("v"+appVersion));
  assert.ok(await frame.locator("#appVersion").count(),"NT version indicator removed");
  assert.equal(await page.locator("body > header").isVisible(),false);
  await frame.locator("#directbible-verse-nav-top").waitFor({state:"hidden"});
