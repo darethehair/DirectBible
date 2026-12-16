@@ -368,6 +368,24 @@ jobs:
           python3 integration/release.py install "$RUNNER_TEMP/directbible-install-test-$GITHUB_RUN_ID" --archive "$RUNNER_TEMP/directbible-install-test-$GITHUB_RUN_ID.zip" --revision "$GITHUB_SHA"
           python3 integration/release.py verify "$RUNNER_TEMP/directbible-install-test-$GITHUB_RUN_ID" --revision "$GITHUB_SHA"
           rm -rf -- "$RUNNER_TEMP/directbible-install-test-$GITHUB_RUN_ID" "$RUNNER_TEMP/directbible-install-test-$GITHUB_RUN_ID.zip"
+      - name: Inventory private public-release candidate
+        if: >-
+          ${{ steps.scope.outputs.level == 'full' && startsWith(github.event.head_commit.message, 'Request public candidate: ') }}
+        run: |
+          cp -a integrated public-candidate
+          python3 integration/pin-streaming-model.py public-candidate
+          node --check public-candidate/nt/sw.js
+          for f in public-candidate/nt/streaming-lab/assets/worker-*.js; do node --check "$f"; done
+          cp integration/public-credits.html public-candidate/credits.html
+          rm public-candidate/release-manifest.json
+          python3 integration/inventory-public-candidate.py public-candidate public-candidate-inventory.json
+      - uses: actions/upload-artifact@v4
+        if: >-
+          ${{ steps.scope.outputs.level == 'full' && startsWith(github.event.head_commit.message, 'Request public candidate: ') }}
+        with:
+          name: unapproved-public-candidate-inventory
+          path: public-candidate-inventory.json
+          retention-days: 14
       - name: Package verified interface-only update
         if: steps.scope.outputs.level == 'full'
         run: |
