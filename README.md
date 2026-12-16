@@ -4,47 +4,32 @@
 
 ### Explore Scripture in its original languages.
 
-**One Bible reader. Three source-text traditions. Twelve interactive text layers.**
+**66 books · 1,189 chapters · Hebrew, Aramaic and Greek**
 
-[**📖 Open DirectBible — free online reader →**](https://darethehair.github.io/DirectBible/)
+[**📖 Open the Bible reader →**](https://darethehair.github.io/DirectBible/)
 
-[Features](#explore-scripture) · [Getting started](#try-it) · [Sources and translation](#sources-and-translation) · [Roadmap](docs/DEVELOPMENT-ROADMAP.md) · [Changelog](CHANGELOG.md)
+[Old Testament](https://darethehair.github.io/DirectBible/#ot/genesis/1/1?reading=parallel) · [New Testament](https://darethehair.github.io/DirectBible/#nt/john/1/1) · [Divine Names](https://darethehair.github.io/DirectBible/#charts/divine-names) · [Historical Jerusalem](https://darethehair.github.io/DirectBible/#charts/jerusalem/temple)
 
 </div>
 
-DirectBible brings together the original [DGTBible](https://github.com/darethehair/DGTBible) and [DGTBible-OT](https://github.com/darethehair/DGTBible-OT) projects into one original-language Bible study application. Read the complete Bible in English, examine the Hebrew, Aramaic and Greek behind the translation, compare the Old Testament textual traditions, and follow the connections between Scripture passages.
+## Try DirectBible
 
-The AI Direct Bible Translation (AIDBT) is an independent, AI-assisted study translation, with extensive translation and word-alignment review. It is not a formally certified or externally peer-reviewed Bible translation. Core reading and word study do not require runtime AI or an AI account.
-
-## Translation coverage
-
-| Old Testament | New Testament | Complete Bible |
-| :---: | :---: | :---: |
-| **39 books** | **27 books** | **66 books** |
-| 929 chapters | 260 chapters | 1,189 chapters |
-| Hebrew/Aramaic MT + Greek LXX | Greek NT | Complete coverage |
-
-All 66 books in the Protestant canon are available as reviewed drafts. Chapter totals use conventional Protestant numbering; native MT and LXX versification remains distinct. Editorial improvements continue.
-
-## Explore Scripture
+**Each example opens a real passage or chart in the live app.**
 
 | | |
 |---|---|
-| **📖 Original-language reading**<br>Read the Hebrew/Aramaic Masoretic Text, Greek Septuagint and Greek New Testament, each with four selectable text layers. | **🔤 Interactive word study**<br>Trace source words to their English equivalents. Explore transliteration, lexical identifiers, grammar and concordance searches. |
-| **📜 Ancient manuscripts**<br>Explore photographed pages of the Leningrad Codex, Codex Alexandrinus and Codex Sinaiticus alongside the passages they preserve, where available. | **🔗 Scripture connections**<br>Discover indexed quotations, parallels and related passages across the testaments. Compare their wording in the original languages. |
-| **🗺 Maps and timelines**<br>Explore biblical places and historical chronology. Follow the historical Jerusalem schematic and select locations of interest. | **📊 Charts and statistics**<br>Investigate divine names and titles, and examine word counts and original-language-to-English ratios at passage, chapter, book and broader scopes. |
-| **🎧 Narration**<br>Listen to available recorded and experimental live voices, with adjustable playback speed. Voice and language availability depend on the selected reader and device. | **📚 PDF and EPUB publishing**<br>Create your own reading or study edition, from a selected passage to a complete Bible, with selectable text layers and optional study material. |
-| **✍️ Hebrew typography**<br>Switch between pointed, unpointed and Paleo-Hebrew display. Historical script rendering is not a facsimile of an ancient manuscript. | **📱 Flexible reading**<br>Use desktop, tablet or smartphone layouts, adjustable typography, light and dark themes, remembered settings and shareable passage links. |
+| **📖 [Greek word study — John 1:1](https://darethehair.github.io/DirectBible/#nt/john/1/1)**<br>Hover or tap the Greek and English words to explore their relationships. | **🔤 [Hebrew and Greek side by side — Genesis 1:1](https://darethehair.github.io/DirectBible/#ot/genesis/1/1?reading=parallel)**<br>Compare the Masoretic Text and Septuagint in parallel. |
+| **📜 [Ancient manuscripts — John 1:1](https://darethehair.github.io/DirectBible/#nt/john/1/1)**<br>Open the manuscript option in Study mode to see Codex Sinaiticus. | **📜 [Old Testament manuscripts — Genesis 1:1](https://darethehair.github.io/DirectBible/#ot/genesis/1/1?reading=parallel)**<br>Enable available Leningrad Codex and Alexandrinus manuscript views. |
+| **✨ [Divine Names & Titles](https://darethehair.github.io/DirectBible/#charts/divine-names)**<br>Explore the names and titles of God, including [Yahweh (יהוה)](https://darethehair.github.io/DirectBible/#charts/divine-names/yhwh). | **🗺 [Historical Jerusalem](https://darethehair.github.io/DirectBible/#charts/jerusalem/temple)**<br>Explore an interactive city schematic with the Temple Mount selected, or visit the [Pool of Bethesda](https://darethehair.github.io/DirectBible/#charts/jerusalem/bethesda). |
+| **🔗 [Scripture connections — Matthew 1:23](https://darethehair.github.io/DirectBible/#nt/matthew/1/23)**<br>Open the connections tool to explore the relationship to [Isaiah 7:14](https://darethehair.github.io/DirectBible/#ot/isaiah/7/14?reading=parallel). | **✍️ [Paleo-Hebrew — Exodus 28:36](https://darethehair.github.io/DirectBible/#ot/exodus/28/36?reading=mt)**<br>Choose Paleo-Hebrew in the Hebrew script picker to see “Holy to Yahweh.” |
+| **📚 [Read an entire chapter — John 1](https://darethehair.github.io/DirectBible/#nt/john/1)**<br>Explore chapter reading, narration and adjustable layers. | **📱 [Read a selected passage — John 1:1–18](https://darethehair.github.io/DirectBible/#nt/john/1/1-18)**<br>Try statistics or PDF/EPUB publishing on the selected passage. |
 
-## Try it
+The passage links open the specified Scripture selection. Where a feature uses a dialog or a saved display setting, use the indicated reader control after opening the passage.
 
-1. [Open DirectBible](https://darethehair.github.io/DirectBible/) and choose the Old or New Testament.
-2. Select John 1:1 to explore Greek and English word links in Study mode.
-3. Select Genesis 1:1 to compare the Hebrew Masoretic Text and Greek Septuagint.
-4. Try Exodus 28:36 with the Paleo-Hebrew display option.
-5. Open **Charts** for Divine Names & Titles or Historical Jerusalem, or use the reader’s study tools to explore Scripture connections and statistics.
+DirectBible combines the original DGTBible Old and New Testament projects in one free original-language study reader. Core reading and word study need no AI account or runtime AI. The AI-assisted translations are reviewed drafts, not a formally certified or externally peer-reviewed Bible translation.
 
-Select or hover over an aligned word to see its corresponding words in the other enabled layers. Manuscript images and some optional assets require internet access; the reader is designed to support offline use where practical, after required assets have been saved.
+<details>
+<summary><strong>About the reader, translations, manuscripts and publishing</strong></summary>
 
 ## From original text to English
 
@@ -85,7 +70,10 @@ The standard reading sequence covers the 66 Protestant books. Native source-text
 
 See the preserved [NT source notices](preservation/nt/NOTICE.md), [OT source pins](preservation/ot/docs/SOURCE-PINS.md), and [preservation guide](preservation/README.md) for details. Source and redistribution review remains an ongoing responsibility.
 
-## Where we're going
+</details>
+
+<details>
+<summary><strong>Planned features and development roadmap</strong></summary>
 
 - Interactive [biblical genealogy charts](https://github.com/darethehair/DirectBible/issues/17), including a comparison of Jesus's genealogies in Matthew and Luke.
 - [Hebrew calendar and biblical festivals](https://github.com/darethehair/DirectBible/issues/18), with Old and New Testament references.
@@ -94,6 +82,8 @@ See the preserved [NT source notices](preservation/nt/NOTICE.md), [OT source pin
 - Continued editorial review, accessibility and performance improvements.
 
 These are planned or continuing tasks, not claims of completed features. See the [development roadmap](docs/DEVELOPMENT-ROADMAP.md) and [open issues](https://github.com/darethehair/DirectBible/issues).
+
+</details>
 
 <details>
 <summary><strong>Technical documentation and verification</strong></summary>
