@@ -315,6 +315,16 @@ jobs:
       - name: Clean temporary EPUB validation files
         if: always() && env.DIRECTBIBLE_EPUB_DIR != ''
         run: rm -rf -- "$DIRECTBIBLE_EPUB_DIR"
+      - name: Compress verified NT deployment and retest browser
+        if: steps.scope.outputs.level == 'full' || steps.scope.outputs.level == 'integration'
+        env:
+          DIRECTBIBLE_TEST_LEVEL: integration
+        run: |
+          python3 integration/compress-nt-release.py integrated
+          node --check integrated/nt/app.js
+          node --check integrated/nt/sw.js
+          source integration/ci-http.sh integrated
+          node integration/readers.test.mjs
       - name: Prepare complete verified release
         if: steps.scope.outputs.level == 'full'
         run: |
