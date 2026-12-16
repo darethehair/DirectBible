@@ -21,7 +21,8 @@ def main():
             filename = manifest[key]["file"]
             assert filename and not filename.startswith("/") and ".." not in filename.split("/")
             if key == "model":
-                assert re.fullmatch("[a-fA-F0-9]{64}", manifest[key]["sha256"])
+                print(lang, key, "manifest digest:", repr(manifest[key]["sha256"]), flush=True)
+                assert re.fullmatch(r"(?:sha256:)?[a-fA-F0-9]{64}", manifest[key]["sha256"]), "Unexpected digest format"
             with urlopen(Request(path + quote(filename, safe="/"), method="HEAD"), timeout=30) as f:
                 assert f.status == 200
         print(lang, manifest["sampleRate"], manifest["model"]["sha256"], manifest["voices"])
