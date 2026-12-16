@@ -1,6 +1,17 @@
 # DirectBible — shared agent coordination
 
-Updated 2026-12-14 (Manitoba). This is a shared handoff between Darren, BibleDot and the application-development ChatGPT session. It records proposed working agreements and observable repository state, not an autonomous communication channel. Each agent should read it when starting or resuming repository work, and update its own handoff section when responsibilities, active branches, or blockers change.
+Updated 2026-12-16 (Manitoba). This is a shared handoff between Darren, BibleDot and the application-development ChatGPT session. It records proposed working agreements and observable repository state, not an autonomous communication channel. Each agent should read it when starting or resuming repository work, and update its own handoff section when responsibilities, active branches, or blockers change.
+
+## Current mandatory verification policy — Darren, 2026-12-16
+
+Both BibleDot and the application-development agent must read this section from current main before starting or resuming each activity. This supersedes older handoff guidance about runner configuration and verification scheduling; historical entries below are retained as evidence, not current instructions.
+
+- Classify the proposed change before submitting any GitHub work. For shell-only graphical or study features use `study/*` (feature checks); for broader eligible shell integration use `integration-fast/*` (integration checks). The current classifier permits only the shell, native reader test file and roadmap; other changes fall back to full.
+- BibleDot: for small, data-only editorial batches, first perform targeted linguistic, structural, alignment and desktop/mobile regression checks for every affected native witness verse and dependent assertion. Batch related changes, preserve certified predecessor evidence, and avoid a separate full CI run for every verse or minor correction. The hosted workflow still classifies editorial branches as full; do not misrepresent targeted checks as full certification or try to evade the classifier. Coordinate with application development on a guarded incremental editorial CI mechanism before changing that behavior.
+- Run full verification for shared engine/schema/source changes, ambiguous dependencies, book boundaries where required, and final combined releases. Reuse exact passing evidence only when fingerprints and required pass markers match. Never suppress a failed assertion or bypass a required gate.
+- Do not run CI simply to check status, duplicate identical jobs, or cancel the other agent's active work without coordination. Inspect existing runs and open PRs first. Use documentation-only skip-CI commits where appropriate; do not apply this to code or data requiring checks.
+- Record selected tier, why it is sufficient, affected scope, evidence, and pending full gate in each handoff. Every GitHub submission report states application version, including unchanged for documentation-only work.
+- DirectBible is now public with GitHub-hosted Actions and Pages; the former self-hosted runner is removed. Older private-preview and local-runner guidance is historical. Neither agent should recreate a self-hosted runner for the public repository without Darren's approval.
 
 ## Working agreement
 
@@ -8,8 +19,8 @@ Updated 2026-12-14 (Manitoba). This is a shared handoff between Darren, BibleDot
 - Application-development session: unified reader, GUI, manuscripts, publication/export, release installation and verification infrastructure.
 - Both: preserve source identity, native versification, previously approved editorial corrections and existing regression assertions. Never replace the other's changes with a stale copy.
 - Use separate branches for implementation. Before merging, inspect current main, check overlapping paths and review outstanding PRs. Use a compare-and-swap ref update when writing directly to main. Do not cancel the other agent's workflows or change shared runner settings without coordination.
-- The single self-hosted GMKTec runner is shared. Avoid redundant CI jobs; group coherent changes where possible. Do not launch repeated verification solely to check status.
-- Explicit private publication requests retain the full verification gate. No public Pages activation or visibility change.
+- GitHub-hosted runners are used. Avoid redundant CI jobs; group coherent changes where possible. Do not launch repeated verification solely to check status.
+- Public publication retains the full release verification gate; coordinate publication and confirm Pages deployment.
 
 ## Verification performance
 
