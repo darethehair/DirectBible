@@ -27,6 +27,16 @@ try {
  await linkPage.waitForFunction(()=>{const d=document.querySelector("#reader").contentDocument;return d.querySelector("#book")?.value==="john"&&d.querySelector("#chapter")?.value==="3"&&d.querySelector("#verse")?.value==="16"&&d.querySelector("#openTodayReading")?.disabled===false},{},{timeout:60000});
  await linkPage.goto(root+"#ot/genesis/1?reading=mt");
  await linkPage.waitForFunction(()=>{const d=document.querySelector("#reader").contentDocument;return d.querySelector("#book-select")?.value==="Genesis"&&d.querySelector("#chapter-select")?.value==="1"&&d.querySelector("#reading-mode")?.value==="mt"&&d.querySelector("#reader-controls")?.hidden===false},{},{timeout:60000});
+ // A fresh deep link must render Paleo-Hebrew without opening Appearance.
+ await linkPage.goto(root+"#ot/exodus/28/36?reading=mt&script=paleo&mtlayers=original,direct&manuscripts=none");
+ await linkPage.waitForFunction(()=>{const d=document.querySelector("#reader").contentDocument;return d.querySelector("#book-select")?.value==="Exodus"&&d.querySelector("#chapter-select")?.value==="28"&&d.querySelector("#verse-select")?.value==="36"&&d.querySelector("#db-mt-script")?.value==="paleo"&&d.querySelector('.db-paleo-line')?.textContent.includes("𐤒𐤃𐤔")&&d.querySelector('input[data-toggle="mt.original"]')?.checked===true&&d.querySelector('input[data-toggle="mt.transliteration"]')?.checked===false},{},{timeout:60000});
+ await linkPage.waitForFunction(()=>new URLSearchParams(location.hash.split("?")[1]).get("script")==="paleo");
+ await linkPage.reload();
+ await linkPage.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector('.db-paleo-line')?.textContent.includes("𐤒𐤃𐤔"),{},{timeout:60000});
+ await linkPage.goto(root+"#ot/exodus/28/36?reading=mt&script=pointed");
+ await linkPage.waitForFunction(()=>{const d=document.querySelector("#reader").contentDocument;return d.querySelector("#db-mt-script")?.value==="pointed"&&!d.querySelector('.db-paleo-line')},{},{timeout:60000});
+ await linkPage.goto(root+"#nt/john/1/1?layers=original,direct&manuscripts=sinaiticus");
+ await linkPage.waitForFunction(()=>{const d=document.querySelector("#reader").contentDocument;return d.querySelector("#openTodayReading")?.disabled===false&&d.querySelector('input[data-layer="greek"]')?.checked===true&&d.querySelector('input[data-layer="translit"]')?.checked===false&&d.querySelector("#showManuscript")?.checked===true},{},{timeout:60000});
  await linkPage.close();
  const errors=[];
  page.on("pageerror",e=>{errors.push(e.message);console.error(e.message)});
