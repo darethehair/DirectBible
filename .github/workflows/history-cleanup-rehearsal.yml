@@ -26,7 +26,10 @@ jobs:
           work="$(mktemp -d "$RUNNER_TEMP/directbible-rehearsal-XXXXXX")"
           trap 'rm -rf -- "$work"' EXIT
           git clone --mirror --no-local "$GITHUB_WORKSPACE" "$work/rewrite.git"
-          git -C "$work/rewrite.git" remote remove origin
+          # Remove remote configuration without deleting mirrored refs/remotes/origin/*.
+          git -C "$work/rewrite.git" config --remove-section remote.origin
+          test -z "$(git -C "$work/rewrite.git" remote)"
+          git -C "$work/rewrite.git" show-ref --verify refs/remotes/origin/main
           git -C "$work/rewrite.git" worktree add --detach "$work/current" refs/remotes/origin/main
           curl -fsSL --retry 3 https://raw.githubusercontent.com/dimacurrentai/offline-speech/9fdb771e5bfeec518ed7e9f7afc0f27985623a97/third_party/espeak-ng/phonemizer.js -o "$work/phonemizer.mjs"
           python3 tools/rehearse-clean-history.py "$work/current" "$work/phonemizer.mjs"
@@ -34,7 +37,7 @@ jobs:
           git -C "$work/current" -c user.name=Rehearsal -c user.email=rehearsal@invalid commit -m "Local rehearsal of clean permanent input migration"
           tip="$(git -C "$work/current" rev-parse HEAD)"
           git -C "$work/rewrite.git" update-ref refs/heads/rehearsed-main "$tip"
-          git -C "$work/rewrite.git" worktree remove "$work/current"
+          git -C "$work/rewrite.git" worktree remove --force "$work/current"
           git -C "$work/rewrite.git" ls-tree -r refs/heads/rehearsed-main > "$work/before-tree"
           git -C "$work/rewrite.git" for-each-ref --format='%(refname)' | sort > "$work/before-refs"
           git -C "$work/rewrite.git" rev-list --all --count
@@ -43,6 +46,7 @@ jobs:
           "$work/venv/bin/pip" install git-filter-repo==2.47.0
           cd "$work/rewrite.git"
           "$work/venv/bin/git-filter-repo" --force --partial --strip-blobs-with-ids "$work/obsolete-blobs"
+          test -z "$(git remote)"
           git rev-list --objects --all > "$work/reachable"
           if grep -F -f "$work/obsolete-blobs" "$work/reachable"; then
             echo "Obsolete blobs remain reachable" >&2; exit 1
