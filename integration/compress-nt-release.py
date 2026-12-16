@@ -34,59 +34,7 @@ def main():
     s = sw.read_text()
     s = replace_once(s, "await cache.addAll(ASSETS);", "await cache.addAll(ASSETS.map(path=>/^data\\/[^/]+\\/\\d+\\.json$/.test(path)?path+'.gz':path));")
     s, n = re.subn(r"const CACHE='(dgtbible-v\d+(?:-aidbt-[0-9a-f]{16})?)';", lambda m: "const CACHE='"+m[1]+"-gzip1';", s)
-    s = replace_once(s, r'^dgtbible-v\d+(?:-aidbt-[0-9a-f]{16})?
-    assert n == 1
-    receipt = {}
-    total = packed = 0
-    for p in chapters:
-        raw = p.read_bytes()
-        data = gzip.compress(raw, compresslevel=6, mtime=0)
-        assert gzip.decompress(data) == raw
-        target = p.with_suffix(".json.gz")
-        assert not target.exists()
-        target.write_bytes(data)
-        total += len(raw)
-        packed += len(data)
-        receipt[p.relative_to(root).as_posix()] = hashlib.sha256(raw).hexdigest()
-    # Replace files atomically so hardlinked verification snapshots stay intact.
-    for p, value in [(app,a),(shell,h),(sw,s)]:
-        temp = p.with_suffix(p.suffix+".compression-tmp")
-        temp.write_text(value)
-        temp.replace(p)
-    for p in chapters:
-        p.unlink()
-    (root / "nt-compression-provenance.json").write_text(json.dumps({"chapters":receipt,"rawBytes":total,"gzipBytes":packed},indent=2)+"\n")
-    print(f"Verified {len(chapters)} exact chapters: {total} -> {packed} bytes")
-
-if __name__ == "__main__":
-    main()
-, r'^dgtbible-v\d+(?:-aidbt-[0-9a-f]{16})?(?:-gzip1)?
-    assert n == 1
-    receipt = {}
-    total = packed = 0
-    for p in chapters:
-        raw = p.read_bytes()
-        data = gzip.compress(raw, compresslevel=6, mtime=0)
-        assert gzip.decompress(data) == raw
-        target = p.with_suffix(".json.gz")
-        assert not target.exists()
-        target.write_bytes(data)
-        total += len(raw)
-        packed += len(data)
-        receipt[p.relative_to(root).as_posix()] = hashlib.sha256(raw).hexdigest()
-    # Replace files atomically so hardlinked verification snapshots stay intact.
-    for p, value in [(app,a),(shell,h),(sw,s)]:
-        temp = p.with_suffix(p.suffix+".compression-tmp")
-        temp.write_text(value)
-        temp.replace(p)
-    for p in chapters:
-        p.unlink()
-    (root / "nt-compression-provenance.json").write_text(json.dumps({"chapters":receipt,"rawBytes":total,"gzipBytes":packed},indent=2)+"\n")
-    print(f"Verified {len(chapters)} exact chapters: {total} -> {packed} bytes")
-
-if __name__ == "__main__":
-    main()
-)
+    s = replace_once(s, r'^dgtbible-v\d+(?:-aidbt-[0-9a-f]{16})?$', r'^dgtbible-v\d+(?:-aidbt-[0-9a-f]{16})?(?:-gzip1)?$')
     assert n == 1
     receipt = {}
     total = packed = 0
