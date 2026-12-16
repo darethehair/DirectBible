@@ -1,0 +1,68 @@
+name: Prepare private-repository Pages website
+on:
+  push:
+    branches: [audit/private-pages-launch]
+    paths: ['.github/workflows/private-pages-launch.yml','tools/prepare-public-site.py','tools/public-site-offline.test.mjs']
+permissions:
+  contents: read
+jobs:
+  stage:
+    if: github.event.repository.private == true
+    runs-on: [self-hosted, Linux, X64, directbible]
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 26142f086a294741e7f804050f9ed3b051dd1bab
+          path: preview-input
+          persist-credentials: false
+      - name: Verify already tested release and strip private inputs
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pages-$GITHUB_RUN_ID/www/DirectBible"
+          site="$RUNNER_TEMP/pages-$GITHUB_RUN_ID/www/DirectBible"
+          git -C preview-input archive HEAD | tar -x -C "$site"
+          python3 integration/release.py verify "$site" --revision 282620fa0473a3d2802d70d5a5d135510f5ee633
+          python3 tools/prepare-public-site.py "$site"
+      - name: Check website at real GitHub Pages project subpath
+        env:
+          DIRECTBIBLE_TEST_LEVEL: integration
+        run: |
+          set -euo pipefail
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install chromium
+          source integration/ci-http.sh "$RUNNER_TEMP/pages-$GITHUB_RUN_ID/www"
+          export DIRECTBIBLE_URL="${DIRECTBIBLE_URL}DirectBible/"
+          node integration/readers.test.mjs
+          node tools/public-site-offline.test.mjs
+          node integration/streaming-replacement.test.mjs
+      - name: Stage public-site branch (repository stays private)
+        env:
+          PAGES_STAGE_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "${{ github.event.repository.private }}" = true
+          git -C preview-input config user.name 'github-actions[bot]'
+          git -C preview-input config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          rsync -a --delete --exclude=.git "$RUNNER_TEMP/pages-$GITHUB_RUN_ID/www/DirectBible/" preview-input/
+          git -C preview-input add -A
+          git -C preview-input commit -m 'Verified website payload only; private repository preserved [skip ci]'
+          authenticated_git() {
+            git -C preview-input -c credential.helper= -c 'credential.helper=!f() { printf "username=x-access-token\npassword=%s\n" "$PAGES_STAGE_TOKEN"; }; f' "$@"
+          }
+          export GIT_TERMINAL_PROMPT=0
+          if authenticated_git ls-remote --exit-code --heads origin public-site; then
+            echo 'Existing public-site branch: refusing overwrite'; exit 1
+          else
+            test "$?" = 2
+          fi
+          authenticated_git push origin HEAD:refs/heads/public-site
+          echo 'Verified branch ready for owner to enable Pages. No visibility or Pages settings changed.'
+      - name: Clean disposable website
+        if: always()
+        run: rm -rf -- "$RUNNER_TEMP/pages-$GITHUB_RUN_ID"
