@@ -32,19 +32,18 @@ concurrency:
     ${{ !(github.ref == 'refs/heads/main' && github.event.repository.private == true && ((github.event_name == 'workflow_dispatch' && inputs.stage_branch) || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Request private preview: ')))) }}
 jobs:
   stage:
-    runs-on: [self-hosted, Linux, X64, directbible]
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
       actions: read
       # Only used by explicitly requested private branch staging.
       contents: write
     steps:
-      - name: Check dedicated runner resources
+      - name: Check hosted runner resources
         shell: bash
         run: |
-          test "$(whoami)" = githubrunner
           test "$(id -u)" != 0
-          test "$(df --output=avail -k /data | tail -1)" -gt 10485760
+          test "$(df --output=avail -k "$RUNNER_TEMP" | tail -1)" -gt 10485760
           python3 --version
           node --version
       - uses: actions/checkout@v4
@@ -194,7 +193,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/directbible-editorial-cache/pass.json
-          key: directbible-editorial-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.editorial-key.outputs.digest }}
+          key: directbible-editorial-hosted-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.editorial-key.outputs.digest }}
       - name: Verify native editorial links on desktop and mobile
         if: steps.scope.outputs.level == 'full'
         id: editorial-audit
@@ -219,7 +218,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/directbible-editorial-cache/pass.json
-          key: directbible-editorial-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.editorial-key.outputs.digest }}
+          key: directbible-editorial-hosted-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.editorial-key.outputs.digest }}
       - name: Record proof of both cold editorial viewports
         # Reach this attestation only after the original audit really ran both
         # widths successfully, never after its cache-hit branch.
@@ -389,7 +388,7 @@ jobs:
           rm -rf -- "$RUNNER_TEMP/directbible-install-test-$GITHUB_RUN_ID" "$RUNNER_TEMP/directbible-install-test-$GITHUB_RUN_ID.zip"
       - name: Inventory private public-release candidate
         if: >-
-          ${{ steps.scope.outputs.level == 'full' && startsWith(github.event.head_commit.message, 'Request public candidate: ') }}
+          ${{ github.event.repository.private == true && steps.scope.outputs.level == 'full' && startsWith(github.event.head_commit.message, 'Request public candidate: ') }}
         run: |
           cp -a integrated public-candidate
           node --check public-candidate/nt/sw.js
@@ -399,7 +398,7 @@ jobs:
           python3 integration/inventory-public-candidate.py public-candidate public-candidate-inventory.json
       - uses: actions/upload-artifact@v4
         if: >-
-          ${{ steps.scope.outputs.level == 'full' && startsWith(github.event.head_commit.message, 'Request public candidate: ') }}
+          ${{ github.event.repository.private == true && steps.scope.outputs.level == 'full' && startsWith(github.event.head_commit.message, 'Request public candidate: ') }}
         with:
           name: unapproved-public-candidate-inventory
           path: public-candidate-inventory.json
@@ -464,7 +463,7 @@ jobs:
           path: reader-provenance.json
           retention-days: 14
       - name: Package verified private preview
-        if: steps.scope.outputs.level == 'full' && github.event_name == 'workflow_dispatch' && inputs.full_preview
+        if: github.event.repository.private == true && steps.scope.outputs.level == 'full' && github.event_name == 'workflow_dispatch' && inputs.full_preview
         run: |
           cat > integrated/README.txt <<'EOF'
           DirectBible private integration preview — AIDBT
@@ -484,7 +483,7 @@ jobs:
           python3 integration/release.py manifest integrated --revision "$GITHUB_SHA"
           python3 integration/release.py verify integrated --revision "$GITHUB_SHA"
       - uses: actions/upload-artifact@v4
-        if: steps.scope.outputs.level == 'full' && github.event_name == 'workflow_dispatch' && inputs.full_preview
+        if: github.event.repository.private == true && steps.scope.outputs.level == 'full' && github.event_name == 'workflow_dispatch' && inputs.full_preview
         with:
           name: directbible-private-preview
           path: integrated/
