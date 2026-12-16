@@ -229,6 +229,60 @@ function mountCard(card){
         }
 }
 
+// DirectBible: mount existing manuscript viewers beside their native records.
+const inlineOT=new Map();
+const manuscriptLayoutOT=document.createElement('select');
+manuscriptLayoutOT.id='db-ot-manuscript-layout';
+manuscriptLayoutOT.setAttribute('aria-label','Manuscript layout');
+for(const [value,label] of [['inline','Inline — each verse'],['combined','Combined — selected passage']])manuscriptLayoutOT.add(new Option(label,value));
+const manuscriptLayoutOTLabel=document.createElement('label');
+manuscriptLayoutOTLabel.style.cssText='display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin:.5rem 0';
+manuscriptLayoutOTLabel.append('Manuscript layout ',manuscriptLayoutOT);
+document.querySelector('#show-alexandrinus').closest('label').after(manuscriptLayoutOTLabel);
+let manuscriptLayoutOTMode='';
+const manuscriptLayoutOTPrefs={};
+manuscriptLayoutOT.onchange=()=>{manuscriptLayoutOTPrefs[view]=manuscriptLayoutOT.value;updateControls()};
+function chooseManuscriptLayoutOT(){
+ const multi=['chapter','range'].includes(view);
+ manuscriptLayoutOTLabel.hidden=!multi;
+ manuscriptLayoutOTLabel.style.display=multi?'flex':'none';
+ if(manuscriptLayoutOTMode!==view){manuscriptLayoutOTMode=view;manuscriptLayoutOT.value=manuscriptLayoutOTPrefs[view]||(view==='range'?'combined':'inline')}
+ return multi?manuscriptLayoutOT.value:'none';
+}
+let inlineOTObserver=null;
+function syncInlineOT(groups){
+ const wanted=new Map(groups.flatMap(({nodes,enabled,refFor,draw})=>enabled?nodes.map(node=>[node,{refFor,draw}]):[]));
+ for(const [node,item] of inlineOT)if(!wanted.has(node)){
+  inlineOTObserver?.unobserve(item.root);
+  if(item.loaded)item.draw(item.root,[],false);
+  item.root.remove();inlineOT.delete(node);
+ }
+ if(!inlineOTObserver&&typeof IntersectionObserver==='function'){
+  inlineOTObserver=new IntersectionObserver(entries=>{
+   for(const entry of entries)if(entry.isIntersecting){
+    const item=[...inlineOT.values()].find(x=>x.root===entry.target);
+    if(item){inlineOTObserver.unobserve(item.root);item.load()}
+   }
+  },{rootMargin:'300px 0px'});
+ }
+ for(const [node,{refFor,draw}] of wanted){
+  if(inlineOT.has(node))continue;
+  const ref=refFor(node),root=document.createElement('div');
+  root.className='db-inline-manuscript';root.dataset.nativeId=node.dataset.verseId;
+  root.textContent='Manuscript excerpt · loads when nearby';
+  root.style.cssText='margin:.7rem 0;min-height:2rem;overflow-wrap:anywhere';
+  const item={root,draw,loaded:false,load(){
+   if(item.loaded||inlineOT.get(node)!==item)return;
+   item.loaded=true;
+   if(ref?.oldGreek){root.textContent='Alexandrinus preserves Theodotion Daniel, not this Old Greek text.';return}
+   if(!ref||ref.unsupported){root.textContent='No exact indexed manuscript reference for this native verse.';return}
+   draw(root,[ref],true);
+  }};
+  node.append(root);inlineOT.set(node,item);
+  if(inlineOTObserver)inlineOTObserver.observe(root);else item.load();
+ }
+}
+
 let readerData, renderGeneration=0;
 function updateControls() {
     const generation=++renderGeneration;
@@ -303,7 +357,7 @@ function renderControls() {
     updateGrammar();
     const greekToggle=document.querySelector('#show-alexandrinus');
     const toggle=document.querySelector('#show-leningrad');
-    const manuscriptMode=view==='study'||view==='range';
+    const manuscriptMode=['study','chapter','range'].includes(view);
     const greekEnabled=manuscriptMode&&mode!=='mt',hebrewEnabled=manuscriptMode&&mode!=='lxx';
     greekToggle.closest('label').hidden=!greekEnabled;
     toggle.closest('label').hidden=!hebrewEnabled;
@@ -337,8 +391,14 @@ function renderControls() {
         }
         return refs;
     };
-    const rangeGreek=view==='range'&&greekEnabled&&greekToggle.checked;
-    const rangeHebrew=view==='range'&&hebrewEnabled&&toggle.checked;
+    const layout=chooseManuscriptLayoutOT();
+    const inlineMode=layout==='inline';
+    syncInlineOT([
+      {nodes:greekSections,enabled:inlineMode&&greekEnabled&&greekToggle.checked,refFor:n=>rangeRefs([n],'lxx',greekRef)[0],draw:syncAlexandrinusPassage},
+      {nodes:sections,enabled:inlineMode&&hebrewEnabled&&toggle.checked,refFor:n=>rangeRefs([n],'mt',hebrewRef)[0],draw:syncLeningradPassage}
+    ]);
+    const rangeGreek=layout==='combined'&&greekEnabled&&greekToggle.checked;
+    const rangeHebrew=layout==='combined'&&hebrewEnabled&&toggle.checked;
     document.querySelector('#manuscript-range').hidden=!(rangeGreek||rangeHebrew);
     syncAlexandrinusPassage(document.querySelector('#range-alexandrinus'),rangeGreek?rangeRefs(greekSections,'lxx',greekRef):[],rangeGreek);
     syncLeningradPassage(document.querySelector('#range-leningrad'),rangeHebrew?rangeRefs(sections,'mt',hebrewRef):[],rangeHebrew);
@@ -403,7 +463,7 @@ function refresh() {
     const query=document.querySelector("#passage-query");
     query.value=view==="range"?rangeTitle:bookSelect.value+" "+chapterSelect.value+(view==="study"?":"+verseSelect.value:"");
     if(view!=="range")document.querySelector("#passage-status").textContent="";
-    try { localStorage.setItem("dgt-ot-location", JSON.stringify([bookSelect.value,chapterSelect.value,verseSelect.value,view,view==="range"?rangeTitle:null,document.querySelector("#reading-mode").value])); } catch {}
+    try { localStorage.setItem("dgt-ot-location", JSON.stringify([bookSelect.value,chapterSelect.value,verseSelect.value,view,view==="range"?rangeTitle:null,document.querySelector("#reading-mode").value,view==="range"?rangeTradition:null])); } catch {}
 }
 function navigate(card) {
     if (!card) return;
@@ -480,7 +540,7 @@ function initNavigation() {
     try{numbers.checked=localStorage.getItem("dgt-ot-continuous-numbers")!=="off"}catch{}
     numbers.onchange=()=>{try{localStorage.setItem("dgt-ot-continuous-numbers",numbers.checked?"on":"off")}catch{}renderCompactProse()};
     refresh();
-    if(saved[3]==="range"&&typeof saved[4]==="string"){document.querySelector("#passage-query").value=saved[4];openPassage(false);}
+    if(saved[3]==="range"&&typeof saved[4]==="string"){const mode=reading.value;if(saved[6]==="lxx"||saved[6]==="mt")reading.value=saved[6];document.querySelector("#passage-query").value=saved[4];openPassage(false);reading.value=mode;refresh();}
     restoreSharedPassage();
     document.querySelector('#copy-passage-link').onclick=copyPassageLink;
     window.addEventListener('hashchange',restoreSharedPassage);

@@ -141,12 +141,73 @@ async function refreshStudyManuscript(){
   if(ticket===manuscriptTicket){manuscriptContent.textContent='Manuscript unavailable. Bible text remains available.';manuscriptKey='';console.warn('Manuscript:',e)}
  }
 }
+// DirectBible: retain the native Sinaiticus viewer and load excerpts near the viewport.
+const inlineNT=new Map();
+let inlineNTObserver=null;
+let combinedChapterViewer=null,combinedChapterTicket=0,combinedChapterKey='';
+const chapterCombinedRoot=$('db-nt-chapter-combined');
+const chapterLayout=$('db-nt-chapter-manuscript-layout'),rangeLayout=$('db-nt-range-manuscript-layout');
+function clearCombinedChapter(){
+ combinedChapterTicket++;combinedChapterKey='';combinedChapterViewer?.clear();
+ chapterCombinedRoot.hidden=true;chapterCombinedRoot.replaceChildren();
+}
+async function showCombinedChapter(){
+ const refs=(state.data?.verses||[]).map(v=>({slug:state.slug,chapter:state.chapter,verse:v.v,label:state.book+' '+state.chapter+':'+v.v}));
+ const key=JSON.stringify(refs);if(key===combinedChapterKey&&!chapterCombinedRoot.hidden)return;
+ clearCombinedChapter();const ticket=combinedChapterTicket;combinedChapterKey=key;chapterCombinedRoot.hidden=false;
+ if(refs.length>50){chapterCombinedRoot.textContent='Combined manuscript display supports at most 50 verses. Choose Inline to view the entire chapter.';return}
+ chapterCombinedRoot.textContent='Locating passage manuscript regions…';
+ try{
+  if(!manuscriptModule)manuscriptModule=import('./manuscript-engine/study.mjs').catch(e=>{manuscriptModule=null;throw e});
+  const mod=await manuscriptModule;if(ticket!==combinedChapterTicket)return;
+  combinedChapterViewer=mod.mountStudyManuscript(chapterCombinedRoot);await combinedChapterViewer.show({refs});
+ }catch(e){if(ticket===combinedChapterTicket)chapterCombinedRoot.textContent='Manuscript passage unavailable. Bible text remains available.'}
+}
+chapterLayout.onchange=rangeLayout.onchange=()=>refreshRangeManuscript();
+const chapterManuscriptToggle=$('showChapterManuscript');
+function clearInlineNT(){
+ inlineNTObserver?.disconnect();
+ for(const item of inlineNT.values()){item.viewer?.clear();item.root.remove()}
+ inlineNT.clear();
+}
+function renderInlineNT(){
+ clearInlineNT();
+ if(!['chapter','range'].includes(state.mode)||!rangeManuscriptToggle?.checked)return;
+ const rows=state.mode==='range'?rangeRows.map(({ref})=>[document.getElementById('range-'+ref.key),ref]):(state.data?.verses||[]).map(v=>[document.getElementById('v'+v.v),{slug:state.slug,book:state.book,chapter:state.chapter,verse:v.v}]);
+ const load=async item=>{
+  if(item.loading||!inlineNT.has(item.root))return;
+  item.loading=true;
+  try{
+   if(!manuscriptModule)manuscriptModule=import('./manuscript-engine/study.mjs').catch(e=>{manuscriptModule=null;throw e});
+   const mod=await manuscriptModule;
+   if(inlineNT.get(item.root)!==item)return;
+   item.viewer=mod.mountStudyManuscript(item.root);
+   await item.viewer.show(item.ref);
+  }catch(e){if(inlineNT.get(item.root)===item)item.root.textContent='Manuscript unavailable. Bible text remains available.'}
+ };
+ inlineNTObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){inlineNTObserver.unobserve(entry.target);const item=inlineNT.get(entry.target);if(item)void load(item)}
+ },{rootMargin:'300px 0px'}):null;
+ for(const [article,ref] of rows){
+  if(!article)continue;
+  const root=document.createElement('div');root.className='ms-panel db-inline-manuscript';root.dataset.nativeId=ref.slug+'/'+ref.chapter+'/'+ref.verse;
+  root.style.minHeight='2rem';root.textContent='Codex Sinaiticus · loads when nearby';
+  article.append(root);const item={root,ref};inlineNT.set(root,item);
+  if(inlineNTObserver)inlineNTObserver.observe(root);else void load(item);
+ }
+}
+chapterManuscriptToggle?.addEventListener('change',()=>{
+ rangeManuscriptToggle.checked=chapterManuscriptToggle.checked;
+ rangeManuscriptToggle.dispatchEvent(new Event('change',{bubbles:true}));
+});
+
 function clearRangeManuscript(){
+ clearInlineNT();clearCombinedChapter();
  rangeManuscriptTicket++;rangeManuscriptKey='';rangeManuscriptViewer?.clear();
  if(rangeManuscriptPanel)rangeManuscriptPanel.hidden=true;
  rangeManuscriptContent?.replaceChildren();
 }
-async function refreshRangeManuscript(){
+async function refreshLegacyRangeManuscript(){
  if(!rangeManuscriptToggle||!rangeManuscriptPanel||!rangeManuscriptContent)return;
  if(!rangeManuscriptToggle.checked||state.mode!=='range'||!rangeRows.length){clearRangeManuscript();return;}
  const refs=rangeRows.map(({ref})=>({slug:ref.slug,chapter:ref.chapter,verse:ref.verse,label:ref.label}));
@@ -166,8 +227,16 @@ async function refreshRangeManuscript(){
   if(ticket===rangeManuscriptTicket){rangeManuscriptContent.textContent='Manuscript passage unavailable. Bible text remains available.';rangeManuscriptKey='';console.warn('Manuscript:',e)}
  }
 }
-manuscriptToggle?.addEventListener('change',()=>{if(rangeManuscriptToggle)rangeManuscriptToggle.checked=manuscriptToggle.checked;void refreshStudyManuscript()});
-rangeManuscriptToggle?.addEventListener('change',()=>{if(manuscriptToggle)manuscriptToggle.checked=rangeManuscriptToggle.checked;void refreshRangeManuscript()});
+function refreshRangeManuscript(){
+ if(state.mode==='range'&&rangeManuscriptToggle.checked&&rangeLayout.value==='combined'){
+  clearInlineNT();clearCombinedChapter();void refreshLegacyRangeManuscript();return;
+ }
+ if(rangeManuscriptPanel){rangeManuscriptTicket++;rangeManuscriptKey='';rangeManuscriptViewer?.clear();rangeManuscriptPanel.hidden=true;rangeManuscriptContent.replaceChildren()}
+ if(state.mode==='chapter'&&rangeManuscriptToggle.checked&&chapterLayout.value==='combined'){clearInlineNT();void showCombinedChapter();return}
+ clearCombinedChapter();renderInlineNT();
+}
+manuscriptToggle?.addEventListener('change',()=>{if(rangeManuscriptToggle)rangeManuscriptToggle.checked=manuscriptToggle.checked;if(chapterManuscriptToggle)chapterManuscriptToggle.checked=manuscriptToggle.checked;void refreshStudyManuscript()});
+rangeManuscriptToggle?.addEventListener('change',()=>{if(manuscriptToggle)manuscriptToggle.checked=rangeManuscriptToggle.checked;if(chapterManuscriptToggle)chapterManuscriptToggle.checked=rangeManuscriptToggle.checked;void refreshRangeManuscript()});
 window.addEventListener('online',()=>{manuscriptKey='';rangeManuscriptKey='';if(state.mode==='range')void refreshRangeManuscript();else void refreshStudyManuscript()});
 // Shared preference for continuous reading; keep verse elements and audio anchors intact.
 (function initContinuousVerseNumbers(){
@@ -229,9 +298,13 @@ function applyBookResources({book:b,manifest,paragraphs,notes}){
  $('chapter').innerHTML=availableChapters.map(ch=>`<option value="${ch}">${ch}</option>`).join('');
 }
 async function loadBookResources(slug){applyBookResources(await fetchBookResources(slug))}
+async function dbCompressedChapter(path){
+ const response=await fetch(path+'.gz');
+ if(!response.ok||!response.body)throw Error('Chapter unavailable: '+path);
+ return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json();
+}
 async function loadChapter(ch,slug=state.slug,notes=editorialNotes){
- const r=await fetch(`data/${slug}/${String(ch).padStart(2,'0')}.json`);if(!r.ok)throw new Error(`${books.find(book=>book.slug===slug)?.name||slug} ${ch} is not loaded yet.`);
- const data=await r.json();for(const v of data.verses||[]){const extra=notes[`${ch}:${v.v}`]||[];if(extra.length)v.notes=[...(v.notes||[]),...extra.filter(n=>!(v.notes||[]).includes(n))]}return data;
+ const data=await dbCompressedChapter(`data/${slug}/${String(ch).padStart(2,'0')}.json`);for(const v of data.verses||[]){const extra=notes[`${ch}:${v.v}`]||[];if(extra.length)v.notes=[...(v.notes||[]),...extra.filter(n=>!(v.notes||[]).includes(n))]}return data;
 }
 function scrollToVerse(id,toolbarClass,behavior='smooth'){const target=$(id);if(!target)return;const h=document.querySelector(toolbarClass)?.getBoundingClientRect().height||0;window.scrollTo({top:Math.max(0,window.scrollY+target.getBoundingClientRect().top-h-12),behavior})}
 function setMode(mode,restore=true){
@@ -340,6 +413,7 @@ function renderChapter(){
   article.onfocusin=activate;
   article.onmouseleave=()=>article.querySelectorAll('.align-token.active').forEach(x=>x.classList.remove('active'));
  });
+ if(state.mode==='chapter')refreshRangeManuscript();
 }
 
 function renderRange(){

@@ -163,6 +163,9 @@
     <span id="chapterPositionTop">John 1</span>
     <button id="nextChapterTop" type="button">Next chapter →</button>
   </nav>
+  <label class="ms-toggle"><input id="showChapterManuscript" type="checkbox" autocomplete="off"> Show manuscript <small>· Codex Sinaiticus</small></label>
+  <label class="ms-toggle">Manuscript layout <select id="db-nt-chapter-manuscript-layout" aria-label="Manuscript layout"><option value="inline">Inline — each verse</option><option value="combined">Combined — selected passage</option></select></label>
+  <section id="db-nt-chapter-combined" class="ms-panel" hidden aria-label="Codex Sinaiticus combined chapter"></section>
   <div id="chapterReading" class="chapter-reading"></div>
   <nav class="chapter-nav" aria-label="Chapter navigation">
     <button id="prevChapterBottom" type="button">← Previous chapter</button>
@@ -172,7 +175,7 @@
 </section>
 <section id="rangeView" hidden>
 <div class="chapter-toolbar"><div class="verse-head"><h2 id="rangeHeading">Selected passage</h2><button type="button" id="rangeCopy" class="ghost">Copy link</button></div><p id="rangeCount"></p><div class="layer-toggles" aria-label="Passage layers"><label><input type="checkbox" data-layer="greek"> Greek</label><label><input type="checkbox" data-layer="translit"> Transliteration</label><label><input type="checkbox" data-layer="literal"> Literal</label><label><input type="checkbox" data-layer="dgt"> DGT</label><label><input type="checkbox" data-layer="notes"> Notes</label></div></div><div id="rangeReading" class="chapter-reading"></div>
-<section class="verse-card ms-range-card" aria-label="Manuscript passage"><label class="ms-toggle"><input id="showRangeManuscript" type="checkbox" autocomplete="off"> Show manuscript <small>· Codex Sinaiticus</small></label><section id="rangeManuscriptPanel" class="ms-panel" hidden aria-label="Codex Sinaiticus passage"><div id="rangeManuscriptContent" aria-live="polite"></div></section></section>
+<section class="verse-card ms-range-card" aria-label="Manuscript controls"><label class="ms-toggle">Manuscript layout <select id="db-nt-range-manuscript-layout" aria-label="Manuscript layout"><option value="combined">Combined — selected passage</option><option value="inline">Inline — each verse</option></select></label><label class="ms-toggle"><input id="showRangeManuscript" type="checkbox" autocomplete="off"> Show manuscript <small>· Codex Sinaiticus</small></label><section id="rangeManuscriptPanel" class="ms-panel" hidden aria-label="Codex Sinaiticus passage"><div id="rangeManuscriptContent" aria-live="polite"></div></section></section>
 </section>
 <section id="compactView" hidden>
   <div class="compact-toolbar"><h2 id="compactHeading">John 1</h2><span>Continuous DGT reading · editorial paragraphing</span></div>

@@ -1,0 +1,13 @@
+eSpeak NG phonemizer replacement, GPL-3.0-or-later.
+Unmodified module from dimacurrentai/offline-speech revision 9fdb771e5bfeec518ed7e9f7afc0f27985623a97.
+SHA-256 1c8622bd1568bb4bfc987121baae32141535a3d78798ca47051967fcf6a3bc5e
+Upstream eSpeak source: https://github.com/espeak-ng/espeak-ng/tree/890071ff30231883d761e4d59edabd6d69faf159
+Source archive: https://github.com/espeak-ng/espeak-ng/archive/890071ff30231883d761e4d59edabd6d69faf159.tar.gz
+Build script, wrapper, three patches, license and notices: https://github.com/dimacurrentai/offline-speech/tree/9fdb771e5bfeec518ed7e9f7afc0f27985623a97
+Emscripten 7.0.0; see upstream build script for instructions and modifications.
+DirectBible changes only the independent worker integration.
+
+Download corresponding source and build materials from source/espeak-ng-source.tar.gz and source/offline-speech-build-source.tar.gz.
+3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986  OFFLINE-SPEECH-LICENSE.txt
+5da62c4d6af424cf8236dd4952326f28b328eb37c83f423a1c889435a97b5bc8  espeak-ng-source.tar.gz
+2db25df1eb8bfe39e515d9004da558d7932c4721dc4ede4216fecb0dcc784436  offline-speech-build-source.tar.gz
