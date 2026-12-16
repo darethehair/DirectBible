@@ -29,3 +29,7 @@ See preservation/README.md and the exact NT/OT snapshots. Read preserved AGENTS.
 ## Independence acceptance gate
 
 Keep both original repositories intact as historical projects. Demonstrate independence through cold builds, all active verification workflows, clean installs, full updates, runtime feature checks with legacy access blocked, and verified backup recovery. Inventory external models, images, audio, map tiles and local manuscript research separately; preserve only where permitted. Historical Git refs and untracked/conversation-only materials require separate recovery. Keep private archives and source notices intact.
+
+## Study references and historical Jerusalem
+
+Explore now includes Divine Names & Titles and Historical Jerusalem. The c. AD 30 city view is an original illustrative schematic with independently positioned site markers, major districts, valleys, Temple precinct and explicitly conjectural First/Second Wall routes. It omits the later Third Wall. Detailed source-map georeferencing, archaeological review and the David, Solomon, Nehemiah and pre-AD 70 layers remain future work. The schematic is not a surveyed reconstruction.
