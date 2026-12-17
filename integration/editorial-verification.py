@@ -47,11 +47,14 @@ def fingerprint(root, manifest=False):
                  'nt-reviewed-literal-spans.json', 'nt-variant-spillover-edits.json'):
         file('test/' + name, HERE / name)
 
-    add('python', sys.version.encode())
-    add('platform', platform.platform().encode())
-    add('runner', os.environ.get('RUNNER_NAME', '').encode())
+    # Hosted runner identity is not a software compatibility property.
+    # Retain the OS/kernel, Python, dependency and browser checks.
+    environment = {'python': sys.version, 'platform': platform.platform()}
     for package in ('playwright', 'greenlet', 'pyee'):
-        add(package, importlib.metadata.version(package).encode())
+        environment[package] = importlib.metadata.version(package)
+    print('Editorial fingerprint environment: ' + json.dumps(environment, sort_keys=True), file=sys.stderr)
+    for label, value in environment.items():
+        add(label, value.encode())
     with sync_playwright() as w:
         executable = Path(os.environ.get('CHROMIUM') or w.chromium.executable_path)
         file('chromium', executable.resolve(strict=True))
