@@ -87,6 +87,11 @@ class TestPlan(unittest.TestCase):
     def test_removed_verse(self):
         self.build([self.new])
         with self.assertRaises(m.FullRequired): self.plan()
+    def test_native_split_reference_forms(self):
+        for ref in ('lxx/swete/Gen/3/1/p1','lxx/swete/1Kgs/2/35I','lxx/swete/1Kgs/2/46j/p1'):
+            self.assertIsNotNone(m.REF.fullmatch(ref))
+        for ref in ('lxx/swete/Gen/3/1/src/1/1','lxx/swete/Gen/3/1/p0','lxx/swete/Gen/3/1/unknown'):
+            self.assertIsNone(m.REF.fullmatch(ref))
     def test_actual_case_inventory(self):
         ns,_=m.browser_parts()
         result=m.select_tables(ns,{REF})
