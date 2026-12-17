@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 29981445a0c05122ec64674c9e7bc6a9d6c0cb74
+          ref: 1d85e5afc79891043b12da1bf49589b334c75ddb
           persist-credentials: false
       - name: Verify and stage permanent DirectBible reader inputs
         run: |
