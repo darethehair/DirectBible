@@ -1,0 +1,221 @@
+"""Exact native-editorial evidence across branches, independent of SW-only changes.
+
+A prior cold result can satisfy only the native editorial browser gate; all
+reader, offline, structural, publishing and release checks still run. No
+synthetic legacy marker is written. Unknown inputs or unavailable proof: cold.
+"""
+import hashlib
+import hmac
+import json
+import os
+from pathlib import Path
+import re
+import sys
+from io import BytesIO
+import zipfile
+
+import editorial_receipt as proof
+from receipt_transport import Actions, bounded, REPO, REPOSITORY_ID, WORKFLOW_ID, MAX_JSON
+
+HEX = re.compile(r'[0-9a-f]{64}')
+SHA = re.compile(r'[0-9a-f]{40}')
+# This exact reviewed browser source creates its only page with
+# service_workers='block'. It never requests either service worker script.
+BLOCKED_BROWSER = 'd77a5b9762cc763cdff02a18a62d0cff51064c07c9c3bd1ac1db6ceb5dfafa4b'
+SW_FILES = {'nt/sw.js', 'ot/sw.js'}
+ENV_KEYS = {'python', 'platform', 'playwright', 'greenlet', 'pyee'}
+PREFIX = 'directbible-native-editorial-v1-'
+COLD = 'Verify native editorial links on desktop and mobile'
+SAVE = 'Save successful exact editorial audit'
+RECORD = 'Record reusable native editorial evidence'
+UPLOAD = 'Upload reusable native editorial evidence'
+# Manually reviewed, durable evidence from the actual successful v0.3.6 cold
+# run. Both full inventories (v0.3.5 and v0.3.6) differ ONLY in ot/sw.js;
+# their projected digests are identical. The artifact checksum, run, exact
+# commit and job are pinned here; no marker from an unexecuted audit is made.
+BASELINE = {
+    'digest': '8818e8a63c922b4acf4de9ee7ef89d52a8db3dfe3a71aa611eb3461bb0077160',
+    'run': 50160365152, 'attempt': 1, 'job': 154681337951,
+    'sha': '11f77d27cd180d603e945bccecf43e6dbd58d4ee',
+    'branch': 'release/combined-v0.3.6', 'artifact': 17165532827,
+    'artifact_sha256': 'c50900945b8913d7eddff7b032a0dc700826a36197e2198b8035ccf31c0d08f5',
+    'manifest_sha256': 'b62e2aab3f918d62f80f8303cc009fe35d9740631b68925cedfea38d3b549842',
+    'legacy_digest': 'c6368577a60c69b0a7e378b563d8b05697e8cd3aa960f5b5f601b69b746b1c52',
+    'widths': [1280,390],
+}
+
+def projection(files, environment):
+    if (type(files) is not dict or not files or
+        any(type(k) is not str or not k or type(v) is not str or not HEX.fullmatch(v)
+            for k,v in files.items()) or
+        not {'test/editorial-browser.py','test/editorial-verification.py','chromium'} <= files.keys() or
+        not SW_FILES <= files.keys() or
+        type(environment) is not dict or set(environment) != ENV_KEYS or
+        any(type(v) is not str or not v for v in environment.values())):
+        raise ValueError('invalid editorial fingerprint inventory')
+    selected = dict(files)
+    if selected['test/editorial-browser.py'] == BLOCKED_BROWSER:
+        for path in SW_FILES:
+            del selected[path]
+    value = {'schema':1, 'files':selected, 'environment':environment}
+    return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),
+                                    ensure_ascii=True).encode()).hexdigest()
+
+def load_projection(manifest, env_log):
+    files=json.loads(Path(manifest).read_text(),object_pairs_hook=proof.duplicate_free)
+    prefix='Editorial fingerprint environment: '
+    rows=[line[len(prefix):] for line in Path(env_log).read_text().splitlines()
+          if line.startswith(prefix)]
+    if len(rows)!=1:
+        raise ValueError('missing or ambiguous environment')
+    return projection(files,json.loads(rows[0],object_pairs_hook=proof.duplicate_free))
+
+def get(api,path):
+    with api.request(path) as response:
+        if response.status != 200:
+            raise ValueError('invalid API status')
+        return json.loads(bounded(response,MAX_JSON),object_pairs_hook=proof.duplicate_free)
+
+def step_ok(job,name):
+    rows=[s for s in job.get('steps',[]) if s.get('name')==name]
+    return len(rows)==1 and rows[0].get('status')=='completed' and rows[0].get('conclusion')=='success'
+
+def run_ok(run, run_id, sha, branch, attempt):
+    return (proof.positive(run_id) and proof.positive(attempt)
+        and type(sha) is str and SHA.fullmatch(sha) is not None
+        and type(branch) is str and re.fullmatch(r'(?:main|(?:study|release|dot|feature|integration-fast)/[a-zA-Z0-9._/-]+)',branch) is not None
+        and run.get('id')==run_id and run.get('run_attempt')==attempt
+        and run.get('head_sha')==sha and run.get('head_branch')==branch
+        and run.get('workflow_id')==WORKFLOW_ID
+        and run.get('repository',{}).get('id')==REPOSITORY_ID
+        and run.get('head_repository',{}).get('id')==REPOSITORY_ID
+        and run.get('event') in ('push','workflow_dispatch')
+        and run.get('path') in (proof.WORKFLOW_PATH,proof.WORKFLOW_PATH+'@'+branch)
+        and run.get('status')=='completed' and run.get('conclusion')=='success')
+
+def job_ok(job,run_id,sha,branch,new):
+    return (proof.positive(job.get('id')) and job.get('run_id')==run_id
+        and job.get('head_sha')==sha and job.get('head_branch')==branch
+        and job.get('name')==proof.JOB_KEY and job.get('status')=='completed'
+        and job.get('conclusion')=='success'
+        and all(step_ok(job,n) for n in ((COLD,SAVE,RECORD,UPLOAD) if new else (COLD,SAVE))))
+
+def verified_job(api,run_id,sha,branch,attempt,new):
+    run=get(api,f'/actions/runs/{run_id}')
+    if not run_ok(run,run_id,sha,branch,attempt):
+        return None
+    jobs=api.list(f'/actions/runs/{run_id}/attempts/{attempt}/jobs','jobs')
+    matches=[j for j in jobs if job_ok(j,run_id,sha,branch,new)]
+    return matches[0] if len(matches)==1 else None
+
+def receipt(digest,run_id,attempt,sha,branch):
+    return dict(schema=1,execution='cold-full',digest=digest,run_id=run_id,
+                attempt=attempt,sha=sha,branch=branch,widths=[1280,390],
+                repository_id=REPOSITORY_ID,workflow_id=WORKFLOW_ID)
+
+def read_receipt(archive, expected_hash):
+    if (not isinstance(archive,bytes) or not 1<=len(archive)<=proof.LIMIT or
+        not isinstance(expected_hash,str) or not hmac.compare_digest(
+            'sha256:'+hashlib.sha256(archive).hexdigest(), expected_hash)):
+        raise ValueError('receipt archive checksum changed')
+    with zipfile.ZipFile(BytesIO(archive)) as z:
+        rows=z.infolist()
+        if len(rows)!=1 or rows[0].filename!='native-editorial.json' or not 1<=rows[0].file_size<=4096 or rows[0].flag_bits&1:
+            raise ValueError('invalid receipt members')
+        value=json.loads(z.read(rows[0]).decode(),object_pairs_hook=proof.duplicate_free)
+    return value
+
+def candidate(api,artifact,digest,current_run):
+    src=artifact.get('workflow_run',{})
+    rid=src.get('id')
+    if (not proof.positive(rid) or rid==current_run or
+        src.get('repository_id')!=REPOSITORY_ID or src.get('head_repository_id')!=REPOSITORY_ID or
+        artifact.get('name')!=PREFIX+digest or artifact.get('expired') is not False or
+        not proof.positive(artifact.get('id')) or not proof.positive(artifact.get('size_in_bytes')) or
+        artifact['size_in_bytes']>proof.LIMIT):
+        return False
+    value=read_receipt(api.archive(artifact['id']),artifact.get('digest'))
+    if type(value) is not dict or not proof.positive(value.get('attempt')):
+        return False
+    expected=receipt(digest,rid,value['attempt'],src.get('head_sha'),src.get('head_branch'))
+    if set(value)!=set(expected) or any(type(value[k]) is not type(v) or value[k]!=v for k,v in expected.items()) or any(type(w) is not int for w in value['widths']):
+        return False
+    job=verified_job(api,rid,expected['sha'],expected['branch'],expected['attempt'],True)
+    if not job:
+        return False
+    created=proof.timestamp(artifact['created_at'])
+    return proof.timestamp(job['started_at'])<=created<=proof.timestamp(job['completed_at'])
+
+def lookup(api,digest,current_run):
+    if not HEX.fullmatch(digest):
+        return None
+    # A reviewed baseline is durable even after Actions expires the archive.
+    # Its successful run and exact cold job must still be independently verified.
+    if digest==BASELINE['digest'] and current_run!=BASELINE['run']:
+        b=BASELINE
+        try:
+            job=verified_job(api,b['run'],b['sha'],b['branch'],b['attempt'],False)
+            if job and job['id']==b['job']:
+                return b['run']
+        except (AttributeError,KeyError,OSError,RuntimeError,TypeError,ValueError):
+            pass
+    try:
+        artifacts=api.list('/actions/artifacts','artifacts',name=PREFIX+digest)
+        for a in artifacts:
+            try:
+                if candidate(api,a,digest,current_run):
+                    return a['workflow_run']['id']
+            except (AttributeError,KeyError,OSError,RuntimeError,TypeError,ValueError,zipfile.BadZipFile):
+                continue
+    except (AttributeError,KeyError,OSError,RuntimeError,TypeError,ValueError):
+        pass
+    return None
+
+def emit(digest,legacy,marker,dest):
+    if not HEX.fullmatch(digest) or not HEX.fullmatch(legacy):
+        raise ValueError('invalid digest')
+    if json.loads(Path(marker).read_text(),object_pairs_hook=proof.duplicate_free)!={'schema':1,'digest':legacy,'passed_widths':[1280,390]}:
+        raise ValueError('missing exact cold marker')
+    if (os.environ.get('GITHUB_REPOSITORY')!=REPO or
+        int(os.environ.get('GITHUB_REPOSITORY_ID','0'))!=REPOSITORY_ID or
+        os.environ.get('GITHUB_JOB')!=proof.JOB_KEY or
+        os.environ.get('GITHUB_EVENT_NAME') not in ('push','workflow_dispatch') or
+        os.environ.get('GITHUB_SHA')!=os.environ.get('GITHUB_WORKFLOW_SHA')):
+        raise ValueError('unsupported producer context')
+    ref=os.environ['GITHUB_REF']
+    if not ref.startswith('refs/heads/'):
+        raise ValueError('unsupported producer ref')
+    value=receipt(digest,int(os.environ['GITHUB_RUN_ID']),int(os.environ['GITHUB_RUN_ATTEMPT']),
+                  os.environ['GITHUB_SHA'],ref[len('refs/heads/'):])
+    dest=Path(dest)
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    with dest.open('x') as f:
+        json.dump(value,f,sort_keys=True)
+
+def main(argv):
+    cmd,*args=argv
+    if cmd=='digest' and len(args)==2:
+        print(load_projection(*args))
+    elif cmd=='lookup' and len(args)==1:
+        # The workflow separately bypasses all reuse on force-cold dispatch.
+        if (os.environ.get('GITHUB_REPOSITORY')!=REPO or
+            int(os.environ.get('GITHUB_REPOSITORY_ID','0'))!=REPOSITORY_ID):
+            return 1
+        result=lookup(Actions(os.environ.get('ACTIONS_READ_TOKEN','')),args[0],
+                      int(os.environ.get('GITHUB_RUN_ID','0')))
+        if result is None:
+            print('Native editorial evidence: no verified equivalent cold pass; full audit required.')
+            return 1
+        print(f'Native editorial evidence: verified both viewports from successful run {result}.')
+    elif cmd=='emit' and len(args)==4:
+        emit(*args)
+    else:
+        raise ValueError('invalid evidence command')
+    return 0
+
+if __name__=='__main__':
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except (AttributeError,ImportError,IndexError,KeyError,OSError,RuntimeError,TypeError,ValueError,zipfile.BadZipFile):
+        print('Native editorial evidence: invalid or unavailable; do not reuse.',file=sys.stderr)
+        sys.exit(1)
