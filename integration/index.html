@@ -1436,7 +1436,7 @@ function nativeReplace(url){
   if(same){w.history.replaceState(null,'',target.href);w.location.reload()}else w.location.replace(target.href);
  }catch{reader.src=target.href}
 }
-function hideChartPages(){for(const id of ['divine-names-page','db-jerusalem','db-genealogies','db-calendar','db-genesis-family','db-historical-scripts']){const el=document.getElementById(id);if(el)el.hidden=true}}
+function hideChartPages(){for(const id of ['divine-names-page','db-jerusalem','db-genealogies','db-calendar','db-genesis-family','db-historical-scripts','db-quotations','db-kings-prophets']){const el=document.getElementById(id);if(el)el.hidden=true}}
 function applyRoute(){
  routeObservedHash=location.hash;
  const serial=++routeSerial;routePending=null;routeCandidate='';request++;resumePending=null;
@@ -1586,6 +1586,8 @@ reader.addEventListener('load',()=>{try{
  add('hc-reader-link','Hebrew Calendar & Festivals',()=>document.dispatchEvent(new Event('directbible-open-calendar')));
  add('gf-reader-link','Genesis Genealogies',()=>document.dispatchEvent(new Event('directbible-open-genesis-family')));
  add('hs-reader-link','Historical Scripts & Manuscripts',()=>document.dispatchEvent(new Event('directbible-open-scripts')));
+ add('qc-reader-link','OT Quotations in the NT',()=>document.dispatchEvent(new Event('directbible-open-quotations')));
+ add('kp-reader-link','Kings & Prophets',()=>document.dispatchEvent(new Event('directbible-open-kings')));
  add('db-study-close','Close',()=>{});
  const b=d.createElement('button');b.id='db-study-tools';b.type='button';b.textContent='Charts';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls',menu.id);b.onclick=()=>menu.showModal();bar.append(b);d.body.append(menu);
  }catch{}});
@@ -1877,6 +1879,39 @@ document.body.append(page);
 function open(){if(!reader.hidden){remember();if(routeCandidate)writeRoute(routeCandidate)}hideChartPages();reader.hidden=true;startup.hidden=true;picker.hidden=true;pickerStage=-1;page.hidden=false;writeRoute('#charts/historical-scripts');page.scrollTop=0}
 function close(){page.hidden=true;if(active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus();remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
 page.querySelector('#hs-close').onclick=close;page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('directbible-open-scripts',open);chartRoutes.set('historical-scripts',open);
+})();
+
+
+(function quotationChart(){
+const page=document.createElement('section');page.id='db-quotations';page.hidden=true;page.innerHTML='<style>#db-quotations{flex:1;min-height:0;overflow:auto;padding:1rem;background:var(--bg)}#db-quotations .qc-wrap{max-width:76rem;margin:auto}#db-quotations .qc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem}#db-quotations article{border:1px solid var(--line);border-radius:.6rem;padding:.8rem;background:var(--paper)}#db-quotations .qc-controls{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}#db-quotations .qc-original{font-size:1.3rem;white-space:pre-wrap}#db-quotations select{max-width:100%}</style><div class="qc-wrap"><button id="qc-close">Back</button><h1>Old Testament Quotations in the New Testament</h1><p>Compare the actual native texts and DirectBible translations. The existing editorial Connections index supplies the references and provisional categories; this is not a certified exhaustive quotation catalogue. Similar wording does not establish which manuscript a writer used.</p><div class="qc-controls"><select id="qc-type" aria-label="Connection category"></select><input id="qc-search" placeholder="Filter by book or phrase" aria-label="Filter quotations"><select id="qc-choice" aria-label="Select passage"></select></div><p id="qc-count"></p><p id="qc-note"></p><div class="qc-grid" id="qc-grid"></div></div>';
+document.body.append(page);
+const q=id=>page.querySelector('#qc-'+id),kind=r=>r[4]||'Candidate';const rows=scriptureConnections;let token=0,filtered=[];
+for(const type of ['Quotation','All types',...new Set(rows.map(kind).filter(x=>x!=='Quotation'))]){const o=document.createElement('option');o.textContent=type;q('type').append(o)}
+function filter(){const term=q('search').value.toLowerCase();filtered=rows.map((r,i)=>[r,i]).filter(([r])=>(q('type').value==='All types'||kind(r)===q('type').value)&&r.join(' ').toLowerCase().includes(term));q('choice').replaceChildren();for(const [r,i] of filtered){const o=document.createElement('option');o.value=i;o.textContent=r[0]+' ↔ '+r[1];q('choice').append(o)}q('count').textContent=filtered.length+' indexed connections';}
+async function show(){const t=++token,r=rows[Number(q('choice').value)];q('grid').replaceChildren();if(!filtered.length||!r){q('note').textContent='No matching connections.';return}q('note').textContent=kind(r)+' · '+r[3];writeRoute('#charts/ot-quotations/'+q('choice').value);for(const [ed,ref,label] of [['mt',r[1],'Hebrew MT'],['lxx',r[2],'Greek LXX'],['nt',r[0],'Greek NT']]){const card=document.createElement('article'),h=document.createElement('h2'),status=document.createElement('p');h.textContent=label+' · '+ref;status.textContent='Loading…';card.append(h,status);q('grid').append(card);comparisonLayers(ref,ed).then(layers=>{if(t!==token)return;status.remove();for(const [i,label] of ['Original','Transliteration','Literal translation','Direct translation'].entries()){const caption=document.createElement('small'),p=document.createElement('p');caption.textContent=label;p.textContent=layers[i];if(i===0){p.className='qc-original';if(ed==='mt')p.dir='rtl'}card.append(caption,p)}}).catch(e=>{if(t===token)status.textContent=e.message})}}
+function open(id){if(!reader.hidden){remember();if(routeCandidate)writeRoute(routeCandidate)}hideChartPages();reader.hidden=true;startup.hidden=true;picker.hidden=true;pickerStage=-1;page.hidden=false;q('search').value='';q('type').value='Quotation';if(id!==undefined&&id!==''&&rows[Number(id)])q('type').value=kind(rows[Number(id)]);filter();if(id!==undefined&&filtered.some(x=>String(x[1])===String(id)))q('choice').value=id;show()}
+function close(){++token;page.hidden=true;if(active){reader.hidden=false;remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
+q('type').onchange=q('search').oninput=()=>{filter();show()};q('choice').onchange=show;q('close').onclick=close;page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('directbible-open-quotations',()=>open());chartRoutes.set('ot-quotations',open);
+})();
+(function kingsProphets(){
+const page=document.createElement('section');page.id='db-kings-prophets';page.hidden=true;page.innerHTML='<style>#db-kings-prophets{flex:1;min-height:0;overflow:auto;padding:1rem;background:var(--bg)}#db-kings-prophets .kp-wrap{max-width:76rem;margin:auto}#db-kings-prophets table{width:100%;border-collapse:collapse}#db-kings-prophets td,#db-kings-prophets th{padding:.65rem;border:1px solid var(--line);vertical-align:top;text-align:left}#db-kings-prophets a{color:var(--accent)}#db-kings-prophets .kp-scroll{overflow:auto}#db-kings-prophets table{min-width:560px}</style><div class="kp-wrap"><button id="kp-close">Back</button><h1>Kings &amp; Prophets</h1><p>Parallel historical periods of Israel and Judah. Dates are approximate BCE anchors, not a definitive regnal chronology; co-regencies and disputed synchronisms complicate exact dating. Names within a cell follow succession, not necessarily simultaneous reigns.</p><div class="kp-scroll"><table><thead><tr><th>Period (BCE)</th><th>Israel / united monarchy</th><th>Judah</th><th>Prophets and events</th></tr></thead><tbody id="kp-rows"></tbody></table></div><p>After the fall of Samaria, Judah continued until the Babylonian destruction of Jerusalem. Prophetic ministries sometimes span more than one period; the table places them approximately rather than assigning exact dates.</p></div>';
+document.body.append(page);
+const a=(label,b,c,v)=>'<a href="#ot/'+b+'/'+c+'/'+v+'">'+label+'</a>';
+const k=(label,c,v)=>a(label,'1-kings',c,v),j=(label,c,v)=>a(label,'2-kings',c,v);
+const periods=[
+['c. 1050–930',a('Saul','1-samuel',10,1)+' · '+a('David','2-samuel',5,3)+' · '+k('Solomon',1,39),'United monarchy',a('Samuel','1-samuel',3,20)+' · '+a('Nathan','2-samuel',12,1)],
+['c. 930–885',k('Jeroboam I',12,20)+' · '+k('Nadab',15,25)+' · '+k('Baasha',15,33)+' · '+k('Elah',16,8)+' · '+k('Zimri',16,15)+' · '+k('Tibni (rival)',16,21),k('Rehoboam',12,1)+' · '+k('Abijam',15,1)+' · '+k('Asa',15,9),k('Ahijah',14,2)+' · '+k('Shemaiah',12,22)+' · '+k('Jehu son of Hanani',16,1)],
+['c. 885–841',k('Omri',16,23)+' · '+k('Ahab',16,29)+' · '+k('Ahaziah',22,51)+' · '+j('Joram',3,1),k('Asa',15,9)+' · '+k('Jehoshaphat',22,41)+' · '+j('Jehoram',8,16)+' · '+j('Ahaziah',8,25),k('Elijah',17,1)+' · '+k('Micaiah',22,8)+' · '+j('Elisha',2,15)],
+['c. 841–790',j('Jehu',9,6)+' · '+j('Jehoahaz',13,1)+' · '+j('Jehoash',13,10),j('Athaliah',11,3)+' · '+j('Joash',12,1)+' · '+j('Amaziah',14,1),j('Elisha',13,14)+' · '+a('Zechariah son of Jehoiada','2-chronicles',24,20)],
+['c. 790–722',j('Jeroboam II',14,23)+' · '+j('Zechariah',15,8)+' · '+j('Shallum',15,13)+' · '+j('Menahem',15,17)+' · '+j('Pekahiah',15,23)+' · '+j('Pekah',15,27)+' · '+j('Hoshea',17,1),j('Uzziah / Azariah',15,1)+' · '+j('Jotham',15,32)+' · '+j('Ahaz',16,1)+' · '+j('Hezekiah',18,1),a('Jonah','jonah',1,1)+' · '+a('Amos','amos',1,1)+' · '+a('Hosea','hosea',1,1)+' · '+a('Isaiah','isaiah',1,1)+' · '+a('Micah','micah',1,1)+' · '+j('Samaria falls (722/721)',17,6)],
+['c. 722–640','Assyrian rule',j('Hezekiah',18,1)+' · '+j('Manasseh',21,1)+' · '+j('Amon',21,19),a('Isaiah','isaiah',36,1)+' · '+a('Micah','micah',1,1)+' · '+j('Sennacherib’s campaign (701)',18,13)],
+['c. 640–586','Assyria gives way to Babylon',j('Josiah',22,1)+' · '+j('Jehoahaz',23,31)+' · '+j('Jehoiakim',23,36)+' · '+j('Jehoiachin',24,8)+' · '+j('Zedekiah',24,18),a('Zephaniah','zephaniah',1,1)+' · '+a('Nahum','nahum',1,1)+' · '+a('Huldah','2-kings',22,14)+' · '+a('Jeremiah','jeremiah',1,2)+' · '+a('Habakkuk','habakkuk',1,1)+' · '+a('Ezekiel','ezekiel',1,1)+' · '+j('Jerusalem falls (587/586)',25,8)],
+['c. 586–515','Babylon, then Persia','Exile and return',a('Daniel','daniel',1,1)+' · '+a('Ezekiel','ezekiel',40,1)+' · '+a('Return under Cyrus','ezra',1,1)+' · '+a('Haggai','haggai',1,1)+' · '+a('Zechariah','zechariah',1,1)+' · '+a('Second Temple completed','ezra',6,15)]
+];
+page.querySelector('#kp-rows').innerHTML=periods.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+function open(){if(!reader.hidden){remember();if(routeCandidate)writeRoute(routeCandidate)}hideChartPages();reader.hidden=true;startup.hidden=true;picker.hidden=true;pickerStage=-1;page.hidden=false;writeRoute('#charts/kings-prophets');page.scrollTop=0}
+function close(){page.hidden=true;if(active){reader.hidden=false;remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
+page.querySelector('#kp-close').onclick=close;page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('directbible-open-kings',open);chartRoutes.set('kings-prophets',open);
 })();
 
 if(location.hash)applyRoute();
