@@ -224,6 +224,20 @@
   activeMatch={mode,key};
   rows=found||[];offset=0;results.replaceChildren();panel.querySelector('#wordShown').textContent='';status.textContent=label+' — '+rows.reduce((sum,r)=>sum+r[1],0)+' occurrences in '+rows.length+' verses.';appendPage();
  }
+ function romanAlternatives(d,key){
+  if(Object.hasOwn(d.indexes.roman,key))return [];
+  const simplify=s=>norm(s).replace(/ch/g,'kh');
+  return Object.keys(d.indexes.roman).filter(k=>simplify(k)===simplify(key));
+ }
+ function offerRomanAlternatives(d,key,raw){
+  const candidates=romanAlternatives(d,key);
+  for(const k of candidates){
+   const button=document.createElement('button');button.type='button';
+   button.textContent='Transliteration: '+k+' ('+d.indexes.roman[k].length+' verses)';
+   button.onclick=()=>showRows(d.indexes.roman[k],raw+' · '+k,'roman',k);choices.append(button);
+  }
+  return candidates;
+ }
  async function search(){
   const generation=++searchGeneration, raw=query.value.trim(), mode=kind.value;
   choices.replaceChildren();results.replaceChildren();panel.querySelector('#wordShown').textContent='';more.hidden=true;rows=[];offset=0;
@@ -248,7 +262,10 @@
      const ids=[...new Set([...(d.greekIds[key]||[]),...(d.romanIds[key]||[])])];
      for(const [k,label] of options){const b=document.createElement("button");b.type="button";b.textContent=label+" ("+d.indexes[k][parts[0]].length+" verses)";b.onclick=()=>{kind.value=k;void search()};choices.append(b)}
      if(ids.length){const b=document.createElement("button");b.type="button";b.textContent="Related Greek inflections";b.onclick=()=>{kind.value="lexical";void search()};choices.append(b)}
+     const alternatives=offerRomanAlternatives(d,parts[0],raw);
      if(options.length){const [k,label]=options[0];showRows(d.indexes[k][parts[0]],raw+" · "+label,k,parts[0]);return}
+     if(alternatives.length===1){const k=alternatives[0];showRows(d.indexes.roman[k],raw+" · "+k,"roman",k);return}
+     if(alternatives.length>1){status.textContent="Choose a matching transliteration spelling.";return}
      if(ids.length){kind.value="lexical";void search();return}
     }
     if(/^G\d{1,4}[A-Z]?$/i.test(raw)){kind.value="lexical";void search();return}
@@ -256,7 +273,13 @@
    }
    if(mode!=='lexical'){
     if(parts.length!==1){status.textContent='Enter one word at a time.';return}
-    const found=Object.hasOwn(d.indexes[mode],parts[0])?d.indexes[mode][parts[0]]:[];showRows(found,raw,mode,parts[0]);
+    const found=Object.hasOwn(d.indexes[mode],parts[0])?d.indexes[mode][parts[0]]:[];
+    if(mode==='roman'&&!found.length){
+     const alternatives=offerRomanAlternatives(d,parts[0],raw);
+     if(alternatives.length===1){const k=alternatives[0];showRows(d.indexes.roman[k],raw+' · '+k,'roman',k);return}
+     if(alternatives.length>1){status.textContent='Choose a matching transliteration spelling.';return}
+    }
+    showRows(found,raw,mode,parts[0]);
     if(!found.length){const b=document.createElement("button");b.type="button";b.textContent="Try all word types";b.onclick=()=>{kind.value="auto";void search()};choices.append(b)}
     if((mode==="greek"||mode==="roman")&&(d.greekIds[key]?.length||d.romanIds[key]?.length)){const b=document.createElement("button");b.type="button";b.textContent="Find related Greek inflections";b.onclick=()=>{kind.value="lexical";void search()};choices.append(b)}
     return;

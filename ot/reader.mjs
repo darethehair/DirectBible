@@ -608,6 +608,11 @@ function renderCompactProse(){
 const $=id=>document.getElementById(id);
 let corpus=[], picking=false, hits=[], shown=0;
 const norm=s=>String(s||'').normalize('NFD').toLowerCase().replace(/\p{M}/gu,'').replace(/ς/g,'σ').trim();
+
+const romanBase=s=>norm(s).replace(/[ʾʿʼ‘’']/gu,'').replace(/ə/g,'e');
+const romanKey=s=>{const k=romanBase(s);return k==='yahweh'||k==='yehwah'?'yahwah':k==='adonai'?'adonay':k};
+const greekRomanKey=s=>romanBase(s).replace(/ch/g,'kh');
+const romanEqual=(a,b,v)=>{const key=tradition(v)==='lxx'?greekRomanKey:romanKey;return Boolean(key(a))&&key(a)===key(b)};
 const words=s=>norm(s).match(/[\p{L}\p{N}]+(?:[ʾʿ’'][\p{L}\p{N}]+)*/gu)||[];
 const components=v=>v.source_tokens.flatMap(w=>w.components?.length?w.components:[w]).filter(w=>w.language);
 const tradition=v=>v.id.split('/')[0];
@@ -719,7 +724,7 @@ function phraseItems(v,k,parts){
  const items=original?components(v):v.layers[k].tokens;
  const sequence=[...text.matchAll(/[\p{L}\p{M}\p{N}ʾʿ]+(?:[’'][\p{L}\p{M}\p{N}ʾʿ]+)*/gu)].map(m=>({word:norm(m[0]),start:Array.from(text.slice(0,m.index)).length,end:Array.from(text.slice(0,m.index+m[0].length)).length})).filter(w=>w.word);
  const matches=new Set();
- for(let i=0;i<=sequence.length-parts.length;i++)if(parts.every((w,j)=>w===sequence[i+j].word)){
+ for(let i=0;i<=sequence.length-parts.length;i++)if(parts.every((w,j)=>k==='transliteration'?romanEqual(w,sequence[i+j].word,v):w===sequence[i+j].word)){
   const a=sequence[i].start,b=sequence[i+parts.length-1].end;
   for(const item of items)if(item.start<b&&item.end>a&&item.kind!=="punctuation")matches.add(item);
  }
@@ -746,12 +751,12 @@ function searchLoaded(){
    if(phrase)matched=phraseItems(v,k,parts);
    else if(k==='original'){matched=v.source_tokens.filter(w=>w.language&&norm(w.surface)===q).flatMap(w=>w.components?.length?w.components:[w]);matched.push(...components(v).filter(w=>norm(w.surface)===q))}
    else if(k==='lemma'){matched=components(v).filter(w=>norm(w.lemma_id)===q||norm(w.lemma_id?.replace(/^[^:]+:/,''))===q)}
-   else matched=(v.layers[k]?.tokens||[]).filter(w=>w.kind!=='punctuation'&&norm(w.surface)===q);
+   else matched=(v.layers[k]?.tokens||[]).filter(w=>w.kind!=='punctuation'&&(k==='transliteration'?romanEqual(w.surface,q,v):norm(w.surface)===q));
    if(matched.length){found.push(k);for(const w of matched){ids.add(w.id);for(const c of linked(v,w.id))ids.add(c.id)}}
   }
   if(found.length)hits.push({v,ids,found});
  }
- $('word-status').textContent=(phrase?'Exact phrase · ':'')+hits.length+' matching native verses in the available draft (MT: '+hits.filter(h=>tradition(h.v)==='mt').length+', LXX: '+hits.filter(h=>tradition(h.v)==='lxx').length+').';appendResults();
+ $('word-status').textContent=(phrase?(mode==='transliteration'?'Transliteration phrase · ':'Phrase · '):'')+hits.length+' matching native verses in the available draft (MT: '+hits.filter(h=>tradition(h.v)==='mt').length+', LXX: '+hits.filter(h=>tradition(h.v)==='lxx').length+').';appendResults();
 }
 function appendResults(){
  for(const {v,ids,found} of hits.slice(shown,shown+40)){
