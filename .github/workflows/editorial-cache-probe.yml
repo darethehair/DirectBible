@@ -1,4 +1,4 @@
-name: Production editorial cache probe
+name: Real staged incremental scope probe
 on:
   push:
     branches: [study/jesus-genealogies]
@@ -6,7 +6,7 @@ on:
 jobs:
   probe:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 10
     permissions:
       contents: read
     env:
@@ -131,3 +131,68 @@ jobs:
           test "$CACHE_HIT" = true || { echo "Exact cache miss; stopping without cold audit"; exit 1; }
           "$DIRECTBIBLE_EDITORIAL_PYTHON" integration/editorial-verification.py check "$RUNNER_TEMP/directbible-editorial-cache/pass.json" "$ACTUAL_DIGEST"
           echo "Production cache reuse verified for both viewports."
+      - name: Test incremental row selection against real staged corpus
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 --no-tags origin d8b0569a888b4648b78e7ff4e3a5294cede97c60
+          git show d8b0569a888b4648b78e7ff4e3a5294cede97c60:integration/editorial_incremental.py > integration/editorial_incremental.py
+          PYTHONPATH=integration "$DIRECTBIBLE_EDITORIAL_PYTHON" - <<'PY'
+          import copy, gzip, json, os, shutil
+          from pathlib import Path
+          import editorial_incremental as m
+
+          before=Path('integrated')
+          after=Path(os.environ['RUNNER_TEMP'])/'incremental-disposable'
+          shutil.copytree(before,after,copy_function=os.link)
+          ref='lxx/swete/Ps/110/2'
+          idx,parts=m.index(before)
+          for part in parts:
+              records=m.rows(before,part)
+              matches=[i for i,r in enumerate(records) if r['id']==ref]
+              if matches:
+                  break
+          else:
+              raise RuntimeError('Expected native verse not found')
+          assert len(matches)==1
+          i=matches[0]
+          old=copy.deepcopy(records[i])
+          modified=copy.deepcopy(old)
+          modified['layers']['direct']['tokens'][0]['surface'] += ' [disposable scope test]'
+          reviewed={ref:{'before':m.row_digest(old),'after':m.row_digest(modified)}}
+          original_name=part['file']
+          index_bytes=(before/m.INDEX).read_bytes()
+          original_sw=(before/m.SW).read_text()
+
+          def stage(row):
+              records[i]=row
+              zipped=gzip.compress(json.dumps(records,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode(),mtime=0)
+              name='verses-'+m.digest(zipped)+'.json.gz'
+              target=after/'ot/corpus'/name
+              if not target.exists():
+                  target.write_bytes(zipped)
+              part['file']=name
+              new_index=json.dumps(idx,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()
+              for p,data in [(after/m.INDEX,new_index),(after/m.SW,original_sw.replace(original_name,name).replace('-aidbt-'+m.digest(index_bytes)[:16],'-aidbt-'+m.digest(new_index)[:16]).encode())]:
+                  tmp=p.with_suffix(p.suffix+'.probe')
+                  tmp.write_bytes(data)
+                  tmp.replace(p)
+              return target
+
+          good=stage(modified)
+          assert m.plan(before,after,reviewed)=={ref}
+          ns,_=m.browser_parts()
+          selected=m.select_tables(ns,{ref})
+          assert ref in selected['SCOPED_ARTICLES_AND_DATIVE_CASES']
+          print('Real staged corpus: exact single-verse scope and mapped regression confirmed.')
+          bad=copy.deepcopy(modified)
+          bad['layers']['direct']['tokens'][0]['surface'] += ' [unexpected]'
+          wrong=stage(bad)
+          good.unlink()
+          try:
+              m.plan(before,after,reviewed)
+          except m.FullRequired as e:
+              print('Real staged unexpected wording rejected:',e)
+          else:
+              raise RuntimeError('unexpected wording accepted')
+          print('Disposable scope probe passed; no editorial marker or release produced.')
+          PY
