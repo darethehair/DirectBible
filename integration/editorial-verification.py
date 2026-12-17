@@ -18,9 +18,10 @@ HERE = Path(__file__).resolve().parent
 WIDTHS = (1280, 390)
 SCHEMA = 1
 
-def fingerprint(root):
+def fingerprint(root, manifest=False):
     from playwright.sync_api import sync_playwright
     digest = hashlib.sha256()
+    files = {}
 
     def add(label, data):
         digest.update(label.encode('utf-8') + b'\0')
@@ -29,7 +30,9 @@ def fingerprint(root):
     def file(label, path):
         with path.open('rb') as stream:
             digest.update(label.encode('utf-8') + b'\0')
-            digest.update(hashlib.file_digest(stream, 'sha256').digest())
+            value = hashlib.file_digest(stream, 'sha256').digest()
+            digest.update(value)
+            files[label] = value.hex()
 
     for edition in ('nt', 'ot'):
         directory = root / edition
@@ -44,11 +47,24 @@ def fingerprint(root):
                  'nt-reviewed-literal-spans.json', 'nt-variant-spillover-edits.json'):
         file('test/' + name, HERE / name)
 
-    add('python', sys.version.encode())
-    add('platform', platform.platform().encode())
-    add('runner', os.environ.get('RUNNER_NAME', '').encode())
+    # Hosted runner identity is not a software compatibility property.
+    # Retain OS userspace, architecture, Python, dependency and browser checks.
+    os_release = platform.freedesktop_os_release()
+    environment = {
+        'python': sys.version,
+        'platform': json.dumps({
+            'system': platform.system(),
+            'distribution': os_release.get('ID'),
+            'version': os_release.get('VERSION_ID'),
+            'architecture': platform.machine(),
+            'libc': platform.libc_ver(),
+        }, sort_keys=True),
+    }
     for package in ('playwright', 'greenlet', 'pyee'):
-        add(package, importlib.metadata.version(package).encode())
+        environment[package] = importlib.metadata.version(package)
+    print('Editorial fingerprint environment: ' + json.dumps(environment, sort_keys=True), file=sys.stderr)
+    for label, value in environment.items():
+        add(label, value.encode())
     with sync_playwright() as w:
         executable = Path(os.environ.get('CHROMIUM') or w.chromium.executable_path)
         file('chromium', executable.resolve(strict=True))
@@ -57,7 +73,7 @@ def fingerprint(root):
         for shell in sorted(browser_dir.glob('chromium_headless_shell-*/**/chrome-headless-shell')):
             if shell.is_file():
                 file('headless/' + shell.relative_to(browser_dir).as_posix(), shell)
-    return digest.hexdigest()
+    return files if manifest else digest.hexdigest()
 
 def expected(digest):
     return {'schema': SCHEMA, 'digest': digest, 'passed_widths': list(WIDTHS)}
@@ -113,6 +129,8 @@ if __name__ == '__main__':
     command, *args = sys.argv[1:]
     if command == 'fingerprint' and len(args) == 1:
         print(fingerprint(Path(args[0])))
+    elif command == 'fingerprint-files' and len(args) == 1:
+        print(json.dumps(fingerprint(Path(args[0]), manifest=True), sort_keys=True))
     elif command == 'check' and len(args) == 2:
         sys.exit(0 if check(Path(args[0]), args[1]) else 1)
     elif command == 'run' and len(args) == 2:

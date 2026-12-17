@@ -27,6 +27,16 @@ try {
  await linkPage.waitForFunction(()=>{const d=document.querySelector("#reader").contentDocument;return d.querySelector("#book")?.value==="john"&&d.querySelector("#chapter")?.value==="3"&&d.querySelector("#verse")?.value==="16"&&d.querySelector("#openTodayReading")?.disabled===false},{},{timeout:60000});
  await linkPage.goto(root+"#ot/genesis/1?reading=mt");
  await linkPage.waitForFunction(()=>{const d=document.querySelector("#reader").contentDocument;return d.querySelector("#book-select")?.value==="Genesis"&&d.querySelector("#chapter-select")?.value==="1"&&d.querySelector("#reading-mode")?.value==="mt"&&d.querySelector("#reader-controls")?.hidden===false},{},{timeout:60000});
+ // A fresh deep link must render Paleo-Hebrew without opening Appearance.
+ await linkPage.goto(root+"#ot/exodus/28/36?reading=mt&script=paleo&mtlayers=original,direct&manuscripts=none");
+ await linkPage.waitForFunction(()=>{const d=document.querySelector("#reader").contentDocument;return d.querySelector("#book-select")?.value==="Exodus"&&d.querySelector("#chapter-select")?.value==="28"&&d.querySelector("#verse-select")?.value==="36"&&d.querySelector("#db-mt-script")?.value==="paleo"&&d.querySelector('.db-paleo-line')?.textContent.includes("𐤒𐤃𐤔")&&d.querySelector('input[data-toggle="mt.original"]')?.checked===true&&d.querySelector('input[data-toggle="mt.transliteration"]')?.checked===false},{},{timeout:60000});
+ await linkPage.waitForFunction(()=>new URLSearchParams(location.hash.split("?")[1]).get("script")==="paleo");
+ await linkPage.reload();
+ await linkPage.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector('.db-paleo-line')?.textContent.includes("𐤒𐤃𐤔"),{},{timeout:60000});
+ await linkPage.goto(root+"#ot/exodus/28/36?reading=mt&script=pointed");
+ await linkPage.waitForFunction(()=>{const d=document.querySelector("#reader").contentDocument;return d.querySelector("#db-mt-script")?.value==="pointed"&&!d.querySelector('.db-paleo-line')},{},{timeout:60000});
+ await linkPage.goto(root+"#nt/john/1/1?layers=original,direct&manuscripts=sinaiticus");
+ await linkPage.waitForFunction(()=>{const d=document.querySelector("#reader").contentDocument;return d.querySelector("#openTodayReading")?.disabled===false&&d.querySelector('input[data-layer="greek"]')?.checked===true&&d.querySelector('input[data-layer="translit"]')?.checked===false&&d.querySelector("#showManuscript")?.checked===true},{},{timeout:60000});
  await linkPage.close();
  const errors=[];
  page.on("pageerror",e=>{errors.push(e.message);console.error(e.message)});
@@ -82,6 +92,27 @@ try {
  assert.equal(await page.locator("#j-map").getAttribute("viewBox"),"0 0 700 660");
  await page.locator("#j-close").click();
  assert.equal(await page.locator("#reader").isVisible(),true);
+ await frame.locator("#db-study-tools").click();
+ await frame.locator("#g-reader-link").click();
+ await page.locator("#db-genealogies").waitFor({state:"visible"});
+ assert.equal(new URL(page.url()).hash,"#charts/genealogies");
+ assert.equal(await page.locator('#db-genealogies [data-g-view="biblical"]').getAttribute("aria-pressed"),"true");
+ assert.equal(await page.locator("#g-content .g-person").count(),119);
+ assert.ok(await page.locator('#g-content a[href="#nt/luke/3/23"]').count());
+ await page.locator('#db-genealogies [data-g-view="maternal"]').click();
+ assert.equal(new URL(page.url()).hash,"#charts/genealogies/maternal");
+ assert.ok((await page.locator("#g-content").innerText()).includes("Proposed daughter of Heli"));
+ await page.locator('#db-genealogies [data-g-view="africanus"]').click();
+ assert.equal(new URL(page.url()).hash,"#charts/genealogies/africanus");
+ assert.ok((await page.locator("#g-content").innerText()).includes("Estha"));
+ await page.goBack();
+ await page.locator('#db-genealogies [data-g-view="maternal"][aria-pressed=true]').waitFor();
+ await page.setViewportSize({width:390,height:844});
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"Genealogy mobile overflow");
+ await page.locator("#g-close").click();
+ assert.equal(await page.locator("#reader").isVisible(),true);
+ await page.setViewportSize({width:1280,height:900});
+
  await frame.locator("#db-study-tools").click();
  await frame.locator("#dn-reader-link").click();
  await page.locator("#dn-map a[href='#dn-theos']").first().click();
@@ -524,7 +555,12 @@ try {
  assert.equal(await frame.locator("#greekFont").inputValue(),"gentium");
  assert.equal(await frame.locator("#englishFont").inputValue(),"georgia");
  await page.waitForFunction(()=>JSON.parse(localStorage.getItem("directbible.last")||"null")?.label==="John 3:16");
+ // A bookmarked passage reloads directly; explicitly test the welcome-screen Resume separately.
+ await page.waitForFunction(()=>location.hash.startsWith("#nt/john/3/16"));
  await page.reload();
+ await page.waitForFunction(()=>{const d=document.querySelector("#reader").contentDocument;return d.querySelector("#openTodayReading")?.disabled===false&&d.querySelector("#book")?.value==="john"&&d.querySelector("#chapter")?.value==="3"&&d.querySelector("#verse")?.value==="16"},{},{timeout:60000});
+ await page.goto(root);
+ await page.locator("#resume").waitFor({state:"visible"});
  assert.equal(await page.locator("#last-passage").textContent(),"John 3:16");
  await page.locator("#resume").click();
  await frame.locator("#book option[value=john]").waitFor({state:"attached",timeout:60000});
@@ -555,7 +591,9 @@ try {
    const q=new URLSearchParams(x.hash.slice(1));
    return q.get("view")==="chapter"&&q.get("reading")==="lxx"&&q.get("ref")==="Genesis 1";
  });
- await page.reload();
+ // Exercise Resume from the unqualified home URL, not a bookmarked route.
+ await page.goto(root);
+ await page.locator("#resume").waitFor({state:"visible"});
  await page.locator("#resume").click();
  await frame.locator('[data-view="chapter"][aria-pressed="true"]').waitFor({timeout:120000});
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#reading-mode")?.value==="lxx");
@@ -569,7 +607,9 @@ try {
    const x=JSON.parse(localStorage.getItem("directbible.last")||"null");
    return x?.key==="ot"&&new URLSearchParams(x.hash.slice(1)).get("view")==="compact";
  });
- await page.reload();
+ // Exercise Resume from the unqualified home URL, not a bookmarked route.
+ await page.goto(root);
+ await page.locator("#resume").waitFor({state:"visible"});
  await page.locator("#resume").click();
  await frame.locator("#compact-prose").waitFor({state:"visible",timeout:120000});
  assert.equal(await frame.locator("#reading-mode").inputValue(),"lxx");
@@ -590,7 +630,9 @@ try {
    const q=new URLSearchParams(x.hash.slice(1));
    return q.get("view")==="range"&&q.get("reading")==="parallel"&&q.get("rangeTradition")==="lxx";
  });
- await page.reload();
+ // Exercise Resume from the unqualified home URL, not a bookmarked route.
+ await page.goto(root);
+ await page.locator("#resume").waitFor({state:"visible"});
  await page.locator("#resume").click();
  await frame.locator("body.range-mode").waitFor({timeout:120000});
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#reading-mode")?.value==="parallel");

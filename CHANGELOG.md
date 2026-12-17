@@ -2,6 +2,15 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.2] — 2026-12-17
+
+- Adds separate Matthew and Luke genealogies and two proposed harmonizations, with Scripture links and unresolved questions noted.
+- Stabilizes exact editorial verification fingerprints across hosted runners.
+
+## [0.3.1] — 2026-12-16
+
+- Shareable Scripture URLs now support pointed, unpointed and Paleo-Hebrew script display, selected text layers and manuscript visibility. Added browser regression cases for direct links and reload.
+
 ## [0.3.0] — 2026-12-16
 
 First numbered public feature release after v0.2.106.
