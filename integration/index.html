@@ -1436,7 +1436,7 @@ function nativeReplace(url){
   if(same){w.history.replaceState(null,'',target.href);w.location.reload()}else w.location.replace(target.href);
  }catch{reader.src=target.href}
 }
-function hideChartPages(){for(const id of ['divine-names-page','db-jerusalem','db-genealogies','db-calendar']){const el=document.getElementById(id);if(el)el.hidden=true}}
+function hideChartPages(){for(const id of ['divine-names-page','db-jerusalem','db-genealogies','db-calendar','db-genesis-family']){const el=document.getElementById(id);if(el)el.hidden=true}}
 function applyRoute(){
  routeObservedHash=location.hash;
  const serial=++routeSerial;routePending=null;routeCandidate='';request++;resumePending=null;
@@ -1584,6 +1584,7 @@ reader.addEventListener('load',()=>{try{
  add('j-reader-link','Historical Jerusalem',()=>document.dispatchEvent(new Event('directbible-open-jerusalem')));
  add('g-reader-link','Genealogies of Jesus',()=>document.dispatchEvent(new Event('directbible-open-genealogies')));
  add('hc-reader-link','Hebrew Calendar & Festivals',()=>document.dispatchEvent(new Event('directbible-open-calendar')));
+ add('gf-reader-link','Genesis Genealogies',()=>document.dispatchEvent(new Event('directbible-open-genesis-family')));
  add('db-study-close','Close',()=>{});
  const b=d.createElement('button');b.id='db-study-tools';b.type='button';b.textContent='Charts';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls',menu.id);b.onclick=()=>menu.showModal();bar.append(b);d.body.append(menu);
  }catch{}});
@@ -1836,6 +1837,29 @@ for(const [id,name,season,harvest] of months){const b=document.createElement('bu
 function open(id='all'){if(id!=='all'&&!months.some(m=>m[0]===id))id='all';if(!reader.hidden){remember();if(routeCandidate)writeRoute(routeCandidate)}hideChartPages();reader.hidden=true;startup.hidden=true;picker.hidden=true;pickerStage=-1;page.hidden=false;for(const b of grid.children)b.setAttribute('aria-pressed',String(b.dataset.month===id));const m=months.find(m=>m[0]===id);detail.innerHTML=(m?'<h2>'+m[1]+'</h2><p>Typical season in the land of Israel: '+m[3]+'.</p>':'<h2>Annual festival cycle</h2>')+festivals.filter(f=>id==='all'||f[0]===id).map(f=>'<article><h3>'+f[1]+'</h3><small>'+f[2]+'</small><p>'+f[3]+'</p><p>'+f[4].join(' · ')+'</p></article>').join('')+(m&&!festivals.some(f=>f[0]===id)?'<p>No annual festival listed here for this month.</p>':'')+(m?'<button id="hc-all">Show all festivals</button>':'');detail.querySelector('#hc-all')?.addEventListener('click',()=>open());writeRoute('#charts/hebrew-calendar'+(id==='all'?'':'/'+id));}
 function close(){page.hidden=true;if(active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus();remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
 page.querySelector('#hc-close').onclick=close;page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('directbible-open-calendar',()=>open());chartRoutes.set('hebrew-calendar',open);
+})();
+
+
+(function genesisGenealogies(){
+const page=document.createElement('section');page.id='db-genesis-family';page.hidden=true;page.setAttribute('aria-labelledby','gf-title');
+page.innerHTML='<style>#db-genesis-family{flex:1;min-height:0;overflow:auto;padding:clamp(1rem,3vw,2rem);background:var(--bg)}#db-genesis-family .gf-wrap{max-width:68rem;margin:auto;line-height:1.55}#db-genesis-family .gf-top,#db-genesis-family .gf-tabs{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}#db-genesis-family .gf-top{justify-content:space-between}#db-genesis-family .gf-tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.7rem}#db-genesis-family article{border:1px solid var(--line);border-radius:.7rem;background:var(--paper);padding:1rem}#db-genesis-family a{color:var(--accent)}#db-genesis-family button[aria-pressed=true]{outline:2px solid var(--accent)}#db-genesis-family .gf-chain{list-style:none;padding:0;text-align:center}#db-genesis-family .gf-chain li+li:before{content:"↓";display:block;color:var(--accent)}#db-genesis-family .gf-chain a{display:block;border:1px solid var(--line);border-radius:.4rem;padding:.35rem}</style><div class="gf-wrap"><div class="gf-top"><h1 id="gf-title">Genesis Genealogies</h1><button id="gf-close">Back</button></div><p>Follow the families recorded in Genesis. Select a name to open its biblical reference. These charts show recorded relationships, not a complete census or a calculated creation date.</p><div class="gf-tabs" id="gf-tabs"></div><div id="gf-content"></div></div>';
+document.body.append(page);
+const a=(name,c,v)=>'<a href="#ot/genesis/'+c+'/'+v+'">'+name+'</a>';
+const chain=rows=>'<ol class="gf-chain">'+rows.map(([n,c,v])=>'<li>'+a(n,c,v)+'</li>').join('')+'</ol>';
+const panel=(title,body)=>'<article><h2>'+title+'</h2>'+body+'</article>';
+const grid=items=>'<div class="gf-tree">'+items.join('')+'</div>';
+const views={
+adam:()=>grid([panel('Adam through Seth',chain([['Adam',5,3],['Seth',5,6],['Enosh',5,9],['Kenan',5,12],['Mahalalel',5,15],['Jared',5,18],['Enoch',5,21],['Methuselah',5,25],['Lamech',5,28],['Noah',5,29]])),panel('Cain’s line',chain([['Adam',4,1],['Cain',4,17],['Enoch',4,17],['Irad',4,18],['Mehujael',4,18],['Methushael',4,18],['Lamech',4,19]])+'<p>Through Adah: '+a('Jabal and Jubal',4,'20-21')+'. Through Zillah: '+a('Tubal-cain and Naamah',4,22)+'.</p><p>'+a('Abel',4,2)+' is also named as a son of Adam and Eve; no descendants are recorded.</p>')]),
+nations:()=>grid([panel('Japheth', '<p>'+a('Japheth',10,2)+' → '+a('Gomer, Magog, Madai, Javan, Tubal, Meshech, Tiras',10,2)+'</p><p>'+a('Gomer’s descendants',10,3)+' · '+a('Javan’s descendants',10,4)+'</p>'),panel('Ham','<p>'+a('Ham',10,6)+' → '+a('Cush, Mizraim, Put, Canaan',10,6)+'</p><p>'+a('Cush and Nimrod',10,'7-12')+' · '+a('Mizraim’s descendants',10,'13-14')+' · '+a('Canaan’s descendants',10,'15-19')+'</p>'),panel('Shem','<p>'+a('Shem',10,22)+' → '+a('Elam, Asshur, Arpachshad, Lud, Aram',10,22)+'</p><p>'+a('Aram’s descendants',10,23)+' · '+a('Eber, Peleg and Joktan',10,'24-30')+'</p>')])+'<p>Genesis 10 describes peoples, territories and kinship. These ancient names should not be treated as precise equivalents of modern nations or ethnic groups.</p>',
+abraham:()=>grid([panel('Shem to Abraham',chain([['Shem',11,10],['Arpachshad',11,12],['Shelah',11,14],['Eber',11,16],['Peleg',11,18],['Reu',11,20],['Serug',11,22],['Nahor',11,24],['Terah',11,26],['Abram / Abraham',11,27]])),panel('Terah’s family','<p>'+a('Terah',11,27)+' → Abram, Nahor and Haran.</p><p>Haran → '+a('Lot, Milcah and Iscah',11,'27-29')+'.</p><p>Abraham and Sarah → '+a('Isaac',21,'1-3')+'. Abraham and Hagar → '+a('Ishmael',16,15)+'. Abraham and Keturah → '+a('six sons',25,'1-4')+'.</p><p>'+a('Ishmael’s twelve sons',25,'12-16')+'</p>')])+'<p><strong>Textual difference:</strong> the Septuagint tradition includes an additional Cainan between Arpachshad and Shelah in Genesis 11, also reflected in <a href="#nt/luke/3/36">Luke 3:36</a>. The Masoretic list above does not. Ages at fatherhood also differ across textual traditions; this chart does not combine their chronologies.</p>',
+israel:()=>grid([panel('Isaac and Rebekah','<p>'+a('Isaac and Rebekah',25,'19-26')+' → Esau and Jacob.</p><p>'+a('Esau’s descendants',36,'1-19')+' are associated with Edom.</p>'),panel('Jacob / Israel','<p>'+a('Jacob’s sons',35,'22-26')+'</p><p>Leah: Reuben, Simeon, Levi, Judah, Issachar, Zebulun; also '+a('Dinah',30,21)+'.</p><p>Rachel: Joseph, Benjamin.</p><p>Bilhah: Dan, Naphtali.</p><p>Zilpah: Gad, Asher.</p><p>'+a('Ephraim and Manasseh',48,'5-6')+' are Joseph’s sons, adopted into Jacob’s tribal inheritance.</p>'),panel('The family in Egypt','<p>'+a('Genesis 46:8–27',46,'8-27')+' lists Jacob’s household entering Egypt. The MT and LXX differ in the household totals; compare their native texts rather than harmonizing the numbers silently.</p>')])
+};
+const labels={adam:'Adam to Noah',nations:'Table of nations',abraham:'Shem to Abraham',israel:'Isaac to Israel'};
+const tabs=page.querySelector('#gf-tabs'),content=page.querySelector('#gf-content');
+for(const [id,label] of Object.entries(labels)){const b=document.createElement('button');b.type='button';b.dataset.view=id;b.textContent=label;b.onclick=()=>open(id);tabs.append(b)}
+function open(id='adam'){if(!Object.hasOwn(views,id))id='adam';if(!reader.hidden){remember();if(routeCandidate)writeRoute(routeCandidate)}hideChartPages();reader.hidden=true;startup.hidden=true;picker.hidden=true;pickerStage=-1;page.hidden=false;content.innerHTML=views[id]();for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.view===id));writeRoute('#charts/genesis-genealogies'+(id==='adam'?'':'/'+id));page.scrollTop=0}
+function close(){page.hidden=true;if(active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus();remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
+page.querySelector('#gf-close').onclick=close;page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('directbible-open-genesis-family',()=>open());chartRoutes.set('genesis-genealogies',open);
 })();
 
 if(location.hash)applyRoute();
