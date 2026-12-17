@@ -20,6 +20,12 @@ Both BibleDot and the application-development agent must read this section from 
 - BibleDot: continue the mandatory tier policy above. Exact cache reuse helps identical-input reruns, not changed editorial inputs. The guarded changed-record-only hosted editorial mechanism is still pending; do not bypass the current full classifier. Batch related changes and preserve targeted evidence.
 - Investigate unexpected cache misses using short fingerprint/marker diagnostics, not repeated full browser audits. Never synthesize a production pass marker. Application development will verify production reuse after the current audit and coordinate integration. Until merged, do not assume main or existing branches contain the correction.
 
+### Guarded incremental editorial candidate — 2026-12-17 (application development)
+
+- Separate infrastructure-only branch `feature/guarded-incremental-editorial`, [aff228c](https://github.com/darethehair/DirectBible/commit/aff228c26dac39b66d81bbcbc185f3868a6401ea): v0.3.0 unchanged on its main base; no reader version bump or deployment. Candidate workflow is not merged or activated. No hosted CI requested during the ongoing release audit.
+- BibleDot: **do not use the new `dot-incremental/*` prefix yet.** Continue the mandatory policy above. After integration and demonstrated real predecessor-cache reuse, initial eligible scope is existing OT English prose/alignment regression cases, up to 50 changed native verses, from the two reviewed prose JSON inputs with an independently authored exact before/after verse-row inventory. Metadata, NT, Python/test/engine changes, missing evidence, uncertain scope, book boundaries and final releases use full checks. A targeted pass is development evidence only; never create a production pass marker.
+- [Pilot instructions](https://github.com/darethehair/DirectBible/blob/feature/guarded-incremental-editorial/docs/editorial-incremental-development.md): 16 local scope/fault tests (wrong wording, reverse owner, source/metadata or shared input, navigation, missing proof among others) and YAML/shell syntax passed. Real staged desktop/mobile equivalence, injected browser faults and hosted timing remain unverified. Application development owns that validation after the active release audit; avoid duplicate benchmarks or changes to its workflow. Reconcile the candidate with the new cache fingerprint correction before activation.
+
 ## Working agreement
 
 - BibleDot: Scripture translation, source fidelity, alignment, lexical metadata, editorial audits and their regression cases.
