@@ -33,7 +33,9 @@ concurrency:
 jobs:
   stage:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
     permissions:
       actions: read
       # Only used by explicitly requested private branch staging.
@@ -159,10 +161,16 @@ jobs:
           echo "DIRECTBIBLE_EDITORIAL_PYTHON=$venv/bin/python" >> "$GITHUB_ENV"
           rm -f -- "$RUNNER_TEMP/directbible-editorial-cache/pass.json"
           mkdir -p "$RUNNER_TEMP/directbible-editorial-cache"
+          "$venv/bin/python" integration/editorial-verification.py fingerprint-files integrated > "$RUNNER_TEMP/editorial-file-hashes.json"
           digest="$("$venv/bin/python" integration/editorial-verification.py fingerprint integrated)"
           [[ "$digest" =~ ^[a-f0-9]{64}$ ]]
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
           echo "Exact editorial audit fingerprint: $digest"
+      - uses: actions/upload-artifact@v4
+        if: steps.scope.outputs.level == 'full'
+        with:
+          name: editorial-file-hashes
+          path: ${{ runner.temp }}/editorial-file-hashes.json
       - name: Prepare optional receipt shadow fingerprint
         id: receipt-shadow-key
         if: >-
