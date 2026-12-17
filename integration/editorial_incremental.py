@@ -19,7 +19,7 @@ import time
 from contextlib import contextmanager
 
 HERE = Path(__file__).resolve().parent
-REF = re.compile(r"(?:mt/wlc|lxx/swete(?:-[a-z-]+)?)/[A-Za-z0-9]+/[0-9]+/[0-9]+[a-z]?")
+REF = re.compile(r"(?:mt/wlc|lxx/swete(?:-[a-z-]+)?)/[A-Za-z0-9]+/[0-9]+/[0-9]+[A-Za-z]?(?:/p[1-9][0-9]*)?")
 CHUNK = re.compile(r"verses-([0-9a-f]{64})\.json\.gz")
 MAX_ROWS = 50
 REVIEWED_PATH = "integration/incremental-editorial-reviewed.json"
