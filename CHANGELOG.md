@@ -2,6 +2,11 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.5] — 2026-12-17
+
+- Plain-keyboard Hebrew and Greek transliteration searches, including common divine names and Christos/Khristos variants.
+- More compact reader controls, aligned overview and credit sections, and responsive mobile layout.
+
 ## [0.3.2] — 2026-12-17
 
 - Adds separate Matthew and Luke genealogies and two proposed harmonizations, with Scripture links and unresolved questions noted.

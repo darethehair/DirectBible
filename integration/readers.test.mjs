@@ -121,6 +121,13 @@ try {
  assert.equal(await frame.locator("#wordQuery").inputValue(),"G2316");
  assert.equal(await frame.locator("#wordKind").inputValue(),"lexical");
  await frame.locator("#wordResults li").first().waitFor({timeout:60000});
+ for(const spelling of ["theos","christos","khristos"]){
+   await frame.locator("#wordKind").selectOption("roman");
+   await frame.locator("#wordQuery").fill(spelling);
+   await frame.locator("#wordQuery").press("Enter");
+   await frame.locator("#wordResults li").first().waitFor({timeout:60000});
+   assert.match(await frame.locator("#wordStatus").innerText(),/\b[1-9][0-9]* verses\./);
+ }
  await frame.locator("#labPanel").getByRole("button",{name:"Close",exact:true}).click();
 
  await frame.locator("#book option[value=john]").waitFor({state:"attached",timeout:60000});
@@ -520,6 +527,41 @@ try {
  await frame.locator("#book-select").waitFor({state:"visible",timeout:120000});
  await frame.locator(".study-card [data-tradition=mt] .layer-original").first().waitFor({timeout:120000});
  await page.waitForFunction(()=>document.querySelector("#lookup-status").textContent.includes("OT reader."));
+ // Reader control grouping and consistent content edges at desktop and phone widths.
+ await frame.locator("#db-overviews").waitFor({state:"visible"});
+ assert.equal(await frame.locator("#navigation .db-shared-mode").count(),1);
+ assert.equal(await frame.locator(".db-ot-layer-grid fieldset").count(),2);
+ assert.equal(await frame.locator(".db-ot-lookup-meta #copy-passage-link").count(),1);
+ const originalViewport=page.viewportSize();
+ for(const width of [1280,390,320]){
+   await page.setViewportSize({width,height:900});
+   const geometry=await frame.locator("#reader-controls").evaluate(form=>{
+     const doc=form.ownerDocument,win=doc.defaultView;
+     const bounds=selector=>{const r=doc.querySelector(selector).getBoundingClientRect();return {x:r.x,width:r.width}};
+     return {form:bounds("#reader-controls"),overview:bounds("#db-overviews"),card:bounds(".study-card"),overflow:form.scrollWidth-form.clientWidth,viewport:win.innerWidth,groups:[...form.querySelectorAll(".db-ot-layer-grid fieldset")].map(e=>e.getBoundingClientRect().width)};
+   });
+   assert.ok(geometry.overflow<=1,"OT controls overflow at "+width+"px: "+JSON.stringify(geometry));
+   assert.ok(Math.abs(geometry.card.x-geometry.overview.x)<=2&&Math.abs(geometry.card.width-geometry.overview.width)<=2,"OT overview alignment at "+width+"px: "+JSON.stringify(geometry));
+   assert.ok(geometry.form.x>=0&&geometry.form.x+geometry.form.width<=geometry.viewport+1,"OT form outside viewport");
+   assert.ok(geometry.groups.every(w=>w>0),"Both scripture layer groups remain visible");
+ }
+ await page.setViewportSize(originalViewport);
+
+ await frame.locator(".lab-tools").getByRole("button",{name:"Word study",exact:true}).click();
+ await frame.locator("#search-tradition").selectOption("mt");
+ await frame.locator("#search-kind").selectOption("transliteration");
+ for(const spelling of ["elohim","yahweh","adonai"]){
+   await frame.locator("#word-query").fill(spelling);
+   await frame.locator("#find-word").click();
+   await frame.locator("#word-results li").first().waitFor({timeout:120000});
+   assert.match(await frame.locator("#word-status").innerText(),/[1-9][0-9]* matching native verses/);
+ }
+ await frame.locator("#search-kind").selectOption("lemma");
+ await frame.locator("#word-query").fill("430");
+ await frame.locator("#find-word").click();
+ await frame.locator("#word-results li").first().waitFor({timeout:60000});
+ await frame.locator("#labPanel").getByRole("button",{name:"Close",exact:true}).click();
+
  assert.equal(await frame.locator("#book-select").inputValue(),"Genesis");
  assert.equal(await frame.locator("#chapter-select").inputValue(),"1");
  assert.equal(await frame.locator("#theme-select").inputValue(),"dark");

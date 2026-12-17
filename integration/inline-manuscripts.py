@@ -35,3 +35,16 @@ edit('nt/app.js',[
     ("function renderRange(){","function renderRange(){"),
     ("  article.onmouseleave=()=>article.querySelectorAll('.align-token.active').forEach(x=>x.classList.remove('active'));\n });\n}\n\nfunction renderRange(){","  article.onmouseleave=()=>article.querySelectorAll('.align-token.active').forEach(x=>x.classList.remove('active'));\n });\n if(state.mode==='chapter')refreshRangeManuscript();\n}\n\nfunction renderRange(){"),
 ])
+
+# DirectBible concordance: accept common transliterations without changing native identity.
+edit("ot/reader.mjs",[
+    ("const words=s=>norm(s).match","\nconst romanBase=s=>norm(s).replace(/[ʾʿʼ‘’']/gu,'').replace(/ə/g,'e');\nconst romanKey=s=>{const k=romanBase(s);return k==='yahweh'||k==='yehwah'?'yahwah':k==='adonai'?'adonay':k};\nconst greekRomanKey=s=>romanBase(s).replace(/ch/g,'kh');\nconst romanEqual=(a,b,v)=>{const key=tradition(v)==='lxx'?greekRomanKey:romanKey;return Boolean(key(a))&&key(a)===key(b)};\nconst words=s=>norm(s).match"),
+    ("parts.every((w,j)=>w===sequence[i+j].word)","parts.every((w,j)=>k==='transliteration'?romanEqual(w,sequence[i+j].word,v):w===sequence[i+j].word)"),
+    ("w.kind!=='punctuation'&&norm(w.surface)===q","w.kind!=='punctuation'&&(k==='transliteration'?romanEqual(w.surface,q,v):norm(w.surface)===q)"),
+    ("(phrase?'Exact phrase · ':'')+hits.length","(phrase?(mode==='transliteration'?'Transliteration phrase · ':'Phrase · '):'')+hits.length"),
+])
+edit("nt/concordance.js",[
+    (" async function search(){"," function romanAlternatives(d,key){\n  if(Object.hasOwn(d.indexes.roman,key))return [];\n  const simplify=s=>norm(s).replace(/ch/g,'kh');\n  return Object.keys(d.indexes.roman).filter(k=>simplify(k)===simplify(key));\n }\n function offerRomanAlternatives(d,key,raw){\n  const candidates=romanAlternatives(d,key);\n  for(const k of candidates){\n   const button=document.createElement('button');button.type='button';\n   button.textContent='Transliteration: '+k+' ('+d.indexes.roman[k].length+' verses)';\n   button.onclick=()=>showRows(d.indexes.roman[k],raw+' · '+k,'roman',k);choices.append(button);\n  }\n  return candidates;\n }\n async function search(){"),
+    ("     if(options.length){const [k,label]=options[0];showRows(d.indexes[k][parts[0]],raw+\" · \"+label,k,parts[0]);return}","     const alternatives=offerRomanAlternatives(d,parts[0],raw);\n     if(options.length){const [k,label]=options[0];showRows(d.indexes[k][parts[0]],raw+\" · \"+label,k,parts[0]);return}\n     if(alternatives.length===1){const k=alternatives[0];showRows(d.indexes.roman[k],raw+\" · \"+k,\"roman\",k);return}\n     if(alternatives.length>1){status.textContent=\"Choose a matching transliteration spelling.\";return}"),
+    ("    const found=Object.hasOwn(d.indexes[mode],parts[0])?d.indexes[mode][parts[0]]:[];showRows(found,raw,mode,parts[0]);","    const found=Object.hasOwn(d.indexes[mode],parts[0])?d.indexes[mode][parts[0]]:[];\n    if(mode==='roman'&&!found.length){\n     const alternatives=offerRomanAlternatives(d,parts[0],raw);\n     if(alternatives.length===1){const k=alternatives[0];showRows(d.indexes.roman[k],raw+' · '+k,'roman',k);return}\n     if(alternatives.length>1){status.textContent='Choose a matching transliteration spelling.';return}\n    }\n    showRows(found,raw,mode,parts[0]);"),
+])
