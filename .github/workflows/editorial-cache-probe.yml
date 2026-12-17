@@ -1,0 +1,134 @@
+name: Production editorial cache probe
+on:
+  push:
+    branches: [study/jesus-genealogies]
+    paths: ['.github/workflows/editorial-cache-probe.yml']
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1ad03cc64f16bedcb85515725a793bd437d91491
+          persist-credentials: false
+      - name: Verify and stage permanent DirectBible reader inputs
+        run: |
+          python3 preservation/verify-inputs.py
+          mkdir -p integrated
+          cp -a preservation/reader-baseline/nt integrated/nt
+          cp -a preservation/reader-baseline/ot integrated/ot
+      - name: Verify existing reader assets and record provenance
+        run: |
+          test -f integrated/nt/reader-lab.html
+          test -f integrated/nt/gui-lab/reader.js
+          test -f integrated/nt/data/books.json
+          test -f integrated/ot/index.html
+          test -f integrated/ot/reader.mjs
+          test -f integrated/ot/highlight.mjs
+          test -f integrated/ot/corpus/index.json
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          result={}
+          for edition,revision in [('nt','6c388d2280b9b4bb6b65ea8704588d548cedbdea'),('ot','edc45dcd9c9eaa1b73f3e35df63eae6a16837652')]:
+              root=Path('integrated')/edition
+              files={}
+              for p in sorted(root.rglob('*')):
+                  if p.is_file():
+                      with p.open('rb') as f: files[str(p.relative_to(root))]=hashlib.file_digest(f,'sha256').hexdigest()
+              result[edition]={'revision':revision,'fileCount':len(files),'files':files}
+              print(edition,len(files),'original files staged')
+          Path('reader-provenance.json').write_text(json.dumps(result,indent=2)+'\n')
+          PY
+      - name: Stage shared navigation shell
+        run: |
+          cp integration/index.html integrated/index.html
+          cp integration/epub.mjs integrated/epub.mjs
+          cp -a integration/fonts integrated/fonts
+          test -f integrated/index.html
+      - name: Audit Scripture Connections against native data
+        run: python3 integration/audit-connections.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scripture-connection-audit
+          path: connection-audit.json
+          retention-days: 30
+      - name: Audit preservation of the divine name
+        run: python3 integration/audit-divine-names.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: divine-name-audit
+          path: divine-name-audit.json
+          retention-days: 30
+      - name: Apply approved DirectBible editorial corrections
+        run: |
+          cp -al integrated pinned-original
+          python3 integration/apply-editorial.py pinned-original integrated
+          python3 integration/verify-source-identity.py pinned-original integrated
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: editorial-provenance
+          path: integrated/editorial-provenance.json
+          retention-days: 30
+      - name: Apply DirectBible manuscript presentation adapter
+        run: |
+          python3 integration/inline-manuscripts.py integrated
+          node --check integrated/nt/app.js
+          node --check integrated/ot/reader.mjs
+      - name: Check inline JavaScript syntax
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          html=Path('integration/index.html').read_text()
+          scripts=re.findall(r'<script>(.*?)</script>',html,re.S)
+          assert scripts
+          Path('/tmp/directbible-inline.js').write_text('\n'.join(scripts))
+          PY
+          node --check /tmp/directbible-inline.js
+      - name: Prepare exact editorial browser audit fingerprint
+        id: editorial-key
+        shell: bash
+        run: |
+          set -euo pipefail
+          venv="$RUNNER_TEMP/directbible-playwright-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          python3 -m venv "$venv"
+          "$venv/bin/python" -m pip install playwright==1.56.0
+          "$venv/bin/python" -m playwright install chromium
+          echo "DIRECTBIBLE_EDITORIAL_PYTHON=$venv/bin/python" >> "$GITHUB_ENV"
+          rm -f -- "$RUNNER_TEMP/directbible-editorial-cache/pass.json"
+          mkdir -p "$RUNNER_TEMP/directbible-editorial-cache"
+          "$venv/bin/python" integration/editorial-verification.py fingerprint-files integrated > "$RUNNER_TEMP/editorial-file-hashes.json"
+          digest="$("$venv/bin/python" integration/editorial-verification.py fingerprint integrated)"
+          [[ "$digest" =~ ^[a-f0-9]{64}$ ]]
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+          echo "Exact editorial audit fingerprint: $digest"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: editorial-file-hashes
+          path: ${{ runner.temp }}/editorial-file-hashes.json
+      - name: Restore actual production cache
+        id: editorial-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/directbible-editorial-cache/pass.json
+          key: directbible-editorial-hosted-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.editorial-key.outputs.digest }}
+      - name: Check exact production marker without running audit
+        env:
+          AUDIT_DIGEST: ${{ steps.editorial-key.outputs.digest }}
+          EXACT_CACHE_HIT: ${{ steps.editorial-cache.outputs.cache-hit }}
+        run: |
+          echo "Expected previous fingerprint: 8afd1a10a4052fcd3a35888cd07149bc4318b9a12b4422faa9ad354083151e1a"
+          echo "Current fingerprint: $AUDIT_DIGEST"
+          echo "Cache hit: $EXACT_CACHE_HIT"
+          test "$EXACT_CACHE_HIT" = true
+          "$DIRECTBIBLE_EDITORIAL_PYTHON" integration/editorial-verification.py check "$RUNNER_TEMP/directbible-editorial-cache/pass.json" "$AUDIT_DIGEST"
+          echo "Exact production audit marker validated."
