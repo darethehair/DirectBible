@@ -134,8 +134,8 @@ jobs:
       - name: Test incremental row selection against real staged corpus
         run: |
           set -euo pipefail
-          git fetch --depth=1 --no-tags origin d8b0569a888b4648b78e7ff4e3a5294cede97c60
-          git show d8b0569a888b4648b78e7ff4e3a5294cede97c60:integration/editorial_incremental.py > integration/editorial_incremental.py
+          git fetch --depth=1 --no-tags origin c9bd0046cfbc378be7b560830c925c0bfd8b1c69
+          git show c9bd0046cfbc378be7b560830c925c0bfd8b1c69:integration/editorial_incremental.py > integration/editorial_incremental.py
           PYTHONPATH=integration "$DIRECTBIBLE_EDITORIAL_PYTHON" - <<'PY'
           import copy, gzip, json, os, shutil
           from pathlib import Path
@@ -191,6 +191,7 @@ jobs:
           try:
               m.plan(before,after,reviewed)
           except m.FullRequired as e:
+              assert 'mismatched independent reviewed row inventory' in str(e), str(e)
               print('Real staged unexpected wording rejected:',e)
           else:
               raise RuntimeError('unexpected wording accepted')
