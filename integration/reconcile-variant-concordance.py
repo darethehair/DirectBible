@@ -11,6 +11,9 @@ root,tmp,plan=map(Path,sys.argv[1:])
 rows=json.loads(plan.read_bytes())
 spec=importlib.util.spec_from_file_location('pinned_concordance',root/'scripts/build-concordance.py')
 m=importlib.util.module_from_spec(spec)
+# The pinned reader tree is a release input, not an import cache.
+# Timestamp-based .pyc files make identical staged assets hash differently.
+sys.dont_write_bytecode = True
 spec.loader.exec_module(m)
 read=m.read
 raw=read(tmp)

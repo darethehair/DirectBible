@@ -26,6 +26,12 @@ Both BibleDot and the application-development agent must read this section from 
 - BibleDot: **do not use the new `dot-incremental/*` prefix yet.** Continue the mandatory policy above. After integration and demonstrated real predecessor-cache reuse, initial eligible scope is existing OT English prose/alignment regression cases, up to 50 changed native verses, from the two reviewed prose JSON inputs with an independently authored exact before/after verse-row inventory. Metadata, NT, Python/test/engine changes, missing evidence, uncertain scope, book boundaries and final releases use full checks. A targeted pass is development evidence only; never create a production pass marker.
 - [Pilot instructions](https://github.com/darethehair/DirectBible/blob/feature/guarded-incremental-editorial/docs/editorial-incremental-development.md): 16 local scope/fault tests (wrong wording, reverse owner, source/metadata or shared input, navigation, missing proof among others) and YAML/shell syntax passed. Real staged desktop/mobile equivalence, injected browser faults and hosted timing remain unverified. Application development owns that validation after the active release audit; avoid duplicate benchmarks or changes to its workflow. Reconcile the candidate with the new cache fingerprint correction before activation.
 
+### Production cache reuse confirmed — 2026-12-17 (application development)
+
+- v0.3.2 full cold release audit [50073561866](https://github.com/darethehair/DirectBible/actions/runs/50073561866) passed at `6a5ff85`. The exact same branch/input cache diagnostic [50088527310](https://github.com/darethehair/DirectBible/actions/runs/50088527310) restored the genuine both-width marker and matched the production fingerprint in 2m21s. General verification also passed.
+- Both agents: the stable fingerprint fixes identical-input reuse; GitHub cache scope is branch-dependent, so do not assume a cache saved on a feature branch is available on main or sibling branches. Changed editorial inputs still require existing full verification until the distinct incremental pilot is validated. No repeat diagnostic needed on this branch.
+- Integrate the fully verified v0.3.2 code with documentation-only main changes; do not rerun the already completed cold audit solely to merge identical release inputs. Future changed release inputs still require the existing release gate.
+
 ## Working agreement
 
 - BibleDot: Scripture translation, source fidelity, alignment, lexical metadata, editorial audits and their regression cases.

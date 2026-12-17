@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.0">
+<meta name="directbible-version" content="0.3.2">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -1333,6 +1333,80 @@ function writeRoute(hash,replace=false){
  if(routeApplying||location.hash===hash)return;
  history[replace?'replaceState':'pushState'](null,'',location.pathname+hash);routeObservedHash=hash;
 }
+// Explicit display parameters make shared passages reproducible. Missing or
+// invalid parameters preserve the reader's existing preferences.
+const routeLayerNames=Object.keys(layerKeys);
+const routeScripts=['pointed','plain','paleo'];
+const routeManuscripts={nt:{sinaiticus:['showManuscript','showRangeManuscript']},ot:{leningrad:['show-leningrad'],alexandrinus:['show-alexandrinus']}};
+function parseRouteList(value,allowed){
+ if(value==='none')return [];
+ if(!value)return null;
+ const entries=value.split(',');
+ return entries.every(x=>allowed.includes(x))?[...new Set(entries)]:null;
+}
+function layerControl(doc,edition,name){
+ return doc.querySelector(edition==='nt'?'input[data-layer="'+layerKeys[name]+'"]':'input[data-toggle="'+edition+'.'+name+'"]');
+}
+function readRouteLayers(doc,edition){
+ const controls=routeLayerNames.map(n=>layerControl(doc,edition,n));
+ if(controls.some(c=>!c))return null;
+ return routeLayerNames.filter((n,i)=>controls[i].checked).join(',')||'none';
+}
+function manuscriptControlIds(key,name,view){
+ const ids=routeManuscripts[key][name];
+ return key==='nt'?[ids[view==='range'?1:0]]:ids;
+}
+function readRouteDisplay(q,key,view){
+ const doc=reader.contentDocument;
+ if(!doc)return;
+ if(key==='ot'){
+  const script=doc.getElementById('db-mt-script')?.value;
+  if(routeScripts.includes(script))q.set('script',script);
+ }
+ for(const edition of key==='nt'?['nt']:['mt','lxx']){
+  const value=readRouteLayers(doc,edition);
+  if(value!==null)q.set(edition==='nt'?'layers':edition+'layers',value);
+ }
+ const names=Object.keys(routeManuscripts[key]);
+ const controls=names.map(name=>manuscriptControlIds(key,name,view).map(id=>doc.getElementById(id)));
+ if(controls.every(c=>c.some(Boolean)))q.set('manuscripts',names.filter((n,i)=>controls[i].some(c=>c?.checked)).join(',')||'none');
+}
+function parseRouteDisplay(q,key){
+ const script=q.get('script');
+ const selected={script:key==='ot'&&routeScripts.includes(script)?script:null,layers:{},manuscripts:parseRouteList(q.get('manuscripts'),Object.keys(routeManuscripts[key]))};
+ for(const edition of key==='nt'?['nt']:['mt','lxx']){
+  selected.layers[edition]=parseRouteList(q.get(edition==='nt'?'layers':edition+'layers')??q.get('layers'),routeLayerNames);
+ }
+ return selected;
+}
+function storeRouteDisplay(selected,key){
+ try{
+  if(selected.script)localStorage.setItem('directbible.mt.script',selected.script);
+  if(selected.manuscripts!==null)for(const [name,ids] of Object.entries(routeManuscripts[key]))for(const id of ids)localStorage.setItem('directbible.manuscript.'+id,String(selected.manuscripts.includes(name)));
+ }catch{}
+}
+function applyRouteDisplay(doc,p){
+ const selected=p.display;
+ if(!selected)return;
+ if(selected.script){
+  installMTScript();
+  const script=doc.getElementById('db-mt-script');
+  if(script&&script.value!==selected.script){script.value=selected.script;script.dispatchEvent(new doc.defaultView.Event('change',{bubbles:true}))}
+ }
+ for(const [edition,names] of Object.entries(selected.layers)){
+  if(names===null)continue;
+  for(const name of routeLayerNames){
+   const control=layerControl(doc,edition,name),value=names.includes(name);
+   if(control&&control.checked!==value){control.checked=value;control.dispatchEvent(new doc.defaultView.Event('change',{bubbles:true}))}
+  }
+ }
+ if(selected.manuscripts!==null)for(const [name,ids] of Object.entries(routeManuscripts[p.key])){
+  for(const id of ids){
+   const control=doc.getElementById(id),value=selected.manuscripts.includes(name);
+   if(control&&control.checked!==value){control.checked=value;control.dispatchEvent(new doc.defaultView.Event('change',{bubbles:true}))}
+  }
+ }
+}
 function readerRoute(key,label,nativeHash,view){
  const q=new URLSearchParams(),m=label.match(/^(.*?)\s+(\d+)(?::(\d+(?:-\d+)?))?$/);
  let path='#'+key+'/';
@@ -1345,6 +1419,7 @@ function readerRoute(key,label,nativeHash,view){
   if(reading!=='parallel')q.set('reading',reading);
   if(mode==='range'){if(native.get('anchor'))q.set('anchor',native.get('anchor'));if(native.get('rangeTradition'))q.set('tradition',native.get('rangeTradition'))}
  }else if(view==='compact'||view==='chronological'||(view==='range'&&m&&!m[3]?.includes('-')))q.set('view',view);
+ readRouteDisplay(q,key,view);
  const tail=q.toString();return path+(tail?'?'+tail:'');
 }
 function syncReaderRoute(hash,immediate=false){
@@ -1361,7 +1436,7 @@ function nativeReplace(url){
   if(same){w.history.replaceState(null,'',target.href);w.location.reload()}else w.location.replace(target.href);
  }catch{reader.src=target.href}
 }
-function hideChartPages(){for(const id of ['divine-names-page','db-jerusalem']){const el=document.getElementById(id);if(el)el.hidden=true}}
+function hideChartPages(){for(const id of ['divine-names-page','db-jerusalem','db-genealogies']){const el=document.getElementById(id);if(el)el.hidden=true}}
 function applyRoute(){
  routeObservedHash=location.hash;
  const serial=++routeSerial;routePending=null;routeCandidate='';request++;resumePending=null;
@@ -1403,7 +1478,8 @@ function applyRoute(){
   hideChartPages();pickerStage=-1;picker.hidden=true;startup.hidden=true;reader.hidden=false;
   active=key;locations[key]=urls[key]+nativeHash;applyTheme();
   for(const id of ['nt','ot'])document.getElementById(id).setAttribute('aria-pressed',String(id===key));
-  routePending={serial,key,view,ref,oldDoc:reader.contentDocument,deadline:Date.now()+60000};
+  const display=parseRouteDisplay(q,key);storeRouteDisplay(display,key);
+  routePending={serial,key,view,ref,display,oldDoc:reader.contentDocument,deadline:Date.now()+60000};
   nativeReplace(locations[key]);
  }finally{routeApplying=false}
 }
@@ -1418,6 +1494,7 @@ function finishRoutedReader(){
   const mode=d.querySelector('[data-mode="'+p.view+'"]');
   if(mode&&mode.getAttribute('aria-pressed')!=='true')mode.click();
  }
+ applyRouteDisplay(d,p);
  routePending=null;routeCandidate='';remember();if(routeCandidate)writeRoute(routeCandidate,true);
 }
 function installRouteBridge(){
@@ -1505,6 +1582,7 @@ reader.addEventListener('load',()=>{try{
  const add=(id,label,action)=>{const b=d.createElement('button');b.id=id;b.type='button';b.textContent=label;b.onclick=()=>{menu.close();action()};actions.append(b);return b};
  add('dn-reader-link','Divine Names & Titles',open);
  add('j-reader-link','Historical Jerusalem',()=>document.dispatchEvent(new Event('directbible-open-jerusalem')));
+ add('g-reader-link','Genealogies of Jesus',()=>document.dispatchEvent(new Event('directbible-open-genealogies')));
  add('db-study-close','Close',()=>{});
  const b=d.createElement('button');b.id='db-study-tools';b.type='button';b.textContent='Charts';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls',menu.id);b.onclick=()=>menu.showModal();bar.append(b);d.body.append(menu);
  }catch{}});
@@ -1645,6 +1723,94 @@ function close(){section.hidden=true;if(active){reader.hidden=false;reader.conte
 $j('j-close').onclick=close;section.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 document.addEventListener('directbible-open-jerusalem',open);
 chartRoutes.set('jerusalem',id=>{selected=sites.find(s=>s[0]===id)||sites[0];open()});
+})();
+(function genealogyReference(){
+const page=document.createElement('section');page.id='db-genealogies';page.hidden=true;page.setAttribute('aria-labelledby','g-title');
+page.innerHTML=`<style>
+#db-genealogies{flex:1;min-height:0;overflow:auto;background:var(--bg);padding:clamp(.7rem,3vw,2rem)}
+#db-genealogies .g-wrap{max-width:68rem;margin:auto;line-height:1.5}
+#db-genealogies h1{font:600 clamp(1.8rem,4vw,3rem) Georgia,serif;margin:.4rem 0}
+#db-genealogies h2{font:600 1.35rem Georgia,serif;margin:1.2rem 0 .5rem}
+#db-genealogies a{color:var(--accent)}
+#db-genealogies .g-top,#db-genealogies .g-tabs,#db-genealogies .g-legend{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+#db-genealogies .g-top{justify-content:space-between}
+#db-genealogies .g-tabs button[aria-pressed=true]{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+#db-genealogies .g-legend{font-size:.82rem;margin:.8rem 0}
+#db-genealogies .g-chip,#db-genealogies .g-person{border:1px solid #66736b;border-radius:.7rem;padding:.25rem .6rem;color:#202626}
+#db-genealogies .g-shared{background:#bce8b2}
+#db-genealogies .g-matt{background:#ffe598}
+#db-genealogies .g-luke{background:#add9eb}
+#db-genealogies .g-family{background:#f6c2d0}
+#db-genealogies .g-other{background:#e3e5e6}
+#db-genealogies .g-person{display:block;text-align:center;text-decoration:none;color:#202626;max-width:19rem;margin:auto;width:100%;font-weight:600}
+#db-genealogies .g-person:hover,#db-genealogies .g-person:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#db-genealogies .g-person small{display:block;font-weight:400;font-size:.75rem}
+#db-genealogies .g-panel{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:clamp(.6rem,2vw,1.2rem);margin:1rem 0}
+#db-genealogies .g-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(.5rem,2vw,1.4rem)}
+#db-genealogies .g-column{min-width:0}
+#db-genealogies .g-column h3{text-align:center;margin:.2rem 0 .8rem;font-size:1rem}
+#db-genealogies .g-chain{list-style:none;margin:0;padding:0}
+#db-genealogies .g-chain li+li:before{content:"";display:block;width:0;height:.55rem;border-left:2px solid var(--accent);margin:auto}
+#db-genealogies .g-chain li.g-gap:before{border-left-style:dashed;height:.9rem}
+#db-genealogies .g-chain li.g-hyp:before{border-left-style:dotted;height:.9rem}
+#db-genealogies .g-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.65rem;margin:.6rem 0}
+#db-genealogies .g-connector{border-left:2px dotted var(--accent);margin:auto;height:1rem;width:0}
+#db-genealogies .g-note{padding:.7rem .9rem;border-left:3px solid var(--accent);background:var(--bg);margin:.8rem 0}
+#db-genealogies .g-small{font-size:.86rem}
+#db-genealogies .g-branch{max-width:40rem;margin:auto}
+#db-genealogies .g-join{text-align:center;margin:.5rem auto;color:var(--accent);font-weight:600}
+#db-genealogies .g-join:before{content:"";display:block;height:.75rem;border-top:2px dotted var(--accent);border-left:2px dotted var(--accent);border-right:2px dotted var(--accent);width:50%;margin:0 auto .25rem}
+#db-genealogies .g-split:before,#db-genealogies .g-split:after{border-style:solid;border-bottom:0}#db-genealogies .g-join:after{content:"";display:block;height:.75rem;border-left:2px dotted var(--accent);width:0;margin:.25rem auto 0}
+#db-genealogies details{margin:.7rem 0}#db-genealogies summary{cursor:pointer;font-weight:600}
+@media(max-width:420px){#db-genealogies .g-person{font-size:.88rem;padding:.25rem .2rem}#db-genealogies .g-person small{font-size:.68rem}}
+</style><div class="g-wrap"><div class="g-top"><span>Charts</span><button id="g-close" type="button">← Return to Bible</button></div>
+<h1 id="g-title">Genealogies of Jesus</h1><p>Compare Matthew 1 and Luke 3, or explore two proposed ways of reconciling their different lines from David.</p>
+<div class="g-tabs" role="group" aria-label="Genealogy view"><button type="button" data-g-view="biblical">Biblical genealogies</button><button type="button" data-g-view="maternal">Maternal hypothesis</button><button type="button" data-g-view="africanus">Africanus harmony</button></div>
+<div class="g-legend"><span class="g-chip g-shared">Shared ancestry</span><span class="g-chip g-matt">Matthew · Solomon</span><span class="g-chip g-luke">Luke · Nathan</span><span class="g-chip g-family">Additional family</span></div>
+<div id="g-content"></div><p class="g-small">Adapted from Darren Enns’s 2014 genealogy diagrams. The two harmonizations are interpretive proposals, not additions to Scripture.</p></div>`;
+document.body.append(page);
+const $g=id=>page.querySelector('#'+id);
+const link=(book,chapter,verse,label)=>'<a href="#'+(['Matthew','Luke','John'].includes(book)?'nt':'ot')+'/'+book.toLowerCase().replace(/ /g,'-')+'/'+chapter+'/'+verse+'">'+label+'</a>';
+const m=(v,label)=>link('Matthew',1,v,label||'Matthew 1:'+v);
+const l=(v,label)=>link('Luke',3,v,label||'Luke 3:'+v);
+const mt=[[1,'Abraham'],[2,'Isaac|Jacob|Judah'],[3,'Perez|Hezron'],[4,'Ram|Amminadab|Nahshon|Salmon'],[5,'Boaz|Obed|Jesse'],[6,'David|Solomon'],[7,'Rehoboam|Abijah|Asa'],[8,'Jehoshaphat|Joram|Uzziah'],[9,'Jotham|Ahaz|Hezekiah'],[10,'Manasseh|Amon|Josiah'],[11,'Jeconiah'],[12,'Shealtiel|Zerubbabel'],[13,'Abiud|Eliakim|Azor'],[14,'Zadok|Achim|Eliud'],[15,'Eleazar|Matthan|Jacob'],[16,'Joseph|Jesus']];
+const lk=[[23,'Jesus|Joseph|Heli'],[24,'Matthat|Levi|Melchi|Jannai|Joseph'],[25,'Mattathias|Amos|Nahum|Esli|Naggai'],[26,'Maath|Mattathias|Semein|Josech|Joda'],[27,'Joanan|Rhesa|Zerubbabel|Shealtiel|Neri'],[28,'Melchi|Addi|Cosam|Elmadam|Er'],[29,'Joshua|Eliezer|Jorim|Matthat|Levi'],[30,'Simeon|Judah|Joseph|Jonam|Eliakim'],[31,'Melea|Menna|Mattatha|Nathan|David'],[32,'Jesse|Obed|Boaz|Sala|Nahshon'],[33,'Amminadab|Admin|Arni|Hezron|Perez|Judah'],[34,'Jacob|Isaac|Abraham|Terah|Nahor'],[35,'Serug|Reu|Peleg|Eber|Shelah'],[36,'Cainan|Arphaxad|Shem|Noah|Lamech'],[37,'Methuselah|Enoch|Jared|Mahalaleel|Cainan'],[38,'Enos|Seth|Adam|God']];
+const expand=rows=>rows.flatMap(([v,names])=>names.split('|').map(n=>[n,v]));
+const M=expand(mt),L=expand(lk).reverse();
+const person=(name,tone,href='',note='')=>'<'+(href?'a href="'+href+'"':'span')+' class="g-person g-'+tone+'">'+name+(note?'<small>'+note+'</small>':'')+'</'+(href?'a':'span')+'>';
+const chain=(rows,tone,book)=>'<ol class="g-chain">'+rows.map(([n,v,edge,note,kind])=>'<li class="'+(edge?'g-'+edge:'')+'">'+person(n,kind||tone,v?'#nt/'+book+'/'+(book==='matthew'?1:3)+'/'+v:'',note)+'</li>').join('')+'</ol>';
+const shared=new Set(['Abraham','Isaac','Jacob','Judah','Perez','Hezron','Amminadab','Nahshon','Salmon','Sala','Boaz','Obed','Jesse','David']);
+const split=rows=>{const a=rows.findIndex(x=>x[0]==='Abraham'),d=rows.findIndex(x=>x[0]==='David');return [rows.slice(0,a),rows.slice(a,d+1),rows.slice(d+1)]};
+const [mp,ms,md]=split(M),[lp,ls,ld]=split(L);
+const sharedRows=rows=>rows.map(([n,v])=>[n,v,'','',shared.has(n)?'shared':'other']);
+const column=(title,body)=>'<div class="g-column"><h3>'+title+'</h3>'+body+'</div>';
+const cols=(a,b)=>'<div class="g-columns">'+a+b+'</div>';
+const biblical=()=>`<section class="g-panel"><h2>As recorded in Scripture</h2><p>Matthew begins with Abraham and moves toward Jesus. Luke works backward from Jesus to Adam and God; here its order is reversed for comparison. Green highlights corresponding biblical ancestors; the lists remain separate. Names use conventional English forms. Matthew’s Greek spells Asa as Asaph and Amon as Amos; Luke’s Greek includes Sala, Admin and Arni (3:32–33).</p>
+<details><summary>Luke’s earlier ancestry: God to Terah</summary>${chain(lp,'other','luke')}</details>
+<h2>Abraham to David</h2>${cols(column(m('1-17','Matthew 1:1–17'),chain(sharedRows(ms),'matt','matthew')),column(l('23-38','Luke 3:23–38'),chain(sharedRows(ls),'luke','luke')))}
+<h2>After David</h2>${cols(column('Through Solomon',chain(md.map(([n,v])=>[n,v,n==='Jesus'?'hyp':'',n==='Jesus'?'Born to Mary; Joseph her husband':'',n==='Jesus'?'other':'matt']),'matt','matthew')),column('Through Nathan',chain(ld.map(([n,v])=>[n,v,n==='Jesus'?'hyp':'',n==='Jesus'?'Joseph was supposed to be his father':'',n==='Jesus'?'other':'luke']),'luke','luke')))}
+<p class="g-note">Solid connections show the sequence of the recorded lists, not necessarily every biological generation. Dotted final connections distinguish Joseph’s relationship to Jesus from biological fatherhood. Matthew also mentions ${m(3,'Tamar')}, ${m(5,'Rahab and Ruth')}, ${m(6,'Uriah’s wife')} and ${m(16,'Mary')}. Similar names after David are intentionally not merged.</p></section>`;
+const root=()=>'<div class="g-branch">'+chain([['Abraham',1],['Isaac',2],['Jacob',2],['Judah',2],['David',6,'gap']],'shared','matthew')+'<div class="g-join g-split" style="margin-bottom:0">David’s two lines</div></div>';
+const maternal=()=>`<section class="g-panel"><h2>Harmony A · Maternal ancestry hypothesis</h2><p>Proposed reading: Matthew traces Joseph’s line; Luke traces Mary’s ancestry through Heli, treating Joseph as his son-in-law. Luke does not explicitly identify Heli as Mary’s father.</p><div class="g-branch">${root()}${cols(column('Matthew',chain([['Solomon',6],['Jeconiah',11,'gap'],['Shealtiel',12],['Zerubbabel',12],['Jacob',15,'gap'],['Joseph',16]],'matt','matthew')),column('Luke (proposed)',chain([['Nathan',31],['Neri',27,'gap'],['Shealtiel',27],['Zerubbabel',27],['Heli',23,'gap'],['Mary',null,'hyp','Proposed daughter of Heli','family']],'luke','luke')))}<div class="g-join">Joseph: legal / social father · Mary: mother</div>${person('Jesus','other','#nt/matthew/1/16')}</div><p class="g-small">Dashed edges omit intervening generations. Dotted edges indicate proposed or nonbiological relationships. Shealtiel and Zerubbabel are kept separate rather than assumed identical.</p>
+<h2>Why this proposal?</h2><p>It would explain biological descent from David through Nathan and a royal family connection through Joseph. It may also address the judgment on Jeconiah’s royal descendants (${link('Jeremiah',22,'24-30','Jeremiah 22:24–30')}). The scope and continuation of that judgment are debated.</p><h2>Unresolved difficulty</h2><p>${l(23)} explicitly names Joseph, not Mary. Neither Gospel calls Heli Mary’s father. The maternal interpretation remains a hypothesis. Matthew 1:16 and Luke 1:26–35 explicitly identify Mary as Jesus’ mother; neither establishes her entire family tree.</p></section>`;
+const africanus=()=>`<section class="g-panel"><h2>Harmony B · Julius Africanus</h2><p>A third-century explanation preserved by Eusebius proposes that both lists lead to Joseph, through biological and legal relationships.</p><div class="g-branch">${root()}${cols(column('Matthew',chain([['Solomon',6],['Matthan',15,'gap','First husband; died']], 'matt','matthew')),column('Luke / tradition',chain([['Nathan',31],['Melchi',24,'gap','Second husband in Africanus']], 'luke','luke')))}<div class="g-join">Successive marriages (tradition)</div>${person('Estha','family','','Mother of Jacob and Heli') }<div class="g-pair">${person('Jacob','matt','#nt/matthew/1/15','Son of Matthan')}${person('Heli','luke','#nt/luke/3/23','Son of Melchi in tradition; died childless')}</div><div class="g-connector"></div>${person('Heli’s widow','family','','Proposed marriage to Jacob') }<div class="g-join">Jacob: biological father · Heli: legal father</div><div class="g-pair">${person('Joseph','matt','#nt/matthew/1/16','Legal / social father')}${person('Mary','family','#nt/matthew/1/16','Mother')}</div><div class="g-join">Family of Jesus</div>${person('Jesus','other','#nt/matthew/1/16')}</div>
+<p class="g-small">The links involving Estha, the widow and the legal fatherhood are traditional or hypothesized, not recorded in the Gospels. Dashed lines omit generations.</p><h2>Ancient explanation</h2><p>Africanus proposes a marriage after Heli’s death, following the principle of raising offspring for a deceased brother (${link('Deuteronomy',25,'5-10','Deuteronomy 25:5–10')}). Read <a href="https://www.newadvent.org/fathers/250101.htm" target="_blank" rel="noopener">Eusebius, Ecclesiastical History I.7</a>.</p><h2>Unresolved difficulties</h2><p>Africanus calls Melchi Heli’s father. ${l('23-24')} instead places Matthat and Levi between Heli and Melchi. Darren’s original diagram uses Matthat, matching the immediate father in Luke; Africanus may have used a different text, but that is uncertain. Later rabbinic interpretation restricts levirate marriage to paternal brothers; Jacob and Heli in this proposal share a mother, not a father. See <a href="https://www.sefaria.org/Jerusalem_Talmud_Yevamot.1.1" target="_blank" rel="noopener">Jerusalem Talmud, Yevamot 1:1</a>. Its application to the earlier period is uncertain.</p></section>`;
+const puzzles=()=>`<section class="g-panel"><h2>Shared names after David?</h2><p>Matthew names Jeconiah as Shealtiel’s predecessor; Luke names Neri. Both list Shealtiel and Zerubbabel consecutively (${m(12)}; ${l(27)}). If they are the same people, the family lines may converge and diverge again; neither Gospel explains how.</p><p>${link('1 Chronicles',3,'17-19','1 Chronicles 3:17–19')} names Pedaiah as Zerubbabel’s father, whereas ${link('Ezra',3,2,'Ezra 3:2')} and ${link('Haggai',1,1,'Haggai 1:1')} associate him with Shealtiel. Legal descent or distinct people are possibilities; the chart does not assume a resolution.</p></section>`;
+const views={biblical,maternal,africanus};
+function open(id='biblical'){
+ if(!Object.hasOwn(views,id))id='biblical';
+ if(!reader.hidden){remember();if(routeCandidate)writeRoute(routeCandidate)}
+ hideChartPages();reader.hidden=true;startup.hidden=true;picker.hidden=true;pickerStage=-1;page.hidden=false;
+ $g('g-content').innerHTML=views[id]()+puzzles();
+ for(const b of page.querySelectorAll('[data-g-view]'))b.setAttribute('aria-pressed',String(b.dataset.gView===id));
+ writeRoute('#charts/genealogies'+(id==='biblical'?'':'/'+id));page.scrollTop=0;
+}
+function close(){page.hidden=true;if(active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus();remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
+$g('g-close').onclick=close;
+for(const b of page.querySelectorAll('[data-g-view]'))b.onclick=()=>open(b.dataset.gView);
+page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.addEventListener('directbible-open-genealogies',()=>open());
+chartRoutes.set('genealogies',open);
 })();
 if(location.hash)applyRoute();
 </script>
