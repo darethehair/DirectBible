@@ -1436,7 +1436,7 @@ function nativeReplace(url){
   if(same){w.history.replaceState(null,'',target.href);w.location.reload()}else w.location.replace(target.href);
  }catch{reader.src=target.href}
 }
-function hideChartPages(){for(const id of ['divine-names-page','db-jerusalem','db-genealogies']){const el=document.getElementById(id);if(el)el.hidden=true}}
+function hideChartPages(){for(const id of ['divine-names-page','db-jerusalem','db-genealogies','db-calendar']){const el=document.getElementById(id);if(el)el.hidden=true}}
 function applyRoute(){
  routeObservedHash=location.hash;
  const serial=++routeSerial;routePending=null;routeCandidate='';request++;resumePending=null;
@@ -1583,6 +1583,7 @@ reader.addEventListener('load',()=>{try{
  add('dn-reader-link','Divine Names & Titles',open);
  add('j-reader-link','Historical Jerusalem',()=>document.dispatchEvent(new Event('directbible-open-jerusalem')));
  add('g-reader-link','Genealogies of Jesus',()=>document.dispatchEvent(new Event('directbible-open-genealogies')));
+ add('hc-reader-link','Hebrew Calendar & Festivals',()=>document.dispatchEvent(new Event('directbible-open-calendar')));
  add('db-study-close','Close',()=>{});
  const b=d.createElement('button');b.id='db-study-tools';b.type='button';b.textContent='Charts';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls',menu.id);b.onclick=()=>menu.showModal();bar.append(b);d.body.append(menu);
  }catch{}});
@@ -1812,6 +1813,31 @@ page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 document.addEventListener('directbible-open-genealogies',()=>open());
 chartRoutes.set('genealogies',open);
 })();
+
+(function hebrewCalendar(){
+const page=document.createElement('section');page.id='db-calendar';page.hidden=true;page.setAttribute('aria-labelledby','hc-title');
+page.innerHTML='<style>#db-calendar{flex:1;min-height:0;overflow:auto;padding:clamp(1rem,3vw,2rem);background:var(--bg)}#db-calendar .hc-wrap{max-width:72rem;margin:auto;line-height:1.55}#db-calendar .hc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.5rem}#db-calendar .hc-grid button{text-align:left;padding:.7rem;border:1px solid var(--line);border-radius:.6rem;background:var(--paper)}#db-calendar button[aria-pressed=true]{outline:2px solid var(--accent)}#db-calendar article{border:1px solid var(--line);border-radius:.7rem;padding:1rem;margin:.8rem 0;background:var(--paper)}#db-calendar a{color:var(--accent)}#db-calendar .hc-top{display:flex;justify-content:space-between;align-items:center;gap:1rem}#db-calendar small{display:block}</style><div class="hc-wrap"><div class="hc-top"><h1 id="hc-title">Hebrew Calendar &amp; Festivals</h1><button id="hc-close">Back</button></div><p>Explore the months in the order beginning with the Exodus month. The calendar follows lunar months and is adjusted to the solar seasons. Ancient observation and intercalation practices were not identical to the later fixed Jewish calendar. Gregorian month equivalents are approximate.</p><div class="hc-grid" id="hc-months"></div><div id="hc-detail" aria-live="polite"></div><p>The seventh month begins the later civil year. In leap years the later calendar adds Adar I before Adar II. Biblical days are often reckoned from evening; see <a href="#ot/leviticus/23/32">Leviticus 23:32</a>. The Torah also describes weekly Sabbaths and new-moon offerings: <a href="#ot/leviticus/23/3">Leviticus 23:3</a>, <a href="#ot/numbers/28/11-15">Numbers 28:11–15</a>.</p></div>';
+document.body.append(page);
+const months=[['nisan','Nisan / Aviv','Mar–Apr','Barley harvest begins'],['iyar','Iyar / Ziv','Apr–May','Spring harvest'],['sivan','Sivan','May–Jun','Wheat harvest'],['tammuz','Tammuz','Jun–Jul','Dry season'],['av','Av','Jul–Aug','Summer fruit'],['elul','Elul','Aug–Sep','Grapes and figs'],['tishri','Tishri / Ethanim','Sep–Oct','Ingathering'],['cheshvan','Cheshvan / Bul','Oct–Nov','Early rains and sowing'],['kislev','Kislev','Nov–Dec','Rainy season'],['tevet','Tevet','Dec–Jan','Winter rains'],['shevat','Shevat','Jan–Feb','Late winter'],['adar','Adar','Feb–Mar','Approaching spring']];
+const ref=(t,b,c,v,label)=>'<a href="#'+t+'/'+b+'/'+c+'/'+v+'">'+label+'</a>';
+const ot=(b,c,v,label)=>ref('ot',b,c,v,label),nt=(b,c,v,label)=>ref('nt',b,c,v,label);
+const festivals=[
+['nisan','Passover · 14','Torah','Remembers deliverance from Egypt. The New Testament connects Passover with Jesus’ death.',[ot('exodus',12,'1-14','Exodus 12:1–14'),nt('luke',22,'7-20','Luke 22:7–20'),nt('1-corinthians',5,'7-8','1 Corinthians 5:7–8')]],
+['nisan','Unleavened Bread · 15–21','Torah','Seven days of unleavened bread commemorate the Exodus.',[ot('leviticus',23,'6-8','Leviticus 23:6–8')]],
+['nisan','Firstfruits · during harvest','Torah','The first sheaf is presented on the day after the Sabbath; interpretations of the counting differ.',[ot('leviticus',23,'9-14','Leviticus 23:9–14'),nt('1-corinthians',15,'20-23','1 Corinthians 15:20–23')]],
+['sivan','Weeks / Shavuot / Pentecost','Torah','Count fifty days from the firstfruits offering. Later Jewish practice observes Sivan 6; the Torah gives a count rather than a month date.',[ot('leviticus',23,'15-21','Leviticus 23:15–21'),nt('acts',2,'1-4','Acts 2:1–4')]],
+['tishri','Trumpets · 1','Torah','A day of rest and trumpet blasts; later known as Rosh Hashanah.',[ot('leviticus',23,'23-25','Leviticus 23:23–25')]],
+['tishri','Day of Atonement · 10','Torah','A solemn day of atonement and self-denial.',[ot('leviticus',16,'29-34','Leviticus 16:29–34'),nt('hebrews',9,'6-14','Hebrews 9:6–14')]],
+['tishri','Booths / Sukkot · 15–21; assembly 22','Torah','Celebrates ingathering and remembers Israel dwelling in booths.',[ot('leviticus',23,'33-43','Leviticus 23:33–43'),nt('john',7,'2-14','John 7:2–14')]],
+['kislev','Dedication / Hanukkah · 25, eight days','Later historical observance','Commemorates the rededication of the Jerusalem temple in the second century BCE. John mentions Jesus at the festival.',[nt('john',10,'22-23','John 10:22–23')]],
+['adar','Purim · 14–15','Biblical historical observance','Commemorates the deliverance recorded in Esther. In later leap-year practice Purim is normally in Adar II.',[ot('esther',9,'20-32','Esther 9:20–32')]]];
+const grid=page.querySelector('#hc-months'),detail=page.querySelector('#hc-detail');
+for(const [id,name,season,harvest] of months){const b=document.createElement('button');b.type='button';b.dataset.month=id;b.innerHTML=name+'<small>'+season+'</small>';b.onclick=()=>open(id);grid.append(b)}
+function open(id='all'){if(id!=='all'&&!months.some(m=>m[0]===id))id='all';if(!reader.hidden){remember();if(routeCandidate)writeRoute(routeCandidate)}hideChartPages();reader.hidden=true;startup.hidden=true;picker.hidden=true;pickerStage=-1;page.hidden=false;for(const b of grid.children)b.setAttribute('aria-pressed',String(b.dataset.month===id));const m=months.find(m=>m[0]===id);detail.innerHTML=(m?'<h2>'+m[1]+'</h2><p>Typical season in the land of Israel: '+m[3]+'.</p>':'<h2>Annual festival cycle</h2>')+festivals.filter(f=>id==='all'||f[0]===id).map(f=>'<article><h3>'+f[1]+'</h3><small>'+f[2]+'</small><p>'+f[3]+'</p><p>'+f[4].join(' · ')+'</p></article>').join('')+(m&&!festivals.some(f=>f[0]===id)?'<p>No annual festival listed here for this month.</p>':'')+(m?'<button id="hc-all">Show all festivals</button>':'');detail.querySelector('#hc-all')?.addEventListener('click',()=>open());writeRoute('#charts/hebrew-calendar'+(id==='all'?'':'/'+id));}
+function close(){page.hidden=true;if(active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus();remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
+page.querySelector('#hc-close').onclick=close;page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('directbible-open-calendar',()=>open());chartRoutes.set('hebrew-calendar',open);
+})();
+
 if(location.hash)applyRoute();
 </script>
 </html>
