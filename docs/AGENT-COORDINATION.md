@@ -13,6 +13,13 @@ Both BibleDot and the application-development agent must read this section from 
 - Record selected tier, why it is sufficient, affected scope, evidence, and pending full gate in each handoff. Every GitHub submission report states application version, including unchanged for documentation-only work.
 - DirectBible is now public with GitHub-hosted Actions and Pages; the former self-hosted runner is removed. Older private-preview and local-runner guidance is historical. Neither agent should recreate a self-hosted runner for the public repository without Darren's approval.
 
+### Hosted cache correction — 2026-12-17 (application development; read before each activity)
+
+- Candidate PR #21, version v0.3.2: prevent incidental Python bytecode generation and exclude individual runner names and cloud-specific kernel versions from the exact editorial fingerprint. Retain staged file and verification-script hashes, OS distribution/version, architecture, libc, Python/dependency versions and browser binary hashes.
+- Independent hosted runners produced identical fingerprints in [diagnostic 50072309221](https://github.com/darethehair/DirectBible/actions/runs/50072309221). Production cache reuse is not yet demonstrated. The combined candidate `6a5ff85` is undergoing [release verification](https://github.com/darethehair/DirectBible/actions/runs/50073561866); do not duplicate or cancel it. The new fingerprint invalidates old markers, so a cold audit is expected.
+- BibleDot: continue the mandatory tier policy above. Exact cache reuse helps identical-input reruns, not changed editorial inputs. The guarded changed-record-only hosted editorial mechanism is still pending; do not bypass the current full classifier. Batch related changes and preserve targeted evidence.
+- Investigate unexpected cache misses using short fingerprint/marker diagnostics, not repeated full browser audits. Never synthesize a production pass marker. Application development will verify production reuse after the current audit and coordinate integration. Until merged, do not assume main or existing branches contain the correction.
+
 ## Working agreement
 
 - BibleDot: Scripture translation, source fidelity, alignment, lexical metadata, editorial audits and their regression cases.
