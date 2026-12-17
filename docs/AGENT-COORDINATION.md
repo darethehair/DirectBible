@@ -75,3 +75,8 @@ Run 49809310139 spent 2068.0 seconds on a forced cold editorial audit with the i
 
 ### Shareable display settings (2026-12-16 — application development)
 `feature/shareable-display-settings` at `5e2ca87`, PR #19: v0.3.1 candidate adds script, per-edition text-layer and manuscript visibility fragment parameters to the unified shell; README examples request actual display settings. Local syntax and isolated display parser/serializer checks passed. Full general and reader integration checks are running; direct-link and reload regression cases added. No corpus, editorial data, workflow or public-site changes. Main/public-site remain v0.3.0 until verification and coordinated release. Avoid concurrent changes to `integration/index.html` or the version/changelog without reconciling this candidate.
+
+
+### v0.3.3 chart development handoff (2026-12-17)
+
+The `study/hebrew-calendar` branch contains draft Hebrew Calendar & Festivals, Genesis Genealogies, expanded Messiah/Christ, Historical Scripts & Manuscripts, OT Quotations in the NT, and Kings & Prophets charts. These changes are not release-certified. Verify chart navigation, deep links, native passage loading, responsive layout and editorial accuracy in the combined candidate before publication. Historical font acquisition remains separate. Do not launch competing full audits while the v0.3.2 verification is running; follow the existing verification policy.
