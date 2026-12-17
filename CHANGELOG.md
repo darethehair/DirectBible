@@ -2,6 +2,13 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.6] — 2026-12-17
+
+- Consolidates the reader control redesign, aligned overview/credits sections and responsive mobile checks.
+- Accepts common plain-keyboard Hebrew and Greek transliterations while preserving original-language and dictionary searches.
+- Adds Hebrew Calendar & Festivals, Genesis Genealogies, Historical Scripts & Manuscripts, OT Quotations in the NT, and Kings & Prophets charts; expands the Messiah/Christ reference guide.
+- Refreshes the offline OT reader cache after staged reader changes.
+
 ## [0.3.5] — 2026-12-17
 
 - Plain-keyboard Hebrew and Greek transliteration searches, including common divine names and Christos/Khristos variants.

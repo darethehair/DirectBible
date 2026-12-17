@@ -97,3 +97,8 @@ Run 49809310139 spent 2068.0 seconds on a forced cold editorial audit with the i
 
 ### Jesus genealogies (2026-12-16 — application development)
 `study/jesus-genealogies` at `16dea93`, PR #21: v0.3.2 candidate (main remains v0.3.0). Shell and focused reader regression changes only; selected **study/ feature verification** because this is a new chart, not source/editorial data or engine changes. Full shell JS syntax and isolated DOM/route checks passed all three views and unknown-route fallback. Local Chromium executable missing; assembled desktop/mobile browser assertions are pending hosted CI. Compare and reconcile overlapping shell/version with PR #19, then add direct README example and significant-improvement history entry in the combined release. Full combined release verification remains mandatory; no deployment yet. BibleDot data and workflows unchanged. Do not duplicate the active checks.
+
+
+### Native editorial evidence reuse (2026-12-17)
+
+Application development traced the redundant v0.3.6 cold audit to exactly one changed native file, `ot/sw.js`, despite service workers being blocked by the audited browser. The full cold v0.3.5 and v0.3.6 runs passed both viewports; their actual hosted hash artifacts and environment agree on all remaining inputs. See [editorial-evidence-reuse.md](editorial-evidence-reuse.md). A precise, audited worker-only projection and authenticated cross-branch cold receipts preserve the full release gate. BibleDot: use existing reduced/incremental policy only within its verified scope; do not force cold or repeat already proven equivalent work. Unknown evidence or relevant changes still require cold verification. The dedicated proof workflow checks the authenticated historical pass without executing a browser audit.

@@ -161,7 +161,14 @@ jobs:
           echo "DIRECTBIBLE_EDITORIAL_PYTHON=$venv/bin/python" >> "$GITHUB_ENV"
           rm -f -- "$RUNNER_TEMP/directbible-editorial-cache/pass.json"
           mkdir -p "$RUNNER_TEMP/directbible-editorial-cache"
-          "$venv/bin/python" integration/editorial-verification.py fingerprint-files integrated > "$RUNNER_TEMP/editorial-file-hashes.json"
+          "$venv/bin/python" integration/editorial-verification.py fingerprint-files integrated > "$RUNNER_TEMP/editorial-file-hashes.json" 2> "$RUNNER_TEMP/editorial-environment.log"
+          cat "$RUNNER_TEMP/editorial-environment.log" >&2
+          if equivalent="$("$venv/bin/python" integration/editorial_evidence.py digest "$RUNNER_TEMP/editorial-file-hashes.json" "$RUNNER_TEMP/editorial-environment.log")" && [[ "$equivalent" =~ ^[a-f0-9]{64}$ ]]; then
+            echo "evidence_digest=$equivalent" >> "$GITHUB_OUTPUT"
+            echo "Native editorial evidence fingerprint: $equivalent"
+          else
+            echo "Equivalent-input evidence unavailable; exact cache/full audit policy unchanged."
+          fi
           digest="$("$venv/bin/python" integration/editorial-verification.py fingerprint integrated)"
           [[ "$digest" =~ ^[a-f0-9]{64}$ ]]
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
@@ -210,6 +217,8 @@ jobs:
         env:
           AUDIT_DIGEST: ${{ steps.editorial-key.outputs.digest }}
           EXACT_CACHE_HIT: ${{ steps.editorial-cache.outputs.cache-hit }}
+          EVIDENCE_DIGEST: ${{ steps.editorial-key.outputs.evidence_digest }}
+          ACTIONS_READ_TOKEN: ${{ github.token }}
           FORCE_FULL_AUDIT: >-
             ${{ github.event_name == 'workflow_dispatch' && inputs.force_editorial_audit == true }}
         run: |
@@ -217,6 +226,9 @@ jobs:
           marker="$RUNNER_TEMP/directbible-editorial-cache/pass.json"
           if [[ "$FORCE_FULL_AUDIT" != "true" && "$EXACT_CACHE_HIT" == "true" ]] && "$DIRECTBIBLE_EDITORIAL_PYTHON" integration/editorial-verification.py check "$marker" "$AUDIT_DIGEST"; then
             echo "Identical native reader assets, data, tests and browser environment previously passed both viewports."
+          elif [[ "$FORCE_FULL_AUDIT" != "true" && "$EVIDENCE_DIGEST" =~ ^[a-f0-9]{64}$ ]] &&
+               "$DIRECTBIBLE_EDITORIAL_PYTHON" integration/editorial_evidence.py lookup "$EVIDENCE_DIGEST"; then
+            echo "Reused independently verified equivalent native editorial evidence; remaining release gates still run."
           else
             source integration/ci-http.sh integrated
             "$DIRECTBIBLE_EDITORIAL_PYTHON" integration/editorial-verification.py run "$marker" "$AUDIT_DIGEST"
@@ -228,6 +240,29 @@ jobs:
         with:
           path: ${{ runner.temp }}/directbible-editorial-cache/pass.json
           key: directbible-editorial-hosted-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.editorial-key.outputs.digest }}
+      - name: Record reusable native editorial evidence
+        id: native-evidence
+        if: steps.scope.outputs.level == 'full' && steps.editorial-audit.outputs.executed == 'true' && steps.editorial-key.outputs.evidence_digest != ''
+        env:
+          EVIDENCE_DIGEST: ${{ steps.editorial-key.outputs.evidence_digest }}
+          LEGACY_DIGEST: ${{ steps.editorial-key.outputs.digest }}
+        run: |
+          set -euo pipefail
+          marker="$RUNNER_TEMP/directbible-editorial-cache/pass.json"
+          dest="$RUNNER_TEMP/directbible-native-evidence-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/native-editorial.json"
+          if "$DIRECTBIBLE_EDITORIAL_PYTHON" integration/editorial_evidence.py emit "$EVIDENCE_DIGEST" "$LEGACY_DIGEST" "$marker" "$dest"; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Native evidence not recorded; cold audit result unchanged."
+          fi
+      - name: Upload reusable native editorial evidence
+        if: steps.native-evidence.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: directbible-native-editorial-v1-${{ steps.editorial-key.outputs.evidence_digest }}
+          path: ${{ runner.temp }}/directbible-native-evidence-${{ github.run_id }}-${{ github.run_attempt }}/native-editorial.json
+          if-no-files-found: error
+          retention-days: 90
       - name: Record proof of both cold editorial viewports
         # Reach this attestation only after the original audit really ran both
         # widths successfully, never after its cache-hit branch.

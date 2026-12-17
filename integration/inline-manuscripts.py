@@ -48,3 +48,12 @@ edit("nt/concordance.js",[
     ("     if(options.length){const [k,label]=options[0];showRows(d.indexes[k][parts[0]],raw+\" · \"+label,k,parts[0]);return}","     const alternatives=offerRomanAlternatives(d,parts[0],raw);\n     if(options.length){const [k,label]=options[0];showRows(d.indexes[k][parts[0]],raw+\" · \"+label,k,parts[0]);return}\n     if(alternatives.length===1){const k=alternatives[0];showRows(d.indexes.roman[k],raw+\" · \"+k,\"roman\",k);return}\n     if(alternatives.length>1){status.textContent=\"Choose a matching transliteration spelling.\";return}"),
     ("    const found=Object.hasOwn(d.indexes[mode],parts[0])?d.indexes[mode][parts[0]]:[];showRows(found,raw,mode,parts[0]);","    const found=Object.hasOwn(d.indexes[mode],parts[0])?d.indexes[mode][parts[0]]:[];\n    if(mode==='roman'&&!found.length){\n     const alternatives=offerRomanAlternatives(d,parts[0],raw);\n     if(alternatives.length===1){const k=alternatives[0];showRows(d.indexes.roman[k],raw+' · '+k,'roman',k);return}\n     if(alternatives.length>1){status.textContent='Choose a matching transliteration spelling.';return}\n    }\n    showRows(found,raw,mode,parts[0]);"),
 ])
+
+# Refresh cached OT reader code when a staged reader adapter changes. Activate
+# only after the new complete core cache has installed successfully.
+from hashlib import sha256
+reader_revision=sha256((root/'ot/reader.mjs').read_bytes()).hexdigest()[:16]
+edit('ot/sw.js',[
+    ("const CACHE=PREFIX+VERSION+'-aidbt-","const CACHE=PREFIX+VERSION+'-reader-"+reader_revision+"-aidbt-"),
+    ("await cache.addAll(CORE.map(url=>new Request(url,{cache:'reload'})))","await cache.addAll(CORE.map(url=>new Request(url,{cache:'reload'})));await self.skipWaiting()"),
+])

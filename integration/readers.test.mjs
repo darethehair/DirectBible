@@ -23,6 +23,39 @@ try {
  await linkPage.goto(root+"#charts/divine-names/yhwh");
  await linkPage.locator("#divine-names-page").waitFor({state:"visible"});
  assert.equal(await linkPage.locator("#dn-yhwh").evaluate(e=>e.open),true);
+ // Every new chart has a direct route, a usable mobile layout and native links.
+ await linkPage.setViewportSize({width:390,height:844});
+ for(const [route,selector] of [
+   ["hebrew-calendar/nisan","#db-calendar"],
+   ["genesis-genealogies/abraham","#db-genesis-family"],
+   ["historical-scripts","#db-historical-scripts"],
+   ["ot-quotations/0","#db-quotations"],
+   ["kings-prophets","#db-kings-prophets"]
+ ]){
+   await linkPage.goto(root+"#charts/"+route);
+   await linkPage.locator(selector).waitFor({state:"visible",timeout:60000});
+   assert.equal(await linkPage.locator("#reader").isVisible(),false);
+   assert.equal(await linkPage.locator(".hc-wrap:visible,.gf-wrap:visible,.hs-wrap:visible,.qc-wrap:visible,.kp-wrap:visible").count(),1);
+   assert.ok(await linkPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"Chart mobile overflow: "+route);
+   if(route.startsWith("hebrew-calendar")){
+     assert.equal(await linkPage.locator('[data-month="nisan"]').getAttribute("aria-pressed"),"true");
+     assert.match(await linkPage.locator("#hc-detail").innerText(),/Passover/);
+     await linkPage.locator("#hc-detail a[href='#nt/luke/22/7-20']").waitFor();
+   }
+   if(route.startsWith("genesis-genealogies"))assert.match(await linkPage.locator("#gf-content").innerText(),/Terah/);
+   if(route.startsWith("ot-quotations")){
+     await linkPage.locator("#qc-grid .qc-original").nth(2).waitFor({timeout:60000});
+     assert.equal(await linkPage.locator("#qc-grid .qc-original").count(),3);
+   }
+   if(route.startsWith("kings-prophets")){
+     await linkPage.locator("#kp-rows a[href='#ot/1-kings/12/20']").click();
+     await linkPage.waitForFunction(()=>{const d=document.querySelector("#reader").contentDocument;return !document.querySelector("#reader").hidden&&d.querySelector("#book-select")?.value==="1 Kings"&&d.querySelector("#chapter-select")?.value==="12"&&d.querySelector("#verse-select")?.value==="20"},{},{timeout:60000});
+   }
+ }
+ await linkPage.goto(root+"#charts/divine-names/christ");
+ await linkPage.locator("#dn-christ a[href='#nt/john/1/41']").waitFor();
+ await linkPage.setViewportSize({width:1280,height:900});
+
  await linkPage.goto(root+"#nt/john/3/16");
  await linkPage.waitForFunction(()=>{const d=document.querySelector("#reader").contentDocument;return d.querySelector("#book")?.value==="john"&&d.querySelector("#chapter")?.value==="3"&&d.querySelector("#verse")?.value==="16"&&d.querySelector("#openTodayReading")?.disabled===false},{},{timeout:60000});
  await linkPage.goto(root+"#ot/genesis/1?reading=mt");
