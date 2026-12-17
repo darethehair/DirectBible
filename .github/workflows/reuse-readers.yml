@@ -49,8 +49,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: ${{ startsWith(github.ref, 'refs/heads/dot-incremental/') && 30 || 1 }}
       - name: Select conservative verification tier
-        id: scope
+        id: requested-scope
         env:
           DB_COMPARE_TOKEN: ${{ github.token }}
           DB_HEAD_MESSAGE: ${{ github.event.head_commit.message }}
@@ -133,11 +134,108 @@ jobs:
           Path('/tmp/directbible-inline.js').write_text('\n'.join(scripts))
           PY
           node --check /tmp/directbible-inline.js
+      # Explicit development opt-in only. Full is the default on all failures,
+      # main, releases, manual dispatches, and ordinary editorial branches.
+      - name: Prepare exact predecessor for incremental editorial development
+        id: editorial-predecessor
+        if: >-
+          ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/heads/dot-incremental/') && !startsWith(github.event.head_commit.message, 'Request ') }}
+        continue-on-error: true
+        timeout-minutes: 4
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONDONTWRITEBYTECODE=1
+          test -s integration/incremental-editorial-reviewed.json
+          work="$RUNNER_TEMP/directbible-incremental-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$work"
+          git fetch --no-tags --depth=30 origin main
+          base="$(git rev-parse FETCH_HEAD)"
+          git merge-base --is-ancestor "$base" "$GITHUB_SHA"
+          PYTHONPATH=integration python3 -c 'import sys; from editorial_incremental import repository_scope; repository_scope(*sys.argv[1:])' "$base" "$GITHUB_SHA"
+          git worktree add --detach "$work/base" "$base"
+          (
+            cd "$work/base"
+            python3 preservation/verify-inputs.py
+            mkdir integrated
+            cp -a preservation/reader-baseline/nt integrated/nt
+            cp -a preservation/reader-baseline/ot integrated/ot
+            cp integration/index.html integration/epub.mjs integrated/
+            cp -a integration/fonts integrated/fonts
+            cp -al integrated pinned-original
+            python3 integration/apply-editorial.py pinned-original integrated
+            python3 integration/verify-source-identity.py pinned-original integrated
+            python3 integration/inline-manuscripts.py integrated
+          )
+          python3 -m venv "$work/venv"
+          "$work/venv/bin/python" -m pip install playwright==1.56.0
+          "$work/venv/bin/python" -m playwright install chromium
+          digest="$("$work/venv/bin/python" integration/editorial-verification.py fingerprint "$work/base/integrated")"
+          [[ "$digest" =~ ^[a-f0-9]{64}$ ]]
+          rm -f -- "$RUNNER_TEMP/directbible-editorial-cache/pass.json"
+          mkdir -p "$RUNNER_TEMP/directbible-editorial-cache"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          echo "work=$work" >> "$GITHUB_OUTPUT"
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - name: Restore exact predecessor both-width evidence
+        id: predecessor-cache
+        if: steps.editorial-predecessor.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/directbible-editorial-cache/pass.json
+          key: directbible-editorial-hosted-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.editorial-predecessor.outputs.digest }}
+      - name: Select final verification tier (fail closed)
+        id: scope
+        shell: bash
+        env:
+          REQUESTED: ${{ steps.requested-scope.outputs.level }}
+          WORK: ${{ steps.editorial-predecessor.outputs.work }}
+          BASE_SHA: ${{ steps.editorial-predecessor.outputs.base }}
+          EXACT: ${{ steps.predecessor-cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          level="${REQUESTED:-full}"
+          export PYTHONDONTWRITEBYTECODE=1
+          if [[ "$level" == full && "$EXACT" == true && -n "$WORK" ]] &&
+             cp "$RUNNER_TEMP/directbible-editorial-cache/pass.json" "$WORK/pass.json" &&
+             "$WORK/venv/bin/python" integration/editorial_incremental.py \
+               "$WORK/base/integrated" integrated "$WORK/pass.json" \
+               integration/incremental-editorial-reviewed.json --base-revision "$BASE_SHA" \
+               --candidate-revision "$GITHUB_SHA" --preflight; then
+            level=editorial
+          fi
+          rm -f -- "$RUNNER_TEMP/directbible-editorial-cache/pass.json"
+          echo "level=$level" >> "$GITHUB_OUTPUT"
+          echo "Final verification tier: $level" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$level" == editorial ]]; then
+            echo "Development only: targeted editorial checks; full release gate pending." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Run targeted editorial development checks at both widths
+        if: steps.scope.outputs.level == 'editorial'
+        shell: bash
+        env:
+          WORK: ${{ steps.editorial-predecessor.outputs.work }}
+          BASE_SHA: ${{ steps.editorial-predecessor.outputs.base }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          "$WORK/venv/bin/python" integration/editorial_incremental.py \
+            "$WORK/base/integrated" integrated "$WORK/pass.json" \
+            integration/incremental-editorial-reviewed.json --base-revision "$BASE_SHA" \
+            --candidate-revision "$GITHUB_SHA" --require-targeted
+      - name: Clean incremental predecessor
+        if: always() && steps.editorial-predecessor.outputs.work != ''
+        shell: bash
+        env:
+          WORK: ${{ steps.editorial-predecessor.outputs.work }}
+        run: |
+          git worktree remove --force "$WORK/base" || true
+          rm -rf -- "$WORK"
       - name: Allocate temporary EPUB test directory
         run: echo "DIRECTBIBLE_EPUB_DIR=$RUNNER_TEMP/directbible-epub-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
       - name: Test native readers
         env:
-          DIRECTBIBLE_TEST_LEVEL: ${{ steps.scope.outputs.level }}
+          DIRECTBIBLE_TEST_LEVEL: ${{ steps.scope.outputs.level == 'editorial' && 'feature' || steps.scope.outputs.level }}
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
           npx playwright install chromium
@@ -491,3 +589,4 @@ jobs:
           path: integrated/
           retention-days: 14
           compression-level: 3
+
