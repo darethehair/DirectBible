@@ -1,0 +1,39 @@
+name: Editorial staging reproducibility diagnostic
+on:
+  push:
+    branches: [fix/editorial-cache-reproducibility]
+    paths: ['.github/workflows/editorial-reproducibility.yml']
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify permanent inputs
+        run: python3 preservation/verify-inputs.py
+      - name: Stage twice with different hash seeds and source timestamps
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2; do
+            mkdir -p "stage-$attempt"
+            cp -a preservation/reader-baseline/{nt,ot} "stage-$attempt/"
+            touch -d "@$((1700000000 + attempt))" "stage-$attempt/nt/scripts/build-concordance.py"
+            cp -al "stage-$attempt" "original-$attempt"
+            PYTHONHASHSEED="$attempt" python3 integration/apply-editorial.py "original-$attempt" "stage-$attempt"
+            python3 integration/verify-source-identity.py "original-$attempt" "stage-$attempt"
+            python3 integration/inline-manuscripts.py "stage-$attempt"
+            (cd "stage-$attempt"; find nt ot -type f -print0 | sort -z | xargs -0 sha256sum) > "manifest-$attempt.txt"
+            test -z "$(find "stage-$attempt/nt" -name '*.pyc' -print -quit)"
+          done
+          diff -u manifest-1.txt manifest-2.txt
+          echo "Both staged reader trees are byte-identical."
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reader-file-hashes
+          path: manifest-*.txt
