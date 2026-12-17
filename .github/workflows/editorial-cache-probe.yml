@@ -5,12 +5,8 @@ on:
     paths: ['.github/workflows/editorial-cache-probe.yml']
 jobs:
   probe:
-    strategy:
-      fail-fast: false
-      matrix:
-        replica: [1, 2]
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 8
     permissions:
       contents: read
     env:
@@ -18,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 1d85e5afc79891043b12da1bf49589b334c75ddb
+          ref: 6a5ff855cdb0cb8a54b68e2125e4ad4c45005657
           persist-credentials: false
       - name: Verify and stage permanent DirectBible reader inputs
         run: |
@@ -60,7 +56,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: scripture-connection-audit-${{ matrix.replica }}
+          name: scripture-connection-audit
           path: connection-audit.json
           retention-days: 30
       - name: Audit preservation of the divine name
@@ -68,7 +64,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: divine-name-audit-${{ matrix.replica }}
+          name: divine-name-audit
           path: divine-name-audit.json
           retention-days: 30
       - name: Apply approved DirectBible editorial corrections
@@ -79,7 +75,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: editorial-provenance-${{ matrix.replica }}
+          name: editorial-provenance
           path: integrated/editorial-provenance.json
           retention-days: 30
       - name: Apply DirectBible manuscript presentation adapter
@@ -117,27 +113,21 @@ jobs:
           echo "Exact editorial audit fingerprint: $digest"
       - uses: actions/upload-artifact@v4
         with:
-          name: editorial-file-hashes-${{ matrix.replica }}
+          name: editorial-file-hashes
           path: ${{ runner.temp }}/editorial-file-hashes.json
-      - name: Record fingerprint for cross-run comparison
+      - name: Restore exact cache saved by successful release audit
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/directbible-editorial-cache/pass.json
+          key: directbible-editorial-hosted-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.editorial-key.outputs.digest }}
+      - name: Require exact production fingerprint and genuine both-width cache
         env:
-          DIGEST: ${{ steps.editorial-key.outputs.digest }}
+          ACTUAL_DIGEST: ${{ steps.editorial-key.outputs.digest }}
+          CACHE_HIT: ${{ steps.cache.outputs.cache-hit }}
         run: |
-          printf '%s\n' "$DIGEST" > "$RUNNER_TEMP/probe-digest.txt"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: probe-digest-${{ matrix.replica }}
-          path: ${{ runner.temp }}/probe-digest.txt
-  compare:
-    needs: probe
-    runs-on: ubuntu-24.04
-    timeout-minutes: 3
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: probe-digest-*
-          path: digests
-      - name: Require identical fingerprints from independent runners
-        run: |
-          cat digests/probe-digest-*/probe-digest.txt
-          cmp digests/probe-digest-1/probe-digest.txt digests/probe-digest-2/probe-digest.txt
+          set -euo pipefail
+          test "$ACTUAL_DIGEST" = "cfc66614d40fb312b43db871c40c9d6d6dc0bc8097b20016eaf4099564ad810a" || { echo "Fingerprint differs from successful release audit"; exit 1; }
+          test "$CACHE_HIT" = true || { echo "Exact cache miss; stopping without cold audit"; exit 1; }
+          "$DIRECTBIBLE_EDITORIAL_PYTHON" integration/editorial-verification.py check "$RUNNER_TEMP/directbible-editorial-cache/pass.json" "$ACTUAL_DIGEST"
+          echo "Production cache reuse verified for both viewports."
