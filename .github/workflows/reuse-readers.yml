@@ -159,10 +159,16 @@ jobs:
           echo "DIRECTBIBLE_EDITORIAL_PYTHON=$venv/bin/python" >> "$GITHUB_ENV"
           rm -f -- "$RUNNER_TEMP/directbible-editorial-cache/pass.json"
           mkdir -p "$RUNNER_TEMP/directbible-editorial-cache"
+          "$venv/bin/python" integration/editorial-verification.py fingerprint-files integrated > "$RUNNER_TEMP/editorial-file-hashes.json"
           digest="$("$venv/bin/python" integration/editorial-verification.py fingerprint integrated)"
           [[ "$digest" =~ ^[a-f0-9]{64}$ ]]
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
           echo "Exact editorial audit fingerprint: $digest"
+      - uses: actions/upload-artifact@v4
+        if: steps.scope.outputs.level == 'full'
+        with:
+          name: editorial-file-hashes
+          path: ${{ runner.temp }}/editorial-file-hashes.json
       - name: Prepare optional receipt shadow fingerprint
         id: receipt-shadow-key
         if: >-
