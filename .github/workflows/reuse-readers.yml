@@ -33,7 +33,9 @@ concurrency:
 jobs:
   stage:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    # Cold editorial audits have exceeded 54 minutes on hosted runners.
+    # Leave time to persist the exact pass marker and finish release checks.
+    timeout-minutes: 120
     permissions:
       actions: read
       # Only used by explicitly requested private branch staging.
