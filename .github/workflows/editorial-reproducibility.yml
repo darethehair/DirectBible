@@ -40,6 +40,32 @@ jobs:
             diff -u <(cd preservation/reader-baseline/nt; find . -name '*.pyc' | sort) <(cd "stage-$attempt/nt"; find . -name '*.pyc' | sort)
           done
           echo "Both staged reader trees are byte-identical."
+      - name: Compute diagnostic cache key
+        id: key
+        run: echo "digest=$(sha256sum manifest-1.txt | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Prepare diagnostic marker
+        run: |
+          mkdir -p "$RUNNER_TEMP/db-cache-probe"
+          cp manifest-1.txt "$RUNNER_TEMP/db-cache-probe/manifest.txt"
+      - uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/db-cache-probe
+          key: db-repro-probe-${{ github.run_id }}-${{ github.run_attempt }}-${{ steps.key.outputs.digest }}
+      - name: Remove local diagnostic marker
+        run: rm -rf "$RUNNER_TEMP/db-cache-probe"
+      - uses: actions/cache/restore@v4
+        id: probe
+        with:
+          path: ${{ runner.temp }}/db-cache-probe
+          key: db-repro-probe-${{ github.run_id }}-${{ github.run_attempt }}-${{ steps.key.outputs.digest }}
+          fail-on-cache-miss: true
+      - name: Verify restored diagnostic marker against independent staging
+        env:
+          CACHE_HIT: ${{ steps.probe.outputs.cache-hit }}
+        run: |
+          test "$CACHE_HIT" = true
+          cmp manifest-2.txt "$RUNNER_TEMP/db-cache-probe/manifest.txt"
+          echo "Exact diagnostic cache hit verified."
       - uses: actions/upload-artifact@v4
         if: always()
         with:
