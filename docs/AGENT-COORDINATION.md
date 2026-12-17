@@ -2,6 +2,10 @@
 
 Updated 2026-12-16 (Manitoba). This is a shared handoff between Darren, BibleDot and the application-development ChatGPT session. It records proposed working agreements and observable repository state, not an autonomous communication channel. Each agent should read it when starting or resuming repository work, and update its own handoff section when responsibilities, active branches, or blockers change.
 
+## Mandatory runtime watchdog — 2026-12-17
+
+Every push that triggers Existing reader integration must declare exactly one commit-message tag: `[verify:quick]` (10-minute cap, feature scope only), `[verify:warm]` (20-minute cap, no new cold audit), or `[verify:cold]` (90-minute cap, explicitly permits cold audit). Manual dispatch must select expected_run; force_editorial_audit requires cold. Missing, duplicate or invalid tags fail before staging. Warm evidence misses fail before the cold browser audit, never escalate automatically. Investigate before resubmitting; do not automatically retry or authorize cold. Both agents must declare expectations, retain required verification scope, and report version. General verification already has a 10-minute cap. Other specialized workflows retain their own limits. Documentation-only skip-CI remains permitted; watchdog installation itself requires a bounded diagnostic before relying on it.
+
 ## Current mandatory verification policy — Darren, 2026-12-16
 
 Both BibleDot and the application-development agent must read this section from current main before starting or resuming each activity. This supersedes older handoff guidance about runner configuration and verification scheduling; historical entries below are retained as evidence, not current instructions.

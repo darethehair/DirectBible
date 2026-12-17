@@ -2,6 +2,12 @@ name: Existing reader integration
 on:
   workflow_dispatch:
     inputs:
+      expected_run:
+        description: 'Expected runtime; cold explicitly permits a new editorial audit'
+        type: choice
+        options: [quick, warm, cold]
+        default: warm
+        required: true
       force_editorial_audit:
         description: 'Force a cold desktop and mobile editorial audit (ignore exact passed cache)'
         type: boolean
@@ -33,7 +39,7 @@ concurrency:
 jobs:
   stage:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: ${{ ((github.event_name == 'workflow_dispatch' && inputs.expected_run == 'cold') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[verify:cold]'))) && 90 || (((github.event_name == 'workflow_dispatch' && inputs.expected_run == 'quick') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[verify:quick]'))) && 10 || 20) }}
     env:
       PYTHONDONTWRITEBYTECODE: '1'
     permissions:
@@ -41,6 +47,33 @@ jobs:
       # Only used by explicitly requested private branch staging.
       contents: write
     steps:
+      - name: Require declared runtime expectation
+        id: expectation
+        shell: bash
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+          DISPATCH_EXPECTED: ${{ inputs.expected_run }}
+          FORCE_COLD: ${{ inputs.force_editorial_audit }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            tier="$DISPATCH_EXPECTED"
+          else
+            mapfile -t tags < <(printf '%s\n' "$MESSAGE" | grep -oE '\[verify:[^]]*\]' || true)
+            if [[ "${#tags[@]}" != 1 ]]; then
+              echo "::error::Declare exactly one [verify:quick], [verify:warm], or [verify:cold] in the commit message."
+              exit 1
+            fi
+            tier="${tags[0]#\[verify:}"
+            tier="${tier%\]}"
+          fi
+          case "$tier" in quick|warm|cold) ;; *) echo "::error::Invalid verification expectation"; exit 1;; esac
+          if [[ "$FORCE_COLD" == true && "$tier" != cold ]]; then
+            echo "::error::Forced cold audit requires expected_run=cold."
+            exit 1
+          fi
+          echo "tier=$tier" >> "$GITHUB_OUTPUT"
+          echo "Expected runtime: $tier" >> "$GITHUB_STEP_SUMMARY"
       - name: Check hosted runner resources
         shell: bash
         run: |
@@ -57,6 +90,11 @@ jobs:
           DB_COMPARE_TOKEN: ${{ github.token }}
           DB_HEAD_MESSAGE: ${{ github.event.head_commit.message }}
         run: node integration/verification-scope.mjs
+      - name: Reject quick expectation for full integration
+        if: steps.expectation.outputs.tier == 'quick' && steps.scope.outputs.level != 'feature'
+        run: |
+          echo '::error::Quick expectation does not match required verification scope.'
+          exit 1
       - name: Verify and stage permanent DirectBible reader inputs
         run: |
           python3 preservation/verify-inputs.py
@@ -215,6 +253,7 @@ jobs:
         id: editorial-audit
         shell: bash
         env:
+          EXPECTED_RUN: ${{ steps.expectation.outputs.tier }}
           AUDIT_DIGEST: ${{ steps.editorial-key.outputs.digest }}
           EXACT_CACHE_HIT: ${{ steps.editorial-cache.outputs.cache-hit }}
           EVIDENCE_DIGEST: ${{ steps.editorial-key.outputs.evidence_digest }}
@@ -230,6 +269,10 @@ jobs:
                "$DIRECTBIBLE_EDITORIAL_PYTHON" integration/editorial_evidence.py lookup "$EVIDENCE_DIGEST"; then
             echo "Reused independently verified equivalent native editorial evidence; remaining release gates still run."
           else
+            if [[ "$EXPECTED_RUN" != cold ]]; then
+              echo "::error::Expected $EXPECTED_RUN verification but no valid exact cache or equivalent audit evidence was found. Cold audit not started; investigate evidence or explicitly authorize cold."
+              exit 1
+            fi
             source integration/ci-http.sh integrated
             "$DIRECTBIBLE_EDITORIAL_PYTHON" integration/editorial-verification.py run "$marker" "$AUDIT_DIGEST"
             echo "executed=true" >> "$GITHUB_OUTPUT"
