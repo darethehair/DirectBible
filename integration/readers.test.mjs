@@ -121,6 +121,13 @@ try {
  assert.equal(await frame.locator("#wordQuery").inputValue(),"G2316");
  assert.equal(await frame.locator("#wordKind").inputValue(),"lexical");
  await frame.locator("#wordResults li").first().waitFor({timeout:60000});
+ for(const spelling of ["theos","christos","khristos"]){
+   await frame.locator("#wordKind").selectOption("roman");
+   await frame.locator("#wordQuery").fill(spelling);
+   await frame.locator("#wordQuery").press("Enter");
+   await frame.locator("#wordResults li").first().waitFor({timeout:60000});
+   assert.match(await frame.locator("#wordStatus").innerText(),/\b[1-9][0-9]* verses\./);
+ }
  await frame.locator("#labPanel").getByRole("button",{name:"Close",exact:true}).click();
 
  await frame.locator("#book option[value=john]").waitFor({state:"attached",timeout:60000});
@@ -539,6 +546,21 @@ try {
    assert.ok(geometry.groups.every(w=>w>0),"Both scripture layer groups remain visible");
  }
  await page.setViewportSize(originalViewport);
+
+ await frame.locator(".lab-tools").getByRole("button",{name:"Word study",exact:true}).click();
+ await frame.locator("#search-tradition").selectOption("mt");
+ await frame.locator("#search-kind").selectOption("transliteration");
+ for(const spelling of ["elohim","yahweh","adonai"]){
+   await frame.locator("#word-query").fill(spelling);
+   await frame.locator("#find-word").click();
+   await frame.locator("#word-results li").first().waitFor({timeout:120000});
+   assert.match(await frame.locator("#word-status").innerText(),/[1-9][0-9]* matching native verses/);
+ }
+ await frame.locator("#search-kind").selectOption("lemma");
+ await frame.locator("#word-query").fill("430");
+ await frame.locator("#find-word").click();
+ await frame.locator("#word-results li").first().waitFor({timeout:60000});
+ await frame.locator("#labPanel").getByRole("button",{name:"Close",exact:true}).click();
 
  assert.equal(await frame.locator("#book-select").inputValue(),"Genesis");
  assert.equal(await frame.locator("#chapter-select").inputValue(),"1");
