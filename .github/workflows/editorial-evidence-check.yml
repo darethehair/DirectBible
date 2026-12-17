@@ -1,0 +1,26 @@
+name: Editorial evidence quick proof
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/editorial-evidence-reuse
+    paths:
+      - '.github/workflows/editorial-evidence-check.yml'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test evidence scope and rejection cases
+        run: PYTHONPATH=integration python3 -m unittest discover -s integration -p test_editorial_evidence.py -v
+      - name: Verify real successful cold run across branches
+        env:
+          ACTIONS_READ_TOKEN: ${{ github.token }}
+        run: |
+          python3 integration/editorial_evidence.py lookup 8818e8a63c922b4acf4de9ee7ef89d52a8db3dfe3a71aa611eb3461bb0077160
