@@ -48,8 +48,18 @@ def fingerprint(root, manifest=False):
         file('test/' + name, HERE / name)
 
     # Hosted runner identity is not a software compatibility property.
-    # Retain the OS/kernel, Python, dependency and browser checks.
-    environment = {'python': sys.version, 'platform': platform.platform()}
+    # Retain OS userspace, architecture, Python, dependency and browser checks.
+    os_release = platform.freedesktop_os_release()
+    environment = {
+        'python': sys.version,
+        'platform': json.dumps({
+            'system': platform.system(),
+            'distribution': os_release.get('ID'),
+            'version': os_release.get('VERSION_ID'),
+            'architecture': platform.machine(),
+            'libc': platform.libc_ver(),
+        }, sort_keys=True),
+    }
     for package in ('playwright', 'greenlet', 'pyee'):
         environment[package] = importlib.metadata.version(package)
     print('Editorial fingerprint environment: ' + json.dumps(environment, sort_keys=True), file=sys.stderr)
