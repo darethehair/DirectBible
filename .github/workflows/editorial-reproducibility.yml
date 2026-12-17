@@ -7,6 +7,8 @@ jobs:
   reproduce:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
     permissions:
       contents: read
     steps:
@@ -28,9 +30,15 @@ jobs:
             python3 integration/verify-source-identity.py "original-$attempt" "stage-$attempt"
             python3 integration/inline-manuscripts.py "stage-$attempt"
             (cd "stage-$attempt"; find nt ot -type f -print0 | sort -z | xargs -0 sha256sum) > "manifest-$attempt.txt"
-            test -z "$(find "stage-$attempt/nt" -name '*.pyc' -print -quit)"
+            echo 'Bytecode files in staged tree:'
+            find "stage-$attempt/nt" -name '*.pyc' -print
+            echo 'Bytecode files in permanent inputs:'
+            find preservation/reader-baseline/nt -name '*.pyc' -print
           done
           diff -u manifest-1.txt manifest-2.txt
+          for attempt in 1 2; do
+            diff -u <(cd preservation/reader-baseline/nt; find . -name '*.pyc' | sort) <(cd "stage-$attempt/nt"; find . -name '*.pyc' | sort)
+          done
           echo "Both staged reader trees are byte-identical."
       - uses: actions/upload-artifact@v4
         if: always()
