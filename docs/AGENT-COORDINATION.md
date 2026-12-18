@@ -119,3 +119,15 @@ Application development traced the redundant v0.3.6 cold audit to exactly one ch
 
 - Candidate v0.3.7, [PR #23](https://github.com/darethehair/DirectBible/pull/23), `study/mobile-chapter-navigation` at `78b8609`. Main remains v0.3.6. Only the shared shell and native reader regression changed; selected study/ feature tier, expected short (no cold audit). General verification [50190937482](https://github.com/darethehair/DirectBible/actions/runs/50190937482) passed; [reader integration 50190937531](https://github.com/darethehair/DirectBible/actions/runs/50190937531) pending at handoff. Local shell/test syntax passed; hosted browser geometry checks pending because local Chromium executable is missing.
 - BibleDot was notified in [the shared handoff thread](https://github.com/darethehair/DirectBible/pull/8#issuecomment-7825543631). No editorial/native paths or shared workflow changed. Reconcile overlapping shell/version work before merge. Full combined release verification and publication still required; no duplicate audit or deployment requested.
+
+### v0.3.8 combined candidate handoff
+
+Combine mobile navigation, reviewed OT startup and Malachi geometry, charts,
+link-only manuscript PDF output, and the deterministic public inventory tools.
+Darren approved temporary removal from staged output of the Masoretica-derived
+Alexandrinus index, coverage and tentative-page assets, and one necessary
+cold audit of the exact candidate **only after** local upgrade and all
+publication preflight checks. Do not alter preserved original reader inputs,
+fallback to cold from a push, retry blindly, or treat earlier deployment as
+permission. The non-cold push lane cannot authorize a cold run. See the
+component register and public packaging procedure for provenance gates.

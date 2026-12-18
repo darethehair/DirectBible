@@ -16,6 +16,27 @@ def edit(name,changes):
     tmp.write_text(s,encoding='utf-8')
     tmp.replace(p)
     print('Patched presentation:',name)
+# Swete's native Malachi 4 labels are not Masoretica's chapter 3 keys.
+# Use contextual bands actually read on n628, not those labels as a crosswalk.
+edit('ot/manuscript-engine/alexandrinus.mjs',[
+    ("export function lookup(ref,independentIndex){", '''// n628 left column: visually reviewed full-line locations, not word boundaries.
+const malachiN628={
+ 1:[.270,.373], 2:[.365,.444], 3:[.431,.476],
+ 4:[.469,.508], 5:[.504,.545], 6:[.540,.589],
+};
+function reviewedMalachi(ref){
+ if(ref.dgtEligible!==true||norm(ref.book)!=='malachi'||ref.chapter!==4||
+    !Number.isInteger(ref.verse)||!Object.hasOwn(malachiN628,ref.verse))return null;
+ const [top,bottom]=malachiN628[ref.verse];
+ return page('n628','https://archive.org/download/codex-alexandrinus/page/n628.jpg',
+   4096,6144,[{x:.072,y:top,w:.394,h:bottom-top}],{
+    coordinateMethod:'DirectBible visual review · contextual left-column crop',
+    coordinateSource:'dgt-gap',approximate:true,unverifiedAssociation:false
+   });
+}
+export function lookup(ref,independentIndex){'''),
+    (" if(ref.oldGreek)return result([]);\n const key=norm", " if(ref.oldGreek)return result([]);\n const reviewed=reviewedMalachi(ref);\n if(reviewed)return result([reviewed]);\n const key=norm"),
+])
 edit('ot/reader.mjs',[
     ("view===\"range\"?rangeTitle:null,document.querySelector(\"#reading-mode\").value]","view===\"range\"?rangeTitle:null,document.querySelector(\"#reading-mode\").value,view===\"range\"?rangeTradition:null]"),
     ("if(saved[3]===\"range\"&&typeof saved[4]===\"string\"){document.querySelector(\"#passage-query\").value=saved[4];openPassage(false);}","if(saved[3]===\"range\"&&typeof saved[4]===\"string\"){const mode=reading.value;if(saved[6]===\"lxx\"||saved[6]===\"mt\")reading.value=saved[6];document.querySelector(\"#passage-query\").value=saved[4];openPassage(false);reading.value=mode;refresh();}"),
@@ -49,11 +70,24 @@ edit("nt/concordance.js",[
     ("    const found=Object.hasOwn(d.indexes[mode],parts[0])?d.indexes[mode][parts[0]]:[];showRows(found,raw,mode,parts[0]);","    const found=Object.hasOwn(d.indexes[mode],parts[0])?d.indexes[mode][parts[0]]:[];\n    if(mode==='roman'&&!found.length){\n     const alternatives=offerRomanAlternatives(d,parts[0],raw);\n     if(alternatives.length===1){const k=alternatives[0];showRows(d.indexes.roman[k],raw+' · '+k,'roman',k);return}\n     if(alternatives.length>1){status.textContent='Choose a matching transliteration spelling.';return}\n    }\n    showRows(found,raw,mode,parts[0]);"),
 ])
 
+from masoretica_fallback import exclude_masoretica
+exclude_masoretica(root)
+from stage_public_rights_fallback import stage as stage_public_rights
+stage_public_rights(root)
+
 # Refresh cached OT reader code when a staged reader adapter changes. Activate
 # only after the new complete core cache has installed successfully.
 from hashlib import sha256
-reader_revision=sha256((root/'ot/reader.mjs').read_bytes()).hexdigest()[:16]
+reader_digest=sha256((root/'ot/reader.mjs').read_bytes())
+reader_digest.update(sha256((root/'ot/manuscript-engine/alexandrinus.mjs').read_bytes()).digest())
+reader_digest.update(sha256((root/'ot/manuscript-engine/leningrad.mjs').read_bytes()).digest())
+reader_revision=reader_digest.hexdigest()[:16]
 edit('ot/sw.js',[
     ("const CACHE=PREFIX+VERSION+'-aidbt-","const CACHE=PREFIX+VERSION+'-reader-"+reader_revision+"-aidbt-"),
     ("await cache.addAll(CORE.map(url=>new Request(url,{cache:'reload'})))","await cache.addAll(CORE.map(url=>new Request(url,{cache:'reload'})));await self.skipWaiting()"),
 ])
+
+# Stage the OT startup changes only after all native presentation anchors.
+# runpy keeps this usable by the existing staging entry point (no CI change).
+import runpy
+runpy.run_path(str(Path(__file__).with_name('stage-ot-startup.py')),run_name='__main__')

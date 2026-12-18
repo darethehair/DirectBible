@@ -1,0 +1,352 @@
+{
+  "components": {
+    "alexandrinus-photos": {
+      "attribution": "British Museum facsimile / Internet Archive",
+      "evidence": "Pinned public credits and manuscript provenance; prevailing host terms retained",
+      "exclusions": "No bundled photographs or embedded export",
+      "license": "Historical British Museum facsimile; public-domain facsimile evidence for reviewed scans",
+      "paths": [],
+      "remote_ids": [
+        "alexandrinus-photos"
+      ],
+      "scope": "Remote facsimile reader and source links; do not infer claims for other images",
+      "source": "https://archive.org/details/codex-alexandrinus",
+      "uses": {
+        "bundle": "excluded",
+        "embed": "pending",
+        "export": "excluded",
+        "link": "approved"
+      }
+    },
+    "directbible-first-party": {
+      "attribution": "Darren Enns / DirectBible contributors",
+      "evidence": "Owner release authorization and version-controlled review",
+      "exclusions": "No blanket permission over linked or embedded dependencies",
+      "license": "Project-owned first-party changes; preserve upstream notices",
+      "paths": [
+        "index.html",
+        "CHANGELOG.md",
+        ".nojekyll",
+        "credits.html",
+        "epub.mjs"
+      ],
+      "remote_ids": [],
+      "required_remote_uses": {
+        "alexandrinus-photos": [
+          "embed",
+          "link"
+        ],
+        "hosted-darren-recordings": [
+          "embed"
+        ],
+        "hosted-other-recordings": [
+          "embed"
+        ],
+        "hosted-streaming-weights": [
+          "embed"
+        ],
+        "hosted-tiles": [
+          "embed"
+        ],
+        "leningrad-photos": [
+          "embed",
+          "link"
+        ],
+        "live-greek-weights": [
+          "embed"
+        ],
+        "masoretica-alexandrinus": [
+          "link"
+        ],
+        "sinaiticus-photos": [
+          "embed",
+          "link"
+        ]
+      },
+      "scope": "Only original DirectBible shell code and release prose; enumerate third-party components also represented in mixed files separately",
+      "source": "Verified DirectBible source revision and approved packaging recipe",
+      "uses": {
+        "bundle": "approved"
+      }
+    },
+    "espeak": {
+      "attribution": "eSpeak NG and offline-speech contributors",
+      "evidence": "nt/streaming-lab/licenses/espeak-replacement-source.txt",
+      "exclusions": "Legacy binaries and new model rights are not covered",
+      "license": "GPL-3.0-or-later for phonemizer; accompanying code per its documented notices",
+      "paths": [
+        "nt/streaming-lab/assets/phonemizer-source-pinned.mjs",
+        "nt/streaming-lab/licenses/espeak-replacement-source.txt",
+        "nt/streaming-lab/licenses/source/*"
+      ],
+      "remote_ids": [],
+      "scope": "Pinned build and distributed corresponding source with supplied license and source archive hashes",
+      "source": "https://github.com/dimacurrentai/offline-speech/tree/9fdb771e5bfeec518ed7e9f7afc0f27985623a97",
+      "uses": {
+        "bundle": "approved"
+      }
+    },
+    "hosted-darren-recordings": {
+      "attribution": "Darren Enns / Kyutai Pocket TTS and identified source material",
+      "evidence": "DGTBible-Audio licensing section",
+      "exclusions": "No site bundle, republishing, cloning or license expansion",
+      "license": "Personal noncommercial streaming/download/import and retention; no general redistribution, adaptation, commercial use or cloning grant",
+      "paths": [],
+      "remote_ids": [
+        "hosted-darren-recordings"
+      ],
+      "scope": "Existing slot 03 remote playback and personal copy only; unified-app continuity recorded without extending third-party rights",
+      "source": "https://github.com/darethehair/DGTBible-Audio#licensing",
+      "uses": {
+        "bundle": "excluded",
+        "embed": "pending",
+        "export": "excluded",
+        "link": "approved"
+      }
+    },
+    "hosted-other-recordings": {
+      "attribution": "DGTBible-Audio / Kyutai / VCTK",
+      "evidence": "DGTBible-Audio licensing section and shipped nt/narrator-registry.js",
+      "exclusions": "No audio bytes exported or bundled",
+      "license": "App playback only; no general redistribution or adaptation license",
+      "paths": [],
+      "remote_ids": [
+        "hosted-other-recordings"
+      ],
+      "scope": "Slots 01 Paul (VCTK p259), 02 Anna (p228), 04 Greek transliteration; existing remote use, successor scope not inferred",
+      "source": "https://github.com/darethehair/DGTBible-Audio#licensing",
+      "uses": {
+        "bundle": "excluded",
+        "embed": "pending",
+        "export": "excluded",
+        "link": "approved"
+      }
+    },
+    "hosted-streaming-weights": {
+      "attribution": "Kyutai Pocket TTS, thewh1teagle ONNX adaptation and Renikud contributors",
+      "evidence": "Published README and repository metadata at 110f5251188e9407b4f724acdd8b0dfd0b20692a; Renikud model card; deployed worker URL",
+      "exclusions": "No additional voice cloning or model redistribution inferred",
+      "license": "CC BY 4.0; mirrored Renikud G2P upstream CC BY 4.0",
+      "paths": [],
+      "remote_ids": [
+        "hosted-streaming-weights"
+      ],
+      "scope": "Pinned en/ and he/ browser weights and conditioning; remote fetch only",
+      "source": "https://huggingface.co/thewh1teagle/pocket-tts-onnx/tree/110f5251188e9407b4f724acdd8b0dfd0b20692a",
+      "uses": {
+        "embed": "approved"
+      }
+    },
+    "hosted-tiles": {
+      "attribution": "OpenStreetMap contributors; Mapzen and contributing sources",
+      "evidence": "Pinned atlas implementation, geography README and public credits; OpenBible CC BY 4.0 pin 7eb18a5ee62f27b9b93bd6689ea272d76dd23b8f; Natural Earth public-domain pin f1890d9f152c896d250a77557a5751a93d494776; Sea of Galilee ODbL 1.0 separate; real request/attribution check still required",
+      "exclusions": "Bulk download and offline tile redistribution not authorized by this entry",
+      "license": "Provider usage policies and source-specific data licenses",
+      "paths": [],
+      "remote_ids": [
+        "hosted-tiles"
+      ],
+      "scope": "Retained on-demand map and terrain tile access only",
+      "source": "https://operations.osmfoundation.org/policies/tiles/ and https://registry.opendata.aws/terrain-tiles/",
+      "uses": {
+        "embed": "pending"
+      }
+    },
+    "leningrad-photos": {
+      "attribution": "Bruce and Kenneth Zuckerman, WSR and Ancient Biblical Manuscript Center",
+      "evidence": "Pinned public credits and manuscript provenance; prevailing host terms retained",
+      "exclusions": "No bundled photographs or embedded export",
+      "license": "Project documents photographer assertion and separate photograph rights",
+      "paths": [],
+      "remote_ids": [
+        "leningrad-photos"
+      ],
+      "scope": "Retained remote-only reading under the owner’s December 16 decision; output is a reference link",
+      "source": "https://archive.org/details/Leningrad_Codex_Color_Images",
+      "uses": {
+        "bundle": "excluded",
+        "embed": "pending",
+        "export": "excluded",
+        "link": "approved"
+      }
+    },
+    "leningrad-tei": {
+      "attribution": "Charles W. Loder / Masoretica",
+      "evidence": "ot/OT-MANUSCRIPTS.md and ot/manuscript-engine/LICENSE-TEI.txt",
+      "exclusions": "No photograph rights by inference",
+      "license": "MIT for the pinned Loder TEI edition",
+      "paths": [
+        "ot/manuscript-engine/data/*",
+        "ot/manuscript-engine/LICENSE-TEI.txt"
+      ],
+      "remote_ids": [],
+      "scope": "Derived per-chapter TEI verse geometry; retain original MIT notice and credit Masoretica HTR",
+      "source": "ot/OT-MANUSCRIPTS.md; Charles W. Loder TEI revision f2c058067e78ddaeddcd00d6fececed12c9d347e",
+      "uses": {
+        "bundle": "approved"
+      }
+    },
+    "live-greek-weights": {
+      "attribution": "Kyutai, Myned AI, justdataplease and voice-source credits",
+      "evidence": "Pinned model card and nt/live-greek.mjs",
+      "exclusions": "No impersonation or clone permission",
+      "license": "CC BY 4.0",
+      "paths": [],
+      "remote_ids": [
+        "live-greek-weights"
+      ],
+      "scope": "Pinned remote browser conversion for Greek narration",
+      "source": "https://huggingface.co/justdataplz/pocket-tts-web/tree/6b4b63629eade4a8fe97304421305ebe1d3e0deb",
+      "uses": {
+        "bundle": "excluded",
+        "embed": "approved",
+        "link": "approved"
+      }
+    },
+    "masoretica-alexandrinus": {
+      "attribution": "Masoretica / Idan Dershowitz",
+      "evidence": "Dec 5 original request, Dec 6 assent preserved in project documentation; successor clarification sent Dec 18",
+      "exclusions": "No raw JSON or photo rights",
+      "license": "Project-specific consent; not a general license",
+      "paths": [
+        "ot/manuscript-engine/alexandrinus-index.mjs",
+        "ot/manuscript-engine/alexandrinus-pages.mjs",
+        "ot/manuscript-engine/alexandrinus-coverage.json"
+      ],
+      "remote_ids": [
+        "masoretica-alexandrinus"
+      ],
+      "scope": "Compact derived index in free noncommercial open-source DGTBible with attribution; DirectBible successor/retained page associations clarification pending",
+      "source": "https://www.masoretica.org/",
+      "uses": {
+        "bundle": "pending",
+        "export": "excluded",
+        "link": "approved"
+      }
+    },
+    "noto-phoenician": {
+      "attribution": "The Noto Project Authors",
+      "evidence": "fonts/OFL.txt and fonts/README.md",
+      "exclusions": "No claimed rights to unrelated fonts",
+      "license": "SIL OFL 1.1",
+      "paths": [
+        "fonts/NotoSansPhoenician-Regular.ttf",
+        "fonts/OFL.txt",
+        "fonts/README.md"
+      ],
+      "remote_ids": [],
+      "scope": "Unmodified pinned font plus OFL and provenance",
+      "source": "https://github.com/notofonts/phoenician",
+      "uses": {
+        "bundle": "approved"
+      }
+    },
+    "sblgnt": {
+      "attribution": "Society of Biblical Literature and Logos Bible Software",
+      "evidence": "Bundled nt/NOTICE.md and pinned reader source references",
+      "exclusions": "No manuscript photographs",
+      "license": "CC BY 4.0",
+      "paths": [
+        "nt/data/*",
+        "nt/scripture-index.json",
+        "nt/concordance-index.json"
+      ],
+      "remote_ids": [],
+      "scope": "Pinned Greek text, with apparatus omission noted; text only",
+      "source": "https://github.com/Faithlife/SBLGNT",
+      "uses": {
+        "bundle": "approved",
+        "export": "approved"
+      }
+    },
+    "sinaiticus-lines": {
+      "attribution": "Codex Sinaiticus Project / ITSEE",
+      "evidence": "nt/manuscript-engine/README.md; pinned v1.95 XML license",
+      "exclusions": "Raw XML and manuscript photographs excluded",
+      "license": "CC BY-NC-SA 3.0",
+      "paths": [
+        "nt/manuscript-engine/data/*"
+      ],
+      "remote_ids": [],
+      "scope": "Derived physical-line index, noncommercial with attribution and share alike",
+      "source": "https://www.codexsinaiticus.org/en/project/transcription_download.aspx",
+      "uses": {
+        "bundle": "approved"
+      }
+    },
+    "sinaiticus-photos": {
+      "attribution": "Codex Sinaiticus Project / Theosis Library",
+      "evidence": "Pinned public credits and manuscript provenance; prevailing host terms retained",
+      "exclusions": "No bundled photographs or embedded export",
+      "license": "Theosis identifies CC BY-NC-SA 3.0; Codex Sinaiticus project limits its electronic edition to noncommercial personal/educational use",
+      "paths": [],
+      "remote_ids": [
+        "sinaiticus-photos"
+      ],
+      "scope": "Reader embeds only for noncommercial scholarly study; optional export is a source link",
+      "source": "https://theosislibrary.com/sources/",
+      "uses": {
+        "bundle": "excluded",
+        "embed": "pending",
+        "export": "excluded",
+        "link": "approved"
+      }
+    },
+    "stepbible": {
+      "attribution": "STEPBible / Tyndale House, Cambridge",
+      "evidence": "nt/NOTICE.md and OT-LEXICONS.md",
+      "exclusions": "Restricted TBESH Meaning column excluded",
+      "license": "CC BY 4.0",
+      "paths": [
+        "nt/data/*",
+        "nt/nt-lexicon.json",
+        "nt/concordance-index.json",
+        "ot/corpus/*",
+        "ot/*lexicon*",
+        "ot/*lexical*"
+      ],
+      "remote_ids": [],
+      "scope": "Pinned eligible lexical/morphology content and annotations",
+      "source": "https://github.com/STEPBible/STEPBible-Data",
+      "uses": {
+        "bundle": "approved",
+        "export": "approved"
+      }
+    },
+    "swete-first1k": {
+      "attribution": "First1KGreek / Open Greek and Latin, University of Leipzig and Digital Divide Data",
+      "evidence": "ot/SOURCE-PINS.md and ot/NOTICE.txt",
+      "exclusions": "No alternative corpus or photos",
+      "license": "CC BY-SA 4.0 for adaptations; separately identified OpenLXX Ecclesiastes CC0",
+      "paths": [
+        "ot/corpus/*",
+        "ot/manuscript-engine/alexandrinus-dgt-index.mjs",
+        "ot/manuscript-engine/alexandrinus-gap-index.mjs"
+      ],
+      "remote_ids": [],
+      "scope": "Pinned Swete and Old Greek Daniel; preserve native numbering and source-specific terms",
+      "source": "https://github.com/OpenGreekAndLatin/First1KGreek/tree/eb81494731fd632f582c4b94634127bdbd596b43",
+      "uses": {
+        "bundle": "approved",
+        "export": "approved"
+      }
+    },
+    "wlc-oshb": {
+      "attribution": "Original work of the Open Scriptures Hebrew Bible",
+      "evidence": "ot/SOURCE-PINS.md and ot/NOTICE.txt",
+      "exclusions": "No photo rights",
+      "license": "WLC text public domain; OSHB annotations CC BY 4.0",
+      "paths": [
+        "ot/corpus/*"
+      ],
+      "remote_ids": [],
+      "scope": "Pinned MT text and annotations, not facsimile imagery",
+      "source": "https://github.com/openscriptures/morphhb/tree/db6c5c9b46b8f39346f10915ddb1a70dcd429901",
+      "uses": {
+        "bundle": "approved",
+        "export": "approved"
+      }
+    }
+  },
+  "schema": 1
+}
