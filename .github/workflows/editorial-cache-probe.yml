@@ -1,8 +1,6 @@
 name: Production editorial cache probe
 on:
-  push:
-    branches: [study/jesus-genealogies]
-    paths: ['.github/workflows/editorial-cache-probe.yml']
+  workflow_dispatch:
 jobs:
   probe:
     runs-on: ubuntu-24.04

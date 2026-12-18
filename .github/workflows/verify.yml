@@ -1,5 +1,8 @@
 name: DirectBible verification
-on: [push, workflow_dispatch]
+on:
+  push:
+    branches-ignore: ['study/**']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

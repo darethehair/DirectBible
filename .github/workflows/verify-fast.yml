@@ -1,0 +1,125 @@
+name: DirectBible fast verification
+on:
+  push:
+    branches: ['study/**']
+permissions:
+  contents: read
+jobs:
+  fast:
+    name: DirectBible fast checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check hosted runner resources
+        shell: bash
+        run: |
+          test "$(id -u)" != 0
+          test "$(df --output=avail -k "$RUNNER_TEMP" | tail -1)" -gt 10485760
+          python3 --version
+          node --version
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Require explicit fast intent and admit exact scope
+        timeout-minutes: 1
+        env:
+          DB_COMPARE_TOKEN: ${{ github.token }}
+          DB_HEAD_MESSAGE: ${{ github.event.head_commit.message }}
+        run: timeout --kill-after=5s 35s node integration/ci-fast-admission.mjs
+      - name: Run existing general verification
+        timeout-minutes: 1
+        run: |
+          timeout --kill-after=5s 25s python3 -m unittest discover -s tests -v
+          timeout --kill-after=5s 25s node --test tests/*.test.mjs
+      - name: Verify and stage permanent DirectBible reader inputs
+        timeout-minutes: 1
+        run: |
+          python3 preservation/verify-inputs.py
+          mkdir -p integrated
+          cp -a preservation/reader-baseline/nt integrated/nt
+          cp -a preservation/reader-baseline/ot integrated/ot
+      - name: Verify existing reader assets and record provenance
+        run: |
+          test -f integrated/nt/reader-lab.html
+          test -f integrated/nt/gui-lab/reader.js
+          test -f integrated/nt/data/books.json
+          test -f integrated/ot/index.html
+          test -f integrated/ot/reader.mjs
+          test -f integrated/ot/highlight.mjs
+          test -f integrated/ot/corpus/index.json
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          result={}
+          for edition,revision in [('nt','6c388d2280b9b4bb6b65ea8704588d548cedbdea'),('ot','edc45dcd9c9eaa1b73f3e35df63eae6a16837652')]:
+              root=Path('integrated')/edition
+              files={}
+              for p in sorted(root.rglob('*')):
+                  if p.is_file():
+                      with p.open('rb') as f: files[str(p.relative_to(root))]=hashlib.file_digest(f,'sha256').hexdigest()
+              result[edition]={'revision':revision,'fileCount':len(files),'files':files}
+              print(edition,len(files),'original files staged')
+          Path('reader-provenance.json').write_text(json.dumps(result,indent=2)+'\n')
+          PY
+      - name: Stage shared navigation shell
+        run: |
+          cp integration/index.html integrated/index.html
+          cp integration/epub.mjs integrated/epub.mjs
+          cp -a integration/fonts integrated/fonts
+          test -f integrated/index.html
+      - name: Audit Scripture Connections against native data
+        run: python3 integration/audit-connections.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scripture-connection-audit
+          path: connection-audit.json
+          retention-days: 30
+      - name: Audit preservation of the divine name
+        run: python3 integration/audit-divine-names.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: divine-name-audit
+          path: divine-name-audit.json
+          retention-days: 30
+      - name: Apply approved DirectBible editorial corrections
+        run: |
+          cp -al integrated pinned-original
+          python3 integration/apply-editorial.py pinned-original integrated
+          python3 integration/verify-source-identity.py pinned-original integrated
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: editorial-provenance
+          path: integrated/editorial-provenance.json
+          retention-days: 30
+      - name: Apply DirectBible manuscript presentation adapter
+        run: |
+          python3 integration/inline-manuscripts.py integrated
+          node --check integrated/nt/app.js
+          node --check integrated/ot/reader.mjs
+      - name: Check inline JavaScript syntax
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          html=Path('integration/index.html').read_text()
+          scripts=re.findall(r'<script>(.*?)</script>',html,re.S)
+          assert scripts
+          Path('/tmp/directbible-inline.js').write_text('\n'.join(scripts))
+          PY
+          node --check /tmp/directbible-inline.js
+      - name: Allocate temporary EPUB test directory
+        run: echo "DIRECTBIBLE_EPUB_DIR=$RUNNER_TEMP/directbible-epub-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+      - name: Test native readers
+        timeout-minutes: 4
+        env:
+          DIRECTBIBLE_TEST_LEVEL: feature
+        run: |
+          timeout --kill-after=5s 45s npm install --no-save --no-package-lock playwright@1.56.1
+          timeout --kill-after=5s 75s npx playwright install chromium
+          source integration/ci-http.sh integrated
+          timeout --kill-after=5s 130s node integration/readers.test.mjs
