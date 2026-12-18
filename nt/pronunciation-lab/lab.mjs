@@ -7,14 +7,9 @@ const $=id=>document.getElementById(id);
 const samples={Greek:[['λόγος','Word','ˈloɣos'],['θεός','God','θeˈos'],['ἀγάπη','Love','aˈɣapi'],['Ἰησοῦς','Jesus','ieˈsus'],['ἐποίησεν','Made','eˈpiisen']],Hebrew:[['בְּרֵאשִׁית','Beginning','bəreˈʃit'],['אֱלֹהִים','God','ʔeloˈhim'],['בָּרָא','Created','baˈraʔ'],['שָׁלוֹם','Peace','ʃaˈlom'],['יִשְׂרָאֵל','Israel','jisraˈʔel']],Aramaic:[['מַלְכָּא','King','malˈka'],['אֱלָהּ','God','ʔeˈlah'],['דִּי','Who / that','di'],['שְׁמַיָּא','Heavens','ʃəmaˈja'],['מַלְכוּ','Kingdom','malˈku']]};
 const HF='https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/';
 const cacheName='dgt-pronunciation-model-v1',modelPath='onnx/model_quantized.onnx';
-const PIPER='https://huggingface.co/rhasspy/piper-voices/resolve/';
 const engines={
  pocket:{kind:'pocket',base:'https://huggingface.co/justdataplz/pocket-tts-web/resolve/6b4b63629eade4a8fe97304421305ebe1d3e0deb/greek/',cacheName:'dgt-pronunciation-pocket-greek-v1',label:'PocketTTS Greek',note:'Modern Greek PocketTTS, Eleni and Kostas. One shared model (~116 MB plus two small voice files), downloaded on demand. Monotonic spelling is used only for speech. Not a verified historical Koine voice.'},
- mms:{kind:'mms',base:'https://huggingface.co/willwade/mms-tts-multilingual-models-onnx/resolve/main/grc/',cacheName:'dgt-pronunciation-mms-grc-v1',label:'MMS Ancient Greek',note:'Meta Ancient Greek MMS, converted to ONNX by Will Wade. Reads Greek spelling directly, not IPA. CC BY-NC 4.0; non-commercial evaluation only. First download is larger than Piper. The upstream revision is not yet pinned.'},
  kokoro:{kind:'kokoro',base:HF,modelPath,cacheName,label:'Kokoro English',note:'English-trained baseline. Natural voice, but not reliable for unfamiliar biblical sounds.'},
- greek:{kind:'piper',modelUrl:PIPER+'217ddc79818708b078d0d14a8fae9608b9d77141/el/el_GR/rapunzelina/low/el_GR-rapunzelina-low.onnx',cacheName:'dgt-pronunciation-piper-greek-v1',label:'Piper Greek',note:'Modern Greek voice (Rapunzelina, 16 kHz); trained on Greek speech, not historical Koine.'},
- greekMedium:{kind:'piper',modelUrl:PIPER+'6249c8a/el/el_GR/rapunzelina/medium/el_GR-rapunzelina-medium.onnx',cacheName:'dgt-pronunciation-piper-greek-medium-v1',label:'Piper Greek medium',note:'Rapunzelina medium (22.05 kHz), a separate model for comparison. Not a verified Koine voice.'},
- hebrew:{kind:'piper',modelUrl:PIPER+'04ca88f5685ca5253c701af3687e155b113bd512/he/he_IL/saspeech/medium/he_IL-saspeech-medium.onnx',cacheName:'dgt-pronunciation-piper-hebrew-v1',label:'Piper Hebrew',note:'Modern Hebrew SASPEECH voice (22.05 kHz); personal/non-commercial evaluation only. Aramaic is experimental, not native.'}
 };
 let worker,ready=false,busy=false,audioURL=null,request=null,verseURL=null,verseKind=null;
 const clips=[];
@@ -41,7 +36,7 @@ function setGreekControls(){
 $('native-cue').onclick=()=>{const p=nativeGreek.get($('word').value);if(p)$('phonemes').value=p};
 $('original-cue').onclick=()=>{const row=samples.Greek.find(row=>row[0]===$('word').value);if(row)$('phonemes').value=row[2]};
 $('word').oninput=setGreekControls;
-function engine(){return engines[$('engine').value]}
+function engine(){return Object.hasOwn(engines,$('engine').value)?engines[$('engine').value]:engines.pocket}
 function resetEngine(){worker?.terminate();worker=null;ready=false;setBusy(false);$('progress').hidden=true;$('engine-note').textContent=engine().note;status('Selected voice not loaded.');setGreekControls();}
 $('engine').onchange=()=>{resetEngine();syncVerse();syncChapter()};
 $('engine-note').textContent=engine().note;

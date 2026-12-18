@@ -1,8 +1,57 @@
 import {hebrewId,strongLink,stepLink,renderDictionary} from './lexicon.mjs';
 import { highlight } from "./highlight.mjs";
-import { loadReaderCorpus } from "./corpus.mjs";
-import { syncManuscripts, syncLeningradPassage } from "./manuscript-engine/leningrad.mjs";
-import { syncAlexandrinus, syncAlexandrinusPassage } from "./manuscript-engine/alexandrinus.mjs";
+import { loadReaderCorpus, readReaderIndex } from "./corpus.mjs";
+window.directBibleReadOTIndex = readReaderIndex.bind(null);
+let pickerOnly = location.hash === "#picker";
+const manuscriptModules = new Map(), manuscriptPending = new Map();
+function readerManuscript(kind) {
+    if (!manuscriptPending.has(kind)) {
+        const pending=import(kind==='greek'?'./manuscript-engine/alexandrinus.mjs':'./manuscript-engine/leningrad.mjs')
+            .then(module=>{manuscriptModules.set(kind,module);return module;})
+            .finally(()=>manuscriptPending.delete(kind));
+        manuscriptPending.set(kind,pending);
+    }
+    return manuscriptPending.get(kind);
+}
+const studyTickets = new Map(), passageTickets = new WeakMap();
+function lazyStudy(kind,method,sections,enabled,refFor){
+    const ticket={};
+    studyTickets.set(kind,ticket);
+    const old=document.getElementById('manuscript-unavailable-'+kind);
+    old?.remove();
+    const loaded=manuscriptModules.get(kind);
+    if(loaded){loaded[method](sections,enabled,refFor);return;}
+    if(!enabled||!sections.length)return;
+    void readerManuscript(kind).then(module=>{
+        if(studyTickets.get(kind)===ticket)module[method](sections.filter(n=>n.isConnected),enabled,refFor);
+    }).catch(()=>{
+        if(studyTickets.get(kind)!==ticket)return;
+        const selector=kind==='greek'?'#show-alexandrinus':'#show-leningrad';
+        const notice=document.createElement('small');
+        notice.id='manuscript-unavailable-'+kind;
+        notice.setAttribute('role','status');
+        notice.textContent=' Manuscript unavailable. Scripture is available.';
+        document.querySelector(selector)?.closest('label')?.append(notice);
+    });
+}
+function lazyPassage(kind,method,root,refs,enabled){
+    // The chapter/range presentation mounts its native slots synchronously.
+    // Only viewer initialization is deferred, and stale slots cannot redraw.
+    const ticket={};
+    passageTickets.set(root,ticket);
+    const loaded=manuscriptModules.get(kind);
+    if(loaded){loaded[method](root,refs,enabled);return;}
+    if(!enabled||!refs.length)return;
+    void readerManuscript(kind).then(module=>{
+        if(root.isConnected&&passageTickets.get(root)===ticket)module[method](root,refs,enabled);
+    }).catch(()=>{
+        if(root.isConnected&&passageTickets.get(root)===ticket)root.textContent='Manuscript unavailable. Scripture is available.';
+    });
+}
+const syncAlexandrinus=(...args)=>lazyStudy('greek','syncAlexandrinus',...args);
+const syncManuscripts=(...args)=>lazyStudy('hebrew','syncManuscripts',...args);
+const syncAlexandrinusPassage=(...args)=>lazyPassage('greek','syncAlexandrinusPassage',...args);
+const syncLeningradPassage=(...args)=>lazyPassage('hebrew','syncLeningradPassage',...args);
 
 const main = document.querySelector("main");
 const titles = ["Hebrew MT", "Greek LXX"];
@@ -162,18 +211,31 @@ function renderVerse(verse, index) {
     return section;
 }
 
-let cards=[], cardByVerse=new Map(), cardData=new WeakMap();
+let cards=[], cardByVerse=new Map(), cardData=new WeakMap(), cardOwner=new WeakMap(), emptyCard;
+function readingCard(descriptor) {
+    if (descriptor.node) return descriptor.node;
+    const node=emptyCard.cloneNode(false), header=emptyCard.querySelector(".verse-header").cloneNode(true);
+    Object.assign(node.dataset, descriptor.dataset);
+    if(descriptor.id)node.id=descriptor.id;
+    header.querySelector("h1").textContent=descriptor.title;
+    node.append(header);
+    cardData.set(node,cardData.get(descriptor));
+    cardOwner.set(node,descriptor);
+    return descriptor.node=node;
+}
+function removeReadingCard(node) {
+    cardOwner.get(node).node=null;
+    node.remove();
+}
 function renderPassages(verses, correspondence, fixture) {
     const byId = new Map(verses.map(verse => [verse.id, verse]));
     const template = document.querySelector(".study-card");
-    const emptyCard = template.cloneNode(true);
+    emptyCard = template.cloneNode(true);
     const parent=template.parentElement;
     template.remove();
     const add = card => {cards.push(card);};
     for (const [index, mapping] of correspondence.entries()) {
-        const card = emptyCard.cloneNode(false);
-        const header=emptyCard.querySelector(".verse-header").cloneNode(true);
-        card.append(header);
+        const card = {dataset:{},id:"",title:"",node:null};
         const hebrew = mapping.mt.map(id => byId.get(id));
         const greek = mapping.lxx.map(id => byId.get(id));
         const firstReference = hebrew[0].native_reference;
@@ -182,13 +244,13 @@ function renderPassages(verses, correspondence, fixture) {
         card.dataset.book = bookByCode.get(hebrew[0].id.split("/")[2])?.name || firstReference.split(" ")[0];
         card.dataset.chapter = firstReference.match(/(\d+):/)[1];
         card.dataset.verses = hebrew.map(v => v.native_reference.match(/:(\d+)/)[1]).join(",");
-        card.querySelector("h1").textContent = multiple
+        card.title = multiple
             ? `${heading}–${hebrew.at(-1).native_reference.split(":").at(-1)}` : heading;
         cardData.set(card,{hebrew,greek,mapping});
         for(const v of [...hebrew,...greek])cardByVerse.set(v.id,card);
         add(card);
     }
-    if(fixture && !byId.has(fixture.id)){const card=emptyCard.cloneNode(false);card.id="daniel-2-4";card.dataset.book="Daniel";card.dataset.chapter="2";card.dataset.verses="4";card.append(emptyCard.querySelector(".verse-header").cloneNode(true));card.querySelector("h1").textContent="Daniel 2:4";cardData.set(card,{hebrew:[fixture],greek:[],fixture:true});cardByVerse.set(fixture.id,card);add(card);}
+    if(fixture && !byId.has(fixture.id)){const card={id:"daniel-2-4",dataset:{book:"Daniel",chapter:"2",verses:"4"},title:"Daniel 2:4",node:null};cardData.set(card,{hebrew:[fixture],greek:[],fixture:true});cardByVerse.set(fixture.id,card);add(card);}
     const credits=emptyCard.querySelector("footer");if(credits){credits.id="source-credits";parent.after(credits);}
 }
 function mountCard(card){
@@ -286,27 +348,29 @@ function syncInlineOT(groups){
 let readerData, renderGeneration=0;
 function updateControls() {
     const generation=++renderGeneration;
+    if(pickerOnly){updateNavigationButtons();return;}
     const neededCards=view==="compact"?chapterCards():allCards().filter(matchesNavigation);
-    const books=new Set(neededCards.flatMap(card=>{
+    const missing=new Set(neededCards.flatMap(card=>{
         const {hebrew,greek}=cardData.get(card);
-        return [...hebrew,...greek].filter(v=>!v.source_tokens).map(v=>v.id.split("/")[2]);
+        return [...hebrew,...greek].filter(v=>!v.source_tokens).map(v=>v.id);
     }));
     const root=document.querySelector("#passages");
     let loading=document.querySelector("#scripture-loading");
-    if(!books.size){
+    if(!missing.size){
         loading?.remove();
         return renderControls();
     }
     // Remove stale passages while switching books. Existing navigation stays usable.
-    for(const card of root.querySelectorAll(".study-card")){card.remove();card.querySelector("main")?.remove();}
+    for(const card of root.querySelectorAll(".study-card"))removeReadingCard(card);
     document.querySelector("#compact-prose").replaceChildren();
     if(!loading){loading=document.createElement("p");loading.id="scripture-loading";loading.setAttribute("role","status");root.append(loading);}
+    const books=new Set([...missing].map(id=>id.split("/")[2]));
     loading.textContent="Loading "+[...books].map(b=>bookByCode.get(b)?.name||b).join(", ")+"…";
     updateNavigationButtons();
     // Coalesce startup restore/refresh and synchronous duplicate change handlers.
     Promise.resolve().then(async()=>{
         if(generation!==renderGeneration)return;
-        await readerData.loadBooks(books);
+        await readerData.loadVerses([...missing],()=>generation===renderGeneration);
         if(generation===renderGeneration)updateControls();
     }).catch(error=>{
         if(generation!==renderGeneration)return;
@@ -319,14 +383,15 @@ function renderControls() {
     const mode = document.querySelector("#reading-mode").value;
     const checked = new Set(Array.from(document.querySelectorAll("[data-toggle]:checked"),
         input => input.dataset.toggle));
-    const visible=allCards().filter(matchesNavigation);
+    const visible=allCards().filter(matchesNavigation).map(readingCard);
     const root=document.querySelector("#passages");
-    for(const card of root.querySelectorAll(".study-card"))if(!visible.includes(card)){card.remove();card.querySelector("main")?.remove();}
+    const keep=new Set(visible);
+    for(const card of root.querySelectorAll(".study-card"))if(!keep.has(card))removeReadingCard(card);
     for(const card of visible){mountCard(card);root.append(card);}
     for (const card of visible) {
         const single = mode !== "parallel" || card.id === "daniel-2-4";
         card.querySelector("main").classList.toggle("single", single);
-        card.hidden = !matchesNavigation(card);
+        card.hidden = false;
         for (const column of card.querySelectorAll("[data-reading-column]")) {
             column.hidden = mode !== "parallel" && column.dataset.readingColumn !== mode;
         }
@@ -361,6 +426,12 @@ function renderControls() {
     const greekEnabled=manuscriptMode&&mode!=='mt',hebrewEnabled=manuscriptMode&&mode!=='lxx';
     greekToggle.closest('label').hidden=!greekEnabled;
     toggle.closest('label').hidden=!hebrewEnabled;
+    if(visible.length||document.querySelector('#compact-prose p')){
+        if(!window.directBibleFirstScripture){
+            window.directBibleFirstScripture=true;
+            window.dispatchEvent(new Event('directbible:first-scripture'));
+        }
+    }
     const greekSections=visible.flatMap(c=>[...c.querySelectorAll('[data-tradition="lxx"]:not([hidden])')]);
     const sections=visible.flatMap(c=>[...c.querySelectorAll('[data-tradition="mt"]:not([hidden])')]);
     const greekRef=section=>{
@@ -463,7 +534,7 @@ function refresh() {
     const query=document.querySelector("#passage-query");
     query.value=view==="range"?rangeTitle:bookSelect.value+" "+chapterSelect.value+(view==="study"?":"+verseSelect.value:"");
     if(view!=="range")document.querySelector("#passage-status").textContent="";
-    try { localStorage.setItem("dgt-ot-location", JSON.stringify([bookSelect.value,chapterSelect.value,verseSelect.value,view,view==="range"?rangeTitle:null,document.querySelector("#reading-mode").value,view==="range"?rangeTradition:null])); } catch {}
+    if(!pickerOnly)try { localStorage.setItem("dgt-ot-location", JSON.stringify([bookSelect.value,chapterSelect.value,verseSelect.value,view,view==="range"?rangeTitle:null,document.querySelector("#reading-mode").value,view==="range"?rangeTradition:null])); } catch {}
 }
 function navigate(card) {
     if (!card) return;
@@ -540,7 +611,7 @@ function initNavigation() {
     try{numbers.checked=localStorage.getItem("dgt-ot-continuous-numbers")!=="off"}catch{}
     numbers.onchange=()=>{try{localStorage.setItem("dgt-ot-continuous-numbers",numbers.checked?"on":"off")}catch{}renderCompactProse()};
     refresh();
-    if(saved[3]==="range"&&typeof saved[4]==="string"){const mode=reading.value;if(saved[6]==="lxx"||saved[6]==="mt")reading.value=saved[6];document.querySelector("#passage-query").value=saved[4];openPassage(false);reading.value=mode;refresh();}
+    if(!pickerOnly&&saved[3]==="range"&&typeof saved[4]==="string"){const mode=reading.value;if(saved[6]==="lxx"||saved[6]==="mt")reading.value=saved[6];document.querySelector("#passage-query").value=saved[4];openPassage(false);reading.value=mode;refresh();}
     restoreSharedPassage();
     document.querySelector('#copy-passage-link').onclick=copyPassageLink;
     window.addEventListener('hashchange',restoreSharedPassage);
@@ -571,6 +642,7 @@ function openPassage(scroll=true){
   if(selected.size>500)throw Error("Select at most 500 native verses.");
   rangeCards=new Set([...selected].map(id=>cardByVerse.get(id)).filter(Boolean));
   if(!rangeCards.size)throw Error("No matching passages.");
+  pickerOnly=false;
   rangeIds=selected;rangeTitle=input;rangeTradition=tr;
   const firstCard=[...rangeCards][0];
   bookSelect.value=firstCard.dataset.book;

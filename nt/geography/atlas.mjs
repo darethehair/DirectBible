@@ -49,7 +49,7 @@ if(context){
   wideRelief=el('image',{id:'wideRelief',x:outer.x,y:outer.y,width:outer.w,height:outer.h,preserveAspectRatio:'none','clip-path':'url(#terrainLand)'});
   wideRelief.addEventListener('load',()=>{wideReliefLoaded=true;wideRelief.dataset.loaded='true';apply()});
   wideRelief.addEventListener('error',()=>{wideReliefLoaded=false;terrainStatus()});
-  wideRelief.setAttribute('href','./generated/relief.png');
+  // No packaged regional raster; basemap below and live tiles remain available.
  }
  for(const rings of context.lakes)el('path',{d:path(rings),fill:'#9fc3c6','fill-rule':'evenodd'});
 }

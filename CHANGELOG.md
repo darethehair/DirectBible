@@ -2,6 +2,18 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.8] — 2026-12-18
+
+- Print manuscript source links instead of embedding manuscript photographs.
+- Public review option: link to Leningrad photos; temporarily omit the packaged regional relief and uncleared lab voice presets. Existing hosted narration is unchanged.
+- Load the selected OT passage first and defer optional resources and offline installation without changing native Scripture.
+- Add the Hebrew calendar wheel, separate MT and Swete Genesis lifespan charts, and a horizontal Kings & Prophets timeline.
+- Restore reviewed Alexandrinus Malachi page locations and retain independently indexed manuscript crops. While successor permissions are pending, Masoretica-only crops link to the external source.
+
+## [0.3.7] — 2026-12-18
+
+- Keep mobile chapter navigation legible without changing its controls.
+
 ## [0.3.6] — 2026-12-17
 
 - Consolidates the reader control redesign, aligned overview/credits sections and responsive mobile checks.

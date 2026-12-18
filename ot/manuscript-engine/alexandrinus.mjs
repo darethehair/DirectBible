@@ -1,8 +1,6 @@
 import {page,result,collectPassage} from './engine.mjs';
 import {mountViewer,syncPassageViewer} from './viewer.mjs';
-import bundledIndex from './alexandrinus-index.mjs';
 import gapIndex from './alexandrinus-gap-index.mjs';
-import {pageLookup,fullPage} from './alexandrinus-pages.mjs';
 
 const active=new Map();
 let independentPromise;
@@ -56,32 +54,34 @@ export function loadBundledIndex(index){
  }
  return pages;
 }
-const bundled=loadBundledIndex(bundledIndex);
-export const bundledCoverage={pages:bundled.size,verses:new Set([...bundled.values()].flatMap(p=>[...p.entries.keys()])).size};
 function makeLink(label,url){const a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
-export function lookup(ref,independentIndex){
- if(ref.oldGreek)return result([]);
- const key=norm(ref.book)+'|'+ref.chapter+'|'+ref.verse;
- const indexed=[...bundled.values()].map(s=>s.entries.get(key)).filter(Boolean);
- // n152 showed incorrect verse associations in the manuscript investigation.
- // Keep the original authorized index intact; suppress suspect verse crops.
- const located=indexed.filter(p=>p.id!=='n152');
- const fallback=indexed.filter(p=>p.id==='n152').map(p=>fullPage(p.id,p.width,p.height,'Masoretica HTR page association'));
- const independent=independentLookup(ref,independentIndex);
- const recovered=(!indexed.length&&!independent.length)?gapLookup(ref):[];
- // Existing HTR zones remain preferred. Never treat overlap as verified accuracy.
- const annotated=located.map(p=>{
-  if(!independent.length)return p;
-  const same=independent.some(q=>q.id===p.id),overlap=independent.some(q=>overlaps(p,q));
-  return {...p,metadata:{...p.metadata,coordinateMethod:p.metadata.coordinateMethod+(overlap?' · DGTBible candidate overlaps':same?' · DGTBible region differs':' · DGTBible page differs'),comparison:overlap?'overlap':same?'disjoint':'different-page'}};
- });
- // Use independent contextual crops before unverified whole-page fallbacks,
- // especially n152, where original HTR verse associations are quarantined.
- const selected=annotated.length?annotated.concat(fallback.filter(p=>!independent.some(q=>q.id===p.id))):independent.length?independent:recovered.length?recovered:[...fallback,...pageLookup(ref)];
- const unique=[...new Map(selected.map(p=>[p.id,p])).values()];
- return result(unique.sort((a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1))));
+// n628 left column: visually reviewed full-line locations, not word boundaries.
+const malachiN628={
+ 1:[.270,.373], 2:[.365,.444], 3:[.431,.476],
+ 4:[.469,.508], 5:[.504,.545], 6:[.540,.589],
+};
+function reviewedMalachi(ref){
+ if(ref.dgtEligible!==true||norm(ref.book)!=='malachi'||ref.chapter!==4||
+    !Number.isInteger(ref.verse)||!Object.hasOwn(malachiN628,ref.verse))return null;
+ const [top,bottom]=malachiN628[ref.verse];
+ return page('n628','https://archive.org/download/codex-alexandrinus/page/n628.jpg',
+   4096,6144,[{x:.072,y:top,w:.394,h:bottom-top}],{
+    coordinateMethod:'DirectBible visual review · contextual left-column crop',
+    coordinateSource:'dgt-gap',approximate:true,unverifiedAssociation:false
+   });
 }
-async function draw(state){
+
+export const bundledCoverage={pages:0,verses:0};
+    export function lookup(ref,independentIndex){
+     if(ref.oldGreek)return result([]);
+     const reviewed=reviewedMalachi(ref);
+     if(reviewed)return result([reviewed]);
+     const independent=independentLookup(ref,independentIndex);
+     const selected=independent.length?independent:gapLookup(ref);
+     const unique=[...new Map(selected.map(p=>[p.id,p])).values()];
+     return result(unique.sort((a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1))));
+    }
+    async function draw(state){
  const {root,ref,viewer}=state;
  viewer.clear();
  const head=document.createElement('div');head.className='ms-note';
@@ -99,8 +99,8 @@ async function draw(state){
  }
  const r=lookup(ref,index);
  if(r.status==='ok')viewer.show(r);
- else {head.textContent='No indexed verse coordinates or candidate manuscript page available for this passage. ';root.append(head);}
- if(loadFailed){const warning=document.createElement('small');warning.className='ms-note';warning.textContent='Independent DGTBible coordinates could not be loaded; existing Masoretica results retained.';root.append(warning);}
+ else {head.textContent='No independently indexed crop is available here. The external source lookup is still available. ';root.append(head);}
+ if(loadFailed){const warning=document.createElement('small');warning.className='ms-note';warning.textContent='Independent DGTBible coordinates could not be loaded. Use the external source lookup below.';root.append(warning);}
  const link=document.createElement('small');link.className='ms-note';
  const q=new URLSearchParams({book:ref.book,chapter:String(ref.chapter),verse:String(ref.verse),manuscript:'alexandrinus'});
  link.append(makeLink('Look up '+ref.book+' '+ref.chapter+':'+ref.verse+' in Masoretica','https://www.masoretica.org/?'+q),' (external reference numbering may differ).');
@@ -124,4 +124,12 @@ export function syncAlexandrinusPassage(root,refs,enabled){
   if(rs.some(r=>r.dgtEligible&&!r.oldGreek))try{index=await loadIndependent()}catch{}
   return collectPassage(rs,ref=>lookup(ref,index));
  });
-}
+
+     if(enabled&&refs.length&&!root.querySelector('.ms-external-source')){
+      const r=refs.find(ref=>!ref.oldGreek);
+      const p=document.createElement('p');p.className='ms-note ms-external-source';
+      const q=r?new URLSearchParams({book:r.book,chapter:String(r.chapter),verse:String(r.verse),manuscript:'alexandrinus'}):null;
+      p.append(makeLink(r?'Look up the first eligible passage reference at Masoretica':'Browse Codex Alexandrinus at Masoretica',q?'https://www.masoretica.org/?'+q:'https://www.masoretica.org/?manuscript=alexandrinus'),' (external reference numbering may differ).');
+      root.append(p);
+     }
+    }
