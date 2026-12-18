@@ -86,3 +86,16 @@ control, intercept the concordance with a corrupt HTTP 200 body and
 verify the new worker cannot activate and the prior cache is retained.
 This test does not claim the unmodified predecessor worker installs
 successfully in the controlled environment.
+
+### Check the two NT assembly inputs
+
+The hosted build copies and verifies the pinned raw reader, applies editorial
+changes, then runs the manuscript and public-rights adapters. At that point
+the NT chapter files are still JSON. The later compression step changes
+only the chapter URLs to gzip and must retain the checksum-verified
+concordance path. A public overlay can instead start with the already
+compressed predecessor. Validate both paths; accepting only the already
+compressed worker does not test the hosted entry point. Unknown or
+ambiguous precache forms must fail closed. Run
+`python3 -m unittest discover -s tests -p test_nt_offline_assembly_order.py`
+before a release candidate using either path.

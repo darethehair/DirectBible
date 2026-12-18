@@ -24,6 +24,34 @@ def once(s, a, b):
     return s.replace(a,b)
 
 
+NT_PRECACHE_RAW = "await cache.addAll(ASSETS);"
+NT_PRECACHE_GZIP = r"await cache.addAll(ASSETS.map(path=>/^data\/[^/]+\/\d+\.json$/.test(path)?path+'.gz':path));"
+NT_PRECACHE_FILTERED_RAW = NT_PRECACHE_RAW.replace("ASSETS", "ASSETS.filter(path=>path!==big)")
+NT_PRECACHE_FILTERED_GZIP = NT_PRECACHE_GZIP.replace("ASSETS.map", "ASSETS.filter(path=>path!==big).map")
+
+
+def patch_nt_precache(worker, concordance):
+    """Handle only the exact raw and precompressed staging inputs."""
+    matches=[(raw,filtered) for raw,filtered in (
+        (NT_PRECACHE_RAW,NT_PRECACHE_FILTERED_RAW),
+        (NT_PRECACHE_GZIP,NT_PRECACHE_FILTERED_GZIP),
+    ) for _ in range(worker.count(raw))]
+    if len(matches)!=1:
+        raise ValueError("Expected exactly one known NT precache anchor (raw or gzip)")
+    raw,filtered=matches[0]
+    buffered=(
+        "const big='concordance-index.json';const response=await fetch(big,{cache:'no-store'});"
+        "if(!response.ok)throw new Error('NT concordance unavailable');"
+        "const bytes=await response.arrayBuffer();"
+        "const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');"
+        f"if(hash!=='{concordance}')throw new Error('NT concordance integrity mismatch');"
+        "await cache.put(big,new Response(bytes,{headers:{'Content-Type':'application/json'}}));"
+    )
+    # Use the canonical compressed install expression in the cache fingerprint
+    # so the two supported assembly paths agree on the deployed cache identity.
+    return once(worker,raw,buffered+filtered), (buffered+NT_PRECACHE_FILTERED_GZIP).encode()
+
+
 def stage(root):
     root=Path(root)
     def edit(path, fn):
@@ -119,18 +147,8 @@ export function syncLeningradPassage(root,refs,enabled){
         # Cache Storage. Buffer only this one pinned file, verify decoded bytes,
         # and expose the next worker only after every required asset is cached.
         concordance=sha256((root/"nt/concordance-index.json").read_bytes()).hexdigest()
-        bulk_install=r"await cache.addAll(ASSETS.map(path=>/^data\/[^/]+\/\d+\.json$/.test(path)?path+'.gz':path));"
-        install=(
-            "const big='concordance-index.json';const response=await fetch(big,{cache:'no-store'});"
-            "if(!response.ok)throw new Error('NT concordance unavailable');"
-            "const bytes=await response.arrayBuffer();"
-            "const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');"
-            f"if(hash!=='{concordance}')throw new Error('NT concordance integrity mismatch');"
-            "await cache.put(big,new Response(bytes,{headers:{'Content-Type':'application/json'}}));"
-            + bulk_install.replace("ASSETS.map", "ASSETS.filter(path=>path!==big).map")
-        )
-        v=once(v,bulk_install,install)
-        digest=sha256(b"\0".join([(root/p).read_bytes() for p in CHANGES if p.startswith("nt/")]+[install.encode()])).hexdigest()[:16]
+        v,install_fingerprint=patch_nt_precache(v,concordance)
+        digest=sha256(b"\0".join([(root/p).read_bytes() for p in CHANGES if p.startswith("nt/")]+[install_fingerprint])).hexdigest()[:16]
         v,n=re.subn(r"(const CACHE='dgtbible-v\d+-aidbt-)[0-9a-f]{16}",lambda m:m[1]+digest,v)
         if n!=1:raise ValueError("Unexpected NT public cache identity")
         return v
