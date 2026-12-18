@@ -2,6 +2,12 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.9] — 2026-12-18
+
+- Restore offline terrain shading from public-domain NOAA elevation data.
+- Restore the optional pinned Rapunzelina medium modern Greek pronunciation preset.
+- Clarify which manuscript images and indexes are used or linked.
+
 ## [0.3.8] — 2026-12-18
 
 - Print manuscript source links instead of embedding manuscript photographs.

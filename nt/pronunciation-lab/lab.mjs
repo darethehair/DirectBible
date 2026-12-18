@@ -7,9 +7,11 @@ const $=id=>document.getElementById(id);
 const samples={Greek:[['λόγος','Word','ˈloɣos'],['θεός','God','θeˈos'],['ἀγάπη','Love','aˈɣapi'],['Ἰησοῦς','Jesus','ieˈsus'],['ἐποίησεν','Made','eˈpiisen']],Hebrew:[['בְּרֵאשִׁית','Beginning','bəreˈʃit'],['אֱלֹהִים','God','ʔeloˈhim'],['בָּרָא','Created','baˈraʔ'],['שָׁלוֹם','Peace','ʃaˈlom'],['יִשְׂרָאֵל','Israel','jisraˈʔel']],Aramaic:[['מַלְכָּא','King','malˈka'],['אֱלָהּ','God','ʔeˈlah'],['דִּי','Who / that','di'],['שְׁמַיָּא','Heavens','ʃəmaˈja'],['מַלְכוּ','Kingdom','malˈku']]};
 const HF='https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/';
 const cacheName='dgt-pronunciation-model-v1',modelPath='onnx/model_quantized.onnx';
+const PIPER='https://huggingface.co/rhasspy/piper-voices/resolve/';
 const engines={
  pocket:{kind:'pocket',base:'https://huggingface.co/justdataplz/pocket-tts-web/resolve/6b4b63629eade4a8fe97304421305ebe1d3e0deb/greek/',cacheName:'dgt-pronunciation-pocket-greek-v1',label:'PocketTTS Greek',note:'Modern Greek PocketTTS, Eleni and Kostas. One shared model (~116 MB plus two small voice files), downloaded on demand. Monotonic spelling is used only for speech. Not a verified historical Koine voice.'},
  kokoro:{kind:'kokoro',base:HF,modelPath,cacheName,label:'Kokoro English',note:'English-trained baseline. Natural voice, but not reliable for unfamiliar biblical sounds.'},
+ greekMedium:{kind:'piper',modelUrl:PIPER+'6249c8a9178e606f0de19227d5426e5dfaf9fc9e/el/el_GR/rapunzelina/medium/el_GR-rapunzelina-medium.onnx',cacheName:'dgt-pronunciation-piper-greek-medium-6249c8a',label:'Piper Greek medium',note:'Rapunzelina medium (22.05 kHz), a separate model for comparison. Not a verified Koine voice.'},
 };
 let worker,ready=false,busy=false,audioURL=null,request=null,verseURL=null,verseKind=null;
 const clips=[];

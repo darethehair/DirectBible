@@ -39,7 +39,7 @@ let wideRelief=null,wideReliefLoaded=false,localReliefLoaded=false;
 function terrainStatus(){
  if(tileReady){$('terrain').textContent=mapStyle==='modern'?'Modern map · © OpenStreetMap contributors':'Detailed shaded terrain'+(renderedZoom<targetZoom?' (nearby zoom fallback)':'')+' · Mapzen / USGS / NOAA';return}
  if(mapStyle==='modern'){$('terrain').textContent='Modern map unavailable/loading · terrain fallback';return}
- $('terrain').textContent=localReliefLoaded&&isGalilee(selectedPoint())&&view.w<=b.w*2.5?'Galilee detailed relief · Mapzen / USGS':wideReliefLoaded?'Regional shaded elevation · Mapzen / USGS / NOAA':'Generalized land and water · elevation unavailable';
+ $('terrain').textContent=localReliefLoaded&&isGalilee(selectedPoint())&&view.w<=b.w*2.5?'Galilee detailed relief · Mapzen / USGS':wideReliefLoaded?'Regional shaded elevation · NOAA NCEI ETOPO 2022 (CC0)':'Generalized land and water · elevation unavailable';
 }
 if(context){
  for(const rings of context.land)el('path',{d:path(rings),fill:'#e7e4cf','fill-rule':'evenodd'});
@@ -49,7 +49,7 @@ if(context){
   wideRelief=el('image',{id:'wideRelief',x:outer.x,y:outer.y,width:outer.w,height:outer.h,preserveAspectRatio:'none','clip-path':'url(#terrainLand)'});
   wideRelief.addEventListener('load',()=>{wideReliefLoaded=true;wideRelief.dataset.loaded='true';apply()});
   wideRelief.addEventListener('error',()=>{wideReliefLoaded=false;terrainStatus()});
-  // No packaged regional raster; basemap below and live tiles remain available.
+  wideRelief.setAttribute('href','./generated/relief-etopo-v1.png');
  }
  for(const rings of context.lakes)el('path',{d:path(rings),fill:'#9fc3c6','fill-rule':'evenodd'});
 }
