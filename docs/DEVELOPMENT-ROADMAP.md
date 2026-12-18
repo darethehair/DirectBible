@@ -62,3 +62,5 @@ Top-level fragment routes cover NT/OT passages, ranges, reading modes, Divine Na
 ## Application version and submission policy (2026-12-16)
 
 The unified DirectBible shell has one authoritative semantic version in its directbible-version meta tag; title, welcome screen and both native reader subtitles derive from it. Source-reader versions remain independent. User-visible releases must increment the app version (patch: fixes; minor: features; major: breaking changes or intentional stable milestone), update CHANGELOG.md, and publish the same version on public-site. Use `python3 integration/version.py check` or `python3 integration/version.py patch --date YYYY-MM-DD --note "Description"` (minor/major likewise). Every GitHub submission report to Darren must explicitly state the resulting application version, including unchanged version for internal/documentation-only commits. Do not report publication complete until the Pages run succeeds; distinguish deployment and functional verification. Check public shell equivalence except the intentional compression adapter.
+
+<!-- Temporary bounded CI diagnostic 008 -->
