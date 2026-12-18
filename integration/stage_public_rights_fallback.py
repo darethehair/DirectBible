@@ -9,6 +9,7 @@ CHANGES = (
  "nt/geography/atlas.mjs",
  "nt/pronunciation-lab/index.html",
  "nt/pronunciation-lab/lab.mjs",
+ "nt/pronunciation-lab/sw.js",
  "nt/streaming-lab/licenses/index.html",
 )
 EXCLUDED = ("nt/geography/generated/relief.png",)
@@ -117,18 +118,22 @@ export function syncLeningradPassage(root,refs,enabled){
     (root/EXCLUDED[0]).unlink()
 
     def lab_html(s):
-        v,n=re.subn(r'<option value="(?:mms|greek|greekMedium|hebrew)">[^<]+</option>',"",s)
-        if n!=4:raise ValueError("Unexpected experimental model selector")
+        v,n=re.subn(r'<option value="(?:mms|greek|hebrew)">[^<]+</option>',"",s)
+        if n!=3:raise ValueError("Unexpected experimental model selector")
         return once(v,"Compare Greek PocketTTS, Piper Hebrew and earlier experimental voices. Everything is synthesized on your device.",
-                    "Compare Greek PocketTTS and English Kokoro. Other experimental models are paused in this public package. Everything is synthesized on your device.")
+                    "Compare Greek PocketTTS, English Kokoro, and Rapunzelina Piper Greek medium. Other experimental models are paused in this public package. Everything is synthesized on your device.")
     edit("nt/pronunciation-lab/index.html",lab_html)
 
     def lab_script(s):
-        v,n=re.subn(r"^ (?:mms|greek|greekMedium|hebrew):\{[^\n]*\},?\n","",s,flags=re.M)
-        if n!=4:raise ValueError("Unexpected experimental model config")
-        v=once(v,"const PIPER='https://huggingface.co/rhasspy/piper-voices/resolve/';\n","")
+        v,n=re.subn(r"^ (?:mms|greek|hebrew):\{[^\n]*\},?\n","",s,flags=re.M)
+        if n!=3:raise ValueError("Unexpected experimental model config")
+        v=once(v,"6249c8a/el/", "6249c8a9178e606f0de19227d5426e5dfaf9fc9e/el/")
+        v=once(v,"dgt-pronunciation-piper-greek-medium-v1","dgt-pronunciation-piper-greek-medium-6249c8a")
+        # Retain the provider constant used by the one reviewed Piper voice.
+        if v.count("const PIPER=")!=1:raise ValueError("Expected one pinned Piper provider")
         return once(v,"function engine(){return engines[$('engine').value]}","function engine(){return Object.hasOwn(engines,$('engine').value)?engines[$('engine').value]:engines.pocket}")
     edit("nt/pronunciation-lab/lab.mjs",lab_script)
+    edit("nt/pronunciation-lab/sw.js",lambda s: once(s,"dgt-pronunciation-shell-v12","dgt-pronunciation-shell-v13"))
 
     notice=root/"nt/streaming-lab/licenses"
     for name,h in NOTICES.items():
@@ -153,3 +158,5 @@ export function syncLeningradPassage(root,refs,enabled){
         if n!=1:raise ValueError("Unexpected NT public cache identity")
         return v
     edit("nt/sw.js",rotate)
+    from stage_offline_terrain import stage as stage_offline_terrain
+    stage_offline_terrain(root)

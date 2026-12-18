@@ -58,6 +58,9 @@
         "masoretica-alexandrinus": [
           "link"
         ],
+        "piper-rapunzelina-medium-remote": [
+          "embed"
+        ],
         "sinaiticus-photos": [
           "embed",
           "link"
@@ -161,7 +164,7 @@
       "remote_ids": [
         "leningrad-photos"
       ],
-      "scope": "Retained remote-only reading under the owner’s December 16 decision; output is a reference link",
+      "scope": "Retained remote-only reading under the owner\u2019s December 16 decision; output is a reference link",
       "source": "https://archive.org/details/Leningrad_Codex_Color_Images",
       "uses": {
         "bundle": "excluded",
@@ -224,6 +227,24 @@
         "link": "approved"
       }
     },
+    "noaa-etopo-2022-offline-relief": {
+      "attribution": "NOAA National Centers for Environmental Information, ETOPO 2022, DOI 10.25921/fd45-gt74",
+      "evidence": "NOAA dataset metadata: https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.dem:etopo_2022; exact source and output SHA-256 in integration/public-relief/README.md",
+      "exclusions": "Only the generated raster; no change to third-party online tiles, no navigation or NOAA endorsement",
+      "license": "CC0-1.0",
+      "paths": [
+        "nt/geography/generated/relief-etopo-v1.png"
+      ],
+      "remote_ids": [],
+      "scope": "Bundled, locally shaded and reprojected output from the pinned NOAA raster",
+      "source": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_bed_elev_gtif/ETOPO_2022_v1_60s_N90W180_bed.tif",
+      "uses": {
+        "bundle": "approved",
+        "embed": "excluded",
+        "export": "excluded",
+        "link": "approved"
+      }
+    },
     "noto-phoenician": {
       "attribution": "The Noto Project Authors",
       "evidence": "fonts/OFL.txt and fonts/README.md",
@@ -239,6 +260,23 @@
       "source": "https://github.com/notofonts/phoenician",
       "uses": {
         "bundle": "approved"
+      }
+    },
+    "piper-rapunzelina-medium-remote": {
+      "attribution": "Rhasspy Piper / Rapunzelina medium; Bryan Park Greek Single Speaker Speech Dataset",
+      "evidence": "Pinned model repository metadata (MIT) and medium MODEL_CARD (trained from scratch on CC0 data), at 6249c8a9178e606f0de19227d5426e5dfaf9fc9e. LFS SHA-256 3ca9fb3092215ee92edfc019b43feb0115ff4dfe638eb34474833ab1de840952. Config SHA-256 3a6182ec7c7550e14ef15e5d9badbb18f973a434086ac9658a1b10991fd192f8.",
+      "exclusions": "No Piper low, MMS, Hebrew, other model variants, cloning, training, or claimed historical pronunciation.",
+      "license": "MIT repository declaration; CC0 training dataset per exact voice card",
+      "paths": [],
+      "remote_ids": [
+        "piper-rapunzelina-medium-remote"
+      ],
+      "scope": "Opt-in exact model and configuration fetched from upstream for local WASM inference and browser cache; no app bundle or new recording service.",
+      "source": "https://huggingface.co/rhasspy/piper-voices/tree/6249c8a9178e606f0de19227d5426e5dfaf9fc9e/el/el_GR/rapunzelina/medium",
+      "uses": {
+        "bundle": "excluded",
+        "embed": "approved",
+        "export": "excluded"
       }
     },
     "sblgnt": {

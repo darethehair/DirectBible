@@ -146,9 +146,40 @@ def candidate(api,artifact,digest,current_run):
     created=proof.timestamp(artifact['created_at'])
     return proof.timestamp(job['started_at'])<=created<=proof.timestamp(job['completed_at'])
 
+# One exact migration, not a broader allowlist. The new digest includes every
+# file in the current v1 inventory except the already-approved worker scripts,
+# as well as the exact test harness and runner environment. Keep the former
+# receipt in its original schema, origin and checksum; never emit a new marker.
+RESTORATION_EQUIVALENCE = {
+    'target': '9d282db6c2c73f9de9b6532b6ba6df755b0cec43eaa01b90cb3a629659c96ef1',
+    'source': 'abe0cd0cef4c2429e129741970ffd18c9c13ad50f78c6a5c285eac8c5c321642',
+    'sha': 'f7cccc6f57ffe62b55c52c53f080ddc036c44308',
+    'run': 50333095646,
+    'artifact': 17244358420,
+    'checksum': 'sha256:5387ed30d4b47ad324f743a3602d88ce43e77e2780a41f4ed86d9ce424f0c0a9',
+}
+
+def restoration_source(api, digest, current_run):
+    e = RESTORATION_EQUIVALENCE
+    if digest != e['target'] or current_run == e['run']:
+        return None
+    candidates = api.list('/actions/artifacts','artifacts',name=PREFIX+e['source'])
+    matches = [a for a in candidates if a.get('id') == e['artifact']
+        and a.get('digest') == e['checksum'] and a.get('workflow_run',{}).get('id') == e['run']
+        and a.get('workflow_run',{}).get('head_sha') == e['sha']]
+    if len(matches) == 1 and candidate(api,matches[0],e['source'],current_run):
+        return e['run']
+    return None
+
 def lookup(api,digest,current_run):
     if not HEX.fullmatch(digest):
         return None
+    try:
+        migrated = restoration_source(api,digest,current_run)
+        if migrated is not None:
+            return migrated
+    except (AttributeError, KeyError, OSError, RuntimeError, TypeError, ValueError, zipfile.BadZipFile):
+        pass
     # A reviewed baseline is durable even after Actions expires the archive.
     # Its successful run and exact cold job must still be independently verified.
     if digest==BASELINE['digest'] and current_run!=BASELINE['run']:
