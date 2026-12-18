@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.6">
+<meta name="directbible-version" content="0.3.7">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -1032,7 +1032,7 @@ function installReadingControls(){
  const controls=doc?.querySelector(nt?'.lookup':'#reader-controls'),header=doc?.querySelector('body > header');
  if(!controls||!header||doc.getElementById('db-reading-bar'))return;
  const style=doc.createElement('style');
- style.textContent='#db-reading-bar{position:sticky;top:0;z-index:12;display:flex;align-items:center;gap:.5rem;padding:.5rem max(1rem,calc((100% - 66rem)/2));background:var(--paper,var(--card,#fff));color:var(--ink,inherit);border-bottom:1px solid var(--line);font:600 .85rem system-ui}#db-reading-bar button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line,currentColor);border-radius:7px;padding:.45rem .65rem;cursor:pointer}#db-reading-bar .db-position{flex:1;text-align:center;min-width:0;overflow-wrap:anywhere}html[data-theme="dark"] #db-reading-bar{background:var(--paper,var(--card,#202124))}body.db-controls-collapsed '+(nt?'.lookup':'#reader-controls')+'{display:none!important}';
+ style.textContent='#db-reading-bar{position:sticky;top:0;z-index:12;display:flex;align-items:center;gap:.5rem;padding:.5rem max(1rem,calc((100% - 66rem)/2));background:var(--paper,var(--card,#fff));color:var(--ink,inherit);border-bottom:1px solid var(--line);font:600 .85rem system-ui}#db-reading-bar button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line,currentColor);border-radius:7px;padding:.45rem .65rem;cursor:pointer}#db-reading-bar .db-passage-step{display:contents}#db-reading-bar .db-position{flex:1;text-align:center;min-width:min-content;overflow-wrap:normal;word-break:normal}#db-reading-bar .db-short-step{display:none}@media(max-width:700px){#db-reading-bar{flex-wrap:wrap}#db-reading-bar .db-passage-step{display:flex;align-items:center;gap:.25rem;flex:1 1 15rem;min-width:min(100%,15rem);max-width:100%}#db-reading-bar .db-passage-step button{flex:none;min-width:44px;min-height:44px;padding:.4rem}#db-reading-bar .db-long-step{display:none}#db-reading-bar .db-short-step{display:inline}#db-reading-bar .db-position{min-width:min-content;white-space:normal}}html[data-theme="dark"] #db-reading-bar{background:var(--paper,var(--card,#202124))}body.db-controls-collapsed '+(nt?'.lookup':'#reader-controls')+'{display:none!important}';
  doc.head.append(style);
  const bar=doc.createElement('nav');bar.id='db-reading-bar';bar.setAttribute('aria-label','Quick reading navigation');
  const button=(label,fn)=>{const b=doc.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;bar.append(b);return b};
@@ -1043,6 +1043,14 @@ function installReadingControls(){
  const next=button('Next →',()=>step(1));next.setAttribute('aria-label','Next passage');
  button('Picker',returnToPicker);
  prev.id='db-previous';next.id='db-next';
+ // Keep the passage and its navigation together when the mobile toolbar wraps.
+ const group=doc.createElement('div');group.className='db-passage-step';
+ bar.insertBefore(group,prev);group.append(prev,pos,next);
+ for(const [b,arrow] of [[prev,'←'],[next,'→']]){
+ const long=doc.createElement('span');long.className='db-long-step';long.textContent=b.textContent;
+ const short=doc.createElement('span');short.className='db-short-step';short.textContent=arrow;
+ long.setAttribute('aria-hidden','true');short.setAttribute('aria-hidden','true');b.replaceChildren(long,short);
+ }
  header.after(bar);
  const duplicates=doc.createElement('style');duplicates.id='db-hide-duplicate-navigation';duplicates.textContent='.verse-nav,.chapter-nav,.passage-nav{display:none!important}';doc.head.append(duplicates);
  function setCollapsed(value){doc.body.classList.toggle('db-controls-collapsed',value);toggle.setAttribute('aria-expanded',String(!value));toggle.textContent=value?'Show controls':'Hide controls';try{localStorage.setItem('directbible.controls.collapsed',String(value))}catch{}}
