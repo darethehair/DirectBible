@@ -1,5 +1,7 @@
 name: Existing reader integration
 on:
+  push:
+    branches: ['release/full/*']
   workflow_dispatch:
     inputs:
       expected_run:
@@ -29,24 +31,32 @@ on:
         type: boolean
         default: true
       stage_branch:
-        description: 'Update private deployment branch (does not enable Pages)'
+        description: 'Reserved; this verification workflow never writes deployment branches'
         type: boolean
         default: false
-concurrency:
-  group: directbible-authorized-full-${{ github.ref }}
-  cancel-in-progress: false
 jobs:
   stage:
+    # Non-matching pushes may be listed as skipped; they get no runner.
+    if: >-
+      ${{ github.event_name == 'workflow_dispatch' ||
+          (github.event.created == true && github.event.deleted == false && github.event.forced == false &&
+           github.actor == github.repository_owner && github.run_attempt == '1' &&
+           github.ref == format('refs/heads/release/full/{0}', github.sha) &&
+           contains(github.event.head_commit.message || '', '[verify:full]')) }}
+    concurrency:
+      group: directbible-authorized-full
+      cancel-in-progress: false
+      queue: max
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && inputs.expected_run == 'cold' && 90 || 20 }}
     env:
       PYTHONDONTWRITEBYTECODE: '1'
     permissions:
       actions: read
-      # Only used by explicitly requested private branch staging.
-      contents: write
+      contents: read
     steps:
       - name: Require owner authorization for this exact full run
+        if: github.event_name == 'workflow_dispatch'
         timeout-minutes: 1
         env:
           DB_OWNER: ${{ github.repository_owner }}
@@ -54,6 +64,7 @@ jobs:
           DB_EXPECTED_SHA: ${{ inputs.expected_sha }}
           DB_RUN_MODE: ${{ inputs.expected_run }}
           DB_FORCE_COLD: ${{ inputs.force_editorial_audit }}
+          DB_STAGE_BRANCH: ${{ inputs.stage_branch }}
         run: |
           set -euo pipefail
           if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch || "$GITHUB_RUN_ATTEMPT" != 1 ||
@@ -64,6 +75,10 @@ jobs:
             exit 1
           fi
           case "$DB_RUN_MODE" in full|cold) ;; *) exit 1;; esac
+          if [[ "$DB_STAGE_BRANCH" == true ]]; then
+            echo "::error::This verification workflow never writes deployment branches."
+            exit 1
+          fi
           if [[ "$DB_FORCE_COLD" == true && "$DB_RUN_MODE" != cold ]]; then
             echo "::error::Force cold requires explicit cold authorization."
             exit 1
@@ -78,9 +93,35 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Admit exact push candidate and verify workflow provenance
+        if: github.event_name == 'push'
+        timeout-minutes: 1
+        env:
+          DB_ACTIONS_READ: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          timeout --kill-after=3s 15s git fetch --no-tags --depth=1 origin refs/heads/main
+          DB_TRUSTED_MAIN="$(git rev-parse --verify FETCH_HEAD^{commit})"
+          export DB_TRUSTED_MAIN
+          # Check the entire workflow and admission-code tree before executing candidate code.
+          test "$(git rev-parse "$DB_TRUSTED_MAIN:.github")" = "$(git rev-parse "$GITHUB_SHA:.github")"
+          test "$(git hash-object --no-filters .github/scripts/ci-full-push.mjs)" = "$(git rev-parse "$DB_TRUSTED_MAIN:.github/scripts/ci-full-push.mjs")"
+          timeout --kill-after=3s 20s node .github/scripts/ci-full-push.mjs
       - name: Select authorized full verification tier
         id: scope
-        run: echo 'level=full' >> "$GITHUB_OUTPUT"
+        env:
+          DB_INPUT_MODE: ${{ inputs.expected_run }}
+          DB_INPUT_FORCE: ${{ inputs.force_editorial_audit }}
+          DB_INPUT_VISUAL: ${{ inputs.visual_audit }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            printf '%s\n' level=full mode=full force=false visual=true >> "$GITHUB_OUTPUT"
+          else
+            printf '%s\n' level=full "mode=$DB_INPUT_MODE" "force=$DB_INPUT_FORCE" "visual=$DB_INPUT_VISUAL" >> "$GITHUB_OUTPUT"
+          fi
       - name: Run existing general verification
         run: |
           python3 -m unittest discover -s tests -v
@@ -173,7 +214,7 @@ jobs:
           npx playwright install chromium
           source integration/ci-http.sh integrated
           node integration/readers.test.mjs
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.visual_audit }}" == "true" ]]; then
+          if [[ "${{ steps.scope.outputs.visual }}" == "true" ]]; then
             node integration/visual-audit.mjs
           fi
       - name: Prepare exact editorial browser audit fingerprint
@@ -209,7 +250,7 @@ jobs:
       - name: Restore previously passed identical editorial audit
         id: editorial-cache
         if: >-
-          ${{ steps.scope.outputs.level == 'full' && !(github.event_name == 'workflow_dispatch' && inputs.force_editorial_audit == true) }}
+          ${{ steps.scope.outputs.level == 'full' && steps.scope.outputs.force != 'true' }}
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/directbible-editorial-cache/pass.json
@@ -221,11 +262,10 @@ jobs:
         env:
           AUDIT_DIGEST: ${{ steps.editorial-key.outputs.digest }}
           EXACT_CACHE_HIT: ${{ steps.editorial-cache.outputs.cache-hit }}
-          DB_RUN_MODE: ${{ inputs.expected_run }}
+          DB_RUN_MODE: ${{ steps.scope.outputs.mode }}
           EVIDENCE_DIGEST: ${{ steps.editorial-key.outputs.evidence_digest }}
           ACTIONS_READ_TOKEN: ${{ github.token }}
-          FORCE_FULL_AUDIT: >-
-            ${{ github.event_name == 'workflow_dispatch' && inputs.force_editorial_audit == true }}
+          FORCE_FULL_AUDIT: ${{ steps.scope.outputs.force }}
         run: |
           set -euo pipefail
           marker="$RUNNER_TEMP/directbible-editorial-cache/pass.json"
@@ -235,7 +275,7 @@ jobs:
                "$DIRECTBIBLE_EDITORIAL_PYTHON" integration/editorial_evidence.py lookup "$EVIDENCE_DIGEST"; then
             echo "Reused independently verified equivalent native editorial evidence; remaining release gates still run."
           else
-            if [[ "$DB_RUN_MODE" != cold ]]; then
+            if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch || "$DB_RUN_MODE" != cold ]]; then
               echo "::error::No valid exact cache or authenticated equivalent evidence. No cold audit started."
               exit 1
             fi
@@ -442,43 +482,8 @@ jobs:
           name: directbible-interface-update
           path: interface-update/
           retention-days: 14
-      - name: Stage verified site in private deployment branch
-        if: >-
-          ${{ steps.scope.outputs.level == 'full' && github.ref == 'refs/heads/main' && github.event.repository.private == true && inputs.stage_branch == true }}
-        env:
-          PREVIEW_TOKEN: ${{ github.token }}
-        run: |
-          # Publish to a repository branch only; no Pages activation or visibility change.
-          # Require the repository to be private before writing any reader assets.
-          test "${{ github.event.repository.private }}" = "true"
-          python3 integration/release.py verify integrated --revision "$GITHUB_SHA"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          branch=private-preview
-          # Supply credentials only to this final publication step, never to tests.
-          authenticated_git() {
-            git -c credential.helper= -c 'credential.helper=!f() { printf "username=x-access-token\npassword=%s\n" "$PREVIEW_TOKEN"; }; f' "$@"
-          }
-          export GIT_TERMINAL_PROMPT=0
-          preview="$(mktemp -d "$RUNNER_TEMP/directbible-publish-XXXXXX")"
-          rmdir "$preview"
-          trap 'git worktree remove --force "$preview" || true' EXIT
-          if authenticated_git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
-            authenticated_git fetch --depth=1 origin "$branch"
-            git worktree add --detach "$preview" FETCH_HEAD
-          else
-            git worktree add --detach "$preview" HEAD
-            git -C "$preview" switch --orphan directbible-preview-initial
-          fi
-          rsync -a --delete --exclude=.git integrated/ "$preview/"
-          git -C "$preview" add -A
-          if ! git -C "$preview" diff --cached --quiet; then
-            git -C "$preview" commit -m "Verified DirectBible preview $GITHUB_SHA"
-            authenticated_git -C "$preview" push origin HEAD:refs/heads/private-preview
-          fi
-
       - uses: actions/upload-artifact@v4
-        if: always() && github.event_name == 'workflow_dispatch' && inputs.visual_audit
+        if: always() && steps.scope.outputs.visual == 'true'
         with:
           name: visual-audit
           path: visual-audit/

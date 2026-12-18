@@ -1,7 +1,7 @@
 name: DirectBible verification
 on:
   push:
-    branches-ignore: ['study/**']
+    branches-ignore: ['study/**', 'release/full/**']
   workflow_dispatch:
 permissions:
   contents: read

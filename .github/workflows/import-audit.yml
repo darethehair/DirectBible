@@ -2,7 +2,7 @@ name: Pinned corpus import audit
 on:
   workflow_dispatch:
   push:
-    branches-ignore: ['study/**']
+    branches: ['audit/import/**']
     paths:
       - '.github/workflows/import-audit.yml'
       - 'tests/browser-smoke.mjs'
