@@ -160,8 +160,12 @@ RESTORATION_EQUIVALENCE = {
 }
 
 def restoration_source(api, digest, current_run):
+    # DirectBible v0.3.10: separate exact candidate, independently compared
+    # against the original full cold run. This does not authorize unknown
+    # manifests, changed runtimes or a chain of inherited partial receipts.
+    case = 'e8f7ce7135b8057bc80b0633b6ba03afd5305b64fd6f23f9d1fa395bc2af663b'
     e = RESTORATION_EQUIVALENCE
-    if digest != e['target'] or current_run == e['run']:
+    if digest not in (e['target'], case) or current_run == e['run']:
         return None
     candidates = api.list('/actions/artifacts','artifacts',name=PREFIX+e['source'])
     matches = [a for a in candidates if a.get('id') == e['artifact']

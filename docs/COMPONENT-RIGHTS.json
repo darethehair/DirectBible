@@ -2,18 +2,18 @@
   "components": {
     "alexandrinus-photos": {
       "attribution": "British Museum facsimile / Internet Archive",
-      "evidence": "Pinned public credits and manuscript provenance; prevailing host terms retained",
-      "exclusions": "No bundled photographs or embedded export",
-      "license": "Historical British Museum facsimile; public-domain facsimile evidence for reviewed scans",
+      "evidence": "Internet Archive item metadata https://archive.org/metadata/codex-alexandrinus identifies British Museum historical facsimiles and labels this item Public Domain Mark 1.0; not permission from Masoretica. No modern photographs are included.",
+      "exclusions": "No bundled scans, embedded exports, modern manuscript photographs, or rights claims covering other items.",
+      "license": "Public Domain Mark 1.0 on the exact historical Internet Archive facsimile item (not a general photo license)",
       "paths": [],
       "remote_ids": [
         "alexandrinus-photos"
       ],
-      "scope": "Remote facsimile reader and source links; do not infer claims for other images",
+      "scope": "Existing remote reader display and source links only from the same Internet Archive item codex-alexandrinus; no new host, repackaging, or export.",
       "source": "https://archive.org/details/codex-alexandrinus",
       "uses": {
         "bundle": "excluded",
-        "embed": "pending",
+        "embed": "approved",
         "export": "excluded",
         "link": "approved"
       }
@@ -164,7 +164,7 @@
       "remote_ids": [
         "leningrad-photos"
       ],
-      "scope": "Retained remote-only reading under the owner\u2019s December 16 decision; output is a reference link",
+      "scope": "Retained remote-only reading under the owner’s December 16 decision; output is a reference link",
       "source": "https://archive.org/details/Leningrad_Codex_Color_Images",
       "uses": {
         "bundle": "excluded",
@@ -208,21 +208,19 @@
     },
     "masoretica-alexandrinus": {
       "attribution": "Masoretica / Idan Dershowitz",
-      "evidence": "Dec 5 original request, Dec 6 assent preserved in project documentation; successor clarification sent Dec 18",
-      "exclusions": "No raw JSON or photo rights",
+      "evidence": "2026-12-05 permission request recovered; 2026-12-06 grant documented in preserved OT-MANUSCRIPTS.md; owner confirmed project continuity 2026-12-18. The DirectBible preserved Git blob 7209b36882dd5489339ea83e93fcab5576633162 is byte-identical to the DGTBible-OT compact index.",
+      "exclusions": "No raw page JSON, separate page-range index, coverage report, photographs, separate data republishing, or embedded document exports under this consent.",
       "license": "Project-specific consent; not a general license",
       "paths": [
-        "ot/manuscript-engine/alexandrinus-index.mjs",
-        "ot/manuscript-engine/alexandrinus-pages.mjs",
-        "ot/manuscript-engine/alexandrinus-coverage.json"
+        "ot/manuscript-engine/alexandrinus-index.mjs"
       ],
       "remote_ids": [
         "masoretica-alexandrinus"
       ],
-      "scope": "Compact derived index in free noncommercial open-source DGTBible with attribution; DirectBible successor/retained page associations clarification pending",
+      "scope": "Only the byte-identical compact derived verse location index, with attribution and experimental-zone notices, in the free noncommercial open-source DirectBible successor.",
       "source": "https://www.masoretica.org/",
       "uses": {
-        "bundle": "pending",
+        "bundle": "approved",
         "export": "excluded",
         "link": "approved"
       }
