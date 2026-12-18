@@ -70,6 +70,35 @@ try {
  await linkPage.waitForFunction(()=>{const d=document.querySelector("#reader").contentDocument;return d.querySelector("#db-mt-script")?.value==="pointed"&&!d.querySelector('.db-paleo-line')},{},{timeout:60000});
  await linkPage.goto(root+"#nt/john/1/1?layers=original,direct&manuscripts=sinaiticus");
  await linkPage.waitForFunction(()=>{const d=document.querySelector("#reader").contentDocument;return d.querySelector("#openTodayReading")?.disabled===false&&d.querySelector('input[data-layer="greek"]')?.checked===true&&d.querySelector('input[data-layer="translit"]')?.checked===false&&d.querySelector("#showManuscript")?.checked===true},{},{timeout:60000});
+ // Chapter labels must not split into fragments, even with all reading-bar tools present.
+ const quickBar=linkPage.frameLocator("#reader").locator("#db-reading-bar");
+ async function checkChapterBar(reference,width){
+   await linkPage.setViewportSize({width,height:844});
+   await linkPage.waitForFunction(ref=>document.querySelector("#reader").contentDocument.querySelector("#db-reading-bar .db-position")?.textContent.trim()===ref,reference,{timeout:60000});
+   assert.equal(await quickBar.getByRole("button",{name:"Previous passage",exact:true}).getAttribute("aria-label"),"Previous passage");
+   assert.equal(await quickBar.getByRole("button",{name:"Next passage",exact:true}).getAttribute("aria-label"),"Next passage");
+   const layout=await quickBar.evaluate(bar=>{
+     const pos=bar.querySelector(".db-position"),previous=bar.querySelector("#db-previous"),next=bar.querySelector("#db-next");
+     const range=document.createRange();range.selectNodeContents(pos);
+     return {labelLines:range.getClientRects().length,overflow:bar.scrollWidth-bar.clientWidth,previous:previous.innerText.trim(),next:next.innerText.trim(),previousHeight:previous.getBoundingClientRect().height,nextHeight:next.getBoundingClientRect().height};
+   });
+   assert.equal(layout.labelLines,1,"Chapter label wrapped: "+reference+" at "+width+"px");
+   assert.ok(layout.overflow<=1,"Quick navigation overflow: "+JSON.stringify(layout));
+   assert.equal(layout.previous,width<=700?"←":"← Previous");
+   assert.equal(layout.next,width<=700?"→":"Next →");
+   if(width<=700)assert.ok(layout.previousHeight>=44&&layout.nextHeight>=44,"Mobile arrow targets are too small");
+ }
+ await linkPage.goto(root+"#nt/john/1?view=compact&layers=original,transliteration,literal,direct&manuscripts=none");
+ for(const width of [390,320,1280])await checkChapterBar("John 1",width);
+ await linkPage.setViewportSize({width:390,height:844});
+ await quickBar.getByRole("button",{name:"Next passage",exact:true}).click();
+ await checkChapterBar("John 2",390);
+ await quickBar.getByRole("button",{name:"Previous passage",exact:true}).click();
+ await checkChapterBar("John 1",390);
+ await linkPage.goto(root+"#nt/1thessalonians/5?view=compact");
+ for(const width of [320,390])await checkChapterBar("1 Thessalonians 5",width);
+ await linkPage.goto(root+"#ot/genesis/1?view=compact&reading=mt");
+ await checkChapterBar("Genesis 1",390);
  await linkPage.close();
  const errors=[];
  page.on("pageerror",e=>{errors.push(e.message);console.error(e.message)});
