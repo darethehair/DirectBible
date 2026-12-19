@@ -1,5 +1,6 @@
 import {page,result,collectPassage} from './engine.mjs';
 import {mountViewer,syncPassageViewer} from './viewer.mjs';
+import bundledIndex from './alexandrinus-index.mjs';
 import gapIndex from './alexandrinus-gap-index.mjs';
 
 const active=new Map();
@@ -54,6 +55,8 @@ export function loadBundledIndex(index){
  }
  return pages;
 }
+const bundled=loadBundledIndex(bundledIndex);
+export const bundledCoverage={pages:bundled.size,verses:new Set([...bundled.values()].flatMap(p=>[...p.entries.keys()])).size};
 function makeLink(label,url){const a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
 // n628 left column: visually reviewed full-line locations, not word boundaries.
 const malachiN628={
@@ -71,13 +74,21 @@ function reviewedMalachi(ref){
    });
 }
 
-export const bundledCoverage={pages:0,verses:0};
-    export function lookup(ref,independentIndex){
+export function lookup(ref,independentIndex,{compact=true}={}){
      if(ref.oldGreek)return result([]);
      const reviewed=reviewedMalachi(ref);
      if(reviewed)return result([reviewed]);
+     const key=norm(ref.book)+'|'+ref.chapter+'|'+ref.verse;
+     // Export lookups retain the independent-only policy. Compact permissions are reader-only.
+     const indexed=compact?[...bundled.values()].filter(p=>p.id!=='n152').map(p=>p.entries.get(key)).filter(Boolean):[];
      const independent=independentLookup(ref,independentIndex);
-     const selected=independent.length?independent:gapLookup(ref);
+     const selected=indexed.length?indexed.map(p=>{
+      if(!independent.length)return p;
+      const same=independent.some(q=>q.id===p.id),overlap=independent.some(q=>overlaps(p,q));
+      return {...p,metadata:{...p.metadata,coordinateMethod:p.metadata.coordinateMethod+
+       (overlap?' · DGTBible candidate overlaps':same?' · DGTBible region differs':' · DGTBible page differs'),
+       comparison:overlap?'overlap':same?'disjoint':'different-page'}};
+     }):independent.length?independent:gapLookup(ref);
      const unique=[...new Map(selected.map(p=>[p.id,p])).values()];
      return result(unique.sort((a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1))));
     }
@@ -99,7 +110,7 @@ export const bundledCoverage={pages:0,verses:0};
  }
  const r=lookup(ref,index);
  if(r.status==='ok')viewer.show(r);
- else {head.textContent='No independently indexed crop is available here. The external source lookup is still available. ';root.append(head);}
+ else {head.textContent='No indexed crop is available here. The external source lookup is still available. ';root.append(head);}
  if(loadFailed){const warning=document.createElement('small');warning.className='ms-note';warning.textContent='Independent DGTBible coordinates could not be loaded. Use the external source lookup below.';root.append(warning);}
  const link=document.createElement('small');link.className='ms-note';
  const q=new URLSearchParams({book:ref.book,chapter:String(ref.chapter),verse:String(ref.verse),manuscript:'alexandrinus'});

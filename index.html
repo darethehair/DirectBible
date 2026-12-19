@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.9">
+<meta name="directbible-version" content="0.3.10">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -809,7 +809,7 @@ function installConnections(){
  const numeric=/^[1-9]\d*$/.test(r.chapter)&&/^[1-9]\d*$/.test(r.verse);
  if(!numeric){record.append(el('p','Nonstandard native reference: no image inferred.'));continue}
  const ref={book,chapter:Number(r.chapter),verse:Number(r.verse),oldGreek:false,dgtEligible:true};
- const result=alex.lookup(ref,independent);
+ const result=alex.lookup(ref,independent,{compact:false});
  const pages=(result.pages||[]).filter(p=>!p.metadata.pageOnly&&p.regions.length);
  if(!pages.length){record.append(el('p','No indexed verse source link; full-page guesses omitted.'));continue}
  for(const page of pages){if(drawn.has(page.id))continue;drawn.add(page.id);
