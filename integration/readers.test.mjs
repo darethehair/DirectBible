@@ -1,3 +1,4 @@
+import {verifyIsaiahScroll} from './isaiah-scroll-browser.test.mjs';
 import {chromium} from "playwright";
 import assert from "node:assert/strict";
 import {readFileSync,copyFileSync,mkdirSync} from "node:fs";
@@ -41,6 +42,13 @@ try {
      assert.equal(await linkPage.locator('[data-month="nisan"]').getAttribute("aria-pressed"),"true");
      assert.match(await linkPage.locator("#hc-detail").innerText(),/Passover/);
      await linkPage.locator("#hc-detail a[href='#nt/luke/22/7-20']").waitFor();
+     const wheel=linkPage.getByRole("group",{name:/Hebrew calendar wheel/});
+     assert.equal(await wheel.getByRole("button").count(),12);
+     await wheel.getByRole("button",{name:/Cheshvan \/ Bul/}).press("Enter");
+     assert.equal(await wheel.getByRole("button",{name:/Cheshvan \/ Bul/}).getAttribute("aria-pressed"),"true");
+     await linkPage.getByRole("button",{name:"Dedication / Hanukkah",exact:true}).click();
+     await linkPage.locator('#hc-detail a[href="#nt/john/10/22-23"]').waitFor();
+
    }
    if(route.startsWith("genesis-genealogies"))assert.match(await linkPage.locator("#gf-content").innerText(),/Terah/);
    if(route.startsWith("ot-quotations")){
@@ -68,8 +76,57 @@ try {
  await linkPage.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector('.db-paleo-line')?.textContent.includes("𐤒𐤃𐤔"),{},{timeout:60000});
  await linkPage.goto(root+"#ot/exodus/28/36?reading=mt&script=pointed");
  await linkPage.waitForFunction(()=>{const d=document.querySelector("#reader").contentDocument;return d.querySelector("#db-mt-script")?.value==="pointed"&&!d.querySelector('.db-paleo-line')},{},{timeout:60000});
+ // Hebrew traversal ends on MT Malachi 3:24; its mapped Greek is 4:5,
+ // not 4:6 (the Moses verse that physically closes this manuscript book).
+ const alexN628="https://archive.org/download/codex-alexandrinus/page/n628.jpg";
+ const fixtureN628=route=>route.fulfill({contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="4096" height="6144"><rect width="4096" height="6144" fill="#eee"/></svg>'});
+ await linkPage.route(alexN628,fixtureN628);
+ for (const [mt,lxx,greek,top] of [[24,5,/ἀποκαταστήσει/,504],[22,6,/Μνήσθητε/,540]]){
+   await linkPage.goto(root+"#ot/malachi/3/"+mt+"?reading=parallel&manuscripts=alexandrinus");
+   const mtNative=linkPage.frameLocator("#reader").locator('[data-verse-id="mt/wlc/Mal/3/'+mt+'"]:visible').first();
+   const lxxNative=linkPage.frameLocator("#reader").locator('[data-verse-id="lxx/swete/Mal/4/'+lxx+'"]:visible').first();
+   await mtNative.waitFor({timeout:60000});
+   const crop=lxxNative.getByRole("button",{name:"Explore full manuscript page n628"});
+   await crop.waitFor({timeout:60000});
+   assert.match(await lxxNative.innerText(),greek);
+   assert.match(await lxxNative.locator('[data-manuscript-page="n628"]').textContent(),/visual review/);
+   await crop.click();
+   const fullPage=linkPage.frameLocator("#reader").getByRole("dialog",{name:"Full manuscript page"});
+   assert.equal(await fullPage.locator(".ms-overlay rect").getAttribute("y"),String(top));
+   await fullPage.getByRole("button",{name:/close/i}).click();
+ }
+ await linkPage.unroute(alexN628,fixtureN628);
  await linkPage.goto(root+"#nt/john/1/1?layers=original,direct&manuscripts=sinaiticus");
  await linkPage.waitForFunction(()=>{const d=document.querySelector("#reader").contentDocument;return d.querySelector("#openTodayReading")?.disabled===false&&d.querySelector('input[data-layer="greek"]')?.checked===true&&d.querySelector('input[data-layer="translit"]')?.checked===false&&d.querySelector("#showManuscript")?.checked===true},{},{timeout:60000});
+ // Chapter labels must not split into fragments, even with all reading-bar tools present.
+ const quickBar=linkPage.frameLocator("#reader").locator("#db-reading-bar");
+ async function checkChapterBar(reference,width){
+   await linkPage.setViewportSize({width,height:844});
+   await linkPage.waitForFunction(ref=>document.querySelector("#reader").contentDocument.querySelector("#db-reading-bar .db-position")?.textContent.trim()===ref,reference,{timeout:60000});
+   assert.equal(await quickBar.getByRole("button",{name:"Previous passage",exact:true}).getAttribute("aria-label"),"Previous passage");
+   assert.equal(await quickBar.getByRole("button",{name:"Next passage",exact:true}).getAttribute("aria-label"),"Next passage");
+   const layout=await quickBar.evaluate(bar=>{
+     const pos=bar.querySelector(".db-position"),previous=bar.querySelector("#db-previous"),next=bar.querySelector("#db-next");
+     const range=document.createRange();range.selectNodeContents(pos);
+     return {labelLines:range.getClientRects().length,overflow:bar.scrollWidth-bar.clientWidth,previous:previous.innerText.trim(),next:next.innerText.trim(),previousHeight:previous.getBoundingClientRect().height,nextHeight:next.getBoundingClientRect().height};
+   });
+   assert.equal(layout.labelLines,1,"Chapter label wrapped: "+reference+" at "+width+"px");
+   assert.ok(layout.overflow<=1,"Quick navigation overflow: "+JSON.stringify(layout));
+   assert.equal(layout.previous,width<=700?"←":"← Previous");
+   assert.equal(layout.next,width<=700?"→":"Next →");
+   if(width<=700)assert.ok(layout.previousHeight>=44&&layout.nextHeight>=44,"Mobile arrow targets are too small");
+ }
+ await linkPage.goto(root+"#nt/john/1?view=compact&layers=original,transliteration,literal,direct&manuscripts=none");
+ for(const width of [390,320,1280])await checkChapterBar("John 1",width);
+ await linkPage.setViewportSize({width:390,height:844});
+ await quickBar.getByRole("button",{name:"Next passage",exact:true}).click();
+ await checkChapterBar("John 2",390);
+ await quickBar.getByRole("button",{name:"Previous passage",exact:true}).click();
+ await checkChapterBar("John 1",390);
+ await linkPage.goto(root+"#nt/1-thessalonians/5?view=compact");
+ for(const width of [320,390])await checkChapterBar("1 Thessalonians 5",width);
+ await linkPage.goto(root+"#ot/genesis/1?view=compact&reading=mt");
+ await checkChapterBar("Genesis 1",390);
  await linkPage.close();
  const errors=[];
  page.on("pageerror",e=>{errors.push(e.message);console.error(e.message)});
@@ -270,12 +327,18 @@ try {
  assert.ok(await hebrewsNotes.locator(".publication-notes").innerText().then(t=>t.includes("Hebrews 2:9 (NT)")&&t.includes("χωρὶς θεοῦ")));
  assert.ok(await hebrewsNotes.locator(".publication-notes a").evaluateAll(links=>links.length>0&&links.every(a=>!!document.getElementById(decodeURIComponent(a.hash.slice(1))))));
  await hebrewsNotes.close();
+ const photoRequests=[];
+ const blockExportPhoto=async route=>{photoRequests.push(route.request().url());await route.abort()};
+ await page.context().route(/theosislibrary\.com\/assets\/scans\//,blockExportPhoto);
  const studyAppendices=await pdfPreview("John 1:19-28","study",{"Historical timeline (NT)":"yes","Geography (NT)":"yes","Manuscript (NT)":"yes"});
  const appendixText=await studyAppendices.locator("body").innerText();
- assert.ok(appendixText.includes("Historical timeline")&&appendixText.includes("Biblical geography")&&appendixText.includes("Codex Sinaiticus excerpts"));
+ assert.ok(appendixText.includes("Historical timeline")&&appendixText.includes("Biblical geography")&&appendixText.includes("Codex Sinaiticus references"));
  assert.ok(!appendixText.includes("Unavailable:"),"Optional appendix failed: "+appendixText.slice(-2500));
  assert.ok(await studyAppendices.locator('svg[aria-label="Schematic coordinates of biblical place candidates"] circle').count()>0,"Mapped places missing");
- assert.ok(await studyAppendices.locator("figure figcaption").count()>0,"Sinaiticus crop geometry missing");
+ assert.equal(await studyAppendices.getByRole('link',{name:/Codex Sinaiticus Q80-1r.*source photograph/}).count(),1);
+ assert.equal(await studyAppendices.locator('img').count(),0,"Export embedded a manuscript photograph");
+ assert.deepEqual(photoRequests,[],"Export fetched a manuscript photograph");
+ await page.context().unroute(/theosislibrary\.com\/assets\/scans\//,blockExportPhoto);
  assert.ok(appendixText.includes("CC BY-NC-SA 3.0")&&appendixText.toLowerCase().includes("openbible.info"),"Missing appendix attribution: "+appendixText.slice(-2500));
  await studyAppendices.close();
 
@@ -464,6 +527,20 @@ try {
  assert.ok(manuscriptText.includes("Old Testament manuscripts")&&manuscriptText.includes("Leningrad Codex")&&manuscriptText.includes("Masoretica external lookup"));
  assert.ok(await manuscriptLinks.locator('a[href*="masoretica.org"]').count()>=2);
  await manuscriptLinks.close();
+ const archiveRequests=[];
+ const rejectArchivePhoto=async route=>{archiveRequests.push(route.request().url());await route.abort()};
+ const archivePhoto=/archive\.org\/(?:download|services\/iiif)\//;
+ await page.context().route(archivePhoto,rejectArchivePhoto);
+ const unavailableCrop=await pdfPreview("Genesis 1:1","parallel",{"OT manuscript material":"alex"});
+ assert.ok(await unavailableCrop.getByRole("link",{name:/Masoretica external lookup/}).count()>0);
+ assert.equal(await unavailableCrop.getByRole("link",{name:/Codex Alexandrinus.*source photograph/}).count(),0);
+ await unavailableCrop.close();
+ const manuscriptSources=await pdfPreview("Genesis 1:26","parallel",{"OT manuscript material":"alex"});
+ assert.ok(await manuscriptSources.getByRole("link",{name:/Codex Alexandrinus.*source photograph/}).count()>0);
+ assert.equal(await manuscriptSources.locator("img").count(),0);
+ assert.deepEqual(archiveRequests,[]);
+ await manuscriptSources.close();
+ await page.context().unroute(archivePhoto,rejectArchivePhoto);
  const oldGreekReport=await pdfPreview("Daniel 7:13","parallel",{"OT manuscript material":"refs"});
  assert.ok(await oldGreekReport.locator("body").innerText().then(t=>t.includes("Alexandrinus preserves Theodotion Daniel")));
  await oldGreekReport.close();
@@ -476,6 +553,11 @@ try {
  await frame.locator("#show-alexandrinus").check();
  await frame.locator(".study-card [data-tradition=mt] .db-inline-manuscript").first().waitFor();
  assert.ok(await frame.locator(".study-card [data-tradition=mt] .db-inline-manuscript").count()>1);
+ const mtSources=frame.locator(".study-card [data-tradition=mt] .db-inline-manuscript");
+ // The inline viewer hydrates on intersection, not on control activation.
+ await mtSources.first().scrollIntoViewIfNeeded();
+ await mtSources.first().getByRole("link",{name:/Photographs: West Semitic Research/}).waitFor({timeout:20000});
+ assert.equal(await mtSources.locator("img").count(),0,"Leningrad source links must not embed photographs");
  assert.ok(await frame.locator(".study-card [data-tradition=lxx] .db-inline-manuscript").count()>1);
  assert.equal(await frame.locator("#manuscript-range").isVisible(),false);
  assert.ok(await frame.locator(".db-inline-manuscript").evaluateAll(nodes=>nodes.every(n=>n.dataset.nativeId===n.parentElement.dataset.verseId)));
@@ -735,4 +817,5 @@ try {
  assert.ok(await page.locator("#reader").isVisible(),"Mobile reader missing");
  assert.deepEqual(errors,[]);
  console.log("Existing NT and OT readers loaded and navigated through DirectBible");
+ await verifyIsaiahScroll(browser,root);
 }finally{await browser.close()}

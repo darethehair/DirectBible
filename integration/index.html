@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.6">
+<meta name="directbible-version" content="0.3.11">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -506,8 +506,8 @@ function installConnections(){
  const pageNumbers=choice('Page numbers',[['yes','Include'],['no','Omit']]);
  const timelineOption=choice('Historical timeline (NT)',[['no','Omit'],['yes','Include']]);
  const mapOption=choice('Geography (NT)',[['no','Omit'],['yes','Include schematic map']]);
- const manuscriptOption=choice('Manuscript (NT)',[['no','Omit'],['yes','Include Sinaiticus excerpts (noncommercial study)']]);
- const otManuscriptOption=nt?null:choice('OT manuscript material',[['no','Omit'],['refs','Manuscript links and location notes'],['alex','Include Alexandrinus images where available']]);
+ const manuscriptOption=choice('Manuscript (NT)',[['no','Omit'],['yes','Include Sinaiticus source links (noncommercial study)']]);
+ const otManuscriptOption=nt?null:choice('OT manuscript material',[['no','Omit'],['refs','Manuscript links and location notes'],['alex','Include indexed Alexandrinus photograph links']]);
  const orientation=choice('Orientation',[['auto','Automatic'],['portrait','Portrait'],['landscape','Landscape']]);
  const paper=choice('Paper',[['letter','Letter'],['A4','A4'],['legal','Legal']]);
  const font=choice('Text size',[['16','Normal'],['14','Small'],['19','Large']]);
@@ -584,7 +584,7 @@ function installConnections(){
  const contents=el('nav');contents.className='publication-contents';d.body.append(contents);
  d.head.append(el('style','.publication-book{font-size:1.6em;text-align:center;margin:1em 0 .5em;column-span:all;break-after:avoid}.publication-contents{break-after:page}.publication-contents ol{columns:2;column-gap:2rem;padding-left:1.5rem}.publication-contents li{break-inside:avoid;margin:.25em 0}.publication-contents a{text-decoration:none;color:inherit}.publication-contents:empty{display:none}.reading-paragraph,.ot-reading-paragraph{margin:0 0 .65em;line-height:inherit;orphans:2;widows:2}.chapter-heading{font-size:1.05em;margin:.75em 0 .25em}.verse-number{font-size:.65em;vertical-align:super}.publication-contents h2{font-size:1.4em}'));
 
- function rememberOT(ed,id,ref){const parts=id.split('/');if(parts.length<5)return;otReportRefs.set(id,{edition:ed,code:parts[2],chapter:parts[3],verse:parts[4],label:ref,oldGreek:parts[1]==='swete-old-greek'})}
+ function rememberOT(ed,id,ref,book){const parts=id.split('/');if(parts.length<5)return;otReportRefs.set(id,{edition:ed,code:parts[2],chapter:parts[3],verse:parts[4],label:ref,book,oldGreek:parts[1]==='swete-old-greek'})}
  const totals=new Map(),seenStats=new Set(),missingOverviews=new Set(),shownOverviews=new Set();
  const segmenters=new Map();
  const wordCount=(text,edition,layer)=>{const locale=layer===0?(edition==='mt'?'he':'el'):'en';if(typeof Intl.Segmenter!=='function')return (text.match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}]*/gu)||[]).length;if(!segmenters.has(locale))segmenters.set(locale,new Intl.Segmenter(locale,{granularity:'word'}));let n=0;for(const part of segmenters.get(locale).segment(text))if(part.isWordLike)n++;return n};
@@ -663,7 +663,7 @@ function installConnections(){
  for(const ed of ['mt','lxx']){
  const col=el('div');col.append(el('h3',ed==='mt'?'Hebrew / Aramaic MT':'Greek LXX'));
  if(!g[ed].length)col.append(el('p','No mapped counterpart'));
- for(const id of g[ed]){const verse=found.get(id),n=byId.get(id);const nativeRef=n?.native_reference||verse.native_reference||id,heading=el('h4',nativeRef);heading.id='note-source-'+id;col.append(heading);addOTNotes(ed,verse,nativeRef,heading.id);const values=[verse.source_text,verse.layers.transliteration.text,verse.layers.literal.text,verse.layers.direct.text];rememberOT(ed,id,n?.native_reference||verse.native_reference||id);tally(ed,id,values);values.forEach((value,i)=>{if(!layers[i])return;if(typeof value!=='string')throw Error('Missing layer: '+id);const p=el('p'),span=el('span',value);p.append(el('small',['Original language','Transliteration','AIDBT Literal English','AIDBT Direct English'][i]),span);if(ed==='mt'&&i===0){span.dir='rtl';p.className='original-mt'}col.append(p)})}
+ for(const id of g[ed]){const verse=found.get(id),n=byId.get(id);const nativeRef=n?.native_reference||verse.native_reference||id,heading=el('h4',nativeRef);heading.id='note-source-'+id;col.append(heading);addOTNotes(ed,verse,nativeRef,heading.id);const values=[verse.source_text,verse.layers.transliteration.text,verse.layers.literal.text,verse.layers.direct.text];rememberOT(ed,id,n?.native_reference||verse.native_reference||id,name);tally(ed,id,values);values.forEach((value,i)=>{if(!layers[i])return;if(typeof value!=='string')throw Error('Missing layer: '+id);const p=el('p'),span=el('span',value);p.append(el('small',['Original language','Transliteration','AIDBT Literal English','AIDBT Direct English'][i]),span);if(ed==='mt'&&i===0){span.dir='rtl';p.className='original-mt'}col.append(p)})}
  grid.append(col)}
  const expanded=g[anchor].some(id=>!wanted.has(id));
  if(g.relation||expanded)row.append(el('small',(g.relation?'Correspondence: '+g.relation:'')+(expanded?' · includes additional verses in the mapped group':'')+(g.provenance?' · '+g.provenance:'')));
@@ -691,7 +691,7 @@ function installConnections(){
  if(found.size!==wanted.size)throw Error('Incomplete '+label+' data for '+name);
  if(!parsed||contentsOption.value==='yes')bookStart(content,name,ed);overview(content,name,null,ed);let previousChapter='',paragraph=null;
  for(const n of nav){const verse=found.get(n.id),id=n.id.split('/'),ch=id[3],vlabel=id[4]+(id[5]?' '+id[5]:'');if(ch!==previousChapter){const h=el('h2',name+' '+ch);h.className='chapter-heading';h.style.breakAfter='avoid';content.append(h);previousChapter=ch;paragraph=null;overview(content,name,ch,ed)}
- const values=[verse.source_text,verse.layers.transliteration.text,verse.layers.literal.text,verse.layers.direct.text];if(values.some(x=>typeof x!=='string'))throw Error('Missing layer: '+n.native_reference);rememberOT(ed,n.id,n.native_reference);tally(ed,n.id,values);if(statsOnly){total++;continue}addOTNotes(ed,verse,n.native_reference,'note-source-'+n.id);
+ const values=[verse.source_text,verse.layers.transliteration.text,verse.layers.literal.text,verse.layers.direct.text];if(values.some(x=>typeof x!=='string'))throw Error('Missing layer: '+n.native_reference);rememberOT(ed,n.id,n.native_reference,name);tally(ed,n.id,values);if(statsOnly){total++;continue}addOTNotes(ed,verse,n.native_reference,'note-source-'+n.id);
  if(reading){if(!paragraph){paragraph=el('p');paragraph.className='ot-reading-paragraph';content.append(paragraph)}if(paragraph.childNodes.length)paragraph.append(' ');const span=el('span');span.id='verse-'+ed+'-'+(n.native_reference||name+' '+ch+':'+vlabel);const noteAnchor=el('span');noteAnchor.id='note-source-'+n.id;span.append(noteAnchor);if(verseNumbers.value==='yes'){const number=el('sup',vlabel);number.className='verse-number';span.append(number,' ')}span.append(values[3]);paragraph.append(span);}
  else{const section=el('section');section.id='note-source-'+n.id;section.append(el('h3',n.native_reference||name+' '+ch+':'+vlabel));const grid=el('div');grid.className='layers'+(preset.value==='parallel'?' parallel':'');values.forEach((value,i)=>{if(!layers[i])return;const p=el('p'),span=el('span',value);p.append(el('small',['Original language','Transliteration','AIDBT Literal English','AIDBT Direct English'][i]),span);if(ed==='mt'&&i===0){span.dir='rtl';p.className='original-mt'}grid.append(p)});section.append(grid);content.append(section)}
  total++;
@@ -768,43 +768,47 @@ function installConnections(){
  for(const [i,p] of points.entries())section.append(el('p',(i+1)+'. '+p.name+' — '+p.label+' · '+p.lat.toFixed(4)+', '+p.lon.toFixed(4)+(Number.isFinite(p.score)?' · source score '+p.score:'')+' · '+p.refs.join(', ')));
  section.append(el('small','OpenBible.info Bible Geocoding Data, CC BY 4.0; source scores are not probabilities. DirectBible schematic rendering.'));
  });
- await optional('Codex Sinaiticus excerpts',manuscriptOption.value==='yes',async section=>{
- section.append(el('p','Noncommercial scholarly study only. Approximate whole-line crops may contain adjacent words. Photographs: Codex Sinaiticus Project / Theosis Library, CC BY-NC-SA 3.0.'));
- if(reportRefs.length>40){section.append(el('p','Manuscript image export is limited to selections of up to 40 verses to control network and print resources.'));return}
- const module=await import(new URL('nt/manuscript-engine/sinaiticus.mjs',location.href).href),geometry=await import(new URL('nt/manuscript-engine/engine.mjs',location.href).href);
- const result=await module.lookupSinaiticusPassage(reportRefs);
- for(const page of result.pages||[]){for(const crop of geometry.passageCrops(page)){const b=geometry.padded(crop),figure=el('figure'),wrap=el('div'),img=el('img');figure.style.cssText='break-inside:avoid;margin:1em 0';wrap.style.cssText='position:relative;overflow:hidden;width:100%;max-width:420px;aspect-ratio:'+(page.width*b.w)+' / '+(page.height*b.h);img.alt='Codex Sinaiticus '+page.id;img.style.cssText='position:absolute;max-width:none;width:'+(100/b.w)+'%;height:'+(100/b.h)+'%;left:'+(-100*b.x/b.w)+'%;top:'+(-100*b.y/b.h)+'%';wrap.append(img);figure.append(wrap,el('figcaption',page.id+' · '+(page.metadata.coordinateMethod||'Approximate geometry')));section.append(figure);
- await new Promise(resolve=>{const timer=setTimeout(()=>{wrap.textContent='Photograph load timed out';resolve()},8000);img.onload=()=>{clearTimeout(timer);resolve()};img.onerror=()=>{clearTimeout(timer);wrap.textContent='Photograph unavailable';resolve()};img.src=page.url})}}
- if(!result.pages?.length)section.append(el('p','No manuscript photographs available.'));
- if(result.metadata?.missingReferences?.length)section.append(el('p','Missing or partial references: '+result.metadata.missingReferences.join(', ')));
- for(const [label,url] of [['Codex Sinaiticus Project','https://codexsinaiticus.org/'],['Theosis Library','https://theosislibrary.com/sources/'],['CC BY-NC-SA 3.0','https://creativecommons.org/licenses/by-nc-sa/3.0/']]){const link=el('a',label);link.href=url;section.append(link,' · ')}
+ await optional('Codex Sinaiticus references',manuscriptOption.value==='yes',async section=>{
+ section.append(el('p','Photographs stay at the source. These references are approximate and intended for noncommercial scholarly study.'));
+ if(reportRefs.length>40){section.append(el('p','Individual manuscript lookup is limited to 40 distinct native records per report.'));return}
+ // Read the pinned location index directly: the interactive photo lookup probes image URLs.
+ const books=new Map(), pages=new Map(), missing=[];
+ for(const r of reportRefs){
+  if(!/^[a-z0-9]+$/.test(r.slug)){missing.push(r.slug+':'+r.chapter+':'+r.verse);continue}
+  if(!books.has(r.slug)){const data=await comparisonJSON('nt/manuscript-engine/data/'+r.slug+'.json');if(data.schema!==1||data.book!==r.slug||!data.verses||!data.pages)throw Error('Unexpected manuscript index');books.set(r.slug,data)}
+  const data=books.get(r.slug),entry=data.verses[r.chapter+':'+r.verse];
+  if(!entry?.groups?.length){missing.push(r.slug+' '+r.chapter+':'+r.verse);continue}
+  for(const g of entry.groups){const target=(data.pages[g.page]?.urls||[]).find(url=>/^https:\/\/theosislibrary\.com\/assets\/scans\/sinaiticus-folios\/[A-Za-z0-9_-]+\.(jpg|jpeg|png)$/i.test(url));if(target)pages.set(g.page,target)}
+ }
+ for(const [id,url] of pages){const p=el('p'),a=el('a','Codex Sinaiticus '+id+' — source photograph');a.href=url;p.append(a);section.append(p)}
+ if(!pages.size)section.append(el('p','No indexed manuscript source links available.'));
+ if(missing.length)section.append(el('p','Missing or partial references: '+missing.join(', ')));
+ for(const [label,url] of [['Codex Sinaiticus Project','https://codexsinaiticus.org/'],['Theosis Library','https://theosislibrary.com/sources/'],['CC BY-NC-SA 3.0 (derived transcription index)','https://creativecommons.org/licenses/by-nc-sa/3.0/']]){const a=el('a',label);a.href=url;section.append(a,' · ')}
  });
  if(!nt&&!combined&&otManuscriptOption.value!=='no'){
  const section=studySection('Old Testament manuscripts');
- section.append(el('p','Native references and candidate manuscript locations. Approximate indexing is not a certified verse transcription. Leningrad photographs are linked, not embedded, because separate photo redistribution rights have not been established.'));
+ section.append(el('p','Native references and candidate manuscript locations. Approximate indexing is not a certified verse transcription. Photographs are linked to their sources, not embedded in this report.'));
  const link=(label,url)=>{const a=el('a',label);a.href=url;return a};
  const refs=[...otReportRefs.values()];
  if(refs.length>40)section.append(el('p','Individual manuscript lookup is limited to 40 distinct native records per report.'));
  else{
- let alex=null,geometry=null,independent=null;
- if(otManuscriptOption.value==='alex')try{alex=await import(new URL('ot/manuscript-engine/alexandrinus.mjs',location.href).href);geometry=await import(new URL('ot/manuscript-engine/engine.mjs',location.href).href);independent=(await import(new URL('ot/manuscript-engine/alexandrinus-dgt-index.mjs',location.href).href)).default}catch(error){section.append(el('p','Alexandrinus image lookup unavailable: '+error.message))}
- const bookNames=Object.fromEntries([...otReportRefs.values()].map(r=>[r.code,(r.label||r.code).replace(/\s+\d+:.*$/,'')]));
+ let alex=null,independent=null;
+ if(otManuscriptOption.value==='alex')try{alex=await import(new URL('ot/manuscript-engine/alexandrinus.mjs',location.href).href);independent=(await import(new URL('ot/manuscript-engine/alexandrinus-dgt-index.mjs',location.href).href)).default}catch(error){section.append(el('p','Alexandrinus source lookup unavailable: '+error.message))}
  const drawn=new Set();
- for(const r of refs){const book=bookNames[r.code]||r.code,record=el('div');record.append(el('h3',r.label||book+' '+r.chapter+':'+r.verse));
+ for(const r of refs){const book=r.book||r.code,record=el('div');record.append(el('h3',r.label||book+' '+r.chapter+':'+r.verse));
  if(r.edition==='mt'){record.append(link('Leningrad Codex — source photograph collection','https://archive.org/details/Leningrad_Codex_Color_Images'),' · ',link('Masoretica Leningrad HTR','https://www.masoretica.org/htr/leningrad/'));section.append(record);continue}
  if(r.oldGreek||r.code==='Dan'){record.append(el('p','Alexandrinus preserves Theodotion Daniel, not our Old Greek edition. No direct manuscript excerpt assigned.'));section.append(record);continue}
  const query=new URLSearchParams({book,chapter:r.chapter,verse:r.verse,manuscript:'alexandrinus'});
  record.append(link('Masoretica external lookup (numbering may differ)','https://www.masoretica.org/?'+query));section.append(record);
- if(!alex||!geometry)continue;
+ if(!alex)continue;
  const numeric=/^[1-9]\d*$/.test(r.chapter)&&/^[1-9]\d*$/.test(r.verse);
  if(!numeric){record.append(el('p','Nonstandard native reference: no image inferred.'));continue}
  const ref={book,chapter:Number(r.chapter),verse:Number(r.verse),oldGreek:false,dgtEligible:true};
- const result=alex.lookup(ref,independent);
+ const result=alex.lookup(ref,independent,{compact:false});
  const pages=(result.pages||[]).filter(p=>!p.metadata.pageOnly&&p.regions.length);
- if(!pages.length){record.append(el('p','No indexed verse crop; full-page guesses omitted.'));continue}
- for(const page of pages){const key=page.id+'|'+JSON.stringify(page.regions);if(drawn.has(key))continue;drawn.add(key);
- for(const {box:b} of geometry.cropLayout(page)){const figure=el('figure'),wrap=el('div'),img=el('img');figure.style.cssText='break-inside:avoid;margin:1em 0';wrap.style.cssText='position:relative;overflow:hidden;width:100%;max-width:420px;aspect-ratio:'+(page.width*b.w)+' / '+(page.height*b.h);img.alt='Codex Alexandrinus '+page.id;img.style.cssText='position:absolute;max-width:none;width:'+(100/b.w)+'%;height:'+(100/b.h)+'%;left:'+(-100*b.x/b.w)+'%;top:'+(-100*b.y/b.h)+'%';wrap.append(img);figure.append(wrap,el('figcaption',page.id+' · '+page.metadata.coordinateMethod+' · approximate association; adjacent or incorrect text may be visible.'));record.append(figure);
- await new Promise(resolve=>{const timer=setTimeout(()=>{wrap.textContent='Photograph load timed out';resolve()},8000);img.onload=()=>{clearTimeout(timer);resolve()};img.onerror=()=>{clearTimeout(timer);wrap.textContent='Photograph unavailable';resolve()};img.src=page.url})}}
+ if(!pages.length){record.append(el('p','No indexed verse source link; full-page guesses omitted.'));continue}
+ for(const page of pages){if(drawn.has(page.id))continue;drawn.add(page.id);
+ const p=el('p');p.append(link('Codex Alexandrinus '+page.id+' — source photograph',page.url),' · approximate location');record.append(p);}
  }
  }
  section.append(el('p','Leningrad credits: Charles W. Loder (TEI, MIT), Masoretica HTR / Idan Dershowitz, Bruce and Kenneth Zuckerman, West Semitic Research and Ancient Biblical Manuscript Center. Alexandrinus: British Museum facsimile via Internet Archive; Masoretica derived index by project-specific permission; independent Swete alignment CC BY-SA 4.0.'));
@@ -1032,7 +1036,7 @@ function installReadingControls(){
  const controls=doc?.querySelector(nt?'.lookup':'#reader-controls'),header=doc?.querySelector('body > header');
  if(!controls||!header||doc.getElementById('db-reading-bar'))return;
  const style=doc.createElement('style');
- style.textContent='#db-reading-bar{position:sticky;top:0;z-index:12;display:flex;align-items:center;gap:.5rem;padding:.5rem max(1rem,calc((100% - 66rem)/2));background:var(--paper,var(--card,#fff));color:var(--ink,inherit);border-bottom:1px solid var(--line);font:600 .85rem system-ui}#db-reading-bar button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line,currentColor);border-radius:7px;padding:.45rem .65rem;cursor:pointer}#db-reading-bar .db-position{flex:1;text-align:center;min-width:0;overflow-wrap:anywhere}html[data-theme="dark"] #db-reading-bar{background:var(--paper,var(--card,#202124))}body.db-controls-collapsed '+(nt?'.lookup':'#reader-controls')+'{display:none!important}';
+ style.textContent='#db-reading-bar{position:sticky;top:0;z-index:12;display:flex;align-items:center;gap:.5rem;padding:.5rem max(1rem,calc((100% - 66rem)/2));background:var(--paper,var(--card,#fff));color:var(--ink,inherit);border-bottom:1px solid var(--line);font:600 .85rem system-ui}#db-reading-bar button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line,currentColor);border-radius:7px;padding:.45rem .65rem;cursor:pointer}#db-reading-bar .db-passage-step{display:contents}#db-reading-bar .db-position{flex:1;text-align:center;min-width:min-content;overflow-wrap:normal;word-break:normal}#db-reading-bar .db-short-step{display:none}@media(max-width:700px){#db-reading-bar{flex-wrap:wrap}#db-reading-bar .db-passage-step{display:flex;align-items:center;gap:.25rem;flex:1 1 15rem;min-width:min(100%,15rem);max-width:100%}#db-reading-bar .db-passage-step button{flex:none;min-width:44px;min-height:44px;padding:.4rem}#db-reading-bar .db-long-step{display:none}#db-reading-bar .db-short-step{display:inline}#db-reading-bar .db-position{min-width:min-content;white-space:normal}}html[data-theme="dark"] #db-reading-bar{background:var(--paper,var(--card,#202124))}body.db-controls-collapsed '+(nt?'.lookup':'#reader-controls')+'{display:none!important}';
  doc.head.append(style);
  const bar=doc.createElement('nav');bar.id='db-reading-bar';bar.setAttribute('aria-label','Quick reading navigation');
  const button=(label,fn)=>{const b=doc.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;bar.append(b);return b};
@@ -1043,6 +1047,14 @@ function installReadingControls(){
  const next=button('Next →',()=>step(1));next.setAttribute('aria-label','Next passage');
  button('Picker',returnToPicker);
  prev.id='db-previous';next.id='db-next';
+ // Keep the passage and its navigation together when the mobile toolbar wraps.
+ const group=doc.createElement('div');group.className='db-passage-step';
+ bar.insertBefore(group,prev);group.append(prev,pos,next);
+ for(const [b,arrow] of [[prev,'←'],[next,'→']]){
+ const long=doc.createElement('span');long.className='db-long-step';long.textContent=b.textContent;
+ const short=doc.createElement('span');short.className='db-short-step';short.textContent=arrow;
+ long.setAttribute('aria-hidden','true');short.setAttribute('aria-hidden','true');b.replaceChildren(long,short);
+ }
  header.after(bar);
  const duplicates=doc.createElement('style');duplicates.id='db-hide-duplicate-navigation';duplicates.textContent='.verse-nav,.chapter-nav,.passage-nav{display:none!important}';doc.head.append(duplicates);
  function setCollapsed(value){doc.body.classList.toggle('db-controls-collapsed',value);toggle.setAttribute('aria-expanded',String(!value));toggle.textContent=value?'Show controls':'Hide controls';try{localStorage.setItem('directbible.controls.collapsed',String(value))}catch{}}
@@ -1060,7 +1072,11 @@ function installReadingControls(){
  const [index,metadata]=await Promise.all(['scripture-index.json','data/books.json'].map(async p=>{const r=await win.fetch(p);if(!r.ok)throw Error(p);return r.json()}));
  catalog=metadata.books.map(b=>({name:b.name,aliases:[b.name,...(b.aliases||[])],rows:(index[b.slug]||[]).flatMap((entry,i)=>(Array.isArray(entry)?entry:Array.from({length:entry},(_,j)=>j+1)).map(v=>({ch:i+1,v})))}));
  }else{
- const r=await win.fetch('corpus/index.json');if(!r.ok)throw Error('OT index');const index=await r.json();
+ // The native reader owns this release's index and its offline cache.
+ const index=typeof win.directBibleReadOTIndex==='function'
+     ? await win.directBibleReadOTIndex()
+     : await win.fetch('corpus/index.json').then(r=>{if(!r.ok)throw Error('OT index');return r.json()});
+ if(!index)throw Error('OT index');
  const byCode=new Map(otCatalog.map(b=>[b.code,{...b,aliases:[b.name,b.code,b.slug],mt:[],lxx:[]}]));
  for(const item of index.navigation||[]){
  const [tr,,code]=item.id.split('/'),m=item.native_reference.match(/^(.*?)\s+(\d+):(\d+)$/);
@@ -1250,11 +1266,11 @@ function installOverviews(){
 
 reader.addEventListener('load',()=>{enforceVisualStandard();installOverviews();installReadingControls();installConnections();restoreOTReadingPreference();persistManuscripts();improveOTStudy();installMTScript();addOTChapterGrid();consolidateBrand();unifyFooter();applyTheme();applyWidth();applyFonts();applyLayers()});
 applyTheme();applyWidth();applyFonts();applyLayers();
-function choose(key){
+function choose(key,pickerOnly=false){
  if(key===active)return;
  if(key!=='ot')resumePending=null;
  try{if(!active)throw Error('No previous reader');const url=new URL(reader.contentWindow.location.href);const base=new URL(urls[active],location.href);if(url.origin===base.origin&&url.pathname.startsWith(base.pathname.slice(0,base.pathname.lastIndexOf('/')+1)))locations[active]=url.href}catch{}
- active=key;applyTheme();nativeReplace(locations[key]);
+ active=key;applyTheme();nativeReplace(key==='ot'&&pickerOnly?urls.ot+'#picker':locations[key]);
  for(const id of ['nt','ot'])document.getElementById(id).setAttribute('aria-pressed',String(id===key));
 }
 for(const id of ['nt','ot'])document.getElementById(id).addEventListener('click',()=>choose(id));
@@ -1314,7 +1330,7 @@ function renderPicker(){
 async function renderNativeChoices(){
  const stage=pickerStage,key=pickerKey,book=pickerBook;
  grid.replaceChildren();document.getElementById('picker-title').textContent='Loading '+book+'…';
- choose(key);
+ choose(key,true);
  // Native selectors supply actual chapter and verse counts, never guessed counts.
  const deadline=Date.now()+60000;
  while(Date.now()<deadline&&pickerStage===stage&&pickerBook===book&&pickerKey===key){
@@ -1458,7 +1474,7 @@ function applyRouteDisplay(doc,p){
 function readerRoute(key,label,nativeHash,view){
  const q=new URLSearchParams(),m=label.match(/^(.*?)\s+(\d+)(?::(\d+(?:-\d+)?))?$/);
  let path='#'+key+'/';
- if(m)path+=bookSlug(m[1])+'/'+m[2]+(m[3]?'/'+m[3]:'');
+ if(m&&(key!=='ot'||otBooks.includes(m[1])))path+=bookSlug(m[1])+'/'+m[2]+(m[3]?'/'+m[3]:'');
  else{path+='range';q.set('ref',label)}
  if(key==='ot'){
   const native=new URLSearchParams(nativeHash.slice(1));
@@ -1560,6 +1576,21 @@ function routeChanged(){if(location.hash!==routeObservedHash)applyRoute()}
 window.addEventListener('popstate',routeChanged);
 window.addEventListener('hashchange',routeChanged);
 reader.addEventListener('load',installRouteBridge);
+// Install the supplementary witness only in the unified OT reader, and only when Isaiah is visible.
+reader.addEventListener('load',()=>{
+ const d=reader.contentDocument;
+ if(active!=='ot'||!d?.body)return;
+ const module=new URL('isaiah-scroll/reader.mjs',document.baseURI);
+ const attachIsaiah=()=>{
+  if(!d.querySelector('.study-card:not([hidden]) section[data-verse-id^="mt/wlc/Isa/"]:not([hidden])'))return;
+  observer.disconnect();
+  const script=d.createElement('script');script.type='module';script.src=module.href;d.head.append(script);
+ };
+ const observer=new MutationObserver(attachIsaiah);
+ observer.observe(d.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','data-verse-id']});
+ attachIsaiah();
+});
+
 setInterval(finishRoutedReader,100);
 
 (function divineNamesReference(){
@@ -1874,7 +1905,7 @@ chartRoutes.set('genealogies',open);
 
 (function hebrewCalendar(){
 const page=document.createElement('section');page.id='db-calendar';page.hidden=true;page.setAttribute('aria-labelledby','hc-title');
-page.innerHTML='<style>#db-calendar{flex:1;min-height:0;overflow:auto;padding:clamp(1rem,3vw,2rem);background:var(--bg)}#db-calendar .hc-wrap{max-width:72rem;margin:auto;line-height:1.55}#db-calendar .hc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.5rem}#db-calendar .hc-grid button{text-align:left;padding:.7rem;border:1px solid var(--line);border-radius:.6rem;background:var(--paper)}#db-calendar button[aria-pressed=true]{outline:2px solid var(--accent)}#db-calendar article{border:1px solid var(--line);border-radius:.7rem;padding:1rem;margin:.8rem 0;background:var(--paper)}#db-calendar a{color:var(--accent)}#db-calendar .hc-top{display:flex;justify-content:space-between;align-items:center;gap:1rem}#db-calendar small{display:block}</style><div class="hc-wrap"><div class="hc-top"><h1 id="hc-title">Hebrew Calendar &amp; Festivals</h1><button id="hc-close">Back</button></div><p>Explore the months in the order beginning with the Exodus month. The calendar follows lunar months and is adjusted to the solar seasons. Ancient observation and intercalation practices were not identical to the later fixed Jewish calendar. Gregorian month equivalents are approximate.</p><div class="hc-grid" id="hc-months"></div><div id="hc-detail" aria-live="polite"></div><p>The seventh month begins the later civil year. In leap years the later calendar adds Adar I before Adar II. Biblical days are often reckoned from evening; see <a href="#ot/leviticus/23/32">Leviticus 23:32</a>. The Torah also describes weekly Sabbaths and new-moon offerings: <a href="#ot/leviticus/23/3">Leviticus 23:3</a>, <a href="#ot/numbers/28/11-15">Numbers 28:11–15</a>.</p></div>';
+page.innerHTML='<style>#db-calendar{flex:1;min-height:0;overflow:auto;padding:clamp(1rem,3vw,2rem);background:var(--bg)}#db-calendar .hc-wrap{max-width:72rem;margin:auto;line-height:1.55}#db-calendar .hc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.5rem}#db-calendar .hc-grid button{text-align:left;padding:.7rem;border:1px solid var(--line);border-radius:.6rem;background:var(--paper)}#db-calendar .hc-grid button[aria-pressed=true]{background:var(--accent);color:var(--paper);border-color:var(--accent);outline:2px solid var(--accent)}#db-calendar .hc-wheel{display:block;width:min(100%,23rem);height:auto;margin:1rem auto;color:var(--ink)}#db-calendar .hc-wedge{cursor:pointer;outline:none}#db-calendar .hc-wedge path{fill:color-mix(in srgb,var(--paper),var(--accent) 10%);stroke:var(--paper);stroke-width:2}#db-calendar .hc-wedge:nth-of-type(6n+4) path,#db-calendar .hc-wedge:nth-of-type(6n+5) path,#db-calendar .hc-wedge:nth-of-type(6n) path{fill:color-mix(in srgb,var(--paper),var(--accent) 22%)}#db-calendar .hc-wedge[aria-pressed=true] path{fill:var(--accent)}#db-calendar .hc-wedge text{fill:var(--ink);font:600 12px system-ui;pointer-events:none}#db-calendar .hc-wedge[aria-pressed=true] text{fill:var(--paper)}#db-calendar .hc-wedge:focus-visible path{stroke:var(--ink);stroke-width:3}#db-calendar .hc-wedge:hover:not([aria-pressed=true]) path{stroke:var(--accent)}#db-calendar .hc-festivals{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;padding:0}#db-calendar article{border:1px solid var(--line);border-radius:.7rem;padding:1rem;margin:.8rem 0;background:var(--paper)}#db-calendar a{color:var(--accent)}#db-calendar .hc-top{display:flex;justify-content:space-between;align-items:center;gap:1rem}#db-calendar small{display:block}</style><div class="hc-wrap"><div class="hc-top"><h1 id="hc-title">Hebrew Calendar &amp; Festivals</h1><button id="hc-close">Back</button></div><p>Explore the months in the order beginning with the Exodus month. The calendar follows lunar months and is adjusted to the solar seasons. Ancient observation and intercalation practices were not identical to the later fixed Jewish calendar. Gregorian month equivalents are approximate.</p><div id="hc-wheel-host"></div><p>Seasonal groups are approximate. Select a month or jump to a festival below.</p><ul class="hc-festivals" id="hc-festivals" aria-label="Jump to a festival"></ul><details open><summary>Month list</summary><div class="hc-grid" id="hc-months"></div></details><div id="hc-detail" aria-live="polite"></div><p>The seventh month begins the later civil year. In leap years the later calendar adds Adar I before Adar II. Biblical days are often reckoned from evening; see <a href="#ot/leviticus/23/32">Leviticus 23:32</a>. The Torah also describes weekly Sabbaths and new-moon offerings: <a href="#ot/leviticus/23/3">Leviticus 23:3</a>, <a href="#ot/numbers/28/11-15">Numbers 28:11–15</a>.</p></div>';
 document.body.append(page);
 const months=[['nisan','Nisan / Aviv','Mar–Apr','Barley harvest begins'],['iyar','Iyar / Ziv','Apr–May','Spring harvest'],['sivan','Sivan','May–Jun','Wheat harvest'],['tammuz','Tammuz','Jun–Jul','Dry season'],['av','Av','Jul–Aug','Summer fruit'],['elul','Elul','Aug–Sep','Grapes and figs'],['tishri','Tishri / Ethanim','Sep–Oct','Ingathering'],['cheshvan','Cheshvan / Bul','Oct–Nov','Early rains and sowing'],['kislev','Kislev','Nov–Dec','Rainy season'],['tevet','Tevet','Dec–Jan','Winter rains'],['shevat','Shevat','Jan–Feb','Late winter'],['adar','Adar','Feb–Mar','Approaching spring']];
 const ref=(t,b,c,v,label)=>'<a href="#'+t+'/'+b+'/'+c+'/'+v+'">'+label+'</a>';
@@ -1890,8 +1921,37 @@ const festivals=[
 ['kislev','Dedication / Hanukkah · 25, eight days','Later historical observance','Commemorates the rededication of the Jerusalem temple in the second century BCE. John mentions Jesus at the festival.',[nt('john',10,'22-23','John 10:22–23')]],
 ['adar','Purim · 14–15','Biblical historical observance','Commemorates the deliverance recorded in Esther. In later leap-year practice Purim is normally in Adar II.',[ot('esther',9,'20-32','Esther 9:20–32')]]];
 const grid=page.querySelector('#hc-months'),detail=page.querySelector('#hc-detail');
+
+const svgElement=(tag,attrs)=>{const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el};
+const wheel=svgElement('svg',{viewBox:'0 0 320 320',class:'hc-wheel',role:'group','aria-label':'Hebrew calendar wheel, Nisan through Adar'});
+const label=(x,y,txt,attrs={})=>{const t=svgElement('text',{x,y,'text-anchor':'middle','dominant-baseline':'middle',...attrs});t.textContent=txt;return t};
+const point=(r,a)=>[160+r*Math.cos(a),160+r*Math.sin(a)].map(n=>n.toFixed(3));
+const wheelControls=[],monthAbbr=['Nisan','Iyar','Sivan','Tammuz','Av','Elul','Tishri','Bul','Kislev','Tevet','Shevat','Adar'];
+for(const [i,[id,name,dates]] of months.entries()){
+ const mid=-Math.PI/2+i*Math.PI/6,a=mid-Math.PI/12,b=mid+Math.PI/12;
+ const group=svgElement('g',{class:'hc-wedge',tabindex:'0',role:'button','aria-label':name+' · '+dates,'aria-pressed':'false','data-wheel-month':id});
+ group.append(svgElement('path',{d:'M '+point(152,a)+' A 152 152 0 0 1 '+point(152,b)+' L '+point(89,b)+' A 89 89 0 0 0 '+point(89,a)+' Z'}));
+ group.append(label(...point(120,mid),monthAbbr[i]));
+ group.addEventListener('click',()=>open(id));
+ group.addEventListener('keydown',e=>{
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();open(id)}
+  if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(e.key)){
+   e.preventDefault();const forward=e.key==='ArrowRight'||e.key==='ArrowDown';wheelControls[(i+(forward?1:11))%12].focus()
+  }
+ });
+ wheelControls.push(group);wheel.append(group);
+}
+for(const [i,name] of ['Spring','Summer','Autumn','Winter'].entries())wheel.append(label(...point(62,-Math.PI/3+i*Math.PI/2),name,{fill:'currentColor','font-size':'10'}));
+wheel.append(label(160,153,'Hebrew',{fill:'currentColor','font-weight':'700','font-size':'13'}),label(160,169,'calendar',{fill:'currentColor','font-size':'12'}));
+page.querySelector('#hc-wheel-host').append(wheel);
+for(const [i,f] of festivals.entries()){
+ const li=document.createElement('li'),button=document.createElement('button');button.type='button';button.textContent=f[1].split(' · ')[0];
+ button.addEventListener('click',()=>{open(f[0]);const target=detail.querySelector('#hc-festival-'+i+' h3');target?.focus({preventScroll:true});target?.scrollIntoView({block:'nearest'});});
+ li.append(button);page.querySelector('#hc-festivals').append(li);
+}
+
 for(const [id,name,season,harvest] of months){const b=document.createElement('button');b.type='button';b.dataset.month=id;b.innerHTML=name+'<small>'+season+'</small>';b.onclick=()=>open(id);grid.append(b)}
-function open(id='all'){if(id!=='all'&&!months.some(m=>m[0]===id))id='all';if(!reader.hidden){remember();if(routeCandidate)writeRoute(routeCandidate)}hideChartPages();reader.hidden=true;startup.hidden=true;picker.hidden=true;pickerStage=-1;page.hidden=false;for(const b of grid.children)b.setAttribute('aria-pressed',String(b.dataset.month===id));const m=months.find(m=>m[0]===id);detail.innerHTML=(m?'<h2>'+m[1]+'</h2><p>Typical season in the land of Israel: '+m[3]+'.</p>':'<h2>Annual festival cycle</h2>')+festivals.filter(f=>id==='all'||f[0]===id).map(f=>'<article><h3>'+f[1]+'</h3><small>'+f[2]+'</small><p>'+f[3]+'</p><p>'+f[4].join(' · ')+'</p></article>').join('')+(m&&!festivals.some(f=>f[0]===id)?'<p>No annual festival listed here for this month.</p>':'')+(m?'<button id="hc-all">Show all festivals</button>':'');detail.querySelector('#hc-all')?.addEventListener('click',()=>open());writeRoute('#charts/hebrew-calendar'+(id==='all'?'':'/'+id));}
+function open(id='all'){if(id!=='all'&&!months.some(m=>m[0]===id))id='all';if(!reader.hidden){remember();if(routeCandidate)writeRoute(routeCandidate)}hideChartPages();reader.hidden=true;startup.hidden=true;picker.hidden=true;pickerStage=-1;page.hidden=false;for(const b of grid.children)b.setAttribute('aria-pressed',String(b.dataset.month===id));for(const b of wheelControls)b.setAttribute('aria-pressed',String(b.dataset.wheelMonth===id));const m=months.find(m=>m[0]===id);detail.innerHTML=(m?'<h2>'+m[1]+'</h2><p>Typical season in the land of Israel: '+m[3]+'.</p>':'<h2>Annual festival cycle</h2>')+festivals.filter(f=>id==='all'||f[0]===id).map(f=>'<article id="hc-festival-'+festivals.indexOf(f)+'"><h3 tabindex="-1">'+f[1]+'</h3><small>'+f[2]+'</small><p>'+f[3]+'</p><p>'+f[4].join(' · ')+'</p></article>').join('')+(m&&!festivals.some(f=>f[0]===id)?'<p>No annual festival listed here for this month.</p>':'')+(m?'<button id="hc-all">Show all festivals</button>':'');detail.querySelector('#hc-all')?.addEventListener('click',()=>open());writeRoute('#charts/hebrew-calendar'+(id==='all'?'':'/'+id));}
 function close(){page.hidden=true;if(active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus();remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
 page.querySelector('#hc-close').onclick=close;page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('directbible-open-calendar',()=>open());chartRoutes.set('hebrew-calendar',open);
 })();
@@ -1899,7 +1959,7 @@ page.querySelector('#hc-close').onclick=close;page.addEventListener('keydown',e=
 
 (function genesisGenealogies(){
 const page=document.createElement('section');page.id='db-genesis-family';page.hidden=true;page.setAttribute('aria-labelledby','gf-title');
-page.innerHTML='<style>#db-genesis-family{flex:1;min-height:0;overflow:auto;padding:clamp(1rem,3vw,2rem);background:var(--bg)}#db-genesis-family .gf-wrap{max-width:68rem;margin:auto;line-height:1.55}#db-genesis-family .gf-top,#db-genesis-family .gf-tabs{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}#db-genesis-family .gf-top{justify-content:space-between}#db-genesis-family .gf-tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.7rem}#db-genesis-family article{border:1px solid var(--line);border-radius:.7rem;background:var(--paper);padding:1rem}#db-genesis-family a{color:var(--accent)}#db-genesis-family button[aria-pressed=true]{outline:2px solid var(--accent)}#db-genesis-family .gf-chain{list-style:none;padding:0;text-align:center}#db-genesis-family .gf-chain li+li:before{content:"↓";display:block;color:var(--accent)}#db-genesis-family .gf-chain a{display:block;border:1px solid var(--line);border-radius:.4rem;padding:.35rem}</style><div class="gf-wrap"><div class="gf-top"><h1 id="gf-title">Genesis Genealogies</h1><button id="gf-close">Back</button></div><p>Follow the families recorded in Genesis. Select a name to open its biblical reference. These charts show recorded relationships, not a complete census or a calculated creation date.</p><div class="gf-tabs" id="gf-tabs"></div><div id="gf-content"></div></div>';
+page.innerHTML='<style>#db-genesis-family .gf-age-row{display:grid;grid-template-columns:minmax(5.6rem,8rem) 1fr minmax(4rem,5rem);gap:.35rem;align-items:center;margin:.45rem 0}#db-genesis-family .gf-age-track{position:relative;height:1rem;background:var(--paper);border:1px solid var(--line)}#db-genesis-family .gf-age-track span{position:absolute;height:60%;top:20%;background:var(--accent);border-radius:.2rem}#db-genesis-family .gf-age-track b{position:absolute;z-index:1;border-left:2px dashed var(--ink);height:100%}#db-genesis-family .gf-axis{height:1.5rem;position:relative;margin:0 5.55rem 0 min(8.35rem,27%);font-size:.65rem}#db-genesis-family .gf-axis span{position:absolute;transform:translateX(-50%)}@media(max-width:460px){#db-genesis-family .gf-axis span:nth-child(even){display:none}}#db-genesis-family{flex:1;min-height:0;overflow:auto;padding:clamp(1rem,3vw,2rem);background:var(--bg)}#db-genesis-family .gf-wrap{max-width:68rem;margin:auto;line-height:1.55}#db-genesis-family .gf-top,#db-genesis-family .gf-tabs{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}#db-genesis-family .gf-top{justify-content:space-between}#db-genesis-family .gf-tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.7rem}#db-genesis-family article{border:1px solid var(--line);border-radius:.7rem;background:var(--paper);padding:1rem}#db-genesis-family a{color:var(--accent)}#db-genesis-family button[aria-pressed=true]{outline:2px solid var(--accent)}#db-genesis-family .gf-chain{list-style:none;padding:0;text-align:center}#db-genesis-family .gf-chain li+li:before{content:"↓";display:block;color:var(--accent)}#db-genesis-family .gf-chain a{display:block;border:1px solid var(--line);border-radius:.4rem;padding:.35rem}</style><div class="gf-wrap"><div class="gf-top"><h1 id="gf-title">Genesis Genealogies</h1><button id="gf-close">Back</button></div><p>Follow the families recorded in Genesis. Select a name to open its biblical reference. These charts show recorded relationships, not a complete census or a calculated creation date.</p><div class="gf-tabs" id="gf-tabs"></div><div id="gf-content"></div></div>';
 document.body.append(page);
 const a=(name,c,v)=>'<a href="#ot/genesis/'+c+'/'+v+'">'+name+'</a>';
 const chain=rows=>'<ol class="gf-chain">'+rows.map(([n,c,v])=>'<li>'+a(n,c,v)+'</li>').join('')+'</ol>';
@@ -1911,10 +1971,40 @@ nations:()=>grid([panel('Japheth', '<p>'+a('Japheth',10,2)+' → '+a('Gomer, Mag
 abraham:()=>grid([panel('Shem to Abraham',chain([['Shem',11,10],['Arpachshad',11,12],['Shelah',11,14],['Eber',11,16],['Peleg',11,18],['Reu',11,20],['Serug',11,22],['Nahor',11,24],['Terah',11,26],['Abram / Abraham',11,27]])),panel('Terah’s family','<p>'+a('Terah',11,27)+' → Abram, Nahor and Haran.</p><p>Haran → '+a('Lot, Milcah and Iscah',11,'27-29')+'.</p><p>Abraham and Sarah → '+a('Isaac',21,'1-3')+'. Abraham and Hagar → '+a('Ishmael',16,15)+'. Abraham and Keturah → '+a('six sons',25,'1-4')+'.</p><p>'+a('Ishmael’s twelve sons',25,'12-16')+'</p>')])+'<p><strong>Textual difference:</strong> the Septuagint tradition includes an additional Cainan between Arpachshad and Shelah in Genesis 11, also reflected in <a href="#nt/luke/3/36">Luke 3:36</a>. The Masoretic list above does not. Ages at fatherhood also differ across textual traditions; this chart does not combine their chronologies.</p>',
 israel:()=>grid([panel('Isaac and Rebekah','<p>'+a('Isaac and Rebekah',25,'19-26')+' → Esau and Jacob.</p><p>'+a('Esau’s descendants',36,'1-19')+' are associated with Edom.</p>'),panel('Jacob / Israel','<p>'+a('Jacob’s sons',35,'22-26')+'</p><p>Leah: Reuben, Simeon, Levi, Judah, Issachar, Zebulun; also '+a('Dinah',30,21)+'.</p><p>Rachel: Joseph, Benjamin.</p><p>Bilhah: Dan, Naphtali.</p><p>Zilpah: Gad, Asher.</p><p>'+a('Ephraim and Manasseh',48,'5-6')+' are Joseph’s sons, adopted into Jacob’s tribal inheritance.</p>'),panel('The family in Egypt','<p>'+a('Genesis 46:8–27',46,'8-27')+' lists Jacob’s household entering Egypt. The MT and LXX differ in the household totals; compare their native texts rather than harmonizing the numbers silently.</p>')])
 };
-const labels={adam:'Adam to Noah',nations:'Table of nations',abraham:'Shem to Abraham',israel:'Isaac to Israel'};
+
+const genesisAges={
+ mt:{
+  before:[['Adam',130,930,3],['Seth',105,912,6],['Enosh',90,905,9],['Kenan',70,910,12],['Mahalalel',65,895,15],['Jared',162,962,18],['Enoch',65,365,21],['Methuselah',187,969,25],['Lamech',182,777,28],['Noah',null,950,29]],
+  after:[['Shem',100,600,10],['Arpachshad',35,438,12],['Shelah',30,433,14],['Eber',34,464,16],['Peleg',30,239,18],['Reu',32,239,20],['Serug',30,230,22],['Nahor',29,148,24],['Terah',null,205,26]]},
+ lxx:{
+  before:[['Adam',230,930,3],['Seth',205,912,6],['Enos',190,905,9],['Kainan',170,910,12],['Maleleel',165,895,15],['Iared',162,962,18],['Enoch',165,365,21],['Mathusala',187,969,25],['Lamech',188,753,28],['Noe',null,950,29]],
+  after:[['Shem',100,600,10],['Arphaxad',135,565,12],['Kainan',130,460,13],['Sala',130,460,14],['Eber',134,504,16],['Phalek',130,339,18],['Ragau',132,339,20],['Serouch',130,330,22],['Nachor',79,208,24],['Thara',null,205,26]]}
+};
+const ageCandidate=(ed)=>{
+ const data=genesisAges[ed],rows=[];let birth=0;
+ for(const [name,next,life,verse] of data.before){rows.push({name,birth,life,ch:5,verse});if(next!==null)birth+=next;}
+ const flood=birth+600;birth=flood-98;
+ for(const [name,next,life,verse] of data.after){rows.push({name,birth,life,ch:11,verse});if(next!==null)birth+=next;}
+ return {rows,flood};
+};
+let lifespanEdition='mt';
+function lifespanChart(){
+ const {rows,flood}=ageCandidate(lifespanEdition),max=Math.ceil(Math.max(...rows.map(r=>r.birth+r.life))/500)*500;
+ const pos=year=>(year*100/max).toFixed(3)+'%';
+ const route=(r)=>'#ot/genesis/'+r.ch+'/'+r.verse+'?reading='+lifespanEdition;
+ const ticks=Array.from({length:max/500+1},(_,i)=>i*500);
+ return '<div class="gf-age-pick" role="group" aria-label="Textual witness"><button type="button" data-age-edition="mt" aria-pressed="'+(lifespanEdition==='mt')+'">Hebrew MT</button> <button type="button" data-age-edition="lxx" aria-pressed="'+(lifespanEdition==='lxx')+'">Swete LXX</button></div>'+
+ '<h2>Overlapping lifespans · '+(lifespanEdition==='mt'?'Hebrew MT':'Swete LXX')+'</h2><p>Years relative to Adam, not calendar dates. Each chart sums the ages in its own textual witness. Noah is 600 at the Flood; Shem is 100 two years after it. Terah’s age of 70 introduces three sons, so this chart stops before assigning Abraham a birth year.</p>'+
+ '<p><strong>Flood marker:</strong> year '+flood+' in this model. See <a href="#ot/genesis/7/6?reading='+lifespanEdition+'">Genesis 7:6</a> and <a href="#ot/genesis/9/29?reading='+lifespanEdition+'">9:29</a>.</p>'+
+ '<div class="gf-axis" aria-hidden="true">'+ticks.map(y=>'<span style="left:'+pos(y)+'">'+y+'</span>').join('')+'</div>'+
+ rows.map(r=>'<div class="gf-age-row"><a href="'+route(r)+'" aria-label="'+r.name+', year '+r.birth+' to '+(r.birth+r.life)+', '+r.life+' years">'+r.name+'</a><div class="gf-age-track" aria-hidden="true"><b style="left:'+pos(flood)+'"></b><span style="left:'+pos(r.birth)+';width:'+pos(r.life)+'"></span></div><small>'+r.birth+'–'+(r.birth+r.life)+'</small></div>').join('')+
+ (lifespanEdition==='lxx'?'<p>Swete includes a second Kainan in Genesis 11:13. This chart uses Swete’s numbers, not those of other Greek witnesses.</p>':'');
+}
+views.lifespan=lifespanChart;
+const labels={adam:'Adam to Noah',nations:'Table of nations',abraham:'Shem to Abraham',israel:'Isaac to Israel',lifespan:'Lifespan chart'};
 const tabs=page.querySelector('#gf-tabs'),content=page.querySelector('#gf-content');
 for(const [id,label] of Object.entries(labels)){const b=document.createElement('button');b.type='button';b.dataset.view=id;b.textContent=label;b.onclick=()=>open(id);tabs.append(b)}
-function open(id='adam'){if(!Object.hasOwn(views,id))id='adam';if(!reader.hidden){remember();if(routeCandidate)writeRoute(routeCandidate)}hideChartPages();reader.hidden=true;startup.hidden=true;picker.hidden=true;pickerStage=-1;page.hidden=false;content.innerHTML=views[id]();for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.view===id));writeRoute('#charts/genesis-genealogies'+(id==='adam'?'':'/'+id));page.scrollTop=0}
+function open(id='adam'){if(!Object.hasOwn(views,id))id='adam';if(!reader.hidden){remember();if(routeCandidate)writeRoute(routeCandidate)}hideChartPages();reader.hidden=true;startup.hidden=true;picker.hidden=true;pickerStage=-1;page.hidden=false;content.innerHTML=views[id]();if(id==='lifespan')for(const b of content.querySelectorAll('[data-age-edition]'))b.onclick=()=>{lifespanEdition=b.dataset.ageEdition;open(id);content.querySelector('[data-age-edition='+lifespanEdition+']')?.focus()};for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.view===id));writeRoute('#charts/genesis-genealogies'+(id==='adam'?'':'/'+id));page.scrollTop=0}
 function close(){page.hidden=true;if(active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus();remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
 page.querySelector('#gf-close').onclick=close;page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('directbible-open-genesis-family',()=>open());chartRoutes.set('genesis-genealogies',open);
 })();
@@ -1942,7 +2032,7 @@ function close(){++token;page.hidden=true;if(active){reader.hidden=false;remembe
 q('type').onchange=q('search').oninput=()=>{filter();show()};q('choice').onchange=show;q('close').onclick=close;page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('directbible-open-quotations',()=>open());chartRoutes.set('ot-quotations',open);
 })();
 (function kingsProphets(){
-const page=document.createElement('section');page.id='db-kings-prophets';page.hidden=true;page.innerHTML='<style>#db-kings-prophets{flex:1;min-height:0;overflow:auto;padding:1rem;background:var(--bg)}#db-kings-prophets .kp-wrap{max-width:76rem;margin:auto}#db-kings-prophets table{width:100%;border-collapse:collapse}#db-kings-prophets td,#db-kings-prophets th{padding:.65rem;border:1px solid var(--line);vertical-align:top;text-align:left}#db-kings-prophets a{color:var(--accent)}#db-kings-prophets .kp-scroll{overflow:auto}#db-kings-prophets table{min-width:560px}</style><div class="kp-wrap"><button id="kp-close">Back</button><h1>Kings &amp; Prophets</h1><p>Parallel historical periods of Israel and Judah. Dates are approximate BCE anchors, not a definitive regnal chronology; co-regencies and disputed synchronisms complicate exact dating. Names within a cell follow succession, not necessarily simultaneous reigns.</p><div class="kp-scroll"><table><thead><tr><th>Period (BCE)</th><th>Israel / united monarchy</th><th>Judah</th><th>Prophets and events</th></tr></thead><tbody id="kp-rows"></tbody></table></div><p>After the fall of Samaria, Judah continued until the Babylonian destruction of Jerusalem. Prophetic ministries sometimes span more than one period; the table places them approximately rather than assigning exact dates.</p></div>';
+const page=document.createElement('section');page.id='db-kings-prophets';page.hidden=true;page.innerHTML='<style>#db-kings-prophets .kp-timeline-scroll{max-width:100%;overflow-x:auto;border:1px solid var(--line);padding:.35rem}#db-kings-prophets .kp-axis{display:grid;width:max-content;align-items:stretch}#db-kings-prophets .kp-axis>*{padding:.55rem;border-left:1px solid var(--line);border-bottom:1px solid var(--line);overflow-wrap:anywhere}#db-kings-prophets .kp-axis>b{position:sticky;left:0;background:var(--paper);z-index:1}#db-kings-prophets .kp-axis>strong{font-size:1rem}#db-kings-prophets .kp-lane-0,#db-kings-prophets .kp-lane-2{background:color-mix(in srgb,var(--paper),var(--accent) 11%)}#db-kings-prophets{flex:1;min-height:0;overflow:auto;padding:1rem;background:var(--bg)}#db-kings-prophets .kp-wrap{max-width:76rem;margin:auto}#db-kings-prophets table{width:100%;border-collapse:collapse}#db-kings-prophets td,#db-kings-prophets th{padding:.65rem;border:1px solid var(--line);vertical-align:top;text-align:left}#db-kings-prophets a{color:var(--accent)}#db-kings-prophets .kp-scroll{overflow:auto}#db-kings-prophets table{min-width:560px}</style><div class="kp-wrap"><button id="kp-close">Back</button><h1>Kings &amp; Prophets</h1><p>Parallel historical periods of Israel and Judah. Dates are approximate BCE anchors, not a definitive regnal chronology; co-regencies and disputed synchronisms complicate exact dating. Names within a cell follow succession, not necessarily simultaneous reigns.</p><div class="kp-scroll"><table><thead><tr><th>Period (BCE)</th><th>Israel / united monarchy</th><th>Judah</th><th>Prophets and events</th></tr></thead><tbody id="kp-rows"></tbody></table></div><p>After the fall of Samaria, Judah continued until the Babylonian destruction of Jerusalem. Prophetic ministries sometimes span more than one period; the table places them approximately rather than assigning exact dates.</p></div>';
 document.body.append(page);
 const a=(label,b,c,v)=>'<a href="#ot/'+b+'/'+c+'/'+v+'">'+label+'</a>';
 const k=(label,c,v)=>a(label,'1-kings',c,v),j=(label,c,v)=>a(label,'2-kings',c,v);
@@ -1956,6 +2046,20 @@ const periods=[
 ['c. 640–586','Assyria gives way to Babylon',j('Josiah',22,1)+' · '+j('Jehoahaz',23,31)+' · '+j('Jehoiakim',23,36)+' · '+j('Jehoiachin',24,8)+' · '+j('Zedekiah',24,18),a('Zephaniah','zephaniah',1,1)+' · '+a('Nahum','nahum',1,1)+' · '+a('Huldah','2-kings',22,14)+' · '+a('Jeremiah','jeremiah',1,2)+' · '+a('Habakkuk','habakkuk',1,1)+' · '+a('Ezekiel','ezekiel',1,1)+' · '+j('Jerusalem falls (587/586)',25,8)],
 ['c. 586–515','Babylon, then Persia','Exile and return',a('Daniel','daniel',1,1)+' · '+a('Ezekiel','ezekiel',40,1)+' · '+a('Return under Cyrus','ezra',1,1)+' · '+a('Haggai','haggai',1,1)+' · '+a('Zechariah','zechariah',1,1)+' · '+a('Second Temple completed','ezra',6,15)]
 ];
+
+const bounds=[1050,930,885,841,790,722,640,586,515];
+const lanes=document.createElement('section');lanes.className='kp-timeline';lanes.setAttribute('aria-label','Kings and prophets on a common BCE axis');
+const header=document.createElement('h2');header.textContent='Horizontal timeline · approximate BCE';lanes.append(header);
+const limits=document.createElement('p');limits.textContent='The columns use one proportional year scale. The names and events are grouped within each period, not placed at exact start or end dates. Reigns can overlap through co-regencies or rival claims.';lanes.append(limits);
+const scroll=document.createElement('div');scroll.className='kp-timeline-scroll';scroll.tabIndex=0;scroll.setAttribute('aria-label','Scrollable timeline from about 1050 to 515 BCE');
+const line=document.createElement('div');line.className='kp-axis';
+line.style.gridTemplateColumns='7.5rem '+bounds.slice(1).map((v,i)=>(bounds[i]-v)*3.4+'px').join(' ');
+line.innerHTML='<b>Period</b>'+periods.map(row=>'<strong>'+row[0]+'</strong>').join('');
+for(const [i,caption] of ['Israel / north','Judah / south','Prophets & events'].entries()){
+ const label=document.createElement('b');label.textContent=caption;line.append(label);
+ for(const row of periods){const cell=document.createElement('div');cell.className='kp-lane kp-lane-'+i;cell.innerHTML=row[i+1];line.append(cell);}
+}
+scroll.append(line);lanes.append(scroll);page.querySelector('table').before(lanes);
 page.querySelector('#kp-rows').innerHTML=periods.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
 function open(){if(!reader.hidden){remember();if(routeCandidate)writeRoute(routeCandidate)}hideChartPages();reader.hidden=true;startup.hidden=true;picker.hidden=true;pickerStage=-1;page.hidden=false;writeRoute('#charts/kings-prophets');page.scrollTop=0}
 function close(){page.hidden=true;if(active){reader.hidden=false;remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
