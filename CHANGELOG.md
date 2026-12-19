@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.10]
+
+- Restore the attributed compact Alexandrinus verse index from DGTBible-OT without restoring the separate tentative page-range dataset, raw source files, or bundled manuscript photos.
+
 ## [0.3.9] — 2026-12-18
 
 - Restore offline terrain shading from public-domain NOAA elevation data.
