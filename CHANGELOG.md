@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.23] — 2026-12-20
+
+- Open narration directly from Listen in either testament, and play, pause or resume the selected passage with reading controls hidden. Add named live English voices to the OT, a simpler private recording flow, and the Great Isaiah Scroll’s own Direct English as an Isaiah playback source.
+
 ## [0.3.22] — 2026-12-20
 
 - Fix on-device NT narration for compressed chapter files; the player no longer asks Pages for an uncompressed chapter it does not publish. Saved English profiles are listed separately from prerecorded voices. Play prepares the selected local voice; first substantial downloads ask permission. Manage voices stays separate from playback.
