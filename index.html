@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.10">
+<meta name="directbible-version" content="0.3.11">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -1581,6 +1581,21 @@ function routeChanged(){if(location.hash!==routeObservedHash)applyRoute()}
 window.addEventListener('popstate',routeChanged);
 window.addEventListener('hashchange',routeChanged);
 reader.addEventListener('load',installRouteBridge);
+// Install the supplementary witness only in the unified OT reader, and only when Isaiah is visible.
+reader.addEventListener('load',()=>{
+ const d=reader.contentDocument;
+ if(active!=='ot'||!d?.body)return;
+ const module=new URL('isaiah-scroll/reader.mjs',document.baseURI);
+ const attachIsaiah=()=>{
+  if(!d.querySelector('.study-card:not([hidden]) section[data-verse-id^="mt/wlc/Isa/"]:not([hidden])'))return;
+  observer.disconnect();
+  const script=d.createElement('script');script.type='module';script.src=module.href;d.head.append(script);
+ };
+ const observer=new MutationObserver(attachIsaiah);
+ observer.observe(d.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','data-verse-id']});
+ attachIsaiah();
+});
+
 setInterval(finishRoutedReader,100);
 
 (function divineNamesReference(){
