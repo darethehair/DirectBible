@@ -53,6 +53,10 @@ Each source tradition has four independent, linked layers:
 
 The Old Testament can show MT and LXX in parallel; Isaiah adds the Great Isaiah Scroll as an independently selectable third witness with the same four layers. The Scroll has 1,290 indexed verses across all 66 chapters. The pinned source has no separate Isaiah 2:10 entry, so no MT text is substituted. The New Testament offers its own four Greek-based layers. Occurrence-specific links preserve the connection between the source and English without forcing uncertain relationships or silently equating different verse numbering systems.
 
+## Listen to Scripture
+
+The OT reader has **Listen** beside the other reader tools, as in the NT. For a selected OT passage, choose Direct English from MT or Swete LXX, Greek from Swete LXX, or experimental Hebrew from MT. Greek and Hebrew use modern pronunciation, not a reconstruction of ancient pronunciation. The Hebrew option declines selections containing Biblical Aramaic. Playback uses the existing [on-device speech runtime and credits](https://darethehair.github.io/DirectBible/nt/streaming-lab/licenses/). The first model download requires internet and may take time; Bible text and generated audio are processed locally. Use an individual verse or short passage on resource-constrained devices.
+
 ## Read the ancient manuscripts
 
 | Manuscript | Language / tradition | Approximate date |

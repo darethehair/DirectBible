@@ -500,6 +500,17 @@ with zipfile.ZipFile(sys.argv[1]) as z:
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#verse-select")?.value==="2");
  await frame.locator("#directbible-verses").getByRole("button",{name:"1",exact:true}).click();
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#verse-select")?.value==="1");
+ await frame.getByText("Scripture lookup",{exact:true}).first().waitFor();
+ const otTools=frame.locator(".lab-tools");
+ await otTools.getByRole("button",{name:"Listen",exact:true}).click();
+ const otListen=frame.getByRole("dialog",{name:"Listen"});
+ assert.deepEqual(await otListen.getByRole("combobox",{name:"Voice and text"}).locator("option").evaluateAll(nodes=>nodes.map(n=>n.value)),["english-mt","english-lxx","greek","hebrew"]);
+ assert.equal(await otListen.getByRole("button",{name:"Stop",exact:true}).isEnabled(),false);
+ assert.equal(await otListen.locator("audio").isVisible(),false);
+ await otListen.getByRole("button",{name:"Close",exact:true}).click();
+ await otTools.getByRole("button",{name:"Explore",exact:true}).click();
+ await frame.getByRole("dialog",{name:"Explore"}).getByRole("link",{name:"Biblical History in World Context"}).waitFor();
+ await frame.getByRole("dialog",{name:"Explore"}).getByRole("button",{name:"Close",exact:true}).click();
  await frame.locator(".lab-tools").getByRole("button",{name:"Appearance",exact:true}).click();
  const appearanceClose=frame.locator("#labPanel").getByRole("button",{name:"Close",exact:true});
  assert.ok(await appearanceClose.isVisible());
