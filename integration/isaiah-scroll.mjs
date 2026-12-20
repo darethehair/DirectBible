@@ -30,7 +30,7 @@ const consonants={
 };
 export const transliterateIsaiah=surface=>surface.replace(/[א-ת]/gu,c=>consonants[c]??c);
 const layerLabels={original:'Original',transliteration:'Transliteration',literal:'Literal English',direct:'Direct English'};
-function addWitness(root, row, literal, layers) {
+function addWitness(root, row, literal, layers, literalNotes=[]) {
     const box=el('div');box.className='db-isaiah-witness';
     const english=el('p'), hebrew=el('p'), transliteration=el('p'), literalEnglish=el('p'), gloss=el('p'), meta=row.alignment.source;
     const addLayer=(type,node)=>{
@@ -58,36 +58,60 @@ function addWitness(root, row, literal, layers) {
         button.type='button';button.className='db-isaiah-word';
         button.onpointerenter=button.onfocus=button.onclick=()=>activate(ids);
     };
-    function addSpans(container,spans) {for (const span of spans) {
-        if (!span.tokens.length) {container.append(document.createTextNode(span.text));continue;}
-        const button=el('button',span.text);link(button,span.tokens);container.append(button);
-        for (const id of span.tokens) {
-            if(!englishNodes.has(id)) englishNodes.set(id,[]);
-            englishNodes.get(id).push(button);
+    function addSpans(container,spans) {
+        let previousWord=null;
+        for (const span of spans) {
+            // A linked span can start with punctuation belonging to the
+            // previous word (e.g. “? And”). Keep the original text and IDs,
+            // but attach closing punctuation to the previous visual button.
+            let text=span.text;
+            const closing=previousWord&&text.match(/^[,.;:!?…]+/u)?.[0];
+            if(closing){previousWord.append(document.createTextNode(closing));text=text.slice(closing.length);}
+            if(!text) continue;
+            if(!span.tokens.length){container.append(document.createTextNode(text));previousWord=null;continue;}
+            const leading=text.match(/^[ \t]+/u)?.[0];
+            if(leading){container.append(document.createTextNode(leading));text=text.slice(leading.length);}
+            if(!text){previousWord=null;continue;}
+            const button=el('button',text);link(button,span.tokens);container.append(button);previousWord=button;
+            for (const id of span.tokens) {
+                if(!englishNodes.has(id)) englishNodes.set(id,[]);
+                englishNodes.get(id).push(button);
+            }
         }
-    }
     }
     addSpans(english,row.alignment.spans);
     if(literal) addSpans(literalEnglish,literal);
     else literalEnglish.textContent='Literal English for the Great Isaiah Scroll is in preparation.';
     transliteration.lang='hbo-Latn';
     transliteration.title='Consonantal transcription; vowels are not reconstructed and unpointed shin/sin is not distinguished.';
+    let nativeGroup=null, romanGroup=null, separator='';
     for (const token of row.tokens) {
         const item=meta[token.id];
         const label=token.marked;
         const linked=item?.status!=='transcription-punctuation';
+        // A displayed sof pasuq belongs to the preceding word. A tagged
+        // source separator is kept in the corpus, not as visible spacing.
+        const joinsPrevious=nativeGroup&&(separator===''||(!linked&&label==='׃'));
+        if(!joinsPrevious){
+            if(separator){hebrew.append(document.createTextNode(separator));transliteration.append(document.createTextNode(separator));}
+            nativeGroup=el('span');romanGroup=el('span');
+            nativeGroup.className=romanGroup.className='db-isaiah-token-group';
+            hebrew.append(nativeGroup);transliteration.append(romanGroup);
+        }
         const node=el(linked?'button':'span',label);
         if(linked){link(node,[token.id]);node.setAttribute('aria-label',[label,item.lemma,item.grammar].filter(Boolean).join(', '));}
-        nativeNodes.set(token.id,node);hebrew.append(node,document.createTextNode(token.after));
+        nativeNodes.set(token.id,node);nativeGroup.append(node);
         const roman=el(linked?'button':'span',transliterateIsaiah(label));
         if(linked){
             link(roman,[token.id]);
             if(!englishNodes.has(token.id)) englishNodes.set(token.id,[]);
             englishNodes.get(token.id).push(roman);
         }
-        transliteration.append(roman,document.createTextNode(token.after));
+        romanGroup.append(roman);separator=token.after;
     }
+    if(separator){hebrew.append(document.createTextNode(separator));transliteration.append(document.createTextNode(separator));}
     const notes=el('details');notes.append(el('summary','Translation notes and manuscript marks'),el('p',row.reviewNote),el('p','Square brackets mark restored text; # and ? mark uncertainty. Insertions, deletions and corrections retain the pinned transcription marks.'));
+    if(layers.literal&&literalNotes.length){notes.append(el('h4','Literal English notes'),...literalNotes.map(note=>el('p',note)));}
     addLayer('original',hebrew);addLayer('transliteration',transliteration);
     addLayer('literal',literalEnglish);addLayer('direct',english);
     box.append(gloss,notes);
@@ -108,7 +132,7 @@ export async function renderIsaiah(root,id,options) {
         const record=data[String(verse)];
         if (!record) {root.append(el('p','No indexed Great Isaiah Scroll entry for this verse. The MT and Swete texts are unchanged.'));return;}
         if (options.text) {
-            addWitness(root,record.witness,record.literalSpans,options.layers);
+            addWitness(root,record.witness,record.literalSpans,options.layers,record.literalNotes);
             const credit=el('p','Hebrew: ETCBC Text-Fabric 2.0 (Abegg, Bowley and Cook; Jacobs, Naaijer and Roorda). ');
             credit.className='db-isaiah-credit';
             credit.append(external('Source and CC BY-NC 4.0 terms',new URL('source.json',base).href));
@@ -255,6 +279,8 @@ function mount(){
 .db-isaiah-scroll figcaption,.db-isaiah-credit,.db-isaiah-gloss{font-size:.82rem}
 .db-isaiah-hebrew[dir=rtl]{text-align:left}
 .db-isaiah-witness .db-isaiah-word{border:0;background:transparent;color:inherit;font:inherit;display:inline;padding:0 .025em;min-height:0;white-space:pre-wrap;cursor:pointer}
+.db-isaiah-token-group{display:inline-block;white-space:nowrap;unicode-bidi:isolate}
+.db-isaiah-witness .db-isaiah-token-group .db-isaiah-word{padding-inline:0}
 .db-isaiah-witness .db-isaiah-word.db-isaiah-active{background:#ffd268;color:#251900;text-decoration:underline}
 .db-isaiah-witness .db-isaiah-word:focus-visible{outline:2px solid currentColor}
 `);document.head.append(style);

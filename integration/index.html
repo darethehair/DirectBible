@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.13">
+<meta name="directbible-version" content="0.3.14">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -1605,6 +1605,7 @@ reader.addEventListener('load',()=>{
  if(active!=='ot'||!d?.body)return;
  if(routePending?.scroll)d.documentElement.dataset.dbIsaiahRoute=JSON.stringify(routePending.scroll);
  const module=new URL('isaiah-scroll/reader.mjs',document.baseURI);
+ module.searchParams.set('v',DB_VERSION_LABEL);
  const attachIsaiah=()=>{
   if(!d.querySelector('.study-card:not([hidden]) section[data-tradition="mt"][data-verse-id^="mt/wlc/Isa/"]'))return;
   observer.disconnect();

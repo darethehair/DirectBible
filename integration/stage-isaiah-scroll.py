@@ -2,6 +2,43 @@
 import gzip, hashlib, json, shutil
 from pathlib import Path
 from collections import Counter
+def verify_literal(path, records, witness_pin, *, preview=False):
+    """Validate the exact literal sidecar without changing the base witness."""
+    bundle=json.load(gzip.open(path,'rt'))
+    assert set(bundle)=={'schema','edition','witnessSha256','review','verses'}
+    assert bundle['schema']==1 and bundle['edition']=='f051578775b77b36164cfa16c402563d7d211a55'
+    assert bundle['witnessSha256']==witness_pin
+    assert bundle['review']==('draft-local-preview' if preview else 'source-reviewed'), 'Literal English must be reviewed before production staging'
+    assert set(bundle['verses'])==set(records) and '2:10' not in bundle['verses']
+    for label, row in records.items():
+        literal=bundle['verses'][label]
+        assert set(literal)=={'literalSpans','omitted','notes'},label
+        tokens=[t['id'] for t in row['tokens'] if row['alignment']['source'][str(t['id'])]['status']!='transcription-punctuation']
+        order={token:i for i,token in enumerate(tokens)}
+        coverage=set()
+        previous=-1
+        spans=literal['literalSpans']
+        assert isinstance(spans,list) and spans,label
+        for span in spans:
+            assert set(span) in ({'text','tokens'},{'text','tokens','suppliedReason'}),label
+            assert isinstance(span['text'],str) and span['text'] and isinstance(span['tokens'],list),label
+            ids=span['tokens']
+            if ids:
+                assert span['text'].strip() and all(type(i) is int and i in order for i in ids),label
+                following=[order[i] for i in ids]
+                assert following==sorted(set(following)) and following[0]>previous,label
+                previous=following[-1]
+                coverage.update(ids)
+            elif any(c.isalnum() for c in span['text']):
+                assert isinstance(span.get('suppliedReason'),str) and span['suppliedReason'].strip(),label
+        omitted=literal['omitted']
+        assert isinstance(omitted,dict) and all(str(i)==k and isinstance(reason,str) and reason.strip()
+            for k,reason in omitted.items() for i in [int(k)]),label
+        omitted_ids={int(k) for k in omitted}
+        assert not coverage&omitted_ids and coverage|omitted_ids==set(tokens),label
+        assert isinstance(literal['notes'],list) and all(isinstance(note,str) and note.strip() for note in literal['notes']),label
+    return bundle['verses']
+
 def stage(root, source):
     root, source = Path(root), Path(source)
     assets=source/'isaiah-assets'
@@ -11,6 +48,8 @@ def stage(root, source):
     records={r['canonicalLabel'].removeprefix('Isa.').replace('.',':'):r for r in witness['records']}
     assert len(records)==len(witness['records'])==1290 and records.keys()==photographs.keys()
     assert '2:10' not in records
+    literal_path=assets/'literal-english.json.gz'
+    literal=verify_literal(literal_path,records,hashlib.sha256((assets/'witness.json.gz').read_bytes()).hexdigest()) if literal_path.exists() else None
     assert witness['source']['commit']==photos['source']['commit']=='f051578775b77b36164cfa16c402563d7d211a55'
     assert witness['source']['license']==photos['source']['license']=='CC BY-NC 4.0'
     shas=json.loads((assets/'image-sha256.json').read_bytes())
@@ -35,6 +74,10 @@ def stage(root, source):
         assert {str(i) for s in spans for i in s['tokens']}=={i for i,m in src.items() if m['status']=='linked'},label
         count+=len(src)
         grouped[c][str(v)]={'segments':matches,'witness':row}
+        if literal is not None:
+            grouped[c][str(v)]['literalSpans']=literal[label]['literalSpans']
+            if literal[label]['notes']:
+                grouped[c][str(v)]['literalNotes']=literal[label]['notes']
     assert count==24078
     for c, rows in grouped.items():
         assert rows

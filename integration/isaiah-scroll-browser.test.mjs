@@ -57,7 +57,12 @@ export async function verifyIsaiahScroll(browser,root){
    const direct=panel.locator('[data-isaiah-layer=direct]');
    const roman=panel.locator('[data-isaiah-layer=transliteration]');
    await roman.getByText('šmʿw',{exact:true}).first().waitFor();
-   await panel.locator('[data-isaiah-layer=literal]').getByText(/in preparation/).waitFor();
+   const literal=panel.locator('[data-isaiah-layer=literal]');
+   await literal.getByRole('button',{name:'Hear,',exact:true}).waitFor();
+   await tapOrHover(literal.getByRole('button',{name:'Hear,',exact:true}));
+   await original.getByRole('button',{name:/שמעו/}).and(original.locator('.db-isaiah-active')).waitFor();
+   const moduleRequest=requests.find(x=>x.includes('/isaiah-scroll/reader.mjs'));
+   assert.ok(moduleRequest&&/^v[0-9]+\.[0-9]+\.[0-9]+$/.test(new URL(moduleRequest).searchParams.get('v')||''),'Scroll module URL must be tied to the shell release');
    await tapOrHover(direct.locator('button').first());
    await original.locator('.db-isaiah-active').first().waitFor();
    await tapOrHover(original.locator('button').last());
@@ -88,9 +93,22 @@ export async function verifyIsaiahScroll(browser,root){
    await go('isaiah/2/10','?witnesses=scroll&scrollphoto=on');await check(['scroll']);
    const missing=verse(2,10);await bring(missing);await missing.getByText(/No indexed Great Isaiah Scroll entry/).waitFor();
    assert.equal(await missing.locator('img').count(),0);
-   await go('isaiah/53/11','?witnesses=lxx,scroll&scrollphoto=on');await check(['lxx','scroll']);
+   await go('isaiah/53/1','?witnesses=mt,lxx,scroll&scrolllayers=original,transliteration,literal,direct');await check(modes);
+   const punct=verse(53,1);await bring(punct);
+   await punct.locator('[data-isaiah-layer=direct]').getByRole('button',{name:'our report?',exact:true}).waitFor();
+   await punct.locator('[data-isaiah-layer=direct]').getByRole('button',{name:'of Yahweh,',exact:true}).waitFor();
+   assert.match(await punct.locator('.db-isaiah-hebrew .db-isaiah-token-group').last().textContent(),/\S׃$/u);
+   assert.match(await punct.locator('.layer-transliteration .db-isaiah-token-group').last().textContent(),/\S׃$/u);
+   await go('isaiah/53/11','?witnesses=lxx,scroll&scrollphoto=on&scrolllayers=original,transliteration,literal,direct');await check(['lxx','scroll']);
    const s=verse(53,11);await bring(s);
    await s.locator('[data-isaiah-layer=direct]').getByText(/light/i).first().waitFor();
+   const litLight=s.locator('[data-isaiah-layer=literal]').getByRole('button',{name:'light',exact:true});
+   const nativeLight=s.locator('.db-isaiah-hebrew').getByRole('button',{name:/אור/});
+   await tapOrHover(litLight);
+   await nativeLight.and(s.locator('.db-isaiah-active')).waitFor();
+   await tapOrHover(s.locator('[data-isaiah-layer=literal]').getByRole('button',{name:'From',exact:true}));
+   await tapOrHover(nativeLight);
+   await litLight.and(s.locator('.db-isaiah-active')).waitFor();
    assert.match(await s.locator('figcaption').textContent(),/Column 44 · lines 19–20 · Provisional/);
    const layout=frame.locator('#db-ot-manuscript-layout');
    // This native setting is hidden until a native photo is enabled. Exercise its
