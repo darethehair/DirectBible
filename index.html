@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.12">
+<meta name="directbible-version" content="0.3.13">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -1406,6 +1406,22 @@ function writeRoute(hash,replace=false){
 // invalid parameters preserve the reader's existing preferences.
 const routeLayerNames=Object.keys(layerKeys);
 const routeScripts=['pointed','plain','paleo'];
+const routeWitnessNames=['mt','lxx','scroll'];
+const isIsaiahReference=ref=>/^Isaiah\s+\d/i.test(ref);
+function isaiahRouteState(q,reading){
+ const list=parseRouteList(q.get('witnesses'),routeWitnessNames);
+ const fallback=reading==='mt'?['mt']:reading==='lxx'?['lxx']:['mt','lxx'];
+ return {witnesses:list?.length?list:fallback,layers:parseRouteList(q.get('scrolllayers'),routeLayerNames),photo:q.get('scrollphoto')==='on'?true:q.get('scrollphoto')==='off'?false:null};
+}
+function readIsaiahRouteState(q,doc,label){
+ const set=doc.getElementById('db-reading-witnesses');
+ if(!isIsaiahReference(label)||!set||set.hidden)return;
+ const chosen=routeWitnessNames.filter(k=>doc.getElementById('db-reading-'+k)?.checked);
+ if(chosen.length)q.set('witnesses',chosen.join(','));
+ const layers=routeLayerNames.filter(k=>doc.getElementById('show-great-isaiah-'+k)?.checked);
+ q.set('scrolllayers',layers.join(',')||'none');
+ q.set('scrollphoto',doc.getElementById('show-great-isaiah-scroll')?.checked?'on':'off');
+}
 const routeManuscripts={nt:{sinaiticus:['showManuscript','showRangeManuscript']},ot:{leningrad:['show-leningrad'],alexandrinus:['show-alexandrinus']}};
 function parseRouteList(value,allowed){
  if(value==='none')return [];
@@ -1489,6 +1505,7 @@ function readerRoute(key,label,nativeHash,view){
   if(mode==='range'){if(native.get('anchor'))q.set('anchor',native.get('anchor'));if(native.get('rangeTradition'))q.set('tradition',native.get('rangeTradition'))}
  }else if(view==='compact'||view==='chronological'||(view==='range'&&m&&!m[3]?.includes('-')))q.set('view',view);
  readRouteDisplay(q,key,view);
+ if(key==='ot'&&reader.contentDocument)readIsaiahRouteState(q,reader.contentDocument,label);
  const tail=q.toString();return path+(tail?'?'+tail:'');
 }
 function syncReaderRoute(hash,immediate=false){
@@ -1535,8 +1552,13 @@ function applyRoute(){
    if(key==='nt'&&q.get('view')==='chronological'&&view!=='range')view='chronological';
   }
   if(!ref||ref.length>2000||!books.some(b=>ref.startsWith(b+' ')))return;
+  let scroll=null;
   if(key==='ot'){
-   const reading=['mt','lxx','parallel'].includes(q.get('reading'))?q.get('reading'):'parallel';
+   let reading=['mt','lxx','parallel'].includes(q.get('reading'))?q.get('reading'):'parallel';
+   if(isIsaiahReference(ref)){
+    scroll=isaiahRouteState(q,reading);
+    reading=scroll.witnesses.includes('lxx')?(scroll.witnesses.includes('mt')?'parallel':'lxx'):'mt';
+   }
    const anchor=q.get('anchor')||books.find(b=>ref.startsWith(b+' '));
    const tradition=q.get('tradition')==='lxx'?'lxx':'mt';
    nativeHash='#'+new URLSearchParams({ref,view,reading,anchor,rangeTradition:tradition});
@@ -1548,7 +1570,7 @@ function applyRoute(){
   active=key;locations[key]=urls[key]+nativeHash;applyTheme();
   for(const id of ['nt','ot'])document.getElementById(id).setAttribute('aria-pressed',String(id===key));
   const display=parseRouteDisplay(q,key);storeRouteDisplay(display,key);
-  routePending={serial,key,view,ref,display,oldDoc:reader.contentDocument,deadline:Date.now()+60000};
+  routePending={serial,key,view,ref,display,scroll,oldDoc:reader.contentDocument,deadline:Date.now()+60000};
   nativeReplace(locations[key]);
  }finally{routeApplying=false}
 }
@@ -1559,6 +1581,7 @@ function finishRoutedReader(){
  const d=reader.contentDocument;if(!d||d===p.oldDoc)return;
  const ready=p.key==='nt'?d.querySelector('#openTodayReading')?.disabled===false:d.querySelector('#reader-controls')?.hidden===false;
  if(!ready)return;
+ if(p.scroll&&d.getElementById('db-reading-witnesses')?.hidden!==false)return;
  if(p.key==='nt'&&p.view!=='range'){
   const mode=d.querySelector('[data-mode="'+p.view+'"]');
   if(mode&&mode.getAttribute('aria-pressed')!=='true')mode.click();
@@ -1581,13 +1604,14 @@ function routeChanged(){if(location.hash!==routeObservedHash)applyRoute()}
 window.addEventListener('popstate',routeChanged);
 window.addEventListener('hashchange',routeChanged);
 reader.addEventListener('load',installRouteBridge);
-// Install the supplementary witness only in the unified OT reader, and only when Isaiah is visible.
+// Install the independent scroll column only for Isaiah in the unified OT reader.
 reader.addEventListener('load',()=>{
  const d=reader.contentDocument;
  if(active!=='ot'||!d?.body)return;
+ if(routePending?.scroll)d.documentElement.dataset.dbIsaiahRoute=JSON.stringify(routePending.scroll);
  const module=new URL('isaiah-scroll/reader.mjs',document.baseURI);
  const attachIsaiah=()=>{
-  if(!d.querySelector('.study-card:not([hidden]) section[data-verse-id^="mt/wlc/Isa/"]:not([hidden])'))return;
+  if(!d.querySelector('.study-card:not([hidden]) section[data-tradition="mt"][data-verse-id^="mt/wlc/Isa/"]'))return;
   observer.disconnect();
   const script=d.createElement('script');script.type='module';script.src=module.href;d.head.append(script);
  };

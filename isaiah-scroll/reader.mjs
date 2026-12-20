@@ -1,4 +1,4 @@
-/* Great Isaiah Scroll supplementary witness. Loaded only by the unified reader. */
+/* Independent Great Isaiah Scroll column. Loaded only by the unified reader. */
 const base = new URL('./', import.meta.url);
 const chapterCache = new Map();
 let observer;
@@ -24,10 +24,21 @@ function el(tag, text) {
     if (text) node.textContent = text;
     return node;
 }
-function addWitness(root, row) {
+const consonants={
+    א:'ʾ',ב:'b',ג:'g',ד:'d',ה:'h',ו:'w',ז:'z',ח:'ḥ',ט:'ṭ',י:'y',כ:'k',ך:'k',
+    ל:'l',מ:'m',ם:'m',נ:'n',ן:'n',ס:'s',ע:'ʿ',פ:'p',ף:'p',צ:'ṣ',ץ:'ṣ',ק:'q',ר:'r',ש:'š',ת:'t',
+};
+export const transliterateIsaiah=surface=>surface.replace(/[א-ת]/gu,c=>consonants[c]??c);
+const layerLabels={original:'Original',transliteration:'Transliteration',literal:'Literal English',direct:'Direct English'};
+function addWitness(root, row, literal, layers) {
     const box=el('div');box.className='db-isaiah-witness';
-    box.append(el('h4','1QIsaᵃ · Direct English'));
-    const english=el('p'), hebrew=el('p'), gloss=el('p'), meta=row.alignment.source;
+    const english=el('p'), hebrew=el('p'), transliteration=el('p'), literalEnglish=el('p'), gloss=el('p'), meta=row.alignment.source;
+    const addLayer=(type,node)=>{
+        node.classList.add('layer-'+type);
+        const label=el('span',layerLabels[type]);label.className='layer-label';
+        const block=el('div');block.dataset.isaiahLayer=type;block.hidden=!layers[type];
+        block.append(label,node);box.append(block);
+    };
     const nativeNodes=new Map(), englishNodes=new Map();
     hebrew.dir='rtl';hebrew.lang='he';hebrew.className='db-isaiah-hebrew';
     gloss.className='db-isaiah-gloss';gloss.setAttribute('role','status');
@@ -47,14 +58,20 @@ function addWitness(root, row) {
         button.type='button';button.className='db-isaiah-word';
         button.onpointerenter=button.onfocus=button.onclick=()=>activate(ids);
     };
-    for (const span of row.alignment.spans) {
-        if (!span.tokens.length) {english.append(document.createTextNode(span.text));continue;}
-        const button=el('button',span.text);link(button,span.tokens);english.append(button);
+    function addSpans(container,spans) {for (const span of spans) {
+        if (!span.tokens.length) {container.append(document.createTextNode(span.text));continue;}
+        const button=el('button',span.text);link(button,span.tokens);container.append(button);
         for (const id of span.tokens) {
             if(!englishNodes.has(id)) englishNodes.set(id,[]);
             englishNodes.get(id).push(button);
         }
     }
+    }
+    addSpans(english,row.alignment.spans);
+    if(literal) addSpans(literalEnglish,literal);
+    else literalEnglish.textContent='Literal English for the Great Isaiah Scroll is in preparation.';
+    transliteration.lang='hbo-Latn';
+    transliteration.title='Consonantal transcription; vowels are not reconstructed and unpointed shin/sin is not distinguished.';
     for (const token of row.tokens) {
         const item=meta[token.id];
         const label=token.marked;
@@ -62,9 +79,18 @@ function addWitness(root, row) {
         const node=el(linked?'button':'span',label);
         if(linked){link(node,[token.id]);node.setAttribute('aria-label',[label,item.lemma,item.grammar].filter(Boolean).join(', '));}
         nativeNodes.set(token.id,node);hebrew.append(node,document.createTextNode(token.after));
+        const roman=el(linked?'button':'span',transliterateIsaiah(label));
+        if(linked){
+            link(roman,[token.id]);
+            if(!englishNodes.has(token.id)) englishNodes.set(token.id,[]);
+            englishNodes.get(token.id).push(roman);
+        }
+        transliteration.append(roman,document.createTextNode(token.after));
     }
     const notes=el('details');notes.append(el('summary','Translation notes and manuscript marks'),el('p',row.reviewNote),el('p','Square brackets mark restored text; # and ? mark uncertainty. Insertions, deletions and corrections retain the pinned transcription marks.'));
-    box.append(english,hebrew,gloss,notes);
+    addLayer('original',hebrew);addLayer('transliteration',transliteration);
+    addLayer('literal',literalEnglish);addLayer('direct',english);
+    box.append(gloss,notes);
     root.append(box);
 }
 function external(label,href) {
@@ -78,11 +104,11 @@ export async function renderIsaiah(root,id,options) {
     try {
         const data=await loadIsaiahChapter(chapter);
         if (!root.isConnected) return;
-        root.replaceChildren(el('h3','Great Isaiah Scroll · Isaiah '+chapter+':'+verse));
+        root.replaceChildren(el('h2','Great Isaiah Scroll · Isaiah '+chapter+':'+verse));
         const record=data[String(verse)];
         if (!record) {root.append(el('p','No indexed Great Isaiah Scroll entry for this verse. The MT and Swete texts are unchanged.'));return;}
         if (options.text) {
-            addWitness(root,record.witness);
+            addWitness(root,record.witness,record.literalSpans,options.layers);
             const credit=el('p','Hebrew: ETCBC Text-Fabric 2.0 (Abegg, Bowley and Cook; Jacobs, Naaijer and Roorda). ');
             credit.className='db-isaiah-credit';
             credit.append(external('Source and CC BY-NC 4.0 terms',new URL('source.json',base).href));
@@ -111,66 +137,123 @@ export async function renderIsaiah(root,id,options) {
         if(root.isConnected) root.replaceChildren(el('p','Great Isaiah Scroll data unavailable. Bible text remains available.'));
     }
 }
-function clear(key,item){observer?.unobserve(item.root);item.root.remove();mounted.delete(key);}
-export function syncIsaiah(nodes,options,combinedRoot,combined){
+function clear(key,item){
+    observer?.unobserve(item.root);item.root.remove();mounted.delete(key);
+    if(!item.column.childElementCount)item.column.remove();
+}
+export function syncIsaiah(cards,options){
     const wanted=new Map(), enabled=options.text||options.photo, mode=JSON.stringify(options);
-    if(enabled) for(const node of nodes){
-        const id=node.dataset.verseId;
-        if(isaiahKey(id)&&!wanted.has(id))wanted.set(id,combined?combinedRoot:node);
+    if(enabled)for(const [grid,ids] of cards)for(const id of ids){
+        if(isaiahKey(id)&&!wanted.has(id))wanted.set(id,grid);
     }
-    for(const [id,item] of mounted)if(wanted.get(id)!==item.parent||!item.root.isConnected||item.mode!==mode)clear(id,item);
-    if(combinedRoot.hidden===Boolean(enabled&&combined&&wanted.size))combinedRoot.hidden=!(enabled&&combined&&wanted.size);
+    for(const [id,item] of mounted)if(wanted.get(id)!==item.grid||!item.root.isConnected||item.mode!==mode)clear(id,item);
     if(!observer&&typeof IntersectionObserver==='function'){
         observer=new IntersectionObserver(entries=>{
             for(const entry of entries)if(entry.isIntersecting){
                 observer.unobserve(entry.target);
-                const item=[...mounted.values()].find(x=>x.root===entry.target);
-                if(item)void renderIsaiah(item.root,item.id,item.options);
+                const item=mounted.get(entry.target.dataset.isaiahId);
+                if(item?.root===entry.target)void renderIsaiah(item.root,item.id,item.options);
             }
         },{rootMargin:'250px 0px'});
     }
-    for(const [id,parent] of wanted){
+    for(const [id,grid] of wanted){
         if(mounted.has(id))continue;
+        let column=grid.querySelector(':scope > .db-isaiah-column');
+        if(!column){column=el('div');column.className='db-isaiah-column';column.setAttribute('aria-label','Great Isaiah Scroll');grid.append(column);}
         const root=el('section','Great Isaiah Scroll · loads when nearby');
-        root.className='db-isaiah-scroll';
-        parent.append(root);mounted.set(id,{id,parent,root,mode,options});
+        root.className='db-isaiah-scroll';root.dataset.isaiahId=id;
+        column.append(root);mounted.set(id,{id,grid,column,root,mode,options});
         if(observer)observer.observe(root);else void renderIsaiah(root,id,options);
-    }
-    if(combined){
-        const order=[...wanted.keys()].map(id=>mounted.get(id).root);
-        if(order.some((node,i)=>combinedRoot.children[i]!==node))combinedRoot.append(...order);
     }
 }
 function mount(){
     const anchor=document.querySelector('#show-leningrad')?.closest('label');
-    const range=document.querySelector('#manuscript-range');
-    if(!anchor||!range||document.querySelector('#db-isaiah-controls'))return;
+    if(!anchor||document.querySelector('#db-isaiah-controls'))return;
     const settings=el('div');settings.id='db-isaiah-controls';
     const checkbox=(id,text)=>{
         const label=el('label');const control=el('input');control.id=id;control.type='checkbox';
         label.append(control,document.createTextNode(' '+text));settings.append(label);return control;
     };
-    const translation=checkbox('show-great-isaiah-text','Great Isaiah Scroll text');
+    const native=document.getElementById('reading-mode');
+    if(!native)return;
     const photos=checkbox('show-great-isaiah-scroll','Great Isaiah Scroll photographs');
-    // Follow the selected reader as its native frame reloads; don't change native preferences.
-    for(const [control,key] of [[translation,'db-1qisaa-text'],[photos,'db-1qisaa-photo']]){
-        try{control.checked=sessionStorage.getItem(key)==='1'}catch{}
-        control.addEventListener('change',()=>{try{sessionStorage.setItem(key,control.checked?'1':'0')}catch{}});
+    const witnessSet=el('fieldset');witnessSet.id='db-reading-witnesses';
+    witnessSet.append(el('legend','Reading view'));
+    const names=['mt','lxx','scroll'];
+    const witnesses={};
+    for(const [key,label] of [['mt','MT'],['lxx','LXX'],['scroll','Great Isaiah Scroll']]){
+        const option=checkbox('db-reading-'+key,label);witnesses[key]=option;witnessSet.append(option.parentElement);
     }
+    const witnessStatus=el('span');witnessStatus.setAttribute('role','status');witnessSet.append(witnessStatus);
+    const nativeLabel=[...native.labels].find(l=>l.contains(native));
+    (nativeLabel??native).after(witnessSet);
+    witnessSet.hidden=true;
+    let active=false,applying=false;
+    const read=key=>{try{return localStorage.getItem('directbible.isaiah.'+key)}catch{return null}};
+    const save=(key,value)=>{try{localStorage.setItem('directbible.isaiah.'+key,value)}catch{}};
+    const valid=value=>Array.isArray(value)&&value.length&&value.every(k=>names.includes(k));
+    const fromNative=()=>native.value==='mt'?['mt']:native.value==='lxx'?['lxx']:['mt','lxx'];
+    const chosen=()=>names.filter(k=>witnesses[k].checked);
+    function reflectWitnesses(selected){
+        for(const k of names)witnesses[k].checked=selected.includes(k);
+    }
+    function applyWitnesses(){
+        const selected=chosen();
+        const nativeMode=selected.includes('lxx')?(selected.includes('mt')?'parallel':'lxx'):'mt';
+        document.documentElement.classList.toggle('db-isaiah-only',active&&selected.length===1&&selected[0]==='scroll');
+        if(native.value!==nativeMode){
+            applying=true;
+            native.value=nativeMode;native.dispatchEvent(new Event('change',{bubbles:true}));
+            applying=false;
+        }
+        save('witnesses',selected.join(','));
+    }
+    for(const option of Object.values(witnesses))option.addEventListener('change',()=>{
+        if(!chosen().length){
+            option.checked=true;witnessStatus.textContent='Keep at least one witness selected.';return;
+        }
+        witnessStatus.textContent='';
+        applyWitnesses();queue();
+    });
+    native.addEventListener('change',()=>{
+        if(!active||applying)return;
+        const selected=fromNative();
+        if(witnesses.scroll.checked)selected.push('scroll');
+        reflectWitnesses(selected);queue();
+    });
+    photos.checked=read('photo')==='1';
+    photos.addEventListener('change',()=>save('photo',photos.checked?'1':'0'));
 
-    anchor.after(settings);
-    const combinedRoot=el('section');combinedRoot.hidden=true;combinedRoot.id='db-isaiah-combined';
-    combinedRoot.setAttribute('aria-label','Great Isaiah Scroll selected passage');range.after(combinedRoot);
+    const layerSet=el('fieldset');layerSet.append(el('legend','Great Isaiah Scroll layers'));
+    const layers={};
+    for(const [key,label] of Object.entries(layerLabels)){
+        const input=checkbox('show-great-isaiah-'+key,label);
+        input.checked=read('layer-'+key)!=='0';
+        input.addEventListener('change',()=>save('layer-'+key,input.checked?'1':'0'));
+        layers[key]=input;layerSet.append(input.parentElement);
+    }
+    settings.append(layerSet);anchor.after(settings);
     const style=el('style',`
 #db-isaiah-controls{max-width:66rem;margin:.6rem auto;display:flex;gap:.75rem;flex-wrap:wrap}
-#db-isaiah-controls[hidden],#db-isaiah-combined[hidden]{display:none!important}
-#db-isaiah-combined{max-width:66rem;margin-inline:auto}
-.db-isaiah-scroll{margin:.7rem 0;padding:.5rem;border:1px solid var(--line);border-radius:.5rem;min-height:2rem;direction:ltr;text-align:start}
+#db-isaiah-controls[hidden],#db-reading-witnesses[hidden]{display:none!important}
+#db-reading-witnesses{min-width:0}
+.db-isaiah-only .study-card:has(.db-isaiah-column) > main > :is([data-tradition],[data-reading-column]){display:none!important}
+.db-isaiah-only .study-card > main.single:has(>.db-isaiah-column){grid-template-columns:minmax(0,1fr)}
+.db-isaiah-only .db-isaiah-column{border:0;padding:0}
+#db-isaiah-controls fieldset{display:flex;flex-wrap:wrap;gap:.45rem .75rem;border:1px solid var(--line)}
+.study-card main:has(>.db-isaiah-column){grid-template-columns:repeat(3,minmax(0,1fr))}
+.study-card main.single:has(>.db-isaiah-column){grid-template-columns:repeat(2,minmax(0,1fr))}
+.db-isaiah-column{min-width:0;border-inline-start:1px solid var(--line);padding-inline-start:1.25rem}
+.db-isaiah-scroll{min-height:2rem;direction:ltr;text-align:start;overflow-wrap:anywhere}
+@media(max-width:45rem){
+ .study-card main:has(>.db-isaiah-column),.study-card main.single:has(>.db-isaiah-column){grid-template-columns:minmax(0,1fr)}
+ .db-isaiah-column{border-inline-start:0;padding-inline-start:0;border-top:1px solid var(--line);padding-top:1rem}
+}
 .db-isaiah-scroll h3,.db-isaiah-scroll h4{font-size:1rem;margin:.25rem 0}
 .db-isaiah-scroll figure{margin:.5rem 0;max-width:100%}
 .db-isaiah-scroll figure img{display:block;max-width:100%;height:auto;border-radius:4px}
 .db-isaiah-scroll figcaption,.db-isaiah-credit,.db-isaiah-gloss{font-size:.82rem}
-.db-isaiah-hebrew{font-family:serif;font-size:1.18rem}
+.db-isaiah-hebrew[dir=rtl]{text-align:left}
 .db-isaiah-witness .db-isaiah-word{border:0;background:transparent;color:inherit;font:inherit;display:inline;padding:0 .025em;min-height:0;white-space:pre-wrap;cursor:pointer}
 .db-isaiah-witness .db-isaiah-word.db-isaiah-active{background:#ffd268;color:#251900;text-decoration:underline}
 .db-isaiah-witness .db-isaiah-word:focus-visible{outline:2px solid currentColor}
@@ -178,11 +261,35 @@ function mount(){
     let pending=false;
     function update(){
         pending=false;
-        const nodes=anchor.hidden?[]:[...document.querySelectorAll('.study-card:not([hidden]) section[data-tradition="mt"][data-verse-id]:not([hidden])')].filter(n=>isaiahKey(n.dataset.verseId));
-        const hidden=nodes.length===0;
-        if(settings.hidden!==hidden)settings.hidden=hidden;
-        const combo=document.querySelector('#db-ot-manuscript-layout')?.value==='combined';
-        syncIsaiah(nodes,{text:translation.checked,photo:photos.checked},combinedRoot,combo);
+        const lxxOnly=document.querySelector('#reading-mode')?.value==='lxx';
+        const mtSelector='section[data-tradition="mt"][data-verse-id^="mt/wlc/Isa/"]'+(lxxOnly?'':':not([hidden])');
+        const cards=[...document.querySelectorAll('.study-card:not([hidden]) > main')].map(grid=>
+            [grid,[...grid.querySelectorAll(mtSelector)].map(n=>n.dataset.verseId)]).filter(([,ids])=>ids.length);
+        const visible=cards.length>0;
+        if(active!==visible){
+            active=visible;
+            (nativeLabel??native).hidden=active;
+            witnessSet.hidden=!active;
+            if(active){
+                let incoming;try{incoming=JSON.parse(document.documentElement.dataset.dbIsaiahRoute||'null')}catch{}
+                delete document.documentElement.dataset.dbIsaiahRoute;
+                const saved=read('witnesses')?.split(',');
+                reflectWitnesses(valid(incoming?.witnesses)?incoming.witnesses:valid(saved)?saved:fromNative());
+                if(incoming?.layers)for(const [k,option] of Object.entries(layers)){
+                    option.checked=incoming.layers.includes(k);save('layer-'+k,option.checked?'1':'0');
+                }
+                if(typeof incoming?.photo==='boolean'){
+                    photos.checked=incoming.photo;save('photo',photos.checked?'1':'0');
+                }
+                applyWitnesses();
+            }else{
+                document.documentElement.classList.remove('db-isaiah-only');
+                witnessStatus.textContent='';
+            }
+        }
+        const text=active&&witnesses.scroll.checked;
+        if(settings.hidden===text)settings.hidden=!text;
+        syncIsaiah(cards,{text,photo:text&&photos.checked,layers:Object.fromEntries(Object.entries(layers).map(([key,input])=>[key,input.checked]))});
     }
     function queue(){if(!pending){pending=true;requestAnimationFrame(update);}}
     document.addEventListener('change',queue,true);

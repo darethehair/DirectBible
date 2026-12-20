@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.13]
+
+- Give the Great Isaiah Scroll an independent parallel column with its own Reading view and layer controls, consonantal transliteration, and verse photos. Literal English is marked in preparation.
+
 ## [0.3.12]
 
 - Make the Hebrew calendar wheel interactive: select months and dated festivals from the wheel or the lists, with clearer highlights, proportional month sectors, and common and leap year patterns.
