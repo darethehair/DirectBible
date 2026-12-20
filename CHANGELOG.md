@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.16] — 2026-12-20
+
+- Use the same Reading view checkbox style throughout the Old Testament. MT and LXX stay independently selectable; the Scroll remains limited to Isaiah.
+
 ## [0.3.15]
 
 - Use Darethehair or project attribution for discretionary reader and chart credits while retaining the underlying source provenance.

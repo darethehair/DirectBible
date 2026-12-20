@@ -741,7 +741,7 @@ try {
  },route=>{legacyRequests.push(route.request().url());return route.abort()});
  await lookup("Genesis 1:1");
  await frame.locator(".study-card [data-tradition=mt] .layer-original").first().waitFor({timeout:120000});
- await frame.locator("#reading-mode").selectOption("lxx");
+ await frame.locator("#db-native-reading-mt").uncheck();
  await frame.locator('[data-view="chapter"]').click();
  await frame.locator("#chapter-heading").waitFor({state:"visible"});
  await page.waitForFunction(()=>{
@@ -782,7 +782,7 @@ try {
    const q=new URLSearchParams(x.hash.slice(1));
    return q.get("view")==="range"&&q.get("rangeTradition")==="lxx";
  });
- await frame.locator("#reading-mode").selectOption("parallel");
+ await frame.locator("#db-native-reading-mt").check();
  await page.waitForFunction(()=>{
    const x=JSON.parse(localStorage.getItem("directbible.last")||"null");
    if(x?.key!=="ot")return false;

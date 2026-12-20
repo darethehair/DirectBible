@@ -38,14 +38,24 @@ export async function verifyIsaiahScroll(browser,root){
     await page.waitForFunction(v=>new URLSearchParams(location.hash.split('?')[1]).get('witnesses')===v,selected.join(','));
    }
    const settings=frame.getByRole('region',{name:'Reading settings'});
-   const readingGroup=settings.getByRole('group',{name:'Reading view',exact:true});
+   const readingGroup=settings.locator('#db-reading-witnesses');
+   const nativeGroup=settings.locator('#db-native-reading-witnesses');
+   const nativeMT=nativeGroup.getByRole('checkbox',{name:'MT',exact:true});
+   const nativeLXX=nativeGroup.getByRole('checkbox',{name:'LXX',exact:true});
    const nativeChoice=settings.getByRole('combobox',{name:'Reading view',exact:true});
    await go('genesis/1/1');await native('mt').first().waitFor();
-   await nativeChoice.waitFor();
+   await nativeGroup.waitFor();
+   await nativeChoice.waitFor({state:'hidden'});
    await readingGroup.waitFor({state:'hidden'});
+   assert.equal(await nativeGroup.getByRole('checkbox').count(),2);
+   assert.ok(await nativeMT.isChecked()&&await nativeLXX.isChecked());
+   await nativeLXX.uncheck();await native('lxx').first().waitFor({state:'hidden'});
+   await nativeMT.click();assert.ok(await nativeMT.isChecked(),'Keep at least one native witness selected');
+   await nativeLXX.check();await native('lxx').first().waitFor();
    assert.equal(requests.length,0,'Do not request scroll assets outside Isaiah');
    await go('isaiah/1/2','?reading=mt&manuscripts=none');await check(['mt']);
    await readingGroup.waitFor();
+   await nativeGroup.waitFor({state:'hidden'});
    await nativeChoice.waitFor({state:'hidden'});
    assert.equal(await settings.getByText('Reading view',{exact:true}).filter({visible:true}).count(),1);
    assert.equal(await readingGroup.getByRole('checkbox').count(),3);
@@ -146,7 +156,8 @@ export async function verifyIsaiahScroll(browser,root){
    await go('isaiah/2/10','?witnesses=scroll');await check(['scroll']);
    const book=frame.locator('#book-select');
    await book.selectOption({label:'Genesis'});await witness('scroll').waitFor({state:'hidden'});
-   await nativeChoice.waitFor();await readingGroup.waitFor({state:'hidden'});
+   await nativeGroup.waitFor();await readingGroup.waitFor({state:'hidden'});
+   assert.ok(await nativeMT.isChecked()&&!await nativeLXX.isChecked(),'Scroll-only falls back to MT outside Isaiah');
    assert.equal(await frame.locator('#reading-mode').inputValue(),'mt');
    await book.selectOption({label:'Isaiah'});await check(['scroll']);
    console.log(`Passed ${width}px: seven witness settings, URL and fallback, source links, and exact Scroll photos.`);
