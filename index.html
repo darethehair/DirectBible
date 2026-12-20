@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.11">
+<meta name="directbible-version" content="0.3.12">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -1910,7 +1910,7 @@ chartRoutes.set('genealogies',open);
 
 (function hebrewCalendar(){
 const page=document.createElement('section');page.id='db-calendar';page.hidden=true;page.setAttribute('aria-labelledby','hc-title');
-page.innerHTML='<style>#db-calendar{flex:1;min-height:0;overflow:auto;padding:clamp(1rem,3vw,2rem);background:var(--bg)}#db-calendar .hc-wrap{max-width:72rem;margin:auto;line-height:1.55}#db-calendar .hc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.5rem}#db-calendar .hc-grid button{text-align:left;padding:.7rem;border:1px solid var(--line);border-radius:.6rem;background:var(--paper)}#db-calendar .hc-grid button[aria-pressed=true]{background:var(--accent);color:var(--paper);border-color:var(--accent);outline:2px solid var(--accent)}#db-calendar .hc-wheel{display:block;width:min(100%,23rem);height:auto;margin:1rem auto;color:var(--ink)}#db-calendar .hc-wedge{cursor:pointer;outline:none}#db-calendar .hc-wedge path{fill:color-mix(in srgb,var(--paper),var(--accent) 10%);stroke:var(--paper);stroke-width:2}#db-calendar .hc-wedge:nth-of-type(6n+4) path,#db-calendar .hc-wedge:nth-of-type(6n+5) path,#db-calendar .hc-wedge:nth-of-type(6n) path{fill:color-mix(in srgb,var(--paper),var(--accent) 22%)}#db-calendar .hc-wedge[aria-pressed=true] path{fill:var(--accent)}#db-calendar .hc-wedge text{fill:var(--ink);font:600 12px system-ui;pointer-events:none}#db-calendar .hc-wedge[aria-pressed=true] text{fill:var(--paper)}#db-calendar .hc-wedge:focus-visible path{stroke:var(--ink);stroke-width:3}#db-calendar .hc-wedge:hover:not([aria-pressed=true]) path{stroke:var(--accent)}#db-calendar .hc-festivals{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;padding:0}#db-calendar article{border:1px solid var(--line);border-radius:.7rem;padding:1rem;margin:.8rem 0;background:var(--paper)}#db-calendar a{color:var(--accent)}#db-calendar .hc-top{display:flex;justify-content:space-between;align-items:center;gap:1rem}#db-calendar small{display:block}</style><div class="hc-wrap"><div class="hc-top"><h1 id="hc-title">Hebrew Calendar &amp; Festivals</h1><button id="hc-close">Back</button></div><p>Explore the months in the order beginning with the Exodus month. The calendar follows lunar months and is adjusted to the solar seasons. Ancient observation and intercalation practices were not identical to the later fixed Jewish calendar. Gregorian month equivalents are approximate.</p><div id="hc-wheel-host"></div><p>Seasonal groups are approximate. Select a month or jump to a festival below.</p><ul class="hc-festivals" id="hc-festivals" aria-label="Jump to a festival"></ul><details open><summary>Month list</summary><div class="hc-grid" id="hc-months"></div></details><div id="hc-detail" aria-live="polite"></div><p>The seventh month begins the later civil year. In leap years the later calendar adds Adar I before Adar II. Biblical days are often reckoned from evening; see <a href="#ot/leviticus/23/32">Leviticus 23:32</a>. The Torah also describes weekly Sabbaths and new-moon offerings: <a href="#ot/leviticus/23/3">Leviticus 23:3</a>, <a href="#ot/numbers/28/11-15">Numbers 28:11–15</a>.</p></div>';
+page.innerHTML='<style>#db-calendar{flex:1;min-height:0;overflow:auto;padding:clamp(1rem,3vw,2rem);background:var(--bg)}#db-calendar .hc-wrap{max-width:72rem;margin:auto;line-height:1.55}#db-calendar .hc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.5rem}#db-calendar .hc-grid button{text-align:left;padding:.7rem;border:1px solid var(--line);border-radius:.6rem;background:var(--paper)}#db-calendar .hc-grid button[aria-pressed=true]{background:var(--accent);color:var(--paper);border-color:var(--accent);outline:2px solid var(--accent)}#db-calendar .hc-wheel{display:block;width:min(100%,23rem);height:auto;margin:1rem auto;color:var(--ink)}#db-calendar .hc-wedge{cursor:pointer;outline:none}#db-calendar .hc-wedge path{fill:color-mix(in srgb,var(--paper),var(--accent) 10%);stroke:var(--paper);stroke-width:2}#db-calendar .hc-wedge:nth-of-type(6n+4) path,#db-calendar .hc-wedge:nth-of-type(6n+5) path,#db-calendar .hc-wedge:nth-of-type(6n) path{fill:color-mix(in srgb,var(--paper),var(--accent) 22%)}#db-calendar .hc-wedge[aria-pressed=true] path{fill:var(--accent)}#db-calendar .hc-wedge text{fill:var(--ink);font:600 12px system-ui;pointer-events:none}#db-calendar .hc-wedge[aria-pressed=true] text{fill:var(--paper)}#db-calendar .hc-wedge:focus-visible path{stroke:var(--ink);stroke-width:3}#db-calendar .hc-wedge:hover:not([aria-pressed=true]) path{stroke:var(--accent)}#db-calendar .hc-festivals{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;padding:0}#db-calendar article{border:1px solid var(--line);border-radius:.7rem;padding:1rem;margin:.8rem 0;background:var(--paper)}#db-calendar a{color:var(--accent)}#db-calendar .hc-top{display:flex;justify-content:space-between;align-items:center;gap:1rem}#db-calendar small{display:block}</style><div class="hc-wrap"><div class="hc-top"><h1 id="hc-title">Hebrew Calendar &amp; Festivals</h1><button id="hc-close">Back</button></div><p>Explore the months in the order beginning with the Exodus month. The calendar follows lunar months and is adjusted to the solar seasons. Ancient observation and intercalation practices were not identical to the later fixed Jewish calendar. Gregorian month equivalents are approximate.</p><div id="hc-wheel-host"></div><p>Select a month sector or a listed month. Select a festival marker or name to see its date and Scripture links. Dashed lines indicate later dates or observances.</p><ul class="hc-festivals" id="hc-festivals" aria-label="Jump to a festival"></ul><details open><summary>Month list</summary><div class="hc-grid" id="hc-months"></div></details><div id="hc-detail" aria-live="polite"></div><p>The seventh month begins the later civil year. Leap years add 30-day Adar I before 29-day Adar II; Purim moves to Adar II. Cheshvan and Kislev vary by year pattern. Biblical days are often reckoned from evening; see <a href="#ot/leviticus/23/32">Leviticus 23:32</a>. The Torah also describes weekly Sabbaths and new-moon offerings: <a href="#ot/leviticus/23/3">Leviticus 23:3</a>, <a href="#ot/numbers/28/11-15">Numbers 28:11–15</a>.</p></div>';
 document.body.append(page);
 const months=[['nisan','Nisan / Aviv','Mar–Apr','Barley harvest begins'],['iyar','Iyar / Ziv','Apr–May','Spring harvest'],['sivan','Sivan','May–Jun','Wheat harvest'],['tammuz','Tammuz','Jun–Jul','Dry season'],['av','Av','Jul–Aug','Summer fruit'],['elul','Elul','Aug–Sep','Grapes and figs'],['tishri','Tishri / Ethanim','Sep–Oct','Ingathering'],['cheshvan','Cheshvan / Bul','Oct–Nov','Early rains and sowing'],['kislev','Kislev','Nov–Dec','Rainy season'],['tevet','Tevet','Dec–Jan','Winter rains'],['shevat','Shevat','Jan–Feb','Late winter'],['adar','Adar','Feb–Mar','Approaching spring']];
 const ref=(t,b,c,v,label)=>'<a href="#'+t+'/'+b+'/'+c+'/'+v+'">'+label+'</a>';
@@ -1926,37 +1926,125 @@ const festivals=[
 ['kislev','Dedication / Hanukkah · 25, eight days','Later historical observance','Commemorates the rededication of the Jerusalem temple in the second century BCE. John mentions Jesus at the festival.',[nt('john',10,'22-23','John 10:22–23')]],
 ['adar','Purim · 14–15','Biblical historical observance','Commemorates the deliverance recorded in Esther. In later leap-year practice Purim is normally in Adar II.',[ot('esther',9,'20-32','Esther 9:20–32')]]];
 const grid=page.querySelector('#hc-months'),detail=page.querySelector('#hc-detail');
-
+const listing=page.querySelector('#hc-festivals');
+const controls=document.createElement('div');controls.className='hc-settings';
+controls.innerHTML='<label>Year pattern <select id="hc-year"><option value="common">Common · 12 months</option><option value="leap">Leap · 13 months</option></select></label> <label>Cheshvan / Kislev days <select id="hc-lengths"><option value="regular">29 / 30 (regular)</option><option value="short">29 / 29 (short)</option><option value="long">30 / 30 (long)</option></select></label>';
+page.querySelector('#hc-wheel-host').before(controls);
+const note=document.createElement('p');note.className='hc-key';note.textContent='Schematic later fixed calendar, not a date converter. Month area follows its number of days. Dated observances have markers; harvest-dependent dates are not pinned.';
+controls.after(note);
+const style=document.createElement('style');
+style.textContent=`
+#db-calendar .hc-settings{display:flex;gap:.55rem 1rem;flex-wrap:wrap}
+#db-calendar .hc-settings label{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+#db-calendar .hc-key{font-size:.9rem}
+#db-calendar .hc-wheel{width:min(100%,32rem)}
+#db-calendar .hc-wheel .hc-wedge path{fill:color-mix(in srgb,var(--paper) 71%,var(--sector));stroke:var(--paper)}
+#db-calendar .hc-wedge[data-selected] path{fill:color-mix(in srgb,var(--paper) 49%,var(--sector));stroke:var(--ink);stroke-width:2.75}
+#db-calendar .hc-wedge[aria-pressed=true] text{fill:var(--ink)}
+#db-calendar .hc-marker{cursor:pointer;color:var(--ink);outline:none}
+#db-calendar .hc-marker .hc-hit{stroke:transparent;stroke-width:12;pointer-events:stroke}
+#db-calendar .hc-marker .hc-tick{stroke:currentColor;stroke-width:2;pointer-events:none}
+#db-calendar .hc-marker .hc-dot{fill:var(--paper);stroke:currentColor;stroke-width:1.8;pointer-events:none}
+#db-calendar .hc-marker.hc-later .hc-tick{stroke-dasharray:3 2}
+#db-calendar .hc-marker[aria-pressed=true] .hc-tick,#db-calendar .hc-marker:focus-visible .hc-tick{stroke-width:4}
+#db-calendar .hc-marker[aria-pressed=true] .hc-dot,#db-calendar .hc-marker:focus-visible .hc-dot{fill:currentColor;stroke:var(--paper);stroke-width:2}
+#db-calendar .hc-span{fill:none;stroke:var(--ink);stroke-width:5;opacity:.7;pointer-events:none}
+#db-calendar .hc-festivals button[aria-pressed=true]{background:var(--accent);color:var(--paper);outline:2px solid var(--accent)}
+#db-calendar article.hc-current{border-color:var(--accent);border-width:2px}
+#db-calendar .hc-season-key{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem .65rem;font-size:.85rem}
+#db-calendar .hc-season-key span::before{content:"";display:inline-block;width:.75em;height:.75em;margin-right:.25em;border:1px solid var(--ink);border-radius:50%;background:var(--sector)}
+`;
+page.append(style);
+const palette=['#2fa875','#f2b744','#cc6f53','#6998dc'];
+const seasonKey=document.createElement('div');
+seasonKey.className='hc-season-key';
+['Spring','Summer','Autumn','Winter'].forEach((t,i)=>{const s=document.createElement('span');s.textContent=t;s.style.setProperty('--sector',palette[i]);seasonKey.append(s)});
+page.querySelector('#hc-wheel-host').after(seasonKey);
+const year=controls.querySelector('#hc-year'), lengths=controls.querySelector('#hc-lengths');
+const dates=[[14,1],[15,7],null,[6,1],[1,1],[10,1],[15,7],[25,8],[14,2]];
+const festivalKeys=['passover','unleavened-bread','firstfruits','weeks','trumpets','atonement','booths','dedication','purim'];
 const svgElement=(tag,attrs)=>{const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el};
-const wheel=svgElement('svg',{viewBox:'0 0 320 320',class:'hc-wheel',role:'group','aria-label':'Hebrew calendar wheel, Nisan through Adar'});
+const wheel=svgElement('svg',{viewBox:'0 0 360 360',class:'hc-wheel',role:'group','aria-label':'Hebrew calendar wheel, Nisan through Adar'});
 const label=(x,y,txt,attrs={})=>{const t=svgElement('text',{x,y,'text-anchor':'middle','dominant-baseline':'middle',...attrs});t.textContent=txt;return t};
-const point=(r,a)=>[160+r*Math.cos(a),160+r*Math.sin(a)].map(n=>n.toFixed(3));
-const wheelControls=[],monthAbbr=['Nisan','Iyar','Sivan','Tammuz','Av','Elul','Tishri','Bul','Kislev','Tevet','Shevat','Adar'];
-for(const [i,[id,name,dates]] of months.entries()){
- const mid=-Math.PI/2+i*Math.PI/6,a=mid-Math.PI/12,b=mid+Math.PI/12;
- const group=svgElement('g',{class:'hc-wedge',tabindex:'0',role:'button','aria-label':name+' · '+dates,'aria-pressed':'false','data-wheel-month':id});
- group.append(svgElement('path',{d:'M '+point(152,a)+' A 152 152 0 0 1 '+point(152,b)+' L '+point(89,b)+' A 89 89 0 0 0 '+point(89,a)+' Z'}));
- group.append(label(...point(120,mid),monthAbbr[i]));
- group.addEventListener('click',()=>open(id));
- group.addEventListener('keydown',e=>{
-  if(e.key===' '||e.key==='Enter'){e.preventDefault();open(id)}
-  if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(e.key)){
-   e.preventDefault();const forward=e.key==='ArrowRight'||e.key==='ArrowDown';wheelControls[(i+(forward?1:11))%12].focus()
-  }
+const angle=(day,total)=>-Math.PI/2+day*Math.PI*2/total;
+const point=(r,a)=>[180+r*Math.cos(a),180+r*Math.sin(a)].map(n=>n.toFixed(3));
+const host=page.querySelector('#hc-wheel-host');
+host.append(wheel);
+let state={id:'all',festival:null},calendar=[],groups=[],buttons=[],markers=[];
+const fMonth=(i)=>i===8&&year.value==='leap'?'adar-ii':festivals[i][0];
+function draw(){
+ const common=[30,29,30,29,30,29,30,lengths.value==='long'?30:29,lengths.value==='short'?29:30,29,30,29];
+ calendar=months.map(([id,name,season,harvest],i)=>({id,name,season,harvest,d:common[i],color:palette[Math.floor(i/3)],short:id==='cheshvan'?'Bul':name.split(' / ')[0]}));
+ if(year.value==='leap')calendar.splice(11,1,{...calendar[11],id:'adar-i',name:'Adar I',short:'Adar I',d:30},{...calendar[11],id:'adar-ii',name:'Adar II',short:'Adar II'});
+ let total=0;for(const m of calendar){m.start=total;total+=m.d}
+ wheel.replaceChildren();grid.replaceChildren();groups=[];buttons=[];markers=[];
+ wheel.setAttribute('aria-label','Hebrew calendar wheel, Nisan through '+(year.value==='leap'?'Adar II':'Adar'));
+ const arc=(r,a,b)=>'M '+point(r,a)+' A '+r+' '+r+' 0 0 1 '+point(r,b);
+ const activate=(node,fn)=>{node.addEventListener('click',fn);node.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();fn()}})};
+ for(const [i,m] of calendar.entries()){
+  const a=angle(m.start,total),b=angle(m.start+m.d,total),mid=(a+b)/2;
+  const group=svgElement('g',{class:'hc-wedge',tabindex:'0',role:'button','aria-label':m.name+' · '+m.d+' days','aria-pressed':'false','data-wheel-month':m.id});
+  group.style.setProperty('--sector',m.color);
+  group.append(svgElement('path',{d:arc(165,a,b)+' L '+point(92,b)+' A 92 92 0 0 0 '+point(92,a)+' Z'}),label(...point(128,mid),m.short));
+  activate(group,()=>select(m.id));
+  group.addEventListener('keydown',e=>{
+   if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(e.key)){
+    e.preventDefault();const forward=e.key==='ArrowRight'||e.key==='ArrowDown';groups[(i+(forward?1:calendar.length-1))%calendar.length].focus()
+   }
+  });
+  groups.push(group);wheel.append(group);
+  const button=document.createElement('button');button.type='button';button.dataset.month=m.id;
+  button.innerHTML=m.name+'<small>'+m.season+' · '+m.d+' days</small>';button.onclick=()=>select(m.id);grid.append(button);buttons.push(button);
+ }
+ wheel.append(label(180,167,'Hebrew',{fill:'currentColor','font-weight':'700','font-size':'15'}),label(180,186,'calendar',{fill:'currentColor','font-size':'14'}),label(180,204,year.value==='leap'?'13 months':'12 months',{fill:'currentColor','font-size':'11'}));
+ const ranges=svgElement('g',{'aria-hidden':'true'});wheel.append(ranges);
+ const radii=svgElement('g',{'aria-label':'Festival markers'});wheel.append(radii);
+ dates.forEach((date,i)=>{
+  if(!date)return;
+  const m=calendar.find(m=>m.id===fMonth(i)),start=m.start+date[0]-1,a=angle(start,total),end=angle(start+date[1],total);
+  const g=svgElement('g',{class:'hc-marker'+(festivals[i][2]!=='Torah'||i===3?' hc-later':''),tabindex:'0',role:'button','aria-pressed':'false','aria-label':festivals[i][1]+', '+m.name+' '+date[0]+(i===3?' (later fixed date)':''),'data-wheel-festival':festivalKeys[i],'data-start-day':start});
+  const line='M '+point(82,a)+' L '+point(167,a);
+  g.append(svgElement('path',{d:line,class:'hc-hit'}),svgElement('path',{d:line,class:'hc-tick'}));
+  const [cx,cy]=point(166,a);g.append(svgElement('circle',{cx,cy,r:4,class:'hc-dot'}));
+  activate(g,()=>select(fMonth(i),i));radii.append(g);
+  let span=null;
+  if(date[1]>1){span=svgElement('path',{d:arc(86,a,end),class:'hc-span','data-festival-span':festivalKeys[i],visibility:'hidden'});ranges.append(span);}
+  markers.push({g,i,span});
  });
- wheelControls.push(group);wheel.append(group);
 }
-for(const [i,name] of ['Spring','Summer','Autumn','Winter'].entries())wheel.append(label(...point(62,-Math.PI/3+i*Math.PI/2),name,{fill:'currentColor','font-size':'10'}));
-wheel.append(label(160,153,'Hebrew',{fill:'currentColor','font-weight':'700','font-size':'13'}),label(160,169,'calendar',{fill:'currentColor','font-size':'12'}));
-page.querySelector('#hc-wheel-host').append(wheel);
-for(const [i,f] of festivals.entries()){
- const li=document.createElement('li'),button=document.createElement('button');button.type='button';button.textContent=f[1].split(' · ')[0];
- button.addEventListener('click',()=>{open(f[0]);const target=detail.querySelector('#hc-festival-'+i+' h3');target?.focus({preventScroll:true});target?.scrollIntoView({block:'nearest'});});
- li.append(button);page.querySelector('#hc-festivals').append(li);
+const festButtons=festivals.map((f,i)=>{
+ const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=f[1].split(' · ')[0];b.dataset.festival=festivalKeys[i];b.onclick=()=>select(fMonth(i),i);li.append(b);listing.append(li);return b;
+});
+function paint(){
+ const {id,festival}=state,m=calendar.find(m=>m.id===id);
+ for(const [i,b] of groups.entries()){const selected=calendar[i].id===id;b.setAttribute('aria-pressed',String(selected));b.toggleAttribute('data-selected',selected);}
+ for(const [i,b] of buttons.entries())b.setAttribute('aria-pressed',String(calendar[i].id===id));
+ for(const [i,b] of festButtons.entries())b.setAttribute('aria-pressed',String(i===festival));
+ for(const {g,i,span} of markers){g.setAttribute('aria-pressed',String(i===festival));span?.setAttribute('visibility',i===festival?'visible':'hidden');}
+ detail.innerHTML=(m?'<h2>'+m.name+'</h2><p>Typical season in the land of Israel: '+m.harvest+'.</p>':'<h2>Annual festival cycle</h2>')+
+ festivals.map((f,i)=>({f,i})).filter(({i})=>id==='all'||fMonth(i)===id).map(({f,i})=>'<article id="hc-festival-'+i+'"'+(festival===i?' class="hc-current"':'')+'><h3>'+f[1]+'</h3><small>'+f[2]+(i===3?' · Wheel shows later 6 Sivan observance':!dates[i]?' · No fixed wheel date':'')+'</small><p>'+f[3]+'</p><p>'+f[4].join(' · ')+'</p></article>').join('')+
+ (m&&!festivals.some((_,i)=>fMonth(i)===id)?'<p>No annual festival listed here for this month.</p>':'')+(m?'<button id="hc-all">Show all festivals</button>':'');
+ detail.querySelector('#hc-all')?.addEventListener('click',()=>select('all'));
 }
-
-for(const [id,name,season,harvest] of months){const b=document.createElement('button');b.type='button';b.dataset.month=id;b.innerHTML=name+'<small>'+season+'</small>';b.onclick=()=>open(id);grid.append(b)}
-function open(id='all'){if(id!=='all'&&!months.some(m=>m[0]===id))id='all';if(!reader.hidden){remember();if(routeCandidate)writeRoute(routeCandidate)}hideChartPages();reader.hidden=true;startup.hidden=true;picker.hidden=true;pickerStage=-1;page.hidden=false;for(const b of grid.children)b.setAttribute('aria-pressed',String(b.dataset.month===id));for(const b of wheelControls)b.setAttribute('aria-pressed',String(b.dataset.wheelMonth===id));const m=months.find(m=>m[0]===id);detail.innerHTML=(m?'<h2>'+m[1]+'</h2><p>Typical season in the land of Israel: '+m[3]+'.</p>':'<h2>Annual festival cycle</h2>')+festivals.filter(f=>id==='all'||f[0]===id).map(f=>'<article id="hc-festival-'+festivals.indexOf(f)+'"><h3 tabindex="-1">'+f[1]+'</h3><small>'+f[2]+'</small><p>'+f[3]+'</p><p>'+f[4].join(' · ')+'</p></article>').join('')+(m&&!festivals.some(f=>f[0]===id)?'<p>No annual festival listed here for this month.</p>':'')+(m?'<button id="hc-all">Show all festivals</button>':'');detail.querySelector('#hc-all')?.addEventListener('click',()=>open());writeRoute('#charts/hebrew-calendar'+(id==='all'?'':'/'+id));}
+function select(id,festival=null){
+ state={id,festival};paint();
+ const stem=year.value==='common'&&lengths.value==='regular'?'':year.value+'~'+lengths.value+'~';
+ const target=festival===null?id:'f-'+festivalKeys[festival];
+ writeRoute('#charts/hebrew-calendar'+(stem||target!=='all'?'/'+stem+target:''));
+}
+function open(token=''){
+ const [y,l,t]=token.includes('~')?token.split('~'):['common','regular',token||'all'];
+ year.value=y==='leap'?'leap':'common';lengths.value=['short','long'].includes(l)?l:'regular';
+ if(!reader.hidden){remember();if(routeCandidate)writeRoute(routeCandidate)}
+ hideChartPages();reader.hidden=true;startup.hidden=true;picker.hidden=true;pickerStage=-1;page.hidden=false;
+ draw();const fi=t?.startsWith('f-')?festivalKeys.indexOf(t.slice(2)):-1;
+ select(fi>=0?fMonth(fi):calendar.some(m=>m.id===t)?t:'all',fi>=0?fi:null);
+}
+function changePattern(){
+ draw();const {id,festival}=state;
+ select(festival===null?(calendar.some(m=>m.id===id)?id:id==='adar'||id.startsWith('adar-')?(year.value==='leap'?'adar-ii':'adar'):'all'):fMonth(festival),festival);
+}
+year.onchange=changePattern;lengths.onchange=changePattern;
 function close(){page.hidden=true;if(active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus();remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
 page.querySelector('#hc-close').onclick=close;page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('directbible-open-calendar',()=>open());chartRoutes.set('hebrew-calendar',open);
 })();
