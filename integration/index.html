@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.16">
+<meta name="directbible-version" content="0.3.17">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -332,6 +332,16 @@ function enforceVisualStandard(){
  #reader-controls .db-ot-layer-grid legend{font:600 .84rem system-ui;padding:0 .25rem;color:var(--ink)}
  #reader-controls .db-ot-layer-grid label{display:flex;align-items:center;gap:.35rem;margin:0;min-width:0;font-size:.8rem;overflow-wrap:anywhere;cursor:pointer}
  #reader-controls .db-ot-layer-grid input{flex:none;margin:0}
+ /* Only the selected witnesses display layer controls. Hidden layers retain their settings. */
+ .db-ot-layer-grid > fieldset[data-db-layers][hidden]{display:none!important}
+ .db-ot-layer-grid[data-db-layer-count="1"] > fieldset[data-db-layers]{grid-column:1/-1}
+ @media(min-width:1000px){
+  #reader-controls .db-ot-layer-grid[data-db-layer-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #reader-controls .db-ot-layer-grid[data-db-layer-count="3"] > fieldset[data-db-layers]{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+ }
+ @media(max-width:999px){
+  .db-ot-layer-grid[data-db-layer-count="3"] > #db-isaiah-layers{grid-column:1/-1}
+ }
  #reader-controls .lab-tools{display:flex;gap:.4rem;margin-top:.65rem;padding-top:.65rem;justify-content:flex-start}
  #reader-controls .lab-tools button{flex:0 1 auto;border:1px solid var(--line);text-decoration:none;min-height:36px;padding:.35rem .7rem}
  #passages,#source-credits{box-sizing:border-box;width:calc(100% - 2 * var(--db-gutter));max-width:calc(var(--db-width) - 2 * var(--db-gutter))!important;margin-inline:auto}
@@ -370,6 +380,25 @@ function enforceVisualStandard(){
  const readingLabel=controls.querySelector('label[for="reading-mode"]'),readingSelect=controls.querySelector('#reading-mode');
  if(readingLabel&&readingSelect){reading.hidden=true;reading.append(readingLabel,readingSelect);settings.append(reading)}
  const layers=doc.createElement('div');layers.className='db-ot-layer-grid';layers.append(...controls.querySelectorAll(':scope > fieldset'));settings.append(layers);
+ for(const key of ['mt','lxx']){
+  const group=layers.querySelector('input[data-toggle^="'+key+'."]')?.closest('fieldset');
+  if(group)group.dataset.dbLayers=key;
+ }
+ function syncLayerGroups(){
+  const isaiah=layers.querySelector('#db-reading-witnesses:not([hidden])');
+  const nativeMode=readingSelect?.value;
+  const selected=isaiah?[...isaiah.querySelectorAll('input:checked')].map(input=>input.id.replace('db-reading-','')):
+   ['mt','lxx'].filter(key=>key==='mt'?nativeMode!=='lxx':nativeMode!=='mt');
+  layers.dataset.dbLayerCount=String(selected.length);
+  for(const group of layers.querySelectorAll(':scope > fieldset[data-db-layers]')){
+   const hide=!selected.includes(group.dataset.dbLayers);
+   if(group.hidden!==hide)group.hidden=hide;
+  }
+ }
+ layers.addEventListener('change',syncLayerGroups);
+ new doc.defaultView.MutationObserver(records=>{
+  if(records.some(record=>record.target.id==='db-reading-witnesses'||record.target===layers))syncLayerGroups();
+ }).observe(layers,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
  if(readingSelect){
   // Keep the native select as the routing/storage API; only replace its presentation.
   const witnesses=doc.createElement('fieldset');witnesses.id='db-native-reading-witnesses';
@@ -393,6 +422,7 @@ function enforceVisualStandard(){
    readingSyncPending=false;
    checks.mt.checked=readingSelect.value!=='lxx';
    checks.lxx.checked=readingSelect.value!=='mt';
+   syncLayerGroups();
   }
   function queueNativeWitnesses(){
    if(readingSyncPending)return;

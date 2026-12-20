@@ -18,6 +18,7 @@ export async function verifyIsaiahScroll(browser,root){
    const frame=page.frameLocator('#reader'), modes=['mt','lxx','scroll'];
    const witness=k=>frame.locator('#db-reading-'+k);
    const native=k=>frame.locator(`.study-card section[data-tradition="${k}"]:visible`);
+   const layerGroup=k=>frame.locator('fieldset[data-db-layers="'+k+'"]');
    const primary=frame.locator('.study-card main > .db-isaiah-column:visible');
    const verse=(c,v)=>frame.locator(`[data-isaiah-id="mt/wlc/Isa/${c}/${v}"]`);
    const manuscriptGroup=frame.getByRole('group',{name:'Manuscript images',exact:true});
@@ -34,6 +35,7 @@ export async function verifyIsaiahScroll(browser,root){
     for(const k of modes){
      await frame.locator('#db-reading-'+k+(selected.includes(k)?':checked':':not(:checked)')).waitFor();
      await (k==='scroll'?primary:native(k)).first().waitFor({state:selected.includes(k)?'visible':'hidden'});
+     await layerGroup(k).waitFor({state:selected.includes(k)?'visible':'hidden'});
     }
     await page.waitForFunction(v=>new URLSearchParams(location.hash.split('?')[1]).get('witnesses')===v,selected.join(','));
    }
@@ -49,9 +51,17 @@ export async function verifyIsaiahScroll(browser,root){
    await readingGroup.waitFor({state:'hidden'});
    assert.equal(await nativeGroup.getByRole('checkbox').count(),2);
    assert.ok(await nativeMT.isChecked()&&await nativeLXX.isChecked());
+   const lxxLiteral=layerGroup('lxx').locator('[data-toggle="lxx.literal"]');
+   await lxxLiteral.uncheck();
    await nativeLXX.uncheck();await native('lxx').first().waitFor({state:'hidden'});
+   await layerGroup('lxx').waitFor({state:'hidden'});
+   await layerGroup('mt').waitFor();
+   assert.equal(await nativeGroup.getByRole('checkbox').count(),2);
    await nativeMT.click();assert.ok(await nativeMT.isChecked(),'Keep at least one native witness selected');
    await nativeLXX.check();await native('lxx').first().waitFor();
+   await layerGroup('lxx').waitFor();
+   assert.equal(await lxxLiteral.isChecked(),false,'Hiding LXX must preserve its literal layer setting');
+   await lxxLiteral.check();
    assert.equal(requests.length,0,'Do not request scroll assets outside Isaiah');
    await go('isaiah/1/2','?reading=mt&manuscripts=none');await check(['mt']);
    await readingGroup.waitFor();
@@ -79,6 +89,12 @@ export async function verifyIsaiahScroll(browser,root){
    const scrollLayers=settings.getByRole('group',{name:'Hebrew Great Isaiah Scroll',exact:true});
    await scrollLayers.waitFor();
    assert.equal(await scrollLayers.getByRole('checkbox').count(),4);
+   const scrollLiteral=scrollLayers.locator('#show-great-isaiah-literal');
+   await scrollLiteral.uncheck();
+   await witness('scroll').uncheck();await check(['mt','lxx']);
+   await witness('scroll').check();await check(modes);
+   assert.equal(await scrollLiteral.isChecked(),false,'Hiding the Scroll must preserve its literal layer setting');
+   await scrollLiteral.check();
    await manuscriptGroup.waitFor();
    for(const id of ['show-leningrad','show-alexandrinus','show-great-isaiah-scroll']){
     assert.equal(await manuscriptGroup.locator('#'+id).count(),1);
@@ -108,6 +124,7 @@ export async function verifyIsaiahScroll(browser,root){
    assert.equal(requests.filter(u=>u.includes('/verse-images/')).length,0);
    const oldPanel=await panel.elementHandle();
    await photo.check();await oldPanel.waitForElementState('hidden');await bring(panel);
+   await page.waitForFunction(()=>new URLSearchParams(location.hash.split('?')[1]).get('scrollphoto')==='on');
    const img=panel.locator('img[src$="01-02-c01.webp"]');
    await bring(img);await img.evaluate(im=>im.decode());
    const bytes=await (await page.request.get(new URL('isaiah-scroll/'+exactImage,root).href)).body();
