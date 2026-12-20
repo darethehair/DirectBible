@@ -19,12 +19,19 @@ export function zipStore(entries){
 }
 const xhtml=(title,body)=>'<?xml version="1.0" encoding="UTF-8"?>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="en" lang="en"><head><title>'+xml(title)+'</title><link rel="stylesheet" type="text/css" href="style.css"/></head><body>'+body+'</body></html>';
 const css='body{font-family:serif;line-height:1.5}h1,h2,h3,h4{break-after:avoid}p{margin:.4em 0}section{margin:.8em 0}small{display:block;font-size:.8em}sup{font-size:.65em}.original-mt{text-align:right}.editorial-overview{border-inline-start:2px solid #888;padding-inline-start:.6em;font-size:.9em}.source-attribution{font-size:.85em}a{color:inherit}';
-export function makeEpub(title,sections,{identifier='urn:uuid:'+globalThis.crypto.randomUUID(),modified=new Date().toISOString().replace(/\.\d+Z$/,'Z')}={}){
+export function makeEpub(title,sections,{identifier='urn:uuid:'+globalThis.crypto.randomUUID(),modified=new Date().toISOString().replace(/\.\d+Z$/,'Z'),paleo=null}={}){
  if(!sections.length)throw Error('No publication sections');
  const items=sections.map((s,i)=>({id:'s'+i,file:'section-'+(i+1)+'.xhtml',...s}));
- const nav=xhtml('Contents','<nav epub:type="toc" id="toc"><h1>Contents</h1><ol>'+items.map(s=>'<li><a href="'+s.file+'">'+xml(s.title)+'</a></li>').join('')+'</ol></nav>');
- const opf='<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="pubid"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="pubid">'+xml(identifier)+'</dc:identifier><dc:title>'+xml(title)+'</dc:title><dc:language>en</dc:language><dc:creator>AI Direct Bible Translation (AIDBT)</dc:creator><meta property="dcterms:modified">'+xml(modified)+'</meta></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="css" href="style.css" media-type="text/css"/>'+items.map(s=>'<item id="'+s.id+'" href="'+s.file+'" media-type="application/xhtml+xml"/>').join('')+'</manifest><spine>'+items.map(s=>'<itemref idref="'+s.id+'"/>').join('')+'</spine></package>';
- return zipStore([['mimetype','application/epub+zip'],['META-INF/container.xml','<?xml version="1.0" encoding="UTF-8"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="EPUB/package.opf" media-type="application/oebps-package+xml"/></rootfiles></container>'],['EPUB/package.opf',opf],['EPUB/nav.xhtml',nav],['EPUB/style.css',css],...items.map(s=>['EPUB/'+s.file,xhtml(s.title,s.body)])]);
+ const fontName='NotoSansPhoenician-Regular.ttf',licenseName='phoenician-license.xhtml';
+ const hasPaleo=sections.some(s=>/class="paleo-export"/.test(s.body));
+ if(hasPaleo&&(!(paleo?.font instanceof Uint8Array)||!/SIL OPEN FONT LICENSE/.test(paleo.license||'')))throw Error('Missing Paleo-Hebrew font or license');
+ const extraCss=hasPaleo?'@font-face{font-family:DirectBiblePaleo;src:url("'+fontName+'") format("truetype")} .paleo-export{font-family:DirectBiblePaleo,serif;font-size:1.18em}.font-license{overflow-wrap:anywhere;white-space:pre-wrap}':'';
+ const extraManifest=hasPaleo?'<item id="paleo-font" href="'+fontName+'" media-type="font/ttf"/><item id="paleo-license" href="'+licenseName+'" media-type="application/xhtml+xml"/>':'';
+ const extraFiles=hasPaleo?[['EPUB/'+fontName,paleo.font],['EPUB/'+licenseName,xhtml('Paleo-Hebrew font license','<h1>Paleo-Hebrew font license</h1><pre class="font-license">'+xml(paleo.license)+'</pre>')]]:[];
+
+ const nav=xhtml('Contents','<nav epub:type="toc" id="toc"><h1>Contents</h1><ol>'+items.map(s=>'<li><a href="'+s.file+'">'+xml(s.title)+'</a></li>').join('')+(hasPaleo?'<li><a href="'+licenseName+'">Paleo-Hebrew font license</a></li>':'')+'</ol></nav>');
+ const opf='<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="pubid"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="pubid">'+xml(identifier)+'</dc:identifier><dc:title>'+xml(title)+'</dc:title><dc:language>en</dc:language><dc:creator>AI Direct Bible Translation (AIDBT)</dc:creator><meta property="dcterms:modified">'+xml(modified)+'</meta></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="css" href="style.css" media-type="text/css"/>'+items.map(s=>'<item id="'+s.id+'" href="'+s.file+'" media-type="application/xhtml+xml"/>').join('')+extraManifest+'</manifest><spine>'+items.map(s=>'<itemref idref="'+s.id+'"/>').join('')+(hasPaleo?'<itemref idref="paleo-license" linear="no"/>':'')+'</spine></package>';
+ return zipStore([['mimetype','application/epub+zip'],['META-INF/container.xml','<?xml version="1.0" encoding="UTF-8"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="EPUB/package.opf" media-type="application/oebps-package+xml"/></rootfiles></container>'],['EPUB/package.opf',opf],['EPUB/nav.xhtml',nav],['EPUB/style.css',css+extraCss],...extraFiles,...items.map(s=>['EPUB/'+s.file,xhtml(s.title,s.body)])]);
 }
 // Flatten only layout containers; preserve Scripture paragraphs, notes and inline anchors.
 export function publicationSections(doc,title){
@@ -49,7 +56,7 @@ export function publicationSections(doc,title){
  for(const g of groups){
   for(const e of g.wrapper.querySelectorAll('*')){
    for(const a of [...e.attributes])if(!['id','class','dir','lang','href'].includes(a.name))e.removeAttribute(a.name);
-   if(e.matches('.original-mt span')){e.setAttribute('dir','rtl');e.removeAttribute('lang')}
+   if(e.matches('.original-mt span')){e.setAttribute('dir','rtl');if(e.classList.contains('paleo-export'))e.setAttribute('xml:lang',e.getAttribute('lang'));else e.removeAttribute('lang')}
    if(e.tagName==='A'){
     const h=e.getAttribute('href')||'';
     if(h.startsWith('#')){let key=h.slice(1);try{key=decodeURIComponent(key)}catch{}const a=anchors.get(key);if(a)e.setAttribute('href',a.file+'#'+a.id);else e.removeAttribute('href')}
@@ -60,6 +67,6 @@ export function publicationSections(doc,title){
  const serialize=node=>{if(node.nodeType===3)return xml(node.textContent);if(node.nodeType!==1)return '';const tag=node.localName;if(['script','style','img','svg','figure','button','nav','footer'].includes(tag))return '';const attrs=[...node.attributes].map(a=>' '+a.name+'="'+xml(a.value)+'"').join('');if(['br','hr'].includes(tag))return '<'+tag+attrs+'/>';return '<'+tag+attrs+'>'+[...node.childNodes].map(serialize).join('')+'</'+tag+'>'};
  return groups.filter(g=>g.nodes.length).map(g=>({title:g.title,body:serialize(g.wrapper)}));
 }
-export function downloadPublication(doc,title){
- const blob=makeEpub('DirectBible — '+title,publicationSections(doc,title));const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='DirectBible-'+title.replace(/[^\p{L}\p{N}.-]+/gu,'-')+'.epub';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+export function downloadPublication(doc,title,options){
+ const blob=makeEpub('DirectBible — '+title,publicationSections(doc,title),options);const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='DirectBible-'+title.replace(/[^\p{L}\p{N}.-]+/gu,'-')+'.epub';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
 }

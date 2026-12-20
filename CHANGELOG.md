@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.19] — 2026-12-20
+
+- Offer optional Paleo-Hebrew lettering for Hebrew MT in PDF and EPUB with the bundled OFL font embedded; preserve pointed Hebrew by default and leave Aramaic and Greek unchanged.
+
 ## [0.3.18] — 2026-12-20
 
 - Add Biblical History in World Context: seven color-coded lanes on one BCE/CE axis, with date windows, filters, selectable event details, Scripture and artifact citations, and shareable views.
