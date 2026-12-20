@@ -73,8 +73,10 @@ Every public release follows the [documentation and attribution checklist](../AG
 
 ## OT and NT reader parity
 
-The v0.3.20 candidate aligns the shared reading controls and introduces passage-based OT Listen: MT or LXX Direct English, LXX Greek, and experimental MT Hebrew. Modern Greek/Hebrew pronunciation is labeled. Remaining work includes physical-device/offline acceptance, Aramaic and Great Isaiah Scroll audio, and any curated OT reading plans. The existing NT-specific plans remain intact.
+v0.3.20 introduced passage-based OT Listen: MT or LXX Direct English, LXX Greek, and experimental MT Hebrew. Modern Greek/Hebrew pronunciation is labeled. v0.3.23 adds the Great Isaiah Scroll’s Direct English as a separate Isaiah source; it never substitutes MT. Remaining work includes physical-device/offline acceptance, Biblical Aramaic audio and any curated OT reading plans. Existing NT-specific plans are unchanged.
 
 ## Personal English narrator maintenance
 
 v0.3.22 restores Live English chapter playback in the compressed unified NT reader and adds named saved voices to the NT playback selector. It keeps creation and management separate, loads models on Play, and asks before first substantial downloads for NT/OT live speech. No new model or corpus is added. Physical-device acceptance remains useful.
+
+v0.3.23 opens the player directly from Listen and adds compact Play/Pause/Resume while reading controls are hidden. Personal English voices work in OT and NT, with simpler separate recording and local preview. Existing recorded NT voices stay separate.

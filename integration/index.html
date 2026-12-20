@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.22">
+<meta name="directbible-version" content="0.3.23">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -485,7 +485,17 @@ function enforceVisualStandard(){
   link.onclick=e=>{e.preventDefault();dismiss();location.hash=route};explore.append(link,doc.createElement('br'));
  }
  group('Explore',[explore]);
- group('Listen',[buildOTListen(doc,panel)]);
+ const listenDialog=doc.createElement('dialog');listenDialog.id='db-ot-listen';listenDialog.setAttribute('aria-labelledby','db-ot-listen-title');
+ const listenHeader=doc.createElement('div');listenHeader.className='lab-head';
+ const listenTitle=doc.createElement('h2');listenTitle.id='db-ot-listen-title';listenTitle.textContent='Listen';
+ const listenClose=doc.createElement('button');listenClose.type='button';listenClose.textContent='Close';
+ listenClose.onclick=()=>listenDialog.close();listenHeader.append(listenTitle,listenClose);listenDialog.append(listenHeader);
+ doc.body.append(listenDialog);
+ listenDialog.append(buildOTListen(doc,listenDialog));
+ const listenButton=doc.createElement('button');listenButton.type='button';listenButton.textContent='Listen';
+ listenButton.setAttribute('aria-haspopup','dialog');listenButton.setAttribute('aria-controls',listenDialog.id);
+ listenButton.onclick=()=>{if(!listenDialog.open)listenDialog.showModal()};bar.append(listenButton);
+
  const pick=doc.querySelector('#pick-word');
  if(pick)new doc.defaultView.MutationObserver(()=>{if(pick.getAttribute('aria-pressed')==='true')dismiss()}).observe(pick,{attributes:true,attributeFilter:['aria-pressed']});
  panel.addEventListener('click',e=>{if(e.target.closest('#word-results a'))dismiss()});
@@ -494,9 +504,24 @@ function enforceVisualStandard(){
 function buildOTListen(doc,panel){
  const win=doc.defaultView;
  const el=(tag,text)=>{const n=doc.createElement(tag);if(text)n.textContent=text;return n};
- const block=el('div'),hint=el('p','Live on this device. The first model download needs internet. Greek and Hebrew use modern pronunciation. Biblical Aramaic and Great Isaiah Scroll audio are not supported.');
- const label=el('label','Voice and text '),choice=el('select');
+ const block=el('div'),hint=el('p','Live on this device. The first model download needs internet. Greek and Hebrew use modern pronunciation. Biblical Aramaic audio is not supported.');
+ const label=el('label','Read aloud '),choice=el('select');
  for(const [value,title] of [['english-mt','English — Hebrew MT translation'],['english-lxx','English — Greek LXX translation'],['greek','Greek — Swete LXX (experimental modern pronunciation)'],['hebrew','Hebrew — MT (experimental modern pronunciation)']])choice.add(new Option(title,value));
+ const scrollOption=new win.Option('English — Great Isaiah Scroll','english-scroll');
+ function isaiahSelections(){
+  const lxxOnly=doc.getElementById('reading-mode')?.value==='lxx';
+  const selector='section[data-tradition="mt"][data-verse-id]'+(lxxOnly?'':':not([hidden])');
+  const ids=[...doc.querySelectorAll('.study-card:not([hidden]) '+selector)].map(n=>n.dataset.verseId);
+  return ids.every(id=>/^mt\/wlc\/Isa\/\d+\/\d+$/.test(id))?[...new Set(ids)]:[];
+ }
+ function scrollAvailability(){
+  if(isaiahSelections().length){if(!scrollOption.parentNode)choice.append(scrollOption)}
+  else scrollOption.remove();
+ }
+ const passageRoot=doc.getElementById('passages');
+ if(passageRoot)new win.MutationObserver(scrollAvailability).observe(passageRoot,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','data-verse-id']});
+ doc.addEventListener('change',()=>win.requestAnimationFrame(scrollAvailability));
+ scrollAvailability();
  label.append(choice);
  const start=el('button','Listen to this passage');start.type='button';
  const stop=el('button','Stop');stop.type='button';stop.disabled=true;
@@ -504,19 +529,95 @@ function buildOTListen(doc,panel){
  const audio=el('audio');audio.controls=true;audio.hidden=true;audio.preload='none';
  const loadBox=el('p','For Hebrew model/device settings, open the ');
  const lab=el('a','Streaming speech lab');lab.href=new URL('nt/streaming-lab/',location.href).href;lab.target='_blank';lab.rel='noopener';
- loadBox.append(lab,'.');block.append(hint,label,start,stop,status,audio,loadBox);
- let worker,loadedPocket,exchangeCount=0,controller,clipURL,navObserver,sequence=0;
+ loadBox.append(lab,'.');
+ const voiceLabel=el('label','Voice '),voice=el('select'),manage=el('button','Manage voices');
+ manage.type='button';voiceLabel.append(voice);
+ const key='directbible:saved-english-profile';
+ let profiles=[];
+ let preferred=win.localStorage.getItem(key)||'';
+ function reflectVoices(){
+  const english=choice.value.startsWith('english');
+  voice.replaceChildren(new win.Option(english?'Built-in English':'Built-in '+(choice.value==='greek'?'Greek':'Hebrew'),''));
+  if(english)for(const p of profiles)if(typeof p.name==='string'&&typeof p.id==='string'&&p.blob instanceof win.Blob)
+   voice.add(new win.Option(p.name+' · Saved live voice',p.id));
+  voice.value=english&&[...voice.options].some(o=>o.value===preferred)?preferred:'';
+  manage.hidden=!english;
+ }
+ async function refreshVoices(){
+  profiles=await dbLocalVoiceTransaction(win,'readonly',items=>items).catch(()=>[]);
+  reflectVoices();
+ }
+ voice.onchange=()=>{if(choice.value.startsWith('english')){
+  preferred=voice.value;
+  preferred?win.localStorage.setItem(key,preferred):win.localStorage.removeItem(key);
+ }};
+ choice.onchange=reflectVoices;
+ if(scrollOption.parentNode===choice)reflectVoices();
+ panel.addEventListener('toggle',()=>{if(panel.open)void refreshVoices()});
+ const record=dbRecordSample(doc,async(blob,name,report,signal)=>{
+  await dbVoiceSamples(win,blob);
+  signal.throwIfAborted();
+  const id=win.crypto.randomUUID();
+  report('Saving voice…',true);
+  await dbLocalVoiceTransaction(win,'readwrite',(items,store)=>{
+   signal.throwIfAborted();store.put([...items,{id,name,blob}],'profiles');
+  });
+  preferred=id;win.localStorage.setItem(key,id);await refreshVoices();
+ });
+ manage.onclick=()=>{cancel();record()};
+ reflectVoices();void refreshVoices();
+ block.append(hint,label,voiceLabel,manage,start,stop,status,audio,loadBox);
+ let worker,loadedPocket,exchangeCount=0,controller,clipURL,navObserver,sequence=0,paused=false;
+ const dock=el('aside');dock.id='db-ot-audio-dock';dock.setAttribute('aria-label','Narration');
+ const quick=el('button','▶ Play'),details=el('button','Voice'),miniStatus=el('span');
+ for(const button of [quick,details])button.type='button';
+ const dockStyle=el('style',
+  '#db-ot-audio-dock{position:fixed;inset:auto .75rem .65rem auto;z-index:30;display:flex;align-items:center;gap:.5rem;max-width:calc(100vw - 1.5rem);padding:.4rem .5rem;border:1px solid var(--line);border-radius:.75rem;background:var(--paper,var(--card,#fff));color:var(--ink,inherit);font:600 .82rem system-ui}'+
+  '#db-ot-listen{width:min(30rem,calc(100vw - 2rem));padding:1rem;border-radius:1rem;border:1px solid var(--line);background:var(--paper,var(--card,#fff));color:var(--ink,inherit)}#db-ot-listen::backdrop{background:#0008}#db-ot-listen .lab-head{display:flex;justify-content:space-between;align-items:center}#db-ot-listen label{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:.65rem 0}#db-ot-listen button{min-height:42px;margin:.2rem .3rem .2rem 0}'+
+  '#db-ot-audio-dock[hidden]{display:none!important}#db-ot-audio-dock button{min-height:42px;white-space:nowrap}#db-ot-audio-dock span{max-width:min(34vw,15rem);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#db-ot-audio-dock span:empty{display:none}');
+ doc.head.append(dockStyle);dock.append(quick,miniStatus,details);doc.body.append(dock);
+ details.onclick=()=>{if(!panel.open)panel.showModal()};
+ function reflect(){
+  quick.textContent=controller?(paused?'▶ Resume':'⏸ Pause'):'▶ Play';
+  quick.setAttribute('aria-label',controller?(paused?'Resume narration':'Pause narration'):'Play narration');
+  miniStatus.textContent=paused?'Paused':status.textContent;
+  miniStatus.title=status.textContent;
+  dock.hidden=panel.open||(!controller&&!doc.body.classList.contains('db-controls-collapsed'));
+ }
+ const dockObserver=new win.MutationObserver(reflect);
+ dockObserver.observe(status,{childList:true});
+ dockObserver.observe(doc.body,{attributes:true,attributeFilter:['class']});
+ panel.addEventListener('close',reflect);panel.addEventListener('toggle',reflect);
+ let resumeWait=null;
+ function waitIfPaused(signal){
+  if(!paused)return Promise.resolve();
+  return new Promise((resolve,reject)=>{
+   const abort=()=>{resumeWait=null;reject(signal.reason)};
+   if(signal.aborted)return abort();
+   resumeWait=()=>{signal.removeEventListener('abort',abort);resumeWait=null;resolve()};
+   signal.addEventListener('abort',abort,{once:true});
+  });
+ }
+ quick.onclick=()=>{
+  if(!controller){start.click();return}
+  paused=!paused;
+  if(paused)audio.pause();
+  else if(resumeWait)resumeWait();
+  else if(audio.hasAttribute('src'))audio.play().catch(()=>{paused=true;reflect()});
+  reflect();
+ };
+ reflect();
  function revoke(){if(clipURL){URL.revokeObjectURL(clipURL);clipURL=null}}
  function dispose(){worker?.terminate();worker=null;loadedPocket=null}
  function cancel(message,release=false){
-  const busy=exchangeCount>0;controller?.abort();if(release||busy)dispose();controller=null;navObserver?.disconnect();navObserver=null;audio.pause();audio.removeAttribute('src');audio.hidden=true;revoke();start.disabled=false;stop.disabled=true;choice.disabled=false;
+  const busy=exchangeCount>0;controller?.abort();if(release||busy)dispose();controller=null;paused=false;navObserver?.disconnect();navObserver=null;audio.pause();audio.removeAttribute('src');audio.hidden=true;revoke();start.disabled=false;stop.disabled=true;choice.disabled=false;voice.disabled=false;manage.disabled=false;
   if(message)status.textContent=message;
+  reflect();
  }
- panel.addEventListener('close',()=>cancel());
- win.addEventListener('pagehide',()=>cancel('',true));
+ win.addEventListener('pagehide',()=>{dockObserver.disconnect();cancel('',true)},{once:true});
  stop.onclick=()=>cancel('Playback stopped.');
  const engineAssets=new URL('nt/streaming-lab/',location.href);
- async function pocket(lang,signal,report){
+ async function pocket(lang,signal,report,profile){
   if(typeof WebAssembly!=='object'||(navigator.deviceMemory&&navigator.deviceMemory<=3)||/\bSM-T500\b/i.test(navigator.userAgent))throw Error('This device may not have enough resources for live speech. The speech lab has device diagnostics.');
   const riskKey='directbible:ot-voice-memory:'+lang;
   if(localStorage.getItem(riskKey))throw Error('Live speech previously ran out of resources on this browser. Try the speech lab for diagnostics.');
@@ -553,16 +654,46 @@ function buildOTListen(doc,panel){
     done({voice:defaultVoice,rate:manifest.sampleRate,defaults});
    }
   },120);
-  loadedPocket={lang,model:ready};
+  const activeProfile=loadedPocket?.profile;
+  loadedPocket={lang,model:ready,profile:activeProfile};
+  if(profile&&activeProfile!==profile.id){
+   if(!await dbVoiceAllowed('encoder',win,report,()=>!signal.aborted))throw Error('Voice encoder download declined.');
+   signal.throwIfAborted();report('Preparing saved voice: '+profile.name);
+   const samples=await dbVoiceSamples(win,profile.blob);
+   signal.throwIfAborted();
+   await exchange(++sequence,{kind:'clone',samples},(d,done)=>{if(d.kind==='cloned')done(true)},120);
+   loadedPocket.profile=profile.id;
+  }
+  // The existing worker uses its cloned conditioning for Float32Array voice inputs.
+  const picked=profile?new Float32Array(0):ready.voice;
   return async text=>{
    const frames=[];
-   return exchange(++sequence,{kind:'speak',text,voice:ready.voice,decodeSteps:ready.defaults.decodeSteps,temperature:ready.defaults.temperature},(d,done)=>{
+   return exchange(++sequence,{kind:'speak',text,voice:picked,decodeSteps:ready.defaults.decodeSteps,temperature:ready.defaults.temperature},(d,done)=>{
     if(d.kind==='frame')frames.push({rate:ready.rate,samples:d.frame});
     if(d.kind==='done'){if(!frames.length)throw Error('The voice produced no audio.');done(frames)}
    },45);
   };
  }
  async function records(selected,signal){
+  if(selected==='english-scroll'){
+   const ids=isaiahSelections();
+   if(!ids.length)throw Error('Open a passage in Isaiah to hear the Great Isaiah Scroll.');
+   if(ids.length>40)throw Error('For live speech, select 40 or fewer native verses at a time.');
+   const verses=[];
+   for(const id of ids){
+    signal.throwIfAborted();
+    const [,chapter,verse]=/^mt\/wlc\/Isa\/(\d+)\/(\d+)$/.exec(id)||[];
+    const path='isaiah-scroll/chapters/'+Number(chapter)+'.json';
+    const rows=await comparisonResource(path,()=>comparisonJSON(path));
+    const row=rows[String(Number(verse))]?.witness;
+    const spans=row?.alignment?.spans;
+    const text=row?.id==='1QIsa-a/Isa/'+chapter+'/'+verse&&Array.isArray(spans)&&spans.every(x=>typeof x.text==='string')?spans.map(x=>x.text).join(''):'';
+    const ref='Isaiah '+chapter+':'+verse;
+    if(typeof text!=='string'||!text.trim())throw Error('No Great Isaiah Scroll text for '+ref+'. No other text was substituted.');
+    verses.push({ref,text});
+   }
+   return verses;
+  }
   const edition=['greek','english-lxx'].includes(selected)?'lxx':'mt';
   const saved=JSON.parse(localStorage.getItem('dgt-ot-location')||'[]');
   const anchor=saved[6]||((saved[5]==='lxx')?'lxx':'mt');
@@ -605,8 +736,11 @@ function buildOTListen(doc,panel){
   });
  }
  start.onclick=async()=>{
-  cancel();const current=new AbortController(),signal=current.signal;controller=current;start.disabled=true;choice.disabled=true;stop.disabled=false;
-  const selected=choice.value,report=msg=>{if(controller===current)status.textContent=msg};
+  cancel();const current=new AbortController(),signal=current.signal;controller=current;start.disabled=true;choice.disabled=true;voice.disabled=true;manage.disabled=true;stop.disabled=false;
+  const selected=choice.value,selectedVoice=voice.value;
+  const profile=selected.startsWith('english')&&selectedVoice?profiles.find(p=>p.id===selectedVoice):null;
+  const report=msg=>{if(controller===current)status.textContent=msg};
+  reflect();
   const passage=doc.getElementById('passages');
   if(passage){navObserver=new win.MutationObserver(records=>{if(records.some(r=>r.target===passage&&r.type==='childList'))cancel('Playback stopped when the passage changed.');});navObserver.observe(passage,{childList:true})}
   try{
@@ -620,12 +754,12 @@ function buildOTListen(doc,panel){
    if(selected==='greek'){
     runner=text=>greekSpeech.synthesize(text,{signal,status:msg=>report('Preparing Greek · '+msg)});
    }else{
-    const model=await pocket(selected==='hebrew'?'hebrew':'english',signal,report);
+    const model=await pocket(selected==='hebrew'?'hebrew':'english',signal,report,profile);
     runner=async text=>waveBlob(await model(text));
    }
    for(const [i,verse] of verses.entries()){
-    signal.throwIfAborted();report('Preparing '+verse.ref+' · '+(i+1)+' / '+verses.length);
-    const blob=await runner(verse.text);signal.throwIfAborted();
+    signal.throwIfAborted();await waitIfPaused(signal);report('Preparing '+verse.ref+' · '+(i+1)+' / '+verses.length);
+    const blob=await runner(verse.text);signal.throwIfAborted();await waitIfPaused(signal);
     report('Playing '+verse.ref+' · '+(i+1)+' / '+verses.length);await listenTo(blob,signal);
    }
    if(controller===current)cancel('Passage finished.');
@@ -1589,6 +1723,177 @@ async function dbVoiceAllowed(kind,win=window,report=()=>{},valid=()=>true){
 }
 // The compressed Pages package has no raw NT chapters. Bridge the legacy
 // narration player's chapter-only lookups without changing native text or voice storage.
+// Shared private recorder. Save is injected so the current NT and OT engines
+// can keep their existing profile format and compatibility checks.
+function dbLocalVoiceTransaction(win,mode,visit){
+ return new Promise((resolve,reject)=>{
+  const request=win.indexedDB.open('dgt-streaming-private-voice',1);
+  request.onupgradeneeded=()=>request.result.createObjectStore('voice');
+  request.onerror=()=>reject(request.error);
+  request.onsuccess=()=>{
+   const db=request.result,tx=db.transaction('voice',mode);
+   let value;
+   tx.oncomplete=()=>{db.close();resolve(value)};
+   tx.onabort=tx.onerror=()=>{db.close();reject(tx.error||Error('Voice storage was not updated.'))};
+   const store=tx.objectStore('voice'),get=store.get('profiles');
+   get.onsuccess=()=>{
+    try{value=visit(Array.isArray(get.result)?get.result:[],store)}catch(e){reject(e);tx.abort()}
+   };
+  };
+ });
+}
+async function dbVoiceSamples(win,blob){
+ if(blob.size>40*1024*1024)throw Error('Choose a sample smaller than 40 MB.');
+ const ac=new win.AudioContext();
+ let decoded;
+ try{decoded=await ac.decodeAudioData(await blob.arrayBuffer())}finally{await ac.close().catch(()=>{})}
+ if(decoded.duration<3)throw Error('Use at least three seconds of clear speech.');
+ const limit=Math.min(decoded.length,Math.floor(20*decoded.sampleRate));
+ const mix=new Float32Array(limit);
+ for(let c=0;c<decoded.numberOfChannels;c++){
+  const channel=decoded.getChannelData(c);
+  for(let i=0;i<limit;i++)mix[i]+=channel[i]/decoded.numberOfChannels;
+ }
+ if(!mix.some(x=>Math.abs(x)>.01))throw Error('No audible signal detected. Try another recording.');
+ const rate=24000;
+ if(decoded.sampleRate===rate)return mix;
+ const offline=new win.OfflineAudioContext(1,Math.floor(limit*rate/decoded.sampleRate),rate);
+ const buf=offline.createBuffer(1,limit,decoded.sampleRate),source=offline.createBufferSource();
+ buf.copyToChannel(mix,0);source.buffer=buf;source.connect(offline.destination);source.start();
+ return (await offline.startRendering()).getChannelData(0);
+}
+
+function dbRecordSample(doc,save,advanced){
+ const win=doc.defaultView;
+ const make=(tag,label,id)=>{const n=doc.createElement(tag);if(label)n.textContent=label;if(id)n.id=id;if(tag==='button')n.type='button';return n};
+ const panel=make('dialog','','db-record-voice'),title=make('h2','Record a voice','db-record-voice-title');
+ panel.setAttribute('aria-labelledby',title.id);
+ const lead=make('p','Speak naturally for 10–20 seconds. Read this sample or use your own words.');
+ const prompt=make('blockquote','The morning was quiet. I opened the window and listened to the rain.');
+ const agree=make('label'),consent=make('input');consent.type='checkbox';
+ agree.append(consent,doc.createTextNode(' This is my voice, or I have explicit permission to use it.'));
+ const start=make('button','Start recording'),stop=make('button','Stop recording'),importBtn=make('button','Import audio');
+ const importFile=make('input');importFile.hidden=true;importFile.type='file';importFile.accept='audio/*,.wav,.ogg,.m4a,.mp3,.webm';
+ const timer=make('output'),meter=make('meter');meter.min=0;meter.max=1;meter.setAttribute('aria-label','Microphone level');
+ const preview=make('audio');preview.controls=true;preview.preload='metadata';
+ const nameLabel=make('label','Voice name '),name=make('input');name.maxLength=80;name.autocomplete='off';nameLabel.append(name);
+ const saveBtn=make('button','Save & use voice'),again=make('button','Record again');
+ const cancel=make('button','Cancel'),status=make('p','');status.setAttribute('role','status');
+ const privacy=make('p','Your recording stays on this device. A first model download still asks first.');
+ panel.className='voice-dialog';
+ const css=make('style');
+ css.textContent='#db-record-voice{max-width:min(30rem,calc(100vw - 2rem));background:var(--paper,var(--card,#fff));color:var(--ink,#131922);border:1px solid var(--line,#bcc3cc);border-radius:1rem;padding:clamp(.9rem,4vw,1.4rem);font:1rem/1.5 system-ui}'+
+ '#db-record-voice::backdrop{background:#0008}#db-record-voice [hidden]{display:none!important}#db-record-voice h2{margin:0;font-size:1.3rem}'+
+ '#db-record-voice label,#db-record-voice audio,#db-record-voice meter{display:block;width:100%;margin:.65rem 0}#db-record-voice input:not([type=checkbox]){max-width:100%;width:100%}'+
+ '#db-record-voice button{min-height:44px;margin:.3rem .35rem .2rem 0;padding:.45rem .7rem}#db-record-voice blockquote{margin:.75rem 0;padding:.7rem 1rem;border-inline-start:3px solid var(--accent,#3576bb)}'+
+ '#db-record-voice output{font-size:1.65rem;font-variant-numeric:tabular-nums}#db-record-voice p[role=status]:empty{display:none}';
+ doc.head.append(css);
+ panel.append(title,lead,prompt,agree,start,importBtn,importFile,timer,meter,stop,preview,nameLabel,again,saveBtn,cancel,status,privacy);
+ if(advanced){
+  const tools=make('button','Saved voices & diagnostics');
+  tools.onclick=()=>{reset(true);advanced()};agree.after(tools);
+ }
+ doc.body.append(panel);
+ let state='setup',sample=null,stream,context,recorder,url,interval,deadline,token=0,saveAbort=null,committing=false;
+ function inspect(next){
+  state=next;const setup=next==='setup',recording=next==='recording',review=next==='review'||next==='saving';
+  title.textContent=recording?'Recording':review?'Review your sample':'Record a voice';
+  for(const n of [agree,start,importBtn])n.hidden=!setup;
+  const ready=setup&&consent.checked;start.disabled=!ready;importBtn.disabled=!ready;
+  for(const n of [timer,meter,stop])n.hidden=!recording;
+  for(const n of [preview,nameLabel,again,saveBtn])n.hidden=!review;
+  lead.hidden=prompt.hidden=review;
+  name.disabled=again.disabled=next==='saving';saveBtn.disabled=next==='saving'||!name.value.trim();
+  cancel.textContent=recording?'Discard':'Cancel';cancel.disabled=committing;
+ }
+ function release(){
+  win.clearInterval(interval);win.clearTimeout(deadline);
+  stream?.getTracks().forEach(track=>track.stop());stream=null;
+  if(context)void context.close().catch(()=>{});context=null;
+ }
+ function clearSample(){
+  preview.pause();preview.removeAttribute('src');
+  if(url)win.URL.revokeObjectURL(url);url=null;sample=null;
+ }
+ function reset(close=false){
+  token++;saveAbort?.abort();saveAbort=null;committing=false;
+  if(recorder?.state==='recording')recorder.stop();
+  recorder=null;release();clearSample();status.textContent='';importFile.value='';name.value='';consent.checked=false;
+  inspect('setup');
+  if(close&&panel.open)panel.close();
+ }
+ function review(blob){
+  clearSample();
+  sample=blob;url=win.URL.createObjectURL(blob);preview.src=url;
+  inspect('review');name.focus();
+ }
+ async function begin(){
+  if(state!=='setup'||!consent.checked||start.disabled)return;
+  const run=++token;start.disabled=importBtn.disabled=true;
+  status.textContent='Waiting for microphone access…';
+  let input;
+  try{
+   if(!win.navigator.mediaDevices?.getUserMedia||!win.MediaRecorder)throw Error('Recording is unavailable in this browser. Try importing an audio sample.');
+   input=await win.navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}});
+   if(run!==token||!panel.open){input.getTracks().forEach(x=>x.stop());return}
+   stream=input;
+   const pieces=[];recorder=new win.MediaRecorder(stream);
+   const began=win.performance.now();
+   recorder.ondataavailable=e=>{if(e.data.size)pieces.push(e.data)};
+   recorder.onstop=()=>{
+    if(run!==token)return;
+    release();recorder=null;
+    const blob=new win.Blob(pieces,{type:pieces[0]?.type||'audio/webm'});
+    if(!blob.size||win.performance.now()-began<3000){inspect('setup');status.textContent='Record at least three seconds of clear speech.';return}
+    status.textContent='';review(blob);
+   };
+   context=new win.AudioContext();
+   const analyser=context.createAnalyser();analyser.fftSize=512;
+   context.createMediaStreamSource(stream).connect(analyser);
+   const buffer=new Float32Array(analyser.fftSize);
+   recorder.onerror=e=>{
+    if(run!==token)return;
+    token++;if(recorder?.state==='recording')recorder.stop();
+    recorder=null;release();inspect('setup');
+    status.textContent=e.error?.message||'The microphone stopped. Try again or import audio.';
+   };
+   recorder.start();inspect('recording');status.textContent='';
+   const refresh=()=>{
+    const total=Math.floor((win.performance.now()-began)/1000);
+    timer.value='0:'+String(total).padStart(2,'0');
+    analyser.getFloatTimeDomainData(buffer);meter.value=Math.min(1,buffer.reduce((n,v)=>Math.max(n,Math.abs(v)),0)*2);
+   };
+   refresh();interval=win.setInterval(refresh,100);deadline=win.setTimeout(()=>stop.click(),20000);stop.focus();
+  }catch(e){
+   if(run!==token)return;
+   release();inspect('setup');
+   status.textContent=e.name==='NotAllowedError'?'Microphone permission was not granted. You can try again or import audio.':e.message;
+  }
+ }
+ start.onclick=()=>void begin();
+ stop.onclick=()=>{if(recorder?.state==='recording'){stop.disabled=true;recorder.addEventListener('stop',()=>{stop.disabled=false},{once:true});recorder.stop();release()}};
+ importBtn.onclick=()=>{if(consent.checked)importFile.click()};
+ importFile.onchange=()=>{
+  const blob=importFile.files?.[0];if(!blob||!consent.checked)return;
+  if(blob.size>40*1024*1024){status.textContent='Choose a sample smaller than 40 MB.';return}
+  review(blob);status.textContent='';
+ };
+ again.onclick=()=>{clearSample();importFile.value='';inspect('setup');start.focus()};
+ name.oninput=()=>{saveBtn.disabled=!name.value.trim()};
+ consent.onchange=()=>inspect('setup');
+ saveBtn.onclick=async()=>{
+  if(state!=='review'||!consent.checked||!sample||!name.value.trim())return;
+  const run=++token,action=new AbortController();saveAbort=action;preview.pause();
+  inspect('saving');status.textContent='Saving this voice on your device…';
+  try{await save(sample,name.value.trim(),(msg,commit=false)=>{if(run===token){status.textContent=msg;committing=commit;cancel.disabled=commit}},action.signal);if(run===token)reset(true)}
+  catch(e){if(run===token){committing=false;inspect('review');status.textContent=e.message}}
+ };
+ cancel.onclick=()=>reset(true);
+ panel.addEventListener('cancel',e=>{e.preventDefault();if(!committing)reset(true)});
+ win.addEventListener('pagehide',()=>reset(),{once:true});
+ return ()=>{reset();panel.showModal();consent.focus()};
+}
+
 function installNTLiveVoice(){
  if(active!=='nt')return;
  const doc=reader.contentDocument, win=doc?.defaultView;
@@ -1703,6 +2008,50 @@ function installNTLiveVoice(){
   const key='directbible:saved-english-profile',prefix='db-live:';
   selectedProfile=()=>profiles.find(p=>p.id===desired);
   const settingsDoc=doc.getElementById('voiceDialog');
+  const openLegacy=manage.onclick?.bind(manage);
+  let prepareLegacy;
+  if(openLegacy)manage.onclick=dbRecordSample(doc,async(blob,name,report,signal)=>{
+   await dbVoiceSamples(win,blob);
+   signal.throwIfAborted();
+   const prior=new Set((await savedProfiles()).map(p=>p.id));
+   if(!await dbVoiceAllowed('english',win,report,()=>!signal.aborted)
+      ||!await dbVoiceAllowed('encoder',win,report,()=>!signal.aborted))throw Error('Download declined. Your sample has not been saved.');
+   signal.throwIfAborted();
+   if(!prepareLegacy){
+    // Mount the existing voice runtime via its own control; keep its older panel hidden.
+    const prev=settingsDoc.style.visibility;
+    settingsDoc.style.visibility='hidden';
+    try{openLegacy();settingsDoc.close()}finally{settingsDoc.style.visibility=prev}
+    mount();
+    const until=Date.now()+20000;
+    while(!prepareLegacy){
+     signal.throwIfAborted();
+     if(Date.now()>until)throw Error('Voice setup did not load. Try again or open Saved voices & diagnostics.');
+     await new Promise(resolve=>win.setTimeout(resolve,100));
+    }
+   }
+   const root=host.shadowRoot, input=root.getElementById('file'), consent=root.getElementById('consent');
+   const label=root.querySelector('input[aria-label="New voice name"]'),remember=root.getElementById('remember');
+   if(!input?.onchange||!consent||!label||!remember)throw Error('Voice setup is unavailable.');
+   const modelVoice=root.getElementById('voice');
+   try{await prepareLegacy(report,()=>!signal.aborted)}
+   catch(e){
+    if(!/restore your saved voice/.test(e.message)||![...modelVoice.options].some(x=>x.value&&!x.disabled&&x.value!=='personal'))throw e;
+   }
+   signal.throwIfAborted();
+   const previous=[consent.checked,remember.checked,label.value];
+   const transfer=new win.DataTransfer();
+   // The native input decodes the blob; the filename is not sent anywhere.
+   transfer.items.add(new win.File([blob],'voice-sample',{type:blob.type}));
+   input.files=transfer.files;consent.checked=true;remember.checked=true;label.value=name;
+   report('Preparing and saving your voice…',true);
+   try{await input.onchange()}finally{
+    input.value='';consent.checked=previous[0];remember.checked=previous[1];label.value=previous[2];
+   }
+   const profile=(await savedProfiles()).find(p=>p.name===name&&!prior.has(p.id));
+   if(!profile)throw Error(root.getElementById('voiceStatus')?.textContent||'Voice was not saved.');
+   activeProfile=profile;await loadProfiles();restoreSelection(profile);
+  },openLegacy);
   if(settingsDoc){
    const heading=settingsDoc.querySelector('h2');if(heading)heading.textContent='Manage live English voices';
    const hint=doc.createElement('p');hint.textContent='Record or import a voice here. To listen, pick a saved voice from Narrator and press Play.';
@@ -1764,7 +2113,7 @@ function installNTLiveVoice(){
   const hook=value=>{
    if(!value||value===engine)return;
    engine=value;
-   const ready=value.ready.bind(value);
+   const ready=value.ready.bind(value);prepareLegacy=ready;
    value.ready=async(report,valid)=>{
     const wanted=desired;
     if(!await dbVoiceAllowed('english',win,report,valid))throw Error('English model download declined. Press Play to try again.');
@@ -1832,6 +2181,52 @@ function installNTLiveVoice(){
   }
   stop.addEventListener('click',()=>{request++;checking=false},true);
   wrapPlay(play);wrapPlay(doc.getElementById('audioRetry'));
+  const panel=doc.getElementById('audioPanel'),summary=panel?.querySelector('summary');
+  const launch=doc.getElementById('openAudio'),dock=doc.getElementById('audioDock');
+  if(panel&&summary&&launch&&dock){
+   const quick=doc.createElement('button');quick.id='db-audio-quick';quick.type='button';
+   const rail=doc.createElement('button');rail.id='db-nt-quick-launch';rail.type='button';
+   const style=doc.createElement('style');style.textContent=
+    '#audioDock{display:flex;align-items:flex-end;gap:.4rem}#audioDock[hidden],#db-audio-quick[hidden],#db-nt-quick-launch[hidden]{display:none!important}'+
+    '#db-audio-quick{pointer-events:auto;min-height:42px;white-space:nowrap;padding:.35rem .65rem}#db-nt-quick-launch{white-space:nowrap}';
+   doc.head.append(style);dock.prepend(quick);
+   const sync=()=>{
+    const label=play.textContent.trim();
+    for(const button of [quick,rail]){
+     button.textContent=(label==='Pause'?'⏸ ': '▶ ')+label;
+     button.setAttribute('aria-label',label+' narration');
+     button.disabled=play.disabled;
+    }
+    quick.hidden=panel.open;
+    rail.hidden=!doc.body.classList.contains('db-controls-collapsed')||!dock.hidden;
+   };
+   quick.onclick=()=>play.click();
+   rail.onclick=()=>{launch.click();panel.open=false;play.click();sync()};
+   function wireListen(){
+    const listen=[...doc.querySelectorAll('.lab-tools button')].find(b=>b.textContent.trim()==='Listen');
+    if(!listen||listen.dataset.dbDirectListen)return;
+    listen.dataset.dbDirectListen='1';
+    const oldOpen=listen.onclick;
+    listen.onclick=event=>{
+     if(launch.disabled||typeof launch.onclick!=='function'){oldOpen?.call(listen,event);return}
+     if(dock.hidden||!panel.open)launch.click();
+     else panel.querySelector('select:not([hidden])')?.focus();
+    };
+    listen.setAttribute('aria-controls','audioPanel');listen.removeAttribute('aria-haspopup');
+    const reflectListen=()=>listen.setAttribute('aria-expanded',String(!dock.hidden&&panel.open));
+    reflectListen();panel.addEventListener('toggle',reflectListen);
+    const offline=doc.getElementById('offlineAudio');
+    if(offline&&manage.parentElement)manage.after(offline);
+   }
+   const place=()=>{wireListen();const toolbar=doc.getElementById('db-reading-bar');if(toolbar&&!rail.isConnected){toolbar.append(rail);sync()}};
+   const observer=new win.MutationObserver(()=>{place();sync()});
+   observer.observe(play,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['disabled']});
+   observer.observe(dock,{attributes:true,attributeFilter:['hidden']});
+   observer.observe(doc.body,{childList:true,attributes:true,attributeFilter:['class']});
+   panel.addEventListener('toggle',sync);
+   place();sync();
+   win.addEventListener('pagehide',()=>observer.disconnect(),{once:true});
+  }
   loadProfiles();
  }
 

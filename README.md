@@ -55,9 +55,9 @@ The Old Testament can show MT and LXX in parallel; Isaiah adds the Great Isaiah 
 
 ## Listen to Scripture
 
-The OT reader has **Listen** beside the other reader tools, as in the NT. For a selected OT passage, choose Direct English from MT or Swete LXX, Greek from Swete LXX, or experimental Hebrew from MT. Greek and Hebrew use modern pronunciation, not a reconstruction of ancient pronunciation. The Hebrew option declines selections containing Biblical Aramaic. Playback uses the existing [on-device speech runtime and credits](https://darethehair.github.io/DirectBible/nt/streaming-lab/licenses/). The first model download requires internet and may take time; Bible text and generated audio are processed locally. Use an individual verse or short passage on resource-constrained devices.
+In either testament, **Listen** opens the player. Choose a passage and voice, then press **Play**. When reading controls are hidden, use the compact playback control to play, pause or resume the selected passage. In the OT, choose Direct English from MT or Swete LXX, Greek from Swete LXX, or experimental Hebrew from MT. In Isaiah, **English — Great Isaiah Scroll** reads the Scroll’s own Direct English. If that witness lacks a selected verse, the player tells you rather than reading MT in its place. Greek and Hebrew use modern pronunciation; Biblical Aramaic audio is not offered.
 
-In the NT Narrator selector, choose **Live English · name** to listen with a saved profile. **Play** prepares the voice on demand. Recording, importing, previewing and editing profiles stay under **Manage voices**. First substantial model downloads ask permission; cached models and prerecorded voices stay separate.
+Named personal English voices are available to both readers on the same browser. **Manage voices** lets you record or import a sample, listen back, name it and select **Save & use voice** without starting playback. Only record your own voice or a voice you have explicit permission to use. Samples stay on the device. The first substantial [on-device model download](https://darethehair.github.io/DirectBible/nt/streaming-lab/licenses/) requires consent and internet. Existing NT prerecorded audio remains separate from live voices.
 
 ## Read the ancient manuscripts
 
