@@ -647,7 +647,13 @@ try {
  // Reader control grouping and consistent content edges at desktop and phone widths.
  await frame.locator("#db-overviews").waitFor({state:"visible"});
  assert.equal(await frame.locator("#navigation .db-shared-mode").count(),1);
- assert.equal(await frame.locator(".db-ot-layer-grid fieldset").count(),2);
+ const nativeReading=frame.locator(".db-ot-layer-grid #db-native-reading-witnesses");
+ await nativeReading.waitFor({state:"visible"});
+ assert.equal(await nativeReading.count(),1);
+ assert.equal(await nativeReading.getByRole("checkbox").count(),2);
+ assert.equal(await frame.locator(".db-ot-layer-grid > fieldset:has(input[data-toggle^='mt.'])").count(),1);
+ assert.equal(await frame.locator(".db-ot-layer-grid > fieldset:has(input[data-toggle^='lxx.'])").count(),1);
+ assert.equal(await frame.locator(".db-ot-layer-grid > fieldset:visible").count(),3);
  assert.equal(await frame.locator(".db-ot-lookup-meta #copy-passage-link").count(),1);
  const originalViewport=page.viewportSize();
  for(const width of [1280,390,320]){
@@ -655,12 +661,14 @@ try {
    const geometry=await frame.locator("#reader-controls").evaluate(form=>{
      const doc=form.ownerDocument,win=doc.defaultView;
      const bounds=selector=>{const r=doc.querySelector(selector).getBoundingClientRect();return {x:r.x,width:r.width}};
-     return {form:bounds("#reader-controls"),overview:bounds("#db-overviews"),card:bounds(".study-card"),overflow:form.scrollWidth-form.clientWidth,viewport:win.innerWidth,groups:[...form.querySelectorAll(".db-ot-layer-grid fieldset")].map(e=>e.getBoundingClientRect().width)};
+     return {form:bounds("#reader-controls"),overview:bounds("#db-overviews"),card:bounds(".study-card"),overflow:form.scrollWidth-form.clientWidth,viewport:win.innerWidth,groups:[...form.querySelectorAll(".db-ot-layer-grid > fieldset:has(input[data-toggle])")].map(e=>e.getBoundingClientRect().width),reading:bounds("#db-native-reading-witnesses")};
    });
    assert.ok(geometry.overflow<=1,"OT controls overflow at "+width+"px: "+JSON.stringify(geometry));
    assert.ok(Math.abs(geometry.card.x-geometry.overview.x)<=2&&Math.abs(geometry.card.width-geometry.overview.width)<=2,"OT overview alignment at "+width+"px: "+JSON.stringify(geometry));
    assert.ok(geometry.form.x>=0&&geometry.form.x+geometry.form.width<=geometry.viewport+1,"OT form outside viewport");
+   assert.equal(geometry.groups.length,2);
    assert.ok(geometry.groups.every(w=>w>0),"Both scripture layer groups remain visible");
+   assert.ok(geometry.reading.width>0&&geometry.reading.x>=0&&geometry.reading.x+geometry.reading.width<=geometry.viewport+1,"Reading view group outside viewport");
  }
  await page.setViewportSize(originalViewport);
 
