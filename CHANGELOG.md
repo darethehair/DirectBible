@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.18] — 2026-12-20
+
+- Add Biblical History in World Context: seven color-coded lanes on one BCE/CE axis, with date windows, filters, selectable event details, Scripture and artifact citations, and shareable views.
+
 ## [0.3.17] — 2026-12-20
 
 - Hide layer controls for unselected Old Testament witnesses without resetting their saved choices.
