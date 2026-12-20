@@ -329,6 +329,21 @@ try {
    assert.equal(data.subarray(38,58).toString(),"application/epub+zip");
    // Independently parse the actual archive, XHTML, and cross-document links.
    const output=execFileSync("python3",["integration/verify-epub.py",path],{encoding:"utf8"});
+   if(options["Hebrew MT script in export"]==="paleo"){
+     const check=`import sys, zipfile, re, xml.etree.ElementTree as X
+from pathlib import Path
+with zipfile.ZipFile(sys.argv[1]) as z:
+    xml = z.read("EPUB/package.opf")
+    X.fromstring(xml)
+    assert b"font/ttf" in xml
+    assert z.read("EPUB/NotoSansPhoenician-Regular.ttf") == Path("integration/fonts/NotoSansPhoenician-Regular.ttf").read_bytes()
+    assert b"SIL OPEN FONT LICENSE" in z.read("EPUB/phoenician-license.xhtml")
+    content = " ".join(z.read(n).decode() for n in z.namelist() if n.startswith("EPUB/section-"))
+    assert "hbo-Phnx" in content and 'dir="rtl"' in content
+    assert re.search("[𐤀-𐤕]", content) and re.search("[א-ת]", content)
+`;
+     execFileSync("python3",["-c",check,path],{encoding:"utf8"});
+   }
    if(process.env.DIRECTBIBLE_EPUB_DIR){
      const dir=process.env.DIRECTBIBLE_EPUB_DIR;
      mkdirSync(dir,{recursive:true});
@@ -509,6 +524,16 @@ try {
  if(level!=="feature"){
  const otEpub=await epubExport("Genesis 1:1-3","parallel",{"Translation notes":"yes"});
  assert.ok(otEpub.rtl>=3&&otEpub.text.includes("Westminster Leningrad Codex")&&otEpub.text.includes("Swete"));
+ if(level==="full"){
+   const mixed=await epubExport("Daniel 2:4","study",{"Hebrew MT script in export":"paleo"});
+   assert.ok(mixed.text.includes("Paleo-Hebrew is a letter-shape projection"));
+   const projected=await pdfPreview("Genesis 1:1-2","study",{"OT edition layout":"paired","Hebrew MT script in export":"paleo"});
+   const first=projected.locator(".paleo-export").first();
+   assert.match(await first.innerText(),/^𐤁𐤓𐤀𐤔𐤉𐤕/);
+   assert.ok(await first.evaluate(e=>getComputedStyle(e).direction==="rtl"&&document.fonts.check("16px DirectBiblePaleo","𐤀")));
+   assert.match(await projected.locator("body").innerText(),/ΕΝ ΑΡΧΗ/);
+   await projected.close();
+ }
  // The same study layers can be exported in either OT layout.
  await frame.getByRole("button",{name:"PDF / print",exact:true}).click();
  const otDialog=frame.locator("#db-publish-dialog");

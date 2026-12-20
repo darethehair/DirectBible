@@ -27,6 +27,7 @@
 ### More to explore
 
 - **[Great Isaiah Scroll — Isaiah 53:11](https://darethehair.github.io/DirectBible/#ot/isaiah/53/11?witnesses=mt,lxx,scroll&scrolllayers=original,transliteration,literal,direct):** compare three witnesses, including the Scroll’s reading “light.”
+- **[Paleo-Hebrew export example](https://darethehair.github.io/DirectBible/#ot/genesis/1/1?reading=mt):** choose **PDF / print → Publication layout → Hebrew MT script in export**. PDF and EPUB embed the supplied font when Paleo-Hebrew is selected; only Hebrew MT original lettering changes.
 - **[Biblical History in World Context](https://darethehair.github.io/DirectBible/#charts/world-history/assyrian~all~all~sennacherib):** compare Sennacherib’s campaign and nearby events on a shared timeline with seven historical lanes. The chart distinguishes Scripture references, historical evidence and interpretation.
 - **[Hebrew Calendar & Festivals](https://darethehair.github.io/DirectBible/#charts/hebrew-calendar):** select a month or observance on the interactive wheel.
 - **[Genesis Genealogies](https://darethehair.github.io/DirectBible/#charts/genesis-genealogies)** and **[Genealogies of Jesus](https://darethehair.github.io/DirectBible/#charts/genealogies):** explore Genesis family lines and chronology, or compare Matthew and Luke with two clearly labeled proposed harmonizations.
