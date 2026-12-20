@@ -1,3 +1,4 @@
+import {verifyHebrewCalendar} from "./hebrew-calendar-browser.test.mjs";
 import {verifyIsaiahScroll} from './isaiah-scroll-browser.test.mjs';
 import {chromium} from "playwright";
 import assert from "node:assert/strict";
@@ -43,7 +44,7 @@ try {
      assert.match(await linkPage.locator("#hc-detail").innerText(),/Passover/);
      await linkPage.locator("#hc-detail a[href='#nt/luke/22/7-20']").waitFor();
      const wheel=linkPage.getByRole("group",{name:/Hebrew calendar wheel/});
-     assert.equal(await wheel.getByRole("button").count(),12);
+     assert.equal(await wheel.locator("[data-wheel-month]").count(),12);
      await wheel.getByRole("button",{name:/Cheshvan \/ Bul/}).press("Enter");
      assert.equal(await wheel.getByRole("button",{name:/Cheshvan \/ Bul/}).getAttribute("aria-pressed"),"true");
      await linkPage.getByRole("button",{name:"Dedication / Hanukkah",exact:true}).click();
@@ -60,6 +61,7 @@ try {
      await linkPage.waitForFunction(()=>{const d=document.querySelector("#reader").contentDocument;return !document.querySelector("#reader").hidden&&d.querySelector("#book-select")?.value==="1 Kings"&&d.querySelector("#chapter-select")?.value==="12"&&d.querySelector("#verse-select")?.value==="20"},{},{timeout:60000});
    }
  }
+ await verifyHebrewCalendar(browser,root);
  await linkPage.goto(root+"#charts/divine-names/christ");
  await linkPage.locator("#dn-christ a[href='#nt/john/1/41']").waitFor();
  await linkPage.setViewportSize({width:1280,height:900});
