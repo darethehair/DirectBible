@@ -2,6 +2,11 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.20] — 2026-12-20
+
+- Align the OT and NT Scripture lookup and reader-tool controls. Add OT Explore and Listen panels in the same toolbar.
+- Listen locally to the selected passage in Direct English (MT or LXX), Greek LXX, or experimental Hebrew MT. Greek and Hebrew use modern pronunciation; Biblical Aramaic and Scroll narration are not offered. First-time speech-model setup requires internet.
+
 ## [0.3.19] — 2026-12-20
 
 - Offer optional Paleo-Hebrew lettering for Hebrew MT in PDF and EPUB with the bundled OFL font embedded; preserve pointed Hebrew by default and leave Aramaic and Greek unchanged.
