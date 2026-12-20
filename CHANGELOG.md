@@ -2,6 +2,11 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.14]
+
+- Add occurrence-linked Literal English for all 1,290 indexed Great Isaiah Scroll verses, independently rendered from the pinned Hebrew transcription. Retain the Isaiah 2:10 source gap, witness-specific readings, and notes on disputed or reconstructed text.
+- Keep closing English punctuation and Hebrew verse-end marks with their words, and load the Scroll reader by app release version to avoid stale Reading view controls.
+
 ## [0.3.13]
 
 - Give the Great Isaiah Scroll an independent parallel column with its own Reading view and layer controls, consonantal transliteration, and verse photos. Literal English is marked in preparation.
