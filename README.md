@@ -19,12 +19,17 @@
 | | |
 |---|---|
 | **📖 [Greek word study — John 1:1](https://darethehair.github.io/DirectBible/#nt/john/1/1)**<br>Hover or tap the Greek and English words to explore their relationships. | **🔤 [Hebrew and Greek side by side — Genesis 1:1](https://darethehair.github.io/DirectBible/#ot/genesis/1/1?reading=parallel)**<br>Compare the Masoretic Text and Septuagint in parallel. |
-| **📜 [Ancient manuscripts — John 1:1](https://darethehair.github.io/DirectBible/#nt/john/1/1?manuscripts=sinaiticus&layers=original,direct)**<br>See Codex Sinaiticus alongside the Greek and English text. | **📜 [Old Testament manuscripts — Genesis 1:1](https://darethehair.github.io/DirectBible/#ot/genesis/1/1?reading=parallel&manuscripts=leningrad,alexandrinus&layers=original,direct)**<br>Open available Leningrad Codex and Alexandrinus manuscript views. |
+| **📜 [Ancient manuscripts — John 1:1](https://darethehair.github.io/DirectBible/#nt/john/1/1?manuscripts=sinaiticus&layers=original,direct)**<br>See Codex Sinaiticus alongside the Greek and English text. | **📜 [Old Testament manuscripts — Genesis 1:1](https://darethehair.github.io/DirectBible/#ot/genesis/1/1?reading=parallel&manuscripts=leningrad,alexandrinus&layers=original,direct)**<br>Open the Leningrad source link and the available Alexandrinus manuscript view. |
 | **✨ [Divine Names & Titles](https://darethehair.github.io/DirectBible/#charts/divine-names)**<br>Explore the names and titles of God, including [Yahweh (יהוה)](https://darethehair.github.io/DirectBible/#charts/divine-names/yhwh). | **🗺 [Historical Jerusalem](https://darethehair.github.io/DirectBible/#charts/jerusalem/temple)**<br>Explore an interactive city schematic with the Temple Mount selected, or visit the [Pool of Bethesda](https://darethehair.github.io/DirectBible/#charts/jerusalem/bethesda). |
 | **🔗 [Scripture connections — Matthew 1:23](https://darethehair.github.io/DirectBible/#nt/matthew/1/23)**<br>Open the connections tool to explore the relationship to [Isaiah 7:14](https://darethehair.github.io/DirectBible/#ot/isaiah/7/14?reading=parallel). | **✍️ [Paleo-Hebrew — Exodus 28:36](https://darethehair.github.io/DirectBible/#ot/exodus/28/36?reading=mt&script=paleo&mtlayers=original,direct)**<br>Opens directly in Paleo-Hebrew to display “Holy to Yahweh.” |
 | **📚 [Read an entire chapter — John 1](https://darethehair.github.io/DirectBible/#nt/john/1)**<br>Explore chapter reading, narration and adjustable layers. | **📱 [Read a selected passage — John 1:1–18](https://darethehair.github.io/DirectBible/#nt/john/1/1-18)**<br>Try statistics or PDF/EPUB publishing on the selected passage. |
 
-**[Genealogies of Jesus](https://darethehair.github.io/DirectBible/#charts/genealogies)** — compare Matthew and Luke and explore two proposed harmonizations.
+### More to explore
+
+- **[Great Isaiah Scroll — Isaiah 53:11](https://darethehair.github.io/DirectBible/#ot/isaiah/53/11?witnesses=mt,lxx,scroll&scrolllayers=original,transliteration,literal,direct):** compare three witnesses, including the Scroll’s reading “light.”
+- **[Hebrew Calendar & Festivals](https://darethehair.github.io/DirectBible/#charts/hebrew-calendar):** select a month or observance on the interactive wheel.
+- **[Genesis Genealogies](https://darethehair.github.io/DirectBible/#charts/genesis-genealogies)** and **[Genealogies of Jesus](https://darethehair.github.io/DirectBible/#charts/genealogies):** explore Genesis family lines and chronology, or compare Matthew and Luke with two clearly labeled proposed harmonizations.
+- **[Kings & Prophets](https://darethehair.github.io/DirectBible/#charts/kings-prophets):** follow the parallel Israel and Judah timelines. The Charts menu also includes Historical Scripts & Manuscripts and OT Quotations in the NT.
 
 The passage links open the specified Scripture selection. Script, manuscript visibility and text layers can be selected by the URL; tools that use dialogs still need the indicated reader control.
 
@@ -44,7 +49,7 @@ Each source tradition has four independent, linked layers:
 | **Literal English** | English glosses in source-word order |
 | **Direct English** | Readable English translated directly from the selected source tradition |
 
-The Old Testament can show eight layers in parallel (MT and LXX). The New Testament offers its own four Greek-based layers. Occurrence-specific links preserve the connection between the source and English without forcing uncertain relationships or silently equating different verse numbering systems.
+The Old Testament can show MT and LXX in parallel; Isaiah adds the Great Isaiah Scroll as an independently selectable third witness with the same four layers. The Scroll has 1,290 indexed verses across all 66 chapters. The pinned source has no separate Isaiah 2:10 entry, so no MT text is substituted. The New Testament offers its own four Greek-based layers. Occurrence-specific links preserve the connection between the source and English without forcing uncertain relationships or silently equating different verse numbering systems.
 
 ## Read the ancient manuscripts
 
@@ -52,9 +57,10 @@ The Old Testament can show eight layers in parallel (MT and LXX). The New Testam
 |---|---|---|
 | Codex Sinaiticus | Greek New Testament | 4th century CE |
 | Codex Alexandrinus | Greek Septuagint | 5th century CE |
-| Leningrad Codex | Hebrew/Aramaic Masoretic Text | 1008–1009 CE |
+| Leningrad Codex (source links) | Hebrew/Aramaic Masoretic Text | 1008–1009 CE |
+| Great Isaiah Scroll (1QIsaᵃ) | Hebrew Isaiah | Second century BCE, approximately |
 
-These dates refer to the surviving manuscript copies, not the original composition of the biblical books. Manuscript crops may contain surrounding text, and available coverage and alignment precision vary. Photographs and third-party manuscript data have their own terms.
+These dates refer to the surviving manuscript copies, not the original composition of the biblical books. Manuscript crops may contain surrounding text, and available coverage and alignment precision vary. Photographs and third-party manuscript data have their own terms. The Scroll photographs are optional, and crop alignment is provisional outside the reviewed Isaiah 1:2 pilot.
 
 ## Create your own Bible edition
 
@@ -68,6 +74,8 @@ These dates refer to the surviving manuscript copies, not the original compositi
 - **Old Testament (MT):** the pinned Westminster Leningrad Codex / Open Scriptures Hebrew Bible source.
 - **Old Testament (LXX):** the project's pinned Swete Septuagint edition, including its documented source-specific adaptations.
 
+- **Great Isaiah Scroll:** ETCBC/DSS Text-Fabric 2.0 transcription, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), with separate DirectBible translation and alignment. See the [deployed witness rights register](https://darethehair.github.io/DirectBible/isaiah-scroll/rights-register.json) for source pins, attribution, separate photo provenance and public-domain jurisdiction caveats.
+
 The standard reading sequence covers the 66 Protestant books. Native source-text differences and versification are preserved, rather than silently harmonized. Third-party text, manuscript photography, fonts, maps, speech models and audio retain their separate attribution and licensing requirements.
 
 See the preserved [NT source notices](preservation/nt/NOTICE.md), [OT source pins](preservation/ot/docs/SOURCE-PINS.md), and [preservation guide](preservation/README.md) for details. Source and redistribution review remains an ongoing responsibility.
@@ -77,9 +85,8 @@ See the preserved [NT source notices](preservation/nt/NOTICE.md), [OT source pin
 <details>
 <summary><strong>Planned features and development roadmap</strong></summary>
 
-- Interactive [biblical genealogy charts](https://github.com/darethehair/DirectBible/issues/17), including a comparison of Jesus's genealogies in Matthew and Luke.
-- [Hebrew calendar and biblical festivals](https://github.com/darethehair/DirectBible/issues/18), with Old and New Testament references.
-- [Historical Hebrew scripts](https://github.com/darethehair/DirectBible/issues/16) and optional period-appropriate script suggestions.
+- Expand existing genealogy charts to more families and improve chronological comparisons.
+- Evaluate optional period-appropriate Hebrew script suggestions and script support in exports; Paleo-Hebrew reader display is already available.
 - Expanding Scripture connections, historical maps, manuscript coverage and live narration.
 - Continued editorial review, accessibility and performance improvements.
 
@@ -92,7 +99,8 @@ These are planned or continuing tasks, not claims of completed features. See the
 
 | Document | Purpose |
 |---|---|
-| [Changelog](CHANGELOG.md) | Unified application release history |
+| [Public changelog](https://darethehair.github.io/DirectBible/CHANGELOG.md) | History of the deployed application |
+| [Source changelog](CHANGELOG.md) | Version history of this source branch |
 | [Development roadmap](docs/DEVELOPMENT-ROADMAP.md) | Architecture principles, feature status and version policy |
 | [Preservation guide](preservation/README.md) | Original source snapshots and authoring toolkit |
 | [Unified private releases](docs/UNIFIED-RELEASES.md) | Historical verified local installer/update procedure |
