@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.17] — 2026-12-20
+
+- Hide layer controls for unselected Old Testament witnesses without resetting their saved choices.
+
 ## [0.3.16] — 2026-12-20
 
 - Use the same Reading view checkbox style throughout the Old Testament. MT and LXX stay independently selectable; the Scroll remains limited to Isaiah.

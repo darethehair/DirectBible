@@ -252,7 +252,7 @@ function mount(){
     photos.checked=read('photo')==='1';
     photos.addEventListener('change',()=>save('photo',photos.checked?'1':'0'));
 
-    const layerSet=el('fieldset');layerSet.id='db-isaiah-layers';layerSet.append(el('legend',layerGrid?witnessTitle:witnessTitle+' layers'));
+    const layerSet=el('fieldset');layerSet.id='db-isaiah-layers';layerSet.dataset.dbLayers='scroll';layerSet.append(el('legend',layerGrid?witnessTitle:witnessTitle+' layers'));
     const layers={};
     for(const [key,label] of Object.entries(layerLabels)){
         const input=checkbox('show-great-isaiah-'+key,label);
@@ -275,12 +275,6 @@ function mount(){
 #db-isaiah-controls{max-width:66rem;margin:.6rem auto;display:flex;gap:.75rem;flex-wrap:wrap}
 #db-isaiah-controls[hidden],#db-reading-witnesses[hidden],#db-isaiah-layers[hidden],
 .db-manuscript-options label[hidden]{display:none!important}
-html .db-ot-layer-grid:has(#db-isaiah-layers:not([hidden])) #db-isaiah-layers{grid-column:1/-1}
-@media(min-width:1000px){
- #reader-controls .db-ot-layer-grid:has(#db-isaiah-layers:not([hidden])){grid-template-columns:repeat(3,minmax(0,1fr))}
- #reader-controls .db-ot-layer-grid:has(#db-isaiah-layers:not([hidden])) fieldset:not(#db-reading-witnesses){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
- html #reader-controls .db-ot-layer-grid:has(#db-isaiah-layers:not([hidden])) #db-isaiah-layers{grid-column:auto}
-}
 .db-manuscript-options{box-sizing:border-box;min-width:0;display:grid;gap:.45rem .75rem;margin:0;padding:.5rem .65rem .65rem;border:1px solid var(--line);border-radius:9px}
 .db-manuscript-options legend{font:600 .84rem system-ui;padding:0 .25rem;color:var(--ink)}
 .db-manuscript-options label{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:.4rem;margin:0!important;min-width:0;max-width:none!important;color:var(--muted);font:650 .8rem/1.45 system-ui;overflow-wrap:anywhere;cursor:pointer}
