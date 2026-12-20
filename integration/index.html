@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.23">
+<meta name="directbible-version" content="0.3.24">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -501,12 +501,74 @@ function enforceVisualStandard(){
  panel.addEventListener('click',e=>{if(e.target.closest('#word-results a'))dismiss()});
 }
 // Existing on-device engines only. The OT reader supplies native verse IDs, never rewritten text.
+function dbConstrainAudioDock(doc,dock,findContent,anchorRight=false){
+ const win=doc.defaultView;
+ let current,queued=0;
+ const resize=new win.ResizeObserver(queue);
+ function update(){
+  queued=0;
+  const content=findContent();
+  if(content!==current){if(current)resize.unobserve(current);current=content;if(content)resize.observe(content)}
+  const r=content?.getBoundingClientRect(),vw=doc.documentElement.clientWidth;
+  if(!r||r.width<=0||!vw)return;
+  const left=Math.max(8,r.left),right=Math.max(8,vw-r.right);
+  if(!anchorRight)dock.style.left=left+'px';
+  dock.style.right=right+'px';
+  dock.style.maxWidth=Math.max(0,vw-left-right)+'px';
+ }
+ function queue(){if(!queued)queued=win.requestAnimationFrame(update)}
+ const observer=new win.MutationObserver(queue);
+ observer.observe(doc.documentElement,{attributes:true,attributeFilter:['data-width']});
+ observer.observe(doc.body,{attributes:true,attributeFilter:['class']});
+ const contentRoot=doc.querySelector('#passages')||doc.querySelector('main');
+ if(contentRoot)observer.observe(contentRoot,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
+ win.addEventListener('resize',queue);
+ win.addEventListener('pagehide',()=>{resize.disconnect();observer.disconnect();win.removeEventListener('resize',queue);if(queued)win.cancelAnimationFrame(queued)},{once:true});
+ queue();
+}
 function buildOTListen(doc,panel){
  const win=doc.defaultView;
  const el=(tag,text)=>{const n=doc.createElement(tag);if(text)n.textContent=text;return n};
  const block=el('div'),hint=el('p','Live on this device. The first model download needs internet. Greek and Hebrew use modern pronunciation. Biblical Aramaic audio is not supported.');
  const label=el('label','Read aloud '),choice=el('select');
  for(const [value,title] of [['english-mt','English — Hebrew MT translation'],['english-lxx','English — Greek LXX translation'],['greek','Greek — Swete LXX (experimental modern pronunciation)'],['hebrew','Hebrew — MT (experimental modern pronunciation)']])choice.add(new Option(title,value));
+ const compact=doc.querySelector('#compact-prose');
+ const compactShowing=()=>!!compact&&!compact.hidden&&!!compact.querySelector('section');
+ const chapterLabel=()=>[doc.getElementById('book-select')?.value,doc.getElementById('chapter-select')?.value];
+ const index=()=>typeof win.directBibleReadOTIndex==='function'?win.directBibleReadOTIndex():comparisonResource('ot-index',()=>comparisonJSON('ot/corpus/index.json'));
+ async function compactIds(edition,signal){
+  if(!compactShowing())return [];
+  // Match the native compact reader's chapterCards(): choose the cards by
+  // the first MT reference, then walk the exact selected witness on each card.
+  // LXX records may cross the displayed MT chapter/book boundary.
+  const [book,ch]=chapterLabel(),code=dbOTBookCodes()[book];
+  if(!code||!/^\d+$/.test(ch))return [];
+  const idx=await index();
+  signal.throwIfAborted();
+  const files=idx?.parts?.correspondence;
+  if(!Array.isArray(files)||!files.length)throw Error('The chapter mapping is unavailable.');
+  const ids=[];
+  for(const {file,count} of files){
+   if(!/^correspondence-[a-f0-9]{64}\.json\.gz$/.test(file))throw Error('Invalid Scripture mapping.');
+   const records=await comparisonResource('ot-mapping/'+file,async()=>{
+    const response=await win.fetch('corpus/'+file);
+    if(!response.ok)throw Error('The chapter mapping is unavailable.');
+    const bytes=await response.arrayBuffer(),hash=await win.crypto.subtle.digest('SHA-256',bytes);
+    const pin=Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('');
+    if(!file.endsWith('-'+pin+'.json.gz'))throw Error('Scripture mapping checksum mismatch.');
+    const rows=await new win.Response(new win.Blob([bytes]).stream().pipeThrough(new win.DecompressionStream('gzip'))).json();
+    if(!Array.isArray(rows)||rows.length!==count)throw Error('The chapter mapping is incomplete.');
+    return rows;
+   });
+   signal.throwIfAborted();
+   for(const card of records)if(card.mt?.[0]?.startsWith('mt/wlc/'+code+'/'+ch+'/')){
+    if(!Array.isArray(card[edition]))throw Error('The chapter mapping is incomplete.');
+    ids.push(...card[edition]);
+   }
+  }
+  if(!compactShowing()||chapterLabel().join('|')!==[book,ch].join('|'))throw Error('Playback stopped when the passage changed.');
+  return [...new Set(ids)];
+ }
  const scrollOption=new win.Option('English — Great Isaiah Scroll','english-scroll');
  function isaiahSelections(){
   const lxxOnly=doc.getElementById('reading-mode')?.value==='lxx';
@@ -515,7 +577,7 @@ function buildOTListen(doc,panel){
   return ids.every(id=>/^mt\/wlc\/Isa\/\d+\/\d+$/.test(id))?[...new Set(ids)]:[];
  }
  function scrollAvailability(){
-  if(isaiahSelections().length){if(!scrollOption.parentNode)choice.append(scrollOption)}
+  if(isaiahSelections().length||compactShowing()&&chapterLabel()[0]==='Isaiah'){if(!scrollOption.parentNode)choice.append(scrollOption)}
   else scrollOption.remove();
  }
  const passageRoot=doc.getElementById('passages');
@@ -572,10 +634,11 @@ function buildOTListen(doc,panel){
  const quick=el('button','▶ Play'),details=el('button','Voice'),miniStatus=el('span');
  for(const button of [quick,details])button.type='button';
  const dockStyle=el('style',
-  '#db-ot-audio-dock{position:fixed;inset:auto .75rem .65rem auto;z-index:30;display:flex;align-items:center;gap:.5rem;max-width:calc(100vw - 1.5rem);padding:.4rem .5rem;border:1px solid var(--line);border-radius:.75rem;background:var(--paper,var(--card,#fff));color:var(--ink,inherit);font:600 .82rem system-ui}'+
+  '#db-ot-audio-dock{position:fixed;inset:auto .75rem .65rem auto;z-index:30;display:flex;align-items:center;gap:.5rem;box-sizing:border-box;max-width:calc(100vw - 1.5rem);padding:.4rem .5rem;border:1px solid var(--line);border-radius:.75rem;background:var(--paper,var(--card,#fff));color:var(--ink,inherit);font:600 .82rem system-ui}'+
   '#db-ot-listen{width:min(30rem,calc(100vw - 2rem));padding:1rem;border-radius:1rem;border:1px solid var(--line);background:var(--paper,var(--card,#fff));color:var(--ink,inherit)}#db-ot-listen::backdrop{background:#0008}#db-ot-listen .lab-head{display:flex;justify-content:space-between;align-items:center}#db-ot-listen label{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:.65rem 0}#db-ot-listen button{min-height:42px;margin:.2rem .3rem .2rem 0}'+
   '#db-ot-audio-dock[hidden]{display:none!important}#db-ot-audio-dock button{min-height:42px;white-space:nowrap}#db-ot-audio-dock span{max-width:min(34vw,15rem);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#db-ot-audio-dock span:empty{display:none}');
  doc.head.append(dockStyle);dock.append(quick,miniStatus,details);doc.body.append(dock);
+ dbConstrainAudioDock(doc,dock,()=>[compact,doc.querySelector('.study-card:not([hidden])'),doc.querySelector('#chapter-heading')].find(n=>n?.getClientRects().length),true);
  details.onclick=()=>{if(!panel.open)panel.showModal()};
  function reflect(){
   quick.textContent=controller?(paused?'▶ Resume':'⏸ Pause'):'▶ Play';
@@ -676,9 +739,9 @@ function buildOTListen(doc,panel){
  }
  async function records(selected,signal){
   if(selected==='english-scroll'){
-   const ids=isaiahSelections();
+   const ids=compactShowing()?await compactIds('mt',signal):isaiahSelections();
    if(!ids.length)throw Error('Open a passage in Isaiah to hear the Great Isaiah Scroll.');
-   if(ids.length>40)throw Error('For live speech, select 40 or fewer native verses at a time.');
+   if(!compactShowing()&&ids.length>40)throw Error('For live speech, select 40 or fewer native verses at a time.');
    const verses=[];
    for(const id of ids){
     signal.throwIfAborted();
@@ -704,10 +767,11 @@ function buildOTListen(doc,panel){
    throw Error('Turn on the range’s original witness in Reading view before playing it.');
   const candidates=[...doc.querySelectorAll('.study-card:not([hidden]) section[data-tradition="'+edition+'"][data-verse-id]')]
     .filter(n=>!(saved[3]==='range'&&edition===anchor&&n.hidden));
-  const ids=[...new Set(candidates.map(n=>n.dataset.verseId))];
-  if(!ids.length)throw Error('No loaded verses in that witness. Open its passage in the reader first.');
-  if(ids.length>40)throw Error('For live speech, select 40 or fewer native verses at a time.');
-  const idx=await comparisonResource('ot-index',()=>comparisonJSON('ot/corpus/index.json'));
+  const chapterMode=compactShowing();
+  const ids=chapterMode?await compactIds(edition,signal):[...new Set(candidates.map(n=>n.dataset.verseId))];
+  if(!ids.length)throw Error(chapterMode?'No chapter verses are available in that witness.':'No loaded verses in that witness. Open its passage in the reader first.');
+  if(!chapterMode&&ids.length>40)throw Error('For live speech, select 40 or fewer native verses at a time.');
+  const idx=await index();
   const wanted=new Set(ids),books=new Set(ids.map(id=>id.split('/')[2])),map=new Map();
   for(const part of idx.parts.verses.filter(x=>books.has(x.book))){
    signal.throwIfAborted();
@@ -742,7 +806,7 @@ function buildOTListen(doc,panel){
   const report=msg=>{if(controller===current)status.textContent=msg};
   reflect();
   const passage=doc.getElementById('passages');
-  if(passage){navObserver=new win.MutationObserver(records=>{if(records.some(r=>r.target===passage&&r.type==='childList'))cancel('Playback stopped when the passage changed.');});navObserver.observe(passage,{childList:true})}
+  if(passage){navObserver=new win.MutationObserver(records=>{if(records.some(r=>(r.target===passage||r.target===compact)&&r.type==='childList'))cancel('Playback stopped when the passage changed.');});navObserver.observe(passage,{childList:true});if(compactShowing())navObserver.observe(compact,{childList:true})}
   try{
    report('Reading the selected native passage…');
    const verses=await records(selected,signal);
@@ -781,6 +845,8 @@ function transliterateGreek(s){
  const map={'α':'a','β':'b','γ':'g','δ':'d','ε':'e','ζ':'z','η':'ē','θ':'th','ι':'i','κ':'k','λ':'l','μ':'m','ν':'n','ξ':'x','ο':'o','π':'p','ρ':'r','σ':'s','ς':'s','τ':'t','υ':'y','φ':'ph','χ':'ch','ψ':'ps','ω':'ō','Α':'A','Β':'B','Γ':'G','Δ':'D','Ε':'E','Ζ':'Z','Η':'Ē','Θ':'Th','Ι':'I','Κ':'K','Λ':'L','Μ':'M','Ν':'N','Ξ':'X','Ο':'O','Π':'P','Ρ':'R','Σ':'S','Τ':'T','Υ':'Y','Φ':'Ph','Χ':'Ch','Ψ':'Ps','Ω':'Ō'};
  return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').split('').map(c=>map[c]??c).join('');
 }
+let dbOTCodes;
+function dbOTBookCodes(){return dbOTCodes??=(Object.fromEntries([{"code":"Gen","name":"Genesis","slug":"genesis"},{"code":"Exod","name":"Exodus","slug":"exodus"},{"code":"Lev","name":"Leviticus","slug":"leviticus"},{"code":"Num","name":"Numbers","slug":"numbers"},{"code":"Deut","name":"Deuteronomy","slug":"deuteronomy"},{"code":"Josh","name":"Joshua","slug":"joshua"},{"code":"Judg","name":"Judges","slug":"judges"},{"code":"Ruth","name":"Ruth","slug":"ruth"},{"code":"1Sam","name":"1 Samuel","slug":"1-samuel"},{"code":"2Sam","name":"2 Samuel","slug":"2-samuel"},{"code":"1Kgs","name":"1 Kings","slug":"1-kings"},{"code":"2Kgs","name":"2 Kings","slug":"2-kings"},{"code":"1Chr","name":"1 Chronicles","slug":"1-chronicles"},{"code":"2Chr","name":"2 Chronicles","slug":"2-chronicles"},{"code":"Ezra","name":"Ezra","slug":"ezra"},{"code":"Neh","name":"Nehemiah","slug":"nehemiah"},{"code":"Esth","name":"Esther","slug":"esther"},{"code":"Job","name":"Job","slug":"job"},{"code":"Ps","name":"Psalms","slug":"psalms"},{"code":"Prov","name":"Proverbs","slug":"proverbs"},{"code":"Eccl","name":"Ecclesiastes","slug":"ecclesiastes"},{"code":"Song","name":"Song of Songs","slug":"song-of-songs"},{"code":"Isa","name":"Isaiah","slug":"isaiah"},{"code":"Jer","name":"Jeremiah","slug":"jeremiah"},{"code":"Lam","name":"Lamentations","slug":"lamentations"},{"code":"Ezek","name":"Ezekiel","slug":"ezekiel"},{"code":"Dan","name":"Daniel","slug":"daniel"},{"code":"Hos","name":"Hosea","slug":"hosea"},{"code":"Joel","name":"Joel","slug":"joel"},{"code":"Amos","name":"Amos","slug":"amos"},{"code":"Obad","name":"Obadiah","slug":"obadiah"},{"code":"Jonah","name":"Jonah","slug":"jonah"},{"code":"Mic","name":"Micah","slug":"micah"},{"code":"Nah","name":"Nahum","slug":"nahum"},{"code":"Hab","name":"Habakkuk","slug":"habakkuk"},{"code":"Zeph","name":"Zephaniah","slug":"zephaniah"},{"code":"Hag","name":"Haggai","slug":"haggai"},{"code":"Zech","name":"Zechariah","slug":"zechariah"},{"code":"Mal","name":"Malachi","slug":"malachi"}].map(b=>[b.name,b.code])))}
 async function comparisonLayers(ref,edition){
  if(ref.includes(',')){const groups=await Promise.all(ref.split(',').map(x=>comparisonLayers(x.trim(),edition)));return groups[0].map((_,i)=>groups.map(g=>g[i]).join('\n'));}
  const m=ref.match(/^(.*?) (\d+):(\d+)$/);if(!m)throw Error('Unsupported reference: '+ref);
@@ -793,7 +859,7 @@ async function comparisonLayers(ref,edition){
  const verse=data.verses.find(x=>String(x.v)===v);if(!verse)throw Error('Verse unavailable');
  return [verse.greek,transliterateGreek(verse.greek),verse.literal,verse.dgt];
  }
- const codes=Object.fromEntries([{"code":"Gen","name":"Genesis","slug":"genesis"},{"code":"Exod","name":"Exodus","slug":"exodus"},{"code":"Lev","name":"Leviticus","slug":"leviticus"},{"code":"Num","name":"Numbers","slug":"numbers"},{"code":"Deut","name":"Deuteronomy","slug":"deuteronomy"},{"code":"Josh","name":"Joshua","slug":"joshua"},{"code":"Judg","name":"Judges","slug":"judges"},{"code":"Ruth","name":"Ruth","slug":"ruth"},{"code":"1Sam","name":"1 Samuel","slug":"1-samuel"},{"code":"2Sam","name":"2 Samuel","slug":"2-samuel"},{"code":"1Kgs","name":"1 Kings","slug":"1-kings"},{"code":"2Kgs","name":"2 Kings","slug":"2-kings"},{"code":"1Chr","name":"1 Chronicles","slug":"1-chronicles"},{"code":"2Chr","name":"2 Chronicles","slug":"2-chronicles"},{"code":"Ezra","name":"Ezra","slug":"ezra"},{"code":"Neh","name":"Nehemiah","slug":"nehemiah"},{"code":"Esth","name":"Esther","slug":"esther"},{"code":"Job","name":"Job","slug":"job"},{"code":"Ps","name":"Psalms","slug":"psalms"},{"code":"Prov","name":"Proverbs","slug":"proverbs"},{"code":"Eccl","name":"Ecclesiastes","slug":"ecclesiastes"},{"code":"Song","name":"Song of Songs","slug":"song-of-songs"},{"code":"Isa","name":"Isaiah","slug":"isaiah"},{"code":"Jer","name":"Jeremiah","slug":"jeremiah"},{"code":"Lam","name":"Lamentations","slug":"lamentations"},{"code":"Ezek","name":"Ezekiel","slug":"ezekiel"},{"code":"Dan","name":"Daniel","slug":"daniel"},{"code":"Hos","name":"Hosea","slug":"hosea"},{"code":"Joel","name":"Joel","slug":"joel"},{"code":"Amos","name":"Amos","slug":"amos"},{"code":"Obad","name":"Obadiah","slug":"obadiah"},{"code":"Jonah","name":"Jonah","slug":"jonah"},{"code":"Mic","name":"Micah","slug":"micah"},{"code":"Nah","name":"Nahum","slug":"nahum"},{"code":"Hab","name":"Habakkuk","slug":"habakkuk"},{"code":"Zeph","name":"Zephaniah","slug":"zephaniah"},{"code":"Hag","name":"Haggai","slug":"haggai"},{"code":"Zech","name":"Zechariah","slug":"zechariah"},{"code":"Mal","name":"Malachi","slug":"malachi"}].map(b=>[b.name,b.code]));
+ const codes=dbOTBookCodes();
  const code=codes[book];if(!code)throw Error('Book not yet supported in pilot');
  const idx=await comparisonResource('ot-index',()=>comparisonJSON('ot/corpus/index.json'));
  const parts=idx.parts.verses.filter(p=>p.book===code);
@@ -2190,6 +2256,7 @@ function installNTLiveVoice(){
     '#audioDock{display:flex;align-items:flex-end;gap:.4rem}#audioDock[hidden],#db-audio-quick[hidden],#db-nt-quick-launch[hidden]{display:none!important}'+
     '#db-audio-quick{pointer-events:auto;min-height:42px;white-space:nowrap;padding:.35rem .65rem}#db-nt-quick-launch{white-space:nowrap}';
    doc.head.append(style);dock.prepend(quick);
+   dbConstrainAudioDock(doc,dock,()=>['#compactReading','#chapterView','#rangeView','main'].map(x=>doc.querySelector(x)).find(n=>n?.getClientRects().length));
    const sync=()=>{
     const label=play.textContent.trim();
     for(const button of [quick,rail]){

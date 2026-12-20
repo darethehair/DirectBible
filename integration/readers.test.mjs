@@ -80,6 +80,33 @@ try {
 
    }finally{await voicePage.close();}
  }
+ // Regression: Compact intentionally renders no study cards. Its Listen
+ // button must still resolve the whole displayed chapter, without depending
+ // on the optional inline verse numbers, and stay inside the reading width.
+ {
+  const c=await browser.newContext({viewport:{width:1560,height:900}});
+  try{
+   await c.addInitScript(()=>{
+    localStorage.setItem('directbible.controls.collapsed','true');
+    localStorage.setItem('dgt-ot-continuous-numbers','off');
+   });
+   const p=await c.newPage(),f=p.frameLocator('#reader');
+   const request=p.waitForEvent('dialog',{timeout:60000}).then(async dial=>{
+    assert.match(dial.message(),/Download the English model now/);
+    await dial.dismiss();
+   });
+   await p.goto(root+'#ot/genesis/1?view=compact&reading=mt');
+   await f.locator('#compact-prose').getByText('Hebrew MT',{exact:true}).waitFor({timeout:60000});
+   const dock=f.locator('#db-ot-audio-dock');
+   await dock.getByRole('button',{name:'Play narration',exact:true}).click();
+   await request;
+   await dock.getByText(/Download declined/).waitFor();
+   assert.deepEqual(await dock.evaluate(n=>{
+    const panel=n.getBoundingClientRect(), prose=n.ownerDocument.querySelector('#compact-prose').getBoundingClientRect();
+    return [panel.left>=prose.left-1,panel.right<=prose.right+1,n.ownerDocument.querySelectorAll('#compact-prose button.compact-inline-number').length];
+   }),[true,true,0]);
+  }finally{await c.close()}
+ }
  await linkPage.goto(root+"#charts/jerusalem/gihon");
  await linkPage.locator("#db-jerusalem").waitFor({state:"visible"});
  assert.equal(await linkPage.locator("#j-map .j-marker[aria-pressed=true]").getAttribute("data-id"),"gihon");

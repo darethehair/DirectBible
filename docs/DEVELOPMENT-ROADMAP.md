@@ -80,3 +80,5 @@ v0.3.20 introduced passage-based OT Listen: MT or LXX Direct English, LXX Greek,
 v0.3.22 restores Live English chapter playback in the compressed unified NT reader and adds named saved voices to the NT playback selector. It keeps creation and management separate, loads models on Play, and asks before first substantial downloads for NT/OT live speech. No new model or corpus is added. Physical-device acceptance remains useful.
 
 v0.3.23 opens the player directly from Listen and adds compact Play/Pause/Resume while reading controls are hidden. Personal English voices work in OT and NT, with simpler separate recording and local preview. Existing recorded NT voices stay separate.
+
+v0.3.24 keeps the mini-player inside the reading column and reads the actual OT Compact chapter using the displayed passage’s exact native verse mappings, including where MT and LXX chapter numbers differ.

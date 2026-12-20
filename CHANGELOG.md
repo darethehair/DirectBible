@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.24] — 2026-12-20
+
+- Keep the narration controls within the reading column and play the actual displayed Old Testament chapter in Compact mode, honoring its chosen witness.
+
 ## [0.3.23] — 2026-12-20
 
 - Open narration directly from Listen in either testament, and play, pause or resume the selected passage with reading controls hidden. Add named live English voices to the OT, a simpler private recording flow, and the Great Isaiah Scroll’s own Direct English as an Isaiah playback source.
