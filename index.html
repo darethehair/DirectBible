@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.20">
+<meta name="directbible-version" content="0.3.21">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -2491,18 +2491,33 @@ page.innerHTML=`<style>
 #db-world-history :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #db-world-history a{color:var(--accent)}
 #db-world-history .wh-scroll{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:.75rem;background:var(--paper)}
-#db-world-history .wh-axis,#db-world-history .wh-lane{display:grid;grid-template-columns:8.5rem 1fr;min-width:66rem}
-#db-world-history .wh-axis{font-size:.75rem;min-height:2.2rem}
-#db-world-history .wh-name{position:sticky;left:0;z-index:3;background:var(--paper);padding:.55rem;border-left:.42rem solid var(--lane,var(--line));font-weight:700}
-#db-world-history .wh-track{position:relative;border-left:1px solid var(--line);padding-bottom:.25rem;background:color-mix(in srgb,var(--paper) 87%,var(--lane,var(--paper)))}
-#db-world-history .wh-lane{border-top:1px solid var(--line)}
-#db-world-history .wh-tick{position:absolute;height:100%;border-left:1px solid var(--line);padding:.3rem .2rem;white-space:nowrap;pointer-events:none}
-#db-world-history .wh-tick:last-child span{display:inline-block;transform:translateX(calc(-100% - .35rem))}
-#db-world-history .wh-guide{position:absolute;top:0;bottom:0;border-left:1px solid var(--line);opacity:.65;pointer-events:none}
-#db-world-history .wh-mark{position:absolute;top:var(--top);left:var(--at);transform:translateX(var(--shift));border:2px solid var(--lane);background:color-mix(in srgb,var(--paper) 81%,var(--lane));white-space:nowrap;z-index:1}
-#db-world-history .wh-mark[aria-pressed=true],#db-world-history .wh-event[aria-pressed=true]{border:2px solid var(--ink);font-weight:700}
-#db-world-history .wh-span{position:absolute;left:var(--at);width:var(--extent);top:calc(var(--top) + 41px);border-block-end:4px solid var(--lane);min-width:4px}
-#db-world-history .wh-span[data-approx]{border-block-end-style:dashed}
+#db-world-history #wh-plot{position:relative;min-width:66rem;--lane-heading:8.5rem;--grid-major:color-mix(in srgb,var(--ink) 53%,transparent);--grid-minor:color-mix(in srgb,var(--ink) 24%,transparent)}
+#db-world-history .wh-axis,#db-world-history .wh-lane{display:grid;grid-template-columns:var(--lane-heading) minmax(0,1fr)}
+#db-world-history .wh-axis{font-size:.78rem;font-variant-numeric:tabular-nums;min-height:2.65rem}
+#db-world-history .wh-name{position:sticky;left:0;z-index:4;background:var(--paper);padding:.55rem;border-left:.42rem solid var(--lane,var(--line));font-weight:700}
+#db-world-history .wh-track{position:relative;border-left:1px solid var(--grid-major);background:color-mix(in srgb,var(--paper) 87%,var(--lane,var(--paper)))}
+#db-world-history .wh-lane{border-top:1px solid var(--grid-major)}
+#db-world-history .wh-gridline{position:absolute;left:var(--date-x);top:0;bottom:0;border-left:1px solid var(--grid-minor);pointer-events:none}
+#db-world-history .wh-gridline.wh-major{border-color:var(--grid-major)}
+#db-world-history .wh-axis .wh-gridline{top:auto;height:.45rem}
+#db-world-history .wh-axis .wh-major{height:.8rem}
+#db-world-history .wh-tick-label{position:absolute;top:.3rem;left:var(--date-x);transform:translateX(-50%);white-space:nowrap}
+#db-world-history .wh-tick-label[data-edge=start]{transform:none}
+#db-world-history .wh-tick-label[data-edge=end]{transform:translateX(-100%)}
+#db-world-history .wh-track-guide{position:absolute;left:0;right:0;top:var(--guide-y);border-top:1px dashed color-mix(in srgb,var(--ink) 36%,transparent);pointer-events:none}
+#db-world-history .wh-mark{position:absolute;top:var(--top);left:var(--label-x);transform:translateX(-50%);max-width:calc(100% - 12px);border:2px solid var(--lane);background:color-mix(in srgb,var(--paper) 81%,var(--lane));white-space:nowrap;z-index:2}
+#db-world-history .wh-mark[aria-pressed=true],#db-world-history .wh-event[aria-pressed=true]{border:2px solid var(--ink);box-shadow:inset 0 -2px var(--accent)}
+#db-world-history .wh-markers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+#db-world-history .wh-markers line{stroke:var(--lane);stroke-width:2}
+#db-world-history .wh-markers .wh-leader{stroke:color-mix(in srgb,var(--lane) 55%,var(--ink));stroke-width:1.5}
+#db-world-history .wh-markers .wh-duration{stroke-width:5}
+#db-world-history .wh-markers .wh-uncertain{stroke-dasharray:2 2}
+#db-world-history .wh-markers circle{fill:var(--lane);stroke:var(--ink);stroke-width:1.5}
+#db-world-history .wh-markers circle.wh-approx{fill:var(--paper);stroke-dasharray:2 1}
+#db-world-history .wh-selection{position:absolute;inset:0 0 0 calc(var(--lane-heading) + 1px);z-index:1;pointer-events:none}
+#db-world-history .wh-crosshair{position:absolute;top:0;bottom:0;left:var(--cross-x);border-left:2px solid var(--accent)}
+#db-world-history .wh-crosshair.wh-approx{border-left-style:dashed}
+#db-world-history .wh-crosshair.wh-range{width:var(--cross-width);border-right:2px dashed var(--accent);box-sizing:border-box;background:color-mix(in srgb,var(--accent) 16%,transparent)}
 #db-world-history #wh-detail,#db-world-history .wh-notes{margin:.8rem 0;padding:.8rem 1rem;border:1px solid var(--line);border-radius:.7rem;background:var(--paper)}
 #db-world-history .wh-list{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:.5rem 0;padding:0}
 #db-world-history .wh-event{border-left:5px solid var(--lane)}
@@ -2515,7 +2530,7 @@ page.innerHTML=`<style>
 <div class="wh-scroll" role="region" aria-label="Synchronized horizontal timeline" tabindex="0"><div id="wh-plot"></div></div>
 <section id="wh-detail" aria-label="Selected item" tabindex="-1"></section>
 <h2>Browse dates without scrolling</h2><ul id="wh-list" class="wh-list"></ul>
-<div class="wh-notes">Bands indicate an interval or an approximate date; dashed bands are uncertainty, not duration. The timeline has no year zero. External reading links need internet; the chart itself uses no network assets. <a href="#charts/kings-prophets">Open Kings &amp; Prophets</a>.</div></div>`;
+<div class="wh-notes">Dots mark dates; hollow dots are approximate. Solid bars show documented reigns or dynasties. Dashed bands show possible dates, not duration. The selection line marks the date or start of reign; for an uncertain interval the highlighted band shows the whole range. The timeline has no year zero. External reading links need internet; the chart itself uses no network assets. <a href="#charts/kings-prophets">Open Kings &amp; Prophets</a>.</div></div>`;
 document.body.append(page);
 const $=id=>page.querySelector('#wh-'+id);
 const node=(name,text,className)=>{const e=document.createElement(name);if(text)e.textContent=text;if(className)e.className=className;return e};
@@ -2538,40 +2553,114 @@ function detail(event,focus){
  const [label,href]=sources[event.s],a=node('a',label);a.href=href;a.target='_blank';a.rel='noopener noreferrer';out.append(a);
  if(focus)out.focus();
 }
+// Work in elapsed years with 1 BCE and 1 CE adjacent, but label round calendar years.
+const bounds=selected=>horizons[state.window]||['Focused',Math.max(-1250,(selected?.y??-600)-85),Math.min(100,(selected?.to??selected?.y??-600)+85)];
+const duration=e=>e.kind==='ruler'&&e.to!==undefined;
+const approximate=e=>!duration(e)&&(e.to!==undefined||/^c\./.test(e.date));
+const svgNode=(name,attrs={})=>{const el=document.createElementNS('http://www.w3.org/2000/svg',name);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el};
+const asPercent=x=>x+'%';
+function highlight(event,reveal){
+ const selection=$('plot').querySelector('.wh-selection');
+ selection.replaceChildren();
+ if(!event)return;
+ const [,begin,end]=bounds(event),lo=internal(begin),hi=internal(end),pct=x=>100*(x-lo)/(hi-lo);
+ const start=internal(event.y),finish=internal(approximate(event)?event.to??event.y:event.y);
+ if(finish<lo||start>hi)return;
+ const left=Math.max(0,pct(start)),right=Math.min(100,pct(finish));
+ const marker=node('div','','wh-crosshair');
+ marker.style.setProperty('--cross-x',asPercent(left));
+ if(approximate(event))marker.classList.add('wh-approx');
+ if(finish>start){marker.classList.add('wh-range');marker.style.setProperty('--cross-width',asPercent(right-left))}
+ selection.append(marker);
+ if(reveal){
+  const scroller=$('plot').parentElement,x=selection.offsetLeft+selection.clientWidth*((left+right)/200);
+  const leftLimit=scroller.scrollLeft+selection.offsetLeft,rightLimit=scroller.scrollLeft+scroller.clientWidth;
+  if(x<leftLimit+12||x>rightLimit-12)scroller.scrollLeft=Math.max(0,x-(scroller.clientWidth+selection.offsetLeft)/2);
+ }
+}
 function select(event,focus){
  state.id=event.id;
  for(const button of page.querySelectorAll('button[data-wh-item]'))button.setAttribute('aria-pressed',String(button.dataset.whItem===event.id));
- detail(event,focus);writeRoute('#charts/world-history/'+[state.window,state.lane,state.kind,state.id].join('~'));
+ highlight(event,true);detail(event,focus);route();
+}
+function ticks(begin,end,lo,hi,width){
+ const target=(hi-lo)*115/width;
+ const major=[1,2,5,10,20,25,50,100,200,250,500,1000].find(x=>x>=target)||2000,
+       minor=major%(5*2)===0 ? major/5 : major>=5 ? major/5 : 1;
+ const found=[];
+ for(let y=Math.ceil(begin/minor)*minor;y<=end;y+=minor){
+  if(y===0)continue;
+  const x=internal(y);
+  found.push({x,major:y%major===0,label:y%major===0});
+ }
+ // Mark the era boundary explicitly; it is the start of 1 CE, not a year 0.
+ if(begin<0&&end>0){
+  const near=115*(hi-lo)/width*.58;
+  for(const t of found)if(Math.abs(t.x-1)<near)t.label=false;
+  const old=found.find(t=>t.x===1);
+  if(old){old.major=true;old.label=true}else found.push({x:1,major:true,label:true});
+ }
+ return found.sort((a,b)=>a.x-b.x);
 }
 function render(){
  const selected=data.get(state.id);
- const [,begin,end]=horizons[state.window]||['Focused',Math.max(-1250,(selected?.y??-600)-85),Math.min(100,(selected?.to??selected?.y??-600)+85)];
+ const [,begin,end]=bounds(selected);
  const lo=internal(begin),hi=internal(end),pos=x=>100*(x-lo)/(hi-lo);
  const points=ancient.filter(e=>(state.lane==='all'||e.lane===state.lane)&&(state.kind==='all'||e.kind===state.kind)&&internal(e.to??e.y)>=lo&&internal(e.y)<=hi);
  $('count').textContent=points.length+' entries · '+year(lo)+' to '+year(hi);
  $('zoom').disabled=!selected;$('list').replaceChildren();const plot=$('plot');plot.replaceChildren();
- const axis=node('div','','wh-axis'),timeline=node('div','','wh-track');
- axis.append(node('b','Years','wh-name'),timeline);plot.append(axis);
- for(let i=0;i<=6;i++){const x=Math.round(lo+(hi-lo)*i/6),t=node('span','','wh-tick');t.append(node('span',year(x)));t.style.left=pos(x)+'%';timeline.append(t)}
+ const axis=node('div','','wh-axis'),timeline=node('div','','wh-track'),selection=node('div','','wh-selection');
+ selection.setAttribute('aria-hidden','true');
+ axis.append(node('b','Years','wh-name'),timeline);plot.append(axis,selection);
+ const tickSet=ticks(begin,end,lo,hi,timeline.clientWidth);
+ const addGrid=(track,labels=false)=>{
+  for(const tick of tickSet){
+   const x=pos(tick.x),line=node('span','','wh-gridline'+(tick.major?' wh-major':''));
+   line.dataset.year=tick.x;line.style.setProperty('--date-x',asPercent(x));line.setAttribute('aria-hidden','true');track.append(line);
+   if(labels&&tick.label){const label=node('span',year(tick.x),'wh-tick-label');label.style.setProperty('--date-x',asPercent(x));if(x<4)label.dataset.edge='start';if(x>96)label.dataset.edge='end';track.append(label)}
+  }
+ };
+ addGrid(timeline,true);
  const label=e=>e.title+' · '+e.date;
  const activate=(button,e)=>{button.type='button';button.dataset.whItem=e.id;button.setAttribute('aria-label',label(e));button.setAttribute('aria-pressed',String(e.id===state.id));button.onclick=()=>select(e,true)};
  for(const [key,name,color] of lanes.filter(([key])=>state.lane==='all'||state.lane===key)){
-  const row=node('div','','wh-lane'),track=node('div','','wh-track');row.style.setProperty('--lane',color);row.append(node('span',name,'wh-name'),track);plot.append(row);
-  for(let i=1;i<6;i++){const guide=node('div','','wh-guide');guide.setAttribute('aria-hidden','true');guide.style.left=pos(Math.round(lo+(hi-lo)*i/6))+'%';track.append(guide)}
-  const occupied=[];
+  const row=node('div','','wh-lane'),track=node('div','','wh-track');
+  row.style.setProperty('--lane',color);row.append(node('span',name,'wh-name'),track);plot.append(row);addGrid(track);
+  const occupied=[],width=track.clientWidth;
+  const overlay=svgNode('svg',{class:'wh-markers','aria-hidden':'true',focusable:'false'});
+  track.append(overlay);
+  const line=(x1,y1,x2,y2,c)=>overlay.append(svgNode('line',{x1,y1,x2,y2,class:c}));
   for(const e of points.filter(e=>e.lane===key)){
-   const start=Math.max(0,pos(internal(e.y))),finish=Math.min(100,pos(internal(e.to??e.y))),mid=(start+finish)/2;
-   const left=mid<50?mid:Math.max(0,mid-34),right=mid<50?Math.min(100,mid+34):mid;
-   let level=occupied.findIndex(last=>last<left-1);if(level<0)level=occupied.length;occupied[level]=right;
-   const mark=node('button',e.title,'wh-mark');activate(mark,e);
-   mark.style.setProperty('--top',4+level*51+'px');mark.style.setProperty('--at',mid+'%');mark.style.setProperty('--shift',mid<50?'0%':'-100%');track.append(mark);
-   if(e.to){const span=node('span','','wh-span');span.setAttribute('aria-hidden','true');span.style.setProperty('--top',4+level*51+'px');span.style.setProperty('--at',start+'%');span.style.setProperty('--extent',finish-start+'%');if(e.kind!=='ruler')span.dataset.approx='';track.append(span)}
+   const at=internal(e.y),until=internal(e.to??e.y);
+   const start=Math.max(0,pos(at)),finish=Math.min(100,pos(until)),mid=(start+finish)/2;
+   const anchor=duration(e)?mid:e.to!==undefined?mid:start;
+   const mark=node('button',e.title,'wh-mark');activate(mark,e);track.append(mark);
+   const half=100*(mark.offsetWidth/2+8)/width;
+   const center=Math.max(half,Math.min(100-half,anchor)),left=center-half,right=center+half;
+   let level=occupied.findIndex(intervals=>intervals.every(([a,b])=>b<left||a>right));
+   if(level<0){level=occupied.length;occupied.push([])}
+   occupied[level].push([left,right]);
+   const top=6+level*64,guideY=top+50;
+   mark.style.setProperty('--label-x',asPercent(center));mark.style.setProperty('--top',top+'px');
+   const y0=top+mark.offsetHeight;
+   line(asPercent(center),y0,asPercent(center),guideY-5,'wh-leader');
+   line(asPercent(center),guideY-5,asPercent(anchor),guideY-5,'wh-leader');
+   line(asPercent(anchor),guideY-5,asPercent(anchor),guideY,'wh-leader');
+   if(e.to!==undefined){
+    const c=duration(e)?'wh-duration':'wh-uncertain';
+    line(asPercent(start),guideY,asPercent(finish),guideY,c);
+    if(at>=lo)line(asPercent(start),guideY-4,asPercent(start),guideY+4,c);
+    if(until<=hi)line(asPercent(finish),guideY-4,asPercent(finish),guideY+4,c);
+   }else overlay.append(svgNode('circle',{cx:asPercent(anchor),cy:guideY,r:3.5,class:approximate(e)?'wh-approx':''}));
   }
-  track.style.minHeight=Math.max(49,occupied.length*51+4)+'px';
+  for(let level=0;level<Math.max(1,occupied.length);level++){
+   const zero=node('div','','wh-track-guide');zero.setAttribute('aria-hidden','true');zero.style.setProperty('--guide-y',56+level*64+'px');track.append(zero);
+  }
+  track.style.minHeight=Math.max(68,occupied.length*64+4)+'px';
  }
  for(const e of points){const li=node('li'),button=node('button',label(e),'wh-event');activate(button,e);button.style.setProperty('--lane',laneInfo.get(e.lane)[1]);li.append(button);$('list').append(li)}
  if(!points.length)$('list').append(node('li','No entries match these filters.'));
- detail(selected,false);
+ highlight(selected,false);detail(selected,false);
 }
 function route(){writeRoute('#charts/world-history/'+[state.window,state.lane,state.kind,state.id].join('~'))}
 for(const k of ['window','lane','kind'])$(k).onchange=()=>{state[k]=$(k).value;render();route()};
@@ -2585,6 +2674,16 @@ function open(token=''){
  hideChartPages();reader.hidden=true;startup.hidden=true;picker.hidden=true;pickerStage=-1;page.hidden=false;
  render();route();page.scrollTop=0;
 }
+let previousWidth=0;
+new ResizeObserver(([entry])=>{
+ const width=entry.contentRect.width;
+ if(!width||Math.abs(previousWidth-width)<1)return;
+ previousWidth=width;if(page.hidden)return;
+ const focused=document.activeElement?.closest('button[data-wh-item]');
+ const selector=focused&&'.'+(focused.classList.contains('wh-mark')?'wh-mark':'wh-event')+'[data-wh-item="'+focused.dataset.whItem+'"]';
+ render();
+ if(selector)page.querySelector(selector)?.focus({preventScroll:true});
+}).observe($('plot').parentElement);
 function close(){page.hidden=true;if(active){reader.hidden=false;remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
 $('close').onclick=close;page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
  document.addEventListener('directbible-open-world-history',()=>open());chartRoutes.set('world-history',open);
