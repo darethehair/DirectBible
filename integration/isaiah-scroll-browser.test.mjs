@@ -11,7 +11,7 @@ const exactImage='verse-images/01-02-c01.webp';
 export async function verifyIsaiahScroll(browser,root){
  for(const width of [1280,390]){
   const mobile=width===390;
-  const ctx=await browser.newContext({viewport:{width,height:850},isMobile:mobile,hasTouch:mobile,serviceWorkers:'block'});
+  const ctx=await browser.newContext({viewport:{width,height:850},isMobile:mobile,hasTouch:mobile,colorScheme:mobile?'dark':'light',serviceWorkers:'block'});
   try {
    const page=await ctx.newPage(), requests=[];
    page.on('request',r=>{if(r.url().includes('/isaiah-scroll/'))requests.push(r.url())});
@@ -20,6 +20,7 @@ export async function verifyIsaiahScroll(browser,root){
    const native=k=>frame.locator(`.study-card section[data-tradition="${k}"]:visible`);
    const primary=frame.locator('.study-card main > .db-isaiah-column:visible');
    const verse=(c,v)=>frame.locator(`[data-isaiah-id="mt/wlc/Isa/${c}/${v}"]`);
+   const manuscriptGroup=frame.getByRole('group',{name:'Manuscript images',exact:true});
    const photo=frame.locator('#show-great-isaiah-scroll'), tapOrHover=node=>mobile?node.tap():node.hover();
    async function go(ref,q=''){
     const old=page.frames().find(f=>f!==page.mainFrame()&&/\/ot\/index\.html/.test(f.url()));
@@ -36,9 +37,27 @@ export async function verifyIsaiahScroll(browser,root){
     }
     await page.waitForFunction(v=>new URLSearchParams(location.hash.split('?')[1]).get('witnesses')===v,selected.join(','));
    }
+   const settings=frame.getByRole('region',{name:'Reading settings'});
+   const readingGroup=settings.getByRole('group',{name:'Reading view',exact:true});
+   const nativeChoice=settings.getByRole('combobox',{name:'Reading view',exact:true});
    await go('genesis/1/1');await native('mt').first().waitFor();
+   await nativeChoice.waitFor();
+   await readingGroup.waitFor({state:'hidden'});
    assert.equal(requests.length,0,'Do not request scroll assets outside Isaiah');
    await go('isaiah/1/2','?reading=mt&manuscripts=none');await check(['mt']);
+   await readingGroup.waitFor();
+   await nativeChoice.waitFor({state:'hidden'});
+   assert.equal(await settings.getByText('Reading view',{exact:true}).filter({visible:true}).count(),1);
+   assert.equal(await readingGroup.getByRole('checkbox').count(),3);
+   assert.ok(await readingGroup.evaluate(group=>{
+    const neighboringFieldset=group.nextElementSibling, rect=group.getBoundingClientRect();
+    if(neighboringFieldset?.tagName!=='FIELDSET')return false;
+    const style=getComputedStyle(group), nearby=getComputedStyle(neighboringFieldset);
+    return style.borderRadius===nearby.borderRadius&&style.padding===nearby.padding&&
+      [...group.querySelectorAll('label')].every(label=>{
+       const r=label.getBoundingClientRect();return r.left>=rect.left&&r.right<=rect.right;
+      });
+   }), 'Reading view uses the neighboring fieldset style and fits its labels');
    assert.equal(requests.filter(u=>/chapters|verse-images/.test(u)).length,0);
    await witness('mt').click();await check(['mt']); // The only witness cannot be unchecked.
    await witness('lxx').check();await check(['mt','lxx']);
@@ -47,7 +66,15 @@ export async function verifyIsaiahScroll(browser,root){
    await witness('lxx').uncheck();await check(['scroll']);
    await witness('mt').check();await check(['mt','scroll']);
    await witness('lxx').check();await check(modes);
+   const scrollLayers=settings.getByRole('group',{name:'Hebrew Great Isaiah Scroll',exact:true});
+   await scrollLayers.waitFor();
+   assert.equal(await scrollLayers.getByRole('checkbox').count(),4);
+   await manuscriptGroup.waitFor();
+   for(const id of ['show-leningrad','show-alexandrinus','show-great-isaiah-scroll']){
+    assert.equal(await manuscriptGroup.locator('#'+id).count(),1);
+   }
    const panel=verse(1,2);await bring(panel);
+   await panel.getByRole('heading',{name:'Hebrew Great Isaiah Scroll · Isaiah 1:2',exact:true}).waitFor();
    const original=panel.locator('.db-isaiah-hebrew');
    await original.waitFor();
    assert.equal(await original.evaluate(el=>getComputedStyle(el).direction+' '+getComputedStyle(el).textAlign),'rtl left');
@@ -119,6 +146,7 @@ export async function verifyIsaiahScroll(browser,root){
    await go('isaiah/2/10','?witnesses=scroll');await check(['scroll']);
    const book=frame.locator('#book-select');
    await book.selectOption({label:'Genesis'});await witness('scroll').waitFor({state:'hidden'});
+   await nativeChoice.waitFor();await readingGroup.waitFor({state:'hidden'});
    assert.equal(await frame.locator('#reading-mode').inputValue(),'mt');
    await book.selectOption({label:'Isaiah'});await check(['scroll']);
    console.log(`Passed ${width}px: seven witness settings, URL and fallback, source links, and exact Scroll photos.`);

@@ -1,4 +1,5 @@
 /* Independent Great Isaiah Scroll column. Loaded only by the unified reader. */
+const witnessTitle = "Hebrew Great Isaiah Scroll";
 const base = new URL('./', import.meta.url);
 const chapterCache = new Map();
 let observer;
@@ -128,7 +129,7 @@ export async function renderIsaiah(root,id,options) {
     try {
         const data=await loadIsaiahChapter(chapter);
         if (!root.isConnected) return;
-        root.replaceChildren(el('h2','Great Isaiah Scroll · Isaiah '+chapter+':'+verse));
+        root.replaceChildren(el('h2',witnessTitle+' · Isaiah '+chapter+':'+verse));
         const record=data[String(verse)];
         if (!record) {root.append(el('p','No indexed Great Isaiah Scroll entry for this verse. The MT and Swete texts are unchanged.'));return;}
         if (options.text) {
@@ -183,7 +184,7 @@ export function syncIsaiah(cards,options){
     for(const [id,grid] of wanted){
         if(mounted.has(id))continue;
         let column=grid.querySelector(':scope > .db-isaiah-column');
-        if(!column){column=el('div');column.className='db-isaiah-column';column.setAttribute('aria-label','Great Isaiah Scroll');grid.append(column);}
+        if(!column){column=el('div');column.className='db-isaiah-column';column.setAttribute('aria-label',witnessTitle);grid.append(column);}
         const root=el('section','Great Isaiah Scroll · loads when nearby');
         root.className='db-isaiah-scroll';root.dataset.isaiahId=id;
         column.append(root);mounted.set(id,{id,grid,column,root,mode,options});
@@ -209,8 +210,11 @@ function mount(){
         const option=checkbox('db-reading-'+key,label);witnesses[key]=option;witnessSet.append(option.parentElement);
     }
     const witnessStatus=el('span');witnessStatus.setAttribute('role','status');witnessSet.append(witnessStatus);
-    const nativeLabel=[...native.labels].find(l=>l.contains(native));
-    (nativeLabel??native).after(witnessSet);
+    const nativeLabels=[...native.labels];
+    const nativeChoice=native.closest('.db-ot-reading-choice');
+    const layerGrid=nativeChoice?.parentElement.querySelector('.db-ot-layer-grid');
+    if(layerGrid)layerGrid.prepend(witnessSet);
+    else (nativeLabels.find(label=>label.contains(native))??native).after(witnessSet);
     witnessSet.hidden=true;
     let active=false,applying=false;
     const read=key=>{try{return localStorage.getItem('directbible.isaiah.'+key)}catch{return null}};
@@ -248,7 +252,7 @@ function mount(){
     photos.checked=read('photo')==='1';
     photos.addEventListener('change',()=>save('photo',photos.checked?'1':'0'));
 
-    const layerSet=el('fieldset');layerSet.append(el('legend','Great Isaiah Scroll layers'));
+    const layerSet=el('fieldset');layerSet.id='db-isaiah-layers';layerSet.append(el('legend',layerGrid?witnessTitle:witnessTitle+' layers'));
     const layers={};
     for(const [key,label] of Object.entries(layerLabels)){
         const input=checkbox('show-great-isaiah-'+key,label);
@@ -256,11 +260,40 @@ function mount(){
         input.addEventListener('change',()=>save('layer-'+key,input.checked?'1':'0'));
         layers[key]=input;layerSet.append(input.parentElement);
     }
-    settings.append(layerSet);anchor.after(settings);
+    const manuscriptControls=anchor.closest('.db-ms-controls');
+    if(layerGrid)layerGrid.append(layerSet);
+    else settings.append(layerSet);
+    if(manuscriptControls){
+        const manuscriptSet=el('fieldset');manuscriptSet.className='db-manuscript-options';
+        manuscriptSet.append(el('legend','Manuscript images'),...manuscriptControls.children,photos.parentElement);
+        manuscriptControls.append(manuscriptSet);
+    }else anchor.after(settings);
+    // Keep a mount marker even when the shared UI hosts both sets of controls.
+    settings.hidden=true;
+    if(!settings.isConnected)anchor.after(settings);
     const style=el('style',`
 #db-isaiah-controls{max-width:66rem;margin:.6rem auto;display:flex;gap:.75rem;flex-wrap:wrap}
-#db-isaiah-controls[hidden],#db-reading-witnesses[hidden]{display:none!important}
+#db-isaiah-controls[hidden],#db-reading-witnesses[hidden],#db-isaiah-layers[hidden],
+.db-manuscript-options label[hidden]{display:none!important}
+html .db-ot-layer-grid:has(#db-isaiah-layers:not([hidden])) #db-isaiah-layers{grid-column:1/-1}
+@media(min-width:1000px){
+ #reader-controls .db-ot-layer-grid:has(#db-isaiah-layers:not([hidden])){grid-template-columns:repeat(3,minmax(0,1fr))}
+ #reader-controls .db-ot-layer-grid:has(#db-isaiah-layers:not([hidden])) fieldset:not(#db-reading-witnesses){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+ html #reader-controls .db-ot-layer-grid:has(#db-isaiah-layers:not([hidden])) #db-isaiah-layers{grid-column:auto}
+}
+.db-manuscript-options{box-sizing:border-box;min-width:0;display:grid;gap:.45rem .75rem;margin:0;padding:.5rem .65rem .65rem;border:1px solid var(--line);border-radius:9px}
+.db-manuscript-options legend{font:600 .84rem system-ui;padding:0 .25rem;color:var(--ink)}
+.db-manuscript-options label{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:.4rem;margin:0!important;min-width:0;max-width:none!important;color:var(--muted);font:650 .8rem/1.45 system-ui;overflow-wrap:anywhere;cursor:pointer}
+.db-manuscript-options input:is([type=checkbox]){flex:none;margin:.14em 0 0}
+@media(max-width:540px){.db-manuscript-options label{min-height:32px;align-items:center}}
 #db-reading-witnesses{min-width:0}
+#reader-controls .db-ot-reading-choice[hidden],#reader-controls label[for="reading-mode"][hidden]{display:none!important}
+#reader-controls .db-ot-layer-grid #db-reading-witnesses{
+ grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,max-content));column-gap:1rem;
+}
+#db-reading-witnesses [role="status"]{grid-column:1/-1}
+#db-reading-witnesses [role="status"]:empty{display:none}
+@media(max-width:540px){#reader-controls .db-ot-layer-grid #db-reading-witnesses{grid-template-columns:repeat(2,minmax(0,max-content))}}
 .db-isaiah-only .study-card:has(.db-isaiah-column) > main > :is([data-tradition],[data-reading-column]){display:none!important}
 .db-isaiah-only .study-card > main.single:has(>.db-isaiah-column){grid-template-columns:minmax(0,1fr)}
 .db-isaiah-only .db-isaiah-column{border:0;padding:0}
@@ -294,7 +327,8 @@ function mount(){
         const visible=cards.length>0;
         if(active!==visible){
             active=visible;
-            (nativeLabel??native).hidden=active;
+            if(nativeChoice)nativeChoice.hidden=active;
+            else for(const element of [native,...nativeLabels])element.hidden=active;
             witnessSet.hidden=!active;
             if(active){
                 let incoming;try{incoming=JSON.parse(document.documentElement.dataset.dbIsaiahRoute||'null')}catch{}
@@ -314,7 +348,10 @@ function mount(){
             }
         }
         const text=active&&witnesses.scroll.checked;
-        if(settings.hidden===text)settings.hidden=!text;
+        const fallbackVisible=text&&settings.childElementCount>0;
+        if(settings.hidden===fallbackVisible)settings.hidden=!fallbackVisible;
+        if(layerSet.hidden===text)layerSet.hidden=!text;
+        if(photos.parentElement.hidden===text)photos.parentElement.hidden=!text;
         syncIsaiah(cards,{text,photo:text&&photos.checked,layers:Object.fromEntries(Object.entries(layers).map(([key,input])=>[key,input.checked]))});
     }
     function queue(){if(!pending){pending=true;requestAnimationFrame(update);}}

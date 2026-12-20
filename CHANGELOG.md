@@ -2,6 +2,11 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.15]
+
+- Use Darethehair or project attribution for discretionary reader and chart credits while retaining the underlying source provenance.
+- Show one Reading view heading in Isaiah and style the MT, LXX and Great Isaiah Scroll checkboxes to match the surrounding reader settings. Label the Scroll as Hebrew, place its layers beside the other text layers, and group manuscript-image options separately.
+
 ## [0.3.14]
 
 - Add occurrence-linked Literal English for all 1,290 indexed Great Isaiah Scroll verses, independently rendered from the pinned Hebrew transcription. Retain the Isaiah 2:10 source gap, witness-specific readings, and notes on disputed or reconstructed text.

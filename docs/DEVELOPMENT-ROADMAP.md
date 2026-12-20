@@ -2,6 +2,14 @@
 
 DirectBible main is the single authoritative AIDBT development baseline. BibleDot owns ongoing linguistic/editorial work; application work must preserve those changes. Never replace newer data with old baselines. Use focused short-lived branches for disruptive changes and verified merges. Legacy projects are historical references or optional downstream readers, not authoritative inputs.
 
+## Shipped in the public reader
+
+- **Great Isaiah Scroll**: independently selectable Hebrew witness alongside MT and LXX in Isaiah. Original, Transliteration, Literal English and Direct English, with occurrence hover links. The separate Isaiah 2:10 source-index gap is intentional. Optional photographs are provisional outside the approved Isaiah 1:2 pilot; preserve transcription and photograph provenance separately.
+- **Charts**: Hebrew Calendar & Festivals with the interactive wheel; Genesis Genealogies; Matthew and Luke's Genealogies of Jesus with two explicitly proposed harmonizations; Kings & Prophets; Divine Names & Titles; Historical Jerusalem; Historical Scripts & Manuscripts; and OT Quotations in the NT. See [live examples in the README](../README.md#try-directbible).
+- **Paleo-Hebrew**: reader presentation for Hebrew MT is available. Period-based suggestions and corresponding export presentation are not implied by the reader option.
+
+[Public changelog](https://darethehair.github.io/DirectBible/CHANGELOG.md) records the deployed version. Historical notes below describe the state at their stated dates, not current availability.
+
 ## Roadmap (2026-12-14)
 
 1. Complete OT import: done; editorial correction continues.
@@ -32,11 +40,11 @@ Keep both original repositories intact as historical projects. Demonstrate indep
 
 ## Study references and historical Jerusalem
 
-Explore now includes Divine Names & Titles and Historical Jerusalem. The c. AD 30 city view is an original illustrative schematic with independently positioned site markers, major districts, valleys, Temple precinct and explicitly conjectural First/Second Wall routes. It omits the later Third Wall. Detailed source-map georeferencing, archaeological review and the David, Solomon, Nehemiah and pre-AD 70 layers remain future work. The schematic is not a surveyed reconstruction.
+Charts includes Divine Names & Titles and Historical Jerusalem. The c. AD 30 city view is an original illustrative schematic with independently positioned site markers, major districts, valleys, Temple precinct and explicitly conjectural First/Second Wall routes. It omits the later Third Wall. Detailed source-map georeferencing, archaeological review and the David, Solomon, Nehemiah and pre-AD 70 layers remain future work. The schematic is not a surveyed reconstruction.
 
-## Planned: Biblical genealogy explorer (2026-12-16)
+## Further genealogy work (original design dated 2026-12-16)
 
-Add an interactive, searchable Genealogies study reference under Explore, using the actual DirectBible source editions and clickable Scripture references. Initial scope:
+The live Jesus and Genesis charts are listed above. Use this historical design as a backlog for broader family coverage, search and person profiles, not as a list of promised or shipped behavior:
 
 - Genesis 4–5: Cain and Seth lines; Adam to Noah; distinguish people with the same names.
 - Genesis 10–11: Noah's descendants (Table of Nations), Shem to Abraham, and family branches. Distinguish individual ancestors, peoples and eponymous names where the text warrants it.
@@ -53,7 +61,7 @@ Restored the previously unmerged Divine Names & Titles, historical Jerusalem sch
 
 ## Charts menu refinement (2026-12-16)
 
-The independent graphical study-reference menu is named Charts (formerly Explore); existing Explore functionality elsewhere remains unchanged. Divine Names & Titles, Historical Jerusalem and future genealogy and timeline charts belong here. Jerusalem selection is synchronized between markers and the location list, with a persistent gold halo and larger clickable hit area. The selected marker retains its established/uncertain center styling.
+The independent graphical study-reference menu is named Charts (formerly Explore); existing Explore functionality elsewhere remains unchanged. Divine Names & Titles, Historical Jerusalem, genealogy and timeline charts belong here. Jerusalem selection is synchronized between markers and the location list, with a persistent gold halo and larger clickable hit area. The selected marker retains its established/uncertain center styling.
 
 ## Shareable navigation (2026-12-16)
 
@@ -62,3 +70,5 @@ Top-level fragment routes cover NT/OT passages, ranges, reading modes, Divine Na
 ## Application version and submission policy (2026-12-16)
 
 The unified DirectBible shell has one authoritative semantic version in its directbible-version meta tag; title, welcome screen and both native reader subtitles derive from it. Source-reader versions remain independent. User-visible releases must increment the app version (patch: fixes; minor: features; major: breaking changes or intentional stable milestone), update CHANGELOG.md, and publish the same version on public-site. Use `python3 integration/version.py check` or `python3 integration/version.py patch --date YYYY-MM-DD --note "Description"` (minor/major likewise). Every GitHub submission report to Darren must explicitly state the resulting application version, including unchanged version for internal/documentation-only commits. Do not report publication complete until the Pages run succeeds; distinguish deployment and functional verification. Check public shell equivalence except the intentional compression adapter.
+
+Every public release follows the [documentation and attribution checklist](../AGENTS.md#required-documentation-review-for-every-public-release).
