@@ -57,6 +57,8 @@ The Old Testament can show MT and LXX in parallel; Isaiah adds the Great Isaiah 
 
 The OT reader has **Listen** beside the other reader tools, as in the NT. For a selected OT passage, choose Direct English from MT or Swete LXX, Greek from Swete LXX, or experimental Hebrew from MT. Greek and Hebrew use modern pronunciation, not a reconstruction of ancient pronunciation. The Hebrew option declines selections containing Biblical Aramaic. Playback uses the existing [on-device speech runtime and credits](https://darethehair.github.io/DirectBible/nt/streaming-lab/licenses/). The first model download requires internet and may take time; Bible text and generated audio are processed locally. Use an individual verse or short passage on resource-constrained devices.
 
+In the NT Narrator selector, choose **Live English · name** to listen with a saved profile. **Play** prepares the voice on demand. Recording, importing, previewing and editing profiles stay under **Manage voices**. First substantial model downloads ask permission; cached models and prerecorded voices stay separate.
+
 ## Read the ancient manuscripts
 
 | Manuscript | Language / tradition | Approximate date |

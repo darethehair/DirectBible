@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.21">
+<meta name="directbible-version" content="0.3.22">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -505,15 +505,15 @@ function buildOTListen(doc,panel){
  const loadBox=el('p','For Hebrew model/device settings, open the ');
  const lab=el('a','Streaming speech lab');lab.href=new URL('nt/streaming-lab/',location.href).href;lab.target='_blank';lab.rel='noopener';
  loadBox.append(lab,'.');block.append(hint,label,start,stop,status,audio,loadBox);
- let worker,controller,clipURL,navObserver,sequence=0;
+ let worker,loadedPocket,exchangeCount=0,controller,clipURL,navObserver,sequence=0;
  function revoke(){if(clipURL){URL.revokeObjectURL(clipURL);clipURL=null}}
- function dispose(){worker?.terminate();worker=null}
- function cancel(message){
-  controller?.abort();dispose();controller=null;navObserver?.disconnect();navObserver=null;audio.pause();audio.removeAttribute('src');audio.hidden=true;revoke();start.disabled=false;stop.disabled=true;choice.disabled=false;
+ function dispose(){worker?.terminate();worker=null;loadedPocket=null}
+ function cancel(message,release=false){
+  const busy=exchangeCount>0;controller?.abort();if(release||busy)dispose();controller=null;navObserver?.disconnect();navObserver=null;audio.pause();audio.removeAttribute('src');audio.hidden=true;revoke();start.disabled=false;stop.disabled=true;choice.disabled=false;
   if(message)status.textContent=message;
  }
  panel.addEventListener('close',()=>cancel());
- win.addEventListener('pagehide',()=>cancel());
+ win.addEventListener('pagehide',()=>cancel('',true));
  stop.onclick=()=>cancel('Playback stopped.');
  const engineAssets=new URL('nt/streaming-lab/',location.href);
  async function pocket(lang,signal,report){
@@ -521,12 +521,14 @@ function buildOTListen(doc,panel){
   const riskKey='directbible:ot-voice-memory:'+lang;
   if(localStorage.getItem(riskKey))throw Error('Live speech previously ran out of resources on this browser. Try the speech lab for diagnostics.');
   signal.throwIfAborted();
-  const w=worker=new Worker(new URL('assets/worker-CQgztgCF.js',engineAssets));
+  if(loadedPocket&&loadedPocket.lang!==lang)dispose();
+  const w=worker||new Worker(new URL('assets/worker-CQgztgCF.js',engineAssets));worker=w;
   function exchange(id,message,reply,seconds){
+   exchangeCount++;
    return new Promise((resolve,reject)=>{
     let ended=false;
     const end=(error,value)=>{
-     if(ended)return;ended=true;clearTimeout(timer);
+     if(ended)return;ended=true;exchangeCount--;clearTimeout(timer);
      signal.removeEventListener('abort',aborted);w.removeEventListener('message',received);w.removeEventListener('error',failed);
      error?reject(error):resolve(value);
     };
@@ -543,7 +545,7 @@ function buildOTListen(doc,panel){
     try{w.postMessage({id,...message})}catch(error){end(error)}
    }).catch(e=>{if(/bad_alloc|out of memory|memory allocation|cannot allocate|memory access out of bounds/i.test(e.message))localStorage.setItem(riskKey,'1');throw e});
   }
-  const ready=await exchange(0,{kind:'load',options:{language:lang,threads:1,ortWasmUrl:new URL('ort/',engineAssets).href,espeakWasmUrl:new URL('assets/phonemizer-source-pinned.mjs',engineAssets).href,hebrewNormalization:false}},(d,done)=>{
+  const ready=loadedPocket?.model||await exchange(0,{kind:'load',options:{language:lang,threads:1,ortWasmUrl:new URL('ort/',engineAssets).href,espeakWasmUrl:new URL('assets/phonemizer-source-pinned.mjs',engineAssets).href,hebrewNormalization:false}},(d,done)=>{
    if(d.kind==='progress')report('Preparing '+(lang==='hebrew'?'Hebrew':'English')+' · '+d.stage);
    if(d.kind==='ready'){
     const {manifest,defaultVoice,defaults}=d;
@@ -551,6 +553,7 @@ function buildOTListen(doc,panel){
     done({voice:defaultVoice,rate:manifest.sampleRate,defaults});
    }
   },120);
+  loadedPocket={lang,model:ready};
   return async text=>{
    const frames=[];
    return exchange(++sequence,{kind:'speak',text,voice:ready.voice,decodeSteps:ready.defaults.decodeSteps,temperature:ready.defaults.temperature},(d,done)=>{
@@ -610,10 +613,12 @@ function buildOTListen(doc,panel){
    report('Reading the selected native passage…');
    const verses=await records(selected,signal);
    signal.throwIfAborted();
+   const language=selected==='greek'?'greek':selected==='hebrew'?'hebrew':'english';
+   if(!await dbVoiceAllowed(language,win,report,()=>!signal.aborted)){cancel();return}
    const {greekSpeech,waveBlob}=await import(new URL('nt/live-greek.mjs',location.href).href);
    let runner;
    if(selected==='greek'){
-    runner=text=>greekSpeech.synthesize(text,{signal,status:report});
+    runner=text=>greekSpeech.synthesize(text,{signal,status:msg=>report('Preparing Greek · '+msg)});
    }else{
     const model=await pocket(selected==='hebrew'?'hebrew':'english',signal,report);
     runner=async text=>waveBlob(await model(text));
@@ -624,7 +629,7 @@ function buildOTListen(doc,panel){
     report('Playing '+verse.ref+' · '+(i+1)+' / '+verses.length);await listenTo(blob,signal);
    }
    if(controller===current)cancel('Passage finished.');
-  }catch(e){if(controller===current)cancel(e.message)}
+  }catch(e){if(controller===current)cancel(e.message,true)}
  };
  return block;
 }
@@ -1543,7 +1548,296 @@ function installOverviews(){
  win.setInterval(sync,500);sync();
 }
 
-reader.addEventListener('load',()=>{enforceVisualStandard();installOverviews();installReadingControls();installConnections();restoreOTReadingPreference();persistManuscripts();improveOTStudy();installMTScript();addOTChapterGrid();consolidateBrand();unifyFooter();applyTheme();applyWidth();applyFonts();applyLayers()});
+// The compressed Pages package has no raw NT chapters. Bridge the legacy
+// narration player's chapter-only lookups without changing native text or voice storage.
+// Ask only at the first large download for a specific pinned package. A complete
+// compatible local cache (including encoder if needed) is not a download.
+const dbPocketPin='110f5251188e9407b4f724acdd8b0dfd0b20692a',dbGreekPin='6b4b63629eade4a8fe97304421305ebe1d3e0deb';
+async function dbVoiceAllowed(kind,win=window,report=()=>{},valid=()=>true){
+ const greek=kind==='greek',hebrew=kind==='hebrew',encoder=kind==='encoder';
+ const cacheName=greek?'dgt-pronunciation-pocket-greek-v1':'pocket-tts-models-v2';
+ const base=greek?'https://huggingface.co/justdataplz/pocket-tts-web/resolve/'+dbGreekPin+'/greek/':
+   'https://huggingface.co/thewh1teagle/pocket-tts-onnx/resolve/'+dbPocketPin+'/'+(hebrew?'he':'en')+'/';
+ const files=greek?['text_conditioner.onnx','flow_lm_main.onnx','flow_lm_flow.onnx','mimi_decoder.onnx','voices/kostas.bin','voices/eleni.bin']:
+   encoder?['encoder.onnx']:hebrew?['model.onnx','renikud.onnx']:['model.onnx'];
+ const name=greek?'Greek':hebrew?'Hebrew':encoder?'personal voice encoder':'English';
+ const key='directbible:speech-download:'+kind+':'+(greek?dbGreekPin:dbPocketPin);
+ try{if(win.localStorage.getItem(key)==='yes')return valid()}catch{}
+ let cached=false;
+ try{
+  if(await win.caches.has(cacheName)){
+   const cache=await win.caches.open(cacheName), keys=await cache.keys();
+   cached=files.every(file=>keys.some(request=>{
+    const url=new URL(request.url);
+    if(greek||file==='renikud.onnx')return url.origin+url.pathname===base+file&&!url.search;
+    // The English and Hebrew wrappers use the same published ONNX content IDs.
+    // Match the runtime's content-addressed alias or its previous pinned URL.
+    const contentId=file==='encoder.onnx'?'89451a17187f589b':'010c6701d007277e';
+    return (url.origin+url.pathname==='https://cache.pocket-tts-onnx.invalid/'+file||
+        url.origin+url.pathname===base+file)&&url.search==='?v='+contentId;
+   }));
+  }
+ }catch{}
+ if(!valid())return false;
+ if(cached)return true;
+ const mb=greek?116:hebrew?200:encoder?39:179;
+ if(!win.confirm('Download the '+name+' model now? About '+mb+' MB. Audio is processed on this device.')){
+  report('Download declined. Choose Play or Use voice to try again.');return false;
+ }
+ try{win.localStorage.setItem(key,'yes')}catch{}
+ return valid();
+}
+// The compressed Pages package has no raw NT chapters. Bridge the legacy
+// narration player's chapter-only lookups without changing native text or voice storage.
+function installNTLiveVoice(){
+ if(active!=='nt')return;
+ const doc=reader.contentDocument, win=doc?.defaultView;
+ const narrator=doc?.getElementById('audioNarrator'), host=doc?.getElementById('pocketHost');
+ if(!narrator||!host||doc.getElementById('db-nt-live-voice'))return;
+ const voiceType='live-english', indicator=doc.createElement('p');
+ indicator.id='db-nt-live-voice';
+ indicator.setAttribute('role','status');
+ (narrator.closest('label')||narrator).after(indicator);
+ if(typeof win.dbCompressedChapter==='function'&&typeof win.DecompressionStream==='function'){
+  const nativeFetch=win.fetch.bind(win);
+  win.fetch=function(input,options){
+   if(typeof input!=='string'||!/^data\/[a-z0-9-]+\/\d{2,3}\.json$/.test(input)||
+      options?.method&&options.method!=='GET')return nativeFetch(input,options);
+   return nativeFetch(input+'.gz',options).then(response=>{
+    if(!response.ok||!response.body)return response;
+    return new win.Response(response.body.pipeThrough(new win.DecompressionStream('gzip')),{headers:{'Content-Type':'application/json'}});
+   });
+  };
+ }
+ let activeProfile=null,pendingProfile=null,observedRoot=null,observer=null;
+ let selectedProfile=()=>null;
+ let restoreSelection=name=>{if(narrator.value!==voiceType){narrator.value=voiceType;narrator.dispatchEvent(new win.Event('change',{bubbles:true}))}};
+ const rememberKey='directbible-active-english-profile';
+ function getRemembered(){try{return win.localStorage.getItem(rememberKey)||''}catch{return ''}}
+ function setRemembered(name){try{if(name)win.localStorage.setItem(rememberKey,name);else win.localStorage.removeItem(rememberKey)}catch{}}
+ function status(){
+  const root=host.shadowRoot, voice=root?.getElementById('voice');
+  indicator.hidden=narrator.value!==voiceType;
+  const intended=selectedProfile();
+  if(intended&&(activeProfile?.id!==intended.id||voice?.value!=='personal')){
+   indicator.textContent='Saved live voice: '+intended.name+'. Play prepares it when needed.';
+  }else if(voice?.value==='personal'&&activeProfile){
+   const picker=root.querySelector('select[aria-label="Saved personal voice"]');
+   const named=[...(picker?.options||[])].find(o=>o.value===activeProfile.id)?.textContent||activeProfile.name;
+   indicator.textContent='Active voice: '+named+' (personal)';
+  }else if(voice?.value==='personal'){
+   indicator.textContent='Active voice: Personal narrator';
+  }else if(voice?.value){
+   indicator.textContent='Active voice: '+(voice.selectedOptions[0]?.textContent||voice.value)+' (built-in)';
+  }else{
+   const saved=getRemembered();
+   indicator.textContent=saved?'Saved voice: '+saved+'. Choose Use voice in Live voice settings to activate it.':'No live English voice active yet. Open Live voice settings to choose one.';
+  }
+ }
+ function mount(){
+  const root=host.shadowRoot;
+  if(!root||root===observedRoot){status();return}
+  observedRoot=root;
+  let managementAction=null;
+  root.addEventListener('click',e=>{
+   if(e.target?.id==='restore'){
+    const picker=root.querySelector('select[aria-label="Saved personal voice"]'), choice=picker?.selectedOptions[0];
+    if(!e.target.disabled&&choice?.value)pendingProfile={id:choice.value,name:choice.textContent};
+   }
+   if(['load','record','restore'].includes(e.target?.id)&&e.target.onclick&&!e.target.disabled&&doc.getElementById('audioPlay')){
+    const button=e.target,kind=button.id==='load'?'english':'encoder';
+    const carry=button.onclick; e.preventDefault();e.stopImmediatePropagation();
+    if(managementAction)return;
+    managementAction=dbVoiceAllowed(kind,win,reportManage,()=>!button.disabled).then(allow=>{
+     if(allow&&!button.disabled)return carry.call(button,e);
+    }).catch(error=>reportManage(error.message)).finally(()=>{managementAction=null});
+   }
+  },true);
+  const reportManage=msg=>{
+   const output=root.getElementById('voiceStatus');
+   if(output)output.textContent=msg;
+  };
+  root.addEventListener('change',e=>{
+   if(e.target?.id==='file'&&e.target.onchange&&e.target.files?.length&&doc.getElementById('audioPlay')){
+    const input=e.target,carry=input.onchange;e.stopImmediatePropagation();
+    if(managementAction)return;
+    managementAction=dbVoiceAllowed('encoder',win,reportManage).then(allow=>{
+     if(allow)return carry.call(input,e);input.value='';
+    }).catch(error=>reportManage(error.message)).finally(()=>{managementAction=null});
+   }
+   if(e.target?.id==='voice'&&e.target.value&&e.target.value!=='personal')setRemembered('');
+   status();
+  },true);
+  observer=new win.MutationObserver(records=>{
+   const voiceStatus=root.getElementById('voiceStatus');
+   if(voiceStatus&&records.some(r=>voiceStatus===r.target||voiceStatus.contains(r.target))){
+    if(/^Personal voice ready(?:\s|$)/.test(voiceStatus.textContent)&&root.getElementById('voice')?.value==='personal'){
+     activeProfile=pendingProfile;
+     if(activeProfile){
+      setRemembered(activeProfile.name);
+      restoreSelection(activeProfile);
+     }
+    }else if(/^Saved sample deleted/.test(voiceStatus.textContent)){
+     activeProfile=null;setRemembered('');
+    }
+    pendingProfile=null;
+   }
+   status();
+  });
+  observer.observe(root,{subtree:true,childList:true,characterData:true});
+  status();
+ }
+ win.addEventListener('pagehide',()=>observer?.disconnect(),{once:true});
+ narrator.addEventListener('change',status);
+ doc.addEventListener('narrators-changed',()=>{win.queueMicrotask(status)});
+ doc.getElementById('pocketSettings')?.addEventListener('click',mount);
+ doc.getElementById('voiceDialog')?.addEventListener('close',status);
+ // A separate display selector exposes saved live profiles while the native
+ // player keeps its stable live-english key and its recorded narrator logic.
+ const visible=doc.createElement('select'),play=doc.getElementById('audioPlay'),stop=doc.getElementById('audioStop');
+ const ao=doc.getElementById('audioStatus'),manage=doc.getElementById('pocketSettings');
+ if(play&&stop&&ao){
+  visible.id='db-narrator-choice';narrator.after(visible);narrator.hidden=true;
+  manage.hidden=false;manage.textContent='Manage voices';
+  let profiles=[],desired='',request=0,checking=false,entryLoaded=false,engine,authorization;
+  const key='directbible:saved-english-profile',prefix='db-live:';
+  selectedProfile=()=>profiles.find(p=>p.id===desired);
+  const settingsDoc=doc.getElementById('voiceDialog');
+  if(settingsDoc){
+   const heading=settingsDoc.querySelector('h2');if(heading)heading.textContent='Manage live English voices';
+   const hint=doc.createElement('p');hint.textContent='Record or import a voice here. To listen, pick a saved voice from Narrator and press Play.';
+   settingsDoc.insertBefore(hint,host);
+  }
+  const readChoice=()=>{try{return win.localStorage.getItem(key)||''}catch{return ''}};
+  const writeChoice=id=>{try{id?win.localStorage.setItem(key,id):win.localStorage.removeItem(key)}catch{}};
+  function names(){
+   const selected=narrator.value,chosen=desired&&profiles.some(x=>x.id===desired)?prefix+desired:'live-english';
+   const groups=[...narrator.children].map(x=>x.cloneNode(true));
+   const group=groups.find(x=>[...x.children].some(y=>y.value==='live-english'));
+   if(group)for(const p of profiles)group.append(new win.Option('Live English · '+p.name,prefix+p.id));
+   visible.replaceChildren(...groups);visible.value=selected==='live-english'?chosen:selected;
+   manage.hidden=false;manage.textContent='Manage voices';status();
+  }
+  function savedProfiles(){
+   return new Promise(resolve=>{
+    let db,open;
+    try{open=win.indexedDB.open('dgt-streaming-private-voice',1)}catch{return resolve([])}
+    open.onupgradeneeded=()=>{open.transaction.abort()};
+    open.onerror=()=>resolve([]);
+    open.onsuccess=()=>{
+     db=open.result;
+     try{
+      const q=db.transaction('voice').objectStore('voice').get('profiles');
+      q.onsuccess=()=>{db.close();resolve(Array.isArray(q.result)?q.result.filter(p=>typeof p.id==='string'&&typeof p.name==='string').map(({id,name})=>({id,name})):[])};
+      q.onerror=()=>{db.close();resolve([])};
+     }catch{db.close();resolve([])}
+    };
+   });
+  }
+  async function loadProfiles(){
+   profiles=await savedProfiles();
+   if(!desired&&narrator.value==='live-english')desired=readChoice();
+   if(desired&&!profiles.some(p=>p.id===desired)){desired='';writeChoice('')}
+   names();
+  }
+  visible.onchange=()=>{
+   request++;checking=false;authorization=null;
+   const picked=visible.value, id=picked.startsWith(prefix)?picked.slice(prefix.length):'';
+   desired=id;writeChoice(id);
+   narrator.value=id?'live-english':picked;
+   narrator.dispatchEvent(new win.Event('change',{bubbles:true}));
+  };
+  new win.MutationObserver(names).observe(narrator,{subtree:true,childList:true,characterData:true});
+  narrator.addEventListener('change',names);
+  doc.getElementById('voiceDialog')?.addEventListener('close',()=>void loadProfiles());
+  restoreSelection=name=>{
+   desired=name.id;writeChoice(desired);
+   if(!profiles.some(p=>p.id===name.id))profiles.push(name);
+   if(narrator.value!==voiceType){
+    narrator.value=voiceType;
+    narrator.dispatchEvent(new win.Event('change',{bubbles:true}));
+   }
+   names();
+  };
+  // The runtime sets this public facade after the first live-English action.
+  // Retain its own model/device checks and its local clone implementation.
+  const hook=value=>{
+   if(!value||value===engine)return;
+   engine=value;
+   const ready=value.ready.bind(value);
+   value.ready=async(report,valid)=>{
+    const wanted=desired;
+    if(!await dbVoiceAllowed('english',win,report,valid))throw Error('English model download declined. Press Play to try again.');
+    if(wanted&&activeProfile?.id!==wanted&&!await dbVoiceAllowed('encoder',win,report,valid))
+     throw Error('Voice encoder download declined. Choose a built-in voice or press Play to try again.');
+    if(!valid())return;
+    report('Preparing live English…');
+    const root=host.shadowRoot, picker=root?.querySelector('select[aria-label="Saved personal voice"]');
+    const before=root?.getElementById('voice');
+    if(!wanted&&before?.value==='personal'){
+     before.value=[...before.options].find(o=>o.value&&o.value!=='personal'&&!o.disabled)?.value||'';
+     before.dispatchEvent(new win.Event('change',{bubbles:true}));
+    }
+    if(!authorization){
+     authorization=ready(report,valid).finally(()=>{authorization=null});
+    }
+    try{await authorization;entryLoaded=true}
+    catch(error){
+     // After a reload the engine intentionally asks to restore a saved voice
+     // even if the base model is ready. Drive that existing restore below.
+     if(!/restore your saved voice/.test(error.message)||![...(before?.options||[])].some(x=>x.value&&x.value!=='personal'))throw error;
+     entryLoaded=true;
+    }
+    if(!valid())return;
+    if(!wanted){
+     if(before&&!before.value){
+      before.value=[...before.options].find(o=>o.value&&o.value!=='personal'&&!o.disabled)?.value||'';
+      before.dispatchEvent(new win.Event('change',{bubbles:true}));
+     }
+     status();return;
+    }
+    if(activeProfile?.id===wanted&&before?.value==='personal'){status();return}
+    const option=picker&&[...picker.options].find(x=>x.value===wanted),use=root?.getElementById('restore'),consent=root?.getElementById('consent');
+    if(!option||!use?.onclick||!consent)throw Error('This saved voice is not available on this device. Open Manage voices or choose a built-in voice.');
+    report('Preparing saved voice: '+option.textContent);
+    picker.value=wanted;
+    pendingProfile={id:wanted,name:option.textContent};
+    // Play with an explicitly selected, previously saved profile is permission
+    // to reuse that local sample, not permission to create/import any voice.
+    const prior=consent.checked;
+    consent.checked=true;
+    try{await use.onclick()}finally{consent.checked=prior}
+    if(!/^Personal voice ready(?:\s|$)/.test(root.getElementById('voiceStatus')?.textContent||'')||before.value!=='personal')
+     throw Error(root.getElementById('voiceStatus')?.textContent||'Could not activate the saved voice.');
+    activeProfile={id:wanted,name:option.textContent};status();
+   };
+  };
+  if(win.pocketEngine)hook(win.pocketEngine);
+  else Object.defineProperty(win,'pocketEngine',{configurable:true,get:()=>engine,set:hook});
+  function wrapPlay(button){
+   const click=button?.onclick;
+   if(!click)return;
+   button.onclick=async function(event){
+    if(narrator.value!=='live-greek'&&narrator.value!=='live-english')return click.call(this,event);
+    if(checking)return;
+    if(narrator.value==='live-english'&&entryLoaded||/pause/i.test(button.textContent))return click.call(this,event);
+    const id=++request;checking=true;ao.textContent='Checking the local voice model…';
+    try{
+     if(!await dbVoiceAllowed(narrator.value==='live-greek'?'greek':'english',win,s=>{ao.textContent=s},()=>id===request))return;
+     if(id!==request)return;
+     click.call(this,event);
+    }catch(e){if(id===request)ao.textContent=e.message}
+    finally{if(id===request)checking=false}
+   };
+  }
+  stop.addEventListener('click',()=>{request++;checking=false},true);
+  wrapPlay(play);wrapPlay(doc.getElementById('audioRetry'));
+  loadProfiles();
+ }
+
+ mount();
+}
+reader.addEventListener('load',()=>{installNTLiveVoice();enforceVisualStandard();installOverviews();installReadingControls();installConnections();restoreOTReadingPreference();persistManuscripts();improveOTStudy();installMTScript();addOTChapterGrid();consolidateBrand();unifyFooter();applyTheme();applyWidth();applyFonts();applyLayers()});
 applyTheme();applyWidth();applyFonts();applyLayers();
 function choose(key,pickerOnly=false){
  if(key===active)return;

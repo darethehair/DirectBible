@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.22] — 2026-12-20
+
+- Fix on-device NT narration for compressed chapter files; the player no longer asks Pages for an uncompressed chapter it does not publish. Saved English profiles are listed separately from prerecorded voices. Play prepares the selected local voice; first substantial downloads ask permission. Manage voices stays separate from playback.
+
 ## [0.3.21] — 2026-12-20
 
 - Make World Context easier to measure: adaptive major/minor year lines, horizontal time tracks, anchored labels, documented reign bars, and an all-lane selection crosshair or uncertainty band. The historical entries and dates are unchanged.

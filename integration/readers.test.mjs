@@ -1,3 +1,4 @@
+import {gzipSync} from "node:zlib";
 import {verifyHebrewCalendar} from "./hebrew-calendar-browser.test.mjs";
 import {verifyIsaiahScroll} from './isaiah-scroll-browser.test.mjs';
 import {chromium} from "playwright";
@@ -14,6 +15,71 @@ try {
  const page=await browser.newPage();
  const linkPage=await browser.newPage();
  const root=process.env.DIRECTBIBLE_URL||"http://127.0.0.1:8000/";
+ // The shared shell bridges the legacy Live narration lookup only on compressed NT builds.
+ // Synthetic frames here test exact routing and UI state, without downloading speech models in CI.
+ {
+   const voicePage=await browser.newPage();
+   try{
+     await voicePage.route(root+'?voice-fixture',r=>r.fulfill({body:'<!doctype html><iframe></iframe>',contentType:'text/html'}));
+     await voicePage.goto(root+'?voice-fixture');
+     const shell=readFileSync(new URL('./index.html',import.meta.url),'utf8');
+     const bridge=shell.slice(shell.indexOf('function installNTLiveVoice()'),shell.indexOf("reader.addEventListener('load',()=>{installNTLiveVoice();"));
+     assert.ok(bridge.includes('function installNTLiveVoice()'));
+     const output=await voicePage.evaluate(async ({bridge,octets})=>{
+       const reader=document.querySelector('iframe'),d=reader.contentDocument,w=reader.contentWindow;
+       d.body.innerHTML='<label>Narrator<select id="audioNarrator"><option value="03">Custom voice · 7,939 recorded</option><option value="live-english">English</option></select></label><button id="pocketSettings"></button><dialog id="voiceDialog"></dialog><div id="pocketHost"></div>';
+       const choice=d.querySelector('select'), root=d.getElementById('pocketHost').attachShadow({mode:'open'});
+       root.innerHTML='<select id="voice"><option value="alba">Alba</option><option value="personal">Personal narrator</option></select><select aria-label="Saved personal voice"><option value="fixture">Synthetic QA narrator</option></select><button id="restore">Use voice</button><output id="voiceStatus"></output>';
+       const requests=[],cancel=new w.AbortController();
+       w.dbCompressedChapter=()=>{};
+       w.fetch=async (path,options)=>{
+         requests.push([path,options?.signal===cancel.signal]);
+         if(path.endsWith('02.json.gz'))return new w.Response(new Uint8Array(octets));
+         return new w.Response('missing',{status:404});
+       };
+       new Function('reader','active',bridge+'\ninstallNTLiveVoice();')(reader,'nt');
+       const name=d.getElementById('db-nt-live-voice');
+       const chapter=await (await w.fetch('data/matthew/02.json',{signal:cancel.signal})).json();
+       const missing=await w.fetch('data/matthew/99.json',{signal:cancel.signal});
+       await w.fetch('data/matthew/manifest.json');
+       await w.fetch('https://example.invalid/data/matthew/02.json');
+       const first={narrator:choice.value,hidden:name.hidden};
+       const label=root.getElementById('voiceStatus'),voice=root.getElementById('voice');
+       root.getElementById('restore').click();
+       label.textContent='Encoder refused sample.';
+       await Promise.resolve();
+       const failed=choice.value;
+       root.getElementById('restore').click();
+       voice.value='personal';label.textContent='Personal voice ready · 12.9 seconds encoded.';
+       await Promise.resolve();
+       return {requests,chapter,missing:missing.status,first,failed,selected:choice.value,name:name.textContent,recorded:choice.options[0].textContent};
+     },{bridge,octets:[...gzipSync(JSON.stringify({verses:[{v:1,dgt:'Exact text comes from the selected native chapter'}]}))]});
+     assert.deepEqual(output.requests,[['data/matthew/02.json.gz',true],['data/matthew/99.json.gz',true],['data/matthew/manifest.json',false],['https://example.invalid/data/matthew/02.json',false]]);
+     assert.equal(output.chapter.verses[0].dgt,'Exact text comes from the selected native chapter');
+     assert.equal(output.missing,404);assert.deepEqual(output.first,{narrator:'03',hidden:true});assert.equal(output.failed,'03');
+     assert.equal(output.selected,'live-english');assert.equal(output.name,'Active voice: Synthetic QA narrator (personal)');
+     assert.equal(output.recorded,'Custom voice · 7,939 recorded');
+     const consentSource=shell.slice(shell.indexOf("const dbPocketPin="),shell.indexOf("function installNTLiveVoice()"));
+     const auth=await voicePage.evaluate(async code=>{
+       const check=new Function(code+'\nreturn dbVoiceAllowed;')();
+       const grants=new Map();let prompts=0,accept=false;
+       const cacheKeys=[];
+       const mock={caches:{has:async()=>true,open:async()=>({keys:async()=>cacheKeys})},
+         localStorage:{getItem:k=>grants.get(k),setItem:(k,v)=>grants.set(k,v)},
+         confirm:()=>{prompts++;return accept}};
+       const declined=await check('english',mock);
+       const afterDecline=grants.size;
+       cacheKeys.push({url:'https://cache.pocket-tts-onnx.invalid/model.onnx?v=010c6701d007277e'});
+       const enCached=await check('english',mock), enPrompts=prompts;
+       const heMiss=await check('hebrew',mock);
+       accept=true;
+       const encoderAllowed=await check('encoder',mock),encoderAgain=await check('encoder',mock);
+       return {declined,afterDecline,enCached,enPrompts,heMiss,encoderAllowed,encoderAgain,prompts};
+     },consentSource);
+     assert.deepEqual(auth,{declined:false,afterDecline:0,enCached:true,enPrompts:1,heMiss:false,encoderAllowed:true,encoderAgain:true,prompts:3});
+
+   }finally{await voicePage.close();}
+ }
  await linkPage.goto(root+"#charts/jerusalem/gihon");
  await linkPage.locator("#db-jerusalem").waitFor({state:"visible"});
  assert.equal(await linkPage.locator("#j-map .j-marker[aria-pressed=true]").getAttribute("data-id"),"gihon");
