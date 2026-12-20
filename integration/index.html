@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.17">
+<meta name="directbible-version" content="0.3.18">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -1586,7 +1586,7 @@ function nativeReplace(url){
   if(same){w.history.replaceState(null,'',target.href);w.location.reload()}else w.location.replace(target.href);
  }catch{reader.src=target.href}
 }
-function hideChartPages(){for(const id of ['divine-names-page','db-jerusalem','db-genealogies','db-calendar','db-genesis-family','db-historical-scripts','db-quotations','db-kings-prophets']){const el=document.getElementById(id);if(el)el.hidden=true}}
+function hideChartPages(){for(const id of ['divine-names-page','db-jerusalem','db-genealogies','db-calendar','db-genesis-family','db-historical-scripts','db-quotations','db-kings-prophets','db-world-history']){const el=document.getElementById(id);if(el)el.hidden=true}}
 function applyRoute(){
  routeObservedHash=location.hash;
  const serial=++routeSerial;routePending=null;routeCandidate='';request++;resumePending=null;
@@ -1761,6 +1761,7 @@ reader.addEventListener('load',()=>{try{
  add('hs-reader-link','Historical Scripts & Manuscripts',()=>document.dispatchEvent(new Event('directbible-open-scripts')));
  add('qc-reader-link','OT Quotations in the NT',()=>document.dispatchEvent(new Event('directbible-open-quotations')));
  add('kp-reader-link','Kings & Prophets',()=>document.dispatchEvent(new Event('directbible-open-kings')));
+ add('world-history-reader-link','Biblical History in World Context',()=>document.dispatchEvent(new Event('directbible-open-world-history')));
  add('db-study-close','Close',()=>{});
  const b=d.createElement('button');b.id='db-study-tools';b.type='button';b.textContent='Charts';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls',menu.id);b.onclick=()=>menu.showModal();bar.append(b);d.body.append(menu);
  }catch{}});
@@ -2213,19 +2214,181 @@ function open(id){if(!reader.hidden){remember();if(routeCandidate)writeRoute(rou
 function close(){++token;page.hidden=true;if(active){reader.hidden=false;remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
 q('type').onchange=q('search').oninput=()=>{filter();show()};q('choice').onchange=show;q('close').onclick=close;page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('directbible-open-quotations',()=>open());chartRoutes.set('ot-quotations',open);
 })();
+// The Kings & Prophets view and World Context use the same passage anchors.
+const dbSharedHistory={
+ samaria:{title:'Samaria falls',date:'722/721 BCE',ref:'2 Kings 17:3–6',href:'#ot/2-kings/17/3-6'},
+ sennacherib:{title:'Sennacherib campaigns in Judah',date:'701 BCE',ref:'2 Kings 18:13–16',href:'#ot/2-kings/18/13-16'},
+ jerusalem:{title:'Jerusalem falls',date:'587/586 BCE',ref:'2 Kings 25:8–10',href:'#ot/2-kings/25/8-10'}
+};
+(function biblicalWorldContext(){
+const sources={
+ met:['Metropolitan Museum of Art · Mesopotamia chronology','https://82nd-and-fifth.metmuseum.org/toah/ht/04/wam.html'],
+ levant:['Metropolitan Museum of Art · Eastern Mediterranean chronology','https://www.metmuseum.org/toah/ht/04/wae.html'],
+ imj:['Israel Museum · Archaeology of the Land of Israel','https://www.imj.org.il/en/node/130'],
+ assyria:['ORACC · Israel, the House of Omri','https://oracc.museum.upenn.edu/saao/aebp/essentials/countries/israel/index.html'],
+ persian:['Metropolitan Museum of Art · Achaemenid Persian Empire','https://www.metmuseum.org/essays/the-achaemenid-persian-empire-550-330-b-c'],
+ roman:['Metropolitan Museum of Art · Roman Empire','https://www.metmuseum.org/essays/the-roman-empire-27-b-c-393-a-d'],
+ kings:['ORACC · Neo-Assyrian kings','https://oracc.museum.upenn.edu/saao/aebp/Essentials/Kings/index.html'],
+ tel:['Metropolitan Museum of Art · House of David stele','https://www.metmuseum.org/exhibitions/listings/2014/assyria-to-iberia/exhibition-highlights'],
+ mer:['University of Chicago · Merneptah Stela','https://oi-idb-static.uchicago.edu/multimedia/82/oimp31.pdf#page=83'],
+ prism:['ORACC · Sennacherib’s royal inscriptions','https://oracc.museum.upenn.edu/rinap/downloads/Grayson_Novotny_RINAP_3_1.pdf'],
+ cyrus:['British Museum · Cyrus Cylinder','https://www.britishmuseum.org/collection/object/W_1880-0617-1941'],
+ ptolemy:['Metropolitan Museum of Art · Ptolemaic Egypt','https://www.metmuseum.org/essays/egypt-in-the-ptolemaic-period']
+};
+const lanes=[
+ ['israel','Israel / Judah','#38b8a4'],['egypt','Egypt','#e6ad3b'],['assyria','Assyria','#ed8a59'],
+ ['babylon','Babylon','#ca88dd'],['persia','Persia','#72a8ff'],['hellenistic','Hellenistic kingdoms','#e7799e'],['rome','Rome','#98b85a']
+];
+// Negative display years are BCE; conversion below removes the year-zero gap.
+const ancient=[
+ {id:'merneptah',lane:'egypt',y:-1208,to:-1207,date:'c. 1208/1207 BCE',kind:'artifact',title:'Merneptah Stele',s:'mer',evidence:'An Egyptian victory inscription names a people called Israel in Canaan.',reading:'It attests the name outside the Bible, but does not date the Exodus or identify its pharaoh.'},
+ {id:'tel-dan',lane:'israel',y:-900,to:-801,date:'9th century BCE',kind:'artifact',title:'Tel Dan Stele',s:'tel',evidence:'Fragments of an Aramaic victory inscription are commonly read as naming the House of David.',reading:'A dynastic reference does not establish all details of David’s life or settle who commissioned the inscription.',ref:'2 Samuel 5:1–5',href:'#ot/2-samuel/5/1-5'},
+ {id:'sargon',lane:'assyria',y:-721,to:-705,date:'721–705 BCE',kind:'ruler',title:'Sargon II',s:'kings',evidence:'Sargon’s reign followed Shalmaneser V. His inscriptions report the conquest of Samaria and deportations.',reading:'The biblical narrative and royal inscriptions assign emphasis differently.',ref:'Isaiah 20:1',href:'#ot/isaiah/20/1'},
+ {id:'samaria',lane:'israel',y:-722,to:-721,kind:'event',s:'assyria',evidence:'Assyrian campaigns ended the northern kingdom and brought deportations.',reading:'Dating the fall to 722 or 721 reflects differences in reconstructing the siege and succession.',...dbSharedHistory.samaria},
+ {id:'sennacherib-reign',lane:'assyria',y:-704,to:-681,date:'704–681 BCE',kind:'ruler',title:'Sennacherib',s:'met',evidence:'Sargon II’s successor rebuilt Nineveh as his royal capital.',ref:dbSharedHistory.sennacherib.ref,href:dbSharedHistory.sennacherib.href},
+ {id:'sennacherib',lane:'assyria',y:-701,kind:'event',s:'prism',evidence:'Assyrian accounts describe a campaign in Judah and tribute from Hezekiah.',reading:'Compare what the accounts say about Jerusalem; the prism does not say Sennacherib captured the city.',...dbSharedHistory.sennacherib},
+ {id:'taylor-prism',lane:'assyria',y:-691,date:'c. 691 BCE · inscription',kind:'artifact',title:'Sennacherib’s Taylor Prism',s:'prism',evidence:'A clay prism preserves the royal account of the earlier 701 BCE campaign. It depicts Hezekiah as shut in Jerusalem and lists tribute.',reading:'The date of the inscription is distinct from the date of the campaign; this is an Assyrian royal account.',ref:dbSharedHistory.sennacherib.ref,href:dbSharedHistory.sennacherib.href},
+ {id:'nineveh',lane:'assyria',y:-612,date:'612 BCE',kind:'event',title:'Nineveh falls',s:'met',evidence:'Babylonian and Median forces took Nineveh. Assyrian resistance continued for several years after the city fell.',reading:'Nahum’s poetry is a biblical comparison, not the source for the date.',ref:'Nahum 3:1–7',href:'#ot/nahum/3/1-7'},
+ {id:'nebuchadnezzar',lane:'babylon',y:-604,to:-562,date:'604–562 BCE · regnal chronology',kind:'ruler',title:'Nebuchadnezzar II',s:'met',evidence:'Nebuchadnezzar ruled the Neo-Babylonian empire and expanded Babylon. During his reign his forces destroyed Jerusalem.',ref:dbSharedHistory.jerusalem.ref,href:dbSharedHistory.jerusalem.href},
+ {id:'jerusalem',lane:'israel',y:-587,to:-586,kind:'event',s:'levant',evidence:'Nebuchadnezzar II’s forces destroyed Jerusalem and the First Temple. Deportation and exile followed.',reading:'587 and 586 BCE are alternative reconstructions, not two separately plotted destructions.',...dbSharedHistory.jerusalem},
+ {id:'babylon-taken',lane:'babylon',y:-539,date:'539 BCE',kind:'event',title:'Cyrus takes Babylon',s:'met',evidence:'Cyrus took Babylon, incorporating the Neo-Babylonian kingdom into his empire.',reading:'This date anchors the transition from Babylonian to Persian rule; compare the distinct biblical account of the return.',ref:'Ezra 1:1–4',href:'#ot/ezra/1/1-4'},
+ {id:'cyrus-cylinder',lane:'persia',y:-539,to:-530,date:'after 539 BCE · reign of Cyrus',kind:'artifact',title:'Cyrus Cylinder',s:'cyrus',evidence:'A Babylonian-language foundation deposit presents Cyrus as Babylon’s legitimate ruler and describes restoration of sanctuaries.',reading:'It is not a copy of the decree in Ezra and does not name Jerusalem or Judah.',ref:'Ezra 1:1–4',href:'#ot/ezra/1/1-4'},
+ {id:'darius',lane:'persia',y:-522,to:-486,date:'522–486 BCE',kind:'ruler',title:'Darius I',s:'persian',evidence:'Darius organized the empire’s provincial administration and developed royal centers at Susa and Persepolis.',reading:'The Ezra passage concerns rebuilding the Temple; it is not the source of the reign dates.',ref:'Ezra 6:1–12',href:'#ot/ezra/6/1-12'},
+ {id:'alexander-egypt',lane:'egypt',y:-332,date:'332 BCE',kind:'event',title:'Alexander takes Egypt',s:'ptolemy',evidence:'Alexander’s occupation brought Achaemenid rule in Egypt to an end. The Ptolemaic royal dynasty began later.'},
+ {id:'gaugamela',lane:'persia',y:-331,date:'331 BCE',kind:'event',title:'Alexander defeats Darius III',s:'met',evidence:'The defeat at Gaugamela opened the way to Babylon and the Persian royal centers.',reading:'The campaign was not a one-day transfer of every territory in the empire.'},
+ {id:'ptolemy',lane:'hellenistic',y:-305,to:-30,date:'305–30 BCE',kind:'ruler',title:'Ptolemaic dynasty in Egypt',s:'ptolemy',evidence:'Ptolemy I took the title of king in 305 BCE. The dynasty ended with the Roman takeover in 30 BCE.'},
+ {id:'pompey',lane:'rome',y:-63,date:'63 BCE',kind:'event',title:'Rome takes Jerusalem',s:'imj',evidence:'Pompey’s intervention brought Jerusalem under Roman power; Judea’s later administration changed over time.'},
+ {id:'roman-egypt',lane:'rome',y:-30,date:'30 BCE',kind:'event',title:'Roman takeover of Egypt',s:'ptolemy',evidence:'Egypt came under direct Roman rule after the defeat of Cleopatra VII.'},
+ {id:'augustus',lane:'rome',y:-27,to:14,date:'27 BCE–14 CE',kind:'ruler',title:'Augustus',s:'roman',evidence:'Octavian received the title Augustus in 27 BCE. His rule ended in 14 CE.',reading:'Luke names Augustus; the reign dates alone do not settle the date or identification of the census.',ref:'Luke 2:1–5',href:'#nt/luke/2/1-5'},
+ {id:'second-temple',lane:'rome',y:70,date:'70 CE',kind:'event',title:'Second Temple destroyed',s:'imj',evidence:'Roman troops captured Jerusalem and destroyed the Temple during the Jewish revolt.',reading:'The passage is a biblical comparison; it is not used as the historical source for the date.',ref:'Luke 21:20–24',href:'#nt/luke/21/20-24'}
+].sort((a,b)=>a.y-b.y);
+const horizons={
+ all:['Full overview',-1250,100],assyrian:['Assyria and Babylon',-950,-525],persian:['Persia and Alexander',-560,-300],hellenistic:['Hellenistic and Roman',-335,100]
+};
+const page=document.createElement('section');page.id='db-world-history';page.hidden=true;page.setAttribute('aria-labelledby','wh-title');
+page.innerHTML=`<style>
+#db-world-history{flex:1;min-height:0;overflow:auto;padding:clamp(.75rem,3vw,2rem);background:var(--bg)}
+#db-world-history .wh-wrap{max-width:82rem;margin:auto;color:var(--ink)}
+#db-world-history header,#db-world-history .wh-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem;justify-content:space-between}
+#db-world-history .wh-controls{justify-content:flex-start;margin:1rem 0}
+#db-world-history label{display:grid;gap:.2rem}
+#db-world-history button,#db-world-history select{min-height:40px;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:.55rem;padding:.35rem .6rem}
+#db-world-history :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#db-world-history a{color:var(--accent)}
+#db-world-history .wh-scroll{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:.75rem;background:var(--paper)}
+#db-world-history .wh-axis,#db-world-history .wh-lane{display:grid;grid-template-columns:8.5rem 1fr;min-width:66rem}
+#db-world-history .wh-axis{font-size:.75rem;min-height:2.2rem}
+#db-world-history .wh-name{position:sticky;left:0;z-index:3;background:var(--paper);padding:.55rem;border-left:.42rem solid var(--lane,var(--line));font-weight:700}
+#db-world-history .wh-track{position:relative;border-left:1px solid var(--line);padding-bottom:.25rem;background:color-mix(in srgb,var(--paper) 87%,var(--lane,var(--paper)))}
+#db-world-history .wh-lane{border-top:1px solid var(--line)}
+#db-world-history .wh-tick{position:absolute;height:100%;border-left:1px solid var(--line);padding:.3rem .2rem;white-space:nowrap;pointer-events:none}
+#db-world-history .wh-tick:last-child span{display:inline-block;transform:translateX(calc(-100% - .35rem))}
+#db-world-history .wh-guide{position:absolute;top:0;bottom:0;border-left:1px solid var(--line);opacity:.65;pointer-events:none}
+#db-world-history .wh-mark{position:absolute;top:var(--top);left:var(--at);transform:translateX(var(--shift));border:2px solid var(--lane);background:color-mix(in srgb,var(--paper) 81%,var(--lane));white-space:nowrap;z-index:1}
+#db-world-history .wh-mark[aria-pressed=true],#db-world-history .wh-event[aria-pressed=true]{border:2px solid var(--ink);font-weight:700}
+#db-world-history .wh-span{position:absolute;left:var(--at);width:var(--extent);top:calc(var(--top) + 41px);border-block-end:4px solid var(--lane);min-width:4px}
+#db-world-history .wh-span[data-approx]{border-block-end-style:dashed}
+#db-world-history #wh-detail,#db-world-history .wh-notes{margin:.8rem 0;padding:.8rem 1rem;border:1px solid var(--line);border-radius:.7rem;background:var(--paper)}
+#db-world-history .wh-list{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:.5rem 0;padding:0}
+#db-world-history .wh-event{border-left:5px solid var(--lane)}
+#db-world-history p{line-height:1.55}
+@media(max-width:540px){#db-world-history .wh-controls{display:grid;grid-template-columns:1fr 1fr}#db-world-history .wh-controls label,#db-world-history select{width:100%;min-width:0}#db-world-history .wh-list{display:grid;grid-template-columns:1fr}#db-world-history .wh-event{text-align:left;width:100%}}
+</style><div class="wh-wrap"><header><h1 id="wh-title">Biblical History in World Context</h1><button type="button" id="wh-close">Close</button></header>
+<p>Compare selected events and rulers on a shared BCE/CE axis. This is a sourced introduction, not a complete chronology. Scripture, material evidence and interpretation are shown separately.</p>
+<div class="wh-controls"><label>Time window<select id="wh-window"></select></label><label>Lane<select id="wh-lane"></select></label><label>Show<select id="wh-kind"></select></label><button type="button" id="wh-zoom">Zoom to selection</button></div>
+<p id="wh-count" role="status"></p>
+<div class="wh-scroll" role="region" aria-label="Synchronized horizontal timeline" tabindex="0"><div id="wh-plot"></div></div>
+<section id="wh-detail" aria-label="Selected item" tabindex="-1"></section>
+<h2>Browse dates without scrolling</h2><ul id="wh-list" class="wh-list"></ul>
+<div class="wh-notes">Bands indicate an interval or an approximate date; dashed bands are uncertainty, not duration. The timeline has no year zero. External reading links need internet; the chart itself uses no network assets. <a href="#charts/kings-prophets">Open Kings &amp; Prophets</a>.</div></div>`;
+document.body.append(page);
+const $=id=>page.querySelector('#wh-'+id);
+const node=(name,text,className)=>{const e=document.createElement(name);if(text)e.textContent=text;if(className)e.className=className;return e};
+const addOptions=(select,rows)=>rows.forEach(([id,label])=>select.append(new Option(label,id)));
+addOptions($('window'),[...Object.entries(horizons).map(([k,v])=>[k,v[0]]),['focus','Focused selection']]);
+addOptions($('lane'),[['all','All lanes'],...lanes]);
+addOptions($('kind'),[['all','Events, rulers and artifacts'],['event','Events'],['ruler','Rulers / dynasties'],['artifact','Artifacts']]);
+const data=new Map(ancient.map(e=>[e.id,e])),laneInfo=new Map(lanes.map(([k,n,c])=>[k,[n,c]]));
+const internal=y=>y<0?y+1:y;
+const year=x=>x<=0?1-x+' BCE':x+' CE';
+let state={window:'all',lane:'all',kind:'all',id:'all'};
+function detail(event,focus){
+ const out=$('detail');out.replaceChildren();
+ if(!event){out.append(node('p','Select a marker or an item in the list.'));return}
+ out.append(node('h2',event.title),node('p',event.date+' · '+laneInfo.get(event.lane)[0]));
+ const field=(name,text)=>{const p=node('p');p.append(node('strong',name+': '),text);out.append(p)};
+ field(event.kind==='artifact'?'Material evidence':'Historical account',event.evidence);
+ if(event.ref){const p=node('p'),a=node('a',event.ref);a.href=event.href;p.append(node('strong','Scripture to compare: '),a);out.append(p)}
+ if(event.reading)field('Interpretation / limits',event.reading);
+ const [label,href]=sources[event.s],a=node('a',label);a.href=href;a.target='_blank';a.rel='noopener noreferrer';out.append(a);
+ if(focus)out.focus();
+}
+function select(event,focus){
+ state.id=event.id;
+ for(const button of page.querySelectorAll('button[data-wh-item]'))button.setAttribute('aria-pressed',String(button.dataset.whItem===event.id));
+ detail(event,focus);writeRoute('#charts/world-history/'+[state.window,state.lane,state.kind,state.id].join('~'));
+}
+function render(){
+ const selected=data.get(state.id);
+ const [,begin,end]=horizons[state.window]||['Focused',Math.max(-1250,(selected?.y??-600)-85),Math.min(100,(selected?.to??selected?.y??-600)+85)];
+ const lo=internal(begin),hi=internal(end),pos=x=>100*(x-lo)/(hi-lo);
+ const points=ancient.filter(e=>(state.lane==='all'||e.lane===state.lane)&&(state.kind==='all'||e.kind===state.kind)&&internal(e.to??e.y)>=lo&&internal(e.y)<=hi);
+ $('count').textContent=points.length+' entries · '+year(lo)+' to '+year(hi);
+ $('zoom').disabled=!selected;$('list').replaceChildren();const plot=$('plot');plot.replaceChildren();
+ const axis=node('div','','wh-axis'),timeline=node('div','','wh-track');
+ axis.append(node('b','Years','wh-name'),timeline);plot.append(axis);
+ for(let i=0;i<=6;i++){const x=Math.round(lo+(hi-lo)*i/6),t=node('span','','wh-tick');t.append(node('span',year(x)));t.style.left=pos(x)+'%';timeline.append(t)}
+ const label=e=>e.title+' · '+e.date;
+ const activate=(button,e)=>{button.type='button';button.dataset.whItem=e.id;button.setAttribute('aria-label',label(e));button.setAttribute('aria-pressed',String(e.id===state.id));button.onclick=()=>select(e,true)};
+ for(const [key,name,color] of lanes.filter(([key])=>state.lane==='all'||state.lane===key)){
+  const row=node('div','','wh-lane'),track=node('div','','wh-track');row.style.setProperty('--lane',color);row.append(node('span',name,'wh-name'),track);plot.append(row);
+  for(let i=1;i<6;i++){const guide=node('div','','wh-guide');guide.setAttribute('aria-hidden','true');guide.style.left=pos(Math.round(lo+(hi-lo)*i/6))+'%';track.append(guide)}
+  const occupied=[];
+  for(const e of points.filter(e=>e.lane===key)){
+   const start=Math.max(0,pos(internal(e.y))),finish=Math.min(100,pos(internal(e.to??e.y))),mid=(start+finish)/2;
+   const left=mid<50?mid:Math.max(0,mid-34),right=mid<50?Math.min(100,mid+34):mid;
+   let level=occupied.findIndex(last=>last<left-1);if(level<0)level=occupied.length;occupied[level]=right;
+   const mark=node('button',e.title,'wh-mark');activate(mark,e);
+   mark.style.setProperty('--top',4+level*51+'px');mark.style.setProperty('--at',mid+'%');mark.style.setProperty('--shift',mid<50?'0%':'-100%');track.append(mark);
+   if(e.to){const span=node('span','','wh-span');span.setAttribute('aria-hidden','true');span.style.setProperty('--top',4+level*51+'px');span.style.setProperty('--at',start+'%');span.style.setProperty('--extent',finish-start+'%');if(e.kind!=='ruler')span.dataset.approx='';track.append(span)}
+  }
+  track.style.minHeight=Math.max(49,occupied.length*51+4)+'px';
+ }
+ for(const e of points){const li=node('li'),button=node('button',label(e),'wh-event');activate(button,e);button.style.setProperty('--lane',laneInfo.get(e.lane)[1]);li.append(button);$('list').append(li)}
+ if(!points.length)$('list').append(node('li','No entries match these filters.'));
+ detail(selected,false);
+}
+function route(){writeRoute('#charts/world-history/'+[state.window,state.lane,state.kind,state.id].join('~'))}
+for(const k of ['window','lane','kind'])$(k).onchange=()=>{state[k]=$(k).value;render();route()};
+$('zoom').onclick=()=>{if(data.has(state.id)){$('window').value=state.window='focus';render();route();$('detail').focus()}};
+function open(token=''){
+ const parts=token.split('~'),candidate=parts.length===1?[null,null,null,parts[0]]:parts;
+ const id=data.has(candidate[3])?candidate[3]:'all';
+ state={window:Object.hasOwn(horizons,candidate[0])||candidate[0]==='focus'&&id!=='all'?candidate[0]:'all',lane:laneInfo.has(candidate[1])?candidate[1]:'all',kind:['event','ruler','artifact'].includes(candidate[2])?candidate[2]:'all',id};
+ for(const k of ['window','lane','kind'])$(k).value=state[k];
+ if(!reader.hidden){remember();if(routeCandidate)writeRoute(routeCandidate)}
+ hideChartPages();reader.hidden=true;startup.hidden=true;picker.hidden=true;pickerStage=-1;page.hidden=false;
+ render();route();page.scrollTop=0;
+}
+function close(){page.hidden=true;if(active){reader.hidden=false;remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
+$('close').onclick=close;page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ document.addEventListener('directbible-open-world-history',()=>open());chartRoutes.set('world-history',open);
+})();
+
 (function kingsProphets(){
 const page=document.createElement('section');page.id='db-kings-prophets';page.hidden=true;page.innerHTML='<style>#db-kings-prophets .kp-timeline-scroll{max-width:100%;overflow-x:auto;border:1px solid var(--line);padding:.35rem}#db-kings-prophets .kp-axis{display:grid;width:max-content;align-items:stretch}#db-kings-prophets .kp-axis>*{padding:.55rem;border-left:1px solid var(--line);border-bottom:1px solid var(--line);overflow-wrap:anywhere}#db-kings-prophets .kp-axis>b{position:sticky;left:0;background:var(--paper);z-index:1}#db-kings-prophets .kp-axis>strong{font-size:1rem}#db-kings-prophets .kp-lane-0,#db-kings-prophets .kp-lane-2{background:color-mix(in srgb,var(--paper),var(--accent) 11%)}#db-kings-prophets{flex:1;min-height:0;overflow:auto;padding:1rem;background:var(--bg)}#db-kings-prophets .kp-wrap{max-width:76rem;margin:auto}#db-kings-prophets table{width:100%;border-collapse:collapse}#db-kings-prophets td,#db-kings-prophets th{padding:.65rem;border:1px solid var(--line);vertical-align:top;text-align:left}#db-kings-prophets a{color:var(--accent)}#db-kings-prophets .kp-scroll{overflow:auto}#db-kings-prophets table{min-width:560px}</style><div class="kp-wrap"><button id="kp-close">Back</button><h1>Kings &amp; Prophets</h1><p>Parallel historical periods of Israel and Judah. Dates are approximate BCE anchors, not a definitive regnal chronology; co-regencies and disputed synchronisms complicate exact dating. Names within a cell follow succession, not necessarily simultaneous reigns.</p><div class="kp-scroll"><table><thead><tr><th>Period (BCE)</th><th>Israel / united monarchy</th><th>Judah</th><th>Prophets and events</th></tr></thead><tbody id="kp-rows"></tbody></table></div><p>After the fall of Samaria, Judah continued until the Babylonian destruction of Jerusalem. Prophetic ministries sometimes span more than one period; the table places them approximately rather than assigning exact dates.</p></div>';
 document.body.append(page);
 const a=(label,b,c,v)=>'<a href="#ot/'+b+'/'+c+'/'+v+'">'+label+'</a>';
 const k=(label,c,v)=>a(label,'1-kings',c,v),j=(label,c,v)=>a(label,'2-kings',c,v);
+const historyLink=(id,label)=>'<a href="'+dbSharedHistory[id].href+'">'+label+'</a>';
 const periods=[
 ['c. 1050–930',a('Saul','1-samuel',10,1)+' · '+a('David','2-samuel',5,3)+' · '+k('Solomon',1,39),'United monarchy',a('Samuel','1-samuel',3,20)+' · '+a('Nathan','2-samuel',12,1)],
 ['c. 930–885',k('Jeroboam I',12,20)+' · '+k('Nadab',15,25)+' · '+k('Baasha',15,33)+' · '+k('Elah',16,8)+' · '+k('Zimri',16,15)+' · '+k('Tibni (rival)',16,21),k('Rehoboam',12,1)+' · '+k('Abijam',15,1)+' · '+k('Asa',15,9),k('Ahijah',14,2)+' · '+k('Shemaiah',12,22)+' · '+k('Jehu son of Hanani',16,1)],
 ['c. 885–841',k('Omri',16,23)+' · '+k('Ahab',16,29)+' · '+k('Ahaziah',22,51)+' · '+j('Joram',3,1),k('Asa',15,9)+' · '+k('Jehoshaphat',22,41)+' · '+j('Jehoram',8,16)+' · '+j('Ahaziah',8,25),k('Elijah',17,1)+' · '+k('Micaiah',22,8)+' · '+j('Elisha',2,15)],
 ['c. 841–790',j('Jehu',9,6)+' · '+j('Jehoahaz',13,1)+' · '+j('Jehoash',13,10),j('Athaliah',11,3)+' · '+j('Joash',12,1)+' · '+j('Amaziah',14,1),j('Elisha',13,14)+' · '+a('Zechariah son of Jehoiada','2-chronicles',24,20)],
 ['c. 790–722',j('Jeroboam II',14,23)+' · '+j('Zechariah',15,8)+' · '+j('Shallum',15,13)+' · '+j('Menahem',15,17)+' · '+j('Pekahiah',15,23)+' · '+j('Pekah',15,27)+' · '+j('Hoshea',17,1),j('Uzziah / Azariah',15,1)+' · '+j('Jotham',15,32)+' · '+j('Ahaz',16,1)+' · '+j('Hezekiah',18,1),a('Jonah','jonah',1,1)+' · '+a('Amos','amos',1,1)+' · '+a('Hosea','hosea',1,1)+' · '+a('Isaiah','isaiah',1,1)+' · '+a('Micah','micah',1,1)+' · '+j('Samaria falls (722/721)',17,6)],
-['c. 722–640','Assyrian rule',j('Hezekiah',18,1)+' · '+j('Manasseh',21,1)+' · '+j('Amon',21,19),a('Isaiah','isaiah',36,1)+' · '+a('Micah','micah',1,1)+' · '+j('Sennacherib’s campaign (701)',18,13)],
-['c. 640–586','Assyria gives way to Babylon',j('Josiah',22,1)+' · '+j('Jehoahaz',23,31)+' · '+j('Jehoiakim',23,36)+' · '+j('Jehoiachin',24,8)+' · '+j('Zedekiah',24,18),a('Zephaniah','zephaniah',1,1)+' · '+a('Nahum','nahum',1,1)+' · '+a('Huldah','2-kings',22,14)+' · '+a('Jeremiah','jeremiah',1,2)+' · '+a('Habakkuk','habakkuk',1,1)+' · '+a('Ezekiel','ezekiel',1,1)+' · '+j('Jerusalem falls (587/586)',25,8)],
+['c. 722–640','Assyrian rule · '+historyLink('samaria','Samaria falls (722/721)'),j('Hezekiah',18,1)+' · '+j('Manasseh',21,1)+' · '+j('Amon',21,19),a('Isaiah','isaiah',36,1)+' · '+a('Micah','micah',1,1)+' · '+historyLink('sennacherib','Sennacherib’s campaign (701)')],
+['c. 640–586','Assyria gives way to Babylon',j('Josiah',22,1)+' · '+j('Jehoahaz',23,31)+' · '+j('Jehoiakim',23,36)+' · '+j('Jehoiachin',24,8)+' · '+j('Zedekiah',24,18),a('Zephaniah','zephaniah',1,1)+' · '+a('Nahum','nahum',1,1)+' · '+a('Huldah','2-kings',22,14)+' · '+a('Jeremiah','jeremiah',1,2)+' · '+a('Habakkuk','habakkuk',1,1)+' · '+a('Ezekiel','ezekiel',1,1)+' · '+historyLink('jerusalem','Jerusalem falls (587/586)')],
 ['c. 586–515','Babylon, then Persia','Exile and return',a('Daniel','daniel',1,1)+' · '+a('Ezekiel','ezekiel',40,1)+' · '+a('Return under Cyrus','ezra',1,1)+' · '+a('Haggai','haggai',1,1)+' · '+a('Zechariah','zechariah',1,1)+' · '+a('Second Temple completed','ezra',6,15)]
 ];
 

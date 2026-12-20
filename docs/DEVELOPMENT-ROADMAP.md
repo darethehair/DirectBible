@@ -6,25 +6,23 @@ DirectBible main is the single authoritative AIDBT development baseline. BibleDo
 
 - **Great Isaiah Scroll**: independently selectable Hebrew witness alongside MT and LXX in Isaiah. Original, Transliteration, Literal English and Direct English, with occurrence hover links. The separate Isaiah 2:10 source-index gap is intentional. Optional photographs are provisional outside the approved Isaiah 1:2 pilot; preserve transcription and photograph provenance separately.
 - **Charts**: Hebrew Calendar & Festivals with the interactive wheel; Genesis Genealogies; Matthew and Luke's Genealogies of Jesus with two explicitly proposed harmonizations; Kings & Prophets; Divine Names & Titles; Historical Jerusalem; Historical Scripts & Manuscripts; and OT Quotations in the NT. See [live examples in the README](../README.md#try-directbible).
+- **Biblical History in World Context**: an introductory selection from the late Bronze Age through 70 CE across seven synchronized lanes. The chart itself adds no external network requests; catalog links require internet.
 - **Paleo-Hebrew**: reader presentation for Hebrew MT is available. Period-based suggestions and corresponding export presentation are not implied by the reader option.
 
 [Public changelog](https://darethehair.github.io/DirectBible/CHANGELOG.md) records the deployed version. Historical notes below describe the state at their stated dates, not current availability.
 
-## Roadmap (2026-12-14)
+## Active backlog: remaining scope only (verified against public v0.3.16, 2026-12-20)
 
-1. Complete OT import: done; editorial correction continues.
-2. PDF publishing: merged and verified; practical print/device inspection outstanding.
-3. Preservation and infrastructure independence: original NT/OT trees and reader/source inputs merged into main; independent corpus audit passed; runtime dependency audit outstanding.
-4. Unified application and corrected corpus installation/update: implemented and verified in the release workflow; real-device cache/update testing outstanding.
-5. Native reflowable EPUB: implemented, merged and privately published; all five actual exports passed strict EPUBCheck and EPUB.js rendering, including full MT and LXX Bibles. Physical e-reader checks remain optional.
-6. Scripture connections and graphical explorers: partial; expand verified relationships, arcs, networks, heatmaps.
-7. Manuscript viewer consolidation and coverage: partial; retain source provenance, geometry and uncertainty.
-8. Maps and historical timelines: NT existing, OT extension pending.
-9. NT/OT feature parity: statistics, concordance, lexical interfaces, manuscripts and shared settings.
-10. Live Greek/Hebrew/Aramaic narration: experimental, device and pronunciation tests required.
-11. Interface and performance: ongoing.
-12. Comprehensive integration/regression testing: required throughout.
-13. Optional one-way legacy reader synchronization after independence: never reintroduce upstream dependencies.
+1. **MT manuscript photographs**: highest-priority rights-dependent work. Attributed Leningrad folio links are live; inline photos, crops, offline copies and image exports are not cleared. Retain links until the exact image source and intended uses are confirmed.
+2. **Readiness on real devices**: verify fresh mobile startup, interrupted offline update/rollback and ready-state accuracy. Check offline NT concordance with its 16.9 MB index and lower-memory audio separately. Existing mobile navigation, offline Scripture and native NT/OT search are not new feature tasks.
+3. **OT atlas**: extend the shipped NT place and journey tools to an OT verse-to-place pilot; start with one well-sourced itinerary and label disputed sites and representative coordinates. Historical Jerusalem's c. AD 30 schematic is not an OT atlas.
+4. **Historical chronology expansion**: the initial Biblical History in World Context chart offers seven color-coded lanes, shareable filtered selections and explicitly uncertain dates. Extend with additional sourced rulers or events only where date and provenance can be documented; the initial four artifact notes link outward without bundling photographs. Kings & Prophets and the NT timeline stay available. Broader chart color work should focus on readable Genesis lifespan groups and Kings & Prophets tracks.
+5. **Genealogy extensions**: retain the shipped Genesis branches (including a compact Table of Nations), separate MT/Swete lifespan chart and Matthew/Luke Jesus charts. Remaining: stable-ID searchable person profiles, explicit same-name/uncertain-identity handling, fuller descendant trees, Ruth 4 and 1 Chronicles 1–9.
+6. **Jerusalem periods**: retain the c. AD 30 illustrative schematic. Add earlier period layers such as David/Solomon and Nehemiah and later pre-70 development only when sourced; keep indicative geography separate from surveyed claims.
+7. **Script and research extensions**: Historical Scripts chart and manual Paleo-Hebrew MT display are live; contextual nonautomatic script suggestions and optional Paleo-Hebrew PDF/EPUB are not. No additional DSS witness is integrated; any new pilot needs a cleared pinned transcription and mapped extant text, with photographs reviewed separately.
+8. **Ongoing maintenance**: broaden verified Scripture relationships without rebuilding the existing graphical explorer or chapter/verse heatmap. Refine specific reported Isaiah photo alignment defects only; no blanket re-audit. Preserve core regression, rights, offline and publishing checks whenever shipping changes. Keep stable narration distinct from experimental voice coverage and licensing tasks.
+
+Closed as feature delivery: 27 NT introductions and 260 NT chapter summaries; plain-keyboard transliteration search; calendar wheel and selected-month visibility; Genesis and Jesus genealogies and MT/Swete life bars; Kings & Prophets; graphical Scripture Connections and heatmap; manual Paleo-Hebrew MT presentation; Great Isaiah Scroll reader and hover-linked layers. Keep the limitations stated above rather than listing these features again as unstarted.
 
 ## Permanent principles
 
@@ -44,7 +42,7 @@ Charts includes Divine Names & Titles and Historical Jerusalem. The c. AD 30 cit
 
 ## Further genealogy work (original design dated 2026-12-16)
 
-The live Jesus and Genesis charts are listed above. Use this historical design as a backlog for broader family coverage, search and person profiles, not as a list of promised or shipped behavior:
+The following is the historical design record, not an active backlog. See the remaining genealogy scope above. The baseline Genesis branches, Table of Nations, MT/Swete lifespans and Jesus genealogies are already live.
 
 - Genesis 4–5: Cain and Seth lines; Adam to Noah; distinguish people with the same names.
 - Genesis 10–11: Noah's descendants (Table of Nations), Shem to Abraham, and family branches. Distinguish individual ancestors, peoples and eponymous names where the text warrants it.

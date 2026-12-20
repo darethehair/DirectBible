@@ -27,6 +27,7 @@
 ### More to explore
 
 - **[Great Isaiah Scroll — Isaiah 53:11](https://darethehair.github.io/DirectBible/#ot/isaiah/53/11?witnesses=mt,lxx,scroll&scrolllayers=original,transliteration,literal,direct):** compare three witnesses, including the Scroll’s reading “light.”
+- **[Biblical History in World Context](https://darethehair.github.io/DirectBible/#charts/world-history/assyrian~all~all~sennacherib):** compare Sennacherib’s campaign and nearby events on a shared timeline with seven historical lanes. The chart distinguishes Scripture references, historical evidence and interpretation.
 - **[Hebrew Calendar & Festivals](https://darethehair.github.io/DirectBible/#charts/hebrew-calendar):** select a month or observance on the interactive wheel.
 - **[Genesis Genealogies](https://darethehair.github.io/DirectBible/#charts/genesis-genealogies)** and **[Genealogies of Jesus](https://darethehair.github.io/DirectBible/#charts/genealogies):** explore Genesis family lines and chronology, or compare Matthew and Luke with two clearly labeled proposed harmonizations.
 - **[Kings & Prophets](https://darethehair.github.io/DirectBible/#charts/kings-prophets):** follow the parallel Israel and Judah timelines. The Charts menu also includes Historical Scripts & Manuscripts and OT Quotations in the NT.

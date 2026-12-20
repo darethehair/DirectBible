@@ -62,6 +62,54 @@ try {
    }
  }
  await verifyHebrewCalendar(browser,root);
+ // World Context uses one chronological scale, with independently filterable lanes.
+ for(const width of [1280,390]){
+   const wc=await browser.newContext({viewport:{width,height:900},colorScheme:width===390?'dark':'light',serviceWorkers:'block'});
+   const wp=await wc.newPage();
+   try{
+     const requests=[];
+     wp.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(root))requests.push(r.url())});
+     await wp.goto(root+'#charts/world-history/assyrian~all~all~sennacherib');
+     const world=wp.locator('#db-world-history');
+     await world.getByRole('heading',{name:'Biblical History in World Context'}).waitFor();
+     assert.equal(await world.locator('.wh-lane').count(),7);
+     assert.equal(await world.locator('#wh-window').inputValue(),'assyrian');
+     await world.locator('#wh-detail').getByRole('heading',{name:'Sennacherib campaigns in Judah'}).waitFor();
+     assert.equal(await world.locator('#wh-detail').getByRole('link',{name:'2 Kings 18:13–16'}).getAttribute('href'),'#ot/2-kings/18/13-16');
+     assert.ok(await world.evaluate(node=>node.scrollWidth<=node.clientWidth+1),'Chart must not cause page overflow');
+     const contrast=await world.locator('.wh-mark').first().evaluate(el=>{
+       const style=getComputedStyle(el),c=document.createElement('canvas').getContext('2d');
+       const lum=value=>{c.clearRect(0,0,1,1);c.fillStyle=value;c.fillRect(0,0,1,1);const [r,g,b]=c.getImageData(0,0,1,1).data;
+         return [r,g,b].map(n=>n/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((sum,x,i)=>sum+x*[.2126,.7152,.0722][i],0)};
+       const l=[lum(style.color),lum(style.backgroundColor)].sort((a,b)=>a-b);
+       return (l[1]+.05)/(l[0]+.05);
+     });
+     assert.ok(contrast>=4.5,'Timeline labels must retain text contrast at '+width+'px; got '+contrast);
+     await wc.setOffline(true);
+     await world.locator('#wh-window').selectOption('all');
+     await world.locator('#wh-kind').selectOption('artifact');
+     const four=world.locator('#wh-list button');
+     assert.equal(await four.count(),4);
+     await world.locator('#wh-lane').selectOption('persia');
+     assert.equal(await four.count(),1);
+     await four.first().press('Enter');
+     await world.locator('#wh-detail').getByRole('heading',{name:'Cyrus Cylinder'}).waitFor();
+     assert.match(await world.locator('#wh-detail').innerText(),/not a copy of the decree in Ezra/);
+     await world.getByRole('button',{name:'Zoom to selection'}).click();
+     await wp.waitForFunction(()=>location.hash==='#charts/world-history/focus~persia~artifact~cyrus-cylinder');
+     const share=wp.url();
+     assert.equal(await world.locator('img').count(),0);
+     assert.deepEqual(requests,[],'Chart controls must not request external assets');
+     await wc.setOffline(false);
+     await wp.reload();
+     await world.locator('#wh-detail').getByRole('heading',{name:'Cyrus Cylinder'}).waitFor();
+     assert.equal(wp.url(),share);
+     await world.getByRole('link',{name:'Open Kings & Prophets'}).click();
+     await wp.locator('#kp-rows a[href="#ot/2-kings/18/13-16"]').waitFor();
+     await world.waitFor({state:'hidden'});
+   }finally{await wc.close()}
+ }
+
  await linkPage.goto(root+"#charts/divine-names/christ");
  await linkPage.locator("#dn-christ a[href='#nt/john/1/41']").waitFor();
  await linkPage.setViewportSize({width:1280,height:900});
