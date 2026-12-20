@@ -19,6 +19,16 @@ export async function verifyIsaiahScroll(browser, root) {
     const article=(c,v)=>frame.locator(`.study-card:not([hidden]) section[data-verse-id="mt/wlc/Isa/${c}/${v}"]`);
     const goto=async (ref, view='')=>page.goto(root+'#ot/'+ref+'?reading=mt&manuscripts=none'+view);
     const bring=async(locator)=>{await locator.waitFor();await locator.scrollIntoViewIfNeeded();};
+    // Changing a supplement option replaces the mounted panel on the next frame.
+    // Wait for that specific old node to detach before acting on the new panel.
+    const changePhotos=async(control,verse,action)=>{
+      const panel=verse.locator('.db-isaiah-scroll');
+      const previous=await panel.elementHandle();
+      await control[action]();
+      await previous.waitForElementState('hidden');
+      assert.equal(await previous.evaluate(node=>node.isConnected),false);
+      await bring(panel);
+    };
     await goto('genesis/1/1');
     await frame.locator('.study-card:not([hidden]) section[data-verse-id="mt/wlc/Gen/1/1"]').waitFor();
     assert.equal(requests.length,0,'non-Isaiah navigation must not request the supplement');
@@ -40,8 +50,7 @@ export async function verifyIsaiahScroll(browser, root) {
     await (pointer==='tap'?hword.tap():hword.hover());
     await english.locator('.db-isaiah-active').first().waitFor();
     assert.ok((await article(1,2).locator('.db-isaiah-gloss').textContent()).length);
-    await photoToggle.check();
-    await bring(article(1,2).locator('.db-isaiah-scroll'));
+    await changePhotos(photoToggle,article(1,2),'check');
     const img=article(1,2).locator('img[src$="01-02-c01.webp"]');
     await img.waitFor();await img.scrollIntoViewIfNeeded();
     await img.evaluate(el=>el.decode());
@@ -75,8 +84,7 @@ export async function verifyIsaiahScroll(browser, root) {
     const img53=article(53,11).locator('.db-isaiah-scroll img');
     await img53.waitFor();await img53.scrollIntoViewIfNeeded();await img53.evaluate(el=>el.decode());
     assert.match(await article(53,11).locator('figcaption').textContent(),/Column 44 · lines 19–20 · Provisional/);
-    await photoToggle.uncheck();
-    await bring(article(53,11).locator('.db-isaiah-scroll'));
+    await changePhotos(photoToggle,article(53,11),'uncheck');
     await article(53,11).locator('.db-isaiah-witness').waitFor();
     assert.equal(await article(53,11).locator('.db-isaiah-scroll img').count(),0);
     assert.deepEqual(new Set(requests.filter(u=>u.includes('/chapters/')).map(u=>u.split('/').pop())),new Set(['1.json','2.json','53.json']));
