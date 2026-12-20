@@ -85,6 +85,52 @@ try {
        return (l[1]+.05)/(l[0]+.05);
      });
      assert.ok(contrast>=4.5,'Timeline labels must retain text contrast at '+width+'px; got '+contrast);
+     const tickCount=()=>world.locator('.wh-axis .wh-gridline').count();
+     const firstAxes=async()=>await world.locator('#wh-plot').evaluate(plot=>{
+       const marker=plot.querySelector('.wh-crosshair'), axis=plot.querySelector('.wh-axis'), lanes=[...plot.querySelectorAll('.wh-lane')];
+       const cross=marker.getBoundingClientRect();
+       const span=plot.querySelector('.wh-lane:last-child').getBoundingClientRect().bottom;
+       const ticks=[...axis.querySelectorAll('.wh-gridline')];
+       const same=ticks.every(t=>lanes.every(row=>Math.abs(t.getBoundingClientRect().left-row.querySelector('[data-year="'+t.dataset.year+'"]').getBoundingClientRect().left)<1));
+       const campaign=plot.querySelector('.wh-mark[data-wh-item=sennacherib]');
+       let counter=0;const i=campaign?.parentElement;
+       if(i){const mark=campaign.getBoundingClientRect(), anchorYear=-700;
+         const a=plot.querySelector('.wh-axis .wh-track').getBoundingClientRect();
+         const x=a.left+1+(a.width-1)*(anchorYear-(-949))/(-524+949);
+         counter=Math.abs(x-cross.left);
+         const circles=[...i.querySelectorAll('circle')];if(!circles.some(c=>Math.abs(c.getBoundingClientRect().x+c.getBoundingClientRect().width/2-cross.left)<1.5))return {same:false};
+       }
+       return {same,over:cross.height>=span-axis.getBoundingClientRect().top-1,counter};
+     });
+     const geometry=await firstAxes();assert.equal(geometry.same,true);assert.equal(geometry.over,true);assert.ok(geometry.counter<1.5);
+     let majors=await world.locator('.wh-tick-label').allTextContents();
+     assert.ok(majors.includes('900 BCE')&&majors.includes('800 BCE'));
+     assert.ok(await tickCount()>majors.length*2);
+     assert.ok(await world.locator('.wh-track-guide').count()>=7);
+     assert.ok(await world.locator('.wh-markers .wh-duration').count()>=3);
+     assert.ok(await world.locator('.wh-markers').evaluateAll(parts=>{
+       const length=(svg,bar)=>{
+         const width=svg.getBoundingClientRect().width;
+         return (parseFloat(bar.getAttribute('x2'))-parseFloat(bar.getAttribute('x1')))*width/100;
+       };
+       const reigns=parts.flatMap(svg=>[...svg.querySelectorAll('.wh-duration')].filter(line=>line.getAttribute('y1')===line.getAttribute('y2')).map(line=>length(svg,line)/svg.getBoundingClientRect().width));
+       return [16,23,42].every(years=>reigns.some(r=>Math.abs(r-years/425)<.0001));
+     }),'Reign bars must match their supported chronological lengths');
+     assert.ok(await world.locator('.wh-markers .wh-leader').count()>0);
+     await wp.setViewportSize({width:width===390?1370:390,height:900});
+     await wp.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+     assert.equal((await firstAxes()).same,true,'Ticks must align after viewport resize');
+     await world.locator('#wh-window').selectOption('all');
+     majors=await world.locator('.wh-tick-label').allTextContents();
+     assert.ok(majors.includes('1 CE')&&majors.every(t=>!/^0 /.test(t)));
+     await world.locator('#wh-list button[data-wh-item=samaria]').press('Enter');
+     const band=world.locator('.wh-crosshair.wh-range');
+     await band.waitFor();
+     assert.match(await world.locator('#wh-detail').textContent(),/722.721 BCE/);
+     await world.getByRole('button',{name:'Zoom to selection'}).click();
+     assert.ok((await band.boundingBox()).width>(await world.locator('.wh-crosshair').evaluate(node=>parseFloat(getComputedStyle(node).borderLeftWidth))));
+     assert.equal(await world.locator('#wh-window').inputValue(),'focus');
+     await world.locator('#wh-window').selectOption('assyrian');
      await wc.setOffline(true);
      await world.locator('#wh-window').selectOption('all');
      await world.locator('#wh-kind').selectOption('artifact');

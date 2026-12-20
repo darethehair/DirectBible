@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.21] — 2026-12-20
+
+- Make World Context easier to measure: adaptive major/minor year lines, horizontal time tracks, anchored labels, documented reign bars, and an all-lane selection crosshair or uncertainty band. The historical entries and dates are unchanged.
+
 ## [0.3.20] — 2026-12-20
 
 - Align the OT and NT Scripture lookup and reader-tool controls. Add OT Explore and Listen panels in the same toolbar.
