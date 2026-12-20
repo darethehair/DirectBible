@@ -327,8 +327,7 @@ html .db-ot-layer-grid:has(#db-isaiah-layers:not([hidden])) #db-isaiah-layers{gr
         const visible=cards.length>0;
         if(active!==visible){
             active=visible;
-            if(nativeChoice)nativeChoice.hidden=active;
-            else for(const element of [native,...nativeLabels])element.hidden=active;
+            if(!nativeChoice)for(const element of [native,...nativeLabels])element.hidden=active;
             witnessSet.hidden=!active;
             if(active){
                 let incoming;try{incoming=JSON.parse(document.documentElement.dataset.dbIsaiahRoute||'null')}catch{}
