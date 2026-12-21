@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.27] — 2026-12-21
+
+- Change the OT narrator while paused, then resume the same verse at approximately the same spot.
+
 ## [0.3.26] — 2026-12-20
 
 - Match the OT and NT narration panels. OT adds speed, previous/next verse, progress and retry while keeping its native witness choices.

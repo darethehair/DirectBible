@@ -127,9 +127,10 @@ try {
      postMessage(msg){
       const reply=d=>this.dispatchEvent(new MessageEvent('message',{data:{id:msg.id,...d}}));
       if(msg.kind==='load')queueMicrotask(()=>reply({kind:'ready',manifest:{voices:['alba'],sampleRate:24000},defaultVoice:'alba',defaults:{decodeSteps:2,temperature:.7}}));
+      if(msg.kind==='clone')queueMicrotask(()=>reply({kind:'cloned'}));
       if(msg.kind==='speak'){
-       speechEvents.push({kind:'synth',text:msg.text,time:performance.timeOrigin+performance.now()});
-       this.timer=setTimeout(()=>{reply({kind:'frame',frame:new Float32Array(14400)});reply({kind:'done'})},240);
+       speechEvents.push({kind:'synth',text:msg.text,voice:typeof msg.voice==='string'?msg.voice:'personal',time:performance.timeOrigin+performance.now()});
+       this.timer=setTimeout(()=>{reply({kind:'frame',frame:new Float32Array(window.top.longAudio?72000:14400)});reply({kind:'done'})},240);
       }
      }
      terminate(){clearTimeout(this.timer)}
@@ -182,6 +183,68 @@ try {
      await panel.getByText(/Playing Gen 1:1/).waitFor();
      await panel.getByRole('button',{name:'Stop',exact:true}).click();
      await panel.getByText('Playback stopped.').waitFor();
+     // Real audio transport, deterministic voice worker, private synthetic test profile.
+     await p.evaluate(()=>{window.longAudio=true});
+     await panel.evaluate(async n=>{
+      const w=n.ownerDocument.defaultView, bytes=new ArrayBuffer(44+4*24000*2),v=new DataView(bytes);
+      const tag=(i,s)=>[...s].forEach((c,j)=>v.setUint8(i+j,c.charCodeAt(0)));
+      tag(0,'RIFF');v.setUint32(4,bytes.byteLength-8,true);tag(8,'WAVE');tag(12,'fmt ');
+      v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+      v.setUint32(24,24000,true);v.setUint32(28,48000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);
+      tag(36,'data');v.setUint32(40,bytes.byteLength-44,true);
+      for(let i=44;i<bytes.byteLength;i+=2)v.setInt16(i,Math.round(Math.sin(i/24)*4000),true);
+      await new Promise((res,rej)=>{
+       const req=w.indexedDB.open('dgt-streaming-private-voice',1);
+       req.onupgradeneeded=()=>req.result.createObjectStore('voice');
+       req.onerror=()=>rej(req.error);req.onsuccess=()=>{
+        const db=req.result, tx=db.transaction('voice','readwrite');
+        tx.oncomplete=()=>{db.close();res()};tx.onerror=()=>rej(tx.error);
+        tx.objectStore('voice').put([{id:'qa-voice',name:'Synthetic QA',blob:new w.Blob([bytes],{type:'audio/wav'})}],'profiles');
+       };
+      });
+     });
+     const toolbar=f.locator('#db-reading-bar');
+     await toolbar.getByRole('button',{name:'Voice',exact:true}).click();
+     await toolbar.getByRole('button',{name:'Voice',exact:true}).click();
+     const narrator=panel.getByRole('combobox',{name:'Narrator'}),audio=panel.locator('audio');
+     await narrator.locator('option[value="qa-voice"]').waitFor({state:'attached'});
+     await panel.getByRole('button',{name:'Play',exact:true}).click();
+     await panel.getByText(/Playing Gen 1:1/).waitFor();
+     await panel.getByRole('button',{name:'Next audio verse'}).click();
+     await panel.getByText(/Playing Gen 1:2/).waitFor();
+     const waitForPlayback=()=>audio.evaluate(a=>new Promise((res,rej)=>{
+      const limit=Date.now()+5000;const t=setInterval(()=>{
+       if(!a.paused&&a.currentTime>.2){clearInterval(t);res()}
+       else if(Date.now()>limit){clearInterval(t);rej(Error('Audio did not resume'))}
+      },20);
+     }));
+     await waitForPlayback();
+     assert.equal(await narrator.isEnabled(),false);
+     await pause.click();
+     const before=await audio.evaluate(a=>({src:a.src,at:a.currentTime}));
+     await narrator.selectOption('qa-voice',{timeout:3000});
+     await panel.getByText('Paused. Resume with the selected voice.').waitFor();
+     assert.deepEqual(await audio.evaluate(a=>[a.paused,a.src,a.currentTime]),[true,before.src,before.at]);
+     const mark=await p.evaluate(()=>speechEvents.length);
+     await panel.getByRole('button',{name:'Resume',exact:true}).click();
+     await panel.getByText(/Playing Gen 1:2/).waitFor();
+     await waitForPlayback();
+     assert.equal(await narrator.inputValue(),'qa-voice');
+     const after=await audio.evaluate(a=>({src:a.src,at:a.currentTime}));
+     assert.notEqual(after.src,before.src);
+     assert.ok(after.at>=before.at-.06,'Switch must retain progress in current verse');
+     const changed=await p.evaluate(from=>speechEvents.slice(from).find(x=>x.kind==='synth'),mark);
+     assert.equal(changed.voice,'personal');
+     assert.match(changed.text,/^And the earth|^The earth|formless/i);
+     await pause.click();
+     await narrator.selectOption('');
+     await panel.getByRole('button',{name:'Resume',exact:true}).click();
+     await panel.getByText(/Playing Gen 1:2/).waitFor();
+     await waitForPlayback();
+     assert.equal(await narrator.inputValue(),'');
+     await panel.getByRole('button',{name:'Stop',exact:true}).click();
+     console.log('OT changed to a saved voice and back within Genesis 1:2 while paused.');
+
      assert.equal(await panel.locator('audio').evaluate(a=>a.hasAttribute('src')),false);
     }
    }
