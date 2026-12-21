@@ -194,10 +194,59 @@ try {
    await nt.locator('#db-audio-quick').waitFor({state:'visible'});
    // OT and NT expose identical basic transport controls and share the
    // speed preference. Only witness/source choices are edition-specific.
+   let narrationLayout,dialogLayout;
    for(const section of ['nt','ot']){
     await p.goto(root+(section==='nt'?'#nt/matthew/2':'#ot/genesis/1/1-3?reading=mt'));
     await f.locator('#db-reading-bar').getByRole('button',{name:'Voice',exact:true}).click();
     const panel=f.locator(section==='nt'?'#audioPanel[open]':'#db-ot-listen[open]');
+    const layout=await panel.locator('.db-audio-surface').evaluate(n=>{
+     const getStyle=x=>x.ownerDocument.defaultView.getComputedStyle(x);
+     const fields=n.querySelector('.audio-selection'),transport=n.querySelector('.audio-controls');
+     return {regions:[...n.children].map(x=>x.dataset.audioRegion).filter(Boolean),
+      labels:[...fields.querySelectorAll('label')].slice(0,2).map(l=>l.firstChild.textContent.trim()),
+      transport:[...transport.querySelectorAll('button')].map(e=>e.textContent.trim()),
+      columns:getStyle(fields).gridTemplateColumns.split(' ').length, font:getStyle(n).fontFamily,
+      buttonHeight:getStyle(transport.querySelector('button')).minHeight};
+    });
+    assert.deepEqual(layout.regions,['fields','transport','progress','feedback','actions','extras']);
+    assert.deepEqual(layout.labels,['Passage','Narrator']);
+    if(narrationLayout)assert.deepEqual(layout,narrationLayout);
+    else narrationLayout=layout;
+    assert.equal(await panel.getByRole('combobox',{name:'Read aloud',exact:true}).count(),section==='ot'?1:0);
+    assert.equal(await panel.getByText('Offline audio',{exact:true}).count(),section==='nt'?1:0);
+    const manage=panel.getByRole('button',{name:'Manage voices',exact:true});
+    await manage.click();
+    const dialog=f.getByRole('dialog',{name:'Manage voices'});
+    await dialog.waitFor();
+    const shape=await dialog.evaluate(n=>{
+     const w=n.ownerDocument.defaultView,r=n.getBoundingClientRect();
+     return {labels:[...n.querySelectorAll('button:not([hidden])')].map(x=>x.textContent),
+      font:w.getComputedStyle(n).fontFamily,button:w.getComputedStyle(n.querySelector('button')).borderRadius,
+      fits:r.left>=0&&r.right<=w.innerWidth&&r.top>=0&&r.bottom<=w.innerHeight};
+    });
+    assert.equal(shape.fits,true);
+    assert.ok(shape.labels.includes('Saved voices & diagnostics'));
+    if(dialogLayout)assert.deepEqual(shape,dialogLayout);else dialogLayout=shape;
+    assert.equal(await dialog.getByRole('button',{name:'Start recording'}).isEnabled(),false);
+    assert.equal(await dialog.getByRole('button',{name:'Import audio'}).isEnabled(),false);
+    await dialog.getByRole('checkbox').check();
+    assert.equal(await dialog.getByRole('button',{name:'Import audio'}).isEnabled(),true);
+    // A short synthetic sample exercises both shared record/import dialogs
+    // without accessing any microphone, model, or saved personal recording.
+    const sample=Buffer.alloc(44+4*24000*2);
+    sample.write('RIFF');sample.writeUInt32LE(sample.length-8,4);sample.write('WAVEfmt ',8);
+    sample.writeUInt32LE(16,16);sample.writeUInt16LE(1,20);sample.writeUInt16LE(1,22);
+    sample.writeUInt32LE(24000,24);sample.writeUInt32LE(48000,28);sample.writeUInt16LE(2,32);
+    sample.writeUInt16LE(16,34);sample.write('data',36);sample.writeUInt32LE(sample.length-44,40);
+    for(let i=44;i<sample.length;i+=2)sample.writeInt16LE(Math.round(Math.sin(i/24)*2000),i);
+    await dialog.locator('input[type=file]').setInputFiles({name:'qa.wav',mimeType:'audio/wav',buffer:sample});
+    const review=f.getByRole('dialog',{name:'Review your sample'});
+    await review.getByRole('textbox',{name:'Voice name'}).fill('Unsaved QA voice');
+    assert.equal(await review.getByRole('button',{name:'Save & use voice'}).isEnabled(),true);
+    await review.getByRole('button',{name:'Cancel',exact:true}).click();
+    await review.waitFor({state:'hidden'});
+    assert.equal(await panel.getByRole('option',{name:/Unsaved QA voice/}).count(),0);
+    if(section==='ot')console.log('Shared Narration and voice import layout verified for both testaments.');
     for(const name of ['Play','Stop','Previous audio verse','Next audio verse','Hide'])await panel.getByRole('button',{name,exact:true}).waitFor();
     const stickyPlay=f.locator('#db-reading-bar').getByRole('button',{name:'Play narration',exact:true});
     await stickyPlay.waitFor({state:'visible'});
@@ -206,6 +255,9 @@ try {
     if(section==='ot')assert.equal(await panel.getByRole('combobox',{name:'Speed'}).inputValue(),'1.25');
     await panel.getByRole('combobox',{name:'Speed'}).selectOption(section==='nt'?'1.25':'1.5');
     if(section==='ot'){
+     // The separate fast-clip check above measures the lookahead handoff.
+     // Give click-driven transport assertions a realistic verse duration.
+     await p.evaluate(()=>{window.longAudio=true});
      await panel.getByRole('checkbox',{name:'Auto-scroll'}).uncheck();
      await panel.getByRole('button',{name:'Play',exact:true}).click();
      const pause=panel.getByRole('button',{name:'Pause',exact:true});
@@ -222,7 +274,6 @@ try {
      await panel.getByRole('button',{name:'Stop',exact:true}).click();
      await panel.getByText('Playback stopped.').waitFor();
      // Real audio transport, deterministic voice worker, private synthetic test profile.
-     await p.evaluate(()=>{window.longAudio=true});
      await panel.evaluate(async n=>{
       const w=n.ownerDocument.defaultView, bytes=new ArrayBuffer(44+4*24000*2),v=new DataView(bytes);
       const tag=(i,s)=>[...s].forEach((c,j)=>v.setUint8(i+j,c.charCodeAt(0)));
@@ -910,7 +961,7 @@ with zipfile.ZipFile(sys.argv[1]) as z:
  assert.deepEqual(await otListen.getByRole("combobox",{name:"Read aloud"}).locator("option").evaluateAll(nodes=>nodes.map(n=>n.value)),["english-mt","english-lxx","greek","hebrew"]);
  await otListen.getByRole("combobox",{name:"Narrator",exact:true}).getByRole("option",{name:"Built-in English"}).waitFor({state:"attached"});
  await otListen.getByRole("button",{name:"Manage voices"}).click();
- const otRecord=frame.getByRole("dialog",{name:"Record a voice"});
+ const otRecord=frame.getByRole("dialog",{name:"Manage voices"});
  assert.equal(await otRecord.getByRole("button",{name:"Start recording"}).isEnabled(),false,"Recorder must require explicit microphone/voice consent");
  await otRecord.getByRole("checkbox").check();
  assert.equal(await otRecord.getByRole("button",{name:"Start recording"}).isEnabled(),true);
