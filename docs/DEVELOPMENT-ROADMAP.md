@@ -4,6 +4,8 @@ DirectBible main is the single authoritative AIDBT development baseline. BibleDo
 
 ## Shipped in the public reader
 
+- **Compact reading and Charts** (v0.3.33): one text picker in both readers, separate from multi-layer Study/Chapter preferences, and a shared responsive card menu.
+
 - **Great Isaiah Scroll**: independently selectable Hebrew witness alongside MT and LXX in Isaiah. Original, Transliteration, Literal English and Direct English, with occurrence hover links. The separate Isaiah 2:10 source-index gap is intentional. Optional photographs are provisional outside the approved Isaiah 1:2 pilot; preserve transcription and photograph provenance separately.
 - **Charts**: Hebrew Calendar & Festivals with the interactive wheel; Genesis Genealogies; Matthew and Luke's Genealogies of Jesus with two explicitly proposed harmonizations; Kings & Prophets; Divine Names & Titles; Historical Jerusalem; Historical Scripts & Manuscripts; and OT Quotations in the NT. See [live examples in the README](../README.md#try-directbible).
 - **Biblical History in World Context**: 163 sourced entries from the Bronze Age through Trajan, including competing Exodus proposals, Israel and Judah’s regnal chronology, prophets, Second Temple history and Roman/NT events. Seven synchronized lanes preserve shareable links, date guides and selection highlighting (v0.3.31). Desktop drag scrolling (v0.3.32) preserves date selection, native mobile swipes and vertical scroll, sticky lane labels, and keyboard navigation.
@@ -12,6 +14,11 @@ DirectBible main is the single authoritative AIDBT development baseline. BibleDo
 [Public changelog](https://darethehair.github.io/DirectBible/CHANGELOG.md) records the deployed version. Historical notes below describe the state at their stated dates, not current availability.
 
 ## Active backlog: remaining scope only (verified against public v0.3.16, 2026-12-20)
+
+**Next after the historical timeline expansion: OT chronological reading and reading plans.**
+
+- Build an independent, sourced passage-order index for the OT, with narratives, parallel accounts, prophets and Psalms where attribution supports placement. Mark disputed placements and give undated passages an explicit reading location. Verify complete canonical coverage, no silent omissions, and unchanged texts, translation choices and canonical navigation. The World Context timeline is evidence and context, not a reading order.
+- Reuse the NT reader’s chronology index, plan scheduling and dashboard concepts. Extend canonical and chronological daily plans to OT, NT and the whole Bible where practical. Keep saved progress and shareable assignments, with compact paragraphs, inline verse numbers and passage-range headings. Validate source mappings, whole-plan coverage, mobile and offline behavior before release.
 
 1. **MT manuscript photographs**: highest-priority rights-dependent work. Attributed Leningrad folio links are live; inline photos, crops, offline copies and image exports are not cleared. Retain links until the exact image source and intended uses are confirmed.
 2. **Readiness on real devices**: verify fresh mobile startup, interrupted offline update/rollback and ready-state accuracy. Check offline NT concordance with its 16.9 MB index and lower-memory audio separately. Existing mobile navigation, offline Scripture and native NT/OT search are not new feature tasks.

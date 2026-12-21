@@ -645,6 +645,95 @@ try {
    }finally{await dc.close()}
  }
 
+ // A single Compact text selection must not change the native Study/Chapter checkboxes.
+ for(const width of [1280,390]){
+  const cc=await browser.newContext({viewport:{width,height:900},colorScheme:width===390?'dark':'light',serviceWorkers:'block'});
+  try{
+   const cp=await cc.newPage();
+   await cp.addInitScript(()=>localStorage.setItem('directbible.controls.collapsed','false'));
+   for(const nt of [false,true]){
+    const route=nt?'nt/john/1':'ot/genesis/1',frame=cp.frameLocator('#reader');
+    const layers=frame.locator(nt?'input[data-layer="literal"]':'input[data-toggle="mt.literal"]').first();
+    const select=frame.getByRole('combobox',{name:'Text',exact:true});
+    const prose=frame.locator(nt?'#compactReading':'#compact-prose');
+    await cp.goto(root+'#'+route+'?view=compact'+(nt?'':'&reading=parallel'));
+    await select.waitFor({timeout:60000});
+    assert.equal(await select.inputValue(),'direct');
+    assert.deepEqual(await select.locator('option').allTextContents(),['Direct translation','Original','Transliteration','Literal English']);
+    assert.ok(!(await layers.isVisible()),'Compact must hide multi-layer controls');
+    await prose.getByText(/In the beginning/).first().waitFor({timeout:60000});
+    const originalPrefs=await layers.isChecked();
+    const readNativeText=()=>prose.evaluate((el,isNT)=>isNT
+      ?Array.from(el.querySelectorAll('.compact-text'),s=>s.textContent).join(' ')
+      :Array.from(el.querySelectorAll('p')).flatMap(p=>Array.from(p.childNodes).filter(n=>n.nodeType===3)).map(n=>n.textContent).join(''),nt);
+    const base=await prose.innerText(),directText=await readNativeText();
+    for(const [selection,pattern] of [['original',nt?/Εν|αρχ/iu:/בראשית/u],['transliteration',nt?/en arch/i:/ber|bə|r[eēʾ]/i],['literal',nt?/beginning/i:/beginning/i]]){
+     await select.selectOption(selection);
+     await cp.waitForFunction(kind=>new URLSearchParams(location.hash.split('?')[1]).get('text')===kind,selection);
+     await frame.locator('#db-compact-text-status').getByText('Loading',{exact:false}).waitFor({state:'hidden',timeout:60000});
+     assert.equal(await select.inputValue(),selection,await frame.locator('#db-compact-text-status').textContent());
+     const changed=await prose.innerText();
+     assert.notEqual(changed,base);
+     assert.ok(pattern.test(changed.slice(0,500).normalize('NFD').replace(/\p{M}/gu,'')),selection+': '+changed.slice(0,85));
+     assert.equal(await layers.isChecked(),originalPrefs);
+     if(selection==='original'&&!nt){
+      assert.equal(await prose.locator('bdi[lang=he][dir=rtl]').first().count(),1);
+      assert.equal(await prose.locator('bdi[lang=grc]').first().count(),1);
+     }
+    }
+    await cp.reload();
+    await select.waitFor({timeout:60000});
+    assert.equal(await select.inputValue(),'literal','A shared Compact link should retain the selected text');
+    await frame.locator('#db-compact-text-status').getByText('Loading',{exact:false}).waitFor({state:'hidden',timeout:60000});
+    assert.notEqual(await prose.innerText(),base,'The shared link must render literal prose, not just select its label');
+    await frame.getByRole('button',{name:'Chapter',exact:true}).click();
+    await frame.locator(nt?'#chapterView:not([hidden])':'body.chapter-mode .study-card .chapter-number:not([hidden])').first().waitFor({timeout:60000});
+    await select.waitFor({state:'hidden'});
+    assert.equal(await layers.isChecked(),originalPrefs);
+    await frame.getByRole('button',{name:'Compact',exact:true}).click();
+    await select.waitFor();
+    assert.equal(await select.inputValue(),'literal');
+    await select.selectOption('direct');
+    assert.ok(await readNativeText()===directText,'The exact direct translation should return');
+    await frame.getByRole('button',{name:'Charts',exact:true}).click();
+    const menu=frame.getByRole('dialog',{name:'Charts'});
+    await menu.waitFor();
+    assert.equal(await menu.locator('.db-chart-card').count(),9);
+    assert.equal(await menu.locator('.db-chart-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width===390?1:2);
+    assert.ok(await menu.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Chart menu must not scroll sideways');
+    await menu.getByRole('button',{name:'Biblical History in World Context',exact:true}).click();
+    await cp.locator('#wh-title').waitFor();
+    assert.match(cp.url(),/#charts\/world-history/);
+   }
+  }finally{await cc.close()}
+ }
+
+ // Hold the route finalizer to catch early controls deterministically.
+ {
+ const p=await browser.newPage({serviceWorkers:'block'});
+ await p.addInitScript(()=>{
+  if(window!==window.top)return;
+  const interval=window.setInterval;
+  window.setInterval=(fn,ms,...args)=>interval(function(){
+   if(fn.name==='finishRoutedReader'&&!window.releaseTestRouteReady)return;
+   return fn(...args);
+  },ms);
+ });
+ await p.goto(root+'#ot/genesis/1?view=compact&reading=mt&text=literal');
+ const d=p.frameLocator('#reader');
+ await d.locator('#compact-prose:not([hidden]) section').waitFor({timeout:15000});
+ const choice=d.locator('#db-compact-text');
+ assert.ok(!await choice.isVisible(),'The Compact picker must not appear before the routed mode settles');
+ await p.evaluate(()=>window.releaseTestRouteReady=true);
+ await choice.waitFor();
+ assert.equal(await choice.inputValue(),'literal');
+ await d.locator('#db-compact-text-status').getByText('Loading',{exact:false}).waitFor({state:'hidden',timeout:15000});
+ await d.getByRole('button',{name:'Chapter',exact:true}).click();
+ await d.locator('body.chapter-mode').waitFor();
+ await choice.waitFor({state:'hidden'});
+ await p.close();
+ }
+
  await linkPage.goto(root+"#charts/divine-names/christ");
  await linkPage.locator("#dn-christ a[href='#nt/john/1/41']").waitFor();
  await linkPage.setViewportSize({width:1280,height:900});
