@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.35] — 2026-12-21
+
+- Open the entire selected passage from reading-plan and chronological headings, not only its first verse, so the reader’s Play control can narrate the full range.
+
 ## [0.3.34] — 2026-12-21
 
 - Add daily reading plans for the Old Testament, New Testament, and whole Bible in canonical and suggested chronological order. Keep the existing NT plans and their saved progress separate; the new plans save progress locally and share a passage date and plan scope without sharing progress.

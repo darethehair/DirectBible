@@ -779,6 +779,21 @@ try {
    await loc('#leave').click();
    await p.waitForURL(/#nt\/john/);
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   for(const [scope,title,route] of [
+    ['ot','Genesis 1:1–31',/#ot\/genesis\/1\/1-31(?:\?|$)/],
+    ['nt','Matthew 1:1–25',/#nt\/matthew\/1\/1-25(?:\?|$)/]
+   ]){
+    await p.goto(root+'#plans?scope='+scope+'&order=canonical&days=365&day=1&start=2027-01-01&reading=mt');
+    const heading=p.frameLocator('#db-plan-frame').getByRole('link',{name:title,exact:true});
+    await heading.waitFor({timeout:25000});
+    assert.match(await heading.getAttribute('href'),route,'A plan heading must link the whole visible passage');
+    await heading.click();
+    await p.waitForURL(route);
+    if(scope==='ot')await reader.locator('body.range-mode').waitFor({timeout:25000});
+    else await p.waitForFunction(()=>document.querySelector('#reader')?.contentWindow?.location.hash==='#range=Matthew%201%3A1-25',{},{timeout:25000});
+    await p.goBack();
+    await heading.waitFor({timeout:25000});
+   }
    await p.goto(root+'#plans/sequence?scope=ot&section=wisdom-and-poetry');
    await loc('#pages h2').getByText('Wisdom and poetry without a secure date').waitFor();
    await loc('#pages').getByText('Supplementary reading: no secure date placement.').waitFor();

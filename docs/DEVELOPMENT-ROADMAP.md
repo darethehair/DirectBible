@@ -84,7 +84,7 @@ Every public release follows the [documentation and attribution checklist](../AG
 
 ## OT and NT reader parity
 
-v0.3.20 introduced passage-based OT Listen: MT or LXX Direct English, LXX Greek, and experimental MT Hebrew. Modern Greek/Hebrew pronunciation is labeled. v0.3.23 adds the Great Isaiah Scroll’s Direct English as a separate Isaiah source; it never substitutes MT. Remaining work includes physical-device/offline acceptance, Biblical Aramaic audio and any curated OT reading plans. Existing NT-specific plans are unchanged.
+v0.3.20 introduced passage-based OT Listen: MT or LXX Direct English, LXX Greek, and experimental MT Hebrew. Modern Greek/Hebrew pronunciation is labeled. v0.3.23 adds the Great Isaiah Scroll’s Direct English as a separate Isaiah source; it never substitutes MT. Remaining work includes physical-device/offline acceptance, Biblical Aramaic audio, and continuous narration within the reading plan itself. Plan passage headings open the selected range in the reader for narration. Existing NT-specific plans are unchanged.
 
 ## Personal English narrator maintenance
 
