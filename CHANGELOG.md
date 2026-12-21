@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.37] — 2026-12-21
+
+- Apply a reading-plan Scope change immediately, starting at day 1 of the new scope without changing either plan’s saved completion.
+
 ## [0.3.36] — 2026-12-21
 
 - Add a collapsible month calendar to daily reading plans. Open any scheduled date or mark it read or unread without leaving the current passage. The calendar uses the same saved progress as Mark day read.
