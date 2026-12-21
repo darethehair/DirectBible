@@ -84,7 +84,8 @@ try {
  // button must still resolve the whole displayed chapter, without depending
  // on the optional inline verse numbers, and stay inside the reading width.
  {
-  const c=await browser.newContext({viewport:{width:1560,height:900}});
+  for(const width of [1560,390]){
+  const c=await browser.newContext({viewport:{width,height:900}});
   try{
    await c.addInitScript(()=>{
     localStorage.setItem('directbible.controls.collapsed','true');
@@ -95,6 +96,7 @@ try {
     assert.match(dial.message(),/Download the English model now/);
     await dial.dismiss();
    });
+   request.catch(()=>{});
    await p.goto(root+'#ot/genesis/1?view=compact&reading=mt');
    await f.locator('#compact-prose').getByText('Hebrew MT',{exact:true}).waitFor({timeout:60000});
    const dock=f.locator('#db-ot-audio-dock');
@@ -103,8 +105,57 @@ try {
    await dock.getByText(/Download declined/).waitFor();
    assert.deepEqual(await dock.evaluate(n=>{
     const panel=n.getBoundingClientRect(), prose=n.ownerDocument.querySelector('#compact-prose').getBoundingClientRect();
-    return [panel.left>=prose.left-1,panel.right<=prose.right+1,n.ownerDocument.querySelectorAll('#compact-prose button.compact-inline-number').length];
-   }),[true,true,0]);
+    return [!!n.closest('#db-reading-bar'),panel.bottom<=prose.top,panel.left>=prose.left-1,panel.right<=prose.right+1,n.ownerDocument.querySelectorAll('#compact-prose button.compact-inline-number').length];
+   }),[true,true,true,true,0]);
+  }finally{await c.close()}
+  }
+ }
+ // Exercise the production playback loop with deterministic worker replies and a
+ // real audio element. The next synth must start before the previous clip ends.
+ {
+  const c=await browser.newContext({viewport:{width:390,height:850},serviceWorkers:'block'});
+  try{
+   await c.addInitScript(()=>{
+    localStorage.setItem('directbible.controls.collapsed','true');
+    window.speechEvents=[];
+    for(const kind of ['playing','ended'])document.addEventListener(kind,e=>{
+     if(e.target.closest('#db-ot-listen'))window.top.speechEvents.push({kind,time:performance.now()});
+    },true);
+    const RealWorker=window.Worker;
+    window.Worker=class extends EventTarget{
+     constructor(url,...args){super();if(!String(url).endsWith('/worker-CQgztgCF.js'))return new RealWorker(url,...args);}
+     postMessage(msg){
+      const reply=d=>this.dispatchEvent(new MessageEvent('message',{data:{id:msg.id,...d}}));
+      if(msg.kind==='load')queueMicrotask(()=>reply({kind:'ready',manifest:{voices:['alba'],sampleRate:24000},defaultVoice:'alba',defaults:{decodeSteps:2,temperature:.7}}));
+      if(msg.kind==='speak'){
+       speechEvents.push({kind:'synth',text:msg.text,time:performance.now()});
+       this.timer=setTimeout(()=>{reply({kind:'frame',frame:new Float32Array(14400)});reply({kind:'done'})},240);
+      }
+     }
+     terminate(){clearTimeout(this.timer)}
+    };
+   });
+   const p=await c.newPage(),f=p.frameLocator('#reader');
+   p.on('dialog',d=>d.accept());
+   await p.goto(root+'#ot/genesis/1/1-3?reading=mt');
+   await f.locator('.study-card:not([hidden])').first().waitFor({timeout:60000});
+   const dock=f.locator('#db-ot-audio-dock');
+   await dock.getByRole('button',{name:'Play narration',exact:true}).click();
+   await dock.getByText(/Passage finished/).waitFor({timeout:20000});
+   const e=await p.evaluate(()=>window.speechEvents);
+   const times=kind=>e.filter(x=>x.kind===kind).map(x=>x.time);
+   const [synth,play,end]=['synth','playing','ended'].map(times);
+   assert.equal(synth.length,3);assert.equal(play.length,3);assert.equal(end.length,3);
+   assert.match(e.find(x=>x.kind==='synth').text,/^In the beginning/);
+   for(let i=1;i<3;i++)assert.ok(synth[i]<end[i-1],'Next verse synthesis must overlap the previous clip');
+   console.log('OT lookahead synthetic inter-verse gaps (ms):',play.slice(1).map((t,i)=>Math.round(t-end[i])));
+   await p.goto(root+'#nt/matthew/2');
+   const nt=f.locator('#db-reading-bar');
+   await nt.getByRole('button',{name:'Voice',exact:true}).click();
+   await f.locator('#audioPanel[open]').waitFor();
+   assert.equal(await f.locator('#audioDock').evaluate(n=>getComputedStyle(n).position),'static');
+   await nt.getByRole('button',{name:'Voice',exact:true}).click();
+   await nt.locator('#db-audio-quick').waitFor({state:'visible'});
   }finally{await c.close()}
  }
  await linkPage.goto(root+"#charts/jerusalem/gihon");

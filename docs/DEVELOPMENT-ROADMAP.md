@@ -82,3 +82,5 @@ v0.3.22 restores Live English chapter playback in the compressed unified NT read
 v0.3.23 opens the player directly from Listen and adds compact Play/Pause/Resume while reading controls are hidden. Personal English voices work in OT and NT, with simpler separate recording and local preview. Existing recorded NT voices stay separate.
 
 v0.3.24 keeps the mini-player inside the reading column and reads the actual OT Compact chapter using the displayed passage’s exact native verse mappings, including where MT and LXX chapter numbers differ.
+
+The v0.3.25 candidate moves audio controls to the reading toolbar and buffers one upcoming Old Testament verse. The New Testament keeps its existing audio queue.
