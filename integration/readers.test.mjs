@@ -734,6 +734,58 @@ try {
  await p.close();
  }
 
+ for(const width of [1280,390]){
+  const c=await browser.newContext({viewport:{width,height:870},colorScheme:width===390?'dark':'light',serviceWorkers:'block'});
+  try{
+   const p=await c.newPage();
+   const loc=(selector)=>p.frameLocator('#db-plan-frame').locator(selector);
+   await p.goto(root+'#ot/genesis/1?view=compact&reading=mt');
+   const reader=p.frameLocator('#reader');
+   await reader.getByRole('button',{name:'Reading plans'}).click();
+   await p.waitForURL('**/#plans?scope=ot');
+   await loc('#pages .prose').first().waitFor({timeout:25000});
+   assert.match(await loc('#pages').innerText(),/In the beginning/);
+   await loc('#read').click();
+   await loc('#read').getByText('Undo day completion',{exact:true}).waitFor();
+   await p.reload();
+   await loc('#read').getByText('Undo day completion',{exact:true}).waitFor({timeout:25000});
+   await loc('#witness').selectOption('parallel');
+   await loc('#pages').getByText('Greek LXX',{exact:true}).first().waitFor({timeout:25000});
+   await c.setOffline(true);
+   await loc('#text').selectOption('original');
+   await loc('#pages bdi[lang=he]').first().waitFor({timeout:15000});
+   assert.ok(await loc('#pages bdi[lang=grc]').count()>=1);
+   await c.setOffline(false);
+   await p.goto(root+'#plans?scope=bible&order=chronological&start=2027-01-01&days=365&day=1');
+   await loc('#pages .prose').first().waitFor({timeout:25000});
+   await loc('#next').click();
+   await p.waitForURL(/day=2/);
+   await loc('#pages h2').getByText('Day 2 · 2027-01-02').waitFor();
+   await p.goBack();
+   await loc('#pages h2').getByText('Day 1 · 2027-01-01').waitFor();
+   await p.goto(root+'#plans/sequence?scope=ot&section=primeval-narrative');
+   await loc('#pages .prose').first().waitFor({timeout:25000});
+   assert.ok(await loc('#pagenext').isVisible());
+   await loc('#pagenext').click();
+   await loc('#pages').getByText('Passage page 2 of',{exact:false}).waitFor();
+   await loc('#pages .prose h3 a').first().waitFor({timeout:25000});
+   await loc('#pages .prose h3 a').last().click();
+   await p.waitForURL(/#ot\//);
+   await reader.getByRole('button',{name:'Reading plans'}).waitFor();
+   await p.goto(root+'#nt/john/1?view=compact');
+   await reader.getByRole('button',{name:'Reading plans'}).click();
+   await loc('#pages .prose').first().waitFor({timeout:25000});
+   assert.ok(await loc('#witness').isDisabled());
+   await loc('#leave').click();
+   await p.waitForURL(/#nt\/john/);
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   await p.goto(root+'#plans/sequence?scope=ot&section=wisdom-and-poetry');
+   await loc('#pages h2').getByText('Wisdom and poetry without a secure date').waitFor();
+   await loc('#pages').getByText('Supplementary reading: no secure date placement.').waitFor();
+   console.log(width+'px: real reader entry points, route persistence, canonical and chronological plans, mapped witnesses, cached offline text and return to the Bible passed.');
+  }finally{await c.close()}
+ }
+
  await linkPage.goto(root+"#charts/divine-names/christ");
  await linkPage.locator("#dn-christ a[href='#nt/john/1/41']").waitFor();
  await linkPage.setViewportSize({width:1280,height:900});

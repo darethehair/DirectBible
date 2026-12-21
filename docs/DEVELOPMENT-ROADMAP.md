@@ -4,6 +4,8 @@ DirectBible main is the single authoritative AIDBT development baseline. BibleDo
 
 ## Shipped in the public reader
 
+- **Chronological OT reading and Bible plans** (v0.3.34): independent sourced passage order, 43 contextual groups and four explicitly undated groups, complete native MT coverage, and canonical or chronological daily plans for OT, NT and whole Bible. Preserves the legacy NT planner and progress. Existing MT/LXX mapping applies to display separately from the schedule. This is not a historical timeline or a composition-date catalogue.
+
 - **Compact reading and Charts** (v0.3.33): one text picker in both readers, separate from multi-layer Study/Chapter preferences, and a shared responsive card menu.
 
 - **Great Isaiah Scroll**: independently selectable Hebrew witness alongside MT and LXX in Isaiah. Original, Transliteration, Literal English and Direct English, with occurrence hover links. The separate Isaiah 2:10 source-index gap is intentional. Optional photographs are provisional outside the approved Isaiah 1:2 pilot; preserve transcription and photograph provenance separately.
@@ -13,12 +15,7 @@ DirectBible main is the single authoritative AIDBT development baseline. BibleDo
 
 [Public changelog](https://darethehair.github.io/DirectBible/CHANGELOG.md) records the deployed version. Historical notes below describe the state at their stated dates, not current availability.
 
-## Active backlog: remaining scope only (verified against public v0.3.16, 2026-12-20)
-
-**Next after the historical timeline expansion: OT chronological reading and reading plans.**
-
-- Build an independent, sourced passage-order index for the OT, with narratives, parallel accounts, prophets and Psalms where attribution supports placement. Mark disputed placements and give undated passages an explicit reading location. Verify complete canonical coverage, no silent omissions, and unchanged texts, translation choices and canonical navigation. The World Context timeline is evidence and context, not a reading order.
-- Reuse the NT reader’s chronology index, plan scheduling and dashboard concepts. Extend canonical and chronological daily plans to OT, NT and the whole Bible where practical. Keep saved progress and shareable assignments, with compact paragraphs, inline verse numbers and passage-range headings. Validate source mappings, whole-plan coverage, mobile and offline behavior before release.
+## Active backlog: remaining scope only
 
 1. **MT manuscript photographs**: highest-priority rights-dependent work. Attributed Leningrad folio links are live; inline photos, crops, offline copies and image exports are not cleared. Retain links until the exact image source and intended uses are confirmed.
 2. **Readiness on real devices**: verify fresh mobile startup, interrupted offline update/rollback and ready-state accuracy. Check offline NT concordance with its 16.9 MB index and lower-memory audio separately. Existing mobile navigation, offline Scripture and native NT/OT search are not new feature tasks.
@@ -28,6 +25,13 @@ DirectBible main is the single authoritative AIDBT development baseline. BibleDo
 6. **Jerusalem periods**: retain the c. AD 30 illustrative schematic. Add earlier period layers such as David/Solomon and Nehemiah and later pre-70 development only when sourced; keep indicative geography separate from surveyed claims.
 7. **Script and research extensions**: Historical Scripts, manual Paleo-Hebrew MT display and optional font-embedded PDF/EPUB presentation are shipped; contextual, nonautomatic script suggestions remain separate. No additional DSS witness is integrated; any new pilot needs a cleared pinned transcription and mapped extant text, with photographs reviewed separately.
 8. **Ongoing maintenance**: broaden verified Scripture relationships without rebuilding the existing graphical explorer or chapter/verse heatmap. Refine specific reported Isaiah photo alignment defects only; no blanket re-audit. Preserve core regression, rights, offline and publishing checks whenever shipping changes. Keep stable narration distinct from experimental voice coverage and licensing tasks.
+
+9. **Manuscript restoration beyond cleared scopes**: the compact Alexandrinus index is restored. Keep the separate tentative page-range index, raw source files and image embedding/export outside that permission unless justified independently. Track Leningrad inline and personal-study export rights separately; retain attribution and source folio links where permission is unresolved.
+10. **Experimental pronunciation and narration**: keep approved hosted voices and native live choices distinct. The pinned modern Greek Rapunzelina medium preset is restored; re-evaluate any other paused experimental presets individually against pinned model, voice/data terms, supported browser/device path and compatible alternatives. Do not replace previously cleared voices or imply full Hebrew/Aramaic production support.
+11. **Release procedure follow-up (deferred)**: owner-only exceptional cold dispatch remains the approved path. Revisit autonomous cold approval only if a supported independent approval identity is available and the owner explicitly approves the infrastructure; do not weaken immutable release scopes or normal bounded reuse checks.
+12. **Reading order refinement**: expand individual placements for historically attributable Psalms and prophetic passages when supported. Preserve broad-context and undated labels and exact native coverage. Repeat plan/device acceptance and keep older saved reading data compatible.
+
+Restored, not pending: packaged offline terrain relief uses documented NOAA elevation data; keep existing attribution and offline regression checks.
 
 Closed as feature delivery: 27 NT introductions and 260 NT chapter summaries; plain-keyboard transliteration search; calendar wheel and selected-month visibility; Genesis and Jesus genealogies and MT/Swete life bars; Kings & Prophets; graphical Scripture Connections and heatmap; manual Paleo-Hebrew MT presentation; Great Isaiah Scroll reader and hover-linked layers. Keep the limitations stated above rather than listing these features again as unstarted.
 
