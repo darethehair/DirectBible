@@ -15,6 +15,38 @@ try {
  const page=await browser.newPage();
  const linkPage=await browser.newPage();
  const root=process.env.DIRECTBIBLE_URL||"http://127.0.0.1:8000/";
+ // Capture exact Genesis 1 text sent to a synthetic engine; no model downloads.
+ for(const width of [820,390]){
+  const c=await browser.newContext({viewport:{width,height:780},serviceWorkers:'block'});
+  const p=await c.newPage();
+  p.on('dialog',d=>d.accept());
+  await p.route('**/assets/worker-CQgztgCF.js',r=>r.fulfill({contentType:'text/javascript',body:`
+self.onmessage=({data:d})=>{
+ if(d.kind==='load') return postMessage({id:d.id,kind:'ready',manifest:{voices:['default'],sampleRate:24000},defaultVoice:'default',defaults:{}});
+ if(d.kind==='speak'){postMessage({id:d.id,kind:'frame',frame:new Float32Array(12000)});postMessage({id:d.id,kind:'done'});}
+};
+`}));
+  await p.addInitScript(()=>{window.__spoken=[];const orig=Worker.prototype.postMessage;
+    Worker.prototype.postMessage=function(d,...r){if(d?.kind==='speak')window.__spoken.push(d.text);return orig.call(this,d,...r)};
+  });
+  await p.goto(root+'#ot/genesis/1?view=compact&reading=lxx');
+  const f=p.frameLocator('#reader'),cprose=f.locator('#compact-prose');
+  await cprose.getByRole('heading',{name:'Greek LXX',exact:true}).waitFor({timeout:25000});
+  await f.locator('.lab-tools').getByRole('button',{name:'Listen',exact:true}).click();
+  const d=f.locator('#db-ot-listen[open]'),read=d.getByRole('combobox',{name:'Read aloud'}),scr=async()=>p.evaluate(()=>window.__spoken);
+  const empty=()=>p.evaluate(()=>{window.__spoken=[]});
+  const play=async()=>{await d.locator('.db-audio-play').click();await p.waitForFunction(()=>window.__spoken.length>=2,{},{timeout:20000});const s=(await scr()).slice(0,2);await d.getByRole('button',{name:'Stop',exact:true}).click();return s};
+  const defaultChoice=await read.inputValue();const defaultSpoken=await play();
+  await empty();await read.selectOption('english-lxx');const lxx=await play();
+  await empty();await read.selectOption('english-mt');const mt=await play();
+  console.log(width,JSON.stringify({defaultChoice,defaultSpoken,lxx,mt}));
+  assert.notDeepEqual(lxx,mt);
+  assert.equal(defaultChoice,'english-lxx','LXX-only reading must default to Septuagint English');
+  assert.deepEqual(defaultSpoken,lxx);
+  assert.match(lxx[1],/unseen and unprepared/);
+  assert.match(mt[1],/formless and empty/);
+  await c.close();
+ }
  // The shared shell bridges the legacy Live narration lookup only on compressed NT builds.
  // Synthetic frames here test exact routing and UI state, without downloading speech models in CI.
  {
@@ -130,7 +162,10 @@ try {
       if(msg.kind==='clone')queueMicrotask(()=>reply({kind:'cloned'}));
       if(msg.kind==='speak'){
        speechEvents.push({kind:'synth',text:msg.text,voice:typeof msg.voice==='string'?msg.voice:'personal',time:performance.timeOrigin+performance.now()});
-       this.timer=setTimeout(()=>{reply({kind:'frame',frame:new Float32Array(window.top.longAudio?72000:14400)});reply({kind:'done'})},240);
+       this.timer=setTimeout(()=>{
+        speechEvents.push({kind:'ready',time:performance.timeOrigin+performance.now()});
+        reply({kind:'frame',frame:new Float32Array(window.top.longAudio?72000:14400)});reply({kind:'done'});
+       },240);
       }
      }
      terminate(){clearTimeout(this.timer)}
@@ -147,6 +182,9 @@ try {
    const times=kind=>e.filter(x=>x.kind===kind).map(x=>x.time);
    const [synth,play,end]=['synth','playing','ended'].map(times);
    assert.equal(synth.length,3);assert.equal(play.length,3);assert.equal(end.length,3);
+   const ready=times('ready');assert.equal(ready.length,3);
+   assert.ok(ready[1]<=play[0],'OT must have the second verse ready before it starts playing');
+   for(let i=1;i<3;i++)assert.ok(ready[i-1]<=synth[i],'OT must not run concurrent inference');
    assert.match(e.find(x=>x.kind==='synth').text,/^In the beginning/);
    for(let i=1;i<3;i++)assert.ok(synth[i]<end[i-1],'Next verse synthesis must overlap the previous clip');
    console.log('OT lookahead synthetic inter-verse gaps (ms):',play.slice(1).map((t,i)=>Math.round(t-end[i])));

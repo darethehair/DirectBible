@@ -2,6 +2,12 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.38] — 2026-12-21
+
+- OT narration defaults to English for the first visible witness, including Septuagint English when LXX alone is shown. An explicit Read aloud choice still overrides the default, and playback names the source.
+
+- Bring the NT player’s buffering to OT live narration: prepare two verses before playback and keep up to three ahead, one at a time.
+
 ## [0.3.37] — 2026-12-21
 
 - Apply a reading-plan Scope change immediately, starting at day 1 of the new scope without changing either plan’s saved completion.
