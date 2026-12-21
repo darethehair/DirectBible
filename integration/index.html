@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.31">
+<meta name="directbible-version" content="0.3.32">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -3590,6 +3590,11 @@ page.innerHTML=`<style>
 #db-world-history :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #db-world-history a{color:var(--accent)}
 #db-world-history .wh-scroll{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:.75rem;background:var(--paper)}
+@media(any-pointer:fine){
+ #db-world-history .wh-scroll.wh-can-pan #wh-plot{cursor:grab;user-select:none}
+ #db-world-history .wh-scroll.wh-panning #wh-plot,#db-world-history .wh-scroll.wh-panning .wh-mark{cursor:grabbing}
+ #db-world-history .wh-can-pan .wh-mark{cursor:pointer}
+}
 #db-world-history #wh-plot{position:relative;min-width:66rem;--lane-heading:8.5rem;--grid-major:color-mix(in srgb,var(--ink) 53%,transparent);--grid-minor:color-mix(in srgb,var(--ink) 24%,transparent)}
 #db-world-history .wh-axis,#db-world-history .wh-lane{display:grid;grid-template-columns:var(--lane-heading) minmax(0,1fr)}
 #db-world-history .wh-axis{font-size:.78rem;font-variant-numeric:tabular-nums;min-height:2.65rem}
@@ -3626,13 +3631,59 @@ page.innerHTML=`<style>
 <p>Compare selected events and rulers on a shared BCE/CE axis. This is a sourced introduction, not a complete chronology. Scripture, material evidence and interpretation are shown separately.</p>
 <div class="wh-controls"><label>Time window<select id="wh-window"></select></label><label>Lane<select id="wh-lane"></select></label><label>Show<select id="wh-kind"></select></label><button type="button" id="wh-zoom">Zoom to selection</button></div>
 <p id="wh-count" role="status"></p>
-<div class="wh-scroll" role="region" aria-label="Synchronized horizontal timeline" tabindex="0"><div id="wh-plot"></div></div>
+<p id="wh-pan-help">Drag or swipe sideways to move along the timeline, or focus it and use the left and right arrow keys.</p>
+<div class="wh-scroll" role="region" aria-label="Synchronized horizontal timeline" aria-describedby="wh-pan-help" tabindex="0"><div id="wh-plot"></div></div>
 <p>Use a period window or lane filter to narrow the chart. Solid bars show durations, including reconstructed reigns; dashed bands show uncertain date windows rather than durations. Scripture links are comparisons unless the entry says it is based on a biblical chronology.</p>
 <section id="wh-detail" aria-label="Selected item" tabindex="-1"></section>
 <h2>Browse dates without scrolling</h2><ul id="wh-list" class="wh-list"></ul>
 <div class="wh-notes">Dots mark dates; hollow dots are approximate. Solid bars show documented reigns or dynasties. Dashed bands show possible dates, not duration. The selection line marks the date or start of reign; for an uncertain interval the highlighted band shows the whole range. The timeline has no year zero. External reading links need internet; the chart itself uses no network assets. <a href="#charts/kings-prophets">Open Kings &amp; Prophets</a>.</div></div>`;
 document.body.append(page);
 const $=id=>page.querySelector('#wh-'+id);
+const scrollFrame=$('plot').parentElement;
+let pan=null,ignoreMouseClick=false;
+function finishPan(e){
+ if(pan?.id!==e.pointerId)return;
+ pan=null;
+ scrollFrame.classList.remove('wh-panning');
+}
+// Only emulate panning for the primary mouse button. Native touchscreen,
+// trackpad, scrollbar and keyboard scrolling must remain independent.
+scrollFrame.addEventListener('pointerdown',e=>{
+ if(e.pointerType!=='mouse'||!e.isPrimary||e.button!==0)return;
+ ignoreMouseClick=false;
+ if(!scrollFrame.classList.contains('wh-can-pan')||!$('plot').contains(e.target))return;
+ const box=scrollFrame.getBoundingClientRect();
+ if(e.clientY>=box.top+scrollFrame.clientTop+scrollFrame.clientHeight)return;
+ pan={id:e.pointerId,x:e.clientX,y:e.clientY,left:scrollFrame.scrollLeft,active:false};
+});
+window.addEventListener('pointermove',e=>{
+ if(pan?.id!==e.pointerId)return;
+ if(!(e.buttons&1)){finishPan(e);return}
+ const dx=e.clientX-pan.x,dy=e.clientY-pan.y;
+ if(!pan.active){
+  if(Math.max(Math.abs(dx),Math.abs(dy))<7)return;
+  ignoreMouseClick=true;
+  if(Math.abs(dy)>=Math.abs(dx)){finishPan(e);return}
+  pan.active=true;
+  scrollFrame.setPointerCapture(e.pointerId);
+  scrollFrame.classList.add('wh-panning');
+ }
+ scrollFrame.scrollLeft=pan.left-dx;
+ e.preventDefault();
+});
+window.addEventListener('pointerup',finishPan);
+window.addEventListener('pointercancel',finishPan);
+scrollFrame.addEventListener('lostpointercapture',finishPan);
+window.addEventListener('blur',()=>{
+ pan=null;
+ scrollFrame.classList.remove('wh-panning');
+});
+scrollFrame.addEventListener('click',e=>{
+ if(!ignoreMouseClick||e.detail===0||(e.pointerType&&e.pointerType!=='mouse'))return;
+ ignoreMouseClick=false;
+ e.preventDefault();
+ e.stopImmediatePropagation();
+},true);
 const node=(name,text,className)=>{const e=document.createElement(name);if(text)e.textContent=text;if(className)e.className=className;return e};
 const addOptions=(select,rows)=>rows.forEach(([id,label])=>select.append(new Option(label,id)));
 addOptions($('window'),[...Object.entries(horizons).map(([k,v])=>[k,v[0]]),['focus','Focused selection']]);
@@ -3761,6 +3812,7 @@ function render(){
  }
  for(const e of points){const li=node('li'),button=node('button',label(e),'wh-event');activate(button,e);button.style.setProperty('--lane',laneInfo.get(e.lane)[1]);li.append(button);$('list').append(li)}
  if(!points.length)$('list').append(node('li','No entries match these filters.'));
+ scrollFrame.classList.toggle('wh-can-pan',scrollFrame.scrollWidth>scrollFrame.clientWidth+1);
  highlight(selected,false);detail(selected,false);
 }
 function route(){writeRoute('#charts/world-history/'+[state.window,state.lane,state.kind,state.id].join('~'))}

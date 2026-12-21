@@ -573,6 +573,78 @@ try {
    }finally{await wc.close()}
  }
 
+ // The timeline's desktop drag must coexist with its native touch and keyboard inputs.
+ for(const touch of [false,true]){
+   const dc=await browser.newContext({viewport:{width:touch?390:860,height:850},hasTouch:touch,isMobile:touch,serviceWorkers:'block'});
+   try{
+     const dp=await dc.newPage();
+     await dp.goto(root+'#charts/world-history/assyrian~all~all~sennacherib');
+     const chart=dp.locator('#db-world-history');
+     const frame=chart.getByRole('region',{name:'Synchronized horizontal timeline'});
+     const heading=frame.locator('.wh-axis .wh-name');
+     await frame.locator('.wh-mark[data-wh-item=nineveh]').waitFor({state:'attached'});
+     await frame.evaluate(el=>{el.scrollIntoView({block:'start'});el.scrollLeft=0});
+     const box=await frame.boundingBox();
+     const initialX=(await heading.boundingBox()).x;
+     const original=dp.url();
+     const readLeft=()=>frame.evaluate(el=>el.scrollLeft);
+     if(touch){
+       const cdp=await dc.newCDPSession(dp);
+       const swipe=async(x,y,dx,dy)=>{
+         const reply=(type,pts)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:pts});
+         await reply('touchStart',[{x,y}]);
+         for(let i=1;i<=10;i++)await reply('touchMove',[{x:x+i*dx/10,y:y+i*dy/10}]);
+         await reply('touchEnd',[]);
+       };
+       await swipe(box.x+box.width-30,box.y+65,-150,0);
+       await dp.waitForFunction(()=>document.querySelector('.wh-scroll').scrollLeft>35);
+       assert.ok(Math.abs((await heading.boundingBox()).x-initialX)<2,'Lane headings should stay fixed while swiping');
+       assert.equal(dp.url(),original);
+       const top=await chart.evaluate(el=>el.scrollTop);
+       await swipe(box.x+box.width-35,box.y+225,0,-110);
+       await dp.waitForFunction(top=>document.querySelector('#db-world-history').scrollTop>top+35,top);
+       await cdp.detach();
+       // Use a real touch tap on a currently visible date, beyond sticky lane names.
+       const visible=await frame.evaluate(el=>{
+         const bounds=el.getBoundingClientRect(), minX=el.querySelector('.wh-name').getBoundingClientRect().right;
+         return Array.from(el.querySelectorAll('.wh-mark')).map(n=>[n,n.getBoundingClientRect()]).find(([n,r])=>{
+           const x=(r.left+r.right)/2,y=(r.top+r.bottom)/2;
+           return n.dataset.whItem!=='sennacherib'&&x>minX&&x<bounds.right&&y>Math.max(bounds.top,0)&&y<innerHeight&&document.elementFromPoint(x,y)===n;
+         })?.[0].dataset.whItem;
+       });
+       assert.ok(visible,'Expected a visible date target after mobile swipes');
+       await frame.locator('.wh-mark[data-wh-item="'+visible+'"]').tap();
+       await dp.waitForFunction(id=>location.hash.endsWith('~'+id),visible);
+     }else{
+       const point={x:box.x+box.width-65,y:box.y+22};
+       assert.equal(await dp.evaluate(p=>getComputedStyle(document.elementFromPoint(p.x,p.y)).cursor,point),'grab');
+       await dp.mouse.move(point.x,point.y);await dp.mouse.down();
+       await dp.mouse.move(point.x-92,point.y,{steps:8});
+       assert.equal(await dp.evaluate(p=>getComputedStyle(document.elementFromPoint(p.x-92,p.y)).cursor,point),'grabbing');
+       await dp.mouse.up();
+       assert.ok(await readLeft()>60);
+       assert.ok(Math.abs((await heading.boundingBox()).x-initialX)<2,'Lane headings should stay fixed while dragging');
+       assert.equal(dp.url(),original);
+       const mark=frame.locator('.wh-mark[data-wh-item=nineveh]');
+       await mark.scrollIntoViewIfNeeded();
+       const marker=await mark.boundingBox();
+       const x=marker.x+marker.width/2,y=marker.y+marker.height/2;
+       assert.equal(await dp.evaluate(({x,y})=>document.elementFromPoint(x,y)?.dataset.whItem,{x,y}),'nineveh');
+       await dp.mouse.move(x,y);await dp.mouse.down();await dp.mouse.move(x+36,y,{steps:5});await dp.mouse.up();
+       assert.equal(dp.url(),original,'Dragging from a date must not select it');
+       await mark.click();
+       await dp.waitForFunction(()=>location.hash.endsWith('~nineveh'));
+       await chart.getByRole('button',{name:'Zoom to selection'}).click();
+       await dp.waitForFunction(()=>location.hash.startsWith('#charts/world-history/focus~'));
+       await frame.focus();
+       await frame.evaluate(el=>{el.scrollLeft=0});
+       await dp.keyboard.press('ArrowRight');
+       await dp.waitForFunction(()=>document.querySelector('.wh-scroll').scrollLeft>0);
+       assert.equal(await frame.evaluate(el=>el.tabIndex),0);
+     }
+   }finally{await dc.close()}
+ }
+
  await linkPage.goto(root+"#charts/divine-names/christ");
  await linkPage.locator("#dn-christ a[href='#nt/john/1/41']").waitFor();
  await linkPage.setViewportSize({width:1280,height:900});

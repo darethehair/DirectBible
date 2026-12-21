@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.32] — 2026-12-21
+
+- Add desktop click-and-drag scrolling to Biblical History in World Context without opening a date by accident. Keep mobile swipes, sticky lane labels, zoom, and keyboard and scrollbar access.
+
 ## [0.3.31] — 2026-12-21
 
 - Expand Biblical History in World Context from 20 to 163 sourced entries, from Bronze Age Egypt and Mesopotamia through the Roman and New Testament era. Add period windows and distinguish reconstructions, uncertain dates, dated intervals, and artifacts. Preserve existing timeline links and offline operation.
