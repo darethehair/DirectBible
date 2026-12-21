@@ -801,6 +801,97 @@ try {
   }finally{await c.close()}
  }
 
+ for(const width of [1280,390]){
+ const ctx=await browser.newContext({viewport:{width,height:900},colorScheme:width===390?'dark':'light',serviceWorkers:'block'});
+ try{
+  const p=await ctx.newPage();
+  const f=p.frameLocator('#db-plan-frame'),get=id=>f.locator(id), cal=get('#plan-calendar');
+  const select=(date)=>f.getByRole('button',{name:'Read '+date,exact:true});
+  const mark=(date)=>f.getByRole('button',{name:'Reading completed for '+date,exact:true});
+  await p.goto(root+'#plans?scope=ot&order=canonical&start=2028-02-27&days=12&day=1');
+  await get('#pages .prose').first().waitFor({timeout:25000});
+  const selected=get('#pages h2');assert.match(await selected.innerText(),/Day 1 · 2028-02-27/);
+  await cal.locator('summary').click();
+  assert.equal(await get('#cal-month').innerText(),'February 2028');
+  assert.equal(await get('#cal-prev').isEnabled(),false);
+  const leap='Tuesday, February 29, 2028';
+  const pin=mark(leap);assert.equal(await pin.getAttribute('aria-pressed'),'false');
+  await pin.click();assert.equal(await pin.getAttribute('aria-pressed'),'true');
+  assert.match(await selected.innerText(),/Day 1 ·/);
+  await select(leap).press('Enter');await p.waitForURL(/day=3/);
+  await get('#read').getByText('Undo day completion',{exact:true}).waitFor({timeout:25000});
+  assert.equal(await select(leap).getAttribute('aria-current'),'true');
+  await get('#cal-next').click();assert.equal(await get('#cal-month').innerText(),'March 2028');
+  assert.equal(await get('#cal-next').isEnabled(),false);
+  assert.match(await selected.innerText(),/Day 3 · 2028-02-29/);
+  await p.reload();await get('#read').getByText('Undo day completion',{exact:true}).waitFor({timeout:25000});
+  await cal.locator('summary').click();assert.equal(await pin.getAttribute('aria-pressed'),'true');
+  await ctx.setOffline(true);await pin.click();assert.equal(await pin.getAttribute('aria-pressed'),'false');
+  await get('#read').getByText('Mark day read',{exact:true}).waitFor();
+  await ctx.setOffline(false);
+  const layout=await get('body').evaluate(el=>({view:el.clientWidth,scroll:el.scrollWidth}));assert.ok(layout.scroll<=layout.view);
+  await p.goto(root+'#plans/sequence?scope=ot');await get('#pages .prose').first().waitFor({timeout:25000});
+  assert.equal(await cal.isVisible(),false);
+  console.log(width+'px: keyboard date selection, leap day, month navigation, persisted completion, offline undo, and chronological separation passed');
+ }finally{await ctx.close()}
+ }
+
+ for(const width of [1280,390]){
+  const c=await browser.newContext({viewport:{width,height:870},acceptDownloads:true,serviceWorkers:'block'});try{
+  const p=await c.newPage();
+  const wave=Buffer.alloc(44+4*24000*2);
+  wave.write('RIFF');wave.writeUInt32LE(wave.length-8,4);wave.write('WAVEfmt ',8);
+  wave.writeUInt32LE(16,16);wave.writeUInt16LE(1,20);wave.writeUInt16LE(1,22);
+  wave.writeUInt32LE(24000,24);wave.writeUInt32LE(48000,28);wave.writeUInt16LE(2,32);
+  wave.writeUInt16LE(16,34);wave.write('data',36);wave.writeUInt32LE(wave.length-44,40);
+  for(let i=44;i<wave.length;i+=2)wave.writeInt16LE(Math.round(Math.sin(i/24)*2000),i);
+  await p.addInitScript(bytes=>{if(self!==top)return;window.fixtureReady=new Promise((resolve,reject)=>{
+    const req=indexedDB.open('dgt-streaming-private-voice',1);req.onupgradeneeded=()=>req.result.createObjectStore('voice');
+    req.onerror=()=>reject(req.error);req.onsuccess=()=>{const tx=req.result.transaction('voice','readwrite'),store=tx.objectStore('voice'),q=store.get('profiles');
+     q.onsuccess=()=>{if(!q.result?.length)store.put([{id:'sample',name:'Test voice',blob:new Blob([new Uint8Array(bytes)],{type:'audio/wav'})}],'profiles');};
+     tx.oncomplete=()=>{req.result.close();resolve(true)};tx.onerror=()=>reject(tx.error);
+    };
+  })},[...wave]);
+  for(const [section,ref] of [['nt','#nt/matthew/2'],['ot','#ot/genesis/1/1-3?reading=mt']]){
+   await p.goto(root+ref);await p.evaluate(()=>window.fixtureReady);
+   const f=p.frameLocator('#reader');
+   await f.locator('.lab-tools').getByRole('button',{name:'Listen',exact:true}).click();
+   await f.getByRole('button',{name:'Manage voices',exact:true}).click();
+   const dialog=f.getByRole('dialog',{name:'Manage voices'});
+   await dialog.getByRole('option',{name:'Test voice',exact:true}).waitFor({state:'attached'});
+   const exp=dialog.getByRole('button',{name:'Export profile',exact:true}),imp=dialog.getByRole('button',{name:'Import profile',exact:true});
+   assert.equal(await exp.isEnabled(),false);assert.equal(await imp.isEnabled(),false);
+   await dialog.getByRole('checkbox').check();
+   const [download]=await Promise.all([p.waitForEvent('download'),exp.click()]);
+   assert.equal(download.suggestedFilename(),'DirectBible-Test-voice.dgtvoice');
+   const bytes=readFileSync(await download.path()),split=bytes.indexOf(10);
+   assert.deepEqual(JSON.parse(bytes.subarray(0,split)),{schema:1,name:'Test voice',mime:'audio/wav'});
+   assert.deepEqual(bytes.subarray(split+1),wave);
+   const [failed]=await Promise.all([p.waitForEvent('filechooser'),imp.click()]);
+   await failed.setFiles({name:'wrong.dgtvoice',mimeType:'application/octet-stream',buffer:Buffer.from('{}\nfoo')});
+   await dialog.getByText(/Could not read this/).waitFor();
+   const [chooser]=await Promise.all([p.waitForEvent('filechooser'),imp.click()]);
+   await chooser.setFiles({name:'test.dgtvoice',mimeType:'application/octet-stream',buffer:bytes});
+   const review=f.getByRole('dialog',{name:'Review your sample'});
+   await review.waitFor();
+   assert.equal(await review.getByRole('textbox',{name:'Voice name'}).inputValue(),'Test voice');
+   assert.ok(await review.locator('audio[src^="blob:"]').count());
+   if(section==='ot'){
+    await review.getByRole('textbox',{name:'Voice name'}).fill('Imported QA voice');
+    await review.getByRole('button',{name:'Save & use voice',exact:true}).click();
+    await review.waitFor({state:'hidden'});
+    await f.getByRole('combobox',{name:'Narrator'}).getByRole('option',{name:/Imported QA voice/}).waitFor({state:'attached'});
+    const count=await p.evaluate(()=>new Promise((resolve,reject)=>{
+      const q=indexedDB.open('dgt-streaming-private-voice',1);q.onerror=()=>reject(q.error);
+      q.onsuccess=()=>{const db=q.result,t=db.transaction('voice','readonly'),g=t.objectStore('voice').get('profiles');g.onsuccess=()=>resolve(g.result.map(v=>v.name));t.oncomplete=()=>db.close();};
+    }));
+    assert.deepEqual(count,['Test voice','Imported QA voice']);
+   }else await review.getByRole('button',{name:'Cancel',exact:true}).click();
+   console.log(width,section,'consent, exact portable export, import preview and malformed rejection passed');
+  }
+  }finally{await c.close()}
+ }
+
  await linkPage.goto(root+"#charts/divine-names/christ");
  await linkPage.locator("#dn-christ a[href='#nt/john/1/41']").waitFor();
  await linkPage.setViewportSize({width:1280,height:900});

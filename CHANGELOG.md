@@ -2,6 +2,11 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.36] — 2026-12-21
+
+- Add a collapsible month calendar to daily reading plans. Open any scheduled date or mark it read or unread without leaving the current passage. The calendar uses the same saved progress as Mark day read.
+- Import and export compatible `.dgtvoice` profiles directly from Manage voices in both readers, with permission required, local preview, and an explicit warning about sharing the original sample.
+
 ## [0.3.35] — 2026-12-21
 
 - Open the entire selected passage from reading-plan and chronological headings, not only its first verse, so the reader’s Play control can narrate the full range.
