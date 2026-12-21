@@ -2,6 +2,11 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.33] — 2026-12-21
+
+- Add a single Compact text picker in both testaments. Direct translation stays the default; Original, Transliteration and Literal English are available without changing Study or Chapter layer preferences.
+- Present the shared Charts menu as responsive cards with short descriptions.
+
 ## [0.3.32] — 2026-12-21
 
 - Add desktop click-and-drag scrolling to Biblical History in World Context without opening a date by accident. Keep mobile swipes, sticky lane labels, zoom, and keyboard and scrollbar access.
