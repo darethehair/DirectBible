@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.37">
+<meta name="directbible-version" content="0.3.38">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -684,7 +684,27 @@ function buildOTListen(doc,panel){
   preferred?win.localStorage.setItem(key,preferred):win.localStorage.removeItem(key);
   if(controller&&paused)status.textContent=voice.value===activeVoice?'Paused.':'Paused. Resume with the selected voice.';
  }};
- choice.onchange=()=>{reflectVoices();applySpeed()};
+ let sourceOverride=false;
+ function syncReadingSource(){
+  if(sourceOverride||choice.disabled)return;
+  scrollAvailability();
+  const view=doc.getElementById('db-reading-witnesses');
+  const native=doc.getElementById('reading-mode')?.value;
+  const visible=view&&!view.hidden?['mt','lxx','scroll'].filter(w=>doc.getElementById('db-reading-'+w)?.checked)
+   :native==='lxx'?['lxx']:native==='mt'?['mt']:['mt','lxx'];
+  const selected=visible[0]||'mt';
+  const value='english-'+selected;
+  if(selected==='scroll'&&!scrollOption.parentNode)choice.append(scrollOption);
+  if(choice.value!==value&&Array.from(choice.options).some(o=>o.value===value)){
+   choice.value=value;reflectVoices();applySpeed();
+  }
+ }
+ choice.onchange=()=>{sourceOverride=true;reflectVoices();applySpeed()};
+ doc.addEventListener('change',e=>{
+  if(e.target.id==='reading-mode'||/^db-(?:native-)?reading-/.test(e.target.id))win.requestAnimationFrame(syncReadingSource);
+ });
+ panel.addEventListener('toggle',()=>{if(panel.open)syncReadingSource()});
+ syncReadingSource();
  if(scrollOption.parentNode===choice)reflectVoices();
  panel.addEventListener('toggle',()=>{if(panel.open)void refreshVoices()});
  const record=dbRecordSample(doc,async(blob,name,report,signal)=>{
@@ -929,7 +949,8 @@ function buildOTListen(doc,panel){
   });
  }
  async function playPassage(from=0,fraction=0){
-  cancel();const current=new AbortController(),signal=current.signal;controller=current;choice.disabled=true;stop.disabled=false;
+  cancel();syncReadingSource();
+  const current=new AbortController(),signal=current.signal;controller=current;choice.disabled=true;stop.disabled=false;
   const selected=choice.value,selectedVoice=activeVoice=voice.value;
   const profile=selected.startsWith('english')&&selectedVoice?profiles.find(p=>p.id===selectedVoice):null;
   const report=msg=>{if(controller===current)status.textContent=msg};
@@ -937,7 +958,8 @@ function buildOTListen(doc,panel){
   const passage=doc.getElementById('passages');
   if(passage){navObserver=new win.MutationObserver(records=>{if(records.some(r=>(r.target===passage||r.target===compact)&&r.type==='childList'))cancel('Playback stopped when the passage changed.');});navObserver.observe(passage,{childList:true});if(compactShowing())navObserver.observe(compact,{childList:true})}
   try{
-   report('Reading the selected native passage…');
+   const witnessLabel={'english-mt':'MT English','english-lxx':'LXX English','english-scroll':'Great Isaiah Scroll English',greek:'LXX Greek',hebrew:'MT Hebrew'}[selected];
+   report('Reading '+witnessLabel+'…');
    const verses=await records(selected,signal);queueLength=verses.length;
    signal.throwIfAborted();
    const language=selected==='greek'?'greek':selected==='hebrew'?'hebrew':'english';
@@ -950,28 +972,43 @@ function buildOTListen(doc,panel){
     const model=await pocket(selected==='hebrew'?'hebrew':'english',signal,report,profile);
     runner=async text=>waveBlob(await model(text));
    }
-   let buffered=null;
-   async function prepare(i){
-    try{signal.throwIfAborted();return {ok:true,blob:await runner(verses[i].text)}}
-    catch(error){return {ok:false,error}}
+   // Like NT, buffer two verses before initial play and keep up to three ahead.
+   // One inference at a time; abandoned queues cannot synthesize after a jump.
+   const pending=new Map();let tail=Promise.resolve(),generation=0,started=false;
+   function queue(i){
+    if(!pending.has(i)){
+     const turn=generation;
+     const result=tail.then(async()=>{
+      if(signal.aborted||turn!==generation||jump!==null)return null;
+      try{return {ok:true,blob:await runner(verses[i].text)}}
+      catch(error){return {ok:false,error}}
+     });
+     pending.set(i,result);tail=result;
+    }
+    return pending.get(i);
+   }
+   function takeJump(){
+    const target=jump;jump=null;fraction=0;generation++;pending.clear();return target;
    }
    for(let i=Math.min(from,verses.length-1);i>=0&&i<verses.length;){
     signal.throwIfAborted();position=i;
-    const verse=verses[i];
-    report('Preparing '+verse.ref+' · '+(i+1)+' / '+verses.length);
-    // A jump never starts a second inference while a buffered one is running.
-    let result;if(buffered?.i===i)result=await buffered.result;
-    else{if(buffered)await buffered.result;result=await prepare(i)}
-    buffered=null;signal.throwIfAborted();
-    if(jump!==null){i=jump;jump=null;fraction=0;continue}
-    if(!result.ok)throw result.error;
+    const verse=verses[i],currentResult=queue(i);
+    const next=!started&&i+1<verses.length?queue(i+1):null;
+    report((next?'Buffering first verses · ':'Preparing ')+verse.ref+' · '+(i+1)+' / '+verses.length);
+    const result=await currentResult;signal.throwIfAborted();
+    if(jump!==null){i=takeJump();continue}
+    if(!result?.ok)throw result?.error||Error('Audio preparation interrupted.');
+    if(next)await next;
+    signal.throwIfAborted();
+    if(jump!==null){i=takeJump();continue}
     await waitIfPaused(signal);signal.throwIfAborted();
-    if(jump!==null){i=jump;jump=null;fraction=0;continue}
-    report('Playing '+verse.ref+' · '+(i+1)+' / '+verses.length);mark(verse);
-    const playing=listenTo(result.blob,signal,i===from?fraction:0);fraction=0;
-    if(i+1<verses.length)buffered={i:i+1,result:prepare(i+1)};
+    if(jump!==null){i=takeJump();continue}
+    pending.delete(i);
+    report('Playing '+verse.ref+' · '+witnessLabel+' · '+(i+1)+' / '+verses.length);mark(verse);
+    const playing=listenTo(result.blob,signal,i===from?fraction:0);fraction=0;started=true;
+    for(let j=i+1;j<Math.min(i+4,verses.length);j++)queue(j);
     await playing;
-    i=jump??i+1;jump=null;
+    i=jump===null?i+1:takeJump();
    }
    if(controller===current)cancel('Passage finished.');
   }catch(e){if(controller===current){const failed=position;cancel(e.message,true);retryAt=Math.max(0,failed);retry.hidden=false}}
