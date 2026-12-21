@@ -150,6 +150,41 @@ try {
    assert.match(e.find(x=>x.kind==='synth').text,/^In the beginning/);
    for(let i=1;i<3;i++)assert.ok(synth[i]<end[i-1],'Next verse synthesis must overlap the previous clip');
    console.log('OT lookahead synthetic inter-verse gaps (ms):',play.slice(1).map((t,i)=>Math.round(t-end[i])));
+   // Keep the main transport available when auto-scroll takes the reader past
+   // the open Narration panel. The sticky control must be a real hit target.
+   await p.goto(root+'#ot/genesis/1?view=compact&reading=mt');
+   await f.locator('#compact-prose section').first().waitFor({timeout:60000});
+   await f.locator('#db-reading-bar').getByRole('button',{name:'Voice',exact:true}).click();
+   const otPanel=f.locator('#db-ot-listen[open]'),toolbar=f.locator('#db-reading-bar');
+   await otPanel.getByRole('checkbox',{name:'Auto-scroll'}).check();
+   await p.evaluate(()=>{window.longAudio=true});
+   await otPanel.getByRole('button',{name:'Play',exact:true}).click();
+   await otPanel.getByRole('progressbar',{name:'Progress through current recording'}).waitFor();
+   const stickyPause=toolbar.getByRole('button',{name:'Pause narration',exact:true});
+   // Auto-scroll cannot rewind the test to verse 1 once its clip has started.
+   // Move several verses down before the next clip, as a reader would be
+   // after spending time in an auto-scrolling chapter.
+   const before=await otPanel.evaluate(n=>{
+    const d=n.ownerDocument,w=d.defaultView,a=n.getBoundingClientRect();
+    w.scrollTo(0,w.scrollY+a.bottom+45);
+    return w.scrollY;
+   });
+   assert.ok(before>100,'Reader must be scrolled away from Narration');
+   await stickyPause.waitFor({state:'visible'});
+   assert.deepEqual(await stickyPause.evaluate(n=>{
+    const d=n.ownerDocument,w=d.defaultView,r=n.getBoundingClientRect(),b=n.closest('#db-reading-bar').getBoundingClientRect();
+    const hit=d.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+    return [r.top>=0,r.bottom<=w.innerHeight,r.left>=b.left,r.right<=b.right,n===hit||n.contains(hit),d.querySelector('#db-ot-listen').getBoundingClientRect().bottom<r.top];
+   }),[true,true,true,true,true,true]);
+   await stickyPause.click();
+   assert.equal(await otPanel.locator('audio').evaluate(a=>a.paused),true);
+   assert.ok(await otPanel.evaluate(n=>n.ownerDocument.defaultView.scrollY)>100,'Pause must not scroll back to the Voice panel');
+   await toolbar.getByRole('button',{name:'Resume narration',exact:true}).click();
+   await toolbar.getByRole('button',{name:'Pause narration',exact:true}).waitFor({state:'visible'});
+   assert.equal(await otPanel.locator('audio').evaluate(a=>a.paused),false);
+   await p.evaluate(()=>{window.longAudio=false});
+   console.log('Sticky playback controls remain clickable below the open Narration panel.');
+
    await p.goto(root+'#nt/matthew/2');
    const nt=f.locator('#db-reading-bar');
    await nt.getByRole('button',{name:'Voice',exact:true}).click();
@@ -164,6 +199,9 @@ try {
     await f.locator('#db-reading-bar').getByRole('button',{name:'Voice',exact:true}).click();
     const panel=f.locator(section==='nt'?'#audioPanel[open]':'#db-ot-listen[open]');
     for(const name of ['Play','Stop','Previous audio verse','Next audio verse','Hide'])await panel.getByRole('button',{name,exact:true}).waitFor();
+    const stickyPlay=f.locator('#db-reading-bar').getByRole('button',{name:'Play narration',exact:true});
+    await stickyPlay.waitFor({state:'visible'});
+
     assert.deepEqual(await panel.getByRole('combobox',{name:'Speed'}).locator('option').evaluateAll(o=>o.map(x=>x.value)),['0.5','0.65','0.75','0.8','0.9','1','1.1','1.25','1.5','1.75','2']);
     if(section==='ot')assert.equal(await panel.getByRole('combobox',{name:'Speed'}).inputValue(),'1.25');
     await panel.getByRole('combobox',{name:'Speed'}).selectOption(section==='nt'?'1.25':'1.5');
