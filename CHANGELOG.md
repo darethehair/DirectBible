@@ -2,6 +2,11 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.34] — 2026-12-21
+
+- Add daily reading plans for the Old Testament, New Testament, and whole Bible in canonical and suggested chronological order. Keep the existing NT plans and their saved progress separate; the new plans save progress locally and share a passage date and plan scope without sharing progress.
+- Add a sourced OT chronological reader with 43 contextual reading groups and four explicitly undated groups. The plan covers every native MT record, preserves canonical navigation and source texts, and displays mapped LXX text without treating it as additional plan assignments. Show compact passages with range headings and embedded verse numbers.
+
 ## [0.3.33] — 2026-12-21
 
 - Add a single Compact text picker in both testaments. Direct translation stays the default; Original, Transliteration and Literal English are available without changing Study or Chapter layer preferences.
