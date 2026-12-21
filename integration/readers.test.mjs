@@ -779,6 +779,20 @@ try {
    await loc('#leave').click();
    await p.waitForURL(/#nt\/john/);
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   await p.goto(root+'#plans?scope=nt&order=canonical&days=365&day=1&start=2027-01-01');
+   const plan=p.frameLocator('#db-plan-frame');
+   const ntFirst=plan.getByRole('link',{name:'Matthew 1:1–25',exact:true});
+   const bibleFirst=plan.getByRole('link',{name:'Genesis 1:1–31',exact:true});
+   await ntFirst.waitFor({timeout:25000});
+   await loc('#read').click();
+   await loc('#read').getByText('Undo day completion',{exact:true}).waitFor();
+   await loc('#scope').selectOption('bible');
+   await p.waitForURL(/scope=bible(?:&|$)/);
+   await bibleFirst.waitFor({timeout:25000});
+   await loc('#read').getByText('Mark day read',{exact:true}).waitFor();
+   await p.goBack();
+   await ntFirst.waitFor({timeout:25000});
+   await loc('#read').getByText('Undo day completion',{exact:true}).waitFor();
    for(const [scope,title,route] of [
     ['ot','Genesis 1:1–31',/#ot\/genesis\/1\/1-31(?:\?|$)/],
     ['nt','Matthew 1:1–25',/#nt\/matthew\/1\/1-25(?:\?|$)/]
