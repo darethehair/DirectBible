@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.26] — 2026-12-20
+
+- Match the OT and NT narration panels. OT adds speed, previous/next verse, progress and retry while keeping its native witness choices.
+
 ## [0.3.25] — 2026-12-20
 
 - Move Play and Voice to the reading toolbar so they do not cover Scripture. Prepare the next Old Testament verse during playback.

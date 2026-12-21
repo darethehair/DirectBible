@@ -119,7 +119,7 @@ try {
     localStorage.setItem('directbible.controls.collapsed','true');
     window.speechEvents=[];
     for(const kind of ['playing','ended'])document.addEventListener(kind,e=>{
-     if(e.target.closest('#db-ot-listen'))window.top.speechEvents.push({kind,time:performance.now()});
+     if(e.target.closest('#db-ot-listen'))window.top.speechEvents.push({kind,time:performance.timeOrigin+performance.now()});
     },true);
     const RealWorker=window.Worker;
     window.Worker=class extends EventTarget{
@@ -128,7 +128,7 @@ try {
       const reply=d=>this.dispatchEvent(new MessageEvent('message',{data:{id:msg.id,...d}}));
       if(msg.kind==='load')queueMicrotask(()=>reply({kind:'ready',manifest:{voices:['alba'],sampleRate:24000},defaultVoice:'alba',defaults:{decodeSteps:2,temperature:.7}}));
       if(msg.kind==='speak'){
-       speechEvents.push({kind:'synth',text:msg.text,time:performance.now()});
+       speechEvents.push({kind:'synth',text:msg.text,time:performance.timeOrigin+performance.now()});
        this.timer=setTimeout(()=>{reply({kind:'frame',frame:new Float32Array(14400)});reply({kind:'done'})},240);
       }
      }
@@ -156,6 +156,35 @@ try {
    assert.equal(await f.locator('#audioDock').evaluate(n=>getComputedStyle(n).position),'static');
    await nt.getByRole('button',{name:'Voice',exact:true}).click();
    await nt.locator('#db-audio-quick').waitFor({state:'visible'});
+   // OT and NT expose identical basic transport controls and share the
+   // speed preference. Only witness/source choices are edition-specific.
+   for(const section of ['nt','ot']){
+    await p.goto(root+(section==='nt'?'#nt/matthew/2':'#ot/genesis/1/1-3?reading=mt'));
+    await f.locator('#db-reading-bar').getByRole('button',{name:'Voice',exact:true}).click();
+    const panel=f.locator(section==='nt'?'#audioPanel[open]':'#db-ot-listen[open]');
+    for(const name of ['Play','Stop','Previous audio verse','Next audio verse','Hide'])await panel.getByRole('button',{name,exact:true}).waitFor();
+    assert.deepEqual(await panel.getByRole('combobox',{name:'Speed'}).locator('option').evaluateAll(o=>o.map(x=>x.value)),['0.5','0.65','0.75','0.8','0.9','1','1.1','1.25','1.5','1.75','2']);
+    if(section==='ot')assert.equal(await panel.getByRole('combobox',{name:'Speed'}).inputValue(),'1.25');
+    await panel.getByRole('combobox',{name:'Speed'}).selectOption(section==='nt'?'1.25':'1.5');
+    if(section==='ot'){
+     await panel.getByRole('checkbox',{name:'Auto-scroll'}).uncheck();
+     await panel.getByRole('button',{name:'Play',exact:true}).click();
+     const pause=panel.getByRole('button',{name:'Pause',exact:true});
+     await panel.getByText(/Playing Gen 1:1/).waitFor();
+     assert.equal(await panel.locator('audio').evaluate(a=>a.playbackRate),1.5);
+     await panel.getByRole('progressbar',{name:'Progress through current recording'}).waitFor();
+     await pause.click();
+     assert.equal(await panel.locator('audio').evaluate(a=>a.paused),true);
+     await panel.getByRole('button',{name:'Next audio verse'}).click();
+     await panel.getByRole('button',{name:'Resume',exact:true}).click();
+     await panel.getByText(/Playing Gen 1:2/).waitFor();
+     await panel.getByRole('button',{name:'Previous audio verse'}).click();
+     await panel.getByText(/Playing Gen 1:1/).waitFor();
+     await panel.getByRole('button',{name:'Stop',exact:true}).click();
+     await panel.getByText('Playback stopped.').waitFor();
+     assert.equal(await panel.locator('audio').evaluate(a=>a.hasAttribute('src')),false);
+    }
+   }
   }finally{await c.close()}
  }
  await linkPage.goto(root+"#charts/jerusalem/gihon");
@@ -700,9 +729,9 @@ with zipfile.ZipFile(sys.argv[1]) as z:
  await frame.getByText("Scripture lookup",{exact:true}).first().waitFor();
  const otTools=frame.locator(".lab-tools");
  await otTools.getByRole("button",{name:"Listen",exact:true}).click();
- const otListen=frame.getByRole("dialog",{name:"Listen"});
+ const otListen=frame.locator("#db-ot-listen[open]");
  assert.deepEqual(await otListen.getByRole("combobox",{name:"Read aloud"}).locator("option").evaluateAll(nodes=>nodes.map(n=>n.value)),["english-mt","english-lxx","greek","hebrew"]);
- await otListen.getByRole("combobox",{name:"Voice",exact:true}).getByRole("option",{name:"Built-in English"}).waitFor({state:"attached"});
+ await otListen.getByRole("combobox",{name:"Narrator",exact:true}).getByRole("option",{name:"Built-in English"}).waitFor({state:"attached"});
  await otListen.getByRole("button",{name:"Manage voices"}).click();
  const otRecord=frame.getByRole("dialog",{name:"Record a voice"});
  assert.equal(await otRecord.getByRole("button",{name:"Start recording"}).isEnabled(),false,"Recorder must require explicit microphone/voice consent");
@@ -712,7 +741,7 @@ with zipfile.ZipFile(sys.argv[1]) as z:
  await otRecord.waitFor({state:"hidden"});
  assert.equal(await otListen.getByRole("button",{name:"Stop",exact:true}).isEnabled(),false);
  assert.equal(await otListen.locator("audio").isVisible(),false);
- await otListen.getByRole("button",{name:"Close",exact:true}).click();
+ await otListen.getByRole("button",{name:"Hide",exact:true}).click();
  await otTools.getByRole("button",{name:"Explore",exact:true}).click();
  await frame.getByRole("dialog",{name:"Explore"}).getByRole("link",{name:"Biblical History in World Context"}).waitFor();
  await frame.getByRole("dialog",{name:"Explore"}).getByRole("button",{name:"Close",exact:true}).click();
