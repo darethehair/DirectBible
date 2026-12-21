@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.30] — 2026-12-21
+
+- Use one Narration layout and one Manage voices recording/import dialog in both testaments. Keep NT listening ranges, prerecorded and offline audio, and OT’s native text choices.
+
 ## [0.3.29] — 2026-12-21
 
 - Keep Play, Pause and Resume in the sticky reading bar while Narration is open, in both testaments.

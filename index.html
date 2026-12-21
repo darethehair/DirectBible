@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.29">
+<meta name="directbible-version" content="0.3.30">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -505,10 +505,21 @@ function dbNarrationStyle(doc){
  if(doc.getElementById('db-narration-style'))return;
  const s=doc.createElement('style');s.id='db-narration-style';s.textContent=`
  .db-inline-audio{position:static!important;inset:auto!important;pointer-events:auto;box-sizing:border-box;max-width:var(--db-width,66rem);margin:auto;padding:.45rem var(--db-gutter,.75rem)}
- .db-inline-audio:not(:has(details[open])),.db-inline-audio[hidden]{display:none!important}
- .db-inline-audio .audio-panel{box-sizing:border-box;max-width:690px;margin:0 auto;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;max-height:57vh;overflow:auto}
+ .db-inline-audio:not(:has(> details[open])),.db-inline-audio[hidden]{display:none!important}
+ .db-inline-audio .audio-panel{box-sizing:border-box;max-width:690px;margin:0 auto;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:none;max-height:57vh;overflow:auto}
  .db-inline-audio summary{padding:.55rem .8rem;font-size:.9rem;min-height:40px;box-sizing:border-box;cursor:pointer}
- .db-inline-audio .audio-content{padding:0 .8rem .55rem;display:grid;gap:.4rem}
+ .db-inline-audio .audio-content{padding:0 .85rem .75rem;display:grid;gap:.55rem;min-width:0}
+ .db-inline-audio .db-audio-surface{font:400 .88rem/1.38 system-ui,sans-serif}
+ .db-inline-audio .db-audio-surface .audio-selection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem .75rem;margin:0}
+ .db-inline-audio .db-audio-surface .audio-selection label{display:grid;gap:.22rem;color:var(--ink);font:600 .8rem/1.3 system-ui,sans-serif}
+ .db-inline-audio .db-audio-surface .audio-selection :is(input,select,output){box-sizing:border-box;width:100%;font:400 .88rem/1.3 system-ui,sans-serif}
+ .db-inline-audio .db-audio-surface .audio-selection output{display:flex;align-items:center;min-height:38px;padding:.35rem .55rem;border:1px solid var(--line);border-radius:8px}
+ .db-inline-audio .db-audio-fields-extra{grid-column:1/-1}
+ .db-inline-audio .db-audio-surface button{text-decoration:none;}
+ .db-inline-audio .db-audio-extras{border-top:1px solid var(--line);padding-top:.35rem}
+ .db-inline-audio .db-audio-extras>details{margin:0;padding:0 .2rem;border:0;background:transparent;box-shadow:none;max-width:100%}
+ .db-inline-audio .db-audio-extras>details>summary{padding:.35rem 0;min-height:0;color:var(--accent);font-weight:600}
+ @media(max-width:560px){.db-inline-audio .db-audio-surface .audio-selection{grid-template-columns:minmax(0,1fr)}.db-inline-audio .db-audio-surface .audio-selection select,.db-inline-audio .db-audio-surface .audio-selection input{font-size:1rem}}
  .db-inline-audio :is(.audio-selection,.audio-controls,.audio-actions,.audio-timeline){display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .55rem}
  .db-inline-audio .audio-selection label{display:flex;align-items:center;gap:.35rem;flex:1 1 14rem;min-width:0}
  .db-inline-audio .audio-selection :is(input,select,output){min-width:0;flex:1}
@@ -517,7 +528,7 @@ function dbNarrationStyle(doc){
  .db-inline-audio button:disabled{opacity:.45;cursor:default}
  .db-inline-audio :is(#audioPlay,.db-audio-play){background:var(--accent);color:var(--paper);min-width:4.5rem}
  .db-inline-audio :is(#audioPrevious,#audioNext,.db-audio-step){min-width:2.5rem;font-size:1.2rem}
- .db-inline-audio .audio-controls label{display:flex;align-items:center;gap:.25rem}
+ .db-inline-audio .db-audio-surface .audio-controls label{display:flex;align-items:center;gap:.25rem;color:var(--muted);font:600 .82rem/1.3 system-ui,sans-serif}
  .db-inline-audio .audio-message{margin:.05rem 0;color:var(--muted);font-size:.8rem;overflow-wrap:anywhere}
  .db-inline-audio .audio-message:empty,.db-inline-audio [hidden]{display:none!important}
  .db-inline-audio .audio-actions{justify-content:flex-end}
@@ -531,6 +542,25 @@ function dbNarrationStyle(doc){
  ::highlight(db-narrated){background:color-mix(in srgb,var(--accent) 22%,var(--paper));color:var(--ink)}
  @media(max-width:560px){.db-inline-audio select{font-size:1rem}.db-inline-audio :is(select,button){min-height:42px}}
  `;doc.head.append(s);
+}
+// Shared reading-player layout: the adapters supply their original DOM controls
+// and data bindings. Reparenting keeps the same inputs, events and media state.
+function dbArrangeNarration(doc,content,{passage,narrator,readAloud,transport,timeline,notices,actions,technical,offline,media}){
+ const make=(tag,css)=>{const e=doc.createElement(tag);if(css)e.className=css;return e};
+ content.classList.add('audio-content','db-audio-surface');
+ const fields=make('div','audio-selection');
+ fields.dataset.audioRegion='fields';fields.append(passage,narrator);
+ if(readAloud){readAloud.classList.add('db-audio-fields-extra');fields.append(readAloud)}
+ transport.dataset.audioRegion='transport';
+ timeline.dataset.audioRegion='progress';
+ const feedback=make('div','db-audio-feedback');feedback.dataset.audioRegion='feedback';
+ for(const n of notices.filter(Boolean)){n.classList.add('audio-message');feedback.append(n)}
+ const buttons=make('div','audio-actions');buttons.dataset.audioRegion='actions';
+ buttons.append(...actions.filter(Boolean));
+ const extras=make('div','db-audio-extras');extras.dataset.audioRegion='extras';
+ const tips=make('details','db-audio-technical'),summary=make('summary');summary.textContent='Playback details';
+ tips.append(summary,...technical.filter(Boolean));extras.append(tips);if(offline)extras.append(offline);
+ content.replaceChildren(fields,transport,timeline,feedback,buttons,extras,...[media].filter(Boolean));
 }
 function buildOTListen(doc,panel){
  const win=doc.defaultView;
@@ -667,14 +697,13 @@ function buildOTListen(doc,panel){
   });
   preferred=id;win.localStorage.setItem(key,id);await refreshVoices();reflectVoices();
  });
- manage.onclick=()=>{cancel();record()};
+ manage.onclick=()=>{if(!controller||paused)record()};
  reflectVoices();void refreshVoices();
- block.className='audio-content';
- const selection=el('div'),controls=el('div'),actions=el('div');
- selection.className='audio-selection';controls.className='audio-controls';actions.className='audio-actions';
- selection.append(passageLabel,label,voiceLabel);controls.append(previous,start,next,stop,rateLabel,scrollLabel);
- actions.append(retry,manage,close);for(const n of [hint,status,loadBox])n.className='audio-message';
- block.append(selection,hint,controls,timeline,status,loadBox,actions,audio);
+ const controls=el('div');controls.className='audio-controls';
+ controls.append(previous,start,next,stop,rateLabel,scrollLabel);
+ for(const n of [hint,loadBox])n.className='audio-message';
+ dbArrangeNarration(doc,block,{passage:passageLabel,narrator:voiceLabel,readAloud:label,transport:controls,
+  timeline,notices:[status],actions:[retry,manage,close],technical:[hint,loadBox],media:audio});
  let worker,loadedPocket,exchangeCount=0,controller,clipURL,navObserver,sequence=0,paused=false;
  let position=-1,queueLength=0,jump=null,endClip=null,retryAt=null,marked=null,activeVoice='';
  function describePassage(){
@@ -731,7 +760,7 @@ function buildOTListen(doc,panel){
   miniStatus.title=status.textContent;
   details.setAttribute('aria-expanded',String(panel.open));
   dock.hidden=!panel.open&&!controller&&!doc.body.classList.contains('db-controls-collapsed');
-  voice.disabled=!!controller&&!paused;
+  voice.disabled=manage.disabled=!!controller&&!paused;
   previous.disabled=!controller||position<=0;
   next.disabled=!controller||position<0||position>=queueLength-1;
  }
@@ -900,7 +929,7 @@ function buildOTListen(doc,panel){
   });
  }
  async function playPassage(from=0,fraction=0){
-  cancel();const current=new AbortController(),signal=current.signal;controller=current;choice.disabled=true;manage.disabled=true;stop.disabled=false;
+  cancel();const current=new AbortController(),signal=current.signal;controller=current;choice.disabled=true;stop.disabled=false;
   const selected=choice.value,selectedVoice=activeVoice=voice.value;
   const profile=selected.startsWith('english')&&selectedVoice?profiles.find(p=>p.id===selectedVoice):null;
   const report=msg=>{if(controller===current)status.textContent=msg};
@@ -1956,9 +1985,9 @@ async function dbVoiceSamples(win,blob){
 function dbRecordSample(doc,save,advanced){
  const win=doc.defaultView;
  const make=(tag,label,id)=>{const n=doc.createElement(tag);if(label)n.textContent=label;if(id)n.id=id;if(tag==='button')n.type='button';return n};
- const panel=make('dialog','','db-record-voice'),title=make('h2','Record a voice','db-record-voice-title');
+ const panel=make('dialog','','db-record-voice'),title=make('h2','Manage voices','db-record-voice-title');
  panel.setAttribute('aria-labelledby',title.id);
- const lead=make('p','Speak naturally for 10–20 seconds. Read this sample or use your own words.');
+ const lead=make('p','Record or import a personal English voice. Speak naturally for 10–20 seconds, using this sample or your own words.');
  const prompt=make('blockquote','The morning was quiet. I opened the window and listened to the rain.');
  const agree=make('label'),consent=make('input');consent.type='checkbox';
  agree.append(consent,doc.createTextNode(' This is my voice, or I have explicit permission to use it.'));
@@ -1972,23 +2001,30 @@ function dbRecordSample(doc,save,advanced){
  const privacy=make('p','Your recording stays on this device. A first model download still asks first.');
  panel.className='voice-dialog';
  const css=make('style');
- css.textContent='#db-record-voice{max-width:min(30rem,calc(100vw - 2rem));background:var(--paper,var(--card,#fff));color:var(--ink,#131922);border:1px solid var(--line,#bcc3cc);border-radius:1rem;padding:clamp(.9rem,4vw,1.4rem);font:1rem/1.5 system-ui}'+
+ css.textContent='#db-record-voice{box-sizing:border-box;width:min(32rem,calc(100vw - 2rem));max-width:none;max-height:calc(100dvh - 2rem);overflow:auto;background:var(--paper,var(--card,#fff));color:var(--ink,#131922);border:1px solid var(--line,#bcc3cc);border-radius:1rem;padding:clamp(.9rem,4vw,1.4rem);font:1rem/1.5 system-ui}'+
  '#db-record-voice::backdrop{background:#0008}#db-record-voice [hidden]{display:none!important}#db-record-voice h2{margin:0;font-size:1.3rem}'+
  '#db-record-voice label,#db-record-voice audio,#db-record-voice meter{display:block;width:100%;margin:.65rem 0}#db-record-voice input:not([type=checkbox]){max-width:100%;width:100%}'+
- '#db-record-voice button{min-height:44px;margin:.3rem .35rem .2rem 0;padding:.45rem .7rem}#db-record-voice blockquote{margin:.75rem 0;padding:.7rem 1rem;border-inline-start:3px solid var(--accent,#3576bb)}'+
+ '#db-record-voice .db-voice-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin:.65rem 0}#db-record-voice label{color:var(--ink,#131922);font:500 .9rem/1.4 system-ui,sans-serif}'+
+ '#db-record-voice button{min-height:44px;margin:0;padding:.45rem .7rem;color:var(--ink,#131922);background:var(--bg,var(--paper,#fff));border:1px solid var(--line,#bcc3cc);border-radius:8px;font:600 .86rem/1.25 system-ui,sans-serif;text-decoration:none;cursor:pointer}'+
+ '#db-record-voice button:disabled{opacity:.45;cursor:default}#db-record-voice button[data-voice-primary]:not(:disabled){background:var(--accent,#3576bb);color:var(--paper,#fff)}'+
+ '#db-record-voice button:focus-visible,#db-record-voice input:focus-visible{outline:2px solid var(--accent,#3576bb);outline-offset:2px}'+
+ '#db-record-voice blockquote{margin:.75rem 0;padding:.7rem 1rem;border-inline-start:3px solid var(--accent,#3576bb)}'+
  '#db-record-voice output{font-size:1.65rem;font-variant-numeric:tabular-nums}#db-record-voice p[role=status]:empty{display:none}';
  doc.head.append(css);
- panel.append(title,lead,prompt,agree,start,importBtn,importFile,timer,meter,stop,preview,nameLabel,again,saveBtn,cancel,status,privacy);
- if(advanced){
-  const tools=make('button','Saved voices & diagnostics');
-  tools.onclick=()=>{reset(true);advanced()};agree.after(tools);
- }
+ const buttons=make('div'),tools=make('button','Saved voices & diagnostics');
+ buttons.className='db-voice-actions';start.dataset.voicePrimary='';saveBtn.dataset.voicePrimary='';
+ buttons.append(start,importBtn,stop,again,saveBtn,cancel);
+ tools.onclick=()=>{
+  reset(true);
+  if(advanced)advanced();else win.open(new URL('nt/streaming-lab/',location.href).href,'_blank','noopener');
+ };
+ panel.append(title,lead,prompt,agree,importFile,timer,meter,preview,nameLabel,buttons,tools,status,privacy);
  doc.body.append(panel);
  let state='setup',sample=null,stream,context,recorder,url,interval,deadline,token=0,saveAbort=null,committing=false;
  function inspect(next){
   state=next;const setup=next==='setup',recording=next==='recording',review=next==='review'||next==='saving';
-  title.textContent=recording?'Recording':review?'Review your sample':'Record a voice';
-  for(const n of [agree,start,importBtn])n.hidden=!setup;
+  title.textContent=recording?'Recording':review?'Review your sample':'Manage voices';
+  for(const n of [agree,start,importBtn,tools])n.hidden=!setup;
   const ready=setup&&consent.checked;start.disabled=!ready;importBtn.disabled=!ready;
   for(const n of [timer,meter,stop])n.hidden=!recording;
   for(const n of [preview,nameLabel,again,saveBtn])n.hidden=!review;
@@ -2242,6 +2278,10 @@ function installNTLiveVoice(){
    if(!profile)throw Error(root.getElementById('voiceStatus')?.textContent||'Voice was not saved.');
    activeProfile=profile;await loadProfiles();restoreSelection(profile);
   },openLegacy);
+  if(openLegacy&&manage.onclick){
+   const showRecord=manage.onclick;
+   manage.onclick=()=>{manage.dispatchEvent(new win.Event('beforevoicesetup'));showRecord()};
+  }
   if(settingsDoc){
    const heading=settingsDoc.querySelector('h2');if(heading)heading.textContent='Manage live English voices';
    const hint=doc.createElement('p');hint.textContent='Record or import a voice here. To listen, pick a saved voice from Narrator and press Play.';
@@ -2375,6 +2415,14 @@ function installNTLiveVoice(){
   const launch=doc.getElementById('openAudio'),dock=doc.getElementById('audioDock');
   if(panel&&summary&&launch&&dock){
    dbNarrationStyle(doc);
+   const content=panel.querySelector('.audio-content'),availability=doc.getElementById('audioAvailability');
+   if(content&&availability){
+    const links=availability.nextElementSibling,transport=content.querySelector('.audio-controls');
+    dbArrangeNarration(doc,content,{passage:doc.getElementById('audioPassage').closest('label'),
+     narrator:visible.closest('label'),transport,timeline:doc.getElementById('audioTimeline'),
+     notices:[ao,indicator,availability],actions:[doc.getElementById('audioRetry'),manage,doc.getElementById('audioHide')],
+     technical:[links],offline:doc.getElementById('offlineAudio')});
+   }
    const quick=doc.createElement('button');quick.id='db-audio-quick';quick.type='button';
    const rail=doc.createElement('button');rail.id='db-nt-quick-launch';rail.type='button';
    const style=doc.createElement('style');style.textContent=
@@ -2407,8 +2455,7 @@ function installNTLiveVoice(){
     listen.setAttribute('aria-controls','audioPanel');listen.removeAttribute('aria-haspopup');
     const reflectListen=()=>listen.setAttribute('aria-expanded',String(!dock.hidden&&panel.open));
     reflectListen();panel.addEventListener('toggle',reflectListen);
-    const offline=doc.getElementById('offlineAudio');
-    if(offline&&manage.parentElement)manage.after(offline);
+
    }
    const place=()=>{wireListen();const toolbar=doc.getElementById('db-reading-bar');if(toolbar&&!rail.isConnected){toolbar.append(quick,rail);toolbar.after(dock);dock.classList.add('db-inline-audio');sync()}};
    const observer=new win.MutationObserver(()=>{place();sync()});
