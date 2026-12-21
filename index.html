@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.27">
+<meta name="directbible-version" content="0.3.28">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -620,19 +620,34 @@ function buildOTListen(doc,panel){
  const voiceLabel=el('label','Narrator '),voice=el('select'),manage=el('button','Manage voices');
  manage.type='button';voiceLabel.append(voice);
  const key='directbible:saved-english-profile';
- let profiles=[];
+ let profiles=[],voiceRefresh=0,deferredVoiceRefresh=false;
  let preferred=win.localStorage.getItem(key)||'';
- function reflectVoices(){
+ function reflectVoices(fromRefresh=false){
   const english=choice.value.startsWith('english');
-  voice.replaceChildren(new win.Option(english?'Built-in English':'Built-in '+(choice.value==='greek'?'Greek':'Hebrew'),''));
+  const choices=[[english?'Built-in English':'Built-in '+(choice.value==='greek'?'Greek':'Hebrew'),'']];
   if(english)for(const p of profiles)if(typeof p.name==='string'&&typeof p.id==='string'&&p.blob instanceof win.Blob)
-   voice.add(new win.Option(p.name+' · Saved live voice',p.id));
-  voice.value=english&&[...voice.options].some(o=>o.value===preferred)?preferred:'';
+   choices.push([p.name+' · Saved live voice',p.id]);
+  const same=choices.length===voice.options.length&&choices.every(([label,id],i)=>{
+   const option=voice.options[i];return option.value===id&&option.text===label;
+  });
+  // A native dropdown can be open while IndexedDB finishes. Changing its
+  // option nodes at that point can discard the selection (even on a refresh).
+  const wanted=english&&choices.some(([,id])=>id===preferred)?preferred:'';
+  if(fromRefresh&&doc.activeElement===voice){
+   deferredVoiceRefresh=!same||voice.value!==wanted;return;
+  }
+  deferredVoiceRefresh=false;
+  if(!same)voice.replaceChildren(...choices.map(([label,id])=>new win.Option(label,id)));
+  if(voice.value!==wanted)voice.value=wanted;
   manage.hidden=!english;
  }
+ voice.addEventListener('blur',()=>{if(deferredVoiceRefresh)setTimeout(()=>reflectVoices(true),0)});
  async function refreshVoices(){
-  profiles=await dbLocalVoiceTransaction(win,'readonly',items=>items).catch(()=>[]);
-  reflectVoices();
+  const turn=++voiceRefresh;
+  try{
+   const found=await dbLocalVoiceTransaction(win,'readonly',items=>items);
+   if(turn===voiceRefresh){profiles=found;reflectVoices(true)}
+  }catch{} // A failed refresh must not remove voices that are already listed.
  }
  voice.onchange=()=>{if(choice.value.startsWith('english')){
   preferred=voice.value;
@@ -650,7 +665,7 @@ function buildOTListen(doc,panel){
   await dbLocalVoiceTransaction(win,'readwrite',(items,store)=>{
    signal.throwIfAborted();store.put([...items,{id,name,blob}],'profiles');
   });
-  preferred=id;win.localStorage.setItem(key,id);await refreshVoices();
+  preferred=id;win.localStorage.setItem(key,id);await refreshVoices();reflectVoices();
  });
  manage.onclick=()=>{cancel();record()};
  reflectVoices();void refreshVoices();
