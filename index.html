@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.26">
+<meta name="directbible-version" content="0.3.27">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -637,6 +637,7 @@ function buildOTListen(doc,panel){
  voice.onchange=()=>{if(choice.value.startsWith('english')){
   preferred=voice.value;
   preferred?win.localStorage.setItem(key,preferred):win.localStorage.removeItem(key);
+  if(controller&&paused)status.textContent=voice.value===activeVoice?'Paused.':'Paused. Resume with the selected voice.';
  }};
  choice.onchange=()=>{reflectVoices();applySpeed()};
  if(scrollOption.parentNode===choice)reflectVoices();
@@ -660,7 +661,7 @@ function buildOTListen(doc,panel){
  actions.append(retry,manage,close);for(const n of [hint,status,loadBox])n.className='audio-message';
  block.append(selection,hint,controls,timeline,status,loadBox,actions,audio);
  let worker,loadedPocket,exchangeCount=0,controller,clipURL,navObserver,sequence=0,paused=false;
- let position=-1,queueLength=0,jump=null,endClip=null,retryAt=null,marked=null;
+ let position=-1,queueLength=0,jump=null,endClip=null,retryAt=null,marked=null,activeVoice='';
  function describePassage(){
   passageText.textContent=doc.querySelector('#passage-query')?.value.trim()||chapterLabel().filter(Boolean).join(' ')||'Selected passage';
  }
@@ -716,6 +717,7 @@ function buildOTListen(doc,panel){
   details.setAttribute('aria-expanded',String(panel.open));
   quick.hidden=panel.open;
   dock.hidden=!panel.open&&!controller&&!doc.body.classList.contains('db-controls-collapsed');
+  voice.disabled=!!controller&&!paused;
   previous.disabled=!controller||position<=0;
   next.disabled=!controller||position<0||position>=queueLength-1;
  }
@@ -735,6 +737,13 @@ function buildOTListen(doc,panel){
  }
  function togglePlayback(){
   if(!controller){void playPassage();return}
+  if(paused&&voice.value!==activeVoice){
+   // Match NT: resume the exact verse at the approximate same fraction.
+   // A different voice needs freshly synthesized current and buffered clips.
+   const fraction=jump===null&&audio.hasAttribute('src')&&audio.duration>0&&Number.isFinite(audio.duration)
+    ?Math.min(.999,Math.max(0,audio.currentTime/audio.duration)):0;
+   void playPassage(Math.max(0,jump??position),fraction);return;
+  }
   paused=!paused;
   if(paused)audio.pause();
   else if(resumeWait)resumeWait();
@@ -863,10 +872,12 @@ function buildOTListen(doc,panel){
    return {text,ref:row.native_reference,id,display:row.layers.direct.text};
   });
  }
- function listenTo(blob,signal){
+ function listenTo(blob,signal,fraction=0){
   return new Promise((resolve,reject)=>{
    signal.throwIfAborted();revoke();clipURL=URL.createObjectURL(blob);audio.src=clipURL;audio.playbackRate=Number(rate.value);updateTimeline();
-   const clean=()=>{endClip=null;audio.removeEventListener('ended',end);audio.removeEventListener('error',error);signal.removeEventListener('abort',abort)};
+   const seek=()=>{if(Number.isFinite(audio.duration)&&audio.duration>0)audio.currentTime=fraction*audio.duration};
+   if(fraction>0){if(audio.readyState>=1)seek();else audio.addEventListener('loadedmetadata',seek,{once:true})}
+   const clean=()=>{endClip=null;audio.removeEventListener('loadedmetadata',seek);audio.removeEventListener('ended',end);audio.removeEventListener('error',error);signal.removeEventListener('abort',abort)};
    const end=()=>{clean();audio.removeAttribute('src');audio.load();revoke();updateTimeline();resolve()};const error=()=>{clean();reject(Error('Could not play the generated audio'))};
    const abort=()=>{clean();reject(new DOMException('Playback stopped','AbortError'))};
    endClip=()=>{audio.pause();end()};
@@ -874,9 +885,9 @@ function buildOTListen(doc,panel){
    audio.play().catch(()=>{if(!signal.aborted&&endClip){paused=true;status.textContent+=' · Press Resume to continue.';reflect()}});
   });
  }
- async function playPassage(from=0){
-  cancel();const current=new AbortController(),signal=current.signal;controller=current;choice.disabled=true;voice.disabled=true;manage.disabled=true;stop.disabled=false;
-  const selected=choice.value,selectedVoice=voice.value;
+ async function playPassage(from=0,fraction=0){
+  cancel();const current=new AbortController(),signal=current.signal;controller=current;choice.disabled=true;manage.disabled=true;stop.disabled=false;
+  const selected=choice.value,selectedVoice=activeVoice=voice.value;
   const profile=selected.startsWith('english')&&selectedVoice?profiles.find(p=>p.id===selectedVoice):null;
   const report=msg=>{if(controller===current)status.textContent=msg};
   reflect();
@@ -909,12 +920,12 @@ function buildOTListen(doc,panel){
     let result;if(buffered?.i===i)result=await buffered.result;
     else{if(buffered)await buffered.result;result=await prepare(i)}
     buffered=null;signal.throwIfAborted();
-    if(jump!==null){i=jump;jump=null;continue}
+    if(jump!==null){i=jump;jump=null;fraction=0;continue}
     if(!result.ok)throw result.error;
     await waitIfPaused(signal);signal.throwIfAborted();
-    if(jump!==null){i=jump;jump=null;continue}
+    if(jump!==null){i=jump;jump=null;fraction=0;continue}
     report('Playing '+verse.ref+' · '+(i+1)+' / '+verses.length);mark(verse);
-    const playing=listenTo(result.blob,signal);
+    const playing=listenTo(result.blob,signal,i===from?fraction:0);fraction=0;
     if(i+1<verses.length)buffered={i:i+1,result:prepare(i+1)};
     await playing;
     i=jump??i+1;jump=null;
