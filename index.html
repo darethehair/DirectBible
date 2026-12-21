@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.24">
+<meta name="directbible-version" content="0.3.25">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -501,31 +501,6 @@ function enforceVisualStandard(){
  panel.addEventListener('click',e=>{if(e.target.closest('#word-results a'))dismiss()});
 }
 // Existing on-device engines only. The OT reader supplies native verse IDs, never rewritten text.
-function dbConstrainAudioDock(doc,dock,findContent,anchorRight=false){
- const win=doc.defaultView;
- let current,queued=0;
- const resize=new win.ResizeObserver(queue);
- function update(){
-  queued=0;
-  const content=findContent();
-  if(content!==current){if(current)resize.unobserve(current);current=content;if(content)resize.observe(content)}
-  const r=content?.getBoundingClientRect(),vw=doc.documentElement.clientWidth;
-  if(!r||r.width<=0||!vw)return;
-  const left=Math.max(8,r.left),right=Math.max(8,vw-r.right);
-  if(!anchorRight)dock.style.left=left+'px';
-  dock.style.right=right+'px';
-  dock.style.maxWidth=Math.max(0,vw-left-right)+'px';
- }
- function queue(){if(!queued)queued=win.requestAnimationFrame(update)}
- const observer=new win.MutationObserver(queue);
- observer.observe(doc.documentElement,{attributes:true,attributeFilter:['data-width']});
- observer.observe(doc.body,{attributes:true,attributeFilter:['class']});
- const contentRoot=doc.querySelector('#passages')||doc.querySelector('main');
- if(contentRoot)observer.observe(contentRoot,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
- win.addEventListener('resize',queue);
- win.addEventListener('pagehide',()=>{resize.disconnect();observer.disconnect();win.removeEventListener('resize',queue);if(queued)win.cancelAnimationFrame(queued)},{once:true});
- queue();
-}
 function buildOTListen(doc,panel){
  const win=doc.defaultView;
  const el=(tag,text)=>{const n=doc.createElement(tag);if(text)n.textContent=text;return n};
@@ -634,11 +609,10 @@ function buildOTListen(doc,panel){
  const quick=el('button','▶ Play'),details=el('button','Voice'),miniStatus=el('span');
  for(const button of [quick,details])button.type='button';
  const dockStyle=el('style',
-  '#db-ot-audio-dock{position:fixed;inset:auto .75rem .65rem auto;z-index:30;display:flex;align-items:center;gap:.5rem;box-sizing:border-box;max-width:calc(100vw - 1.5rem);padding:.4rem .5rem;border:1px solid var(--line);border-radius:.75rem;background:var(--paper,var(--card,#fff));color:var(--ink,inherit);font:600 .82rem system-ui}'+
+  '#db-ot-audio-dock{display:flex;align-items:center;gap:.35rem;max-width:100%;min-width:0}'+
   '#db-ot-listen{width:min(30rem,calc(100vw - 2rem));padding:1rem;border-radius:1rem;border:1px solid var(--line);background:var(--paper,var(--card,#fff));color:var(--ink,inherit)}#db-ot-listen::backdrop{background:#0008}#db-ot-listen .lab-head{display:flex;justify-content:space-between;align-items:center}#db-ot-listen label{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:.65rem 0}#db-ot-listen button{min-height:42px;margin:.2rem .3rem .2rem 0}'+
   '#db-ot-audio-dock[hidden]{display:none!important}#db-ot-audio-dock button{min-height:42px;white-space:nowrap}#db-ot-audio-dock span{max-width:min(34vw,15rem);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#db-ot-audio-dock span:empty{display:none}');
- doc.head.append(dockStyle);dock.append(quick,miniStatus,details);doc.body.append(dock);
- dbConstrainAudioDock(doc,dock,()=>[compact,doc.querySelector('.study-card:not([hidden])'),doc.querySelector('#chapter-heading')].find(n=>n?.getClientRects().length),true);
+ doc.head.append(dockStyle);dock.append(quick,miniStatus,details);(doc.getElementById('db-reading-bar')||doc.body).append(dock);
  details.onclick=()=>{if(!panel.open)panel.showModal()};
  function reflect(){
   quick.textContent=controller?(paused?'▶ Resume':'⏸ Pause'):'▶ Play';
@@ -821,10 +795,22 @@ function buildOTListen(doc,panel){
     const model=await pocket(selected==='hebrew'?'hebrew':'english',signal,report,profile);
     runner=async text=>waveBlob(await model(text));
    }
+   let buffered=null;
+   async function prepare(i){
+    try{signal.throwIfAborted();return {ok:true,blob:await runner(verses[i].text)}}
+    catch(error){return {ok:false,error}}
+   }
    for(const [i,verse] of verses.entries()){
     signal.throwIfAborted();await waitIfPaused(signal);report('Preparing '+verse.ref+' · '+(i+1)+' / '+verses.length);
-    const blob=await runner(verse.text);signal.throwIfAborted();await waitIfPaused(signal);
-    report('Playing '+verse.ref+' · '+(i+1)+' / '+verses.length);await listenTo(blob,signal);
+    const result=await (buffered??prepare(i));
+    buffered=null;signal.throwIfAborted();
+    if(!result.ok)throw result.error;
+    await waitIfPaused(signal);signal.throwIfAborted();
+    report('Playing '+verse.ref+' · '+(i+1)+' / '+verses.length);
+    const playing=listenTo(result.blob,signal);
+    // One future clip only; surface its failure only when it is due.
+    if(i+1<verses.length)buffered=prepare(i+1);
+    await playing;
    }
    if(controller===current)cancel('Passage finished.');
   }catch(e){if(controller===current)cancel(e.message,true)}
@@ -1525,7 +1511,7 @@ function installReadingControls(){
  const controls=doc?.querySelector(nt?'.lookup':'#reader-controls'),header=doc?.querySelector('body > header');
  if(!controls||!header||doc.getElementById('db-reading-bar'))return;
  const style=doc.createElement('style');
- style.textContent='#db-reading-bar{position:sticky;top:0;z-index:12;display:flex;align-items:center;gap:.5rem;padding:.5rem max(1rem,calc((100% - 66rem)/2));background:var(--paper,var(--card,#fff));color:var(--ink,inherit);border-bottom:1px solid var(--line);font:600 .85rem system-ui}#db-reading-bar button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line,currentColor);border-radius:7px;padding:.45rem .65rem;cursor:pointer}#db-reading-bar .db-passage-step{display:contents}#db-reading-bar .db-position{flex:1;text-align:center;min-width:min-content;overflow-wrap:normal;word-break:normal}#db-reading-bar .db-short-step{display:none}@media(max-width:700px){#db-reading-bar{flex-wrap:wrap}#db-reading-bar .db-passage-step{display:flex;align-items:center;gap:.25rem;flex:1 1 15rem;min-width:min(100%,15rem);max-width:100%}#db-reading-bar .db-passage-step button{flex:none;min-width:44px;min-height:44px;padding:.4rem}#db-reading-bar .db-long-step{display:none}#db-reading-bar .db-short-step{display:inline}#db-reading-bar .db-position{min-width:min-content;white-space:normal}}html[data-theme="dark"] #db-reading-bar{background:var(--paper,var(--card,#202124))}body.db-controls-collapsed '+(nt?'.lookup':'#reader-controls')+'{display:none!important}';
+ style.textContent='#db-reading-bar{position:sticky;top:0;z-index:12;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.5rem max(1rem,calc((100% - 66rem)/2));background:var(--paper,var(--card,#fff));color:var(--ink,inherit);border-bottom:1px solid var(--line);font:600 .85rem system-ui}#db-reading-bar button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line,currentColor);border-radius:7px;padding:.45rem .65rem;cursor:pointer}#db-reading-bar .db-passage-step{display:contents}#db-reading-bar .db-position{flex:1;text-align:center;min-width:min-content;overflow-wrap:normal;word-break:normal}#db-reading-bar .db-short-step{display:none}@media(max-width:700px){#db-reading-bar{flex-wrap:wrap}#db-reading-bar .db-passage-step{display:flex;align-items:center;gap:.25rem;flex:1 1 15rem;min-width:min(100%,15rem);max-width:100%}#db-reading-bar .db-passage-step button{flex:none;min-width:44px;min-height:44px;padding:.4rem}#db-reading-bar .db-long-step{display:none}#db-reading-bar .db-short-step{display:inline}#db-reading-bar .db-position{min-width:min-content;white-space:normal}}html[data-theme="dark"] #db-reading-bar{background:var(--paper,var(--card,#202124))}body.db-controls-collapsed '+(nt?'.lookup':'#reader-controls')+'{display:none!important}';
  doc.head.append(style);
  const bar=doc.createElement('nav');bar.id='db-reading-bar';bar.setAttribute('aria-label','Quick reading navigation');
  const button=(label,fn)=>{const b=doc.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;bar.append(b);return b};
@@ -1545,6 +1531,7 @@ function installReadingControls(){
  long.setAttribute('aria-hidden','true');short.setAttribute('aria-hidden','true');b.replaceChildren(long,short);
  }
  header.after(bar);
+ const mini=doc.getElementById('db-ot-audio-dock');if(mini)bar.append(mini);
  const duplicates=doc.createElement('style');duplicates.id='db-hide-duplicate-navigation';duplicates.textContent='.verse-nav,.chapter-nav,.passage-nav{display:none!important}';doc.head.append(duplicates);
  function setCollapsed(value){doc.body.classList.toggle('db-controls-collapsed',value);toggle.setAttribute('aria-expanded',String(!value));toggle.textContent=value?'Show controls':'Hide controls';try{localStorage.setItem('directbible.controls.collapsed',String(value))}catch{}}
  let collapsed=false;try{collapsed=localStorage.getItem('directbible.controls.collapsed')==='true'}catch{}setCollapsed(collapsed);
@@ -2258,22 +2245,24 @@ function installNTLiveVoice(){
    const quick=doc.createElement('button');quick.id='db-audio-quick';quick.type='button';
    const rail=doc.createElement('button');rail.id='db-nt-quick-launch';rail.type='button';
    const style=doc.createElement('style');style.textContent=
-    '#audioDock{display:flex;align-items:flex-end;gap:.4rem}#audioDock[hidden],#db-audio-quick[hidden],#db-nt-quick-launch[hidden]{display:none!important}'+
-    '#db-audio-quick{pointer-events:auto;min-height:42px;white-space:nowrap;padding:.35rem .65rem}#db-nt-quick-launch{white-space:nowrap}';
-   doc.head.append(style);dock.prepend(quick);
-   dbConstrainAudioDock(doc,dock,()=>['#compactReading','#chapterView','#rangeView','main'].map(x=>doc.querySelector(x)).find(n=>n?.getClientRects().length));
+    '#audioDock.db-inline-audio{position:static;inset:auto;pointer-events:auto;box-sizing:border-box;max-width:var(--db-width,66rem);margin:auto;padding:.45rem var(--db-gutter,.75rem)}'+
+    '#audioDock.db-inline-audio:not(:has(details[open])),#audioDock[hidden],#db-audio-quick[hidden],#db-nt-quick-launch[hidden]{display:none!important}'+
+    '#db-audio-quick,#db-nt-quick-launch{min-height:42px;white-space:nowrap}';
+   doc.head.append(style);
+   rail.textContent='Voice';rail.setAttribute('aria-controls',panel.id);
    const sync=()=>{
     const label=play.textContent.trim();
-    for(const button of [quick,rail]){
-     button.textContent=(label==='Pause'?'⏸ ': '▶ ')+label;
-     button.setAttribute('aria-label',label+' narration');
-     button.disabled=play.disabled;
-    }
-    quick.hidden=panel.open;
-    rail.hidden=!doc.body.classList.contains('db-controls-collapsed')||!dock.hidden;
+    quick.textContent=(label==='Pause'?'⏸ ': '▶ ')+label;
+    quick.setAttribute('aria-label',label+' narration');
+    quick.disabled=play.disabled;
+    const visible=doc.body.classList.contains('db-controls-collapsed')||!dock.hidden;
+    quick.hidden=!visible||panel.open;
+    rail.hidden=!visible;
+    rail.disabled=launch.disabled;
+    rail.setAttribute('aria-expanded',String(!dock.hidden&&panel.open));
    };
-   quick.onclick=()=>play.click();
-   rail.onclick=()=>{launch.click();panel.open=false;play.click();sync()};
+   quick.onclick=()=>{if(dock.hidden){launch.click();panel.open=false}play.click();sync()};
+   rail.onclick=()=>{launch.click();sync()};
    function wireListen(){
     const listen=[...doc.querySelectorAll('.lab-tools button')].find(b=>b.textContent.trim()==='Listen');
     if(!listen||listen.dataset.dbDirectListen)return;
@@ -2290,9 +2279,10 @@ function installNTLiveVoice(){
     const offline=doc.getElementById('offlineAudio');
     if(offline&&manage.parentElement)manage.after(offline);
    }
-   const place=()=>{wireListen();const toolbar=doc.getElementById('db-reading-bar');if(toolbar&&!rail.isConnected){toolbar.append(rail);sync()}};
+   const place=()=>{wireListen();const toolbar=doc.getElementById('db-reading-bar');if(toolbar&&!rail.isConnected){toolbar.append(quick,rail);toolbar.after(dock);dock.classList.add('db-inline-audio');sync()}};
    const observer=new win.MutationObserver(()=>{place();sync()});
    observer.observe(play,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['disabled']});
+   observer.observe(launch,{attributes:true,attributeFilter:['disabled']});
    observer.observe(dock,{attributes:true,attributeFilter:['hidden']});
    observer.observe(doc.body,{childList:true,attributes:true,attributeFilter:['class']});
    panel.addEventListener('toggle',sync);

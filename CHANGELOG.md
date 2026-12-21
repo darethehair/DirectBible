@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.25] — 2026-12-20
+
+- Move Play and Voice to the reading toolbar so they do not cover Scripture. Prepare the next Old Testament verse during playback.
+
 ## [0.3.24] — 2026-12-20
 
 - Keep the narration controls within the reading column and play the actual displayed Old Testament chapter in Compact mode, honoring its chosen witness.
