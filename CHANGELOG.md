@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.31] — 2026-12-21
+
+- Expand Biblical History in World Context from 20 to 163 sourced entries, from Bronze Age Egypt and Mesopotamia through the Roman and New Testament era. Add period windows and distinguish reconstructions, uncertain dates, dated intervals, and artifacts. Preserve existing timeline links and offline operation.
+
 ## [0.3.30] — 2026-12-21
 
 - Use one Narration layout and one Manage voices recording/import dialog in both testaments. Keep NT listening ranges, prerecorded and offline audio, and OT’s native text choices.
