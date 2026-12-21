@@ -4,6 +4,8 @@ DirectBible main is the single authoritative AIDBT development baseline. BibleDo
 
 ## Shipped in the public reader
 
+- **Compact reading and Charts** (v0.3.33): one text picker in both readers, separate from multi-layer Study/Chapter preferences, and a shared responsive card menu.
+
 - **Great Isaiah Scroll**: independently selectable Hebrew witness alongside MT and LXX in Isaiah. Original, Transliteration, Literal English and Direct English, with occurrence hover links. The separate Isaiah 2:10 source-index gap is intentional. Optional photographs are provisional outside the approved Isaiah 1:2 pilot; preserve transcription and photograph provenance separately.
 - **Charts**: Hebrew Calendar & Festivals with the interactive wheel; Genesis Genealogies; Matthew and Luke's Genealogies of Jesus with two explicitly proposed harmonizations; Kings & Prophets; Divine Names & Titles; Historical Jerusalem; Historical Scripts & Manuscripts; and OT Quotations in the NT. See [live examples in the README](../README.md#try-directbible).
 - **Biblical History in World Context**: 163 sourced entries from the Bronze Age through Trajan, including competing Exodus proposals, Israel and Judah’s regnal chronology, prophets, Second Temple history and Roman/NT events. Seven synchronized lanes preserve shareable links, date guides and selection highlighting (v0.3.31). Desktop drag scrolling (v0.3.32) preserves date selection, native mobile swipes and vertical scroll, sticky lane labels, and keyboard navigation.

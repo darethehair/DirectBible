@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.32">
+<meta name="directbible-version" content="0.3.33">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -2639,9 +2639,130 @@ function manuscriptControlIds(key,name,view){
  const ids=routeManuscripts[key][name];
  return key==='nt'?[ids[view==='range'?1:0]]:ids;
 }
+const dbCompactOptions={direct:'Direct translation',original:'Original',transliteration:'Transliteration',literal:'Literal English'};
+function dbInstallCompactText(){
+ const d=reader.contentDocument,win=d.defaultView,nt=active==='nt';
+ const view=d.getElementById(nt?'compactView':'compact-prose'),prose=nt?d.getElementById('compactReading'):view;
+ const controls=d.querySelector(nt?'.lookup':'#reader-controls');
+ if(!view||!prose||!controls||d.getElementById('db-compact-text'))return;
+ const label=d.createElement('label'),pick=d.createElement('select'),status=d.createElement('small'),style=d.createElement('style');
+ label.id='db-compact-text-label';label.hidden=true;pick.id='db-compact-text';
+ label.append('Text',pick);status.id='db-compact-text-status';status.setAttribute('role','status');
+ for(const [k,v] of Object.entries(dbCompactOptions))pick.add(new win.Option(v,k));
+ pick.value=routePending?.display?.compactText||'direct';
+ style.textContent=`
+ #db-compact-text-label:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .7rem;margin:.65rem 0;font:600 .86rem system-ui}
+ #db-compact-text{min-height:2.35rem;max-width:100%;padding:.25rem .55rem;background:var(--paper,var(--card));color:var(--ink);border:1px solid var(--line);border-radius:.55rem}
+ #db-compact-text-status:not(:empty){display:block;margin:.15rem 0 .6rem}
+ .db-compact-choice .db-ot-layer-grid fieldset[data-db-layers],.db-compact-choice .layer-toggles{display:none!important}
+ #compact-prose bdi.db-compact-source,#compactReading .compact-text[lang=grc]{font-family:var(--original-font,"Noto Serif",serif)}
+ #compact-prose bdi.db-paleo-line{font-family:DBPhoenician,serif}
+ `;
+ d.head.append(style);
+ // Mount after the mode picker so the choice is visible without expanding a Study section.
+ const row=controls.querySelector(nt?'.mode-switch':'[aria-label="Reading mode"]');
+ if(nt&&row)row.after(label,status);
+ else controls.append(label,status);
+ if(nt){const caption=view.querySelector('.compact-toolbar > span');if(caption)caption.textContent='Continuous reading · editorial paragraphing'}
+ let rev=0,painted=[],otPromise;
+ const restore=()=>{for(const fn of painted)fn();painted=[]};
+ const loadOT=()=>{
+  if(!otPromise){const base=new URL('corpus.mjs',win.location.href);otPromise=import(base.href).then(m=>m.loadReaderCorpus(base.href)).catch(e=>{otPromise=null;throw e});}
+  return otPromise;
+ };
+ const ch=()=>d.getElementById(nt?'chapter':'chapter-select')?.value;
+ const book=()=>d.getElementById(nt?'book':'book-select')?.value;
+ async function render(){
+  const r=++rev,layer=pick.value;
+  const current=()=>r===rev&&!view.hidden&&d===reader.contentDocument;
+  restore();
+  label.hidden=view.hidden;d.body.classList.toggle('db-compact-choice',!view.hidden);
+  status.textContent='';prose.removeAttribute('aria-busy');
+  if(view.hidden||layer==='direct'||!prose.firstElementChild)return;
+  const chapter=ch(),b=book();
+  if(!/^\d+$/.test(chapter)||!b)return;
+  prose.setAttribute('aria-busy','true');
+  status.textContent='Loading '+dbCompactOptions[layer].toLowerCase()+'…';
+  try{
+   const changes=[];
+   if(nt){
+    if(!/^[a-z0-9-]+$/.test(b))throw Error('Invalid chapter');
+    const path='nt/data/'+b+'/'+chapter.padStart(2,'0')+'.json';
+    const verses=(await comparisonResource(path,()=>comparisonJSON(path))).verses;
+    if(!current())return;
+    const byNumber=new Map(verses.map(v=>[String(v.v),v]));
+    for(const span of prose.querySelectorAll('.compact-verse')){
+     const target=span.querySelector('.compact-text'),v=byNumber.get(span.id.slice('compact-v'.length));
+     if(!v||!target||target.textContent!==v.dgt)throw Error('Passage changed');
+     const text=layer==='original'?v.greek:layer==='literal'?v.literal:transliterateGreek(v.greek);
+     if(typeof text!=='string'||!text.trim())throw Error('Text unavailable');
+     changes.push(()=>{
+      target.textContent=text;if(layer==='original')target.lang='grc';
+      painted.push(()=>{target.textContent=v.dgt;target.removeAttribute('lang')});
+     });
+    }
+   }else{
+    const code=dbOTBookCodes()[b],corpus=await loadOT();
+    if(!current())return;
+    const byId=new Map(corpus.verses.map(v=>[v.id,v]));
+    const cards=corpus.correspondence.filter(c=>{
+     const first=byId.get(c.mt?.[0]);
+     return first?.id.split('/')[2]===code&&first.native_reference.match(/(\d+):/)?.[1]===chapter;
+    });
+    const cols=[...prose.querySelectorAll(':scope > section')].map(s=>{
+     const edition=s.querySelector('h3')?.textContent==='Hebrew MT'?'mt':'lxx';
+     return [s,edition,cards.flatMap(c=>c[edition])];
+    });
+    await corpus.loadVerses([...new Set(cols.flatMap(([, ,ids])=>ids))],current);
+    if(!current())return;
+    for(const [s,edition,ids] of cols){
+     const nodes=[...s.querySelectorAll('p')].flatMap(p=>[...p.childNodes].filter(n=>n.nodeType===3&&n.data!==' '));
+     if(nodes.length!==ids.length)throw Error('Passage mapping changed');
+     for(const [i,id] of ids.entries()){
+      const v=byId.get(id),target=nodes[i];
+      if(!v?.layers||target.data!==v.layers.direct.text)throw Error('Passage changed');
+      const mt=edition==='mt',aram=mt&&v.source_tokens.some(t=>t.language==='arc');
+      const script=mt?(d.getElementById('db-mt-script')?.value||'pointed'):'pointed';
+      const paleo=mt&&!aram&&script==='paleo';
+      const lang=mt?(aram?'arc':paleo?'phn':'he'):'grc';
+      const text=layer==='original'?displayMTScript(v.source_text,aram&&script==='paleo'?'pointed':script):v.layers[layer]?.text;
+      if(typeof text!=='string'||!text.trim())throw Error('Text unavailable');
+      changes.push(()=>{
+       const node=d.createElement('bdi');node.className='db-compact-source';node.textContent=text;
+       if(layer==='original'){node.lang=lang;node.dir=mt?'rtl':'ltr';if(paleo)node.classList.add('db-paleo-line')}
+       target.replaceWith(node);painted.push(()=>node.replaceWith(target));
+      });
+     }
+    }
+   }
+   if(!current())return;
+   if(!changes.length)throw Error('No matching text');
+   for(const update of changes)update();
+   // Put verse numbers at the start of each line when reading original MT.
+   if(!nt&&layer==='original')for(const col of prose.querySelectorAll(':scope > section')){
+    if(col.querySelector('h3')?.textContent!=='Hebrew MT')continue;
+    for(const p of col.querySelectorAll('p')){p.dir='rtl';p.style.textAlign='left';painted.push(()=>{p.removeAttribute('dir');p.style.textAlign=''})}
+   }
+   status.textContent='';
+  }catch{
+   if(!current())return;
+   restore();pick.value='direct';
+   status.textContent='That text isn’t available for this passage. Showing Direct translation.';
+  }finally{if(current())prose.removeAttribute('aria-busy')}
+ }
+ pick.addEventListener('change',()=>{void render();remember()});
+ d.addEventListener('change',e=>{if(e.target.id==='db-mt-script'&&!view.hidden)void render()});
+ const observer=new win.MutationObserver(()=>void render());
+ observer.observe(view,{attributes:true,attributeFilter:['hidden']});observer.observe(prose,{childList:true});
+ void render();
+}
+reader.addEventListener('load',()=>{try{dbInstallCompactText()}catch{}});
+
 function readRouteDisplay(q,key,view){
  const doc=reader.contentDocument;
  if(!doc)return;
+ const compact=doc.getElementById('db-compact-text');
+ if(compact&&!compact.parentElement.hidden&&compact.value!=='direct')q.set('text',compact.value);
  if(key==='ot'){
   const script=doc.getElementById('db-mt-script')?.value;
   if(routeScripts.includes(script))q.set('script',script);
@@ -2660,6 +2781,7 @@ function parseRouteDisplay(q,key){
  for(const edition of key==='nt'?['nt']:['mt','lxx']){
   selected.layers[edition]=parseRouteList(q.get(edition==='nt'?'layers':edition+'layers')??q.get('layers'),routeLayerNames);
  }
+ selected.compactText=Object.hasOwn(dbCompactOptions,q.get('text'))?q.get('text'):'direct';
  return selected;
 }
 function storeRouteDisplay(selected,key){
@@ -2883,20 +3005,39 @@ reader.addEventListener('load',()=>{try{
  const d=reader.contentDocument,bar=d.getElementById('db-reading-bar');
  if(!bar||d.getElementById('db-study-tools'))return;
  const menu=d.createElement('dialog');menu.id='db-study-menu';menu.setAttribute('aria-labelledby','db-study-heading');
- menu.style.cssText='width:min(420px,90vw);max-height:80vh;overflow:auto;background:var(--paper,var(--card,#fff));color:var(--ink,inherit);border:1px solid var(--line,#888);border-radius:12px;padding:1rem';
+ const chartStyle=d.createElement('style');chartStyle.textContent=`
+ #db-study-menu{box-sizing:border-box;width:min(41rem,calc(100% - 1.5rem));max-height:85vh;max-height:85dvh;overflow:auto;background:var(--paper,var(--card,#fff));color:var(--ink,inherit);border:1px solid var(--line,#888);border-radius:1rem;padding:clamp(.85rem,3vw,1.5rem);box-shadow:0 .75rem 2.5rem #0003}
+ #db-study-menu::backdrop{background:#0008}
+ #db-study-heading{margin:0 0 .3rem}
+ #db-study-menu p{color:var(--muted,var(--ink));margin:.3rem 0 1rem}
+ #db-study-menu .db-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+ #db-study-menu .db-chart-card{display:flex;flex-direction:column;gap:.33rem;align-items:flex-start;text-align:start;width:100%;min-height:4.65rem;padding:.7rem .85rem;color:var(--ink);background:var(--bg,var(--card));border:1px solid var(--line,#777);border-radius:.65rem;font:650 .93rem/1.25 system-ui;white-space:normal}
+ #db-study-menu .db-chart-card small{font:400 .78rem/1.35 system-ui;color:var(--muted,var(--ink))}
+ #db-study-menu .db-chart-card:hover{border-color:var(--accent);background:color-mix(in srgb,var(--paper,var(--card)) 88%,var(--accent))}
+ #db-study-menu button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ #db-study-close{display:block;margin:1rem 0 0 auto}
+ @media(max-width:470px){#db-study-menu .db-chart-grid{grid-template-columns:1fr}#db-study-menu .db-chart-card{min-height:3.4rem}}
+ `;d.head.append(chartStyle);
  const title=d.createElement('h2');title.id='db-study-heading';title.textContent='Charts';menu.append(title);
- const actions=d.createElement('div');actions.style.cssText='display:grid;gap:.6rem';menu.append(actions);
- const add=(id,label,action)=>{const b=d.createElement('button');b.id=id;b.type='button';b.textContent=label;b.onclick=()=>{menu.close();action()};actions.append(b);return b};
- add('dn-reader-link','Divine Names & Titles',open);
- add('j-reader-link','Historical Jerusalem',()=>document.dispatchEvent(new Event('directbible-open-jerusalem')));
- add('g-reader-link','Genealogies of Jesus',()=>document.dispatchEvent(new Event('directbible-open-genealogies')));
- add('hc-reader-link','Hebrew Calendar & Festivals',()=>document.dispatchEvent(new Event('directbible-open-calendar')));
- add('gf-reader-link','Genesis Genealogies',()=>document.dispatchEvent(new Event('directbible-open-genesis-family')));
- add('hs-reader-link','Historical Scripts & Manuscripts',()=>document.dispatchEvent(new Event('directbible-open-scripts')));
- add('qc-reader-link','OT Quotations in the NT',()=>document.dispatchEvent(new Event('directbible-open-quotations')));
- add('kp-reader-link','Kings & Prophets',()=>document.dispatchEvent(new Event('directbible-open-kings')));
- add('world-history-reader-link','Biblical History in World Context',()=>document.dispatchEvent(new Event('directbible-open-world-history')));
- add('db-study-close','Close',()=>{});
+ const caption=d.createElement('p');caption.textContent='Explore Scripture through timelines, maps, and comparisons.';menu.append(caption);
+ const actions=d.createElement('div');actions.className='db-chart-grid';menu.append(actions);
+ const add=(id,label,action,description)=>{
+  const b=d.createElement('button'),name=d.createElement('span'),detail=d.createElement('small');
+  b.id=id;b.className='db-chart-card';b.type='button';
+  name.id=id+'-title';name.textContent=label;detail.id=id+'-description';detail.textContent=description;
+  b.setAttribute('aria-labelledby',name.id);b.setAttribute('aria-describedby',detail.id);
+  b.append(name,detail);b.onclick=()=>{menu.close();action()};actions.append(b);
+ };
+ add('dn-reader-link','Divine Names & Titles',open,"Names and titles across Hebrew, Greek, and English");
+ add('j-reader-link','Historical Jerusalem',()=>document.dispatchEvent(new Event('directbible-open-jerusalem')),"Places and periods in the city’s history");
+ add('g-reader-link','Genealogies of Jesus',()=>document.dispatchEvent(new Event('directbible-open-genealogies')),"Compare the family lines in Matthew and Luke");
+ add('hc-reader-link','Hebrew Calendar & Festivals',()=>document.dispatchEvent(new Event('directbible-open-calendar')),"Months, seasons, and festival dates");
+ add('gf-reader-link','Genesis Genealogies',()=>document.dispatchEvent(new Event('directbible-open-genesis-family')),"Compare Hebrew and Greek lifespan timelines");
+ add('hs-reader-link','Historical Scripts & Manuscripts',()=>document.dispatchEvent(new Event('directbible-open-scripts')),"Writing systems and the witnesses that preserve them");
+ add('qc-reader-link','OT Quotations in the NT',()=>document.dispatchEvent(new Event('directbible-open-quotations')),"Read quoted passages and their sources side by side");
+ add('kp-reader-link','Kings & Prophets',()=>document.dispatchEvent(new Event('directbible-open-kings')),"Trace reigns, prophets, and key transitions");
+ add('world-history-reader-link','Biblical History in World Context',()=>document.dispatchEvent(new Event('directbible-open-world-history')),"Compare Scripture with dated rulers, events, and artifacts");
+ const closeMenu=d.createElement('button');closeMenu.id='db-study-close';closeMenu.type='button';closeMenu.textContent='Close';closeMenu.onclick=()=>menu.close();menu.append(closeMenu);
  const b=d.createElement('button');b.id='db-study-tools';b.type='button';b.textContent='Charts';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls',menu.id);b.onclick=()=>menu.showModal();bar.append(b);d.body.append(menu);
  }catch{}});
 async function searchNative(tr,query,mode){
