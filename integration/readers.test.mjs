@@ -521,7 +521,20 @@ try {
      await wp.setViewportSize({width:width===390?1370:390,height:900});
      await wp.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
      assert.equal((await firstAxes()).same,true,'Ticks must align after viewport resize');
+     await world.locator('#wh-window').selectOption('bronze');
+     await world.locator('#wh-list button[data-wh-item=exodus-early]').press('Enter');
+     assert.match(await world.locator('#wh-detail').innerText(),/Textual chronology \/ proposal/);
+     assert.equal(await world.locator('.wh-crosshair.wh-range').count(),1);
+     await world.locator('#wh-list button[data-wh-item=exodus-late]').press('Enter');
+     assert.match(await world.locator('#wh-detail').innerText(),/Ramesside/);
+     await world.locator('#wh-window').selectOption('kingdoms');
+     await world.locator('#wh-list button[data-wh-item=hezekiah]').press('Enter');
+     assert.match(await world.locator('#wh-detail').innerText(),/Young’s reconstruction/);
+     await world.locator('#wh-window').selectOption('roman');
+     await world.locator('#wh-list button[data-wh-item=paul-corinth]').press('Enter');
+     assert.equal(await world.locator('#wh-detail a[href="#nt/acts/18/12-17"]').count(),1);
      await world.locator('#wh-window').selectOption('all');
+     assert.equal(await world.locator('#wh-list button').count(),163);
      majors=await world.locator('.wh-tick-label').allTextContents();
      assert.ok(majors.includes('1 CE')&&majors.every(t=>!/^0 /.test(t)));
      await world.locator('#wh-list button[data-wh-item=samaria]').press('Enter');
@@ -535,11 +548,14 @@ try {
      await wc.setOffline(true);
      await world.locator('#wh-window').selectOption('all');
      await world.locator('#wh-kind').selectOption('artifact');
-     const four=world.locator('#wh-list button');
-     assert.equal(await four.count(),4);
+     const artifacts=world.locator('#wh-list button');
+     assert.equal(await artifacts.count(),11);
+     for(const id of ['merneptah','tel-dan','taylor-prism','cyrus-cylinder','gallio-inscription']){
+       assert.equal(await world.locator('#wh-list button[data-wh-item="'+id+'"]').count(),1);
+     }
      await world.locator('#wh-lane').selectOption('persia');
-     assert.equal(await four.count(),1);
-     await four.first().press('Enter');
+     assert.equal(await artifacts.count(),1);
+     await artifacts.first().press('Enter');
      await world.locator('#wh-detail').getByRole('heading',{name:'Cyrus Cylinder'}).waitFor();
      assert.match(await world.locator('#wh-detail').innerText(),/not a copy of the decree in Ezra/);
      await world.getByRole('button',{name:'Zoom to selection'}).click();
