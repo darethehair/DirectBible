@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.28] — 2026-12-21
+
+- Keep the OT Narrator dropdown stable during saved-voice refreshes so they cannot interrupt a selection.
+
 ## [0.3.27] — 2026-12-21
 
 - Change the OT narrator while paused, then resume the same verse at approximately the same spot.

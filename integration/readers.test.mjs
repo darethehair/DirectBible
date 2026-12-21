@@ -208,6 +208,82 @@ try {
      await toolbar.getByRole('button',{name:'Voice',exact:true}).click();
      const narrator=panel.getByRole('combobox',{name:'Narrator'}),audio=panel.locator('audio');
      await narrator.locator('option[value="qa-voice"]').waitFor({state:'attached'});
+     await narrator.evaluate(n=>{n.savedChoice=n.options[1]});
+     // The successful IndexedDB read is the barrier, not an arbitrary sleep.
+     await narrator.evaluate(n=>{n.refreshProbe=new Promise((resolve,reject)=>{
+      const indexed=n.ownerDocument.defaultView.indexedDB, open=indexed.open;
+      const timer=setTimeout(()=>{indexed.open=open;reject(Error('Saved voices did not refresh'))},3000);
+      indexed.open=function(...args){
+       const request=open.apply(this,args);
+       request.addEventListener('success',()=>{
+        const db=request.result,transaction=db.transaction;
+        db.transaction=function(...params){
+         const tx=transaction.apply(this,params);
+         tx.addEventListener('complete',()=>setTimeout(()=>{
+          clearTimeout(timer);indexed.open=open;resolve(n.savedChoice===n.options[1]);
+         },0),{once:true});
+         return tx;
+        };
+       },{once:true});
+       return request;
+      };
+     })});
+     await toolbar.getByRole('button',{name:'Voice',exact:true}).click();
+     await toolbar.getByRole('button',{name:'Voice',exact:true}).click();
+     const refreshed=await narrator.evaluate(n=>n.refreshProbe);
+     assert.equal(refreshed,true,'Reopening Narration must not remount unchanged saved-voice options');
+     await narrator.focus();
+     await narrator.evaluate(async n=>{
+      const w=n.ownerDocument.defaultView;
+      await new Promise((res,rej)=>{
+       const req=w.indexedDB.open('dgt-streaming-private-voice',1);
+       req.onerror=()=>rej(req.error);req.onsuccess=()=>{
+        const db=req.result,tx=db.transaction('voice','readwrite'),store=tx.objectStore('voice');
+        const get=store.get('profiles');
+        get.onsuccess=()=>store.put([...get.result,{...get.result[0],id:'qa-other',name:'Other QA'}],'profiles');
+        tx.oncomplete=()=>{db.close();res()};tx.onerror=()=>rej(tx.error);
+       };
+      });
+      // Signal a panel refresh without taking focus away from the narrator.
+      const indexed=w.indexedDB,open=indexed.open;
+      await new Promise((resolve,reject)=>{
+       const timer=setTimeout(()=>{indexed.open=open;reject(Error('Focused narrator did not refresh'))},3000);
+       indexed.open=function(...args){
+        const request=open.apply(this,args);
+        request.addEventListener('success',()=>{
+         const db=request.result,transaction=db.transaction;
+         db.transaction=function(...params){
+          const tx=transaction.apply(this,params);
+          tx.addEventListener('complete',()=>setTimeout(()=>{clearTimeout(timer);indexed.open=open;resolve()},0),{once:true});
+          return tx;
+         };
+        },{once:true});
+        return request;
+       };
+       n.closest('details').dispatchEvent(new w.Event('toggle'));
+      });
+     });
+     assert.equal(await narrator.locator('option[value="qa-other"]').count(),0,'Do not replace options while Narrator has focus');
+     await narrator.blur();
+     await narrator.locator('option[value="qa-other"]').waitFor({state:'attached'});
+     const listed=await narrator.locator('option').evaluateAll(o=>o.map(x=>x.value));
+     const afterReadFailure=await narrator.evaluate(async n=>{
+      const w=n.ownerDocument.defaultView,indexed=w.indexedDB,open=indexed.open;
+      await new Promise((resolve,reject)=>{
+       const timeout=setTimeout(()=>{indexed.open=open;reject(Error('No test refresh'))},3000);
+       indexed.open=()=>{
+        const req={error:new w.DOMException('Injected saved-voice read failure','UnknownError')};
+        setTimeout(()=>{
+         indexed.open=open;req.onerror();
+         setTimeout(()=>{clearTimeout(timeout);resolve()},0);
+        },0);
+        return req;
+       };
+       n.closest('details').dispatchEvent(new w.Event('toggle'));
+      });
+      return [...n.options].map(x=>x.value);
+     });
+     assert.deepEqual(afterReadFailure,listed,'A transient refresh error must not drop saved voices');
      await panel.getByRole('button',{name:'Play',exact:true}).click();
      await panel.getByText(/Playing Gen 1:1/).waitFor();
      await panel.getByRole('button',{name:'Next audio verse'}).click();

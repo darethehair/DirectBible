@@ -85,4 +85,4 @@ v0.3.24 keeps the mini-player inside the reading column and reads the actual OT 
 
 The v0.3.25 candidate moves audio controls to the reading toolbar and buffers one upcoming Old Testament verse. The New Testament keeps its existing audio queue.
 
-OT and NT share narration panel styling, playback speed, verse stepping and progress. Starting with v0.3.27, both let you switch narrators while paused and resume the current verse. NT keeps its prerecorded catalog and imports; OT retains its own native witness and chapter selection.
+OT and NT share narration panel styling, playback speed, verse stepping and progress. Starting with v0.3.27, both let you switch narrators while paused and resume the current verse. OT refreshes saved voices without replacing unchanged choices or interrupting an active dropdown. NT keeps its prerecorded catalog and imports; OT retains its own native witness and chapter selection.
