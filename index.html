@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.44">
+<meta name="directbible-version" content="0.3.45">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -4271,12 +4271,13 @@ page.innerHTML=`<style>
 #db-world-history :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #db-world-history a{color:var(--accent)}
 #db-world-history .wh-scroll{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:.75rem;background:var(--paper);touch-action:pan-x pan-y}
+#db-world-history .wh-scroll.wh-time-pan{touch-action:pan-y}
 #db-world-history .wh-zoom-controls{display:flex;gap:.35rem;align-items:center}
 #db-world-history .wh-zoom-controls button{min-width:44px;font-size:1.2rem;font-weight:700}
 @media(any-pointer:fine){
- #db-world-history .wh-scroll.wh-can-pan #wh-plot{cursor:grab;user-select:none}
+ #db-world-history .wh-scroll.wh-can-pan #wh-plot,#db-world-history .wh-scroll.wh-time-pan #wh-plot{cursor:grab;user-select:none}
  #db-world-history .wh-scroll.wh-panning #wh-plot,#db-world-history .wh-scroll.wh-panning .wh-mark{cursor:grabbing}
- #db-world-history .wh-can-pan .wh-mark{cursor:pointer}
+ #db-world-history .wh-can-pan .wh-mark,#db-world-history .wh-time-pan .wh-mark{cursor:pointer}
 }
 #db-world-history #wh-plot{position:relative;min-width:66rem;--lane-heading:8.5rem;--grid-major:color-mix(in srgb,var(--ink) 53%,transparent);--grid-minor:color-mix(in srgb,var(--ink) 24%,transparent)}
 #db-world-history .wh-axis,#db-world-history .wh-lane{display:grid;grid-template-columns:var(--lane-heading) minmax(0,1fr)}
@@ -4314,7 +4315,7 @@ page.innerHTML=`<style>
 <p>Compare selected events and rulers on a shared BCE/CE axis. This is a sourced introduction, not a complete chronology. Scripture, material evidence and interpretation are shown separately.</p>
 <div class="wh-controls"><label>Time window<select id="wh-window"></select></label><label>Lane<select id="wh-lane"></select></label><label>Show<select id="wh-kind"></select></label><button type="button" id="wh-zoom">Zoom to selection</button><div class="wh-zoom-controls" role="group" aria-label="Timeline zoom"><button type="button" id="wh-zoom-out" aria-label="Zoom out">−</button><button type="button" id="wh-zoom-in" aria-label="Zoom in">+</button></div></div>
 <p id="wh-count" role="status"></p>
-<p id="wh-pan-help">Drag or swipe sideways to pan; use Ctrl + mouse wheel, pinch, or − / + to zoom. Focus the timeline for arrow-key navigation.</p>
+<p id="wh-pan-help">Drag or swipe sideways to pan; at the edge of a zoomed view, keep dragging to move through years. Ctrl + mouse wheel, pinch, or − / + zooms. Left / right arrows also pan the focused timeline.</p>
 <div class="wh-scroll" role="region" aria-label="Synchronized horizontal timeline" aria-describedby="wh-pan-help" tabindex="0"><div id="wh-plot"></div></div>
 <p>Use a period window or lane filter to narrow the chart. Solid bars show durations, including reconstructed reigns; dashed bands show uncertain date windows rather than durations. Scripture links are comparisons unless the entry says it is based on a biblical chronology.</p>
 <section id="wh-detail" aria-label="Selected item" tabindex="-1"></section>
@@ -4323,50 +4324,64 @@ page.innerHTML=`<style>
 document.body.append(page);
 const $=id=>page.querySelector('#wh-'+id);
 const scrollFrame=$('plot').parentElement;
-let pan=null,ignoreMouseClick=false;
+let pan=null,ignorePanClick=false;
 function finishPan(e){
- if(pan?.id!==e.pointerId)return;
- pan=null;
+ if(!pan||e&&pan.id!==e.pointerId)return;
+ const done=pan;pan=null;
  scrollFrame.classList.remove('wh-panning');
+ if(scrollFrame.hasPointerCapture(done.id))scrollFrame.releasePointerCapture(done.id);
+ if(done.active&&done.changed)route();
 }
-// Only emulate panning for the primary mouse button. Native touchscreen,
-// trackpad, scrollbar and keyboard scrolling must remain independent.
+// A drag first scrolls any internal horizontal overflow; dragging past that
+// edge (or on a wide screen without overflow) shifts the time window itself.
 scrollFrame.addEventListener('pointerdown',e=>{
- if(e.pointerType!=='mouse'||!e.isPrimary||e.button!==0)return;
- ignoreMouseClick=false;
- if(!scrollFrame.classList.contains('wh-can-pan')||!$('plot').contains(e.target))return;
+ if(!e.isPrimary||e.button!==0||!['mouse','touch'].includes(e.pointerType))return;
+ ignorePanClick=false;
+ if(e.pointerType==='touch'&&!scrollFrame.classList.contains('wh-time-pan'))return;
+ if(!scrollFrame.classList.contains('wh-can-pan')&&!scrollFrame.classList.contains('wh-time-pan')||!$('plot').contains(e.target))return;
  const box=scrollFrame.getBoundingClientRect();
  if(e.clientY>=box.top+scrollFrame.clientTop+scrollFrame.clientHeight)return;
- pan={id:e.pointerId,x:e.clientX,y:e.clientY,left:scrollFrame.scrollLeft,active:false};
+ const [,begin,end]=bounds(data.get(state.id)),lo=internal(begin),hi=internal(end);
+ const width=$('plot').querySelector('.wh-axis .wh-track').clientWidth;
+ pan={id:e.pointerId,type:e.pointerType,x:e.clientX,y:e.clientY,left:scrollFrame.scrollLeft,max:scrollFrame.scrollWidth-scrollFrame.clientWidth,lo,hi,width,window:state.window,range:state.range,lastLo:lo,active:false,changed:false};
 });
 window.addEventListener('pointermove',e=>{
- if(pan?.id!==e.pointerId)return;
- if(!(e.buttons&1)){finishPan(e);return}
+ if(pan?.id!==e.pointerId||pinch)return;
+ if(pan.type==='mouse'&&!(e.buttons&1)){finishPan(e);return}
  const dx=e.clientX-pan.x,dy=e.clientY-pan.y;
  if(!pan.active){
   if(Math.max(Math.abs(dx),Math.abs(dy))<7)return;
-  ignoreMouseClick=true;
   if(Math.abs(dy)>=Math.abs(dx)){finishPan(e);return}
-  pan.active=true;
-  scrollFrame.setPointerCapture(e.pointerId);
-  scrollFrame.classList.add('wh-panning');
+  ignorePanClick=true;pan.active=true;scrollFrame.setPointerCapture(e.pointerId);scrollFrame.classList.add('wh-panning');
  }
- scrollFrame.scrollLeft=pan.left-dx;
- e.preventDefault();
+ const desired=pan.left-dx,left=Math.max(0,Math.min(pan.max,desired)),span=pan.hi-pan.lo;
+ const overflow=desired-left;
+ const lo=Math.max(fullLo,Math.min(fullHi-span,pan.lo+Math.round(overflow*span/Math.max(1,pan.width))));
+ if(lo!==pan.lastLo){
+  const top=page.scrollTop;
+  if(lo===pan.lo){state.window=pan.window;state.range=pan.range;$('window').value=state.window}
+  else setRange(lo,lo+span);
+  pan.changed=lo!==pan.lo;pan.lastLo=lo;render();page.scrollTop=top;
+ }
+ scrollFrame.scrollLeft=left;e.preventDefault();
 });
 window.addEventListener('pointerup',finishPan);
 window.addEventListener('pointercancel',finishPan);
-scrollFrame.addEventListener('lostpointercapture',finishPan);
-window.addEventListener('blur',()=>{
- pan=null;
- scrollFrame.classList.remove('wh-panning');
-});
+scrollFrame.addEventListener('lostpointercapture',e=>{if(e.target===scrollFrame)finishPan(e)});
+window.addEventListener('blur',()=>finishPan());
 scrollFrame.addEventListener('click',e=>{
- if(!ignoreMouseClick||e.detail===0||(e.pointerType&&e.pointerType!=='mouse'))return;
- ignoreMouseClick=false;
- e.preventDefault();
- e.stopImmediatePropagation();
+ if(!ignorePanClick||e.detail===0)return;
+ ignorePanClick=false;e.preventDefault();e.stopImmediatePropagation();
 },true);
+scrollFrame.addEventListener('keydown',e=>{
+ if(e.target!==scrollFrame||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ const direction=e.key==='ArrowRight'?1:-1,[,b,end]=bounds(data.get(state.id)),lo=internal(b),hi=internal(end),span=hi-lo;
+ const atEdge=direction<0?scrollFrame.scrollLeft<=1:scrollFrame.scrollLeft>=scrollFrame.scrollWidth-scrollFrame.clientWidth-1;
+ if(!atEdge||span>=fullHi-fullLo)return;
+ e.preventDefault();const start=Math.max(fullLo,Math.min(fullHi-span,lo+direction*Math.max(1,Math.round(span*.2))));
+ if(start===lo)return;
+ const top=page.scrollTop,left=scrollFrame.scrollLeft;setRange(start,start+span);render();scrollFrame.scrollLeft=left;page.scrollTop=top;route();
+});
 const node=(name,text,className)=>{const e=document.createElement(name);if(text)e.textContent=text;if(className)e.className=className;return e};
 const addOptions=(select,rows)=>rows.forEach(([id,label])=>select.append(new Option(label,id)));
 addOptions($('window'),[...Object.entries(horizons).map(([k,v])=>[k,v[0]]),['focus','Focused selection'],['custom','Custom zoom']]);
@@ -4427,7 +4442,7 @@ scrollFrame.addEventListener('wheel',e=>{
 const touchDistance=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
 scrollFrame.addEventListener('touchstart',e=>{
  if(e.touches.length!==2)return;
- e.preventDefault();pinch={distance:touchDistance(e.touches),ratio:1,x:(e.touches[0].clientX+e.touches[1].clientX)/2};pinchUntil=performance.now()+400;
+ e.preventDefault();finishPan();pinch={distance:touchDistance(e.touches),ratio:1,x:(e.touches[0].clientX+e.touches[1].clientX)/2};pinchUntil=performance.now()+400;
 },{passive:false});
 scrollFrame.addEventListener('touchmove',e=>{
  if(!pinch||e.touches.length!==2)return;
@@ -4555,6 +4570,7 @@ function render(){
  for(const e of points){const li=node('li'),button=node('button',label(e),'wh-event');activate(button,e);button.style.setProperty('--lane',laneInfo.get(e.lane)[1]);li.append(button);$('list').append(li)}
  if(!points.length)$('list').append(node('li','No entries match these filters.'));
  scrollFrame.classList.toggle('wh-can-pan',scrollFrame.scrollWidth>scrollFrame.clientWidth+1);
+ scrollFrame.classList.toggle('wh-time-pan',hi-lo<fullHi-fullLo);
  highlight(selected,false);detail(selected,false);
 }
 function route(){const windowToken=state.window==='custom'?'range.'+state.range.join('.'):state.window;writeRoute('#charts/world-history/'+[windowToken,state.lane,state.kind,state.id].join('~'))}
