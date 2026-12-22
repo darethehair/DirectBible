@@ -860,37 +860,59 @@ self.onmessage=({data:d})=>{
  }
 
  for(const width of [1280,390]){
- const ctx=await browser.newContext({viewport:{width,height:900},colorScheme:width===390?'dark':'light',serviceWorkers:'block'});
+ const ctx=await browser.newContext({viewport:{width,height:900},hasTouch:width===390,colorScheme:width===390?'dark':'light',serviceWorkers:'block'});
  try{
   const p=await ctx.newPage();
-  const f=p.frameLocator('#db-plan-frame'),get=id=>f.locator(id), cal=get('#plan-calendar');
-  const select=(date)=>f.getByRole('button',{name:'Read '+date,exact:true});
-  const mark=(date)=>f.getByRole('button',{name:'Reading completed for '+date,exact:true});
+  const f=p.frameLocator('#db-plan-frame'),get=id=>f.locator(id),cal=get('#plan-calendar');
+  const date=iso=>get('[data-cal-date="'+iso+'"]');
+  const tap=locator=>width===390?locator.tap():locator.click();
   await p.goto(root+'#plans?scope=ot&order=canonical&start=2028-02-27&days=12&day=1');
   await get('#pages .prose').first().waitFor({timeout:25000});
   const selected=get('#pages h2');assert.match(await selected.innerText(),/Day 1 · 2028-02-27/);
   await cal.locator('summary').click();
+  await get('#cal-month').getByText('February 2028',{exact:true}).waitFor({timeout:25000});
   assert.equal(await get('#cal-month').innerText(),'February 2028');
   assert.equal(await get('#cal-prev').isEnabled(),false);
-  const leap='Tuesday, February 29, 2028';
-  const pin=mark(leap);assert.equal(await pin.getAttribute('aria-pressed'),'false');
-  await pin.click();assert.equal(await pin.getAttribute('aria-pressed'),'true');
-  assert.match(await selected.innerText(),/Day 1 ·/);
-  await select(leap).press('Enter');await p.waitForURL(/day=3/);
-  await get('#read').getByText('Undo day completion',{exact:true}).waitFor({timeout:25000});
-  assert.equal(await select(leap).getAttribute('aria-current'),'true');
+  const leap=date('2028-02-29'),first=date('2028-02-27');
+  assert.equal(await leap.count(),1);
+  assert.equal(await get('#cal-days button').count(),3);
+  assert.equal(await leap.getAttribute('data-completed'),'false');
+  assert.equal(await leap.getAttribute('aria-pressed'),null);
+  assert.equal(await first.getAttribute('aria-current'),'true');
+  const size=await leap.boundingBox();assert.ok(size.height>=44&&size.width>=32,'single touch target must be large');
+  await tap(leap);await p.waitForURL(/day=3/);
+  await get('#read').getByText('Mark day read',{exact:true}).waitFor({timeout:25000});
+  assert.equal(await leap.getAttribute('aria-current'),'true');
+  assert.equal(await leap.getAttribute('aria-pressed'),'false');
+  assert.equal(await leap.locator('.calendar-completion').isVisible(),false);
+  assert.match(await selected.innerText(),/Day 3 · 2028-02-29/);
+  await tap(leap);assert.equal(await leap.getAttribute('aria-pressed'),'true');
+  assert.equal(await leap.locator('.calendar-completion').isVisible(),true);
+  await get('#read').getByText('Undo day completion',{exact:true}).waitFor();
+  assert.match(await get('#cal-note').innerText(),/Marked read/);
+  // Selecting another day or returning to a completed date never toggles it.
+  await first.press('Enter');await p.waitForURL(/day=1/);
+  await get('#read').getByText('Mark day read',{exact:true}).waitFor();
+  assert.equal(await leap.getAttribute('data-completed'),'true');
+  assert.equal(await leap.getAttribute('aria-pressed'),null);
+  await leap.press('Enter');await p.waitForURL(/day=3/);
+  await get('#read').getByText('Undo day completion',{exact:true}).waitFor();
+  assert.equal(await leap.getAttribute('aria-pressed'),'true');
   await get('#cal-next').click();assert.equal(await get('#cal-month').innerText(),'March 2028');
   assert.equal(await get('#cal-next').isEnabled(),false);
   assert.match(await selected.innerText(),/Day 3 · 2028-02-29/);
   await p.reload();await get('#read').getByText('Undo day completion',{exact:true}).waitFor({timeout:25000});
-  await cal.locator('summary').click();assert.equal(await pin.getAttribute('aria-pressed'),'true');
-  await ctx.setOffline(true);await pin.click();assert.equal(await pin.getAttribute('aria-pressed'),'false');
+  await cal.locator('summary').click();await leap.waitFor();assert.equal(await leap.getAttribute('aria-pressed'),'true');
+  await ctx.setOffline(true);await tap(leap);assert.equal(await leap.getAttribute('aria-pressed'),'false');
   await get('#read').getByText('Mark day read',{exact:true}).waitFor();
+  // Existing explicit completion button updates the same square.
+  await leap.press('Enter');await get('#read').getByText('Undo day completion',{exact:true}).waitFor();
+  await get('#read').click();assert.equal(await leap.getAttribute('aria-pressed'),'false');
   await ctx.setOffline(false);
   const layout=await get('body').evaluate(el=>({view:el.clientWidth,scroll:el.scrollWidth}));assert.ok(layout.scroll<=layout.view);
   await p.goto(root+'#plans/sequence?scope=ot');await get('#pages .prose').first().waitFor({timeout:25000});
   assert.equal(await cal.isVisible(),false);
-  console.log(width+'px: keyboard date selection, leap day, month navigation, persisted completion, offline undo, and chronological separation passed');
+  console.log(width+'px: single date square, select then toggle, touch/keyboard, leap day, persistence, offline undo, and explicit completion button passed');
  }finally{await ctx.close()}
  }
 
