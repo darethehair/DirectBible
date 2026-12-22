@@ -6,7 +6,7 @@
 
 **66 books · 1,189 chapters · Hebrew, Aramaic and Greek**
 
-**Live version: v0.3.45** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/2945495edc873b4da6db3b8678a22259b93cd0a3)
+**Live version: v0.3.46** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/178e2ef48d4944627ab58515f06a58cd487fe513)
 
 [**📖 Open the Bible reader →**](https://darethehair.github.io/DirectBible/)
 
@@ -67,7 +67,9 @@ In either testament, **Listen** opens the player. Choose a passage and voice, th
 
 Both readers use the same Narration layout and Manage voices dialog. NT also has an editable listening range and prerecorded/offline audio. OT reads the selected passage and offers a Read aloud text selector. Named personal English voices are available to both readers on the same browser. **Manage voices** lets you record or import a sample, listen back, name it and select **Save & use voice** without starting playback. Only record your own voice or a voice you have explicit permission to use. Samples stay on the device. The first substantial [on-device model download](https://darethehair.github.io/DirectBible/nt/streaming-lab/licenses/) requires consent and internet. Existing NT prerecorded audio remains separate from live voices.
 
-**Genesis 1 MT prerecorded pilot:** [open Genesis 1 in MT](https://darethehair.github.io/DirectBible/#ot/genesis/1?view=compact&reading=mt), then use **Listen → Narrator → Darethehair · Recorded MT English**. The 31 consented synthetic recordings stream or can be explicitly saved offline. Only Genesis 1 MT is included. Live and prerecorded narrators are grouped separately; pause to change the Read aloud witness, then resume at the corresponding verse. [Source and redistribution scope](https://github.com/darethehair/DirectBible/blob/2945495edc873b4da6db3b8678a22259b93cd0a3/docs/GENESIS-MT-AUDIO-PILOT.md).
+**Genesis 1 MT prerecorded pilot:** [open Genesis 1 in MT](https://darethehair.github.io/DirectBible/#ot/genesis/1?view=compact&reading=mt), then use **Listen → Narrator → Darethehair · Recorded MT English**. The 31 consented synthetic recordings stream or can be explicitly saved offline. Only Genesis 1 MT is included. Live and prerecorded narrators are grouped separately; pause to change the Read aloud witness, then resume at the corresponding verse. [Source and redistribution scope](https://github.com/darethehair/DirectBible/blob/178e2ef48d4944627ab58515f06a58cd487fe513/docs/GENESIS-MT-AUDIO-PILOT.md).
+
+**Recorded book packs (NT and OT):** open **Listen → Recorded audio packs** (in the NT, within Offline audio). Import a compatible book ZIP to use checked recorded clips without running speech synthesis. The app validates each native reference, current English text and audio checksum; it refuses corrupted/stale recordings rather than substituting another witness. Imported clips can play offline when Scripture is also cached. In either reader, **Find book downloads** checks the official DirectBible-Audio catalog only when requested and offers a direct download link; new downloadable collections will appear only after verified publication. The original NT streaming catalog and the Genesis 1 MT pilot remain available. Import only audio you are authorized to use. This release adds the mechanism, not a new public full-OT recording collection.
 
 ## Read the ancient manuscripts
 
