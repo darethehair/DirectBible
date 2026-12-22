@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.46] — 2026-12-22
+
+- Support verified locally imported OT recorded book ZIPs, use the existing NT narrator ZIP format with fresh playback validation, and offer an opt-in official book-pack download catalog. Preserve existing NT streaming and Genesis pilot.
+
 ## [0.3.45] — 2026-12-22
 
 - Drag or swipe the world-history timeline through earlier and later years when zoomed, including on wide screens; continue past horizontal scroll edges and support keyboard panning.
