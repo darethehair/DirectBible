@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.42] — 2026-12-22
+
+- Default reading-plan playback to Compact for only the scheduled passage. Switch between Compact and Chapter-style details without reopening a chapter, discarding the selected range, or interrupting paused narration.
+
 ## [0.3.41] — 2026-12-22
 
 - Add Play day’s Direct English to reading plans, advancing through the day’s exact passage ranges with the normal narrator, stopping on incomplete audio and retaining manual completion. Keep active OT/NT narrated verses below sticky controls.

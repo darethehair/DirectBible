@@ -38,6 +38,24 @@ self.onmessage=({data:d})=>{
    // Use actual decoded audio but shorten the test by dispatching the last
    // verse ends. The normal player owns the queue and status transitions.
    const d=f.locator('#db-ot-listen'),a=d.locator('audio');
+   await f.locator('body.db-plan-compact').waitFor();
+   assert.equal(await f.locator('#db-plan-compact .db-plan-verse').count(),31);
+   assert.equal(await f.locator('#db-plan-compact .db-audio-current[data-verse-id="mt/wlc/Gen/1/1"]').count(),1);
+   await d.getByRole('button',{name:'Pause',exact:true}).click();
+   const paused=await a.evaluate(n=>({src:n.src,time:n.currentTime,paused:n.paused}));
+   assert.equal(paused.paused,true);
+   const planRange=await f.locator('#db-plan-listening').innerText();
+   await f.locator('[data-view="chapter"]').click();
+   assert.equal(await f.locator('#db-plan-compact').isVisible(),false);
+   assert.equal(await f.locator('body.range-mode').count(),1);
+   assert.equal(await f.locator('#chapter-heading').innerText(),'Genesis 1:1-31');
+   await f.locator('[data-view="compact"]').click();
+   assert.equal(await f.locator('#db-plan-compact .db-plan-verse').count(),31);
+   assert.equal(await f.locator('#db-plan-listening').innerText(),planRange);
+   assert.equal(await f.locator('#db-plan-compact .db-audio-current[data-verse-id="mt/wlc/Gen/1/1"]').count(),1);
+   assert.deepEqual(await a.evaluate(n=>({src:n.src,time:n.currentTime,paused:n.paused})),paused);
+   await d.getByRole('button',{name:'Resume',exact:true}).click();
+   console.log(width,'PASS OT defaults Compact; changing Chapter/Compact preserves exact range and paused clip');
    for(let i=1;i<=31;i++){
     await d.getByText(new RegExp('Playing Gen 1:'+i+' · Darethehair')).waitFor({timeout:20000});
     await a.evaluate(n=>n.dispatchEvent(new Event('ended')));
@@ -48,6 +66,23 @@ self.onmessage=({data:d})=>{
    await plan.locator('#pages .prose').first().waitFor({timeout:30000});
    assert.equal(await plan.locator('#read').innerText(),'Mark day read');
    console.log(width,'PASS day queue advances and returns without marking read');
+   // Use a partial chapter plan, not Genesis 1:1-31, to catch the original
+   // accidental full-chapter expansion regardless of the display mode.
+   await p.goto(root+'#plans?scope=ot&order=canonical&start=2027-01-01&days=1500&day=1');
+   const title=await plan.locator('#pages .prose h3 a').first().innerText({timeout:30000});
+   const range=title.match(/Genesis 1:1–(\d+)/);assert.ok(range&&+range[1]<31,title);
+   await plan.locator('#play-day').click({timeout:30000});
+   await f.locator('#db-plan-compact').waitFor({timeout:30000});
+   await f.locator('#db-ot-listen').getByText(/Playing Gen 1:1 · Darethehair/).waitFor({timeout:30000});
+   assert.equal(await f.locator('#db-plan-compact .db-plan-verse').count(),+range[1]);
+   await f.locator('#db-ot-listen').getByRole('button',{name:'Pause',exact:true}).click();
+   await f.locator('[data-view="chapter"]').click();
+   await f.locator('[data-view="compact"]').click();
+   assert.equal(await f.locator('#db-plan-compact .db-plan-verse').count(),+range[1]);
+   assert.match(await f.locator('#db-plan-listening').innerText(),new RegExp('Genesis 1:1-'+range[1]));
+   await f.locator('#db-ot-listen').getByRole('button',{name:'Resume',exact:true}).click();
+   await f.locator('#db-plan-listening').getByRole('button',{name:'Return to plan'}).click();
+   console.log(width,'PASS partial OT range stays partial after pause and mode toggles');
    // NT uses its existing chosen prerecorded narrator and exact native range.
    // The intercepted Opus is only a QA fixture; requested filenames prove routing.
    const clip=await (await p.request.get(root+'ot-recorded-pilot/001.opus')).body(),ntRequests=[];
@@ -63,6 +98,19 @@ self.onmessage=({data:d})=>{
    await p.waitForFunction(()=>{const d=document.querySelector('#reader').contentDocument;return d.querySelector('#audioPlay')?.textContent==='Pause'&&d.querySelector('#audioSummary')?.textContent.includes('Matthew 1:1')},{},{timeout:30000});
    assert.ok(ntRequests.some(u=>u.endsWith('/slot-02/Matt/001/001.opus')));
    assert.equal(await f.locator('#audioPassage').inputValue(),'Matthew 1:1-25');
+   await f.locator('body.db-plan-compact').waitFor();
+   assert.equal(await f.locator('#rangeReading .db-plan-verse').count(),25);
+   await f.locator('#audioPlay').getByText('Pause',{exact:true}).click();
+   const ntAudio=await f.locator('#recordedAudio').evaluate(a=>({src:a.src,time:a.currentTime,paused:a.paused}));
+   await f.locator('[data-mode="chapter"]').click();
+   assert.equal(await f.locator('#rangeView').isVisible(),true);
+   await f.locator('[data-mode="compact"]').click();
+   assert.equal(await f.locator('#rangeReading .db-plan-verse').count(),25);
+   assert.equal(await f.locator('#rangeReading .audio-current').count(),1);
+   assert.equal(await f.locator('#audioPassage').inputValue(),'Matthew 1:1-25');
+   assert.deepEqual(await f.locator('#recordedAudio').evaluate(a=>({src:a.src,time:a.currentTime,paused:a.paused})),ntAudio);
+   await f.locator('#audioPlay').getByText('Resume',{exact:true}).click();
+   console.log(width,'PASS NT mode toggle preserves paused exact range and clip');
    await f.locator('#db-plan-listening').getByRole('button',{name:'Return to plan'}).click();
    await plan.locator('#read').getByText('Mark day read',{exact:true}).waitFor({timeout:30000});
    console.log(width,'PASS NT plan uses selected prerecorded narrator and exact range');
