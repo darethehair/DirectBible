@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.41">
+<meta name="directbible-version" content="0.3.42">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -894,6 +894,7 @@ function buildOTListen(doc,panel){
   if(win.Highlight)win.CSS.highlights?.set('db-narrated',new win.Highlight(r));
   if(autoScroll.checked)dbKeepNarratedVisible(doc,r.getBoundingClientRect());
  }
+ doc.addEventListener('db-plan-presentation',()=>{if(controller&&marked&&activeVerses[position])mark(activeVerses[position])});
  function step(direction){
   const n=(jump??position)+direction;
   if(!controller||n<0||n>=queueLength)return;
@@ -3121,7 +3122,7 @@ document.body.append(dbPlanFrame);
 let dbPlanReturn='',dbPlanReady=false,dbPlanPlayback=null;
 function dbEndPlanPlayback(session,returnToPlan=false){
  if(dbPlanPlayback!==session)return;
- session.observer?.disconnect();session.visibility?.disconnect();if(session.timer)clearTimeout(session.timer);
+ session.observer?.disconnect();session.visibility?.disconnect();session.presentationCleanup?.();if(session.timer)clearTimeout(session.timer);
  dbPlanPlayback=null;
  reader.contentDocument?.getElementById('db-plan-listening')?.remove();
  if(reader.contentDocument?.documentElement)delete reader.contentDocument.documentElement.dataset.dbPlanAudio;
@@ -3131,7 +3132,7 @@ function dbEndPlanPlayback(session,returnToPlan=false){
 }
 function dbPlayPlanRange(session){
  if(dbPlanPlayback!==session)return;
- session.observer?.disconnect();session.visibility?.disconnect();
+ session.observer?.disconnect();session.visibility?.disconnect();session.presentationCleanup=null;
  const item=session.queue[session.position];
  if(!item){dbPlanPlayback=null;writeRoute(session.plan,true);applyRoute();return}
  session.serial=routeSerial+1;
@@ -3145,8 +3146,132 @@ function dbBeginPlanPlayback(queue,plan){
    !['mt','lxx','nt'].includes(item.witness)||!Array.isArray(item.ids)||!item.ids.length||item.ids.length>40||item.ids.some(id=>typeof id!=='string'||! /^(?:mt\/wlc|nt)\/[A-Za-z0-9-]+\/\d+\/\d+(?:\/p\d+)?$/.test(id))||!Array.isArray(item.audioIds)||!item.audioIds.length||item.audioIds.some(id=>typeof id!=='string'||! /^(?:mt\/wlc|lxx\/swete(?:-old-greek)?|nt)\/[A-Za-z0-9-]+\/\d+\/\d+(?:\/p\d+)?$/.test(id)))return;
  }
  if(dbPlanPlayback)dbEndPlanPlayback(dbPlanPlayback);
- const session={queue,plan,position:0,serial:0,observer:null,visibility:null,timer:null};
+ const session={queue,plan,position:0,serial:0,observer:null,visibility:null,timer:null,presentation:'compact',presentationCleanup:null};
  dbPlanPlayback=session;dbPlayPlanRange(session);
+}
+// During day playback the native reader remains in exact range mode. Compact
+// changes only the presentation; it neither reopens a chapter nor rebuilds
+// the running audio queue. The normal reader modes are unchanged elsewhere.
+async function dbPlanRangePresentation(doc,item,session){
+ const win=doc.defaultView,nt=item.witness==='nt';
+ const current=()=>dbPlanPlayback===session&&reader.contentDocument===doc;
+ const selector=nt?'[data-mode]':'[data-view]';
+ const controls=doc.querySelector(nt?'.mode-switch':'[aria-label="Reading mode"]');
+ if(!controls)return false;
+ const buttons=[...controls.querySelectorAll(selector)];
+ const compact=buttons.find(b=>(nt?b.dataset.mode:b.dataset.view)==='compact');
+ const chapter=buttons.find(b=>(nt?b.dataset.mode:b.dataset.view)==='chapter');
+ if(!chapter||!compact)return false;
+ const nativeRoot=doc.getElementById(nt?'rangeReading':'passages');
+ if(!nativeRoot)return false;
+ const wanted=item.audioIds;
+ const lines=new Map();
+ if(nt){
+  const groups=new Map();
+  for(const id of wanted){
+   const [,slug,ch,v]=id.split('/');
+   const key=slug+'/'+ch;
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push({id,slug,ch,v});
+  }
+  for(const group of groups.values()){
+   const {slug,ch}=group[0],path='nt/data/'+slug+'/'+ch.padStart(2,'0')+'.json';
+   const {verses}=await comparisonResource(path,()=>comparisonJSON(path));
+   if(!current())return false;
+   const byNumber=new Map(verses.map(v=>[String(v.v),v.dgt]));
+   for(const {id,v} of group){const text=byNumber.get(v);if(typeof text!=='string'||!text.trim())return false;lines.set(id,text)}
+  }
+ }else{
+  const byId=new Map([...nativeRoot.querySelectorAll('.study-card:not([hidden]) section[data-verse-id]')].map(n=>[n.dataset.verseId,n]));
+  for(const id of wanted){
+   const line=byId.get(id)?.querySelector('.layer-direct');
+   const text=line?.textContent;
+   if(typeof text!=='string'||!text.trim())return false;
+   lines.set(id,text);
+  }
+ }
+ if(!current()||lines.size!==wanted.length)return false;
+ const el=(name,text)=>{const n=doc.createElement(name);if(text!==undefined)n.textContent=text;return n};
+ const verseLine=(id,text)=>{
+  const node=el('span');node.className='db-plan-verse';
+  node.dataset.planVerse=id;
+  const number=el('sup',id.split('/')[nt?3:4]+(nt?'':id.split('/')[5]||''));
+  number.className='db-plan-verse-number';node.append(number,' ',text,' ');
+  return node;
+ };
+ // Native NT range articles retain their original IDs and highlight events,
+ // so the native player and scroll correction continue to target them.
+ // Native OT cards stay mounted but are hidden visually; the compact verse
+ // targets the exact IDs already used by the existing OT player.
+ const projection=nt?null:el('section');
+ if(projection){
+  projection.id='db-plan-compact';projection.hidden=true;
+  const title=el('h3',item.witness==='lxx'?'Greek LXX · Direct English':'Hebrew MT · Direct English');
+  const paragraph=el('p');
+  for(const [id,text] of lines){const node=verseLine(id,text);node.dataset.verseId=id;paragraph.append(node)}
+  projection.append(title,paragraph);const heading=doc.getElementById('chapter-heading');if(heading)heading.after(projection);else nativeRoot.prepend(projection);
+ }
+ function paintNT(){
+  if(!nt)return;
+  for(const article of nativeRoot.querySelectorAll('.range-verse')){
+   const id='nt/'+article.dataset.rangeKey;
+   if(!lines.has(id)||article.querySelector(':scope > .db-plan-verse'))continue;
+   article.append(verseLine(id,lines.get(id)));
+  }
+ }
+ paintNT();
+ const style=el('style');style.id='db-plan-compact-style';style.textContent=`
+ #db-plan-compact[hidden]{display:none!important}
+ #db-plan-compact{max-width:var(--db-width,66rem);margin:1rem auto;padding:.85rem 1.1rem;background:var(--paper,var(--card,#fff));border:1px solid var(--line,#888);border-radius:12px;font-family:var(--english-font,Georgia,serif);font-size:calc(1.12rem * var(--english-scale,1));line-height:1.8;overflow-wrap:anywhere}
+ #db-plan-compact h3{font:600 .95rem system-ui;margin:.15rem 0 .6rem;color:var(--muted)}
+ #db-plan-compact p{margin:.15rem 0}
+ .db-plan-verse-number{color:var(--muted);font:600 .66em system-ui;margin-right:.1em}
+ .db-plan-compact #passages .study-card{display:none!important}
+ .db-plan-compact #rangeReading{display:block!important;max-width:var(--db-width,66rem);margin:auto;line-height:1.8;font-family:var(--english-font,Georgia,serif);font-size:calc(1.12rem * var(--english-scale,1));padding:.8rem 1rem;box-sizing:border-box}
+ .db-plan-compact #rangeReading .range-verse{display:inline!important;border:0!important;padding:0!important;margin:0!important;background:none;box-shadow:none}
+ .db-plan-compact #rangeReading .range-verse > :not(.db-plan-verse){display:none!important}
+ #rangeReading .db-plan-verse{display:none}
+ .db-plan-compact #rangeReading .db-plan-verse{display:inline!important}
+ .db-plan-compact #rangeReading .audio-current .db-plan-verse{background:color-mix(in srgb,var(--accent) 26%,var(--paper));color:var(--ink)}
+ .db-plan-compact .layer-toggles,.db-plan-compact .db-ot-layer-grid fieldset[data-db-layers],.db-plan-compact #rangeManuscript,.db-plan-compact .db-inline-manuscript{display:none!important}
+ `;
+ doc.head.append(style);
+ const note=el('small','Scheduled passage only · Direct English');note.id='db-plan-presentation-note';note.style.cssText='display:block;color:var(--muted);margin:.35rem 0';controls.after(note);
+ const snapshots=buttons.map(b=>[b,b.hidden,b.getAttribute('aria-pressed'),b.title]);
+ // Study/chronological would change the native selection. Keep the two
+ // useful range presentations; Return to plan ends the listening session.
+ for(const b of buttons)if(b!==compact&&b!==chapter)b.hidden=true;
+ function setPresentation(mode){
+  if(!current())return;
+  session.presentation=mode;
+  const on=mode==='compact';
+  doc.body.classList.toggle('db-plan-compact',on);
+  if(projection)projection.hidden=!on;
+  for(const b of [compact,chapter])b.setAttribute('aria-pressed',String(b===(on?compact:chapter)));
+  chapter.title='Chapter-style details for this scheduled passage only';
+  compact.title='Continuous text for this scheduled passage only';
+  note.textContent=on?'Scheduled passage only · Direct English':'Scheduled passage only · Full details';
+  doc.dispatchEvent(new win.Event('db-plan-presentation'));
+  if(nt&&doc.getElementById('audioScroll')?.checked){const currentVerse=doc.querySelector('#rangeReading .audio-current');if(currentVerse)dbKeepNarratedVisible(doc,currentVerse.getBoundingClientRect())}
+ }
+ const modeClick=e=>{
+  const b=e.target.closest(selector);
+  if(!b||!controls.contains(b))return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(b===compact||b===chapter)setPresentation(b===compact?'compact':'chapter');
+ };
+ controls.addEventListener('click',modeClick,true);
+ const observer=nt?new win.MutationObserver(paintNT):null;
+ observer?.observe(nativeRoot,{childList:true});
+ session.presentationCleanup=()=>{
+  controls.removeEventListener('click',modeClick,true);observer?.disconnect();
+  doc.body.classList.remove('db-plan-compact');projection?.remove();style.remove();note.remove();
+  nativeRoot.querySelectorAll('.db-plan-verse').forEach(n=>n.remove());
+  for(const [b,hidden,pressed,title] of snapshots){b.hidden=hidden;if(pressed===null)b.removeAttribute('aria-pressed');else b.setAttribute('aria-pressed',pressed);b.title=title}
+  doc.dispatchEvent(new win.Event('db-plan-presentation'));
+ };
+ setPresentation(session.presentation);
+ return true;
 }
 function dbBindPlanPlayback(p,doc){
  const session=dbPlanPlayback;
@@ -3154,7 +3279,7 @@ function dbBindPlanPlayback(p,doc){
  const item=session.queue[session.position],nt=item.witness==='nt';
  const deadline=Date.now()+30000;
  const el=(tag,text)=>{const n=doc.createElement(tag);if(text)n.textContent=text;return n};
- function bind(){
+ async function bind(){
   if(dbPlanPlayback!==session||reader.contentDocument!==doc)return;
   const bar=doc.getElementById('db-reading-bar');
   const panel=doc.getElementById(nt?'audioPanel':'db-ot-listen');
@@ -3210,9 +3335,11 @@ function dbBindPlanPlayback(p,doc){
    session.observer.disconnect();session.position++;dbPlayPlanRange(session);
   });
   session.observer.observe(notice,{subtree:true,childList:true,characterData:true});
+  try{if(!await dbPlanRangePresentation(doc,item,session)&&dbPlanPlayback===session)voiceHint.textContent='Compact text unavailable; the selected passage is unchanged.'}catch{if(dbPlanPlayback===session)voiceHint.textContent='Compact text unavailable; the selected passage is unchanged.'}
+  if(dbPlanPlayback!==session||reader.contentDocument!==doc)return;
   if(compatible())play.click();
  }
- bind();
+ void bind();
 }
 window.DirectBiblePlanChapter=(path,readCached)=>comparisonResource(path,async()=>{
  try{
