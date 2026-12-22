@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.39] — 2026-12-21
+
+- Add a Genesis 1 MT pilot with 31 optional prerecorded English verses in the consented Darethehair synthetic voice. Stream or explicitly save the chapter for offline listening without a speech-model download. It never substitutes for the Septuagint.
+
 ## [0.3.38] — 2026-12-21
 
 - OT narration defaults to English for the first visible witness, including Septuagint English when LXX alone is shown. An explicit Read aloud choice still overrides the default, and playback names the source.
