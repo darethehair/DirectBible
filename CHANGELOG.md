@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.48] — 2026-12-22
+
+- Unify the recorded-book narrator selection in both readers: show Ready, Download required or Unavailable inline, with current-book download and guided import, verification progress and network-failure feedback. Keep every existing narrator, preserve live voice profiles and native witness integrity, and remove the redundant recorded book shortcut.
+
 ## [0.3.47] — 2026-12-22
 
 - Add a shared Recorded book audio shortcut for NT and OT: choose a saved matching book without a network request, or open the current-book download/import path. All legacy narrators remain available; witness boundaries and recording validation are unchanged.

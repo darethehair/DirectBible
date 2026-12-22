@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.47">
+<meta name="directbible-version" content="0.3.48">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -545,7 +545,7 @@ function dbNarrationStyle(doc){
 }
 // Shared reading-player layout: the adapters supply their original DOM controls
 // and data bindings. Reparenting keeps the same inputs, events and media state.
-function dbArrangeNarration(doc,content,{passage,narrator,readAloud,transport,timeline,notices,actions,technical,offline,media}){
+function dbArrangeNarration(doc,content,{passage,narrator,readAloud,transport,timeline,notices,actions,technical,offline,media,delivery}){
  const make=(tag,css)=>{const e=doc.createElement(tag);if(css)e.className=css;return e};
  content.classList.add('audio-content','db-audio-surface');
  const fields=make('div','audio-selection');
@@ -560,7 +560,7 @@ function dbArrangeNarration(doc,content,{passage,narrator,readAloud,transport,ti
  const extras=make('div','db-audio-extras');extras.dataset.audioRegion='extras';
  const tips=make('details','db-audio-technical'),summary=make('summary');summary.textContent='Playback details';
  tips.append(summary,...technical.filter(Boolean));extras.append(tips);if(offline)extras.append(offline);
- content.replaceChildren(fields,transport,timeline,feedback,buttons,extras,...[media].filter(Boolean));
+ content.replaceChildren(fields,...[delivery].filter(Boolean),transport,timeline,feedback,buttons,extras,...[media].filter(Boolean));
 }
 // Keep the active occurrence below every sticky top control; never chase
 // every verse if it remains visible. A very long occurrence starts below
@@ -784,7 +784,7 @@ function dbAudioCatalogWidget(doc,witnesses,currentBook){
   try{
    const rows=(await dbReadAudioCatalog()).filter(r=>witnesses().includes(r.witness));
    if(!rows.length){status.textContent=witnesses().length?'No downloadable book packs have been published for this witness yet.':'Recorded book packs are available for English MT and NT, not the selected original-language or Scroll audio.';return}
-   status.textContent='1. Download the selected book ZIP. 2. Import that ZIP below. 3. Choose Recorded book audio, then Play. Recordings stay on this device.';
+   status.textContent='1. Download the selected book ZIP. 2. Import that ZIP below. 3. Choose the recorded narrator, then Play. Recordings stay on this device.';
    for(const row of rows){
     const label=Object.entries(dbOTBookCodes()).find(([,code])=>code===row.book)?.[0]||row.book;
     const option=doc.createElement('option');option.value=row.url;
@@ -800,30 +800,89 @@ function dbAudioCatalogWidget(doc,witnesses,currentBook){
  box.resetBookDownloads=()=>{choices.hidden=link.hidden=true;choices.replaceChildren();status.textContent=''};
  box.append(load,status,choices,link);return box;
 }
-// The shared shortcut is explicit: choose an already saved current book
-// without the network, or reveal its download/import path. It never starts
-// playback, downloads a large archive, or substitutes a different witness.
-function dbRecordedBookShortcut(doc,widget,details,selectSaved,report){
- const button=doc.createElement('button');button.type='button';button.textContent='Recorded book audio';
- button.onclick=async()=>{
-  if(button.disabled)return;
-  button.disabled=true;
-  try{
-   if(await selectSaved())return;
-   for(const section of details)if(section)section.open=true;
-   widget.querySelector('button').click();
-   widget.scrollIntoView({block:'nearest'});
-  }catch(e){report(e.message)}
-  finally{button.disabled=false}
+// Shared, visible narrator availability and guided book acquisition. GitHub
+// Release downloads do not expose CORS on their asset redirects/CDN; use the
+// browser's download UI and an explicit authorized local import, never an
+// opaque fetch, external proxy, or silent synthesis fallback.
+function dbNarratorDelivery(doc,input,importStatus){
+ const make=(tag,text)=>{const e=doc.createElement(tag);if(text)e.textContent=text;return e};
+ const box=make('div'),state=make('strong'),message=make('p'),actions=make('div'),download=make('a','Download book ZIP'),pick=make('button','Import downloaded ZIP'),retry=make('button','Retry catalog');
+ box.className='db-book-delivery';box.hidden=true;box.setAttribute('aria-live','polite');box.dataset.audioRegion='delivery';
+ box.style.cssText='border:1px solid var(--accent);border-radius:.55rem;padding:.55rem .65rem;margin:.45rem 0;max-width:100%;overflow-wrap:anywhere';
+ message.style.margin='.25rem 0';actions.className='audio-actions';actions.style.cssText='display:flex;flex-wrap:wrap;gap:.5rem;align-items:center';
+ pick.type=retry.type='button';download.target='_blank';download.rel='noopener noreferrer';actions.append(download,pick,retry);box.append(state,message,actions);
+ let current=null,epoch=0,loading=false,checkingFile=false;
+ const filePicker=make('input');filePicker.type='file';filePicker.accept='.zip,application/zip';filePicker.hidden=true;box.append(filePicker);
+ const render=(title,detail,{url,allowImport=false,allowRetry=false}={})=>{
+  state.textContent=title;message.textContent=detail;download.hidden=!url;download.removeAttribute('href');
+  if(url)download.href=url;
+  pick.hidden=!allowImport;retry.hidden=!allowRetry;actions.hidden=download.hidden&&pick.hidden&&retry.hidden;
  };
- return button;
+ async function catalog(force=false){
+  const q=current;if(!q||q.ready||q.unavailable||loading)return;
+  const token=++epoch;loading=true;
+  render('Checking recordings…','Finding the verified download for this book.',{allowImport:true});
+  try{
+   if(force)dbPackCatalogCache=null;
+   const rows=await dbReadAudioCatalog();if(token!==epoch||current!==q)return;
+   const row=rows.find(r=>r.witness===q.witness&&String(r.slug||r.book).toLowerCase()===String(q.book).toLowerCase());
+   if(!row){render('Unavailable','No prerecorded package is published for this book and witness. Choose another narrator; no voice has been substituted.',{allowImport:true,allowRetry:true});return}
+   q.row=row;download.textContent='Download '+(row.bytes/1048576).toFixed(1)+' MB ZIP';
+   render('Download required','1. Download the book ZIP. 2. Import it here. 3. Press Play. Your browser handles the download and shows its progress.',{url:row.url,allowImport:true});
+  }catch(e){if(token===epoch&&current===q)render('Download unavailable','Could not reach the recording catalog. Retry when online, or import a ZIP you already have. No voice was substituted.',{allowImport:true,allowRetry:true})}
+  finally{if(token===epoch)loading=false}
+ }
+ function present(value){
+  if(!value){epoch++;loading=false;current=null;box.hidden=true;return}
+  box.hidden=false;
+  if(current&&current.key===value.key&&current.ready===value.ready&&current.unavailable===value.unavailable&&current.pending===value.pending)return;
+  epoch++;loading=false;current=value;
+  if(value.ready)render('Ready — saved on this device','Selected recorded narrator. Press Play or Resume to listen.');
+  else if(value.pending)render('Checking saved recordings…','Checking this device before looking for a download.');
+  else if(value.unavailable)render('Unavailable',value.unavailable+' Choose another narrator; no voice has been substituted.');
+  else void catalog();
+ }
+ retry.onclick=()=>void catalog(true);
+ download.onclick=()=>{if(current?.row)render('Download requested','Check your browser’s Downloads. When the ZIP finishes, choose Import downloaded ZIP below.',{url:current.row.url,allowImport:true})};
+ pick.onclick=()=>{if(input.disabled||checkingFile){render('Import in progress','Wait for the current import to finish.');return}filePicker.click()};
+ filePicker.onchange=async()=>{
+  const file=filePicker.files[0],q=current;filePicker.value='';if(!file||!q||checkingFile)return;
+  checkingFile=true;
+  try{
+   if(q.row){
+    render('Checking downloaded ZIP…','Comparing this file with the official book archive checksum.');
+    if(file.size!==q.row.bytes||file.size>128*1024*1024||await dbPackHash(await file.arrayBuffer())!==q.row.sha256)throw Error('This ZIP does not match the selected official book archive. Download the correct ZIP or use Manage downloads for a different local package.');
+   }
+   if(q!==current||input.disabled)return;
+   const transfer=new doc.defaultView.DataTransfer();transfer.items.add(file);input.files=transfer.files;
+   input.dispatchEvent(new doc.defaultView.Event('change',{bubbles:true}));
+  }catch(e){if(q===current)render('Import blocked',e.message,{url:q.row?.url,allowImport:true,allowRetry:true})}
+  finally{checkingFile=false}
+ };
+ input.addEventListener('change',()=>{if(current&&!box.hidden){render('Importing recordings…','Checking the selected ZIP, Scripture and audio checksums.')}},true);
+ const observer=new doc.defaultView.MutationObserver(()=>{
+  if(!current||box.hidden||current.ready)return;
+  const detail=importStatus.textContent||'';
+  if(!detail)return;
+  if(/^Imported \d+ verified recordings|^Imported \d+;|^Nothing to import/i.test(detail))render('Import finished',detail+' If this book was not included, download its pack.',{url:current.row?.url,allowImport:true});
+  else if(/open|check|verif|read|imported \d+ of/i.test(detail)&&!/could not|mismatch|invalid|failed|cancel|error/i.test(detail))render('Importing recordings…',detail);
+  else render('Import status',detail,{url:current.row?.url,allowImport:true,allowRetry:true})
+ });
+ observer.observe(importStatus,{childList:true,characterData:true,subtree:true});
+ doc.defaultView.addEventListener('pagehide',()=>observer.disconnect(),{once:true});
+ return {box,present};
 }
 async function dbHasSavedNTBook(doc,id,slug){
  const win=doc.defaultView;if(!/^[a-z0-9]+$/.test(slug||''))return false;
  const db=await new Promise(resolve=>{try{const req=win.indexedDB.open('dgtbible-personal-audio',1);req.onsuccess=()=>resolve(req.result);req.onerror=()=>resolve(null);req.onupgradeneeded=()=>req.transaction.abort()}catch{resolve(null)}});
  if(!db)return false;
- try{return await new Promise(resolve=>{const req=db.transaction('recordings','readonly').objectStore('recordings').count(win.IDBKeyRange.bound([id,slug+'/'],[id,slug+'/\uffff']));req.onsuccess=()=>resolve(req.result>0);req.onerror=()=>resolve(false)})}
- catch{return false}finally{db.close()}
+ try{
+  const count=await new Promise(resolve=>{const req=db.transaction('recordings','readonly').objectStore('recordings').count(win.IDBKeyRange.bound([id,slug+'/'],[id,slug+'/\uffff']));req.onsuccess=()=>resolve(req.result);req.onerror=()=>resolve(0)});
+  if(!count)return false;
+  const index=await comparisonResource('nt-pack-index',()=>comparisonJSON('nt/scripture-index.json')),chapters=index[slug];
+  const expected=Array.isArray(chapters)?chapters.reduce((total,entry)=>total+(Array.isArray(entry)?entry.length:Number(entry)||0),0):0;
+  return expected>0&&count===expected;
+ }catch{return false}finally{db.close()}
 }
 function buildOTListen(doc,panel){
  const win=doc.defaultView;
@@ -875,13 +934,13 @@ function buildOTListen(doc,panel){
   return [...new Set(ids)];
  }
  const recordedId='db-recorded-mt-pilot',recordedLabel='Darethehair · Recorded MT English';
- const packPrefix='db-bookpack:',importedVoice=id=>id.startsWith(packPrefix);
- let localPacks=[],bookVoice=win.localStorage.getItem('directbible:recorded-book-voice')||'';
+ const packPrefix='db-bookpack:',officialBook=packPrefix+'personal-db-darethehair-mt',importedVoice=id=>id.startsWith(packPrefix);
+ let localPacks=[],localPacksLoaded=false,localPacksFailed=false,bookVoice=win.localStorage.getItem('directbible:recorded-book-voice')||'';
  const bookChoice=()=>dbOTBookCodes()[chapterLabel()[0]];
  const matchingLocalPacks=()=>localPacks.filter(p=>p.book===bookChoice()&&choice.value==='english-'+p.narrator.witness&&p.ids.some(id=>id.split('/')[3]===String(Number(chapterLabel()[1]))));
  const selectedBookPack=id=>matchingLocalPacks().find(p=>packPrefix+p.narrator.id===id);
- async function refreshBookPacks(){try{localPacks=await dbPackList();reflectVoices(true)}catch{}}
- const packControls=el('details'),packSummary=el('summary','Recorded audio packs');
+ async function refreshBookPacks(){try{localPacks=await dbPackList();localPacksFailed=false}catch{localPacksFailed=true}finally{localPacksLoaded=true;reflectVoices(true)}}
+ const packControls=el('details'),packSummary=el('summary','Manage downloads');
  const packHint=el('p','Import a verified book ZIP to play matching recordings offline. Only rendered clips, never voice samples or models.');
  const packImport=el('input');packImport.type='file';packImport.accept='.zip,application/zip';
  const packImportLabel=el('label','Import recorded book ZIP ');packImportLabel.append(packImport);
@@ -890,17 +949,15 @@ function buildOTListen(doc,panel){
  const packStatus=el('p');packStatus.setAttribute('role','status');packStatus.className='audio-message';
  const packCatalog=dbAudioCatalogWidget(doc,()=>choice.value==='english-mt'?['mt']:choice.value==='english-lxx'?['lxx']:[],bookChoice);
  packControls.append(packSummary,packHint,packCatalog,packImportLabel,packLibrary,packRemove,packStatus);
- const recordedBooks=dbRecordedBookShortcut(doc,packCatalog,[packControls],async()=>{
-  if(controller&&!paused)throw Error('Pause or stop narration before changing the recorded book.');
-  await refreshBookPacks();
-  const packs=matchingLocalPacks(),match=packs.find(p=>p.narrator.id==='personal-db-darethehair-mt')||packs[0];
-  if(!match)return false;
-  reflectVoices();voice.value=packPrefix+match.narrator.id;
-  if(voice.value!==packPrefix+match.narrator.id)throw Error('Saved audio is not available for the selected reading.');
-  voice.dispatchEvent(new win.Event('change',{bubbles:true}));
-  status.textContent='Selected '+match.narrator.name+' for this book. '+(controller?'Resume':'Press Play')+' to listen.';
-  return true;
- },message=>status.textContent=message);
+ const delivery=dbNarratorDelivery(doc,packImport,packStatus);
+ function refreshDelivery(){
+  const id=voice.value;
+  if(id===recordedId&&!offeredRecording()){delivery.present({key:id+'|'+choice.value+'|'+bookChoice(),ready:false,unavailable:'The legacy Genesis 1 stream does not cover this passage.'});return}
+  if(!importedVoice(id)){delivery.present(null);return}
+  const saved=selectedBookPack(id),witness=choice.value==='english-mt'?'mt':choice.value==='english-lxx'?'lxx':null;
+  const unavailable=!saved&&(id===officialBook&&witness!=='mt'?'No Darethehair prerecorded English pack is published for the selected witness.':localPacksFailed?'Could not check saved recordings on this device. Reopen Narration to retry.':localPacksLoaded&&id!==officialBook?'This saved narrator has no recordings for the selected book.':null);
+  delivery.present({key:id+'|'+choice.value+'|'+bookChoice()+'|'+chapterLabel()[1],ready:!!saved,witness,book:bookChoice(),unavailable,pending:!saved&&!unavailable&&(!localPacksLoaded||!panel.open||routePending?.key==='ot')});
+ }
  let packBusy=false;
  function listBookPacks(){
   const old=packLibrary.value;
@@ -908,7 +965,7 @@ function buildOTListen(doc,panel){
   if([...packLibrary.options].some(o=>o.value===old))packLibrary.value=old;
   packRemove.disabled=packBusy||!packLibrary.value;packImport.disabled=packBusy;
  }
- async function reloadBookPacks(){localPacks=await dbPackList();listBookPacks();reflectVoices(true)}
+ async function reloadBookPacks(){localPacks=await dbPackList();localPacksLoaded=true;localPacksFailed=false;listBookPacks();reflectVoices(true)}
  packControls.addEventListener('toggle',()=>{if(packControls.open&&!packBusy)void reloadBookPacks().catch(e=>{packStatus.textContent=e.message})});
  packImport.onchange=async()=>{if(packBusy)return;const file=packImport.files[0];packImport.value='';if(!file)return;if(controller){packStatus.textContent='Stop narration before importing recordings.';return}packBusy=true;listBookPacks();
   try{packStatus.textContent='Opening recorded book ZIP…';if(await dbImportBookPack(file,message=>packStatus.textContent=message))await reloadBookPacks()}
@@ -1051,14 +1108,21 @@ function buildOTListen(doc,panel){
   saveRecorded.hidden=saveStatus.hidden=!recording||!win.caches;
   if(english)for(const p of profiles)if(typeof p.name==='string'&&typeof p.id==='string'&&p.blob instanceof win.Blob)
    choices.push([p.name+' · Saved live voice',p.id]);
-  if(recording)choices.push([recordedLabel,recordedId]);
-  if(english)for(const p of matchingLocalPacks())choices.push([p.narrator.name+' · Saved book',packPrefix+p.narrator.id]);
+  if(english&&preferred&&!choices.some(([,id])=>id===preferred))choices.push(['Saved live voice · Checking / unavailable',preferred]);
+  if(recording||english&&preferRecorded)choices.push([recordedLabel+' · '+(recording?'Legacy stream':'Unavailable'),recordedId]);
+  if(english){
+   const packs=matchingLocalPacks();
+   const actual=packs.find(p=>packPrefix+p.narrator.id===officialBook);
+   choices.push(['Darethehair · Recorded MT English · '+(actual?'Ready':choice.value!=='english-mt'?'Unavailable':!localPacksLoaded?'Checking saved audio':localPacksFailed?'Unavailable':'Download required'),officialBook]);
+   for(const p of packs)if(packPrefix+p.narrator.id!==officialBook)choices.push([p.narrator.name+' · Ready',packPrefix+p.narrator.id]);
+   if(bookVoice&&importedVoice(bookVoice)&&!choices.some(([,id])=>id===bookVoice))choices.push(['Saved recorded narrator · Unavailable',bookVoice]);
+  }
   const same=choices.length===voice.options.length&&choices.every(([label,id],i)=>{
    const option=voice.options[i];return option.value===id&&option.text===label;
   });
   // A native dropdown can be open while IndexedDB finishes. Changing its
   // option nodes at that point can discard the selection (even on a refresh).
-  const wanted=english&&bookVoice&&choices.some(([,id])=>id===bookVoice)?bookVoice:recording&&preferRecorded?recordedId:english&&choices.some(([,id])=>id===preferred)?preferred:'';
+  const wanted=english&&bookVoice&&choices.some(([,id])=>id===bookVoice)?bookVoice:english&&preferRecorded?recordedId:english&&choices.some(([,id])=>id===preferred)?preferred:'';
   if(fromRefresh&&doc.activeElement===voice){
    deferredVoiceRefresh=!same||voice.value!==wanted;return;
   }
@@ -1070,7 +1134,7 @@ function buildOTListen(doc,panel){
    voice.replaceChildren(live,...(recorded.children.length?[recorded]:[]));
   }
   if(voice.value!==wanted)voice.value=wanted;
-  manage.hidden=!english;
+  manage.hidden=!english;refreshDelivery();
  }
  voice.addEventListener('blur',()=>{if(deferredVoiceRefresh)setTimeout(()=>reflectVoices(true),0)});
  async function refreshVoices(){
@@ -1089,6 +1153,7 @@ function buildOTListen(doc,panel){
   if(!preferRecorded&&!bookVoice)preferred=voice.value;
   preferred?win.localStorage.setItem(key,preferred):win.localStorage.removeItem(key);
   if(controller&&paused)status.textContent=voice.value===activeVoice?'Paused.':'Paused. Resume with the selected voice.';
+  refreshDelivery();
  }};
  let sourceOverride=false,controller;
  function syncReadingSource(){
@@ -1113,6 +1178,7 @@ function buildOTListen(doc,panel){
  syncReadingSource();
  if(scrollOption.parentNode===choice)reflectVoices();
  panel.addEventListener('toggle',()=>{if(panel.open){reflectVoices();void refreshVoices()}});
+ doc.addEventListener('directbible-route-settled',()=>{reflectVoices();void refreshBookPacks()});
  const offeredObserver=new win.MutationObserver(()=>win.requestAnimationFrame(()=>{syncReadingSource();reflectVoices(true)}));
  if(passageRoot)offeredObserver.observe(passageRoot,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','data-verse-id']});
  if(compact)offeredObserver.observe(compact,{childList:true,attributes:true,attributeFilter:['hidden']});
@@ -1126,7 +1192,7 @@ function buildOTListen(doc,panel){
   await dbLocalVoiceTransaction(win,'readwrite',(items,store)=>{
    signal.throwIfAborted();store.put([...items,{id,name,blob}],'profiles');
   });
-  preferred=id;win.localStorage.setItem(key,id);await refreshVoices();reflectVoices();
+  preferred=id;bookVoice='';preferRecorded=false;win.localStorage.removeItem('directbible:recorded-book-voice');win.localStorage.removeItem('directbible:recorded-mt-pilot');win.localStorage.setItem(key,id);await refreshVoices();reflectVoices();
  });
  manage.onclick=()=>{if(!controller||paused)record()};
  reflectVoices();void refreshVoices();
@@ -1134,7 +1200,7 @@ function buildOTListen(doc,panel){
  controls.append(previous,start,next,stop,rateLabel,scrollLabel);
  for(const n of [hint,loadBox])n.className='audio-message';
  dbArrangeNarration(doc,block,{passage:passageLabel,narrator:voiceLabel,readAloud:label,transport:controls,
-  timeline,notices:[status,saveStatus],actions:[retry,recordedBooks,manage,saveRecorded,close],technical:[hint,loadBox],offline:packControls,media:audio});
+  timeline,notices:[status,saveStatus],actions:[retry,manage,saveRecorded,close],technical:[hint,loadBox],offline:packControls,media:audio,delivery:delivery.box});
  let worker,loadedPocket,exchangeCount=0,clipURL,navObserver,sequence=0,paused=false;
  let position=-1,queueLength=0,jump=null,endClip=null,retryAt=null,marked=null,activeVoice='',activeSource='',activeVerses=[];
  function describePassage(){
@@ -1283,7 +1349,7 @@ function buildOTListen(doc,panel){
    const samples=await dbVoiceSamples(win,profile.blob);
    signal.throwIfAborted();
    await exchange(++sequence,{kind:'clone',samples},(d,done)=>{if(d.kind==='cloned')done(true)},120);
-   loadedPocket.profile=profile.id;
+   loadedPocket.profile=profile.id;report('Active saved live voice: '+profile.name);
   }
   // The existing worker uses its cloned conditioning for Float32Array voice inputs.
   const picked=profile?new Float32Array(0):ready.voice;
@@ -1366,7 +1432,18 @@ function buildOTListen(doc,panel){
    audio.play().catch(()=>{if(!signal.aborted&&endClip){paused=true;status.textContent+=' · Press Resume to continue.';reflect()}});
   });
  }
+ let resolvingSavedVoice=false;
  async function playPassage(from=0,fraction=0,resumeId=null){
+  if(!controller)syncReadingSource();
+  if(importedVoice(voice.value)&&!localPacksLoaded){const before=voice.value,source=choice.value;await refreshBookPacks();if(voice.value!==before||choice.value!==source)return}
+  if((importedVoice(voice.value)&&!selectedBookPack(voice.value))||(voice.value===recordedId&&!offeredRecording())){panel.open=true;refreshDelivery();status.textContent='Recorded audio is not ready for this passage. Follow the narrator instructions above.';return}
+  const requestedVoice=voice.value,requestedSource=choice.value;
+  if(requestedSource.startsWith('english')&&requestedVoice&&requestedVoice!==recordedId&&!importedVoice(requestedVoice)&&!profiles.some(p=>p.id===requestedVoice)){
+   if(resolvingSavedVoice)return;resolvingSavedVoice=true;status.textContent='Checking the saved live voice…';
+   try{await refreshVoices()}finally{resolvingSavedVoice=false}
+   if(voice.value!==requestedVoice||choice.value!==requestedSource)return;
+   if(!profiles.some(p=>p.id===requestedVoice)){status.textContent='Saved live voice unavailable on this device. Choose another narrator or restore the profile in Manage voices. No built-in voice was substituted.';return}
+  }
   cancel();syncReadingSource();
   const current=new AbortController(),signal=current.signal;controller=current;choice.disabled=true;stop.disabled=false;
   const selected=activeSource=choice.value,selectedVoice=activeVoice=voice.value;activeVerses=[];
@@ -1421,6 +1498,7 @@ function buildOTListen(doc,panel){
     const cache=win.caches?await win.caches.open(recordedCache):null;
     runner=verse=>readRecorded(pack[verse.id],signal,cache);
    }else{
+   if(selected.startsWith('english')&&selectedVoice&&!profile)throw Error('Saved live voice unavailable; no built-in voice was substituted.');
    if(!await dbVoiceAllowed(language,win,report,()=>!signal.aborted)){cancel();return}
    const {greekSpeech,waveBlob}=await import(new URL('nt/live-greek.mjs',location.href).href);
    if(selected==='greek'){
@@ -1462,7 +1540,7 @@ function buildOTListen(doc,panel){
     await waitIfPaused(signal);signal.throwIfAborted();
     if(jump!==null){i=takeJump();continue}
     pending.delete(i);
-    report('Playing '+verse.ref+' · '+(imported?imported.narrator.name:selectedVoice===recordedId?recordedLabel:witnessLabel)+' · '+(i+1)+' / '+verses.length);mark(verse);
+    report('Playing '+verse.ref+' · '+(imported?imported.narrator.name:selectedVoice===recordedId?recordedLabel:profile?profile.name+' · Saved live voice':witnessLabel+' · Built-in voice')+' · '+(i+1)+' / '+verses.length);mark(verse);
     const playing=listenTo(result.blob,signal,i===from?fraction:0);fraction=0;started=true;
     for(let j=i+1;j<Math.min(i+4,verses.length);j++)queue(j);
     await playing;
@@ -2722,14 +2800,14 @@ function installNTLiveVoice(){
   };
  }
  let activeProfile=null,pendingProfile=null,observedRoot=null,observer=null;
- let selectedProfile=()=>null;
+ let selectedProfile=()=>null,selectedRecorded=()=>false;
  let restoreSelection=name=>{if(narrator.value!==voiceType){narrator.value=voiceType;narrator.dispatchEvent(new win.Event('change',{bubbles:true}))}};
  const rememberKey='directbible-active-english-profile';
  function getRemembered(){try{return win.localStorage.getItem(rememberKey)||''}catch{return ''}}
  function setRemembered(name){try{if(name)win.localStorage.setItem(rememberKey,name);else win.localStorage.removeItem(rememberKey)}catch{}}
  function status(){
   const root=host.shadowRoot, voice=root?.getElementById('voice');
-  indicator.hidden=narrator.value!==voiceType;
+  indicator.hidden=selectedRecorded()||narrator.value!==voiceType;
   const intended=selectedProfile();
   if(intended&&(activeProfile?.id!==intended.id||voice?.value!=='personal')){
    indicator.textContent='Saved live voice: '+intended.name+'. Play prepares it when needed.';
@@ -2811,9 +2889,15 @@ function installNTLiveVoice(){
  if(play&&stop&&ao){
   visible.id='db-narrator-choice';narrator.after(visible);narrator.hidden=true;
   manage.hidden=false;manage.textContent='Manage voices';
-  let profiles=[],desired='',request=0,checking=false,entryLoaded=false,engine,authorization;
+  let profiles=[],desired=win.localStorage.getItem('directbible:saved-english-profile')||'',request=0,checking=false,entryLoaded=false,engine,authorization;
+  const officialBook='personal-dgt-darren',bookPreference='directbible:nt-recorded-book-choice';
+  let bookWanted=win.localStorage.getItem(bookPreference)==='yes'||narrator.value===officialBook,bookReady=false,readySlug='',bookTurn=0;
+  selectedRecorded=()=>bookWanted;
+  const bookSlug=()=>doc.getElementById('book')?.value||'';
+  const delivery=dbNarratorDelivery(doc,doc.getElementById('personalImport'),doc.getElementById('personalAudioStatus'));
+  function refreshDelivery(){delivery.present(bookWanted?{key:officialBook+'|'+bookSlug(),ready:bookReady&&readySlug===bookSlug(),pending:readySlug!==bookSlug()||!doc.getElementById('audioPanel')?.open||routePending?.key==='nt',book:bookSlug(),witness:'nt'}:null)}
   const key='directbible:saved-english-profile',prefix='db-live:';
-  selectedProfile=()=>profiles.find(p=>p.id===desired);
+  selectedProfile=()=>desired?(profiles.find(p=>p.id===desired)||{id:desired,name:'Saved live voice (unavailable)'}):null;
   const settingsDoc=doc.getElementById('voiceDialog');
   const openLegacy=manage.onclick?.bind(manage);
   let prepareLegacy;
@@ -2871,12 +2955,33 @@ function installNTLiveVoice(){
   const readChoice=()=>{try{return win.localStorage.getItem(key)||''}catch{return ''}};
   const writeChoice=id=>{try{id?win.localStorage.setItem(key,id):win.localStorage.removeItem(key)}catch{}};
   function names(){
-   const selected=narrator.value,chosen=desired&&profiles.some(x=>x.id===desired)?prefix+desired:'live-english';
-   const groups=[...narrator.children].map(x=>x.cloneNode(true));
-   const group=groups.find(x=>[...x.children].some(y=>y.value==='live-english'));
-   if(group)for(const p of profiles)group.append(new win.Option('Live English · '+p.name,prefix+p.id));
-   visible.replaceChildren(...groups);visible.value=selected==='live-english'?chosen:selected;
-   manage.hidden=false;manage.textContent='Manage voices';status();
+   const selected=narrator.value,chosen=desired?prefix+desired:'live-english';
+   const live=doc.createElement('optgroup'),recorded=doc.createElement('optgroup');live.label='Live narration';recorded.label='Prerecorded narration';
+   for(const option of narrator.options){
+    if(option.value===officialBook)continue;
+    const copy=option.cloneNode(true);
+    if(option.value==='03')copy.textContent='Darethehair · Legacy NT stream';
+    else if(['01','02','04'].includes(option.value))copy.textContent=option.text.replace(/ · Legacy stream$/,'')+' · Legacy stream';
+    (option.value.startsWith('live-')?live:recorded).append(copy);
+   }
+   for(const p of profiles)live.append(new win.Option('Live English · '+p.name,prefix+p.id));
+   if(desired&&!profiles.some(p=>p.id===desired))live.append(new win.Option('Saved live voice · Checking / unavailable',prefix+desired));
+   recorded.prepend(new win.Option('Darethehair · Recorded NT English · '+(bookReady&&readySlug===bookSlug()?'Ready':readySlug!==bookSlug()?'Checking saved audio':'Download required'),officialBook));
+   const wanted=bookWanted?officialBook:selected==='live-english'?chosen:selected;
+   const next=[...live.children,...recorded.children];const same=next.length===visible.options.length&&next.every((o,i)=>o.value===visible.options[i].value&&o.text===visible.options[i].text);
+   if(!same||!visible.querySelector('optgroup'))visible.replaceChildren(live,recorded);
+   visible.value=wanted;manage.hidden=false;manage.textContent='Manage voices';status();refreshDelivery();
+  }
+  async function refreshBookReadiness(){
+   const slug=bookSlug(),turn=++bookTurn;
+   const stored=await dbHasSavedNTBook(doc,officialBook,slug);
+   if(turn!==bookTurn||slug!==bookSlug())return false;
+   const has=Array.from(narrator.options).some(o=>o.value===officialBook),ready=stored&&has;
+   bookReady=ready;readySlug=stored&&!has?'':slug;
+   if(bookWanted&&ready&&narrator.value!==officialBook){
+    narrator.value=officialBook;narrator.dispatchEvent(new win.Event('change',{bubbles:true}));
+   }
+   names();return ready;
   }
   function savedProfiles(){
    return new Promise(resolve=>{
@@ -2897,20 +3002,33 @@ function installNTLiveVoice(){
   async function loadProfiles(){
    profiles=await savedProfiles();
    if(!desired&&narrator.value==='live-english')desired=readChoice();
-   if(desired&&!profiles.some(p=>p.id===desired)){desired='';writeChoice('')}
+   // Retain the saved ID when storage is unresolved; only an explicit selection changes it.
    names();
   }
   visible.onchange=()=>{
    request++;checking=false;authorization=null;
    const picked=visible.value, id=picked.startsWith(prefix)?picked.slice(prefix.length):'';
+   bookWanted=picked===officialBook;bookWanted?win.localStorage.setItem(bookPreference,'yes'):win.localStorage.removeItem(bookPreference);
+   if(bookWanted){refreshDelivery();void refreshBookReadiness();return}
+   refreshDelivery();
    desired=id;writeChoice(id);
    narrator.value=id?'live-english':picked;
    narrator.dispatchEvent(new win.Event('change',{bubbles:true}));
   };
-  new win.MutationObserver(names).observe(narrator,{subtree:true,childList:true,characterData:true});
+  let hadOfficialOption=false;
+  new win.MutationObserver(()=>{
+   names();
+   const has=Array.from(narrator.options).some(o=>o.value===officialBook);
+   if(has!==hadOfficialOption){hadOfficialOption=has;void refreshBookReadiness()}
+  }).observe(narrator,{subtree:true,childList:true,characterData:true});
+  const importStatus=doc.getElementById('personalAudioStatus');
+  new win.MutationObserver(()=>{
+   if(/^Imported \d+;|^Nothing to import/i.test(importStatus.textContent||''))void refreshBookReadiness();
+  }).observe(importStatus,{childList:true,characterData:true,subtree:true});
   narrator.addEventListener('change',names);
   doc.getElementById('voiceDialog')?.addEventListener('close',()=>void loadProfiles());
   restoreSelection=name=>{
+   bookWanted=false;win.localStorage.removeItem(bookPreference);
    desired=name.id;writeChoice(desired);
    if(!profiles.some(p=>p.id===name.id))profiles.push(name);
    if(narrator.value!==voiceType){
@@ -2927,6 +3045,7 @@ function installNTLiveVoice(){
    const ready=value.ready.bind(value);prepareLegacy=ready;
    value.ready=async(report,valid)=>{
     const wanted=desired;
+    if(wanted&&!profiles.some(p=>p.id===wanted)){await loadProfiles();if(!valid())return;if(desired!==wanted||!profiles.some(p=>p.id===wanted))throw Error('Saved live voice unavailable on this device; no built-in voice was substituted.')}
     if(!await dbVoiceAllowed('english',win,report,valid))throw Error('English model download declined. Press Play to try again.');
     if(wanted&&activeProfile?.id!==wanted&&!await dbVoiceAllowed('encoder',win,report,valid))
      throw Error('Voice encoder download declined. Choose a built-in voice or press Play to try again.');
@@ -2975,8 +3094,18 @@ function installNTLiveVoice(){
   if(win.pocketEngine)hook(win.pocketEngine);
   else Object.defineProperty(win,'pocketEngine',{configurable:true,get:()=>engine,set:hook});
   let verifiedNTSelection='',allowVerifiedClick=false,packChecking=false;
-  doc.addEventListener('narrators-changed',()=>{verifiedNTSelection='';request++});
+  doc.addEventListener('narrators-changed',()=>{verifiedNTSelection='';request++;void refreshBookReadiness()});
+  doc.addEventListener('change',()=>{if(readySlug!==bookSlug())void refreshBookReadiness()});
+  doc.getElementById('audioPanel')?.addEventListener('toggle',()=>{refreshDelivery();void refreshBookReadiness()});
+  doc.addEventListener('directbible-route-settled',()=>void refreshBookReadiness());
+  void refreshBookReadiness();
   async function checkImportedClick(event){
+   if(bookWanted&&!/pause/i.test(event.currentTarget.textContent)&&(!bookReady||readySlug!==bookSlug()||narrator.value!==officialBook)){
+    const button=event.currentTarget;event.preventDefault();event.stopImmediatePropagation();
+    const ready=await refreshBookReadiness();if(!bookWanted)return;
+    if(!ready){doc.getElementById('audioPanel').open=true;refreshDelivery();ao.textContent='Recorded audio is not ready for this passage. Follow the narrator instructions above.';return}
+    button.click();return;
+   }
    if(allowVerifiedClick||!/^personal-[a-z0-9][a-z0-9-]{0,62}$/.test(narrator.value)||/pause/i.test(event.currentTarget.textContent))return;
    const button=event.currentTarget,key=narrator.value+'|'+doc.getElementById('audioPassage')?.value;
    if(/resume/i.test(button.textContent)&&verifiedNTSelection===key)return;
@@ -2997,6 +3126,12 @@ function installNTLiveVoice(){
    button.onclick=async function(event){
     if(narrator.value!=='live-greek'&&narrator.value!=='live-english')return click.call(this,event);
     if(checking)return;
+    if(narrator.value==='live-english'&&desired&&!profiles.some(p=>p.id===desired)&&!/pause/i.test(button.textContent)){
+     const saved=desired;checking=true;ao.textContent='Checking the saved live voice…';
+     try{await loadProfiles()}finally{checking=false}
+     if(desired!==saved||narrator.value!=='live-english')return;
+     if(!profiles.some(p=>p.id===saved)){ao.textContent='Saved live voice unavailable. Choose another narrator or restore the profile. No built-in voice was substituted.';return}
+    }
     if(narrator.value==='live-english'&&entryLoaded||/pause/i.test(button.textContent))return click.call(this,event);
     const id=++request;checking=true;ao.textContent='Checking the local voice model…';
     try{
@@ -3015,27 +3150,19 @@ function installNTLiveVoice(){
    dbNarrationStyle(doc);dbInstallNTNarrationScroll(doc);
    const content=panel.querySelector('.audio-content'),availability=doc.getElementById('audioAvailability');
    if(content&&availability){
-    const packs=doc.querySelector('#offlineAudio .personal-audio summary');
-    let recordedBooks;
+    const legacyOffline=doc.getElementById('offlineAudio'),packs=legacyOffline?.querySelector('.personal-audio summary'),offline=doc.createDocumentFragment();
     if(packs){
-     packs.textContent='Recorded audio packs';
-     const catalog=dbAudioCatalogWidget(doc,()=>['nt'],()=>doc.getElementById('book')?.value);
-     packs.after(catalog);
-     recordedBooks=dbRecordedBookShortcut(doc,catalog,[doc.getElementById('offlineAudio'),packs.parentElement],async()=>{
-      if(/pause/i.test(play.textContent))throw Error('Pause or stop narration before changing the recorded book.');
-      const id='personal-dgt-darren',slug=doc.getElementById('book')?.value;
-      if(![...visible.options].some(o=>o.value===id)||!await dbHasSavedNTBook(doc,id,slug))return false;
-      visible.value=id;visible.dispatchEvent(new win.Event('change',{bubbles:true}));
-      ao.textContent='Selected saved DirectBible English recordings for this book. Press Play or Resume to listen.';
-      return true;
-     },message=>ao.textContent=message);
+     packs.textContent='Manage downloads';
+     const catalog=dbAudioCatalogWidget(doc,()=>['nt'],bookSlug);packs.after(catalog);
+     offline.append(packs.parentElement);
     }
+    if(legacyOffline){legacyOffline.querySelector('summary').textContent='Legacy offline audio';offline.append(legacyOffline)}
     const inputLabel=doc.getElementById('personalImport')?.closest('label');if(inputLabel?.firstChild?.nodeType===3)inputLabel.firstChild.textContent='Import recorded book or narrator ZIP ';
     const links=availability.nextElementSibling,transport=content.querySelector('.audio-controls');
     dbArrangeNarration(doc,content,{passage:doc.getElementById('audioPassage').closest('label'),
      narrator:visible.closest('label'),transport,timeline:doc.getElementById('audioTimeline'),
-     notices:[ao,indicator,availability],actions:[doc.getElementById('audioRetry'),recordedBooks,manage,doc.getElementById('audioHide')],
-     technical:[links],offline:doc.getElementById('offlineAudio')});
+     notices:[ao,indicator,availability],actions:[doc.getElementById('audioRetry'),manage,doc.getElementById('audioHide')],
+     technical:[links],offline,delivery:delivery.box});
    }
    const quick=doc.createElement('button');quick.id='db-audio-quick';quick.type='button';
    const rail=doc.createElement('button');rail.id='db-nt-quick-launch';rail.type='button';
@@ -3684,7 +3811,7 @@ function dbBindPlanPlayback(p,doc){
    // Only advance after the existing player reports a clean finish.
    // A failure, skipped or unavailable recording never silently advances.
    const finished=nt?'Playback finished.':'Passage finished.';
-   if(notice.textContent.trim()!==finished){if(play.textContent.trim()==='Play'&&/skipped|failure|unavailable|could not|no recordings/i.test(notice.textContent))voiceHint.textContent='Day audio paused here. Retry or choose another voice; no range was skipped.';return}
+   if(notice.textContent.trim()!==finished){if(play.textContent.trim()==='Play'&&/skipped|failure|unavailable|not ready|could not|no recordings/i.test(notice.textContent))voiceHint.textContent='Day audio paused here. Retry or choose another voice; no range was skipped.';return}
    session.observer.disconnect();session.position++;dbPlayPlanRange(session);
   });
   session.observer.observe(notice,{subtree:true,childList:true,characterData:true});
