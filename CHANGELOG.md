@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.40] — 2026-12-22
+
+- Allow OT Read aloud and narrator changes while paused; resume at the corresponding verse in the selected witness, and group Live narration and Prerecorded narration as in NT.
+
 ## [0.3.39] — 2026-12-21
 
 - Add a Genesis 1 MT pilot with 31 optional prerecorded English verses in the consented Darethehair synthetic voice. Stream or explicitly save the chapter for offline listening without a speech-model download. It never substitutes for the Septuagint.
