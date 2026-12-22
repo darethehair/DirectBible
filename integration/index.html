@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.46">
+<meta name="directbible-version" content="0.3.47">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -776,14 +776,15 @@ async function dbReadAudioCatalog(){
 }
 function dbAudioCatalogWidget(doc,witnesses,currentBook){
  const box=doc.createElement('div'),load=doc.createElement('button'),choices=doc.createElement('select'),link=doc.createElement('a'),status=doc.createElement('p');
+ box.className='db-recorded-book-catalog';
  choices.hidden=link.hidden=true;choices.setAttribute('aria-label','Choose downloadable book pack');link.target='_blank';link.rel='noopener noreferrer';
  load.type='button';load.textContent='Find book downloads';status.setAttribute('role','status');
  load.onclick=async()=>{
   load.disabled=true;status.textContent='Checking available book packs…';choices.replaceChildren();choices.hidden=link.hidden=true;
   try{
    const rows=(await dbReadAudioCatalog()).filter(r=>witnesses().includes(r.witness));
-   if(!rows.length){status.textContent='No downloadable book packs have been published for this witness yet.';return}
-   status.textContent='Download the ZIP, then import it here. Recordings stay on this device for offline playback.';
+   if(!rows.length){status.textContent=witnesses().length?'No downloadable book packs have been published for this witness yet.':'Recorded book packs are available for English MT and NT, not the selected original-language or Scroll audio.';return}
+   status.textContent='1. Download the selected book ZIP. 2. Import that ZIP below. 3. Choose Recorded book audio, then Play. Recordings stay on this device.';
    for(const row of rows){
     const label=Object.entries(dbOTBookCodes()).find(([,code])=>code===row.book)?.[0]||row.book;
     const option=doc.createElement('option');option.value=row.url;
@@ -796,7 +797,33 @@ function dbAudioCatalogWidget(doc,witnesses,currentBook){
   }catch(e){status.textContent=e.message}
   finally{load.disabled=false}
  };
+ box.resetBookDownloads=()=>{choices.hidden=link.hidden=true;choices.replaceChildren();status.textContent=''};
  box.append(load,status,choices,link);return box;
+}
+// The shared shortcut is explicit: choose an already saved current book
+// without the network, or reveal its download/import path. It never starts
+// playback, downloads a large archive, or substitutes a different witness.
+function dbRecordedBookShortcut(doc,widget,details,selectSaved,report){
+ const button=doc.createElement('button');button.type='button';button.textContent='Recorded book audio';
+ button.onclick=async()=>{
+  if(button.disabled)return;
+  button.disabled=true;
+  try{
+   if(await selectSaved())return;
+   for(const section of details)if(section)section.open=true;
+   widget.querySelector('button').click();
+   widget.scrollIntoView({block:'nearest'});
+  }catch(e){report(e.message)}
+  finally{button.disabled=false}
+ };
+ return button;
+}
+async function dbHasSavedNTBook(doc,id,slug){
+ const win=doc.defaultView;if(!/^[a-z0-9]+$/.test(slug||''))return false;
+ const db=await new Promise(resolve=>{try{const req=win.indexedDB.open('dgtbible-personal-audio',1);req.onsuccess=()=>resolve(req.result);req.onerror=()=>resolve(null);req.onupgradeneeded=()=>req.transaction.abort()}catch{resolve(null)}});
+ if(!db)return false;
+ try{return await new Promise(resolve=>{const req=db.transaction('recordings','readonly').objectStore('recordings').count(win.IDBKeyRange.bound([id,slug+'/'],[id,slug+'/\uffff']));req.onsuccess=()=>resolve(req.result>0);req.onerror=()=>resolve(false)})}
+ catch{return false}finally{db.close()}
 }
 function buildOTListen(doc,panel){
  const win=doc.defaultView;
@@ -861,7 +888,19 @@ function buildOTListen(doc,panel){
  const packLibrary=el('select');packLibrary.setAttribute('aria-label','Saved recorded book');
  const packRemove=el('button','Remove recorded book');packRemove.type='button';
  const packStatus=el('p');packStatus.setAttribute('role','status');packStatus.className='audio-message';
- packControls.append(packSummary,packHint,dbAudioCatalogWidget(doc,()=>[choice.value==='english-lxx'?'lxx':'mt'],bookChoice),packImportLabel,packLibrary,packRemove,packStatus);
+ const packCatalog=dbAudioCatalogWidget(doc,()=>choice.value==='english-mt'?['mt']:choice.value==='english-lxx'?['lxx']:[],bookChoice);
+ packControls.append(packSummary,packHint,packCatalog,packImportLabel,packLibrary,packRemove,packStatus);
+ const recordedBooks=dbRecordedBookShortcut(doc,packCatalog,[packControls],async()=>{
+  if(controller&&!paused)throw Error('Pause or stop narration before changing the recorded book.');
+  await refreshBookPacks();
+  const packs=matchingLocalPacks(),match=packs.find(p=>p.narrator.id==='personal-db-darethehair-mt')||packs[0];
+  if(!match)return false;
+  reflectVoices();voice.value=packPrefix+match.narrator.id;
+  if(voice.value!==packPrefix+match.narrator.id)throw Error('Saved audio is not available for the selected reading.');
+  voice.dispatchEvent(new win.Event('change',{bubbles:true}));
+  status.textContent='Selected '+match.narrator.name+' for this book. '+(controller?'Resume':'Press Play')+' to listen.';
+  return true;
+ },message=>status.textContent=message);
  let packBusy=false;
  function listBookPacks(){
   const old=packLibrary.value;
@@ -1066,7 +1105,7 @@ function buildOTListen(doc,panel){
    choice.value=value;reflectVoices();applySpeed();
   }
  }
- choice.onchange=()=>{sourceOverride=true;reflectVoices();applySpeed();if(controller&&paused)status.textContent=choice.value===activeSource&&voice.value===activeVoice?'Paused.':'Paused. Resume with the selected text and voice.'};
+ choice.onchange=()=>{sourceOverride=true;packCatalog.resetBookDownloads();reflectVoices();applySpeed();if(controller&&paused)status.textContent=choice.value===activeSource&&voice.value===activeVoice?'Paused.':'Paused. Resume with the selected text and voice.'};
  doc.addEventListener('change',e=>{
   if(e.target.id==='reading-mode'||/^db-(?:native-)?reading-/.test(e.target.id))win.requestAnimationFrame(syncReadingSource);
  });
@@ -1095,7 +1134,7 @@ function buildOTListen(doc,panel){
  controls.append(previous,start,next,stop,rateLabel,scrollLabel);
  for(const n of [hint,loadBox])n.className='audio-message';
  dbArrangeNarration(doc,block,{passage:passageLabel,narrator:voiceLabel,readAloud:label,transport:controls,
-  timeline,notices:[status,saveStatus],actions:[retry,manage,saveRecorded,close],technical:[hint,loadBox],offline:packControls,media:audio});
+  timeline,notices:[status,saveStatus],actions:[retry,recordedBooks,manage,saveRecorded,close],technical:[hint,loadBox],offline:packControls,media:audio});
  let worker,loadedPocket,exchangeCount=0,clipURL,navObserver,sequence=0,paused=false;
  let position=-1,queueLength=0,jump=null,endClip=null,retryAt=null,marked=null,activeVoice='',activeSource='',activeVerses=[];
  function describePassage(){
@@ -2971,12 +3010,26 @@ function installNTLiveVoice(){
    dbNarrationStyle(doc);dbInstallNTNarrationScroll(doc);
    const content=panel.querySelector('.audio-content'),availability=doc.getElementById('audioAvailability');
    if(content&&availability){
-    const packs=doc.querySelector('#offlineAudio .personal-audio summary');if(packs){packs.textContent='Recorded audio packs';packs.after(dbAudioCatalogWidget(doc,()=>['nt'],()=>doc.getElementById('book')?.value))}
+    const packs=doc.querySelector('#offlineAudio .personal-audio summary');
+    let recordedBooks;
+    if(packs){
+     packs.textContent='Recorded audio packs';
+     const catalog=dbAudioCatalogWidget(doc,()=>['nt'],()=>doc.getElementById('book')?.value);
+     packs.after(catalog);
+     recordedBooks=dbRecordedBookShortcut(doc,catalog,[doc.getElementById('offlineAudio'),packs.parentElement],async()=>{
+      if(/pause/i.test(play.textContent))throw Error('Pause or stop narration before changing the recorded book.');
+      const id='personal-dgt-darren',slug=doc.getElementById('book')?.value;
+      if(![...visible.options].some(o=>o.value===id)||!await dbHasSavedNTBook(doc,id,slug))return false;
+      visible.value=id;visible.dispatchEvent(new win.Event('change',{bubbles:true}));
+      ao.textContent='Selected saved DirectBible English recordings for this book. Press Play or Resume to listen.';
+      return true;
+     },message=>ao.textContent=message);
+    }
     const inputLabel=doc.getElementById('personalImport')?.closest('label');if(inputLabel?.firstChild?.nodeType===3)inputLabel.firstChild.textContent='Import recorded book or narrator ZIP ';
     const links=availability.nextElementSibling,transport=content.querySelector('.audio-controls');
     dbArrangeNarration(doc,content,{passage:doc.getElementById('audioPassage').closest('label'),
      narrator:visible.closest('label'),transport,timeline:doc.getElementById('audioTimeline'),
-     notices:[ao,indicator,availability],actions:[doc.getElementById('audioRetry'),manage,doc.getElementById('audioHide')],
+     notices:[ao,indicator,availability],actions:[doc.getElementById('audioRetry'),recordedBooks,manage,doc.getElementById('audioHide')],
      technical:[links],offline:doc.getElementById('offlineAudio')});
    }
    const quick=doc.createElement('button');quick.id='db-audio-quick';quick.type='button';

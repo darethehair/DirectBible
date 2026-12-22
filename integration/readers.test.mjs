@@ -48,7 +48,7 @@ try {
    const panel=f.locator('#db-ot-listen');
    await panel.getByText('Recorded audio packs',{exact:true}).click();
    assert.equal(catalogRequests,0);
-   await panel.getByRole('button',{name:'Find book downloads'}).click();
+   await panel.getByRole('button',{name:'Recorded book audio',exact:true}).click();
    const download=panel.getByRole('link',{name:'Download selected book ZIP'});
    await download.waitFor();assert.equal(await download.getAttribute('href'),official);assert.equal(catalogRequests,1);
    const input=panel.getByLabel('Import recorded book ZIP'),set=buffer=>input.setInputFiles({name:'qa-book.zip',mimeType:'application/zip',buffer});
@@ -57,7 +57,9 @@ try {
    await set(badAudio);await panel.getByText(/Invalid Opus or checksum/).waitFor();
    const narrator=panel.getByLabel('Narrator'),pick='db-bookpack:personal-db-qa-mt';
    assert.equal(await narrator.locator('option[value="'+pick+'"]').count(),1);
-   await narrator.selectOption(pick);await panel.getByRole('button',{name:'Play',exact:true}).click();
+   await panel.getByRole('button',{name:'Recorded book audio',exact:true}).click();
+   await panel.getByText(/Selected QA saved MT for this book/).waitFor();assert.equal(await narrator.inputValue(),pick);assert.equal(catalogRequests,1);
+   await panel.getByRole('button',{name:'Play',exact:true}).click();
    await panel.getByText(/Playing Gen 1:1/).waitFor();
    assert.ok(await panel.locator('audio').evaluate(e=>!e.paused));
    await panel.getByRole('button',{name:'Stop',exact:true}).click();
@@ -75,25 +77,26 @@ try {
    await panel.getByRole('button',{name:'Stop',exact:true}).click();
    await narrator.selectOption('');assert.equal(await narrator.inputValue(),'');
    await panel.getByLabel('Read aloud').selectOption('english-lxx');assert.equal(await narrator.locator('option[value="'+pick+'"]').count(),0);
+   await panel.getByRole('button',{name:'Recorded book audio',exact:true}).click();await panel.getByText(/No downloadable book packs/).waitFor();assert.ok(await download.isHidden());assert.equal(catalogRequests,1);
    console.log('OT book pack: exact text, rejected corrupt replacement, native recorded playback, witness separation');
    // Use the currently deployed NT text and a test-only Opus sample.
    const url='nt/data/john/01.json',response=await fetch(root+url);
    const chapter=response.ok?await response.json():JSON.parse(gunzipSync(await get(url+'.gz')));
    const t=chapter.verses.find(v=>v.v===1).dgt;
    const ntRec={path:'John/001/001.opus',bytes:clip.length,textSha256:hash(Buffer.from(t)),audioSha256:hash(clip)};
-   const ntM={type:'dgtbible-narrator',version:1,narrator:{id:'personal-db-qa-nt',name:'QA saved NT',corpus:'DGT-NT',corpusVersion:'v0.93-reviewed-nt',layer:'dgt',format:'opus'},recordings:[ntRec]};
+   const ntM={type:'dgtbible-narrator',version:1,narrator:{id:'personal-dgt-darren',name:'QA saved NT',corpus:'DGT-NT',corpusVersion:'v0.93-reviewed-nt',layer:'dgt',format:'opus'},recordings:[ntRec]};
    await tp.goto(root+'#nt/john/1/1');
    await f.locator('#db-nt-quick-launch').click();
    const offline=f.locator('#offlineAudio');if(!(await offline.evaluate(e=>e.open)))await offline.locator('summary').first().click();
    await offline.getByText('Recorded audio packs',{exact:true}).click();
    await f.locator('#personalImport').setInputFiles({name:'qa-nt-book.zip',mimeType:'application/zip',buffer:zip(ntM,ntRec.path)});
    await f.locator('#personalAudioStatus').getByText(/Imported 1/).waitFor();
-   const choice=f.locator('#db-narrator-choice');await choice.locator('option[value=personal-db-qa-nt]').waitFor({state:'attached'});await choice.selectOption('personal-db-qa-nt');
+   const choice=f.locator('#db-narrator-choice');await choice.locator('option[value=personal-dgt-darren]').waitFor({state:'attached'});await f.getByRole('button',{name:'Recorded book audio',exact:true}).click();await f.locator('#audioStatus').getByText(/Selected saved DirectBible English/).waitFor();assert.equal(await choice.inputValue(),'personal-dgt-darren');
    await f.locator('#audioPassage').fill('John 1:1');await f.locator('#audioPlay').click();
    await f.locator('#audioSummary').getByText(/John 1:1/).waitFor();
    assert.ok(await f.locator('#recordedAudio').evaluate(e=>!e.paused));await f.locator('#audioStop').click();
    await f.locator('body').evaluate(()=>new Promise((resolve,reject)=>{
-    const q=indexedDB.open('dgtbible-personal-audio',1);q.onsuccess=()=>{const db=q.result,t=db.transaction('recordings','readwrite'),store=t.objectStore('recordings'),r=store.get(['personal-db-qa-nt','john/1/1']);r.onsuccess=()=>{const item=r.result;item.textSha256='0'.repeat(64);store.put(item)};t.oncomplete=()=>{db.close();resolve()};t.onabort=()=>reject(t.error)};q.onerror=()=>reject(q.error);
+    const q=indexedDB.open('dgtbible-personal-audio',1);q.onsuccess=()=>{const db=q.result,t=db.transaction('recordings','readwrite'),store=t.objectStore('recordings'),r=store.get(['personal-dgt-darren','john/1/1']);r.onsuccess=()=>{const item=r.result;item.textSha256='0'.repeat(64);store.put(item)};t.oncomplete=()=>{db.close();resolve()};t.onabort=()=>reject(t.error)};q.onerror=()=>reject(q.error);
    }));
    await f.locator('#audioPlay').click();
    await f.getByText(/Saved recording text differs from the current Scripture/).waitFor();

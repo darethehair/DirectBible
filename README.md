@@ -6,7 +6,7 @@
 
 **66 books · 1,189 chapters · Hebrew, Aramaic and Greek**
 
-[Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md)
+**Release candidate: v0.3.47 (live v0.3.46 until verified)** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/178e2ef48d4944627ab58515f06a58cd487fe513)
 
 [**📖 Open the Bible reader →**](https://darethehair.github.io/DirectBible/)
 
@@ -67,9 +67,9 @@ In either testament, **Listen** opens the player. Choose a passage and voice, th
 
 Both readers use the same Narration layout and Manage voices dialog. NT also has an editable listening range and prerecorded/offline audio. OT reads the selected passage and offers a Read aloud text selector. Named personal English voices are available to both readers on the same browser. **Manage voices** lets you record or import a sample, listen back, name it and select **Save & use voice** without starting playback. Only record your own voice or a voice you have explicit permission to use. Samples stay on the device. The first substantial [on-device model download](https://darethehair.github.io/DirectBible/nt/streaming-lab/licenses/) requires consent and internet. Existing NT prerecorded audio remains separate from live voices.
 
-**Genesis 1 MT prerecorded pilot:** [open Genesis 1 in MT](https://darethehair.github.io/DirectBible/#ot/genesis/1?view=compact&reading=mt), then use **Listen → Narrator → Darethehair · Recorded MT English**. The 31 consented synthetic recordings stream or can be explicitly saved offline. Only Genesis 1 MT is included. Live and prerecorded narrators are grouped separately; pause to change the Read aloud witness, then resume at the corresponding verse. [Source and redistribution scope](docs/GENESIS-MT-AUDIO-PILOT.md).
+**Genesis 1 MT prerecorded pilot:** [open Genesis 1 in MT](https://darethehair.github.io/DirectBible/#ot/genesis/1?view=compact&reading=mt), then use **Listen → Narrator → Darethehair · Recorded MT English**. The 31 consented synthetic recordings stream or can be explicitly saved offline. Only Genesis 1 MT is included. Live and prerecorded narrators are grouped separately; pause to change the Read aloud witness, then resume at the corresponding verse. [Source and redistribution scope](https://github.com/darethehair/DirectBible/blob/178e2ef48d4944627ab58515f06a58cd487fe513/docs/GENESIS-MT-AUDIO-PILOT.md).
 
-**Recorded book packs (NT and OT):** open **Listen → Recorded audio packs** (in the NT, within Offline audio). Import a compatible book ZIP to use checked recorded clips without running speech synthesis. The app validates each native reference, current English text and audio checksum; it refuses corrupted/stale recordings rather than substituting another witness. Imported clips can play offline when Scripture is also cached. In either reader, **Find book downloads** checks the official DirectBible-Audio catalog only when requested and offers a direct download link; new downloadable collections will appear only after verified publication. The original NT streaming catalog and the Genesis 1 MT pilot remain available. Import only audio you are authorized to use. This release adds the mechanism, not a new public full-OT recording collection.
+**Recorded book packs (NT and OT):** open **Listen → Recorded audio packs** (in the NT, within Offline audio). **Find book downloads** now lists all 66 verified MT and NT book ZIPs in Darethehair's voice from [DirectBible-Audio](https://github.com/darethehair/DirectBible-Audio/releases/tag/recorded-english-v1). Download the desired book, then import it to play without speech synthesis. The 39 MT and 27 NT packs contain 31,152 recordings (875 MB total across separate downloads); they are shared with the voice owner's permission for noncommercial listening and offline import. The app validates current English text, native references and audio checksums; it refuses stale or corrupted recordings rather than substituting another witness. Imported clips can play offline when Scripture is also cached. LXX and the Great Isaiah Scroll have live English but no published recorded book packs. Existing NT streaming options and the Genesis 1 MT pilot remain available. The downloadable collection was published after the v0.3.46 reader release; no new app build was required. **In v0.3.47:** the prominent **Recorded book audio** button in either Narration panel selects a compatible saved current-book narrator without fetching the catalog, or opens the current-witness download/import controls if no matching pack is saved. Press Play after selection. No archive is downloaded automatically; explicit download and import remain necessary.
 
 ## Read the ancient manuscripts
 
@@ -127,7 +127,7 @@ These are planned or continuing tasks, not claims of completed features. See the
 | [Integration verification](https://github.com/darethehair/DirectBible/actions/workflows/reuse-readers.yml) | Build and integration checks |
 | [Public deployment files](https://github.com/darethehair/DirectBible/tree/public-site) | Assembled GitHub Pages application |
 
-DirectBible is the authoritative ongoing development project. The public changelog records the reader's deployed version; this source branch may include candidate changes. The original project snapshots and source-reader versions are preserved independently. Verification protects source identity, native versification, reviewed English, occurrence-level alignment and editorial corrections. The older private deployment branch and installer documentation describe the historical preview workflow; the public reader is now the recommended entry point.
+DirectBible is the authoritative ongoing development project. This README describes the verified public reader; the default branch retains the source baseline, and the verified release source linked above contains the newer reader changes. The original project snapshots and source-reader versions are preserved independently. Verification protects source identity, native versification, reviewed English, occurrence-level alignment and editorial corrections. The older private deployment branch and installer documentation describe the historical preview workflow; the public reader is now the recommended entry point.
 
 </details>
 
@@ -137,7 +137,8 @@ DirectBible is the authoritative ongoing development project. The public changel
 |---|---|
 | [DGTBible](https://github.com/darethehair/DGTBible) | Original Greek New Testament study reader |
 | [DGTBible-OT](https://github.com/darethehair/DGTBible-OT) | Original Hebrew/Aramaic and Greek Old Testament reader |
-| [DGTBible-Audio](https://github.com/darethehair/DGTBible-Audio) | Recorded narration and personal narrator packages |
+| [DirectBible-Audio](https://github.com/darethehair/DirectBible-Audio) | Verified MT and NT downloadable book packs for DirectBible |
+| [DGTBible-Audio](https://github.com/darethehair/DGTBible-Audio) | Legacy streaming narration and personal narrator packages; preserve for existing readers |
 
 Created by Darethehair with assistance from ChatGPT.
 
