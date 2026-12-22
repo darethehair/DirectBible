@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.45] — 2026-12-22
+
+- Drag or swipe the world-history timeline through earlier and later years when zoomed, including on wide screens; continue past horizontal scroll edges and support keyboard panning.
+
 ## [0.3.44] — 2026-12-22
 
 - Keep the world-history timeline visible on selection zoom; add custom shareable date ranges, zoom buttons, Ctrl+wheel and touch pinch while preserving drag/swipe and filters.

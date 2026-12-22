@@ -658,6 +658,42 @@ self.onmessage=({data:d})=>{
    }finally{await zc.close()}
  }
 
+ // Pan dates even when the chart fits, or after reaching horizontal overflow edges.
+ for(const touch of [false,true]){
+   const width=touch?390:1450;
+   const dc=await browser.newContext({viewport:{width,height:850},hasTouch:touch,isMobile:touch,serviceWorkers:'block'});
+   const dp=await dc.newPage();
+   await dp.goto(root+'#charts/world-history/focus~all~all~sennacherib');
+   const chart=dp.locator('#db-world-history'),frame=chart.locator('.wh-scroll'),count=chart.locator('#wh-count'),heading=frame.locator('.wh-axis .wh-name');
+   await chart.locator('#wh-detail h2').waitFor();
+   const start=await count.innerText(),box=await frame.boundingBox();
+   const headingX=(await heading.boundingBox()).x;
+   const max=await frame.evaluate(e=>e.scrollWidth-e.clientWidth);
+   if(!touch)assert.ok(max<=1,'Wide no-overflow viewport required');
+   await frame.evaluate(e=>{e.scrollLeft=e.scrollWidth});
+   const original=dp.url();
+   const startX=box.x+box.width-45,y=box.y+35;
+   let swipe;
+   if(touch){
+     const cd=await dc.newCDPSession(dp);
+     swipe=async(x,delta)=>{await cd.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});for(let i=1;i<=8;i++)await cd.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+delta*i/8,y}]});await cd.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})};
+   }else swipe=async(x,delta)=>{await dp.mouse.move(x,y);await dp.mouse.down();await dp.mouse.move(x+delta,y,{steps:8});await dp.mouse.up()};
+   await swipe(startX,-150);await dp.waitForFunction(url=>location.href!==url,original);
+   const later=await count.innerText();assert.notEqual(later,start,'drag must pan the calendar range even at edge');
+   assert.match(dp.url(),/range\./);assert.ok(dp.url().endsWith('~sennacherib'),'drag must retain selected event');
+   const readRange=url=>url.match(/range\.(-?\d+)\.(-?\d+)/).slice(1).map(Number);
+   const laterRange=readRange(dp.url());assert.ok(laterRange[0]>-785,'left drag moves to later dates');
+   assert.ok(Math.abs((await heading.boundingBox()).x-headingX)<2,'sticky lane retained');
+   await frame.evaluate(e=>e.scrollLeft=0);
+   const laterUrl=dp.url();await swipe(box.x+box.width-190,150);await dp.waitForFunction(url=>location.href!==url,laterUrl);
+   const earlier=readRange(dp.url());assert.ok(earlier[0]<laterRange[0],'right drag moves earlier');
+   const url=dp.url();await dp.reload();await chart.locator('#wh-detail h2').waitFor();assert.equal(dp.url(),url);
+   await frame.evaluate(e=>e.scrollLeft=e.scrollWidth);await frame.focus();
+   const keyBefore=readRange(dp.url());await dp.keyboard.press('ArrowRight');assert.ok(readRange(dp.url())[0]>keyBefore[0]);
+   console.log(width+'px date panning both directions at edge, sticky lane, selected event, shared range, arrow key passed');
+   await dc.close();
+ }
+
  // The timeline's desktop drag must coexist with its native touch and keyboard inputs.
  for(const touch of [false,true]){
    const dc=await browser.newContext({viewport:{width:touch?390:860,height:850},hasTouch:touch,isMobile:touch,serviceWorkers:'block'});
