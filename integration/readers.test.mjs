@@ -617,6 +617,47 @@ self.onmessage=({data:d})=>{
    }finally{await wc.close()}
  }
 
+ // Continuous date-window zoom must retain the chart and existing route/selection.
+ for(const touch of [false,true]){
+   const width=touch?390:1280;
+   const zc=await browser.newContext({viewport:{width,height:850},hasTouch:touch,isMobile:touch,serviceWorkers:'block'});
+   const zp=await zc.newPage();
+   try{
+     await zp.goto(root+'#charts/world-history/assyrian~all~all~sennacherib');
+     const world=zp.locator('#db-world-history'),plot=world.locator('.wh-scroll'),zoom=world.getByRole('button',{name:'Zoom to selection'}),count=world.locator('#wh-count');
+     await world.locator('#wh-detail h2').waitFor();
+     await zoom.click();
+     assert.equal(await world.locator('#wh-window').inputValue(),'focus');
+     assert.ok(await zoom.evaluate(e=>document.activeElement===e),'Zoom must retain focus on its button');
+     assert.ok(await world.evaluate(e=>e.scrollTop<20&&e.querySelector('.wh-scroll').getBoundingClientRect().top<innerHeight),'Zoom must keep the timeline in view');
+     const initial=await count.innerText();
+     await world.getByRole('button',{name:'Zoom in',exact:true}).click();
+     assert.notEqual(await count.innerText(),initial);assert.match(zp.url(),/range\./);
+     const narrow=await count.innerText();
+     await world.getByRole('button',{name:'Zoom out',exact:true}).click();
+     assert.notEqual(await count.innerText(),narrow);
+     const shared=zp.url(),text=await count.innerText();
+     await zp.reload();await world.locator('#wh-detail h2').waitFor();
+     assert.equal(await count.innerText(),text);assert.equal(zp.url(),shared);
+     const before=await count.innerText(),box=await plot.boundingBox();
+     if(touch){
+       const cd=await zc.newCDPSession(zp),y=box.y+20,x=box.x+box.width*.72;
+       const pinch=(type,delta)=>cd.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:x-delta,y,id:1},{x:x+delta,y,id:2}]});
+       await pinch('touchStart',20);await pinch('touchMove',30);await pinch('touchMove',50);await pinch('touchEnd',50);
+       await cd.detach();
+     }else{
+       await zp.mouse.move(box.x+box.width*.7,box.y+20);
+       await zp.keyboard.down('Control');await zp.mouse.wheel(0,-120);await zp.keyboard.up('Control');
+     }
+     await zp.waitForFunction(old=>document.querySelector('#wh-count').textContent!==old,before);
+     assert.match(zp.url(),/range\./);
+     assert.equal(await world.locator('#wh-detail h2').innerText(),'Sennacherib campaigns in Judah');
+     await world.locator('#wh-window').selectOption('all');
+     assert.equal(await world.locator('#wh-list button').count(),163);
+     console.log(width+'px: timeline zoom keeps focus, buttons, shared bounds, '+(touch?'pinch':'Ctrl+wheel')+' and reset passed');
+   }finally{await zc.close()}
+ }
+
  // The timeline's desktop drag must coexist with its native touch and keyboard inputs.
  for(const touch of [false,true]){
    const dc=await browser.newContext({viewport:{width:touch?390:860,height:850},hasTouch:touch,isMobile:touch,serviceWorkers:'block'});

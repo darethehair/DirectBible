@@ -6,6 +6,8 @@
 
 **66 books · 1,189 chapters · Hebrew, Aramaic and Greek**
 
+[Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md)
+
 [**📖 Open the Bible reader →**](https://darethehair.github.io/DirectBible/)
 
 [Old Testament](https://darethehair.github.io/DirectBible/#ot/genesis/1/1?reading=parallel) · [New Testament](https://darethehair.github.io/DirectBible/#nt/john/1/1) · [Divine Names](https://darethehair.github.io/DirectBible/#charts/divine-names) · [Historical Jerusalem](https://darethehair.github.io/DirectBible/#charts/jerusalem/temple)
@@ -28,13 +30,13 @@
 
 - **[Great Isaiah Scroll — Isaiah 53:11](https://darethehair.github.io/DirectBible/#ot/isaiah/53/11?witnesses=mt,lxx,scroll&scrolllayers=original,transliteration,literal,direct):** compare three witnesses, including the Scroll’s reading “light.”
 - **[Paleo-Hebrew export example](https://darethehair.github.io/DirectBible/#ot/genesis/1/1?reading=mt):** choose **PDF / print → Publication layout → Hebrew MT script in export**. PDF and EPUB embed the supplied font when Paleo-Hebrew is selected; only Hebrew MT original lettering changes.
-Open **Reading plans** from either reader to create a daily plan for the OT, NT, or whole Bible in canonical or suggested chronological order. Click a passage heading to open the full range in the reader, where Play narrates the selection. **Play day’s Direct English** opens the first scheduled range and continues through the day's ranges using the normal reader and its compatible narrator. Parallel plans play MT; LXX-only plans play LXX. It starts in Compact with just the scheduled verses. Chapter opens full passage details without changing the selected range or interrupting paused audio. It does not automatically mark the day read, and it stops instead of advancing past failed or missing audio. Expand **Reading calendar** and select a date to open that day's passages. Select the highlighted date again to mark it read or unread; completed dates show a checkmark. The explicit Mark day read button also works. Days use passage headings and inline verse numbers, and progress is saved to this browser. **Chronological reader** also lets you browse sourced OT groups, including an explicitly undated section. These are reading placements, not claims about composition dates. [Try an OT plan](https://darethehair.github.io/DirectBible/#plans?scope=ot) or [browse the OT reading sequence](https://darethehair.github.io/DirectBible/#plans/sequence?scope=ot). Existing NT plans stay where they are. Changing Scope immediately opens day 1 of that plan without clearing saved completion.
+- **Reading plans:** open **Reading plans** from either reader to create a daily plan for the OT, NT, or whole Bible in canonical or suggested chronological order. Click a passage heading to open the full range in the reader, where Play narrates the selection. **Play day’s Direct English** opens the first scheduled range and continues through the day's ranges using the normal reader and its compatible narrator. Parallel plans play MT; LXX-only plans play LXX. It starts in Compact with just the scheduled verses. Chapter opens full passage details without changing the selected range or interrupting paused audio. It does not automatically mark the day read, and it stops instead of advancing past failed or missing audio. Expand **Reading calendar** and select a date to open that day's passages. Select the highlighted date again to mark it read or unread; completed dates show a checkmark. The explicit Mark day read button also works. Days use passage headings and inline verse numbers, and progress is saved to this browser. **Chronological reader** also lets you browse sourced OT groups, including an explicitly undated section. These are reading placements, not claims about composition dates. [Try an OT plan](https://darethehair.github.io/DirectBible/#plans?scope=ot) or [browse the OT reading sequence](https://darethehair.github.io/DirectBible/#plans/sequence?scope=ot). Existing NT plans stay where they are. Changing Scope immediately opens day 1 of that plan without clearing saved completion.
 
-In either reader, open **Listen → Manage voices** to import or export a saved personal English voice as a `.dgtvoice` profile. An exported profile contains the original voice sample. Share it only with someone you trust to generate speech in that voice. OT Play defaults to the English of the first visible witness; choose **Read aloud** in Listen to override it. Live OT playback prepares the first two verses before starting to reduce pauses.
+- **Personal voice profiles:** in either reader, open **Listen → Manage voices** to import or export a saved personal English voice as a `.dgtvoice` profile. An exported profile contains the original voice sample. Share it only with someone you trust to generate speech in that voice. OT Play defaults to the English of the first visible witness; choose **Read aloud** in Listen to override it. Live OT playback prepares the first two verses before starting to reduce pauses.
 
-Open **Charts** in either reader for a menu of labeled cards. In **Compact**, use **Text** to switch from Direct translation to Original, Transliteration, or Literal English without changing Study or Chapter settings.
+- **Reader controls:** open **Charts** in either reader for a menu of labeled cards. In **Compact**, use **Text** to switch from Direct translation to Original, Transliteration, or Literal English without changing Study or Chapter settings.
 
-- **[Biblical History in World Context](https://darethehair.github.io/DirectBible/#charts/world-history/assyrian~all~all~sennacherib):** compare Sennacherib’s campaign on a sourced 163-entry timeline spanning Bronze Age Egypt and Mesopotamia through Roman and New Testament history in seven lanes. Drag or swipe sideways (or focus the timeline and use the arrow keys). Zoom to see finer year lines, or select a date to trace it across all lanes; solid reign bars differ from dashed uncertain dates. The chart distinguishes Scripture references, historical evidence and interpretation.
+- **[Biblical History in World Context](https://darethehair.github.io/DirectBible/#charts/world-history/assyrian~all~all~sennacherib):** compare Sennacherib’s campaign on a sourced 163-entry timeline spanning Bronze Age Egypt and Mesopotamia through Roman and New Testament history in seven lanes. Drag or swipe sideways (or focus the timeline and use the arrow keys). Zoom with +/−, Ctrl + mouse wheel or two-finger pinch (on release), or use Zoom to selection to focus on a date without leaving the chart. Custom time ranges are shareable; select a date to trace it across all lanes; solid reign bars differ from dashed uncertain dates. The chart distinguishes Scripture references, historical evidence and interpretation.
 - **[Hebrew Calendar & Festivals](https://darethehair.github.io/DirectBible/#charts/hebrew-calendar):** select a month or observance on the interactive wheel.
 - **[Genesis Genealogies](https://darethehair.github.io/DirectBible/#charts/genesis-genealogies)** and **[Genealogies of Jesus](https://darethehair.github.io/DirectBible/#charts/genealogies):** explore Genesis family lines and chronology, or compare Matthew and Luke with two clearly labeled proposed harmonizations.
 - **[Kings & Prophets](https://darethehair.github.io/DirectBible/#charts/kings-prophets):** follow the parallel Israel and Judah timelines. The Charts menu also includes Historical Scripts & Manuscripts and OT Quotations in the NT.
@@ -102,7 +104,7 @@ See the preserved [NT source notices](preservation/nt/NOTICE.md), [OT source pin
 <summary><strong>Planned features and development roadmap</strong></summary>
 
 - Expand existing genealogy charts to more families and improve chronological comparisons.
-- Evaluate optional period-appropriate Hebrew script suggestions and script support in exports; Paleo-Hebrew reader display is already available.
+- Evaluate optional period-appropriate Hebrew script suggestions; manual Paleo-Hebrew reader display and PDF/EPUB export are already available.
 - Expanding Scripture connections, historical maps, manuscript coverage and live narration.
 - Continued editorial review, accessibility and performance improvements.
 
@@ -116,14 +118,14 @@ These are planned or continuing tasks, not claims of completed features. See the
 | Document | Purpose |
 |---|---|
 | [Public changelog](https://darethehair.github.io/DirectBible/CHANGELOG.md) | History of the deployed application |
-| [Source changelog](CHANGELOG.md) | Version history of this source branch |
+| [Source changelog](CHANGELOG.md) | Version history of this branch’s baseline; use the public changelog for the live version |
 | [Development roadmap](docs/DEVELOPMENT-ROADMAP.md) | Architecture principles, feature status and version policy |
 | [Preservation guide](preservation/README.md) | Original source snapshots and authoring toolkit |
 | [Unified private releases](docs/UNIFIED-RELEASES.md) | Historical verified local installer/update procedure |
 | [Integration verification](https://github.com/darethehair/DirectBible/actions/workflows/reuse-readers.yml) | Build and integration checks |
 | [Public deployment files](https://github.com/darethehair/DirectBible/tree/public-site) | Assembled GitHub Pages application |
 
-DirectBible is the authoritative ongoing development baseline. The original project snapshots and source-reader versions are preserved independently. Verification protects source identity, native versification, reviewed English, occurrence-level alignment and editorial corrections. The older private deployment branch and installer documentation describe the historical preview workflow; the public reader is now the recommended entry point.
+DirectBible is the authoritative ongoing development project. The public changelog records the reader's deployed version; this source branch may include candidate changes. The original project snapshots and source-reader versions are preserved independently. Verification protects source identity, native versification, reviewed English, occurrence-level alignment and editorial corrections. The older private deployment branch and installer documentation describe the historical preview workflow; the public reader is now the recommended entry point.
 
 </details>
 
