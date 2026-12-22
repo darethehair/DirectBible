@@ -69,7 +69,7 @@ Both readers use the same Narration layout and Manage voices dialog. NT also has
 
 **Genesis 1 MT prerecorded pilot:** [open Genesis 1 in MT](https://darethehair.github.io/DirectBible/#ot/genesis/1?view=compact&reading=mt), then use **Listen → Narrator → Darethehair · Recorded MT English**. The 31 consented synthetic recordings stream or can be explicitly saved offline. Only Genesis 1 MT is included. Live and prerecorded narrators are grouped separately; pause to change the Read aloud witness, then resume at the corresponding verse. [Source and redistribution scope](https://github.com/darethehair/DirectBible/blob/178e2ef48d4944627ab58515f06a58cd487fe513/docs/GENESIS-MT-AUDIO-PILOT.md).
 
-**Recorded book packs (NT and OT):** open **Listen → Recorded audio packs** (in the NT, within Offline audio). Import a compatible book ZIP to use checked recorded clips without running speech synthesis. The app validates each native reference, current English text and audio checksum; it refuses corrupted/stale recordings rather than substituting another witness. Imported clips can play offline when Scripture is also cached. In either reader, **Find book downloads** checks the official DirectBible-Audio catalog only when requested and offers a direct download link; new downloadable collections will appear only after verified publication. The original NT streaming catalog and the Genesis 1 MT pilot remain available. Import only audio you are authorized to use. This release adds the mechanism, not a new public full-OT recording collection.
+**Recorded book packs (NT and OT):** open **Listen → Recorded audio packs** (in the NT, within Offline audio). **Find book downloads** now lists all 66 verified MT and NT book ZIPs in Darethehair's voice from [DirectBible-Audio](https://github.com/darethehair/DirectBible-Audio/releases/tag/recorded-english-v1). Download the desired book, then import it to play without speech synthesis. The 39 MT and 27 NT packs contain 31,152 recordings (875 MB total across separate downloads); they are shared with the voice owner's permission for noncommercial listening and offline import. The app validates current English text, native references and audio checksums; it refuses stale or corrupted recordings rather than substituting another witness. Imported clips can play offline when Scripture is also cached. LXX and the Great Isaiah Scroll have live English but no published recorded book packs. Existing NT streaming options and the Genesis 1 MT pilot remain available. The downloadable collection was published after the v0.3.46 reader release; no new app build was required.
 
 ## Read the ancient manuscripts
 
@@ -137,7 +137,8 @@ DirectBible is the authoritative ongoing development project. This README descri
 |---|---|
 | [DGTBible](https://github.com/darethehair/DGTBible) | Original Greek New Testament study reader |
 | [DGTBible-OT](https://github.com/darethehair/DGTBible-OT) | Original Hebrew/Aramaic and Greek Old Testament reader |
-| [DGTBible-Audio](https://github.com/darethehair/DGTBible-Audio) | Recorded narration and personal narrator packages |
+| [DirectBible-Audio](https://github.com/darethehair/DirectBible-Audio) | Verified MT and NT downloadable book packs for DirectBible |
+| [DGTBible-Audio](https://github.com/darethehair/DGTBible-Audio) | Legacy streaming narration and personal narrator packages; preserve for existing readers |
 
 Created by Darethehair with assistance from ChatGPT.
 
