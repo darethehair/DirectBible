@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.41] — 2026-12-22
+
+- Add Play day’s Direct English to reading plans, advancing through the day’s exact passage ranges with the normal narrator, stopping on incomplete audio and retaining manual completion. Keep active OT/NT narrated verses below sticky controls.
+
 ## [0.3.40] — 2026-12-22
 
 - Allow OT Read aloud and narrator changes while paused; resume at the corresponding verse in the selected witness, and group Live narration and Prerecorded narration as in NT.

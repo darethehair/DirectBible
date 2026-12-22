@@ -4,6 +4,7 @@ DirectBible main is the single authoritative AIDBT development baseline. BibleDo
 
 ## Shipped in the public reader
 
+- **Daily plan listening and narration scrolling** (v0.3.41): Play day opens exact scheduled ranges and advances after clean playback, retaining the available English narrator and speed. LXX-only days use LXX; parallel days use MT. Missing audio stops automatic advancement; reading completion stays manual. Native NT and OT narration keeps the spoken verse below the unified sticky controls. Physical tablet confirmation remains follow-up.
 - **Genesis 1 MT prerecorded narration** (v0.3.39): 31 opt-in Direct English clips in the consented Darethehair synthetic voice, with streaming and explicit offline download. No voice-model download or LXX fallback. Additional chapters and physical low-end device measurements are follow-up work. The v0.3.40 reader groups live and prerecorded narrators and allows paused witness switches using native verse correspondence.
 
 - **Chronological OT reading and Bible plans** (v0.3.34): independent sourced passage order, 43 contextual groups and four explicitly undated groups, complete native MT coverage, and canonical or chronological daily plans for OT, NT and whole Bible. Preserves the legacy NT planner and progress. Existing MT/LXX mapping applies to display separately from the schedule. This is not a historical timeline or a composition-date catalogue. In v0.3.37, changing Scope opens day 1 immediately without clearing saved completion.
