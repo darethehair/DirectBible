@@ -61,6 +61,19 @@ try {
    await panel.getByText(/Playing Gen 1:1/).waitFor();
    assert.ok(await panel.locator('audio').evaluate(e=>!e.paused));
    await panel.getByRole('button',{name:'Stop',exact:true}).click();
+   // A blank saved-book preference must never outrank the legacy recorded or live voice.
+   // Both sources exist simultaneously; refresh the asynchronous list between switches.
+   await narrator.selectOption('db-recorded-mt-pilot');
+   await panel.getByText('Recorded audio packs',{exact:true}).click();
+   await panel.getByText('Recorded audio packs',{exact:true}).click();
+   await panel.getByRole('button',{name:'Play',exact:true}).click();
+   await panel.getByText(/Playing Gen 1:1 · Darethehair/).waitFor();
+   await panel.getByRole('button',{name:'Stop',exact:true}).click();
+   await narrator.selectOption(pick);
+   await panel.getByRole('button',{name:'Play',exact:true}).click();
+   await panel.getByText(/Playing Gen 1:1 · QA saved MT/).waitFor();
+   await panel.getByRole('button',{name:'Stop',exact:true}).click();
+   await narrator.selectOption('');assert.equal(await narrator.inputValue(),'');
    await panel.getByLabel('Read aloud').selectOption('english-lxx');assert.equal(await narrator.locator('option[value="'+pick+'"]').count(),0);
    console.log('OT book pack: exact text, rejected corrupt replacement, native recorded playback, witness separation');
    // Use the currently deployed NT text and a test-only Opus sample.

@@ -1019,7 +1019,7 @@ function buildOTListen(doc,panel){
   });
   // A native dropdown can be open while IndexedDB finishes. Changing its
   // option nodes at that point can discard the selection (even on a refresh).
-  const wanted=english&&choices.some(([,id])=>id===bookVoice)?bookVoice:recording&&preferRecorded?recordedId:english&&choices.some(([,id])=>id===preferred)?preferred:'';
+  const wanted=english&&bookVoice&&choices.some(([,id])=>id===bookVoice)?bookVoice:recording&&preferRecorded?recordedId:english&&choices.some(([,id])=>id===preferred)?preferred:'';
   if(fromRefresh&&doc.activeElement===voice){
    deferredVoiceRefresh=!same||voice.value!==wanted;return;
   }
