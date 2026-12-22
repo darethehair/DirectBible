@@ -65,7 +65,7 @@ In either testament, **Listen** opens the player. Choose a passage and voice, th
 
 Both readers use the same Narration layout and Manage voices dialog. NT also has an editable listening range and prerecorded/offline audio. OT reads the selected passage and offers a Read aloud text selector. Named personal English voices are available to both readers on the same browser. **Manage voices** lets you record or import a sample, listen back, name it and select **Save & use voice** without starting playback. Only record your own voice or a voice you have explicit permission to use. Samples stay on the device. The first substantial [on-device model download](https://darethehair.github.io/DirectBible/nt/streaming-lab/licenses/) requires consent and internet. Existing NT prerecorded audio remains separate from live voices.
 
-**Genesis 1 MT prerecorded pilot:** [open Genesis 1 in MT](https://darethehair.github.io/DirectBible/#ot/genesis/1?view=compact&reading=mt), then use **Listen → Narrator → Darethehair · Recorded MT English**. The 31 consented synthetic recordings stream or can be explicitly saved offline. Only Genesis 1 MT is included. [Source and redistribution scope](docs/GENESIS-MT-AUDIO-PILOT.md).
+**Genesis 1 MT prerecorded pilot:** [open Genesis 1 in MT](https://darethehair.github.io/DirectBible/#ot/genesis/1?view=compact&reading=mt), then use **Listen → Narrator → Darethehair · Recorded MT English**. The 31 consented synthetic recordings stream or can be explicitly saved offline. Only Genesis 1 MT is included. Live and prerecorded narrators are grouped separately; pause to change the Read aloud witness, then resume at the corresponding verse. [Source and redistribution scope](docs/GENESIS-MT-AUDIO-PILOT.md).
 
 ## Read the ancient manuscripts
 

@@ -1,3 +1,4 @@
+import {verifyPausedWitness} from "./paused-witness.test.mjs";
 import {verifyRecordedMTPilot} from './recorded-mt-pilot.test.mjs';
 import {gzipSync} from "node:zlib";
 import {verifyHebrewCalendar} from "./hebrew-calendar-browser.test.mjs";
@@ -17,6 +18,7 @@ try {
  const linkPage=await browser.newPage();
  const root=process.env.DIRECTBIBLE_URL||"http://127.0.0.1:8000/";
  if(level!=='feature')await verifyRecordedMTPilot(browser,root);
+ if(level!=='feature')await verifyPausedWitness(browser,root);
  // Capture exact Genesis 1 text sent to a synthetic engine; no model downloads.
  for(const width of [820,390]){
   const c=await browser.newContext({viewport:{width,height:780},serviceWorkers:'block'});

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.39">
+<meta name="directbible-version" content="0.3.40">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -566,25 +566,19 @@ function buildOTListen(doc,panel){
  const win=doc.defaultView;
  const el=(tag,text)=>{const n=doc.createElement(tag);if(text)n.textContent=text;return n};
  dbNarrationStyle(doc);
- const block=el('div'),hint=el('p','Live on this device. The first model download needs internet. Greek and Hebrew use modern pronunciation. Biblical Aramaic audio is not supported.');
+ const block=el('div'),hint=el('p','Live narration is generated on this device; the first model download needs internet. Prerecorded narration streams or plays saved clips. Greek and Hebrew use modern pronunciation. Biblical Aramaic audio is not supported.');
  const label=el('label','Read aloud '),choice=el('select');
  for(const [value,title] of [['english-mt','English — Hebrew MT translation'],['english-lxx','English — Greek LXX translation'],['greek','Greek — Swete LXX (experimental modern pronunciation)'],['hebrew','Hebrew — MT (experimental modern pronunciation)']])choice.add(new Option(title,value));
  const compact=doc.querySelector('#compact-prose');
  const compactShowing=()=>!!compact&&!compact.hidden&&!!compact.querySelector('section');
  const chapterLabel=()=>[doc.getElementById('book-select')?.value,doc.getElementById('chapter-select')?.value];
  const index=()=>typeof win.directBibleReadOTIndex==='function'?win.directBibleReadOTIndex():comparisonResource('ot-index',()=>comparisonJSON('ot/corpus/index.json'));
- async function compactIds(edition,signal){
-  if(!compactShowing())return [];
-  // Match the native compact reader's chapterCards(): choose the cards by
-  // the first MT reference, then walk the exact selected witness on each card.
-  // LXX records may cross the displayed MT chapter/book boundary.
-  const [book,ch]=chapterLabel(),code=dbOTBookCodes()[book];
-  if(!code||!/^\d+$/.test(ch))return [];
+ async function correspondenceRows(signal){
   const idx=await index();
   signal.throwIfAborted();
   const files=idx?.parts?.correspondence;
   if(!Array.isArray(files)||!files.length)throw Error('The chapter mapping is unavailable.');
-  const ids=[];
+  const groups=[];
   for(const {file,count} of files){
    if(!/^correspondence-[a-f0-9]{64}\.json\.gz$/.test(file))throw Error('Invalid Scripture mapping.');
    const records=await comparisonResource('ot-mapping/'+file,async()=>{
@@ -598,6 +592,17 @@ function buildOTListen(doc,panel){
     return rows;
    });
    signal.throwIfAborted();
+   groups.push(records);
+  }
+  return groups;
+ }
+ async function compactIds(edition,signal){
+  if(!compactShowing())return [];
+  // Match chapterCards using its native MT reference; never assume numbering agrees.
+  const [book,ch]=chapterLabel(),code=dbOTBookCodes()[book];
+  if(!code||!/^\d+$/.test(ch))return [];
+  const ids=[];
+  for(const records of await correspondenceRows(signal)){
    for(const card of records)if(card.mt?.[0]?.startsWith('mt/wlc/'+code+'/'+ch+'/')){
     if(!Array.isArray(card[edition]))throw Error('The chapter mapping is incomplete.');
     ids.push(...card[edition]);
@@ -734,10 +739,10 @@ function buildOTListen(doc,panel){
   const english=choice.value.startsWith('english');
   const choices=[[english?'Built-in English':'Built-in '+(choice.value==='greek'?'Greek':'Hebrew'),'']];
   const recording=offeredRecording()&&!!win.crypto?.subtle;
-  if(recording)choices.push([recordedLabel,recordedId]);
   saveRecorded.hidden=saveStatus.hidden=!recording||!win.caches;
   if(english)for(const p of profiles)if(typeof p.name==='string'&&typeof p.id==='string'&&p.blob instanceof win.Blob)
    choices.push([p.name+' · Saved live voice',p.id]);
+  if(recording)choices.push([recordedLabel,recordedId]);
   const same=choices.length===voice.options.length&&choices.every(([label,id],i)=>{
    const option=voice.options[i];return option.value===id&&option.text===label;
   });
@@ -748,7 +753,12 @@ function buildOTListen(doc,panel){
    deferredVoiceRefresh=!same||voice.value!==wanted;return;
   }
   deferredVoiceRefresh=false;
-  if(!same)voice.replaceChildren(...choices.map(([label,id])=>new win.Option(label,id)));
+  if(!same||!voice.querySelector('optgroup')){
+   const live=el('optgroup'),recorded=el('optgroup');
+   live.label='Live narration';recorded.label='Prerecorded narration';
+   for(const [title,id] of choices)(id===recordedId?recorded:live).append(new win.Option(title,id));
+   voice.replaceChildren(live,...(recorded.children.length?[recorded]:[]));
+  }
   if(voice.value!==wanted)voice.value=wanted;
   manage.hidden=!english;
  }
@@ -767,9 +777,9 @@ function buildOTListen(doc,panel){
   preferred?win.localStorage.setItem(key,preferred):win.localStorage.removeItem(key);
   if(controller&&paused)status.textContent=voice.value===activeVoice?'Paused.':'Paused. Resume with the selected voice.';
  }};
- let sourceOverride=false;
+ let sourceOverride=false,controller;
  function syncReadingSource(){
-  if(sourceOverride||choice.disabled)return;
+  if(sourceOverride||controller)return;
   scrollAvailability();
   const view=doc.getElementById('db-reading-witnesses');
   const native=doc.getElementById('reading-mode')?.value;
@@ -782,7 +792,7 @@ function buildOTListen(doc,panel){
    choice.value=value;reflectVoices();applySpeed();
   }
  }
- choice.onchange=()=>{sourceOverride=true;reflectVoices();applySpeed()};
+ choice.onchange=()=>{sourceOverride=true;reflectVoices();applySpeed();if(controller&&paused)status.textContent=choice.value===activeSource&&voice.value===activeVoice?'Paused.':'Paused. Resume with the selected text and voice.'};
  doc.addEventListener('change',e=>{
   if(e.target.id==='reading-mode'||/^db-(?:native-)?reading-/.test(e.target.id))win.requestAnimationFrame(syncReadingSource);
  });
@@ -812,8 +822,8 @@ function buildOTListen(doc,panel){
  for(const n of [hint,loadBox])n.className='audio-message';
  dbArrangeNarration(doc,block,{passage:passageLabel,narrator:voiceLabel,readAloud:label,transport:controls,
   timeline,notices:[status,saveStatus],actions:[retry,manage,saveRecorded,close],technical:[hint,loadBox],media:audio});
- let worker,loadedPocket,exchangeCount=0,controller,clipURL,navObserver,sequence=0,paused=false;
- let position=-1,queueLength=0,jump=null,endClip=null,retryAt=null,marked=null,activeVoice='';
+ let worker,loadedPocket,exchangeCount=0,clipURL,navObserver,sequence=0,paused=false;
+ let position=-1,queueLength=0,jump=null,endClip=null,retryAt=null,marked=null,activeVoice='',activeSource='',activeVerses=[];
  function describePassage(){
   passageText.textContent=doc.querySelector('#passage-query')?.value.trim()||chapterLabel().filter(Boolean).join(' ')||'Selected passage';
  }
@@ -868,7 +878,7 @@ function buildOTListen(doc,panel){
   miniStatus.title=status.textContent;
   details.setAttribute('aria-expanded',String(panel.open));
   dock.hidden=!panel.open&&!controller&&!doc.body.classList.contains('db-controls-collapsed');
-  voice.disabled=manage.disabled=!!controller&&!paused;
+  choice.disabled=voice.disabled=manage.disabled=!!controller&&!paused;
   previous.disabled=!controller||position<=0;
   next.disabled=!controller||position<0||position>=queueLength-1;
  }
@@ -888,12 +898,14 @@ function buildOTListen(doc,panel){
  }
  function togglePlayback(){
   if(!controller){void playPassage();return}
-  if(paused&&voice.value!==activeVoice){
+  if(paused&&(voice.value!==activeVoice||choice.value!==activeSource)){
    // Match NT: resume the exact verse at the approximate same fraction.
    // A different voice needs freshly synthesized current and buffered clips.
    const fraction=jump===null&&audio.hasAttribute('src')&&audio.duration>0&&Number.isFinite(audio.duration)
     ?Math.min(.999,Math.max(0,audio.currentTime/audio.duration)):0;
-   void playPassage(Math.max(0,jump??position),fraction);return;
+   const changingSource=choice.value!==activeSource;
+   const resumeId=changingSource?activeVerses[jump??position]?.id:null;
+   void playPassage(changingSource?0:Math.max(0,jump??position),changingSource?0:fraction,resumeId);return;
   }
   paused=!paused;
   if(paused)audio.pause();
@@ -1036,10 +1048,10 @@ function buildOTListen(doc,panel){
    audio.play().catch(()=>{if(!signal.aborted&&endClip){paused=true;status.textContent+=' · Press Resume to continue.';reflect()}});
   });
  }
- async function playPassage(from=0,fraction=0){
+ async function playPassage(from=0,fraction=0,resumeId=null){
   cancel();syncReadingSource();
   const current=new AbortController(),signal=current.signal;controller=current;choice.disabled=true;stop.disabled=false;
-  const selected=choice.value,selectedVoice=activeVoice=voice.value;
+  const selected=activeSource=choice.value,selectedVoice=activeVoice=voice.value;activeVerses=[];
   const profile=selected.startsWith('english')&&selectedVoice?profiles.find(p=>p.id===selectedVoice):null;
   const report=msg=>{if(controller===current)status.textContent=msg};
   reflect();
@@ -1048,7 +1060,19 @@ function buildOTListen(doc,panel){
   try{
    const witnessLabel={'english-mt':'MT English','english-lxx':'LXX English','english-scroll':'Great Isaiah Scroll English',greek:'LXX Greek',hebrew:'MT Hebrew'}[selected];
    report('Reading '+witnessLabel+'…');
-   const verses=await records(selected,signal);queueLength=verses.length;
+   const verses=await records(selected,signal);signal.throwIfAborted();activeVerses=verses;queueLength=verses.length;
+   if(resumeId){
+    // Changed witnesses can split/merge verses. Resume at the start of the
+    // first selected target in the same correspondence card, never by index.
+    const mtId=id=>id.replace(/^1QIsa-a\//,'mt/wlc/');
+    const nativeId=mtId(resumeId);
+    const cards=(await correspondenceRows(signal)).flat().filter(c=>c.mt?.includes(nativeId)||c.lxx?.includes(nativeId));
+    const equivalents=new Set(cards.flatMap(c=>[...c.mt,...c.lxx]));
+    const exact=verses.findIndex(v=>mtId(v.id)===nativeId);
+    const mapped=exact>=0?exact:verses.findIndex(v=>equivalents.has(mtId(v.id)));
+    if(mapped<0)throw Error('The paused verse has no matching passage in this witness. Press Play to begin the selected passage from its start.');
+    from=mapped;
+   }
    signal.throwIfAborted();
    const language=selected==='greek'?'greek':selected==='hebrew'?'hebrew':'english';
    let runner;
