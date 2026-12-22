@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.44] — 2026-12-22
+
+- Keep the world-history timeline visible on selection zoom; add custom shareable date ranges, zoom buttons, Ctrl+wheel and touch pinch while preserving drag/swipe and filters.
+
 ## [0.3.43] — 2026-12-22
 
 - Use one accessible calendar date button: select a date to open it, tap the selected date again to toggle completion, and show a checkmark on completed dates. Preserve the independent Mark day read control.
