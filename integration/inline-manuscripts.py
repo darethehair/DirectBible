@@ -98,3 +98,7 @@ spec=spec_from_file_location('stage_isaiah_scroll',Path(__file__).with_name('sta
 isaiah=module_from_spec(spec)
 spec.loader.exec_module(isaiah)
 isaiah.stage(root,Path(__file__).resolve().parent)
+
+# Stage the separately approved shell-only prerecorded MT companion.
+from stage_recorded_mt_pilot import stage as stage_recorded_mt_pilot
+stage_recorded_mt_pilot(root,Path(__file__).resolve().parent)
