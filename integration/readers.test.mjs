@@ -46,19 +46,22 @@ try {
    await tp.goto(root+'#ot/genesis/1/1?reading=mt');
    await f.locator('#db-ot-audio-dock').getByRole('button',{name:'Voice'}).click();
    const panel=f.locator('#db-ot-listen');
-   await panel.getByText('Recorded audio packs',{exact:true}).click();
+   await panel.getByText('Manage downloads',{exact:true}).click();
    assert.equal(catalogRequests,0);
-   await panel.getByRole('button',{name:'Recorded book audio',exact:true}).click();
-   const download=panel.getByRole('link',{name:'Download selected book ZIP'});
+   const narrator=panel.getByLabel('Narrator'),officialID='db-bookpack:personal-db-darethehair-mt',delivery=panel.locator('[data-audio-region=delivery]');
+   await narrator.selectOption(officialID);await delivery.getByText('Download required',{exact:true}).waitFor();
+   const download=delivery.getByRole('link',{name:/Download .* ZIP/});
    await download.waitFor();assert.equal(await download.getAttribute('href'),official);assert.equal(catalogRequests,1);
+   const wrong=tp.waitForEvent('filechooser');await delivery.getByRole('button',{name:'Import downloaded ZIP'}).click();
+   await (await wrong).setFiles({name:'wrong-book.zip',mimeType:'application/zip',buffer:badText});
+   await delivery.getByText('Import blocked',{exact:true}).waitFor();
    const input=panel.getByLabel('Import recorded book ZIP'),set=buffer=>input.setInputFiles({name:'qa-book.zip',mimeType:'application/zip',buffer});
-   await set(badText);await panel.getByText(/Recording text changed/).waitFor();
-   await set(good);await panel.getByText(/Imported 1 verified recordings/).waitFor();
-   await set(badAudio);await panel.getByText(/Invalid Opus or checksum/).waitFor();
-   const narrator=panel.getByLabel('Narrator'),pick='db-bookpack:personal-db-qa-mt';
+   await set(badText);await panel.getByRole('status').filter({hasText:/Recording text changed/}).waitFor();
+   await set(good);await panel.getByRole('status').filter({hasText:/Imported 1 verified recordings/}).waitFor();
+   await set(badAudio);await panel.getByRole('status').filter({hasText:/Invalid Opus or checksum/}).waitFor();
+   const pick='db-bookpack:personal-db-qa-mt';
    assert.equal(await narrator.locator('option[value="'+pick+'"]').count(),1);
-   await panel.getByRole('button',{name:'Recorded book audio',exact:true}).click();
-   await panel.getByText(/Selected QA saved MT for this book/).waitFor();assert.equal(await narrator.inputValue(),pick);assert.equal(catalogRequests,1);
+   await narrator.selectOption(pick);await delivery.getByText('Ready — saved on this device',{exact:true}).waitFor();assert.equal(await narrator.inputValue(),pick);assert.equal(catalogRequests,1);
    await panel.getByRole('button',{name:'Play',exact:true}).click();
    await panel.getByText(/Playing Gen 1:1/).waitFor();
    assert.ok(await panel.locator('audio').evaluate(e=>!e.paused));
@@ -66,8 +69,8 @@ try {
    // A blank saved-book preference must never outrank the legacy recorded or live voice.
    // Both sources exist simultaneously; refresh the asynchronous list between switches.
    await narrator.selectOption('db-recorded-mt-pilot');
-   await panel.getByText('Recorded audio packs',{exact:true}).click();
-   await panel.getByText('Recorded audio packs',{exact:true}).click();
+   await panel.getByText('Manage downloads',{exact:true}).click();
+   await panel.getByText('Manage downloads',{exact:true}).click();
    await panel.getByRole('button',{name:'Play',exact:true}).click();
    await panel.getByText(/Playing Gen 1:1 · Darethehair/).waitFor();
    await panel.getByRole('button',{name:'Stop',exact:true}).click();
@@ -77,26 +80,29 @@ try {
    await panel.getByRole('button',{name:'Stop',exact:true}).click();
    await narrator.selectOption('');assert.equal(await narrator.inputValue(),'');
    await panel.getByLabel('Read aloud').selectOption('english-lxx');assert.equal(await narrator.locator('option[value="'+pick+'"]').count(),0);
-   await panel.getByRole('button',{name:'Recorded book audio',exact:true}).click();await panel.getByText(/No downloadable book packs/).waitFor();assert.ok(await download.isHidden());assert.equal(catalogRequests,1);
+   await narrator.selectOption(officialID);await delivery.getByText('Unavailable',{exact:true}).waitFor();assert.ok(await download.isHidden());assert.equal(catalogRequests,1);
+   await panel.getByRole('button',{name:'Play',exact:true}).click();await panel.getByText(/Recorded audio is not ready/).waitFor();
    console.log('OT book pack: exact text, rejected corrupt replacement, native recorded playback, witness separation');
    // Use the currently deployed NT text and a test-only Opus sample.
    const url='nt/data/john/01.json',response=await fetch(root+url);
    const chapter=response.ok?await response.json():JSON.parse(gunzipSync(await get(url+'.gz')));
    const t=chapter.verses.find(v=>v.v===1).dgt;
    const ntRec={path:'John/001/001.opus',bytes:clip.length,textSha256:hash(Buffer.from(t)),audioSha256:hash(clip)};
-   const ntM={type:'dgtbible-narrator',version:1,narrator:{id:'personal-dgt-darren',name:'QA saved NT',corpus:'DGT-NT',corpusVersion:'v0.93-reviewed-nt',layer:'dgt',format:'opus'},recordings:[ntRec]};
+   const ntM={type:'dgtbible-narrator',version:1,narrator:{id:'personal-db-qa-nt',name:'QA saved NT',corpus:'DGT-NT',corpusVersion:'v0.93-reviewed-nt',layer:'dgt',format:'opus'},recordings:[ntRec]};
    await tp.goto(root+'#nt/john/1/1');
    await f.locator('#db-nt-quick-launch').click();
-   const offline=f.locator('#offlineAudio');if(!(await offline.evaluate(e=>e.open)))await offline.locator('summary').first().click();
-   await offline.getByText('Recorded audio packs',{exact:true}).click();
+   const ntChoice=f.locator('#db-narrator-choice'),ntDelivery=f.locator('#audioPanel [data-audio-region=delivery]');
+   await ntChoice.selectOption('personal-dgt-darren');await ntDelivery.getByText('Unavailable',{exact:true}).waitFor();
+   await f.locator('#audioPlay').click();await f.locator('#audioStatus').getByText(/Recorded audio is not ready/).waitFor();
+   await f.locator('#audioPanel').getByText('Manage downloads',{exact:true}).click();
    await f.locator('#personalImport').setInputFiles({name:'qa-nt-book.zip',mimeType:'application/zip',buffer:zip(ntM,ntRec.path)});
    await f.locator('#personalAudioStatus').getByText(/Imported 1/).waitFor();
-   const choice=f.locator('#db-narrator-choice');await choice.locator('option[value=personal-dgt-darren]').waitFor({state:'attached'});await f.getByRole('button',{name:'Recorded book audio',exact:true}).click();await f.locator('#audioStatus').getByText(/Selected saved DirectBible English/).waitFor();assert.equal(await choice.inputValue(),'personal-dgt-darren');
+   const choice=f.locator('#db-narrator-choice');await choice.locator('option[value=personal-db-qa-nt]').waitFor({state:'attached'});await choice.selectOption('personal-db-qa-nt');assert.equal(await choice.inputValue(),'personal-db-qa-nt');
    await f.locator('#audioPassage').fill('John 1:1');await f.locator('#audioPlay').click();
    await f.locator('#audioSummary').getByText(/John 1:1/).waitFor();
    assert.ok(await f.locator('#recordedAudio').evaluate(e=>!e.paused));await f.locator('#audioStop').click();
    await f.locator('body').evaluate(()=>new Promise((resolve,reject)=>{
-    const q=indexedDB.open('dgtbible-personal-audio',1);q.onsuccess=()=>{const db=q.result,t=db.transaction('recordings','readwrite'),store=t.objectStore('recordings'),r=store.get(['personal-dgt-darren','john/1/1']);r.onsuccess=()=>{const item=r.result;item.textSha256='0'.repeat(64);store.put(item)};t.oncomplete=()=>{db.close();resolve()};t.onabort=()=>reject(t.error)};q.onerror=()=>reject(q.error);
+    const q=indexedDB.open('dgtbible-personal-audio',1);q.onsuccess=()=>{const db=q.result,t=db.transaction('recordings','readwrite'),store=t.objectStore('recordings'),r=store.get(['personal-db-qa-nt','john/1/1']);r.onsuccess=()=>{const item=r.result;item.textSha256='0'.repeat(64);store.put(item)};t.oncomplete=()=>{db.close();resolve()};t.onabort=()=>reject(t.error)};q.onerror=()=>reject(q.error);
    }));
    await f.locator('#audioPlay').click();
    await f.getByText(/Saved recording text differs from the current Scripture/).waitFor();
@@ -105,6 +111,35 @@ try {
   }finally{await tc.close()}
  }
 
+ // Catalog failure must not switch to another voice in either reader.
+ for(const [route,open,select,id] of [
+  ['ot/psalms/1?view=compact&reading=mt','#db-ot-audio-dock button:has-text("Voice")','#db-ot-listen label:has-text("Narrator") select','db-bookpack:personal-db-darethehair-mt'],
+  ['nt/jude/1/1','#db-nt-quick-launch','#db-narrator-choice','personal-dgt-darren']]){
+  const c=await browser.newContext({viewport:{width:390,height:850},serviceWorkers:'block'});
+  try{await c.addInitScript(()=>localStorage.setItem('directbible.controls.collapsed','true'));
+   const p=await c.newPage(),f=p.frameLocator('#reader');
+   await p.route('https://raw.githubusercontent.com/darethehair/DirectBible-Audio/main/catalog.json',r=>r.abort());
+   await p.goto(root+'#'+route);await f.locator(open).click();await f.locator(select).selectOption(id);
+   const d=f.locator('[data-audio-region=delivery]');await d.getByText('Download unavailable',{exact:true}).waitFor();
+   assert.ok(await d.getByRole('button',{name:'Retry catalog'}).isVisible());assert.equal(await f.locator(select).inputValue(),id);
+  }finally{await c.close()}
+ }
+ // A remembered but unavailable personal voice is never sent to built-in
+ // synthesis. The requested choice remains visible in both Testaments.
+ for(const [route,open,select,chosen,play,status] of [
+  ['ot/psalms/1?view=compact&reading=mt','#db-ot-audio-dock button:has-text("Voice")','#db-ot-listen label:has-text("Narrator") select','qa-missing-voice','#db-ot-listen button:has-text("Play")','#db-ot-listen'],
+  ['nt/jude/1/1','#db-nt-quick-launch','#db-narrator-choice','db-live:qa-missing-voice','#audioPlay','#audioStatus']]){
+  const c=await browser.newContext({viewport:{width:390,height:850},serviceWorkers:'block'});
+  try{
+   await c.addInitScript(()=>{localStorage.setItem('directbible.controls.collapsed','true');localStorage.setItem('directbible:saved-english-profile','qa-missing-voice');localStorage.setItem('dgt-audio-narrator','live-english')});
+   const p=await c.newPage(),f=p.frameLocator('#reader');let model=0;
+   p.on('request',r=>{if(r.url().includes('worker-CQgztgCF.js'))model++});
+   await p.goto(root+'#'+route);await f.locator(open).click();
+   await f.locator(select).selectOption(chosen);await f.locator(play).click();
+   await f.locator(status).getByText(/Saved live voice unavailable/).waitFor();
+   assert.equal(model,0);assert.equal(await f.locator(select).inputValue(),chosen);
+  }finally{await c.close()}
+ }
  // Capture exact Genesis 1 text sent to a synthetic engine; no model downloads.
  for(const width of [820,390]){
   const c=await browser.newContext({viewport:{width,height:780},serviceWorkers:'block'});
@@ -249,7 +284,7 @@ self.onmessage=({data:d})=>{
      postMessage(msg){
       const reply=d=>this.dispatchEvent(new MessageEvent('message',{data:{id:msg.id,...d}}));
       if(msg.kind==='load')queueMicrotask(()=>reply({kind:'ready',manifest:{voices:['alba'],sampleRate:24000},defaultVoice:'alba',defaults:{decodeSteps:2,temperature:.7}}));
-      if(msg.kind==='clone')queueMicrotask(()=>reply({kind:'cloned'}));
+      if(msg.kind==='clone'){speechEvents.push({kind:'clone'});queueMicrotask(()=>reply({kind:'cloned'}));}
       if(msg.kind==='speak'){
        speechEvents.push({kind:'synth',text:msg.text,voice:typeof msg.voice==='string'?msg.voice:'personal',time:performance.timeOrigin+performance.now()});
        this.timer=setTimeout(()=>{
@@ -336,12 +371,13 @@ self.onmessage=({data:d})=>{
       columns:getStyle(fields).gridTemplateColumns.split(' ').length, font:getStyle(n).fontFamily,
       buttonHeight:getStyle(transport.querySelector('button')).minHeight};
     });
-    assert.deepEqual(layout.regions,['fields','transport','progress','feedback','actions','extras']);
+    assert.deepEqual(layout.regions,['fields','delivery','transport','progress','feedback','actions','extras']);
     assert.deepEqual(layout.labels,['Passage','Narrator']);
     if(narrationLayout)assert.deepEqual(layout,narrationLayout);
     else narrationLayout=layout;
     assert.equal(await panel.getByRole('combobox',{name:'Read aloud',exact:true}).count(),section==='ot'?1:0);
-    assert.equal(await panel.getByText('Offline audio',{exact:true}).count(),section==='nt'?1:0);
+    assert.equal(await panel.getByText('Legacy offline audio',{exact:true}).count(),section==='nt'?1:0);
+    assert.equal(await panel.getByText('Manage downloads',{exact:true}).count(),1);
     const manage=panel.getByRole('button',{name:'Manage voices',exact:true});
     await manage.click();
     const dialog=f.getByRole('dialog',{name:'Manage voices'});
@@ -528,6 +564,8 @@ self.onmessage=({data:d})=>{
      assert.ok(after.at>=before.at-.06,'Switch must retain progress in current verse');
      const changed=await p.evaluate(from=>speechEvents.slice(from).find(x=>x.kind==='synth'),mark);
      assert.equal(changed.voice,'personal');
+     assert.ok(await p.evaluate(from=>speechEvents.slice(from).findIndex(x=>x.kind==='clone')>=0&&speechEvents.slice(from).findIndex(x=>x.kind==='clone')<speechEvents.slice(from).findIndex(x=>x.kind==='synth'),mark),'Saved voice must clone before synthesis');
+     await panel.getByText(/Playing Gen 1:2 · Synthetic QA · Saved live voice/).waitFor();
      assert.match(changed.text,/^And the earth|^The earth|formless/i);
      await pause.click();
      await narrator.selectOption('');

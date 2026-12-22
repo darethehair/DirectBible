@@ -61,7 +61,13 @@ self.onmessage=({data:d})=>{
     await a.evaluate(n=>n.dispatchEvent(new Event('ended')));
    }
    await f.locator('#db-plan-listening').getByText(/Day audio 2 \/ /).waitFor({timeout:30000});
-   await f.locator('#db-ot-listen').getByText(/Playing Gen 2:/).waitFor({timeout:30000});
+   const nextOT=f.locator('#db-ot-listen');
+   await nextOT.getByText(/Recorded audio is not ready/).waitFor({timeout:30000});
+   await nextOT.locator('[data-audio-region=delivery]').getByText('Unavailable',{exact:true}).waitFor();
+   assert.equal(await p.evaluate(()=>window.__spoken.length),0,'No silent narrator substitution at plan boundary');
+   await nextOT.getByRole('combobox',{name:'Narrator'}).selectOption('');
+   await nextOT.getByRole('button',{name:'Play',exact:true}).click();
+   await nextOT.getByText(/Playing Gen 2:/).waitFor({timeout:30000});
    await f.locator('#db-plan-listening').getByRole('button',{name:'Return to plan'}).click();
    await plan.locator('#pages .prose').first().waitFor({timeout:30000});
    assert.equal(await plan.locator('#read').innerText(),'Mark day read');
@@ -140,6 +146,11 @@ self.onmessage=({data:d})=>{
    await f.locator('#db-plan-listening').waitFor({timeout:30000});
    const read=f.locator('#db-ot-listen').getByRole('combobox',{name:'Read aloud'});
    assert.equal(await read.inputValue(),'english-lxx');
+   const lxxPanel=f.locator('#db-ot-listen');
+   await lxxPanel.locator('[data-audio-region=delivery]').getByText('Unavailable',{exact:true}).waitFor();
+   assert.equal(await p.evaluate(()=>window.__spoken.length),0);
+   await lxxPanel.getByRole('combobox',{name:'Narrator'}).selectOption('');
+   await lxxPanel.getByRole('button',{name:'Play',exact:true}).click();
    await p.waitForFunction(()=>window.__spoken.length>=2,{},{timeout:30000});
    assert.match((await p.evaluate(()=>window.__spoken))[1],/unseen and unprepared/);
    await f.locator('#db-plan-listening').getByRole('button',{name:'Return to plan'}).click();

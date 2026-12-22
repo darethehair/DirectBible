@@ -31,8 +31,13 @@ self.onmessage=({data:d})=>{
    assert.equal(await read.isEnabled(),true);
    assert.equal(await read.locator('option').count(),4);
    await read.selectOption('english-lxx');
-   assert.deepEqual(await groups(),['Live narration']);
-   assert.equal(await voice.locator('option[value="db-recorded-mt-pilot"]').count(),0);
+   assert.deepEqual(await groups(),['Live narration','Prerecorded narration']);
+   assert.equal(await voice.inputValue(),'db-recorded-mt-pilot');
+   await d.locator('[data-audio-region=delivery]').getByText('Unavailable',{exact:true}).waitFor();
+   await d.getByRole('button',{name:'Resume',exact:true}).click();
+   await d.getByText(/Recorded audio is not ready/).waitFor();
+   assert.equal(await p.evaluate(()=>window.__spoken.length),0,'Do not substitute live voice when recorded audio is unavailable');
+   await voice.selectOption('');
    await d.getByRole('button',{name:'Resume',exact:true}).click();
    await p.waitForFunction(()=>window.__spoken.length>=2,{},{timeout:20000});
    const speech=await p.evaluate(()=>window.__spoken);

@@ -46,11 +46,19 @@ export async function verifyRecordedMTPilot(browser, base) {
   assert.equal(requests.filter(x=>/streaming-lab.*(?:worker-|onnx|\.wasm)/.test(x)).length,0);
   await p.goto('about:blank');
   [f,d]=await open('#ot/genesis/1?view=compact&reading=lxx');
-  assert.equal(await d.getByRole('combobox',{name:'Narrator'}).locator('option[value="db-recorded-mt-pilot"]').count(),0);
+  await d.locator('[data-audio-region=delivery]').getByText('Unavailable',{exact:true}).waitFor();
+  assert.equal(await d.getByRole('combobox',{name:'Narrator'}).inputValue(),'db-recorded-mt-pilot');
+  await d.locator('.db-audio-play').click();
+  await d.getByText(/Recorded audio is not ready/).waitFor();
+  assert.equal(await d.locator('audio').evaluate(a=>a.paused),true);
   await p.goto('about:blank');
   [f,d]=await open('#ot/genesis/2?view=compact&reading=mt');
-  assert.equal(await d.getByRole('combobox',{name:'Narrator'}).locator('option[value="db-recorded-mt-pilot"]').count(),0);
-  console.log(width,'PASS: starts actual audio, pause/resume/next, saves 31 offline, plays offline, no model loads, hides for LXX and outside Genesis 1');
+  await d.locator('[data-audio-region=delivery]').getByText('Unavailable',{exact:true}).waitFor();
+  assert.equal(await d.getByRole('combobox',{name:'Narrator'}).inputValue(),'db-recorded-mt-pilot');
+  await d.locator('.db-audio-play').click();
+  await d.getByText(/Recorded audio is not ready/).waitFor();
+  assert.equal(await d.locator('audio').evaluate(a=>a.paused),true);
+  console.log(width,'PASS: starts actual audio, pause/resume/next, saves 31 offline, plays offline, no model loads, reports unavailable for LXX and outside Genesis 1, no substitute');
   await context.close();
  }
  const fail=await browser.newContext({viewport:{width:390,height:780},serviceWorkers:'block'});
