@@ -18,6 +18,8 @@ DirectBible main is the single authoritative AIDBT development baseline. BibleDo
 
 [Public changelog](https://darethehair.github.io/DirectBible/CHANGELOG.md) records the deployed version. Historical notes below describe the state at their stated dates, not current availability.
 
+- **Recorded book audio packs (v0.3.46)**: witness-specific OT ZIP import, existing NT narrator ZIP import with current-text/audio playback checks, explicit storage confirmation, repeat-safe atomic OT replacement, and opt-in official download catalog. Existing NT streams and Genesis 1 MT pilot retained; no new full-OT or rebuilt NT collection is claimed as live. Separate GitHub Releases audio repository is planned pending owner setup, verified book pack uploads, consent and exact inventory; seven changed NT Direct English verses need regenerated recordings rather than stale clips.
+
 ## Active backlog: remaining scope only
 
 1. **MT manuscript photographs**: highest-priority rights-dependent work. Attributed Leningrad folio links are live; inline photos, crops, offline copies and image exports are not cleared. Retain links until the exact image source and intended uses are confirmed.
