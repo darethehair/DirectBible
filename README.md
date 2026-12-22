@@ -6,7 +6,7 @@
 
 **66 books · 1,189 chapters · Hebrew, Aramaic and Greek**
 
-**Live version: v0.3.44** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/a1918ad111650f903457eb47b2af816344ba5aea)
+**Live version: v0.3.45** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/2945495edc873b4da6db3b8678a22259b93cd0a3)
 
 [**📖 Open the Bible reader →**](https://darethehair.github.io/DirectBible/)
 
@@ -36,7 +36,7 @@
 
 - **Reader controls:** open **Charts** in either reader for a menu of labeled cards. In **Compact**, use **Text** to switch from Direct translation to Original, Transliteration, or Literal English without changing Study or Chapter settings.
 
-- **[Biblical History in World Context](https://darethehair.github.io/DirectBible/#charts/world-history/assyrian~all~all~sennacherib):** compare Sennacherib’s campaign on a sourced 163-entry timeline spanning Bronze Age Egypt and Mesopotamia through Roman and New Testament history in seven lanes. Drag or swipe sideways (or focus the timeline and use the arrow keys). Zoom with +/−, Ctrl + mouse wheel or two-finger pinch (on release), or use Zoom to selection to focus on a date without leaving the chart. Custom time ranges are shareable; select a date to trace it across all lanes; solid reign bars differ from dashed uncertain dates. The chart distinguishes Scripture references, historical evidence and interpretation.
+- **[Biblical History in World Context](https://darethehair.github.io/DirectBible/#charts/world-history/assyrian~all~all~sennacherib):** compare Sennacherib’s campaign on a sourced 163-entry timeline spanning Bronze Age Egypt and Mesopotamia through Roman and New Testament history in seven lanes. Drag or swipe sideways (or focus the timeline and use the arrow keys). When zoomed, keep dragging at either horizontal edge to move through earlier or later years, even on a wide screen. Zoom with +/−, Ctrl + mouse wheel or two-finger pinch (on release), or use Zoom to selection to focus on a date without leaving the chart. Custom time ranges are shareable; select a date to trace it across all lanes; solid reign bars differ from dashed uncertain dates. The chart distinguishes Scripture references, historical evidence and interpretation.
 - **[Hebrew Calendar & Festivals](https://darethehair.github.io/DirectBible/#charts/hebrew-calendar):** select a month or observance on the interactive wheel.
 - **[Genesis Genealogies](https://darethehair.github.io/DirectBible/#charts/genesis-genealogies)** and **[Genealogies of Jesus](https://darethehair.github.io/DirectBible/#charts/genealogies):** explore Genesis family lines and chronology, or compare Matthew and Luke with two clearly labeled proposed harmonizations.
 - **[Kings & Prophets](https://darethehair.github.io/DirectBible/#charts/kings-prophets):** follow the parallel Israel and Judah timelines. The Charts menu also includes Historical Scripts & Manuscripts and OT Quotations in the NT.
@@ -67,7 +67,7 @@ In either testament, **Listen** opens the player. Choose a passage and voice, th
 
 Both readers use the same Narration layout and Manage voices dialog. NT also has an editable listening range and prerecorded/offline audio. OT reads the selected passage and offers a Read aloud text selector. Named personal English voices are available to both readers on the same browser. **Manage voices** lets you record or import a sample, listen back, name it and select **Save & use voice** without starting playback. Only record your own voice or a voice you have explicit permission to use. Samples stay on the device. The first substantial [on-device model download](https://darethehair.github.io/DirectBible/nt/streaming-lab/licenses/) requires consent and internet. Existing NT prerecorded audio remains separate from live voices.
 
-**Genesis 1 MT prerecorded pilot:** [open Genesis 1 in MT](https://darethehair.github.io/DirectBible/#ot/genesis/1?view=compact&reading=mt), then use **Listen → Narrator → Darethehair · Recorded MT English**. The 31 consented synthetic recordings stream or can be explicitly saved offline. Only Genesis 1 MT is included. Live and prerecorded narrators are grouped separately; pause to change the Read aloud witness, then resume at the corresponding verse. [Source and redistribution scope](https://github.com/darethehair/DirectBible/blob/a1918ad111650f903457eb47b2af816344ba5aea/docs/GENESIS-MT-AUDIO-PILOT.md).
+**Genesis 1 MT prerecorded pilot:** [open Genesis 1 in MT](https://darethehair.github.io/DirectBible/#ot/genesis/1?view=compact&reading=mt), then use **Listen → Narrator → Darethehair · Recorded MT English**. The 31 consented synthetic recordings stream or can be explicitly saved offline. Only Genesis 1 MT is included. Live and prerecorded narrators are grouped separately; pause to change the Read aloud witness, then resume at the corresponding verse. [Source and redistribution scope](https://github.com/darethehair/DirectBible/blob/2945495edc873b4da6db3b8678a22259b93cd0a3/docs/GENESIS-MT-AUDIO-PILOT.md).
 
 ## Read the ancient manuscripts
 
