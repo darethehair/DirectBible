@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.47] — 2026-12-22
+
+- Add a shared Recorded book audio shortcut for NT and OT: choose a saved matching book without a network request, or open the current-book download/import path. All legacy narrators remain available; witness boundaries and recording validation are unchanged.
+
 ## [0.3.46] — 2026-12-22
 
 - Support verified locally imported OT recorded book ZIPs, use the existing NT narrator ZIP format with fresh playback validation, and offer an opt-in official book-pack download catalog. Preserve existing NT streaming and Genesis pilot.
