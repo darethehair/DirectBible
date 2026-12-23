@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.56">
+<meta name="directbible-version" content="0.3.57">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -2702,11 +2702,12 @@ function installOverviews(){
 // compatible local cache (including encoder if needed) is not a download.
 const dbPocketPin='110f5251188e9407b4f724acdd8b0dfd0b20692a',dbGreekPin='6b4b63629eade4a8fe97304421305ebe1d3e0deb';
 async function dbVoiceAllowed(kind,win=window,report=()=>{},valid=()=>true){
+ if(window.directBibleModelDownloadActive){report('Live speech preparation is already running in Offline availability. Finish or cancel it before pressing Play again.');return false}
  const greek=kind==='greek',hebrew=kind==='hebrew',encoder=kind==='encoder';
  const cacheName=greek?'dgt-pronunciation-pocket-greek-v1':'pocket-tts-models-v2';
  const base=greek?'https://huggingface.co/justdataplz/pocket-tts-web/resolve/'+dbGreekPin+'/greek/':
    'https://huggingface.co/thewh1teagle/pocket-tts-onnx/resolve/'+dbPocketPin+'/'+(hebrew?'he':'en')+'/';
- const files=greek?['text_conditioner.onnx','flow_lm_main.onnx','flow_lm_flow.onnx','mimi_decoder.onnx','voices/kostas.bin','voices/eleni.bin']:
+ const files=greek?['bundle.json','tokenizer.json','mimi_init.bin','text_conditioner.onnx','flow_lm_main.onnx','flow_lm_flow.onnx','mimi_decoder.onnx','voices/kostas.bin','voices/eleni.bin']:
    encoder?['encoder.onnx']:hebrew?['model.onnx','renikud.onnx']:['model.onnx'];
  const name=greek?'Greek':hebrew?'Hebrew':encoder?'personal voice encoder':'English';
  const key='directbible:speech-download:'+kind+':'+(greek?dbGreekPin:dbPocketPin);

@@ -1,9 +1,11 @@
+import {execFileSync} from 'node:child_process';
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createRecordedFixtures,removeRecordedFixtures,verifyDownloadBooks,verifyDownloadedPlayback} from './recorded-offline.test.mjs';
 // Runs on the exact final staged app after the existing native/editorial and
 // live narration tests. Does not modify or replace any of those checks.
+console.log(execFileSync(process.execPath,['integration/offline/model-files.test.mjs'],{encoding:'utf8'}).trim());
 const root=process.env.DIRECTBIBLE_URL;
 assert.ok(root,'Expected existing CI HTTP fixture');
 const browser=await chromium.launch({headless:true});
@@ -17,6 +19,14 @@ try{
  await sec.getByRole('button',{name:'Prepare offline'}).click();await sec.getByText(/Verified core offline ready/).waitFor({timeout:120000});
  assert.equal(await sec.getByText(/Ready ·/).count(),7);
  assert.ok(await sec.getByText(/Not downloaded · 0\/1335/).isVisible());
+ const model=sec.locator('#db-offline-models');await model.locator(':scope > summary').click();
+ await model.getByText(/^Not downloaded ·/).first().waitFor({timeout:30000});
+ assert.equal(await model.getByText(/^Not downloaded ·/).count(),4);
+ const runtimeInfo=await p.evaluate(async()=>{const inv=await(await fetch('offline-inventory.json')).json();return inv.files.filter(f=>f.category.includes('speech runtime')).map(f=>({path:f.path,optional:f.optional}))});
+ assert.ok(runtimeInfo.length>=15&&runtimeInfo.every(f=>f.optional),'Speech engines must be optional, not part of core download.');
+ await model.locator(':scope > summary').click();
+ console.log('Four optional model/encoder groups, honest missing-file statuses, no automatic model download.');
+
  await sec.getByRole('button',{name:'Download Scroll photographs'}).click();await sec.getByText(/Ready · 1335\/1335/).waitFor({timeout:120000});
  assert.equal(await sec.getByText(/Ready ·/).count(),8);
  const scopes=await p.evaluate(async()=>({scopes:(await navigator.serviceWorker.getRegistrations()).map(r=>r.scope),control:navigator.serviceWorker.controller?.scriptURL}));

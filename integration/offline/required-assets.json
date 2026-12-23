@@ -1,0 +1,101 @@
+{
+  "sourcePins": {
+    "pocket": "110f5251188e9407b4f724acdd8b0dfd0b20692a",
+    "greek": "6b4b63629eade4a8fe97304421305ebe1d3e0deb"
+  },
+  "groups": {
+    "english": [
+      {
+        "path": "en/manifest.json",
+        "sha256": "c274819e9bd562d5669d23828635f5573ceb3191c7e6f8d98f40af3a909b2931",
+        "bytes": 584
+      },
+      {
+        "path": "en/assets.json",
+        "sha256": "82db670c52c35d0dd9440339af0a02269b8e19f9531c97673b0f2244d37a9b23",
+        "bytes": 1654421
+      },
+      {
+        "path": "en/model.onnx",
+        "sha256": "010c6701d007277e6b37440b909de098200802fddbe70f74e890763b5dd43745",
+        "bytes": 176992315
+      }
+    ],
+    "hebrew": [
+      {
+        "path": "he/manifest.json",
+        "sha256": "c274819e9bd562d5669d23828635f5573ceb3191c7e6f8d98f40af3a909b2931",
+        "bytes": 584
+      },
+      {
+        "path": "he/assets.json",
+        "sha256": "82db670c52c35d0dd9440339af0a02269b8e19f9531c97673b0f2244d37a9b23",
+        "bytes": 1654421
+      },
+      {
+        "path": "he/model.onnx",
+        "sha256": "010c6701d007277e6b37440b909de098200802fddbe70f74e890763b5dd43745",
+        "bytes": 176992315
+      },
+      {
+        "path": "he/renikud.onnx",
+        "sha256": "8b881a3a8f00283d86c6d1feea44d37e09c1ea6609a4de7d820d937e7f3dbbca",
+        "bytes": 20620594
+      }
+    ],
+    "encoder": [
+      {
+        "path": "en/encoder.onnx",
+        "sha256": "89451a17187f589bb00d6b127e4bb82d99849d31472abd62c5546acd78df0246",
+        "bytes": 39183564
+      }
+    ],
+    "greek": [
+      {
+        "path": "greek/bundle.json",
+        "sha256": "482545d2ad59487bfee8dbba3850126fa37f8fdf840a805782fba2a9fdfe1415",
+        "bytes": 1237
+      },
+      {
+        "path": "greek/tokenizer.json",
+        "sha256": "bd5115d5d994a5b052e66fb15f9a5172a85ba6418845c6e6c5dc0e318506aa69",
+        "bytes": 104215
+      },
+      {
+        "path": "greek/mimi_init.bin",
+        "sha256": "d8e6e57a0a6b306bcc53bc15ba26a27fdaa0f5e715c7d29a3077f0337d187b8f",
+        "bytes": 2157988
+      },
+      {
+        "path": "greek/text_conditioner.onnx",
+        "sha256": "2e05ebb7ea2d643453e18be3910a8c849ef4444dd58da1bc5b43167b1e99e45b",
+        "bytes": 4097581
+      },
+      {
+        "path": "greek/flow_lm_main.onnx",
+        "sha256": "1473e8d80cfd9a74ebac3269527da4ae848cfb6b8ad7d835c42231a281c0136e",
+        "bytes": 76528630
+      },
+      {
+        "path": "greek/flow_lm_flow.onnx",
+        "sha256": "c6c88f03f173c0f18a372152dbbb0515e43c99a218eae501c1031745fb3cba27",
+        "bytes": 10059573
+      },
+      {
+        "path": "greek/mimi_decoder.onnx",
+        "sha256": "604b03370d9c80ad4c0799a6d5945be744ae587028e0f6c6418764330bc7e812",
+        "bytes": 22727703
+      },
+      {
+        "path": "greek/voices/eleni.bin",
+        "sha256": "a3294915c04ca96cff1d7eb16745c0c6bfcbb7feedc7f15dc7858160eb25c419",
+        "bytes": 4595732
+      },
+      {
+        "path": "greek/voices/kostas.bin",
+        "sha256": "fb1037def6a24835da4218863af11d7554f578946cc8bb81d9de77091e612bec",
+        "bytes": 4005908
+      }
+    ]
+  }
+}

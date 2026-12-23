@@ -11,6 +11,22 @@ for sub,mod in [('nt','app.js'),('ot','offline.js')]:
  for p in (src/sub).iterdir():
   if p.name==mod:shutil.copyfile(p,out/sub/mod)
   else:(out/sub/p.name).symlink_to(p)
+# Isolate the two existing speech worker files and preserve every other native byte.
+for sub,filename in [('nt/streaming-lab/assets','worker-CQgztgCF.js'),('nt/pronunciation-lab','engine.js')]:
+ parts=sub.split('/')
+ for i in range(2,len(parts)+1):
+  rel='/'.join(parts[:i]);dest=out/rel
+  if dest.is_symlink():
+   dest.unlink();dest.mkdir()
+   for child in (src/rel).iterdir():(dest/child.name).symlink_to(child)
+ dest=out/sub/filename
+ assert dest.is_symlink();dest.unlink();shutil.copyfile(src/sub/filename,dest)
+subprocess.run([sys.executable,str(work/'patch-model-workers.py'),str(out)],check=True)
+# Require exactly the same remotely pinned model inventory in downloader and workers.
+model_source=(work/'root-model-files.mjs').read_text()
+embedded=re.search(r'^const pins=(\{.*?\});\nconst POCKET=',model_source,re.M|re.S)
+assert embedded and json.loads(embedded[1])==json.loads((work/'required-assets.json').read_text()),'Model metadata pins disagree'
+for filename in ('root-model-files.mjs','root-model-ui.mjs'):shutil.copyfile(work/filename,out/filename)
 root=(src/'index.html').read_text()
 anchor='<title>DirectBible</title>'
 assert root.count(anchor)==1
@@ -48,6 +64,15 @@ for p in re.findall(r"'([^']+)'",''.join(static)):add('ot/'+p,'Study metadata' i
 for p in (src/'isaiah-scroll').glob('*.json'):add('isaiah-scroll/'+p.name,'Scroll text')
 add('isaiah-scroll/reader.mjs','Scroll text')
 for p in (src/'isaiah-scroll/chapters').glob('*.json'):add('isaiah-scroll/chapters/'+p.name,'Scroll text')
+# Optional local runtime, separate from large externally licensed model files.
+for p in ('root-model-files.mjs','root-model-ui.mjs'):add(p,'App & fonts')
+runtime_groups={
+ 'English / Hebrew speech runtime':['nt/streaming-lab/index.html','nt/streaming-lab/coi.js']+['nt/streaming-lab/licenses/'+p.name for p in (src/'nt/streaming-lab/licenses').iterdir() if p.is_file()]+['nt/streaming-lab/assets/'+p.name for p in (src/'nt/streaming-lab/assets').iterdir() if p.is_file()]+['nt/streaming-lab/ort/'+p.name for p in (src/'nt/streaming-lab/ort').iterdir() if p.is_file()],
+ 'Greek speech runtime':['nt/pronunciation-lab/'+p for p in ('engine.js','pocket-core.mjs','phonemes.mjs','verses.mjs','audio-cache.mjs')]+['nt/pronunciation-lab/runtime/'+p.name for p in (src/'nt/pronunciation-lab/runtime').iterdir() if p.is_file()]}
+for category,paths in runtime_groups.items():
+ for rel in sorted(paths):
+  if rel not in files:
+   add(rel,category);files[rel]['optional']=True
 pins=json.loads((src/'isaiah-scroll/image-sha256.json').read_text())
 assert len(pins)==1335
 for path,pin in sorted(pins.items()):
