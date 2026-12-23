@@ -116,14 +116,14 @@ export function mountRecordedOffline(doc,parent,coreReady){
  const view={box,scope,book,status,check,save,cancel,coreReady,last:'Not checked. Select a book and check saved audio or download.'};mounts.add(view);
  const refresh=()=>{
   for(const v of [...mounts]){if(!v.box.isConnected){mounts.delete(v);continue}
-   const ready=v.coreReady();v.scope.disabled=v.book.disabled=!!active;v.check.disabled=v.save.disabled=!ready||!!active;v.cancel.hidden=!active;v.cancel.disabled=!active;
-   v.status.textContent=active?active.label+' · '+active.message:!ready?'Prepare the verified offline core and finish any legacy migration first.':v.last;
+   const ready=v.coreReady(v.scope.value);v.scope.disabled=v.book.disabled=!!active;v.check.disabled=v.save.disabled=!ready||!!active;v.cancel.hidden=!active;v.cancel.disabled=!active;
+   v.status.textContent=active?active.label+' · '+active.message:!ready?'Prepare the selected Testament offline and finish any legacy migration first.':v.last;
   }
  };
  const report=(message)=>{if(active)active.message=message;refresh()};
  const format=r=>(r.ready?'Ready':r.verified?'Partial':'Not downloaded')+' · '+r.verified+'/'+r.total+' verified verses · '+mb(r.bytes)+' of '+mb(r.totalBytes)+(r.metadataReady?'':' · catalog or manifest missing');
  const execute=async(download)=>{
-  if(active||!coreReady())return;const witness=scope.value,id=book.value,label=book.selectedOptions[0].textContent;
+  if(active||!coreReady(scope.value))return;const witness=scope.value,id=book.value,label=book.selectedOptions[0].textContent;
   const abort=new AbortController(),signal=abort.signal;active={abort,label,message:'Checking current Scripture and recording metadata…'};refresh();
   try{
    recordedManager??=createOfflineRecordingManager();

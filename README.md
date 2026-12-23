@@ -6,7 +6,7 @@
 
 **66 books · 1,189 chapters · Hebrew, Aramaic and Greek**
 
-**Live version: v0.3.56** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/599ac35e55e11ffeab5a33b5040b575d2f1fc88d)
+**Live version: v0.3.57** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/4ae4e05186d959e8cdd7a01c1de1449384fe8cb5)
 
 [**📖 Open the Bible reader →**](https://darethehair.github.io/DirectBible/)
 
@@ -14,17 +14,21 @@
 
 </div>
 
-## Offline reading (v0.3.56)
+## Selective offline Scripture preparation (v0.3.58 candidate)
 
-Open **Settings & tools → Offline availability** to prepare the verified core (about 203 MB), then optionally download the existing cleared Great Isaiah Scroll photographs (about 35 MB). The readiness indicator checks the actual inventory and its file hashes, not just a cache marker. Local Scripture (NT, MT, LXX and Scroll), fonts, study/search and local charts/plans are included. The app reports device-storage estimates, progress and repair/retry. Full offline live-narration model preparation and personal-voice cold acceptance remain follow-up; unsaved streamed audio and external manuscript resources may require internet. No disputed manuscript images are included.
+**Offline availability** offers separate verified New Testament (~32 MB), Old Testament with MT/LXX and Great Isaiah Scroll text (~175 MB), and complete Bible (~203 MB) preparation. Shared dependencies are retained when adding the other Testament; no unrelated text or optional photographs/models are predownloaded. An incomplete package is explicitly identified if opened without internet. Local cold-restart checks verified both individual reading packages, their exact cache inventories, expansion to both, selected-package repair and a selective version update preserving prior caches and sample test data. Some cross-testament tools require both packages; independent finer-grained study and search downloads remain future work. Actual physical-device acceptance is still planned.
 
-## Offline live speech preparation (v0.3.57 candidate)
+## Offline reading (v0.3.57)
+
+Open **Settings & tools → Offline availability** to prepare the verified core (about 203 MB), then optionally download the existing cleared Great Isaiah Scroll photographs (about 35 MB). The readiness indicator checks the actual inventory and its file hashes, not just a cache marker. Local Scripture (NT, MT, LXX and Scroll), fonts, study/search and local charts/plans are included. The app reports device-storage estimates, progress and repair/retry. Optional verified live-narration model preparation and personal English voice support shipped in v0.3.57; physical mobile and Firefox cold-restart tests remain follow-up. Unsaved streamed audio and external manuscript resources may require internet. No disputed manuscript images are included.
+
+## Offline live speech preparation (v0.3.57)
 
 Under **Settings & tools → Offline availability → Live speech models and personal voices**, prepare only the live languages or voice encoder you need, with verified sizes, consent, progress, cancellation and retry. English and Hebrew share the same model bytes. Preparing all three languages plus the encoder needs roughly 407 MB of optional model and runtime files, less if already cached. The browser reports **Verified assets**, not a guarantee of performance on that device. Local cold-restart testing played actual NT English, OT Hebrew and Greek, plus saved synthetic test profiles in both readers, with the network disabled. Modern pronunciation only; no original Aramaic narration, no remote model bytes or voice samples included in the public repository. Physical mobile and Firefox acceptance remain follow-up.
 
 ## Compact narration and recorded-book saving (v0.3.56)
 
-Compact narration follows the selected spoken text automatically, without changing Study or Chapter layer choices. While listening you can still choose another text in **Settings & tools → Text**; the active verse is identified by native verse IDs and explicit MT/LXX correspondence, not by matching English words. Under **Settings & tools → Offline availability → Recorded English — save a book**, prepare a complete verified MT or NT book directly, with progress, cancellation and retry. No ZIP import is needed. Complete model preparation and personal-voice cold startup remain separate.
+Compact narration follows the selected spoken text automatically, without changing Study or Chapter layer choices. While listening you can still choose another text in **Settings & tools → Text**; the active verse is identified by native verse IDs and explicit MT/LXX correspondence, not by matching English words. Under **Settings & tools → Offline availability → Recorded English — save a book**, prepare a complete verified MT or NT book directly, with progress, cancellation and retry. No ZIP import is needed. Live speech can also be prepared separately using the v0.3.57 model controls.
 
 ## Try DirectBible
 

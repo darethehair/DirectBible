@@ -81,7 +81,21 @@ for path,pin in sorted(pins.items()):
  assert files[key]['sha256']==pin,key
  files[key]['optional']=True
 version=re.search(r'<meta name="directbible-version" content="([^"]+)"',root)[1]
-inventory={"version":version,"bytes":sum(f['bytes'] for f in files.values() if not f.get('optional')),"files":sorted(files.values(),key=lambda f:f['path'])}
+# Authenticated conservative dependency closures for testament-only preparation.
+# Every shared bootstrap script/font is in both; large remote speech and photo
+# packages stay optional. The complete package is the exact union.
+for f in files.values():
+ if f.get('optional'):continue
+ shared=f['category']=='App & fonts' or (f['category']=='Charts, maps & plans' and f['path'].endswith(('.js','.mjs')))
+ nt=shared or f['path'].startswith('nt/')
+ ot=shared or f['path'].startswith('ot/') or f['category']=='Scroll text'
+ assert nt or ot, f['path']
+ f['packages']=[k for k,yes in [('nt',nt),('ot',ot)] if yes]
+packages={}
+for key,title in [('nt','New Testament'),('ot','Old Testament + Isaiah Scroll'),('all','Complete Bible')]:
+ members=[f for f in files.values() if not f.get('optional') and (key=='all' or key in f['packages'])]
+ packages[key]={'label':title,'total':len(members),'bytes':sum(f['bytes'] for f in members)}
+inventory={"version":version,"bytes":packages['all']['bytes'],"packages":packages,"files":sorted(files.values(),key=lambda f:f['path'])}
 b=(json.dumps(inventory,separators=(',',':'),ensure_ascii=False)+'\n').encode();(out/'offline-inventory.json').write_bytes(b)
 pin=hashlib.sha256(b).hexdigest();(out/'sw.js').write_text((work/'root-sw-core-template.js').read_text().replace('__INVENTORY_PIN__',pin).replace('__VERSION__',version))
 print(len(files),inventory['bytes'],pin)

@@ -10,6 +10,26 @@ const root=process.env.DIRECTBIBLE_URL;
 assert.ok(root,'Expected existing CI HTTP fixture');
 const browser=await chromium.launch({headless:true});
 try{
+ const partial=await browser.newContext({viewport:{width:390,height:850},serviceWorkers:'allow'});
+ try{
+  const p=await partial.newPage();p.on('dialog',d=>d.accept());await p.goto(root+'#picker');
+  const box=p.locator('#db-offline-startup #db-offline-availability');await box.locator(':scope > summary').click();
+  await box.getByRole('button',{name:'Prepare New Testament only',exact:true}).click();
+  await box.getByText(/Verified New Testament offline package/).waitFor({timeout:120000});
+  const proof=await p.evaluate(async()=>{
+   const inv=await(await fetch('offline-inventory.json')).json(),base=new URL('./',location.href);
+   const key=(await caches.keys()).find(k=>k.startsWith('directbible-root-'+inv.version+'-'));const cache=await caches.open(key);
+   const stored=new Set((await cache.keys()).map(r=>new URL(r.url).pathname.slice(base.pathname.length)));
+   const selected=inv.files.filter(f=>!f.optional&&f.packages.includes('nt'));
+   return {allPresent:selected.every(f=>stored.has(f.path)),unselected:inv.files.filter(f=>!f.optional&&!f.packages.includes('nt')&&stored.has(f.path)).length,optional:inv.files.filter(f=>f.optional&&stored.has(f.path)).length,selected:selected.length,whole:inv.packages.all.total};
+  });
+  assert.ok(proof.allPresent&&proof.selected<proof.whole);assert.equal(proof.unselected,0);assert.equal(proof.optional,0);
+  await partial.setOffline(true);await p.close();const q=await partial.newPage();await q.goto(root+'#picker');
+  const fresh=q.locator('#db-offline-startup #db-offline-availability');await fresh.locator(':scope > summary').click();await fresh.getByText(/Verified New Testament offline package/).waitFor({timeout:30000});
+  await q.goto(root+'#nt/jude/1?view=compact');await q.frameLocator('#reader').getByText(/Jude, a servant of Jesus Christ/).filter({visible:true}).first().waitFor({timeout:30000});
+  await q.goto(root+'#ot/genesis/1/1?reading=mt');await q.getByText(/not completely available offline/).first().waitFor({timeout:30000});
+  console.log('Selective NT package exact dependency closure; no unselected or optional downloads; disconnected reader and unavailable OT warning verified');
+ }finally{await partial.close()}
  createRecordedFixtures();
  const c=await browser.newContext({viewport:{width:390,height:850},serviceWorkers:'allow',acceptDownloads:true});
  const p=await c.newPage();p.on('dialog',d=>d.accept());await p.goto(root+'#nt/jude/1/1');
