@@ -14,6 +14,10 @@
 
 </div>
 
+## Offline reading (v0.3.55 candidate)
+
+Open **Settings & tools → Offline availability** to prepare the verified core (about 203 MB), then optionally download the existing cleared Great Isaiah Scroll photographs (about 35 MB). The readiness indicator checks the actual inventory and its file hashes, not just a cache marker. Local Scripture (NT, MT, LXX and Scroll), fonts, study/search and local charts/plans are included. The app reports device-storage estimates, progress and repair/retry. Full offline live-narration model preparation, personal-voice cold acceptance and direct whole-book audio downloads remain follow-up; streamed audio and external manuscript resources may require internet. No disputed manuscript images are included.
+
 ## Try DirectBible
 
 **Each example opens a real passage or chart in the live app.**

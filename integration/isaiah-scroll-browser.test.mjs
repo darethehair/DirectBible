@@ -1,0 +1,189 @@
+/* Run against the fully staged app or the exact public candidate. */
+import {createRequire} from 'node:module';
+import assert from 'node:assert/strict';
+import {realpathSync, readFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+import {createHash} from 'node:crypto';
+const require=createRequire(import.meta.url);
+const {chromium}=require('playwright');
+const imageShas=JSON.parse(readFileSync(new URL('./isaiah-assets/image-sha256.json',import.meta.url)));
+const exactImage='verse-images/01-02-c01.webp';
+export async function verifyIsaiahScroll(browser,root){
+ for(const width of [1280,390]){
+  const mobile=width===390;
+  const ctx=await browser.newContext({viewport:{width,height:850},isMobile:mobile,hasTouch:mobile,colorScheme:mobile?'dark':'light',serviceWorkers:'block'});
+  try {
+   const page=await ctx.newPage(), requests=[];
+   page.on('request',r=>{if(r.url().includes('/isaiah-scroll/'))requests.push(r.url())});
+   const frame=page.frameLocator('#reader'), modes=['mt','lxx','scroll'];
+   const witness=k=>frame.locator('#db-reading-'+k);
+   const native=k=>frame.locator(`.study-card section[data-tradition="${k}"]:visible`);
+   const layerGroup=k=>frame.locator('fieldset[data-db-layers="'+k+'"]');
+   const primary=frame.locator('.study-card main > .db-isaiah-column:visible');
+   const verse=(c,v)=>frame.locator(`[data-isaiah-id="mt/wlc/Isa/${c}/${v}"]`);
+   const manuscriptGroup=frame.getByRole('group',{name:'Manuscript images',exact:true});
+   const photo=frame.locator('#show-great-isaiah-scroll'), tapOrHover=node=>mobile?node.tap():node.hover();
+   async function go(ref,q=''){
+    const old=page.frames().find(f=>f!==page.mainFrame()&&/\/ot\/index\.html/.test(f.url()));
+    const nonce=String(Date.now());
+    if(old)await old.evaluate(value=>document.body.dataset.oldTestDocument=value,nonce);
+    await page.goto(root+'#ot/'+ref+q);
+    if(old)await frame.locator(`body:not([data-old-test-document="${nonce}"])`).waitFor({state:'attached'});
+   }
+   const bring=async n=>{await n.waitFor();await n.scrollIntoViewIfNeeded()};
+   async function check(selected){
+    for(const k of modes){
+     await frame.locator('#db-reading-'+k+(selected.includes(k)?':checked':':not(:checked)')).waitFor();
+     await (k==='scroll'?primary:native(k)).first().waitFor({state:selected.includes(k)?'visible':'hidden'});
+     await layerGroup(k).waitFor({state:selected.includes(k)?'visible':'hidden'});
+    }
+    await page.waitForFunction(v=>new URLSearchParams(location.hash.split('?')[1]).get('witnesses')===v,selected.join(','));
+   }
+   const settings=frame.getByRole('region',{name:'Reading settings'});
+   const readingGroup=settings.locator('#db-reading-witnesses');
+   const nativeGroup=settings.locator('#db-native-reading-witnesses');
+   const nativeMT=nativeGroup.getByRole('checkbox',{name:'MT',exact:true});
+   const nativeLXX=nativeGroup.getByRole('checkbox',{name:'LXX',exact:true});
+   const nativeChoice=settings.getByRole('combobox',{name:'Reading view',exact:true});
+   await go('genesis/1/1');await native('mt').first().waitFor();
+   await nativeGroup.waitFor();
+   await nativeChoice.waitFor({state:'hidden'});
+   await readingGroup.waitFor({state:'hidden'});
+   assert.equal(await nativeGroup.getByRole('checkbox').count(),2);
+   assert.ok(await nativeMT.isChecked()&&await nativeLXX.isChecked());
+   const lxxLiteral=layerGroup('lxx').locator('[data-toggle="lxx.literal"]');
+   await lxxLiteral.uncheck();
+   await nativeLXX.uncheck();await native('lxx').first().waitFor({state:'hidden'});
+   await layerGroup('lxx').waitFor({state:'hidden'});
+   await layerGroup('mt').waitFor();
+   assert.equal(await nativeGroup.getByRole('checkbox').count(),2);
+   await nativeMT.click();assert.ok(await nativeMT.isChecked(),'Keep at least one native witness selected');
+   await nativeLXX.check();await native('lxx').first().waitFor();
+   await layerGroup('lxx').waitFor();
+   assert.equal(await lxxLiteral.isChecked(),false,'Hiding LXX must preserve its literal layer setting');
+   await lxxLiteral.check();
+   assert.equal(requests.length,0,'Do not request scroll assets outside Isaiah');
+   await go('isaiah/1/2','?reading=mt&manuscripts=none');await check(['mt']);
+   await readingGroup.waitFor();
+   await nativeGroup.waitFor({state:'hidden'});
+   await nativeChoice.waitFor({state:'hidden'});
+   assert.equal(await settings.getByText('Reading view',{exact:true}).filter({visible:true}).count(),1);
+   assert.equal(await readingGroup.getByRole('checkbox').count(),3);
+   assert.ok(await readingGroup.evaluate(group=>{
+    const neighboringFieldset=group.nextElementSibling, rect=group.getBoundingClientRect();
+    if(neighboringFieldset?.tagName!=='FIELDSET')return false;
+    const style=getComputedStyle(group), nearby=getComputedStyle(neighboringFieldset);
+    return style.borderRadius===nearby.borderRadius&&style.padding===nearby.padding&&
+      [...group.querySelectorAll('label')].every(label=>{
+       const r=label.getBoundingClientRect();return r.left>=rect.left&&r.right<=rect.right;
+      });
+   }), 'Reading view uses the neighboring fieldset style and fits its labels');
+   assert.equal(requests.filter(u=>/chapters|verse-images/.test(u)).length,0);
+   await witness('mt').click();await check(['mt']); // The only witness cannot be unchecked.
+   await witness('lxx').check();await check(['mt','lxx']);
+   await witness('mt').uncheck();await check(['lxx']);
+   await witness('scroll').check();await check(['lxx','scroll']);
+   await witness('lxx').uncheck();await check(['scroll']);
+   await witness('mt').check();await check(['mt','scroll']);
+   await witness('lxx').check();await check(modes);
+   const scrollLayers=settings.getByRole('group',{name:'Hebrew Great Isaiah Scroll',exact:true});
+   await scrollLayers.waitFor();
+   assert.equal(await scrollLayers.getByRole('checkbox').count(),4);
+   const scrollLiteral=scrollLayers.locator('#show-great-isaiah-literal');
+   await scrollLiteral.uncheck();
+   await witness('scroll').uncheck();await check(['mt','lxx']);
+   await witness('scroll').check();await check(modes);
+   assert.equal(await scrollLiteral.isChecked(),false,'Hiding the Scroll must preserve its literal layer setting');
+   await scrollLiteral.check();
+   await manuscriptGroup.waitFor();
+   for(const id of ['show-leningrad','show-alexandrinus','show-great-isaiah-scroll']){
+    assert.equal(await manuscriptGroup.locator('#'+id).count(),1);
+   }
+   const panel=verse(1,2);await bring(panel);
+   await panel.getByRole('heading',{name:'Hebrew Great Isaiah Scroll · Isaiah 1:2',exact:true}).waitFor();
+   const original=panel.locator('.db-isaiah-hebrew');
+   await original.waitFor();
+   assert.equal(await original.evaluate(el=>getComputedStyle(el).direction+' '+getComputedStyle(el).textAlign),'rtl left');
+   const columns=await primary.evaluate(el=>[...el.parentElement.children].filter(n=>!n.hidden).map(n=>{const r=n.getBoundingClientRect();return [r.x,r.y]}));
+   assert.equal(columns.length,3);
+   assert.ok(mobile?columns[2][1]>columns[1][1]&&columns[2][0]===columns[0][0]:columns.every(x=>x[1]===columns[0][1])&&columns[2][0]>columns[1][0]);
+   const direct=panel.locator('[data-isaiah-layer=direct]');
+   const roman=panel.locator('[data-isaiah-layer=transliteration]');
+   await roman.getByText('šmʿw',{exact:true}).first().waitFor();
+   const literal=panel.locator('[data-isaiah-layer=literal]');
+   await literal.getByRole('button',{name:'Hear,',exact:true}).waitFor();
+   await tapOrHover(literal.getByRole('button',{name:'Hear,',exact:true}));
+   await original.getByRole('button',{name:/שמעו/}).and(original.locator('.db-isaiah-active')).waitFor();
+   const moduleRequest=requests.find(x=>x.includes('/isaiah-scroll/reader.mjs'));
+   assert.ok(moduleRequest&&/^v[0-9]+\.[0-9]+\.[0-9]+$/.test(new URL(moduleRequest).searchParams.get('v')||''),'Scroll module URL must be tied to the shell release');
+   await tapOrHover(direct.locator('button').first());
+   await original.locator('.db-isaiah-active').first().waitFor();
+   await tapOrHover(original.locator('button').last());
+   await direct.locator('.db-isaiah-active').first().waitFor();
+   assert.ok((await panel.locator('.db-isaiah-gloss').textContent()).length);
+   assert.equal(requests.filter(u=>u.includes('/verse-images/')).length,0);
+   const oldPanel=await panel.elementHandle();
+   await photo.check();await oldPanel.waitForElementState('hidden');await bring(panel);
+   await page.waitForFunction(()=>new URLSearchParams(location.hash.split('?')[1]).get('scrollphoto')==='on');
+   const img=panel.locator('img[src$="01-02-c01.webp"]');
+   await bring(img);await img.evaluate(im=>im.decode());
+   const bytes=await (await page.request.get(new URL('isaiah-scroll/'+exactImage,root).href)).body();
+   assert.equal(createHash('sha256').update(bytes).digest('hex'),imageShas[exactImage]);
+   assert.match(await panel.locator('figcaption').textContent(),/Approved pilot geometry/);
+   assert.equal(await frame.locator('#show-leningrad').isChecked(),false);
+   assert.equal(await frame.locator('#show-alexandrinus').isChecked(),false);
+   await frame.locator('#show-great-isaiah-literal').uncheck();
+   await page.waitForFunction(()=>new URLSearchParams(location.hash.split('?')[1]).get('scrolllayers')==='original,transliteration,direct');
+   await page.reload();await check(modes);
+   assert.equal(await frame.locator('#show-great-isaiah-literal').isChecked(),false);
+   assert.equal(await photo.isChecked(),true);
+   await go('isaiah/1/26','?witnesses=mt,lxx,scroll&scrollphoto=on');
+   const cross=verse(1,26);await bring(cross);
+   await cross.locator('figure').nth(1).waitFor();
+   assert.deepEqual(await cross.locator('img').evaluateAll(nodes=>nodes.map(n=>n.alt)),['Isaiah 1:26, column 1','Isaiah 1:26, column 2']);
+   for(const im of await cross.locator('img').all()){await bring(im);await im.evaluate(el=>el.decode())}
+   await go('isaiah/1/26-27','?witnesses=mt,lxx,scroll&scrollphoto=on');
+   const ranged=verse(1,26);await bring(ranged);await ranged.locator('figure').nth(1).waitFor();
+   await go('isaiah/2/10','?witnesses=scroll&scrollphoto=on');await check(['scroll']);
+   const missing=verse(2,10);await bring(missing);await missing.getByText(/No indexed Great Isaiah Scroll entry/).waitFor();
+   assert.equal(await missing.locator('img').count(),0);
+   await go('isaiah/53/1','?witnesses=mt,lxx,scroll&scrolllayers=original,transliteration,literal,direct');await check(modes);
+   const punct=verse(53,1);await bring(punct);
+   await punct.locator('[data-isaiah-layer=direct]').getByRole('button',{name:'our report?',exact:true}).waitFor();
+   await punct.locator('[data-isaiah-layer=direct]').getByRole('button',{name:'of Yahweh,',exact:true}).waitFor();
+   assert.match(await punct.locator('.db-isaiah-hebrew .db-isaiah-token-group').last().textContent(),/\S׃$/u);
+   assert.match(await punct.locator('.layer-transliteration .db-isaiah-token-group').last().textContent(),/\S׃$/u);
+   await go('isaiah/53/11','?witnesses=lxx,scroll&scrollphoto=on&scrolllayers=original,transliteration,literal,direct');await check(['lxx','scroll']);
+   const s=verse(53,11);await bring(s);
+   await s.locator('[data-isaiah-layer=direct]').getByText(/light/i).first().waitFor();
+   const litLight=s.locator('[data-isaiah-layer=literal]').getByRole('button',{name:'light',exact:true});
+   const nativeLight=s.locator('.db-isaiah-hebrew').getByRole('button',{name:/אור/});
+   await tapOrHover(litLight);
+   await nativeLight.and(s.locator('.db-isaiah-active')).waitFor();
+   await tapOrHover(s.locator('[data-isaiah-layer=literal]').getByRole('button',{name:'From',exact:true}));
+   await tapOrHover(nativeLight);
+   await litLight.and(s.locator('.db-isaiah-active')).waitFor();
+   assert.match(await s.locator('figcaption').textContent(),/Column 44 · lines 19–20 · Provisional/);
+   const layout=frame.locator('#db-ot-manuscript-layout');
+   // This native setting is hidden until a native photo is enabled. Exercise its
+   // saved value without requesting an unrelated external manuscript image.
+   await layout.evaluate(el=>{el.value='combined';el.dispatchEvent(new Event('change',{bubbles:true}));});
+   assert.equal(await s.locator('img').count(),1,'Scroll photo stays with its own column even when native photos are combined');
+   assert.deepEqual(new Set(requests.filter(u=>u.includes('/chapters/')).map(u=>u.split('/').pop())),new Set(['1.json','2.json','53.json']));
+   await go('isaiah/2/10','?witnesses=scroll');await check(['scroll']);
+   const book=frame.locator('#book-select');
+   await book.selectOption({label:'Genesis'});await witness('scroll').waitFor({state:'hidden'});
+   await nativeGroup.waitFor();await readingGroup.waitFor({state:'hidden'});
+   assert.ok(await nativeMT.isChecked()&&!await nativeLXX.isChecked(),'Scroll-only falls back to MT outside Isaiah');
+   assert.equal(await frame.locator('#reading-mode').inputValue(),'mt');
+   await book.selectOption({label:'Isaiah'});await check(['scroll']);
+   console.log(`Passed ${width}px: seven witness settings, URL and fallback, source links, and exact Scroll photos.`);
+  }finally{await ctx.close()}
+ }
+}
+if(process.argv[1] && pathToFileURL(realpathSync(process.argv[1])).href===import.meta.url){
+ const root=process.env.DIRECTBIBLE_ISAIAH_URL;
+ if(!root)throw Error('Set DIRECTBIBLE_ISAIAH_URL to a local staged DirectBible root.');
+ const browser=await chromium.launch({executablePath:process.env.DIRECTBIBLE_CHROMIUM||undefined,headless:true,args:['--no-sandbox']});
+ try{await verifyIsaiahScroll(browser,root)}finally{await browser.close()}
+}

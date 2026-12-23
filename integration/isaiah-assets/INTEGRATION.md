@@ -1,0 +1,3 @@
+# DirectBible photographic integration
+
+Use verse-image-manifest.json relative to this package. Each source reference maps to an ordered array of images; display every segment for multi-column verses. Load only selected verse images. Keep candidate-unverified status visible. Do not silently map edition numbering to DirectBible numbering; reconcile first. Isaiah 2:10 has no indexed image. The source column paths refer to the full Production 13 checkpoint, not this compact package. No translation is included. Preserve rights-register.json and attribution. Coverage report retains historical Production 13 release status; current owner decision permits local integration, with alignment and jurisdiction qualifications retained.

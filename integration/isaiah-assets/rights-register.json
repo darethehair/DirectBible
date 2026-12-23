@@ -1,0 +1,42 @@
+{
+  "decision": "Owner authorized public noncommercial reader distribution of the exact reproduced crops, subject to the existing public-release gate. No reopened photo export or raw full-image distribution.",
+  "photograph": {
+    "url": "https://commons.wikimedia.org/wiki/File:Great_Isaiah_Scroll.jpg",
+    "credit": "Ardon Bar Hama / Israel Museum, Jerusalem",
+    "reported_classification": "PD-Art / PD-old; Public Domain Mark 1.0",
+    "qualification": "Commons treats this exact object as a faithful reproduction in the US under PD-Art, PD-old-100 and Public Domain Mark 1.0. It cautions about other jurisdictions. This is a documented basis for this release, not a worldwide legal determination or permission for other museum images.",
+    "pinnedCommonsDescription": "https://commons.wikimedia.org/w/index.php?title=File:Great_Isaiah_Scroll.jpg&oldid=1121512623",
+    "sourceBytes": 22424449,
+    "dimensions": [
+      12540,
+      3960
+    ],
+    "sourceSha1": "36a74ecc03d22f65c7c8f384e51962bd179212d1",
+    "sourceSha256": "093dee0b11bfff857edd495d7ba702ea168b81cc6d5de409dee614d01041d0a2",
+    "reproductionEvidence": "Production 13 build_columns.py and render_highlights.py regenerate all 54 saved intermediate column WebPs and all 1,335 Production 15 candidate WebPs byte for byte from this JPEG. image-sha256.json pins each final file."
+  },
+  "transcription": {
+    "id": "ETCBC/dss",
+    "edition": "Text-Fabric 2.0",
+    "commit": "f051578775b77b36164cfa16c402563d7d211a55",
+    "credit": "Martin G. Abegg Jr., James E. Bowley and Edward M. Cook; ETCBC conversion by Jarod Jacobs, Martijn Naaijer and Dirk Roorda",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "url": "https://github.com/ETCBC/dss/tree/f051578775b77b36164cfa16c402563d7d211a55/tf/2.0",
+    "changes": "This export selects and orders the cached 1QIsaᵃ slots only, retaining original Text-Fabric fields; no translation, photographs or image coordinates.",
+    "featureSha256": {
+      "after.tf": "8032b08c993a20ce3516c7a9058a26db452c008aaa096506a60243cfd94c705e",
+      "book.tf": "8f075ca9c34167260a911c6bc33fe09088a6cb6abfa19fe50592df58a546d773",
+      "chapter.tf": "4b25d3fef227f30b85ba203f10145e0ae072be7547fed6282c64aeddfc78b4f8",
+      "fragment.tf": "5d1a3177113f4623cb7960af4a589c3a7f375d611f24660d20ff6f74af570bae",
+      "full.tf": "951ed95573ff1f78c468e6fa1b1f1750631287564534155bd5f9f0c8ae6d5542",
+      "fullo.tf": "ac4cab1dfe869f117a1d1ee0a97d6b250850e961adb992baf4e1d30162b10d10",
+      "line.tf": "41c82b80c5230491dc4081e266c7c2ebe01ce3ecfb12c696f3eda82ac1c39f0b",
+      "oslots.tf": "582165e4f8450677d457816b78225a2d35ad1617e9e97fb98abd9d70ebfd3818",
+      "scroll.tf": "e39d8d38b3f616a4054af682c6191ce1b9acd977f3369fb8f567b6182dbeaf2a",
+      "verse.tf": "d8ad61f1cb0690792b31115c24105d240a4fc5fb0cbea719c1d7a8adc4eab251"
+    }
+  },
+  "changes": "Rectangular crops and contextual dimming; no invented manuscript pixels.",
+  "release": "Noncommercial DirectBible reader display; no original full-image file or PDF/EPUB photo export. Photographic alignment outside Isaiah 1:2 remains provisional."
+}

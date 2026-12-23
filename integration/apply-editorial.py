@@ -6033,7 +6033,10 @@ def apply(base,out,pins):
     stripped_metadata=lambda t: [{**{k:v for k,v in w.items() if k not in ('morphology','components')},
         'components':[{k:v for k,v in c.items() if k not in ('morphology','lemma_id')} for c in w['components']]} for w in t]
 
-    for part in idx['parts']['verses']:
+    # Derive the release-specific native-ID → shard map from the same
+    # validated inputs being edited. Shard ordinals survive content renaming.
+    part_by_id={}
+    for ordinal,part in enumerate(idx['parts']['verses']):
         key='ot/corpus/'+part['file']
         require(re.fullmatch(r'verses-[0-9a-f]{64}\.json\.gz',part['file']),key)
         raw=(base/key).read_bytes()
@@ -6042,6 +6045,8 @@ def apply(base,out,pins):
         require(len(rows)==part['count'],key)
         for v in rows:
             ref=v['id']
+            require(ref not in part_by_id and ref.split('/')[2]==part['book'],(ref,'invalid shard ownership'))
+            part_by_id[ref]=(ordinal,v['native_reference'])
             if ref.startswith('mt/wlc/'):
                 names.update(cat(c) for c in sources(v).values())
             original_identity=lambda: (v['id'],v['native_reference'],v['source_artifact'],v['source_text'],stripped_metadata(v['source_tokens']),v['layers']['transliteration'])
@@ -6132,6 +6137,10 @@ def apply(base,out,pins):
     require(kept_prose=={r['remove'] for rows in extra_prose.values() for r in rows},'incomplete reviewed prose edits')
     manifest['corrected_prose_tokens']=sorted(kept_prose)
     require(idx['navigation']==oldidx['navigation'] and idx['parts']['correspondence']==oldidx['parts']['correspondence'],'native navigation changed')
+    nav=idx['navigation']
+    require(len(nav)==len(part_by_id) and len({v['id'] for v in nav})==len(nav),'invalid shard navigation coverage')
+    require(all(part_by_id.get(v['id'],(None,None))[1]==v['native_reference'] for v in nav),'native shard reference mismatch')
+    idx['passageParts']=[part_by_id[v['id']][0] for v in nav]
     files[ck]=dump(idx)
     manifest['ot_index']={'input':sha(idxraw),'output':sha(files[ck])}
     for key in ('nt/sw.js','ot/sw.js'):
