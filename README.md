@@ -6,7 +6,7 @@
 
 **66 books · 1,189 chapters · Hebrew, Aramaic and Greek**
 
-**Live version: v0.3.57** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/4ae4e05186d959e8cdd7a01c1de1449384fe8cb5)
+**Live version: v0.3.58** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/f0009362395f5961904fb4cbafec3b96fa2862af)
 
 [**📖 Open the Bible reader →**](https://darethehair.github.io/DirectBible/)
 
@@ -14,9 +14,13 @@
 
 </div>
 
-## Offline reading (v0.3.57)
+## Selective offline Scripture preparation (v0.3.58)
 
-Open **Settings & tools → Offline availability** to prepare the verified core (about 203 MB), then optionally download the existing cleared Great Isaiah Scroll photographs (about 35 MB). The readiness indicator checks the actual inventory and its file hashes, not just a cache marker. Local Scripture (NT, MT, LXX and Scroll), fonts, study/search and local charts/plans are included. The app reports device-storage estimates, progress and repair/retry. Optional verified live-narration model preparation and personal English voice support shipped in v0.3.57; physical mobile and Firefox cold-restart tests remain follow-up. Unsaved streamed audio and external manuscript resources may require internet. No disputed manuscript images are included.
+**Offline availability** offers separate verified New Testament (~32 MB), Old Testament with MT/LXX and Great Isaiah Scroll text (~175 MB), and complete Bible (~203 MB) preparation. Shared dependencies are retained when adding the other Testament; no unrelated text or optional photographs/models are predownloaded. An incomplete package is explicitly identified if opened without internet. Local cold-restart checks verified both individual reading packages, their exact cache inventories, expansion to both, selected-package repair and a selective version update preserving prior caches and sample test data. Some cross-testament tools require both packages; independent finer-grained study and search downloads remain future work. Actual physical-device acceptance and finer individual resource choices remain planned.
+
+## Offline reading (v0.3.58)
+
+Open **Settings & tools → Offline availability** to prepare the verified complete core (about 203 MB) or a smaller Testament package, then optionally download the existing cleared Great Isaiah Scroll photographs (about 35 MB). The readiness indicator checks the actual inventory and its file hashes, not just a cache marker. Local Scripture (NT, MT, LXX and Scroll), fonts, study/search and local charts/plans are included. The app reports device-storage estimates, progress and repair/retry. Optional verified live-narration model preparation and personal English voice support shipped in v0.3.57; physical mobile and Firefox cold-restart tests remain follow-up. Unsaved streamed audio and external manuscript resources may require internet. No disputed manuscript images are included.
 
 ## Offline live speech preparation (v0.3.57)
 
