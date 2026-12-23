@@ -6,7 +6,7 @@
 
 **66 books · 1,189 chapters · Hebrew, Aramaic and Greek**
 
-**Live version: v0.3.58** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/f0009362395f5961904fb4cbafec3b96fa2862af)
+**Live version: v0.3.59** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/bfafdc118f355184f910f51a51b0d14e3d805714)
 
 [**📖 Open the Bible reader →**](https://darethehair.github.io/DirectBible/)
 
@@ -14,13 +14,17 @@
 
 </div>
 
-## Individual offline resources (v0.3.59 candidate)
+## Paused narration (v0.3.60 candidate)
+
+Pausing narration keeps the current verse highlighted without pulling you back to the verse when the reader repaints. You can scroll to Settings & tools and back while paused; the OT follows the current verse again on Resume if Auto-scroll is enabled.
+
+## Individual offline resources (v0.3.59)
 
 Under **Offline availability → Choose individual offline resources**, smaller dependency-checked choices include app and fonts (~3.7 MB), NT reading/study (~13.5 MB), NT concordance (another ~16.9 MB), NT local charts/maps/plans (about 1.5 MB more than NT reading), MT/LXX reading/study (~164 MB), and Great Isaiah Scroll text (another ~10.4 MB). Totals are calculated from unique required files. Previously verified files are reused; ready status is not inferred from a cache marker. Missing offline search or witness data is disclosed. Actual local disconnected restart checked the smaller reader, concordance, charts/plans and Scroll after individual additions. Physical-device acceptance remains follow-up.
 
 ## Selective offline Scripture preparation (v0.3.58)
 
-**Offline availability** offers separate verified New Testament (~32 MB), Old Testament with MT/LXX and Great Isaiah Scroll text (~175 MB), and complete Bible (~203 MB) preparation. Shared dependencies are retained when adding the other Testament; no unrelated text or optional photographs/models are predownloaded. An incomplete package is explicitly identified if opened without internet. Local cold-restart checks verified both individual reading packages, their exact cache inventories, expansion to both, selected-package repair and a selective version update preserving prior caches and sample test data. Some cross-testament tools require both packages; independent finer-grained study and search downloads remain future work. Actual physical-device acceptance and finer individual resource choices remain planned.
+**Offline availability** offers separate verified New Testament (~32 MB), Old Testament with MT/LXX and Great Isaiah Scroll text (~175 MB), and complete Bible (~203 MB) preparation. Shared dependencies are retained when adding the other Testament; no unrelated text or optional photographs/models are predownloaded. An incomplete package is explicitly identified if opened without internet. Local cold-restart checks verified both individual reading packages, their exact cache inventories, expansion to both, selected-package repair and a selective version update preserving prior caches and sample test data. Some cross-testament tools require both packages; individual resource preparation followed in v0.3.59. Actual physical-device acceptance remains planned.
 
 ## Offline reading (v0.3.58)
 

@@ -166,6 +166,7 @@ self.onmessage=({data:d})=>{
    const metrics=await f.locator('#compact-v12').evaluate(async n=>{
     const d=n.ownerDocument,w=d.defaultView,bar=d.getElementById('db-reading-bar');
     d.getElementById('audioScroll').checked=true;
+    d.getElementById('audioPlay').textContent='Pause'; // simulated active native player
     w.scrollTo({top:w.scrollY+n.getBoundingClientRect().top-8,behavior:'instant'});
     n.classList.add('audio-current');n.setAttribute('aria-current','true');
     await new Promise(r=>w.requestAnimationFrame(()=>w.requestAnimationFrame(r)));
@@ -173,7 +174,19 @@ self.onmessage=({data:d})=>{
    });
    assert.ok(metrics.top>=metrics.bottom+10,JSON.stringify(metrics));
    console.log(width,'PASS Revelation compact active verse below sticky bar',metrics);
+   // Re-render a paused native mark, with the user's own scroll position.
+   const pausedScroll=await f.locator('#compact-v12').evaluate(async n=>{
+    const d=n.ownerDocument,w=d.defaultView,play=d.getElementById('audioPlay');
+    play.textContent='Resume';w.scrollTo({top:0,behavior:'instant'});
+    const frame=()=>new Promise(r=>w.requestAnimationFrame(()=>w.requestAnimationFrame(r)));
+    await frame();const before=w.scrollY;
+    const rebuilt=n.cloneNode(true);n.replaceWith(rebuilt);await frame();
+    return {before,after:w.scrollY,marked:rebuilt.classList.contains('audio-current')};
+   });
+   assert.equal(pausedScroll.after,pausedScroll.before,JSON.stringify(pausedScroll));assert.ok(pausedScroll.marked);
+   console.log(width,'PASS paused NT repaint preserves manual scroll and mark');
   }finally{await c.close()}
  }
 }
+
 

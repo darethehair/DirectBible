@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.60] — 2026-12-23
+
+- Fix Compact narration scrolling while paused. Repainting the highlighted verse no longer pulls the Old Testament reader back from Settings; only playback transitions follow the verse, including Resume with Auto-scroll enabled. The shared New Testament sticky-bar correction also ignores paused highlight repaints. Preserve the mark, passage, chosen witness, voice and position.
+
 ## [0.3.59] — 2026-12-23
 
 - Add individual offline resource preparation alongside complete Testament and Bible presets. Prepare app and fonts, NT reading/study, NT concordance, NT local maps/charts/plans, MT/LXX reading/study, and Great Isaiah Scroll text separately with verified dependency closures and shared bytes reused. Report actual remaining size and explicit missing-resource status. Preserve earlier offline preferences and caches, and keep optional photographs, recordings and live voices separate. Local cold-restart testing verified app-only, NT reading and concordance addition, local plans, MT/LXX, independent Scroll addition and legacy selective preference migration; no source data or disputed images changed. Physical-device acceptance remains follow-up.
@@ -265,3 +269,4 @@ First numbered public feature release after v0.2.106.
 ## [0.2.106] — previous public baseline
 
 - Unified NT/OT reader, publishing and manuscript features.
+
