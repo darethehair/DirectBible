@@ -3,10 +3,10 @@
  const labels=['App & fonts','NT text','MT & LXX text','Scroll text','Study metadata','Search & concordance','Charts, maps & plans','Cleared Scroll photographs'];
  const notes={'Charts, maps & plans':'Local relief and catalogue data only; external detailed tiles are online-only.','Cleared Scroll photographs':'Only existing cleared verse crops; alignment provisional outside approved pilot.'};
  const state={summary:'Checking offline availability…',categories:{},storage:'Storage estimate not yet available',busy:false,ready:false,packages:{},nativePending:false,action:'Prepare offline',migration:false};
- let registration,inventory,epoch=0;const packageReady=k=>!!state.packages[k]?.total&&state.packages[k].ready===state.packages[k].total;const anyReady=()=>packageReady('nt')||packageReady('ot');const mb=n=>(n/1e6).toFixed(1)+' MB';
+ let registration,inventory,epoch=0;const packageReady=k=>!!state.packages[k]?.total&&state.packages[k].ready===state.packages[k].total;const anyReady=()=>packageReady('nt-reading')||packageReady('ot-reading');const packageLabels={app:'App & fonts','nt-reading':'NT reading and study','nt-search':'NT concordance and search','nt-charts':'NT local charts, maps and plans','ot-reading':'MT & LXX reading and study',scroll:'Great Isaiah Scroll text',nt:'New Testament',ot:'Old Testament + Scroll',all:'Complete Bible'};const mb=n=>(n/1e6).toFixed(1)+' MB';
  function update(){for(const v of [...views]){if(!v.box.isConnected){views.delete(v);continue}
-   v.recordedRefresh?.();v.modelRefresh?.();v.status.textContent=state.summary;v.storage.textContent=state.storage;v.button.textContent=state.action;v.button.disabled=state.busy||!sw;v.migrate.hidden=!state.migration;v.migrate.disabled=state.busy;v.photos.disabled=state.busy||!packageReady('ot')||state.nativePending;v.photos.textContent=state.categories['Cleared Scroll photographs']?.ready===state.categories['Cleared Scroll photographs']?.total&&state.categories['Cleared Scroll photographs']?.total?'Verify Scroll photographs':'Download Scroll photographs';
-   for(const [key,node] of v.packageRows){const p=state.packages[key];node.textContent=p?(packageReady(key)?'Verified package':p.ready?'Partial package':'Not prepared')+' · '+p.ready+'/'+p.total+' · '+mb(p.bytes):'Not checked';}for(const [key,b] of v.packageButtons){b.disabled=state.busy||!sw;b.textContent=packageReady(key)?'Verify '+(key==='nt'?'New Testament':'Old Testament + Scroll'):'Prepare '+(key==='nt'?'New Testament only':'Old Testament + Scroll only');}
+   v.recordedRefresh?.();v.modelRefresh?.();v.status.textContent=state.summary;v.storage.textContent=state.storage;v.button.textContent=state.action;v.button.disabled=state.busy||!sw;v.migrate.hidden=!state.migration;v.migrate.disabled=state.busy;v.photos.disabled=state.busy||!packageReady('scroll')||state.nativePending;v.photos.textContent=state.categories['Cleared Scroll photographs']?.ready===state.categories['Cleared Scroll photographs']?.total&&state.categories['Cleared Scroll photographs']?.total?'Verify Scroll photographs':'Download Scroll photographs';
+   for(const [key,node] of v.packageRows){const p=state.packages[key];node.textContent=p?(packageReady(key)?'Verified package':p.ready?'Partial package':'Not prepared')+' · '+p.ready+'/'+p.total+' · '+mb(p.bytes):'Not checked';}for(const [key,b] of v.packageButtons){b.disabled=state.busy||!sw;b.textContent=packageReady(key)?'Verify '+packageLabels[key]:'Prepare '+packageLabels[key]+(['nt','ot'].includes(key)?' only':'');}
    for(const [key,node] of v.rows){const row=state.categories[key];if(!row){node.textContent='Not verified';continue}
     const verified=row.ready??0,total=row.total??0;node.textContent=(verified===total&&total?'Ready':verified?'Partial':'Not downloaded')+' · '+verified+'/'+total+' · '+mb(row.bytes||0)+(notes[key]?' · '+notes[key]:'');}}
  }
@@ -21,27 +21,37 @@
    const card=doc.createElement('div');card.style.cssText='border:1px solid var(--line,#777);border-radius:6px;padding:.45rem;min-width:0';const dt=doc.createElement('dt');dt.style.fontWeight='650';dt.textContent=name;const dd=doc.createElement('dd');dd.style.cssText='margin:.25rem 0 0;font-size:.83em';dd.textContent=desc;card.append(dt,dd);table.append(card)}
   const packageTable=doc.createElement('div');packageTable.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.5rem';
   const packageRows=new Map();const packageButtons=new Map();
-  for(const [key,label] of [['nt','New Testament package'],['ot','Old Testament + Scroll package']]){
+  const advanced=doc.createElement('details'),advTitle=doc.createElement('summary'),advGrid=doc.createElement('div');advTitle.textContent='Choose individual offline resources';advGrid.style.cssText=packageTable.style.cssText;const advHelp=doc.createElement('p');advHelp.textContent='Each choice includes its required reading dependencies. The confirmation shows only the remaining bytes; existing verified files are reused.';advHelp.style.fontSize='.83em';advanced.append(advTitle,advHelp,advGrid);
+  for(const [key,label] of [['nt','New Testament package'],['ot','Old Testament + Scroll package'],['app','App & fonts'],['nt-reading','NT reading and study'],['nt-search','NT concordance and search'],['nt-charts','NT local charts, maps and plans'],['ot-reading','MT & LXX reading and study'],['scroll','Great Isaiah Scroll text']]){
    const card=doc.createElement('div');card.style.cssText='border:1px solid var(--line,#777);border-radius:6px;padding:.45rem;min-width:0';const title=doc.createElement('strong');title.textContent=label;const description=doc.createElement('p');description.style.cssText='margin:.25rem 0;font-size:.83em';packageRows.set(key,description);
-   const action=doc.createElement('button');action.type='button';action.style.cssText='min-height:44px;padding:.35rem .5rem';action.onclick=()=>void prepare(key);packageButtons.set(key,action);card.append(title,description,action);packageTable.append(card);
+   const action=doc.createElement('button');action.type='button';action.style.cssText='min-height:44px;padding:.35rem .5rem';action.onclick=()=>void prepare(key);packageButtons.set(key,action);card.append(title,description,action);(['nt','ot'].includes(key)?packageTable:advGrid).append(card);
   }
   const actions=doc.createElement('div');actions.style.cssText='display:flex;gap:.5rem;flex-wrap:wrap';
   const btn=(text,fn)=>{const b=doc.createElement('button');b.type='button';b.textContent=text;b.style.cssText='min-height:44px;padding:.45rem .65rem';b.onclick=fn;return b};
   const button=btn('Prepare offline',()=>void prepare('all')),photos=btn('Download Scroll photographs',()=>void downloadPhotos()),migrate=btn('Use unified offline reader',()=>void retireNative());migrate.hidden=true;actions.append(button,photos,migrate);
   const info=doc.createElement('small');info.textContent='Prepare the complete Bible or only one Testament. The shared app/font files are included in either package; selecting the other later adds only missing files. Some cross-testament tools need both. Cleared Scroll photographs, recordings and live models remain separate.';
-  body.append(status,storage,packageTable,table,actions,info);box.append(body);container.append(box);const v={box,status,storage,rows,button,photos,migrate,packageRows,packageButtons};views.add(v);
+  body.append(status,storage,packageTable,advanced,table,actions,info);box.append(body);container.append(box);const v={box,status,storage,rows,button,photos,migrate,packageRows,packageButtons};views.add(v);
   let modelLoading;
   box.addEventListener('toggle',()=>{if(box.open&&!modelLoading&&!v.modelRefresh)modelLoading=import(new URL('root-model-ui.mjs',scope)).then(m=>{
-   v.modelRefresh=m.mountModelOffline(doc,body,{canUse:()=>anyReady()&&!state.nativePending&&!state.busy,runtimeStatus:k=>state.categories[k],prepareRuntime,verifyRuntime});update()
+   v.modelRefresh=m.mountModelOffline(doc,body,{canUse:()=>packageReady('app')&&!state.nativePending&&!state.busy,runtimeStatus:k=>state.categories[k],prepareRuntime,verifyRuntime});update()
   }).catch(e=>{const msg=doc.createElement('p');msg.textContent='Live model preparation unavailable: '+e.message;body.append(msg);modelLoading=null})});
   let recordingLoading;
-  box.addEventListener('toggle',()=>{if(box.open&&!recordingLoading&&!v.recordedRefresh)recordingLoading=import(new URL('root-recorded-offline.mjs',scope)).then(m=>{v.recordedRefresh=m.mountRecordedOffline(doc,body,witness=>packageReady(witness==='mt'?'ot':'nt')&&!state.nativePending);update()}).catch(e=>{const msg=doc.createElement('p');msg.textContent='Recorded audio setup unavailable: '+e.message;body.append(msg);recordingLoading=null})});
+  box.addEventListener('toggle',()=>{if(box.open&&!recordingLoading&&!v.recordedRefresh)recordingLoading=import(new URL('root-recorded-offline.mjs',scope)).then(m=>{v.recordedRefresh=m.mountRecordedOffline(doc,body,witness=>packageReady(witness==='mt'?'ot-reading':'nt-reading')&&!state.nativePending);update()}).catch(e=>{const msg=doc.createElement('p');msg.textContent='Recorded audio setup unavailable: '+e.message;body.append(msg);recordingLoading=null})});
   update();
  }
+ // The concordance data file is independently optional. Intercept only known
+ // missing offline data, without disabling online search or substituting text.
+ const searchBound=new WeakSet();
+ function bindSelectiveSearch(doc){const form=doc.querySelector('#wordStudy form');if(!form||searchBound.has(form))return;searchBound.add(form);form.addEventListener('submit',event=>{
+  if(!navigator.onLine&&state.packages['nt-search']?.total&&!packageReady('nt-search')){
+   event.preventDefault();event.stopImmediatePropagation();
+   const status=doc.getElementById('wordStatus');if(status)status.textContent='NT concordance index is not completely available offline. Reconnect and prepare NT concordance and search in Offline availability.';
+  }
+ },true)}
  const rootStartup=document.getElementById('startup');if(rootStartup){const top=document.createElement('div');top.id='db-offline-startup';top.style.cssText='max-width:62rem;margin:.5rem auto;width:calc(100% - 1.5rem)';rootStartup.before(top);makeView(document,top,true);
   const sync=()=>{top.hidden=rootStartup.hidden};new MutationObserver(sync).observe(rootStartup,{attributes:true,attributeFilter:['hidden']});sync()}
  const frame=document.getElementById('reader');let inFrame;
- function mount(){try{const d=frame.contentDocument;if(!d?.body)return;const attempt=()=>{const settings=d.getElementById('db-settings');if(settings)makeView(d,settings)};inFrame?.disconnect();inFrame=new MutationObserver(attempt);inFrame.observe(d.body,{childList:true,subtree:true});attempt()}catch{}}
+ function mount(){try{const d=frame.contentDocument;if(!d?.body)return;const attempt=()=>{const settings=d.getElementById('db-settings');if(settings)makeView(d,settings);bindSelectiveSearch(d)};inFrame?.disconnect();inFrame=new MutationObserver(attempt);inFrame.observe(d.body,{childList:true,subtree:true});attempt()}catch{}}
  frame?.addEventListener('load',mount);mount();
  const message=m=>{state.summary=m;update()};
  function summarizeInventory(inv){const cats={};for(const f of inv.files){const c=cats[f.category]??={ready:0,total:0,bytes:0};c.total++;c.bytes+=f.bytes}return cats}
@@ -53,7 +63,7 @@
   if(result?.categories)state.categories=result.categories;
   state.packages=result?.packages||{};state.ready=!!result?.ready;state.action=state.ready?'Verify offline':'Prepare offline';
   state.nativePending=(await legacy()).length>0;state.migration=state.ready&&state.nativePending;
-  message(state.ready?(state.migration?'Core files verified; older reader workers remain. Complete unified migration to verify offline startup.':'Verified core offline ready'+(navigator.onLine?'':' · no network')) : (anyReady()?(state.nativePending?'Selected package verified; legacy reader workers remain. Complete the full core before unified migration.':'Verified '+(packageReady('nt')?'New Testament':'Old Testament + Scroll')+' offline package · other files may need internet'):(result?.message||'Offline readiness incomplete. Select a package to prepare or repair.')));
+  message(state.ready?(state.migration?'Core files verified; older reader workers remain. Complete unified migration to verify offline startup.':'Verified core offline ready'+(navigator.onLine?'':' · no network')) : (anyReady()?(state.nativePending?'Selected package verified; legacy reader workers remain. Complete the full core before unified migration.':'Verified '+(packageReady('nt')?'New Testament':packageReady('ot')?'Old Testament + Scroll':packageReady('nt-reading')?'NT reading and study':'MT & LXX reading and study')+' offline package · other files may need internet'):(packageReady('app')?'App and fonts verified; choose Scripture or other resources to use offline.':(result?.message||'Offline readiness incomplete. Select a package to prepare or repair.'))));
   if(registration?.waiting)message(state.summary+' · A verified update is waiting; close all DirectBible tabs, then reopen.');
   updateRouteWarning();
  }
@@ -68,7 +78,7 @@
   state.categories[category]=result.categories[category];update();return state.categories[category]
  }
  async function prepareRuntime(category,signal,progress){
-  if(!anyReady()||state.nativePending||!navigator.serviceWorker.controller)throw Error('Verify unified core and reload before preparing live speech.');
+  if(!packageReady('app')||state.nativePending||!navigator.serviceWorker.controller)throw Error('Verify unified core and reload before preparing live speech.');
   const inv=await getInventory(),files=inv.files.filter(f=>f.optional&&f.category===category);
   if(!files.length)throw Error('Runtime inventory unavailable.');
   // Fetch via the active root service worker: its inventory pins verify exact bytes.
@@ -79,7 +89,7 @@
    const old=await legacy();if(!old.length)return;if(!confirm('Use the verified unified offline reader instead of the two older reader workers? Existing recordings, saved voices and cached data are retained. The reader will reload.'))return;
    for(const r of old)await r.unregister();location.reload();
   }catch(e){message(e.message)}finally{state.busy=false;update()}}
- async function prepare(choice='all'){if(state.busy||!sw||!['nt','ot','all'].includes(choice))return;state.busy=true;epoch++;update();
+ async function prepare(choice='all'){if(state.busy||!sw||!Object.hasOwn(packageLabels,choice))return;state.busy=true;epoch++;update();
   try{
    if(packageReady(choice)){message('Verifying stored package…');await refresh();return}
    const inv=await getInventory(),pack=inv.packages?.[choice];if(!pack)throw Error('Offline package inventory unavailable.');
@@ -97,14 +107,14 @@
    await navigator.storage?.persist?.().catch(()=>false);
    // This origin-scoped preference is read during verified SW installation;
    // no automatic download of the other Testament is authorized.
-   const prefs=await caches.open('directbible-offline-selection-v1');await prefs.put(new URL('offline-selection.json',scope),new Response(JSON.stringify({choice}),{headers:{'Content-Type':'application/json'}}));
+   const prefs=await caches.open('directbible-offline-selection-v1');await prefs.put(new URL('offline-selection.json',scope),new Response(JSON.stringify({choices:[choice]}),{headers:{'Content-Type':'application/json'}}));
    message('Preparing verified '+pack.label+'…');registration=await sw.register('./sw.js',{scope:scope.href,updateViaCache:'none'});
    const worker=registration.installing||registration.waiting;
    if(worker)await new Promise((resolve,reject)=>{const done=()=>{if(worker.state==='activated'||(worker.state==='installed'&&registration.active)){worker.removeEventListener('statechange',done);resolve()}else if(worker.state==='redundant'){worker.removeEventListener('statechange',done);reject(Error('Preparation interrupted; existing offline data retained.'))}};worker.addEventListener('statechange',done);done()});
    if(registration.waiting&&registration.active){message('Verified update waiting; close all DirectBible tabs then reopen.');return}
    await refresh();
   }catch(e){state.action='Prepare offline';message(e.message)}finally{state.busy=false;update();void storage()}}
- async function downloadPhotos(){if(state.busy||!packageReady('ot')||state.nativePending||!registration?.active)return;state.busy=true;update();
+ async function downloadPhotos(){if(state.busy||!packageReady('scroll')||state.nativePending||!registration?.active)return;state.busy=true;update();
   try{const cur=state.categories['Cleared Scroll photographs'];if(!cur)throw Error('Scroll photograph inventory unavailable.');
    if(cur.ready===cur.total&&cur.total){message('Verifying saved Scroll photographs…');await showReady(await query(registration.active));return}
    const q=await storage(),remaining=Math.max(0,cur.bytes-(cur.readyBytes||0));
@@ -116,8 +126,9 @@
  const warning=document.createElement('div');warning.hidden=true;warning.setAttribute('role','status');warning.style.cssText='padding:.6rem 1rem;background:var(--paper,#fff9ed);border:1px solid var(--line,#b58949);color:var(--ink,#332b20)';const msg=document.createElement('span'),close=document.createElement('button'),options=document.createElement('button');close.type=options.type='button';close.textContent='Dismiss';options.textContent='Offline options';close.onclick=()=>warning.hidden=true;options.onclick=()=>{location.hash='#picker';warning.hidden=true};warning.append(msg,options,close);document.body.prepend(warning);
  function updateRouteWarning(){
   const key=location.hash.match(/^#(nt|ot)(?:\/|$)/)?.[1];
-  if(!navigator.onLine&&key&&state.packages[key]?.total&&!packageReady(key)){
-   msg.textContent=(key==='nt'?'New Testament':'Old Testament + Scroll')+' package is not completely available offline. Previously saved portions may still work. Reconnect and prepare this package. ';warning.hidden=false;warning.dataset.routeWarning='1';
+  const wanted=key==='nt'?'nt-reading':key==='ot'?(new URLSearchParams(location.hash.split('?')[1]||'').get('witnesses')?.includes('scroll')?'scroll':'ot-reading'):null;
+  if(!navigator.onLine&&wanted&&state.packages[wanted]?.total&&!packageReady(wanted)){
+   msg.textContent=packageLabels[wanted]+' package is not completely available offline. Previously saved portions may still work. Reconnect and prepare this package. ';warning.hidden=false;warning.dataset.routeWarning='1';
   }else if(warning.dataset.routeWarning==='1'){warning.hidden=true;delete warning.dataset.routeWarning}
  }
  window.addEventListener('hashchange',updateRouteWarning);window.addEventListener('online',updateRouteWarning);window.addEventListener('offline',updateRouteWarning);

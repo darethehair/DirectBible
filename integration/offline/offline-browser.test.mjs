@@ -30,12 +30,26 @@ try{
   await q.goto(root+'#ot/genesis/1/1?reading=mt');await q.getByText(/not completely available offline/).first().waitFor({timeout:30000});
   console.log('Selective NT package exact dependency closure; no unselected or optional downloads; disconnected reader and unavailable OT warning verified');
  }finally{await partial.close()}
+ const granular=await browser.newContext({viewport:{width:390,height:850},serviceWorkers:'allow'});
+ try{
+  let p=await granular.newPage();p.on('dialog',d=>d.accept());
+  async function openPrefs(){await p.goto(root+'#picker');const box=p.locator('#db-offline-startup #db-offline-availability');if(!await box.evaluate(x=>x.open))await box.locator(':scope > summary').click();const a=box.getByText('Choose individual offline resources',{exact:true});if(!await a.evaluate(x=>x.parentElement.open))await a.click();return box}
+  let box=await openPrefs();await box.getByRole('button',{name:'Prepare App & fonts',exact:true}).click();await box.getByRole('button',{name:'Verify App & fonts',exact:true}).waitFor({timeout:120000});
+  await box.getByRole('button',{name:'Prepare NT reading and study',exact:true}).click();await box.getByRole('button',{name:'Verify NT reading and study',exact:true}).waitFor({timeout:120000});
+  const proof=await p.evaluate(async()=>{const inv=await(await fetch('offline-inventory.json')).json(),base=new URL('./',location.href),key=(await caches.keys()).find(k=>k.startsWith('directbible-root-'+inv.version+'-')),cache=await caches.open(key),stored=new Set((await cache.keys()).map(r=>new URL(r.url).pathname.slice(base.pathname.length)));return{all:inv.files.filter(f=>!f.optional&&f.packages.includes('nt-reading')).every(f=>stored.has(f.path)),concordance:stored.has('nt/concordance-index.json'),ot:stored.has('ot/corpus/index.json')}});
+  assert.deepEqual(proof,{all:true,concordance:false,ot:false});
+  await granular.setOffline(true);await p.close();p=await granular.newPage();await p.goto(root+'#nt/jude/1?view=compact');let f=p.frameLocator('#reader');await f.getByText(/Jude, a servant of Jesus Christ/).filter({visible:true}).first().waitFor({timeout:30000});
+  const settings=f.locator('#db-settings');if(!await settings.evaluate(x=>x.open))await settings.locator(':scope > summary').click();const offline=f.locator('#db-offline-availability');await offline.locator(':scope > summary').click();await offline.getByText(/Verified NT reading and study offline package/).waitFor({timeout:30000});await offline.locator(':scope > summary').click();await f.getByRole('button',{name:'Word study',exact:true}).click();await f.locator('#wordQuery').fill('love');await f.getByRole('button',{name:'Find verses',exact:true}).click();await f.getByText(/concordance index is not completely available offline/i).waitFor({timeout:30000});
+  await granular.setOffline(false);p.on('dialog',d=>d.accept());box=await openPrefs();await box.getByRole('button',{name:'Prepare NT concordance and search',exact:true}).click();await box.getByRole('button',{name:'Verify NT concordance and search',exact:true}).waitFor({timeout:120000});
+  await granular.setOffline(true);await p.close();p=await granular.newPage();await p.goto(root+'#nt/jude/1?view=compact');f=p.frameLocator('#reader');await f.getByText(/Jude, a servant of Jesus Christ/).filter({visible:true}).first().waitFor({timeout:30000});if(!await f.locator('#db-settings').evaluate(x=>x.open))await f.locator('#db-settings > summary').click();await f.getByRole('button',{name:'Word study',exact:true}).click();await f.locator('#wordQuery').fill('love');await f.getByRole('button',{name:'Find verses',exact:true}).click();await f.locator('#wordResults li').first().waitFor({timeout:30000});assert.match(await f.locator('#wordResults li').first().innerText(),/love/i);
+  console.log('Granular app/reading package, deliberate absent concordance, exact independent addition and disconnected actual search verified');
+ }finally{await granular.close()}
  createRecordedFixtures();
  const c=await browser.newContext({viewport:{width:390,height:850},serviceWorkers:'allow',acceptDownloads:true});
  const p=await c.newPage();p.on('dialog',d=>d.accept());await p.goto(root+'#nt/jude/1/1');
  const f=p.frameLocator('#reader'),settings=f.locator('#db-settings');await settings.waitFor({timeout:60000});
  if(!await settings.evaluate(n=>n.open))await settings.locator(':scope > summary').click();
- const sec=f.locator('#db-offline-availability');await sec.locator('summary').click();
+ const sec=f.locator('#db-offline-availability');await sec.locator(':scope > summary').click();
  await sec.getByRole('button',{name:'Prepare offline'}).click();await sec.getByText(/Verified core offline ready/).waitFor({timeout:120000});
  assert.equal(await sec.getByText(/Ready ·/).count(),7);
  assert.ok(await sec.getByText(/Not downloaded · 0\/1335/).isVisible());

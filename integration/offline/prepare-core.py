@@ -81,21 +81,38 @@ for path,pin in sorted(pins.items()):
  assert files[key]['sha256']==pin,key
  files[key]['optional']=True
 version=re.search(r'<meta name="directbible-version" content="([^"]+)"',root)[1]
-# Authenticated conservative dependency closures for testament-only preparation.
-# Every shared bootstrap script/font is in both; large remote speech and photo
-# packages stay optional. The complete package is the exact union.
+# Dependency closures are independent of user-facing category labels. Required
+# boot scripts/fonts and per-book metadata remain inseparable from the reader;
+# optional data-only resources are not fetched when the app is prepared.
+def boot(f):
+ return f['category']=='App & fonts' or (f['category'] in ('Charts, maps & plans','Search & concordance') and f['path'].endswith(('.js','.mjs')))
+def nt_read(f):
+ return boot(f) or f['path']=='nt/geography/generated/nt-index.json' or (f['path'].startswith('nt/') and f['category'] in ('NT text','Study metadata'))
+def ot_read(f):
+ return boot(f) or (f['path'].startswith('ot/') and f['category'] in ('MT & LXX text','Study metadata'))
+def concordance(f):return nt_read(f) or f['path']=='nt/concordance-index.json'
+def charts(f):return nt_read(f) or f['category']=='Charts, maps & plans'
+def scroll(f):return ot_read(f) or f['category']=='Scroll text'
+definitions={
+ 'app':('App & fonts',boot),
+ 'nt-reading':('New Testament reading and study',nt_read),
+ 'nt-search':('NT concordance and search',concordance),
+ 'nt-charts':('NT local charts, maps & plans',charts),
+ 'ot-reading':('MT & LXX reading and study',ot_read),
+ 'scroll':('Great Isaiah Scroll text',scroll),
+ 'nt':('Complete New Testament package',lambda f:concordance(f) or charts(f)),
+ 'ot':('Old Testament + Isaiah Scroll',scroll),
+ 'all':('Complete Bible',lambda f:True)
+}
 for f in files.values():
  if f.get('optional'):continue
- shared=f['category']=='App & fonts' or (f['category']=='Charts, maps & plans' and f['path'].endswith(('.js','.mjs')))
- nt=shared or f['path'].startswith('nt/')
- ot=shared or f['path'].startswith('ot/') or f['category']=='Scroll text'
- assert nt or ot, f['path']
- f['packages']=[k for k,yes in [('nt',nt),('ot',ot)] if yes]
+ f['packages']=[key for key,(_,include) in definitions.items() if key!='all' and include(f)]
+ assert 'nt' in f['packages'] or 'ot' in f['packages'], f['path']
 packages={}
-for key,title in [('nt','New Testament'),('ot','Old Testament + Isaiah Scroll'),('all','Complete Bible')]:
+for key,(title,include) in definitions.items():
  members=[f for f in files.values() if not f.get('optional') and (key=='all' or key in f['packages'])]
  packages[key]={'label':title,'total':len(members),'bytes':sum(f['bytes'] for f in members)}
-inventory={"version":version,"bytes":packages['all']['bytes'],"packages":packages,"files":sorted(files.values(),key=lambda f:f['path'])}
+inventory={'version':version,'bytes':packages['all']['bytes'],'packages':packages,'files':sorted(files.values(),key=lambda f:f['path'])}
 b=(json.dumps(inventory,separators=(',',':'),ensure_ascii=False)+'\n').encode();(out/'offline-inventory.json').write_bytes(b)
 pin=hashlib.sha256(b).hexdigest();(out/'sw.js').write_text((work/'root-sw-core-template.js').read_text().replace('__INVENTORY_PIN__',pin).replace('__VERSION__',version))
 print(len(files),inventory['bytes'],pin)

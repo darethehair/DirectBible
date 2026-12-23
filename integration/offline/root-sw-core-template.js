@@ -27,28 +27,29 @@ async function reused(url,file,old){
  for(const key of old){const c=await caches.open(key),r=await c.match(url,{ignoreSearch:true}),ok=await validate(r,file);if(ok)return ok}
  return null;
 }
-const choices=new Set(['nt','ot','all']);
+const choices=new Set(['app','nt-reading','nt-search','nt-charts','ot-reading','scroll','nt','ot','all']);
 function members(inv,choice){
  if(!choices.has(choice))throw Error('Unknown Scripture package');
  return inv.files.filter(f=>!f.optional&&(choice==='all'||f.packages?.includes(choice)));
 }
-function union(a,b){return a===b?a:'all'}
+function selectedMembers(inv,selection){const selected=new Set(selection.flatMap(choice=>members(inv,choice).map(f=>f.path)));return inv.files.filter(f=>selected.has(f.path))}
+function union(a,b){return [...new Set([...a,...b])].includes('all')?['all']:[...new Set([...a,...b])]}
 async function preferred(){
  const c=await caches.open(PREF);
  const r=await c.match(SELECTION);
- if(!r)return 'all'; // Existing unified installations retain the complete core.
- try{const p=await r.json();if(choices.has(p.choice))return p.choice}catch{}
+ if(!r)return ['all']; // Existing unified installations retain the complete core.
+ try{const p=await r.json();if(Array.isArray(p.choices)&&p.choices.length&&p.choices.every(k=>choices.has(k)))return [...new Set(p.choices)];if(choices.has(p.choice))return [p.choice]}catch{}
  // Invalid preference never authorizes fresh bulk downloads.
  throw Error('Invalid offline package preference; choose the package again.');
 }
-async function savePreference(choice){
- if(!choices.has(choice))throw Error('Unknown Scripture package');
- const c=await caches.open(PREF);await c.put(SELECTION,new Response(JSON.stringify({choice}),{headers:{'Content-Type':'application/json'}}));
+async function savePreference(selection){
+ if(!Array.isArray(selection)||!selection.length||!selection.every(k=>choices.has(k)))throw Error('Unknown Scripture package');
+ const c=await caches.open(PREF);await c.put(SELECTION,new Response(JSON.stringify({choices:selection}),{headers:{'Content-Type':'application/json'}}));
 }
 async function notify(done,total,category){for(const c of await self.clients.matchAll({includeUncontrolled:true}))c.postMessage({kind:'DB_ROOT_PROGRESS',done,total,category})}
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
- try{const inv=await checkedManifest(true),old=await candidates();let done=0;const core=members(inv,await preferred());
+ try{const inv=await checkedManifest(true),old=await candidates();let done=0;const core=selectedMembers(inv,await preferred());
   for(let i=0;i<core.length;i+=4){await Promise.all(core.slice(i,i+4).map(async file=>{
     const url=new URL(file.path,BASE).href;
     const cached=await validate(await cache.match(url),file),prior=cached||await reused(url,file,old);
@@ -76,7 +77,7 @@ self.addEventListener('message',event=>{
    if(repairPromise&&repairKey!==requested)throw Error('Another offline preparation is running. Let it finish, then retry.');
    repairKey=requested;repairPromise??=(async()=>{let done=0;let old=await candidates();const choice=event.data.kind==='DB_ROOT_PREPARE_PACKAGE'?event.data.category:'all';const targets=event.data.kind==='DB_ROOT_FETCH_PHOTOS'?inv.files.filter(f=>f.category==='Cleared Scroll photographs'):members(inv,choice);
     for(let i=0;i<targets.length;i+=4){await Promise.all(targets.slice(i,i+4).map(async f=>{const url=new URL(f.path,BASE).href;if(!await validate(await cache.match(url),f)){const fresh=await reused(url,f,old)||await validate(await fetch(url,{cache:'reload'}),f);if(!fresh)throw Error('Repair checksum mismatch: '+f.path);await cache.put(url,fresh)}if(++done%25===0||done===targets.length)await notify(done,targets.length,f.category)}))}
-    if(event.data.kind!=='DB_ROOT_FETCH_PHOTOS')await savePreference(union(await preferred(),choice));
+    if(event.data.kind!=='DB_ROOT_FETCH_PHOTOS')await savePreference(union(await preferred(),[choice]));
    })().finally(()=>{repairPromise=null;repairKey=null});
    await repairPromise;
   }
