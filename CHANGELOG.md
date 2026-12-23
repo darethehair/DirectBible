@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.58] — 2026-12-23
+
+- Choose verified New Testament-only or Old Testament plus Great Isaiah Scroll text offline packages in addition to the complete Bible. Each preset includes its required app and study assets; shared bytes are not downloaded twice, and adding the other Testament retains previously saved files, recordings and voices. Explicit offline warnings identify incomplete Scripture packages rather than substitute text. Verified selective cold startup for each Testament, exact-byte cache integrity, expansion to both, corruption repair and selective version update. Finer study-tool category downloads and physical-device acceptance remain planned.
+
 ## [0.3.57] — 2026-12-23
 
 - Add optional verified offline live speech preparation for English, Hebrew, Greek and personal English voice encoding. Reuse existing source-pinned models and verified shared runtime/cache bytes, show accurate download sizes and partial or verified file states, progress, cancellation and retry, preserve existing local voice profiles and recorded audio. Verify exact model metadata and engine dependencies without downloading models during core setup. Current on-device engine modes remain experimental; no original Aramaic speech or new remote model assets are published. Local cold browser restart tests exercised real NT and OT narration, original-language playback and saved synthetic test profiles with networking disabled.
