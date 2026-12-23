@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.59] — 2026-12-23
+
+- Add individual offline resource preparation alongside complete Testament and Bible presets. Prepare app and fonts, NT reading/study, NT concordance, NT local maps/charts/plans, MT/LXX reading/study, and Great Isaiah Scroll text separately with verified dependency closures and shared bytes reused. Report actual remaining size and explicit missing-resource status. Preserve earlier offline preferences and caches, and keep optional photographs, recordings and live voices separate. Local cold-restart testing verified app-only, NT reading and concordance addition, local plans, MT/LXX, independent Scroll addition and legacy selective preference migration; no source data or disputed images changed. Physical-device acceptance remains follow-up.
+
 ## [0.3.58] — 2026-12-23
 
 - Choose verified New Testament-only or Old Testament plus Great Isaiah Scroll text offline packages in addition to the complete Bible. Each preset includes its required app and study assets; shared bytes are not downloaded twice, and adding the other Testament retains previously saved files, recordings and voices. Explicit offline warnings identify incomplete Scripture packages rather than substitute text. Verified selective cold startup for each Testament, exact-byte cache integrity, expansion to both, corruption repair and selective version update. Finer study-tool category downloads and physical-device acceptance remain planned.
