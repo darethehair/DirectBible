@@ -6,6 +6,8 @@ import {verifyRecordedMTPilot} from './recorded-mt-pilot.test.mjs';
 import {gzipSync,gunzipSync} from "node:zlib";
 import {createHash} from "node:crypto";
 import {verifyHebrewCalendar} from "./hebrew-calendar-browser.test.mjs";
+import {verifyUnavailableNarrator} from './narrator-unavailable.test.mjs';
+import {verifyBiblicalManuscripts} from './biblical-manuscripts.test.mjs';
 import {verifyIsaiahScroll} from './isaiah-scroll-browser.test.mjs';
 import {chromium} from "playwright";
 import assert from "node:assert/strict";
@@ -138,8 +140,9 @@ try {
    const p=await c.newPage(),f=p.frameLocator('#reader');let model=0;
    p.on('request',r=>{if(r.url().includes('worker-CQgztgCF.js'))model++});
    await p.goto(root+'#'+route);await openSettings(f);await f.locator(open).click();
-   await f.locator(select).selectOption(chosen);await f.locator(play).click();
-   await f.locator(status).getByText(/Saved live voice unavailable/).waitFor();
+   await f.locator(select).selectOption(chosen);await f.locator("#db-settings > summary").click();await f.locator("#db-settings:not([open])").waitFor();await f.locator(play).click();
+   await f.locator("#db-settings[open]").waitFor();await f.locator(status).getByText(/Saved live voice unavailable/).waitFor();
+   assert.ok(await f.locator(select).isVisible());
    assert.equal(model,0);assert.equal(await f.locator(select).inputValue(),chosen);
   }finally{await c.close()}
  }
@@ -2054,4 +2057,6 @@ with zipfile.ZipFile(sys.argv[1]) as z:
  assert.deepEqual(errors,[]);
  console.log("Existing NT and OT readers loaded and navigated through DirectBible");
  await verifyIsaiahScroll(browser,root);
+ await verifyBiblicalManuscripts(browser,root);
+ await verifyUnavailableNarrator(browser,root,false);
 }finally{await browser.close()}

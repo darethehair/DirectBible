@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.54] — 2026-12-23
+
+- Add Biblical Manuscripts under Charts: compare 19 curated Hebrew, Dead Sea Scroll, Septuagint and Greek NT witnesses on a common date axis. Explore sourced profiles, uncertain date ranges, institutions, textual extent, significance, precise DirectBible source relationships, image availability and Scripture links. Searchable, filterable local metadata and responsive light/dark presentation; no new manuscript photographs or disputed rights. When a selected saved or recorded voice cannot play, reveal Settings and Narration with specific guidance, preserving the chosen voice instead of substituting.
+
 ## [0.3.53] — 2026-12-23
 
 - Consolidate reader settings and tools in a remembered collapsible section with larger fixed previous/next, Picker and Play/Pause in both NT and OT. Preserve passage ranges and reading position across display changes, add Done to voice management, retire redundant Genesis 1 pilot and superseded NT custom stream choices while keeping verified offline imports and existing recordings.
