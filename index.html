@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.59">
+<meta name="directbible-version" content="0.3.60">
 <title>DirectBible</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>window.directBibleUnifiedOffline=true;</script>
@@ -610,15 +610,16 @@ function dbKeepNarratedVisible(doc,rect,cancelNative=false){
 function dbInstallNTNarrationScroll(doc){
  const win=doc.defaultView;
  let last=null,turn=0;
+  const following=()=>doc.getElementById('audioPlay')?.textContent.trim()==='Pause'&&doc.getElementById('audioScroll')?.checked;
  const observer=new win.MutationObserver(()=>{
   const node=doc.querySelector('.audio-current');
   if(!node){last=null;return}
   if(node===last)return;
   last=node;
-  if(!doc.getElementById('audioScroll')?.checked)return;
+  if(!following())return;
   const mark=++turn;
   win.requestAnimationFrame(()=>{
-   if(mark!==turn||!node.isConnected||!node.classList.contains('audio-current')||!doc.getElementById('audioScroll')?.checked)return;
+   if(mark!==turn||!node.isConnected||!node.classList.contains('audio-current')||!following())return;
    dbKeepNarratedVisible(doc,node.getBoundingClientRect(),true);
   });
  });
@@ -1367,15 +1368,18 @@ function buildOTListen(doc,panel){
  function clearMark(){
   marked?.classList.remove('db-audio-current');for(const x of markedExtras)x.classList.remove('db-audio-current');markedExtras=[];marked=null;win.CSS?.highlights?.delete('db-narrated');
  }
- function mark(verse){
+ // Highlight refreshes may occur while paused or while the reader is changing settings.
+  // Scroll only for a playback transition, never for a repaint.
+  function mark(verse,follow=false){
+   const scroll=follow&&!paused&&autoScroll.checked;
   clearMark();
   const scrollId=verse.id.startsWith('1QIsa-a/')?verse.id.replace('1QIsa-a/','mt/wlc/'):null;
   const selector=scrollId?'[data-isaiah-id="'+win.CSS.escape(scrollId)+'"]':'[data-verse-id="'+win.CSS.escape(verse.id)+'"]';
   marked=[...doc.querySelectorAll(selector)].find(e=>e.getClientRects().length)||null;
-  if(marked){marked.classList.add('db-audio-current');if(autoScroll.checked)dbKeepNarratedVisible(doc,marked.getBoundingClientRect());return}
+  if(marked){marked.classList.add('db-audio-current');if(scroll)dbKeepNarratedVisible(doc,marked.getBoundingClientRect());return}
   if(!compactShowing())return;
   const target=compactProjection?.querySelector('[data-db-compact-verse-id="'+win.CSS.escape(verse.id)+'"]');
-  if(target&&target.getClientRects().length){marked=target;marked.classList.add('db-audio-current');if(autoScroll.checked)dbKeepNarratedVisible(doc,marked.getBoundingClientRect());return}
+  if(target&&target.getClientRects().length){marked=target;marked.classList.add('db-audio-current');if(scroll)dbKeepNarratedVisible(doc,marked.getBoundingClientRect());return}
   function locate(id){
    const wrap=compact.querySelector('[data-db-compact-verse-id="'+win.CSS.escape(id)+'"]');
    if(wrap&&wrap.getClientRects().length)return {wrap};
@@ -1396,7 +1400,7 @@ function buildOTListen(doc,panel){
    else{ranges.push(t.range);firstRect??=t.range.getBoundingClientRect()}
   }
   if(ranges.length&&win.Highlight)win.CSS.highlights?.set('db-narrated',new win.Highlight(...ranges));
-  if(autoScroll.checked&&firstRect)dbKeepNarratedVisible(doc,firstRect);
+  if(scroll&&firstRect)dbKeepNarratedVisible(doc,firstRect);
  }
  doc.addEventListener('db-plan-presentation',()=>{if(controller&&activeVerses[position])win.requestAnimationFrame(()=>{if(!controller||!activeVerses[position])return;if(compactShowing())showCompactProjection(activeSource,activeVerses);mark(activeVerses[position])})});
  let compactMarkFrame=0;
@@ -1456,7 +1460,7 @@ function buildOTListen(doc,panel){
   paused=!paused;
   if(paused)audio.pause();
   else if(resumeWait)resumeWait();
-  else if(audio.hasAttribute('src'))audio.play().catch(()=>{paused=true;reflect()});
+  else if(audio.hasAttribute('src')){if(activeVerses[position])mark(activeVerses[position],true);audio.play().catch(()=>{paused=true;reflect()})}
   reflect();
  }
  start.onclick=quick.onclick=togglePlayback;
@@ -1747,7 +1751,7 @@ function buildOTListen(doc,panel){
     await waitIfPaused(signal);signal.throwIfAborted();
     if(jump!==null){i=takeJump();continue}
     pending.delete(i);
-    report('Playing '+verse.ref+' · '+(imported?imported.narrator.name:(selectedVoice===streamId||selectedVoice===recordedId)?recordedLabel:profile?profile.name+' · Saved live voice':witnessLabel+' · Built-in voice')+' · '+(i+1)+' / '+verses.length);mark(verse);
+    report('Playing '+verse.ref+' · '+(imported?imported.narrator.name:(selectedVoice===streamId||selectedVoice===recordedId)?recordedLabel:profile?profile.name+' · Saved live voice':witnessLabel+' · Built-in voice')+' · '+(i+1)+' / '+verses.length);mark(verse,true);
     const playing=listenTo(result.blob,signal,i===from?fraction:0);fraction=0;started=true;
     for(let j=i+1;j<Math.min(i+4,verses.length);j++)queue(j);
     await playing;
