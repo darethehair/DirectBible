@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.51] — 2026-12-22
+
+- Clarify the shared narration interface: update MT/NT recording credits, explain automatic streaming and cache behavior, place archive imports and older recorded options in advanced sections, and remove stale pilot wording from established study and reading-plan screens. Preserve legacy audio, existing saved recordings, licensing and verification.
+
 ## [0.3.50] — 2026-12-22
 
 - Add a shared reversible Voice enhancement setting, enabled by default for Darethehair recorded English on MT and NT. Apply local clarity, compression and bounded level normalization to verified clips before playback; original hosted and cached Opus files remain unchanged, with an Original sound option. Live voices and unrelated narrators are unchanged.
