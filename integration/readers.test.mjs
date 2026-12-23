@@ -48,7 +48,8 @@ try {
    await tp.goto(root+'#ot/genesis/1/1?reading=mt');
    await f.locator('#db-ot-audio-dock').getByRole('button',{name:'Voice'}).click();
    const panel=f.locator('#db-ot-listen');
-   await panel.getByText('Manage downloads',{exact:true}).click();
+   await panel.getByText('Offline audio',{exact:true}).click();
+   await panel.getByText('Advanced archive import',{exact:true}).click();
    assert.equal(catalogRequests,0);
    const narrator=panel.getByLabel('Narrator'),officialID='db-bookpack:personal-db-darethehair-mt',delivery=panel.locator('[data-audio-region=delivery]');
    await narrator.selectOption(officialID);await delivery.getByText('Download required',{exact:true}).waitFor();
@@ -71,8 +72,8 @@ try {
    // A blank saved-book preference must never outrank the legacy recorded or live voice.
    // Both sources exist simultaneously; refresh the asynchronous list between switches.
    await narrator.selectOption('db-recorded-mt-pilot');
-   await panel.getByText('Manage downloads',{exact:true}).click();
-   await panel.getByText('Manage downloads',{exact:true}).click();
+   await panel.getByText('Advanced archive import',{exact:true}).click();
+   await panel.getByText('Advanced archive import',{exact:true}).click();
    await panel.getByRole('button',{name:'Play',exact:true}).click();
    await panel.getByText(/Playing Gen 1:1 · Darethehair/).waitFor();
    await panel.getByRole('button',{name:'Stop',exact:true}).click();
@@ -96,7 +97,8 @@ try {
    const ntChoice=f.locator('#db-narrator-choice'),ntDelivery=f.locator('#audioPanel [data-audio-region=delivery]');
    await ntChoice.selectOption('personal-dgt-darren');await ntDelivery.getByText('Unavailable',{exact:true}).waitFor();
    await f.locator('#audioPlay').click();await f.locator('#audioStatus').getByText(/Recorded audio is not ready/).waitFor();
-   await f.locator('#audioPanel').getByText('Manage downloads',{exact:true}).click();
+   await f.locator('#audioPanel').getByText('Offline audio',{exact:true}).click();
+   await f.locator('#audioPanel').getByText('Advanced archive import',{exact:true}).click();
    await f.locator('#personalImport').setInputFiles({name:'qa-nt-book.zip',mimeType:'application/zip',buffer:zip(ntM,ntRec.path)});
    await f.locator('#personalAudioStatus').getByText(/Imported 1/).waitFor();
    const choice=f.locator('#db-narrator-choice');await choice.locator('option[value=personal-db-qa-nt]').waitFor({state:'attached'});await choice.selectOption('personal-db-qa-nt');assert.equal(await choice.inputValue(),'personal-db-qa-nt');
@@ -380,8 +382,17 @@ self.onmessage=({data:d})=>{
     if(narrationLayout)assert.deepEqual(layout,narrationLayout);
     else narrationLayout=layout;
     assert.equal(await panel.getByRole('combobox',{name:'Read aloud',exact:true}).count(),section==='ot'?1:0);
-    assert.equal(await panel.getByText('Legacy offline audio',{exact:true}).count(),section==='nt'?1:0);
-    assert.equal(await panel.getByText('Manage downloads',{exact:true}).count(),1);
+    assert.equal(await panel.getByText('Other prerecorded NT voices — offline audio',{exact:true}).count(),section==='nt'?1:0);
+    assert.equal(await panel.getByText('Offline audio',{exact:true}).count(),1);
+    await panel.getByText('Offline audio',{exact:true}).click();
+    assert.ok(await panel.getByText(/No manual download or import is needed/).isVisible());
+    assert.ok(await panel.getByText('Advanced archive import',{exact:true}).isVisible());
+    assert.ok(await panel.getByRole('button',{name:'Find optional book archives'}).isHidden());
+    await panel.getByText('Playback details',{exact:true}).click();
+    assert.ok(await panel.getByText(/Recorded MT and NT Direct English use AI narration/).isVisible());
+    assert.equal(await panel.getByText(/Genesis 1 MT recordings are AI narration/).count(),0);
+    await panel.getByText('Playback details',{exact:true}).click();
+    await panel.getByText('Offline audio',{exact:true}).click();
     const manage=panel.getByRole('button',{name:'Manage voices',exact:true});
     await manage.click();
     const dialog=f.getByRole('dialog',{name:'Manage voices'});
