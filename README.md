@@ -6,13 +6,17 @@
 
 **66 books · 1,189 chapters · Hebrew, Aramaic and Greek**
 
-**Live version: v0.3.54** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/c97c300c7b6c856d5148438181ada1e226014a27)
+**Live version: v0.3.55** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/2ff3a35c4cf5df6aa5ca3e1b100f87babc091443)
 
 [**📖 Open the Bible reader →**](https://darethehair.github.io/DirectBible/)
 
 [Old Testament](https://darethehair.github.io/DirectBible/#ot/genesis/1/1?reading=parallel) · [New Testament](https://darethehair.github.io/DirectBible/#nt/john/1/1) · [Divine Names](https://darethehair.github.io/DirectBible/#charts/divine-names) · [Historical Jerusalem](https://darethehair.github.io/DirectBible/#charts/jerusalem/temple)
 
 </div>
+
+## Offline reading (v0.3.55)
+
+Open **Settings & tools → Offline availability** to prepare the verified core (about 203 MB), then optionally download the existing cleared Great Isaiah Scroll photographs (about 35 MB). The readiness indicator checks the actual inventory and its file hashes, not just a cache marker. Local Scripture (NT, MT, LXX and Scroll), fonts, study/search and local charts/plans are included. The app reports device-storage estimates, progress and repair/retry. Full offline live-narration model preparation, personal-voice cold acceptance and direct whole-book audio downloads remain follow-up; streamed audio and external manuscript resources may require internet. No disputed manuscript images are included.
 
 ## Try DirectBible
 
