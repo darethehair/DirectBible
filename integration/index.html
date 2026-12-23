@@ -1371,7 +1371,7 @@ function buildOTListen(doc,panel){
   marked=[...doc.querySelectorAll(selector)].find(e=>e.getClientRects().length)||null;
   if(marked){marked.classList.add('db-audio-current');if(autoScroll.checked)dbKeepNarratedVisible(doc,marked.getBoundingClientRect());return}
   if(!compactShowing())return;
-  const target=compactProjection?.querySelector('[data-db-compact-verse-id="'+win.CSS.escape(verse.id)+'"]')||compact.querySelector('[data-db-compact-verse-id="'+win.CSS.escape(verse.id)+'"]');
+  const target=compactProjection?.querySelector('[data-db-compact-verse-id="'+win.CSS.escape(verse.id)+'"]');
   if(target&&target.getClientRects().length){marked=target;marked.classList.add('db-audio-current');if(autoScroll.checked)dbKeepNarratedVisible(doc,marked.getBoundingClientRect());return}
   function locate(id){
    const wrap=compact.querySelector('[data-db-compact-verse-id="'+win.CSS.escape(id)+'"]');
@@ -1386,7 +1386,7 @@ function buildOTListen(doc,panel){
    const range=doc.createRange();range.selectNode(nodes[at]);return {range};
   }
   const anchor=verse.id.startsWith('1QIsa-a/')?verse.id.replace('1QIsa-a/','mt/wlc/'):verse.id;
-  const direct=locate(verse.id),targets=direct?[direct]:[...new Set([anchor,...(compactCorrespondence.get(anchor)||[])])].map(locate).filter(Boolean);
+  const targets=[...new Set([verse.id,anchor,...(compactCorrespondence.get(anchor)||[])])].map(locate).filter(Boolean);
   const ranges=[];let firstRect;
   for(const t of targets){
    if(t.wrap){t.wrap.classList.add('db-audio-current');if(!marked)marked=t.wrap;else markedExtras.push(t.wrap);firstRect??=t.wrap.getBoundingClientRect()}
@@ -1396,7 +1396,13 @@ function buildOTListen(doc,panel){
   if(autoScroll.checked&&firstRect)dbKeepNarratedVisible(doc,firstRect);
  }
  doc.addEventListener('db-plan-presentation',()=>{if(controller&&activeVerses[position])win.requestAnimationFrame(()=>{if(!controller||!activeVerses[position])return;if(compactShowing())showCompactProjection(activeSource,activeVerses);mark(activeVerses[position])})});
- doc.addEventListener('db-compact-text-painted',()=>{if(controller&&activeVerses[position])mark(activeVerses[position])});
+ let compactMarkFrame=0;
+ function refreshCompactMark(){
+  if(!controller||!activeVerses[position]||compactMarkFrame)return;
+  compactMarkFrame=win.requestAnimationFrame(()=>{compactMarkFrame=0;if(controller&&activeVerses[position])mark(activeVerses[position])});
+ }
+ doc.addEventListener('db-compact-text-painted',refreshCompactMark);
+ if(compact)new win.MutationObserver(refreshCompactMark).observe(compact,{subtree:true,childList:true});
  function step(direction){
   const n=(jump??position)+direction;
   if(!controller||n<0||n>=queueLength)return;
@@ -3268,6 +3274,7 @@ function installNTLiveVoice(){
    if(bookWanted){refreshDelivery();void refreshBookReadiness();return}
    refreshDelivery();
    desired=id;writeChoice(id);
+   if(routePending?.key==='nt')pendingCompactFollow=true;
    narrator.value=id?'live-english':picked;
    narrator.dispatchEvent(new win.Event('change',{bubbles:true}));
   };
@@ -3281,8 +3288,11 @@ function installNTLiveVoice(){
   new win.MutationObserver(()=>{
    if(/^Imported \d+;|^Nothing to import/i.test(importStatus.textContent||''))void refreshBookReadiness();
   }).observe(importStatus,{childList:true,characterData:true,subtree:true});
-  let compactVoiceTurn=0;
+  let compactVoiceTurn=0,pendingCompactFollow=false;
   async function followNTCompact(){
+   // An explicit choice may arrive while the share-link restores Compact mode.
+   if(routePending?.key==='nt'){return}
+   pendingCompactFollow=false;
    if(doc.getElementById('compactView')?.hidden!==false||!win.directBibleFollowCompactLayer)return;
    const id=narrator.value,turn=++compactVoiceTurn;
    let layer=id==='live-greek'?'original':id==='04'?'transliteration':['live-english','01','02','03','personal-db-stream-nt'].includes(id)?'direct':null;
@@ -3292,6 +3302,7 @@ function installNTLiveVoice(){
    if(turn===compactVoiceTurn&&id===narrator.value&&layer)await win.directBibleFollowCompactLayer(layer);
   }
   narrator.addEventListener('change',()=>{names();void followNTCompact()});
+  doc.addEventListener('directbible-route-settled',()=>{if(pendingCompactFollow)void followNTCompact()});
   doc.getElementById('voiceDialog')?.addEventListener('close',()=>void loadProfiles());
   restoreSelection=name=>{
    bookWanted=false;win.localStorage.removeItem(bookPreference);
@@ -3404,7 +3415,7 @@ function installNTLiveVoice(){
    const click=button?.onclick;
    if(!click)return;
    button.onclick=async function(event){
-    if(!/pause/i.test(button.textContent))await followNTCompact();
+    if(!/pause|resume/i.test(button.textContent))await followNTCompact();
     if(narrator.value!=='live-greek'&&narrator.value!=='live-english')return click.call(this,event);
     if(checking)return;
     if(narrator.value==='live-english'&&desired&&!profiles.some(p=>p.id===desired)&&!/pause/i.test(button.textContent)){
