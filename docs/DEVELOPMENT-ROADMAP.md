@@ -2,7 +2,7 @@
 
 DirectBible main is the single authoritative AIDBT development baseline. BibleDot owns ongoing linguistic/editorial work; application work must preserve those changes. Never replace newer data with old baselines. Use focused short-lived branches for disruptive changes and verified merges. Legacy projects are historical references or optional downstream readers, not authoritative inputs.
 
-## Shipped in the public reader (verified v0.3.50)
+## Shipped in the public reader (verified v0.3.51)
 
 - **Daily plan listening and narration scrolling** (v0.3.41): Play day opens exact scheduled ranges and advances after clean playback, retaining the available English narrator and speed. LXX-only days use LXX; parallel days use MT. Missing audio stops automatic advancement; reading completion stays manual. Native NT and OT narration keeps the spoken verse below the unified sticky controls. v0.3.42 opens Play day in Compact and preserves the exact scheduled range and paused audio across Compact/Chapter presentation changes. Physical tablet confirmation remains follow-up.
 - **Genesis 1 MT prerecorded narration** (v0.3.39): 31 opt-in Direct English clips in the consented Darethehair synthetic voice, with streaming and explicit offline download. No voice-model download or LXX fallback. Superseded for ordinary listening by the complete v0.3.49 MT/NT streams; the pilot remains available as a legacy option. The v0.3.40 reader groups live and prerecorded narrators and allows paused witness switches using native verse correspondence.
@@ -26,9 +26,11 @@ DirectBible main is the single authoritative AIDBT development baseline. BibleDo
 
 - **Recorded voice enhancement (v0.3.50)**: reversible local playback enhancement for Darethehair recorded MT/NT (default enabled; switch off for original sound). Gentle presence EQ, dynamics compression and limited loudness normalization are applied as clips are prepared; no recorded file, archive, voice profile or source text is rewritten. The owner confirmed enhanced speech works well on his slower tablet (2026-12-22); wider device testing remains follow-up.
 
-- **Candidate v0.3.51 (not yet deployed)**: update playback credits, group legacy and manually imported audio separately, make Offline audio explain streaming first, retain advanced import, and correct stale pilot labels. Whole-book one-click saving is still follow-up.
+- **Narration help and options cleanup (v0.3.51)**: update playback credits, group legacy and manually imported audio separately, make Offline audio explain streaming first, retain advanced import, and correct stale pilot labels. Whole-book one-click saving is still follow-up.
 
 ## Active backlog: remaining scope only
+
+- **Candidate v0.3.52 (not yet deployed)**: Delete a selected saved personal voice directly in both readers without recording/import consent; confirm its name, preserve other profiles and prerecorded audio, and stop playback if the deleted narrator is active.
 
 - **Narration storage and efficiency**: compare 24 kbps and 16 kbps Opus on representative passages before any LXX recording; judge intelligibility, vocal fidelity and actual bytes. Keep existing recordings intact, and do not transcode or regenerate the library without owner decision. Complete one-click whole-book offline saving without manual ZIPs and confirm physical-device performance.
 
@@ -112,3 +114,4 @@ v0.3.24 keeps the mini-player inside the reading column and reads the actual OT 
 v0.3.25 moved audio controls to the reading toolbar and buffers one upcoming Old Testament verse. The New Testament keeps its existing audio queue.
 
 OT and NT share narration panel styling, playback speed, verse stepping and progress. Starting with v0.3.27, both let you switch narrators while paused and resume the current verse. OT refreshes saved voices without replacing unchanged choices or interrupting an active dropdown. The sticky reading bar keeps Play/Pause visible even while the Narration panel is open and auto-scroll is active. Both readers now use the same Narration layout and Manage voices dialog, without replacing their playback engines. NT keeps its prerecorded catalog and imports; OT retains its own native witness and chapter selection.
+

@@ -1182,6 +1182,49 @@ self.onmessage=({data:d})=>{
     assert.deepEqual(count,['Test voice','Imported QA voice']);
    }else await review.getByRole('button',{name:'Cancel',exact:true}).click();
    console.log(width,section,'consent, exact portable export, import preview and malformed rejection passed');
+   // Add a disposable second sample, reload and choose it by its stable ID.
+   // Deletion must not depend on recording consent or touch other profiles.
+   const beforeDelete=await p.evaluate(()=>new Promise((resolve,reject)=>{
+    const q=indexedDB.open('dgt-streaming-private-voice',1);q.onerror=()=>reject(q.error);q.onsuccess=()=>{
+     const db=q.result,t=db.transaction('voice','readwrite'),store=t.objectStore('voice'),g=store.get('profiles');let original;
+     g.onsuccess=()=>{original=g.result.map(v=>v.id);store.put([...g.result,{...g.result[0],id:'delete-qa',name:'Delete QA voice'}],'profiles');};
+     t.oncomplete=()=>{db.close();resolve(original)};t.onerror=()=>reject(t.error);
+    };
+   }));
+   await p.reload();
+   await f.locator('.lab-tools').getByRole('button',{name:'Listen',exact:true}).click();
+   const narrator=section==='nt'?f.locator('#db-narrator-choice'):f.getByRole('combobox',{name:'Narrator'});
+   const selectedId=section==='nt'?'db-live:delete-qa':'delete-qa';
+   await narrator.locator('option[value="'+selectedId+'"]').waitFor({state:'attached'});
+   await narrator.selectOption(selectedId);
+   await f.getByRole('button',{name:'Manage voices',exact:true}).click();
+   const management=f.getByRole('dialog',{name:'Manage voices'});
+   const saved=management.getByRole('combobox',{name:'Saved personal voice'});
+   await saved.getByRole('option',{name:'Delete QA voice',exact:true}).waitFor({state:'attached'});
+   await saved.selectOption('delete-qa');
+   const remove=management.getByRole('button',{name:'Delete voice',exact:true});
+   assert.equal(await management.getByRole('checkbox').isChecked(),false);
+   assert.equal(await remove.isEnabled(),true);
+   p.once('dialog',async d=>{assert.match(d.message(),/Delete QA voice/);await d.dismiss()});
+   await remove.click();
+   assert.equal(await saved.inputValue(),'delete-qa');
+   p.once('dialog',async d=>{assert.match(d.message(),/Delete QA voice/);await d.accept()});
+   await remove.click();
+   await management.getByText('Deleted saved voice: Delete QA voice.').waitFor();
+   assert.equal(await saved.getByRole('option',{name:'Delete QA voice',exact:true}).count(),0);
+   await management.getByRole('button',{name:'Cancel',exact:true}).click();
+   await narrator.locator('option[value="'+selectedId+'"]').waitFor({state:'detached'});
+   assert.notEqual(await narrator.inputValue(),selectedId);
+   const afterDelete=await p.evaluate(()=>new Promise((resolve,reject)=>{
+    const q=indexedDB.open('dgt-streaming-private-voice',1);q.onerror=()=>reject(q.error);q.onsuccess=()=>{
+     const db=q.result,t=db.transaction('voice','readonly'),g=t.objectStore('voice').get('profiles');
+     g.onsuccess=()=>resolve(g.result.map(v=>v.id));t.oncomplete=()=>db.close();
+    };
+   }));
+   assert.deepEqual(afterDelete,beforeDelete);
+   assert.notEqual(await p.evaluate(()=>localStorage.getItem('directbible:saved-english-profile')),'delete-qa');
+   console.log(width,section,'named deletion confirmation/cancel, consent unchecked, narrator selection refresh and other profiles preserved');
+
   }
   }finally{await c.close()}
  }
