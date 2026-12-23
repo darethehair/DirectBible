@@ -2,7 +2,7 @@
 
 DirectBible main is the single authoritative AIDBT development baseline. BibleDot owns ongoing linguistic/editorial work; application work must preserve those changes. Never replace newer data with old baselines. Use focused short-lived branches for disruptive changes and verified merges. Legacy projects are historical references or optional downstream readers, not authoritative inputs.
 
-## Shipped in the public reader (verified v0.3.49)
+## Shipped in the public reader (verified v0.3.50)
 
 - **Daily plan listening and narration scrolling** (v0.3.41): Play day opens exact scheduled ranges and advances after clean playback, retaining the available English narrator and speed. LXX-only days use LXX; parallel days use MT. Missing audio stops automatic advancement; reading completion stays manual. Native NT and OT narration keeps the spoken verse below the unified sticky controls. v0.3.42 opens Play day in Compact and preserves the exact scheduled range and paused audio across Compact/Chapter presentation changes. Physical tablet confirmation remains follow-up.
 - **Genesis 1 MT prerecorded narration** (v0.3.39): 31 opt-in Direct English clips in the consented Darethehair synthetic voice, with streaming and explicit offline download. No voice-model download or LXX fallback. Additional chapters and physical low-end device measurements are follow-up work. The v0.3.40 reader groups live and prerecorded narrators and allows paused witness switches using native verse correspondence.
@@ -23,6 +23,8 @@ DirectBible main is the single authoritative AIDBT development baseline. BibleDo
 - **Narration unification (v0.3.48, [issue #24](https://github.com/darethehair/DirectBible/issues/24))**: one narrator selector in both readers, explicit book download/ready/unavailable states, browser download and local import guidance, and fail-closed saved-live voice identity. Recorded-plan boundaries pause for an explicit compatible narrator rather than silently substituting; pause/resume, exact ranges, speech buffering and both reading widths passed locally and the bounded hosted gate passed. Actual owner's Android voice acceptance remains separate.
 
 - **Recorded English streaming (v0.3.49)**: same primary recorded MT and NT narrator supports verified streaming verse by verse, using the new separate audio Pages site path. All 31,152 clips are published from checksum-pinned ZIPs without adding audio to Git history. Legacy streaming and saved audio/voice profiles remain; normal playback needs no manual archive import. Previously played clips can be cached; one-click whole-book offline saving and physical-device testing remain follow-up.
+
+- **Recorded voice enhancement (v0.3.50)**: reversible local playback enhancement for Darethehair recorded MT/NT (default enabled; switch off for original sound). Gentle presence EQ, dynamics compression and limited loudness normalization are applied as clips are prepared; no recorded file, archive, voice profile or source text is rewritten. Physical-device acceptance remains.
 
 ## Active backlog: remaining scope only
 
