@@ -1285,6 +1285,10 @@ self.onmessage=({data:d})=>{
    await box.locator(':scope > summary').click();
    assert.ok(await quickBar.getByRole('button',{name:'Play narration',exact:true}).isVisible());
    await box.locator(':scope > summary').click();
+   // Assert the actual preference synchronously before an immediate reload:
+   // the native queued toggle event is too late if the iframe disappears.
+   const sameTask=await box.evaluate(n=>{n.querySelector(':scope > summary').click();const expanded=localStorage.getItem('directbible.controls.collapsed');n.querySelector(':scope > summary').click();return {expanded,closed:localStorage.getItem('directbible.controls.collapsed'),open:n.open}});
+   assert.deepEqual(sameTask,{expanded:'false',closed:'true',open:false});
  }
  await linkPage.goto(root+"#nt/john/1?view=compact&layers=original,transliteration,literal,direct&manuscripts=none");
  for(const width of [390,320,1280])await checkChapterBar("John 1",width);

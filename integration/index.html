@@ -2372,6 +2372,10 @@ function installReadingControls(){
  function syncSettings(){doc.body.classList.toggle('db-controls-collapsed',!settings.open);try{localStorage.setItem('directbible.controls.collapsed',String(!settings.open))}catch{}}
  let collapsed=false;try{collapsed=localStorage.getItem('directbible.controls.collapsed')==='true'}catch{}
  settings.open=!collapsed;syncSettings();settings.addEventListener('toggle',syncSettings);
+ // The native toggle event is queued; a rapid full reload or navigation can
+ // otherwise read the old preference before it fires. Handle the summary's
+ // accessible click activation synchronously (including keyboard clicks).
+ summary.addEventListener('click',event=>{event.preventDefault();settings.open=!settings.open;syncSettings()});
  // Opening the section is explicit; never scroll on settings toggle or narration control.
   const visible=e=>!!e&&e.getClientRects().length>0;
  function nativeNav(direction){
