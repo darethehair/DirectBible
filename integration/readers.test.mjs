@@ -958,7 +958,8 @@ self.onmessage=({data:d})=>{
     await frame.getByRole('button',{name:'Charts',exact:true}).click();
     const menu=frame.getByRole('dialog',{name:'Charts'});
     await menu.waitFor();
-    assert.equal(await menu.locator('.db-chart-card').count(),9);
+    assert.equal(await menu.locator('.db-chart-card').count(),10);
+    assert.ok(await menu.getByRole('button',{name:'Biblical Manuscripts',exact:true}).isVisible());
     assert.equal(await menu.locator('.db-chart-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width===390?1:2);
     assert.ok(await menu.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Chart menu must not scroll sideways');
     await menu.getByRole('button',{name:'Biblical History in World Context',exact:true}).click();
