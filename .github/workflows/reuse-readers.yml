@@ -430,6 +430,16 @@ jobs:
         run: |
           source integration/ci-http.sh integrated
           node integration/streaming-replacement.test.mjs
+      - name: Stage explicit unified offline adapter and run offline browser checks
+        if: steps.scope.outputs.level == 'full'
+        run: |
+          python3 integration/offline/stage-offline.py integrated offline-update
+          node --check integrated/sw.js
+          node --check integrated/root-offline-core.js
+          node --check integrated/nt/app.js
+          node --check integrated/ot/offline.js
+          source integration/ci-http.sh integrated
+          node integration/offline/offline-browser.test.mjs
       - name: Prepare complete verified release
         if: steps.scope.outputs.level == 'full'
         run: |
@@ -474,6 +484,7 @@ jobs:
           mkdir -p interface-update
           cp integration/index.html integration/epub.mjs integration/update.sh integration/release.py interface-update/
           cp -a integration/fonts interface-update/fonts
+          cp -a offline-update interface-update/offline-update
           sha256sum interface-update/index.html > interface-update/checksums.txt
           printf '%s\n' "$GITHUB_SHA" > interface-update/revision.txt
       - uses: actions/upload-artifact@v4

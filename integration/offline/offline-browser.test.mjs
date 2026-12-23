@@ -1,0 +1,32 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+// Runs on the exact final staged app after the existing native/editorial and
+// live narration tests. Does not modify or replace any of those checks.
+const root=process.env.DIRECTBIBLE_URL;
+assert.ok(root,'Expected existing CI HTTP fixture');
+const browser=await chromium.launch({headless:true});
+try{
+ const c=await browser.newContext({viewport:{width:390,height:850},serviceWorkers:'allow',acceptDownloads:true});
+ const p=await c.newPage();p.on('dialog',d=>d.accept());await p.goto(root+'#nt/jude/1/1');
+ const f=p.frameLocator('#reader'),settings=f.locator('#db-settings');await settings.waitFor({timeout:60000});
+ if(!await settings.evaluate(n=>n.open))await settings.locator(':scope > summary').click();
+ const sec=f.locator('#db-offline-availability');await sec.locator('summary').click();
+ await sec.getByRole('button',{name:'Prepare offline'}).click();await sec.getByText(/Verified core offline ready/).waitFor({timeout:120000});
+ assert.equal(await sec.getByText(/Ready ·/).count(),7);
+ assert.ok(await sec.getByText(/Not downloaded · 0\/1335/).isVisible());
+ await sec.getByRole('button',{name:'Download Scroll photographs'}).click();await sec.getByText(/Ready · 1335\/1335/).waitFor({timeout:120000});
+ assert.equal(await sec.getByText(/Ready ·/).count(),8);
+ const scopes=await p.evaluate(async()=>({scopes:(await navigator.serviceWorker.getRegistrations()).map(r=>r.scope),control:navigator.serviceWorker.controller?.scriptURL}));
+ assert.deepEqual(scopes.scopes,[root]);assert.equal(scopes.control,root+'sw.js');
+ // Disconnected new page in the same persistent browser context. Local acceptance
+ // also covers a complete Chromium process restart with the server stopped.
+ await c.setOffline(true);await p.close();const q=await c.newPage(),ff=q.frameLocator('#reader');
+ await q.goto(root+'#nt/jude/1/1');await ff.getByText(/Jude, a servant of Jesus Christ/).filter({visible:true}).first().waitFor({timeout:30000});
+ await q.goto(root+'#ot/genesis/1/2?reading=parallel');await ff.getByText(/the earth was formless and empty/i).filter({visible:true}).first().waitFor({timeout:30000});await ff.getByText(/the earth was unseen and unprepared/i).filter({visible:true}).first().waitFor({timeout:30000});
+ await q.goto(root+'#ot/isaiah/53/11?witnesses=scroll&scrolllayers=direct&scrollphoto=on');await ff.locator('[data-isaiah-id="mt/wlc/Isa/53/11"]').scrollIntoViewIfNeeded({timeout:30000});await ff.locator('[data-isaiah-id="mt/wlc/Isa/53/11"] [data-isaiah-layer=direct]').getByText(/light/i).first().waitFor({timeout:30000});
+ const image=ff.locator('[data-isaiah-id="mt/wlc/Isa/53/11"] img');await image.waitFor();await image.evaluate(img=>img.decode());assert.ok(await image.evaluate(img=>img.naturalWidth>0));
+ await q.goto(root+'#charts/manuscripts/leningrad');await q.getByRole('heading',{name:'Leningrad Codex',exact:true}).waitFor({timeout:30000});await q.locator('#bm-profile').getByText('Photographs rights-blocked',{exact:true}).waitFor();
+ console.log('Unified offline core and optional Scroll photographs verified in disconnected new page; actual NT, MT, LXX, Scroll and manuscript catalogue');
+ await c.close();
+}finally{await browser.close()}
