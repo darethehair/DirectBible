@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.49">
+<meta name="directbible-version" content="0.3.50">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -545,6 +545,22 @@ function dbNarrationStyle(doc){
 }
 // Shared reading-player layout: the adapters supply their original DOM controls
 // and data bindings. Reparenting keeps the same inputs, events and media state.
+// Same reversible presentation setting in both native readers. Original
+// downloaded/verifiable clips stay unchanged in cache and on the server.
+function dbVoiceEnhancementControl(doc,eligible){
+ const win=doc.defaultView,key='directbible:recorded-voice-enhancement-v1';
+ const row=doc.createElement('div'),label=doc.createElement('label'),check=doc.createElement('input'),note=doc.createElement('small');
+ row.className='audio-controls';row.dataset.audioRegion='enhancement';row.style.cssText='gap:.35rem .55rem;align-items:center';
+ check.type='checkbox';check.id='db-recorded-enhancement';
+ label.append(check,doc.createTextNode('Voice enhancement'));label.style.cssText='display:flex;align-items:center;gap:.35rem';
+ note.style.cssText='font-size:.76rem;color:var(--muted)';row.append(label,note);
+ const enabled=()=>{try{return win.localStorage.getItem(key)!=='off'}catch{return true}};
+ function sync(){row.hidden=!eligible();check.checked=enabled();if(!note.dataset.failure)note.textContent=check.checked?'Louder, clearer sound on newly prepared verses.':'Original recorded sound.';}
+ function report(ok){if(!eligible()||!enabled()){note.dataset.failure='';sync();return}note.dataset.failure=ok?'':'yes';note.textContent=ok?'Louder, clearer sound on newly prepared verses.':'Enhancement unavailable; playing the original recording.'}
+ check.addEventListener('change',()=>{try{win.localStorage.setItem(key,check.checked?'on':'off')}catch{}note.dataset.failure='';sync()});
+ doc.addEventListener('directbible-voice-enhancement',e=>{if(eligible()&&enabled())report(e.detail?.ok===true)});
+ sync();return {row,sync,enabled,report};
+}
 function dbArrangeNarration(doc,content,{passage,narrator,readAloud,transport,timeline,notices,actions,technical,offline,media,delivery}){
  const make=(tag,css)=>{const e=doc.createElement(tag);if(css)e.className=css;return e};
  content.classList.add('audio-content','db-audio-surface');
@@ -1094,6 +1110,18 @@ function buildOTListen(doc,panel){
  loadBox.append(' Genesis 1 MT recordings are AI narration created with permission from the Darethehair voice using Kyutai Pocket TTS.');
  const voiceLabel=el('label','Narrator '),voice=el('select'),manage=el('button','Manage voices');
  manage.type='button';voiceLabel.append(voice);
+ const ownRecorded=id=>id===streamId||id===officialBook||id===recordedId;
+ const enhancement=dbVoiceEnhancementControl(doc,()=>choice.value==='english-mt'&&ownRecorded(voice.value));
+ let enhancementModule;
+ async function enhanceClip(blob,signal){
+  if(!enhancement.enabled())return blob;
+  try{
+   enhancementModule??=import(new URL('stream-service.mjs',location.href).href).catch(e=>{enhancementModule=null;throw e});
+   const module=await enhancementModule,result=await module.enhanceRecordedBlob(blob,signal);
+   enhancement.report(true);return result;
+  }catch(e){signal.throwIfAborted();enhancement.report(false);return blob;}
+ }
+
  const key='directbible:saved-english-profile';
  let profiles=[],voiceRefresh=0,deferredVoiceRefresh=false;
  let preferred=win.localStorage.getItem(key)||'';
@@ -1153,7 +1181,7 @@ function buildOTListen(doc,panel){
    voice.replaceChildren(live,...(recorded.children.length?[recorded]:[]));
   }
   if(voice.value!==wanted)voice.value=wanted;
-  manage.hidden=!english;refreshDelivery();
+  manage.hidden=!english;refreshDelivery();enhancement.sync();
  }
  voice.addEventListener('blur',()=>{if(deferredVoiceRefresh)setTimeout(()=>reflectVoices(true),0)});
  async function refreshVoices(){
@@ -1220,6 +1248,7 @@ function buildOTListen(doc,panel){
  for(const n of [hint,loadBox])n.className='audio-message';
  dbArrangeNarration(doc,block,{passage:passageLabel,narrator:voiceLabel,readAloud:label,transport:controls,
   timeline,notices:[status,saveStatus],actions:[retry,manage,saveRecorded,close],technical:[hint,loadBox],offline:packControls,media:audio,delivery:delivery.box});
+ delivery.box.after(enhancement.row);
  let worker,loadedPocket,exchangeCount=0,clipURL,navObserver,sequence=0,paused=false;
  let position=-1,queueLength=0,jump=null,endClip=null,retryAt=null,marked=null,activeVoice='',activeSource='',activeVerses=[];
  function describePassage(){
@@ -1554,7 +1583,7 @@ function buildOTListen(doc,panel){
      const turn=generation;
      const result=tail.then(async()=>{
       if(signal.aborted||turn!==generation||jump!==null)return null;
-      try{return {ok:true,blob:await runner(isRecording?verses[i]:verses[i].text)}}
+      try{let blob=await runner(isRecording?verses[i]:verses[i].text);if(isRecording&&ownRecorded(selectedVoice)&&selected==='english-mt')blob=await enhanceClip(blob,signal);return {ok:true,blob}}
       catch(error){return {ok:false,error}}
      });
      pending.set(i,result);tail=result;
@@ -2929,6 +2958,8 @@ function installNTLiveVoice(){
   selectedRecorded=()=>bookWanted;
   const bookSlug=()=>doc.getElementById('book')?.value||'';
   const delivery=dbNarratorDelivery(doc,doc.getElementById('personalImport'),doc.getElementById('personalAudioStatus'));
+  const enhancement=dbVoiceEnhancementControl(doc,()=>!!streamId&&[streamId,officialBook,'03'].includes(visible.value));
+
   function refreshDelivery(){if(streamId&&narrator.value===streamId){delivery.present({key:streamId+'|'+bookSlug(),stream:true,ready:true});return}delivery.present(bookWanted?{key:officialBook+'|'+bookSlug(),ready:bookReady&&readySlug===bookSlug(),pending:readySlug!==bookSlug()||!doc.getElementById('audioPanel')?.open||routePending?.key==='nt',book:bookSlug(),witness:'nt'}:null)}
   const key='directbible:saved-english-profile',prefix='db-live:';
   selectedProfile=()=>desired?(profiles.find(p=>p.id===desired)||{id:desired,name:'Saved live voice (unavailable)'}):null;
@@ -3009,7 +3040,7 @@ function installNTLiveVoice(){
    const wanted=bookWanted?officialBook:selected==='live-english'?chosen:selected;
    const next=[...live.children,...recorded.children];const same=next.length===visible.options.length&&next.every((o,i)=>o.value===visible.options[i].value&&o.text===visible.options[i].text);
    if(!same||!visible.querySelector('optgroup'))visible.replaceChildren(live,recorded);
-   visible.value=wanted;manage.hidden=false;manage.textContent='Manage voices';status();refreshDelivery();
+   visible.value=wanted;manage.hidden=false;manage.textContent='Manage voices';status();refreshDelivery();enhancement.sync();
   }
   async function refreshBookReadiness(){
    const slug=bookSlug(),turn=++bookTurn;
@@ -3216,6 +3247,7 @@ function installNTLiveVoice(){
      narrator:visible.closest('label'),transport,timeline:doc.getElementById('audioTimeline'),
      notices:[ao,indicator,availability],actions:[doc.getElementById('audioRetry'),manage,doc.getElementById('audioHide')],
      technical:[links],offline,delivery:delivery.box});
+    delivery.box.after(enhancement.row);
    }
    const quick=doc.createElement('button');quick.id='db-audio-quick';quick.type='button';
    const rail=doc.createElement('button');rail.id='db-nt-quick-launch';rail.type='button';

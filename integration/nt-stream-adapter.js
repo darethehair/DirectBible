@@ -5,9 +5,15 @@
  const narrator={id,name:'Darethehair · Recorded NT English · Stream',origin:'stream',corpus:AUDIO_CORPUS,corpusVersion:AUDIO_CORPUS_VERSION,layer:'dgt',format:'opus'};
  const nativeRegistry=createNarratorRegistry,nativeSource=recordedAudioSource;
  const prefix='db-official-nt:';
- let service,chapterCache=new Map(),officialFiles=new Map(),registryRef;
+ let service,serviceModule,chapterCache=new Map(),officialFiles=new Map(),registryRef;
  const sha=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('');
- const streams=()=>service??=import('../stream-service.mjs').then(m=>m.createRecordedStreams()).catch(e=>{service=null;throw e});
+ const module=()=>serviceModule??=import('../stream-service.mjs').catch(e=>{serviceModule=null;throw e});
+ const streams=()=>service??=module().then(m=>m.createRecordedStreams()).catch(e=>{service=null;throw e});
+ async function enhanced(result,signal){
+  if(result?.kind!=='ready'||!result.blob||localStorage.getItem('directbible:recorded-voice-enhancement-v1')==='off')return result;
+  try{const m=await module(),blob=await m.enhanceRecordedBlob(result.blob,signal);document.dispatchEvent(new CustomEvent('directbible-voice-enhancement',{detail:{ok:true}}));return {...result,blob}}
+  catch(e){if(signal?.aborted)return {kind:'temporary'};document.dispatchEvent(new CustomEvent('directbible-voice-enhancement',{detail:{ok:false}}));return result}
+ }
  function chapter(slug,c){
   const key=slug+'/'+c;
   if(!chapterCache.has(key))chapterCache.set(key,(async()=>{
@@ -67,13 +73,16 @@
    }
   },files:key=>key===id?officialFiles:source.files(key),
   recording:async(file,controller)=>{
-   if(!file.startsWith(prefix))return source.recording(file,controller);
+   if(!file.startsWith(prefix)){
+    const result=await source.recording(file,controller);
+    return file.startsWith('slot-03/')||file.startsWith('personal:'+localId+':')?enhanced(result,controller.signal):result;
+   }
    const signal=controller.signal,key=file.slice(prefix.length);
    try{
     const {stream,m,nativeId,text,entry}=await lookup(key,signal);
     const saved=await registryRef?.recording(localId,key).catch(()=>null);signal.throwIfAborted();
-    if(saved?.blob&&saved.textSha256===entry.textSha256&&saved.audioSha256===entry.audioSha256&&saved.blob.size===entry.bytes&&await sha(await saved.blob.arrayBuffer())===entry.audioSha256)return {kind:'ready',blob:saved.blob};
-    return {kind:'ready',blob:await stream.clip(m,nativeId,text,{signal})};
+    if(saved?.blob&&saved.textSha256===entry.textSha256&&saved.audioSha256===entry.audioSha256&&saved.blob.size===entry.bytes&&await sha(await saved.blob.arrayBuffer())===entry.audioSha256)return enhanced({kind:'ready',blob:saved.blob},signal);
+    return enhanced({kind:'ready',blob:await stream.clip(m,nativeId,text,{signal})},signal);
    }catch(e){return {kind:'temporary',error:e.message};}
   }};
  };

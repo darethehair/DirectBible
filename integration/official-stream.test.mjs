@@ -3,6 +3,17 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {gzipSync,gunzipSync} from 'node:zlib';
 const sha=b=>createHash('sha256').update(b).digest('hex');
+async function checkEnhancedPCM(locator){
+ const data=await locator.evaluate(async e=>{
+  const blob=await(await fetch(e.src)).blob(),d=new DataView(await blob.arrayBuffer());
+  if(blob.type!=='audio/wav'||d.byteLength<46||d.getUint32(0)!==0x52494646)return {type:blob.type,valid:false};
+  let peak=0,energy=0,n=0;for(let i=44;i+1<d.byteLength;i+=2){const x=d.getInt16(i,true)/32768;peak=Math.max(peak,Math.abs(x));energy+=x*x;n++}
+  return {type:blob.type,valid:true,peak,rms:20*Math.log10(Math.sqrt(energy/n)),seconds:n/d.getUint32(24,true)};
+ });
+ assert.ok(data.valid&&data.peak>0.1&&data.peak<=Math.pow(10,-2.5/20)+.0001&&data.rms>-26&&data.rms<-12,JSON.stringify(data));
+ console.log('Enhanced verified PCM level ',JSON.stringify(data));
+}
+
 const official='https://darethehair.github.io/DirectBible-Audio/',prefix='recorded-english-v1/';
 const catalogPin='c825f07ab91f40ca72caff82428db9490ed939fc9bafa6d67d4b6441a9ba9594';
 const fetchBytes=async(path,expected,size)=>{const r=await fetch(official+path,{signal:AbortSignal.timeout(15000)});assert.ok(r.ok,path);const b=Buffer.from(await r.arrayBuffer());assert.equal(sha(b),expected,path);if(size!==undefined)assert.equal(b.length,size);return b};
@@ -44,8 +55,14 @@ export async function verifyOfficialStreams(browser,root) {
    await narrator.selectOption('db-stream:personal-db-darethehair-mt');
    await panel.getByRole('button',{name:'Play',exact:true}).click();await panel.getByText(/Playing Ps 1:1/).waitFor();assert.ok(await panel.locator('audio').evaluate(e=>!e.paused&&e.src.startsWith('blob:')));
    assert.ok(!hits.includes(ps.path+first.path),'Matching existing local book clip was downloaded again');
+   const enhancement=panel.getByRole('checkbox',{name:'Voice enhancement'});assert.ok(await enhancement.isChecked(),'Default recorded enhancement must be on');
+   await checkEnhancedPCM(panel.locator('audio'));
+
    await panel.getByRole('button',{name:'Pause',exact:true}).click();assert.ok(await panel.locator('audio').evaluate(e=>e.paused));await panel.getByRole('button',{name:'Resume',exact:true}).click();await panel.getByText(/Playing Ps 1:1/).waitFor();await panel.getByRole('button',{name:'Stop'}).click();
-   network='offline';await panel.getByRole('button',{name:'Play',exact:true}).click();await panel.getByText(/Playing Ps 1:1/).waitFor();await panel.getByRole('button',{name:'Stop'}).click();network='normal';
+   await enhancement.uncheck();
+   network='offline';await panel.getByRole('button',{name:'Play',exact:true}).click();await panel.getByText(/Playing Ps 1:1/).waitFor();
+   const originalBytes=await panel.locator('audio').evaluate(async e=>Array.from(new Uint8Array(await (await fetch(e.src)).arrayBuffer())));assert.equal(sha(Buffer.from(originalBytes)),first.audioSha256,'Turning enhancement off must play byte-exact original');
+   await panel.getByRole('button',{name:'Stop'}).click();network='normal';
    await panel.getByLabel('Read aloud').selectOption('english-lxx');await panel.getByRole('button',{name:'Play',exact:true}).click();await panel.getByText(/only for MT/).first().waitFor();assert.ok(await panel.locator('audio').evaluate(e=>e.paused&&!e.src.startsWith('blob:')));
    await p.goto(root+'#nt/jude/1/1');await f.locator('#db-nt-quick-launch').click();
    assert.equal(await f.locator('#db-narrator-choice').inputValue(),'personal-db-stream-nt','Prior NT recorded choice did not migrate to the same streaming narrator');
@@ -54,9 +71,12 @@ export async function verifyOfficialStreams(browser,root) {
    await f.locator('#personalImport').setInputFiles({name:'jude-local.zip',mimeType:'application/zip',buffer:zip(jude.manifest,j1,resources.get(jude.path+j1.path))});
    await f.locator('#personalAudioStatus').getByText(/Imported 1/).waitFor();
    await f.locator('#db-narrator-choice').selectOption('personal-db-stream-nt');
+   const ntEnhance=f.locator('#audioPanel').getByRole('checkbox',{name:'Voice enhancement'});assert.ok(!await ntEnhance.isChecked(),'OT enhancement preference did not carry to NT');await ntEnhance.check();
    await f.locator('#audioPassage').fill('Jude 1:1-2');await f.locator('#audioPlay').click();
    await f.locator('#recordedAudio').evaluate(e=>new Promise((resolve,reject)=>{if(!e.paused&&e.src.startsWith('blob:'))return resolve();e.addEventListener('playing',resolve,{once:true});setTimeout(()=>reject(Error('NT audio timeout')),15000)}));
    assert.ok(!hits.includes(jude.path+j1.path),'Matching NT local clip was downloaded again');
+   await checkEnhancedPCM(f.locator('#recordedAudio'));
+
    await f.locator('#audioPlay').click();assert.ok(await f.locator('#recordedAudio').evaluate(e=>e.paused));await f.locator('#audioPlay').click();await f.locator('#audioStop').click();
    // A wrong current Scripture shard must fail before audio (adapter text cache is new after reload).
    const ch=await fetch(root+'nt/data/jude/01.json.gz');const payload=JSON.parse(gunzipSync(Buffer.from(await ch.arrayBuffer())));payload.verses.find(v=>v.v===1).dgt='Deliberately wrong Scripture text';

@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.50] — 2026-12-22
+
+- Add a shared reversible Voice enhancement setting, enabled by default for Darethehair recorded English on MT and NT. Apply local clarity, compression and bounded level normalization to verified clips before playback; original hosted and cached Opus files remain unchanged, with an Original sound option. Live voices and unrelated narrators are unchanged.
+
 ## [0.3.49] — 2026-12-22
 
 - Enable verified on-demand recorded English streaming for MT and NT from the separate DirectBible-Audio Pages site. Automatically reuse matching imported audio and cache streamed clips; one tap Play, no manual ZIP import for normal listening. Preserve legacy and saved voices, source/text/audio integrity, refusal of unavailable witnesses, and optimize advanced OT imports using bounded atomic batches. Existing whole-book ZIP archives remain optional; direct whole-book offline saving is follow-up.

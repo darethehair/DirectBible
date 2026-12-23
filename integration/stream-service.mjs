@@ -55,3 +55,50 @@ export function createRecordedStreams(base=new URL('/DirectBible-Audio/',locatio
  }
  return {manifest,clip};
 }
+// Local presentation only: check source bytes before invoking; never persist
+// the derived PCM or modify the verified archival recording.
+export const enhancementKey='directbible:recorded-voice-enhancement-v1';
+export const enhancementEnabled=()=>{try{return localStorage.getItem(enhancementKey)!=='off'}catch{return true}};
+export async function enhanceRecordedBlob(blob,signal){
+ signal?.throwIfAborted();
+ if(!globalThis.OfflineAudioContext||!blob||typeof blob.arrayBuffer!=='function')throw Error('Audio enhancement is unavailable in this browser.');
+ // Keep memory bounded. Source recordings are short mono verse clips.
+ const decoder=new OfflineAudioContext(1,1,48000);
+ const input=await decoder.decodeAudioData(await blob.arrayBuffer());signal?.throwIfAborted();
+ if(input.numberOfChannels!==1||input.duration>180||input.length<1)throw Error('This recording is not eligible for local voice enhancement.');
+ // Leave a short tail for the compressor’s internal look-ahead.
+ const graph=new OfflineAudioContext(1,input.length+Math.ceil(input.sampleRate*.02),input.sampleRate);
+ const source=graph.createBufferSource(),hi=graph.createBiquadFilter(),presence=graph.createBiquadFilter(),comp=graph.createDynamicsCompressor();
+ source.buffer=input;hi.type='highpass';hi.frequency.value=75;hi.Q.value=.707;
+ presence.type='peaking';presence.frequency.value=3000;presence.Q.value=1.1;presence.gain.value=2.2;
+ comp.threshold.value=-21;comp.knee.value=6;comp.ratio.value=2.4;comp.attack.value=.008;comp.release.value=.12;
+ source.connect(hi).connect(presence).connect(comp).connect(graph.destination);source.start();
+ const filtered=await graph.startRendering();signal?.throwIfAborted();
+ const data=filtered.getChannelData(0),n=data.length,rate=filtered.sampleRate;
+ // Robust speech level: gate quiet room/silence frames instead of boosting them.
+ const block=Math.max(1,Math.round(rate*.005)),blocks=Math.ceil(n/block),peaks=new Float32Array(blocks);
+ let energy=0,active=0;
+ for(let i=0;i<blocks;i++){
+  const end=Math.min(n,(i+1)*block);let sq=0,max=0;
+  for(let j=i*block;j<end;j++){const x=data[j];sq+=x*x;max=Math.max(max,Math.abs(x))}
+  const len=end-i*block;if(sq/len>1e-5){energy+=sq;active+=len}peaks[i]=max;
+ }
+ const rms=active?Math.sqrt(energy/active):0;
+ // Soft gain ceiling and target speech level. A 5ms look-ahead peak guard
+ // uses the following block and releases gently; the original volume is never
+ // raised beyond +12 dB and the PCM peak remains below -2.5 dBFS.
+ const gain=rms>0?Math.max(.18,Math.min(3.981,Math.pow(10,-17/20)/rms)):1;
+ const cap=Math.pow(10,-2.5/20),release=1-Math.exp(-1/(rate*.075));
+ const wav=new ArrayBuffer(44+2*n),d=new DataView(wav);
+ const put=(offset,str)=>{for(let i=0;i<str.length;i++)d.setUint8(offset+i,str.charCodeAt(i))};
+ put(0,'RIFF');d.setUint32(4,36+2*n,true);put(8,'WAVE');put(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,rate,true);d.setUint32(28,rate*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);put(36,'data');d.setUint32(40,2*n,true);
+ let envelope=1;
+ for(let i=0;i<blocks;i++){
+  const limit=Math.min(1,cap/Math.max(1e-10,gain*peaks[i],gain*(peaks[i+1]||0)));
+  for(let j=i*block;j<Math.min(n,(i+1)*block);j++){
+   envelope=limit<envelope?limit:envelope+(limit-envelope)*release;
+   const x=Math.max(-cap,Math.min(cap,data[j]*gain*envelope));d.setInt16(44+2*j,Math.round(x*32767),true);
+  }
+ }
+ signal?.throwIfAborted();return new Blob([wav],{type:'audio/wav'});
+}
