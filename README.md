@@ -6,13 +6,17 @@
 
 **66 books · 1,189 chapters · Hebrew, Aramaic and Greek**
 
-**Live version: v0.3.59** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/bfafdc118f355184f910f51a51b0d14e3d805714)
+**Live version: v0.3.60** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/0c5b47f7ac10e8f69b633b40e75c13e7055dc356)
 
 [**📖 Open the Bible reader →**](https://darethehair.github.io/DirectBible/)
 
 [Old Testament](https://darethehair.github.io/DirectBible/#ot/genesis/1/1?reading=parallel) · [New Testament](https://darethehair.github.io/DirectBible/#nt/john/1/1) · [Divine Names](https://darethehair.github.io/DirectBible/#charts/divine-names) · [Historical Jerusalem](https://darethehair.github.io/DirectBible/#charts/jerusalem/temple)
 
 </div>
+
+## Paused narration (v0.3.60)
+
+Pausing narration keeps the current verse highlighted without pulling you back to the verse when the reader repaints. You can scroll to Settings & tools and back while paused; the OT follows the current verse again on Resume if Auto-scroll is enabled.
 
 ## Individual offline resources (v0.3.59)
 
