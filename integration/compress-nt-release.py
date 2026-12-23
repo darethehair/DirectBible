@@ -5,6 +5,7 @@ import hashlib
 import json
 import re
 import sys
+import subprocess
 from pathlib import Path
 from stage_public_rights_fallback import (
     NT_PRECACHE_RAW, NT_PRECACHE_GZIP,
@@ -73,6 +74,13 @@ def main():
         p.unlink()
     (root / "nt-compression-provenance.json").write_text(json.dumps({"chapters":receipt,"rawBytes":total,"gzipBytes":packed},indent=2)+"\n")
     print(f"Verified {len(chapters)} exact chapters: {total} -> {packed} bytes")
+    # Audio-only presentation adapter after the unchanged raw editorial
+    # fingerprint. Existing native scripts and source chapters stay unchanged.
+    subprocess.run([sys.executable,str(Path(__file__).with_name("stage-stream-adapter.py")),
+                    str(root),str(Path(__file__).resolve().parent)],check=True)
+    for rel in ("stream-service.mjs","nt/nt-stream-adapter.js","nt/index.html","nt/reader-lab.html"):
+        print(f"Recorded stream adapter SHA-256 {rel} {hashlib.sha256((root / rel).read_bytes()).hexdigest()}")
+
 
 if __name__ == "__main__":
     main()

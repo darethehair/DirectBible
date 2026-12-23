@@ -1,3 +1,4 @@
+import {verifyOfficialStreams} from './official-stream.test.mjs';
 import {verifyPlanAudioScroll} from "./plan-audio-scroll.test.mjs";
 import {verifyPausedWitness} from "./paused-witness.test.mjs";
 import {verifyRecordedMTPilot} from './recorded-mt-pilot.test.mjs';
@@ -19,6 +20,7 @@ try {
  const page=await browser.newPage();
  const linkPage=await browser.newPage();
  const root=process.env.DIRECTBIBLE_URL||"http://127.0.0.1:8000/";
+ if(level!=='feature')await verifyOfficialStreams(browser,root);
  if(level!=='feature')await verifyRecordedMTPilot(browser,root);
  if(level!=='feature')await verifyPausedWitness(browser,root);
  if(level!=='feature')await verifyPlanAudioScroll(browser,root);

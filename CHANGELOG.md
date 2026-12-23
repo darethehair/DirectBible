@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.49] — 2026-12-22
+
+- Enable verified on-demand recorded English streaming for MT and NT from the separate DirectBible-Audio Pages site. Automatically reuse matching imported audio and cache streamed clips; one tap Play, no manual ZIP import for normal listening. Preserve legacy and saved voices, source/text/audio integrity, refusal of unavailable witnesses, and optimize advanced OT imports using bounded atomic batches. Existing whole-book ZIP archives remain optional; direct whole-book offline saving is follow-up.
+
 ## [0.3.48] — 2026-12-22
 
 - Unify the recorded-book narrator selection in both readers: show Ready, Download required or Unavailable inline, with current-book download and guided import, verification progress and network-failure feedback. Keep every existing narrator, preserve live voice profiles and native witness integrity, and remove the redundant recorded book shortcut.
