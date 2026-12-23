@@ -6,7 +6,7 @@
 
 **66 books · 1,189 chapters · Hebrew, Aramaic and Greek**
 
-**Live version: v0.3.59** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/bfafdc118f355184f910f51a51b0d14e3d805714)
+**Live version: v0.3.60** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/0c5b47f7ac10e8f69b633b40e75c13e7055dc356)
 
 [**📖 Open the Bible reader →**](https://darethehair.github.io/DirectBible/)
 
@@ -14,7 +14,11 @@
 
 </div>
 
-## Paused narration (v0.3.60 candidate)
+## Manuscript details (v0.3.61 candidate)
+
+Reader manuscript images keep their page captions and alignment or availability labels visible. Expand the compact **Manuscript details & credits** disclosure for source links, coverage notes and provenance. Leningrad remains source links only; Scroll sources and credits can be expanded separately. No image rights or verse data changed.
+
+## Paused narration (v0.3.60)
 
 Pausing narration keeps the current verse highlighted without pulling you back to the verse when the reader repaints. You can scroll to Settings & tools and back while paused; the OT follows the current verse again on Resume if Auto-scroll is enabled.
 
