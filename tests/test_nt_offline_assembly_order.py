@@ -42,6 +42,10 @@ class NtOfflineAssemblyOrderTest(unittest.TestCase):
             (root / "index.html").write_text("async function comparisonJSON(path){return null;}")
             (root / "nt/data/books.json").write_text("[]")
             (root / "nt/app.js").write_bytes((BASELINE / "app.js").read_bytes())
+            # The actual postcompression streaming adapter requires both
+            # preserved native HTML entry points, as a complete staged reader does.
+            for name in ("index.html", "reader-lab.html"):
+                (root / "nt" / name).write_bytes((BASELINE / name).read_bytes())
             (root / "nt/sw.js").write_text(adapted)
             for i in range(1, 261):
                 (chapter_dir / f"{i:03}.json").write_text(str(i))
@@ -50,6 +54,17 @@ class NtOfflineAssemblyOrderTest(unittest.TestCase):
             self.assertEqual(len(list(chapter_dir.glob("*.json.gz"))), 260)
             self.assertFalse(list(chapter_dir.glob("*.json")))
             self.assertEqual(gzip.decompress((chapter_dir / "001.json.gz").read_bytes()), b"1")
+            # Ensure the new audio-only adapter is really staged, not skipped
+            # on a fixture. Preserve every other byte of both native HTML inputs.
+            anchor = b'<script src="app.js" defer></script>'
+            inject = b'<script src="nt-stream-adapter.js" defer></script>\n' + anchor
+            for name in ("index.html", "reader-lab.html"):
+                original = (BASELINE / name).read_bytes()
+                self.assertEqual(original.count(anchor), 1)
+                self.assertEqual((root / "nt" / name).read_bytes(), original.replace(anchor, inject, 1))
+            for target, source in (("stream-service.mjs", "stream-service.mjs"),
+                                  ("nt/nt-stream-adapter.js", "nt-stream-adapter.js")):
+                self.assertEqual((root / target).read_bytes(), (INTEGRATION / source).read_bytes())
             final = (root / "nt/sw.js").read_text()
         self.assertIn(NT_PRECACHE_FILTERED_GZIP, final)
         self.assertNotIn(NT_PRECACHE_FILTERED_RAW, final)
