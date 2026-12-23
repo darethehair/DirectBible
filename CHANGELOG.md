@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.52] — 2026-12-23
+
+- Add Delete voice beside saved personal profiles in both readers, without recording/import consent. Confirm the named voice, remove only its private local sample, refresh narrator choices and stop playback if the removed voice was active. Preserve other voices and prerecorded audio.
+
 ## [0.3.51] — 2026-12-22
 
 - Clarify the shared narration interface: update MT/NT recording credits, explain automatic streaming and cache behavior, place archive imports and older recorded options in advanced sections, and remove stale pilot wording from established study and reading-plan screens. Preserve legacy audio, existing saved recordings, licensing and verification.

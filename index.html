@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.51">
+<meta name="directbible-version" content="0.3.52">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -1249,6 +1249,11 @@ function buildOTListen(doc,panel){
    signal.throwIfAborted();store.put([...items,{id,name,blob}],'profiles');
   });
   preferred=id;bookVoice='';preferRecorded=false;win.localStorage.removeItem('directbible:recorded-book-voice');win.localStorage.removeItem('directbible:recorded-mt-pilot');win.localStorage.setItem(key,id);await refreshVoices();reflectVoices();
+ },undefined,async deleted=>{
+  if(controller&&activeVoice===deleted.id)cancel('Saved voice deleted. Playback stopped; choose a narrator to continue.',true);
+  else if(loadedPocket?.profile===deleted.id&&!controller)dispose();
+  if(preferred===deleted.id)preferred='';
+  profiles=profiles.filter(p=>p.id!==deleted.id);await refreshVoices();reflectVoices();
  });
  manage.onclick=()=>{if(!controller||paused)record()};
  reflectVoices();void refreshVoices();
@@ -2631,7 +2636,7 @@ async function dbVoiceSamples(win,blob){
  return (await offline.startRendering()).getChannelData(0);
 }
 
-function dbRecordSample(doc,save,advanced){
+function dbRecordSample(doc,save,advanced,onDelete){
  const win=doc.defaultView;
  const make=(tag,label,id)=>{const n=doc.createElement(tag);if(label)n.textContent=label;if(id)n.id=id;if(tag==='button')n.type='button';return n};
  const panel=make('dialog','','db-record-voice'),title=make('h2','Manage voices','db-record-voice-title');
@@ -2647,8 +2652,8 @@ function dbRecordSample(doc,save,advanced){
  const nameLabel=make('label','Voice name '),name=make('input');name.maxLength=80;name.autocomplete='off';nameLabel.append(name);
  const saveBtn=make('button','Save & use voice'),again=make('button','Record again');
  const profileArea=make('section'),profileName=make('label','Saved personal voice '),profileSelect=make('select');
- const profileImport=make('button','Import profile'),exportBtn=make('button','Export profile'),profileActions=make('div');
- profileActions.className='db-voice-actions';profileActions.append(profileImport,exportBtn);
+ const profileImport=make('button','Import profile'),exportBtn=make('button','Export profile'),deleteBtn=make('button','Delete voice'),profileActions=make('div');
+ profileActions.className='db-voice-actions';profileActions.append(profileImport,exportBtn,deleteBtn);
  profileName.append(profileSelect);profileArea.append(profileName,profileActions,make('p','A .dgtvoice file contains a voice sample. Share it only with people you trust to generate speech in that voice.'));
  const cancel=make('button','Cancel'),status=make('p','');status.setAttribute('role','status');
  const privacy=make('p','Your recording stays on this device. A first model download still asks first.');
@@ -2673,18 +2678,20 @@ function dbRecordSample(doc,save,advanced){
  };
  panel.append(title,lead,prompt,agree,importFile,timer,meter,preview,nameLabel,buttons,profileArea,tools,status,privacy);
  doc.body.append(panel);
- let state='setup',sample=null,stream,context,recorder,url,interval,deadline,token=0,saveAbort=null,committing=false,profiles=[],profileOnly=false;
+ let state='setup',sample=null,stream,context,recorder,url,interval,deadline,token=0,saveAbort=null,committing=false,profiles=[],profileOnly=false,deleting=false;
  function inspect(next){
   state=next;const setup=next==='setup',recording=next==='recording',review=next==='review'||next==='saving';
   title.textContent=recording?'Recording':review?'Review your sample':'Manage voices';
   for(const n of [agree,start,importBtn,profileArea,tools])n.hidden=!setup;
   const ready=setup&&consent.checked;start.disabled=!ready;importBtn.disabled=!ready;profileImport.disabled=!ready;
-  profileSelect.disabled=!profiles.length;exportBtn.disabled=!ready||!profiles.length;
+  profileSelect.disabled=!profiles.length||deleting;exportBtn.disabled=!ready||!profiles.length||deleting;
+  deleteBtn.disabled=!setup||!profiles.length||deleting;tools.disabled=deleting;
+  if(deleting){start.disabled=importBtn.disabled=profileImport.disabled=true;}
   for(const n of [timer,meter,stop])n.hidden=!recording;
   for(const n of [preview,nameLabel,again,saveBtn])n.hidden=!review;
   lead.hidden=prompt.hidden=review;
   name.disabled=again.disabled=next==='saving';saveBtn.disabled=next==='saving'||!name.value.trim();
-  cancel.textContent=recording?'Discard':'Cancel';cancel.disabled=committing;
+  cancel.textContent=recording?'Discard':'Cancel';cancel.disabled=committing||deleting;
  }
  function release(){
   win.clearInterval(interval);win.clearTimeout(deadline);
@@ -2709,7 +2716,7 @@ function dbRecordSample(doc,save,advanced){
  }
  async function begin(){
   if(state!=='setup'||!consent.checked||start.disabled)return;
-  const run=++token;start.disabled=importBtn.disabled=profileImport.disabled=exportBtn.disabled=true;
+  const run=++token;start.disabled=importBtn.disabled=profileImport.disabled=exportBtn.disabled=deleteBtn.disabled=true;
   status.textContent='Waiting for microphone access…';
   let input;
   try{
@@ -2768,6 +2775,22 @@ function dbRecordSample(doc,save,advanced){
    if(state==='setup')inspect('setup');
   }catch{if(run===token&&panel.open&&state==='setup')status.textContent='Saved voices could not be read on this device.';}
  }
+ deleteBtn.onclick=async()=>{
+  if(state!=='setup'||deleting||deleteBtn.disabled)return;
+  const v=profiles.find(x=>x.id===profileSelect.value);if(!v)return;
+  if(!win.confirm('Delete saved voice “'+v.name+'” from this device? Its saved sample will be removed. Prerecorded Bible audio will not be affected.'))return;
+  deleting=true;inspect('setup');const run=token;
+  try{
+   await dbLocalVoiceTransaction(win,'readwrite',(items,store)=>{
+    if(!items.some(item=>item.id===v.id))throw Error('This voice is no longer saved.');
+    store.put(items.filter(item=>item.id!==v.id),'profiles');
+   });
+   if(win.localStorage.getItem('directbible:saved-english-profile')===v.id)win.localStorage.removeItem('directbible:saved-english-profile');
+   await onDelete?.(v);
+   if(run===token&&panel.open){await readSavedProfiles(run);status.textContent='Deleted saved voice: '+v.name+'.';}
+  }catch(e){if(run===token&&panel.open){await readSavedProfiles(run);status.textContent=e.message||'Could not delete the saved voice.';}}
+  finally{deleting=false;if(run===token&&panel.open)inspect('setup');}
+ };
  exportBtn.onclick=()=>{
   if(state!=='setup'||!consent.checked)return;
   const v=profiles.find(x=>x.id===profileSelect.value);if(!v)return;
@@ -2820,7 +2843,7 @@ function dbRecordSample(doc,save,advanced){
   catch(e){if(run===token){committing=false;inspect('review');status.textContent=e.message}}
  };
  cancel.onclick=()=>reset(true);
- panel.addEventListener('cancel',e=>{e.preventDefault();if(!committing)reset(true)});
+ panel.addEventListener('cancel',e=>{e.preventDefault();if(!committing&&!deleting)reset(true)});
  win.addEventListener('pagehide',()=>reset(),{once:true});
  return ()=>{profiles=[];profileSelect.replaceChildren();reset();panel.showModal();consent.focus();void readSavedProfiles(token)};
 }
@@ -3021,7 +3044,20 @@ function installNTLiveVoice(){
    const profile=(await savedProfiles()).find(p=>p.name===name&&!prior.has(p.id));
    if(!profile)throw Error(root.getElementById('voiceStatus')?.textContent||'Voice was not saved.');
    activeProfile=profile;await loadProfiles();restoreSelection(profile);
-  },openLegacy);
+  },openLegacy,async deleted=>{
+   const selected=desired===deleted.id,active=activeProfile?.id===deleted.id;
+   const affected=selected||active&&narrator.value===voiceType&&host.shadowRoot?.getElementById('voice')?.value==='personal';
+   if(affected){request++;checking=false;authorization=null;stop.click();}
+   if(selected){desired='';writeChoice('');}
+   if(active){activeProfile=null;pendingProfile=null;setRemembered('');
+    const root=host.shadowRoot,voice=root?.getElementById('voice');
+    if(voice?.value==='personal'){voice.value=[...voice.options].find(o=>o.value&&o.value!=='personal'&&!o.disabled)?.value||'';voice.dispatchEvent(new win.Event('change',{bubbles:true}));}
+   }
+   const picker=host.shadowRoot?.querySelector('select[aria-label="Saved personal voice"]');
+   if(picker)[...picker.options].find(o=>o.value===deleted.id)?.remove();
+   await loadProfiles();
+   if(affected)ao.textContent='Saved voice deleted. Playback stopped; choose a narrator to continue.';
+  });
   if(openLegacy&&manage.onclick){
    const showRecord=manage.onclick;
    manage.onclick=()=>{manage.dispatchEvent(new win.Event('beforevoicesetup'));showRecord()};
