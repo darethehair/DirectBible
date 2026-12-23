@@ -32,6 +32,8 @@ DirectBible main is the single authoritative AIDBT development baseline. BibleDo
 
 ## Active backlog: remaining scope only
 
+- **Manage voices dialog exit**: in NT and OT, provide an obvious Done button for everyday voice management, including after import/export or deletion; keep Cancel/Discard for unfinished recording/review. Preserve confirmation and recording/import consent behavior. Bundle with the next routine release; no standalone build.
+
 - **Narration storage and efficiency**: compare 24 kbps and 16 kbps Opus on representative passages before any LXX recording; judge intelligibility, vocal fidelity and actual bytes. Keep existing recordings intact, and do not transcode or regenerate the library without owner decision. Complete one-click whole-book offline saving without manual ZIPs and confirm physical-device performance.
 
 1. **MT manuscript photographs**: highest-priority rights-dependent work. Attributed Leningrad folio links are live; inline photos, crops, offline copies and image exports are not cleared. Retain links until the exact image source and intended uses are confirmed.
