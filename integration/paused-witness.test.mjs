@@ -36,7 +36,7 @@ self.onmessage=({data:d})=>{
    assert.equal(await voice.inputValue(),qaGenesisVoice);
    await d.locator('[data-audio-region=delivery]').getByText('Unavailable',{exact:true}).waitFor();
    await playback(f,'Resume').click();
-   await d.getByText(/Recorded audio is not ready/).waitFor();
+   await d.getByText(/selected recorded voice is unavailable for LXX English/).waitFor();
    assert.equal(await p.evaluate(()=>window.__spoken.length),0,'Do not substitute live voice when recorded audio is unavailable');
    await voice.selectOption('');
    await playback(f,'Resume').click();

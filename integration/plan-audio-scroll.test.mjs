@@ -64,7 +64,7 @@ self.onmessage=({data:d})=>{
    }
    await f.locator('#db-plan-listening').getByText(/Day audio 2 \/ /).waitFor({timeout:30000});
    const nextOT=f.locator('#db-ot-listen');
-   await nextOT.getByText(/Recorded audio is not ready/).waitFor({timeout:30000});
+   await nextOT.getByText(/selected recorded voice is not ready for this passage/).waitFor({timeout:30000});
    await nextOT.locator('[data-audio-region=delivery]').getByText('Unavailable',{exact:true}).waitFor();
    assert.equal(await p.evaluate(()=>window.__spoken.length),0,'No silent narrator substitution at plan boundary');
    await nextOT.getByRole('combobox',{name:'Narrator'}).selectOption('');

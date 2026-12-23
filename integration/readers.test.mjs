@@ -85,7 +85,7 @@ try {
    await narrator.selectOption('');assert.equal(await narrator.inputValue(),'');
    await panel.getByLabel('Read aloud').selectOption('english-lxx');assert.equal(await narrator.locator('option[value="'+pick+'"]').count(),0);
    await narrator.selectOption(officialID);await delivery.getByText('Unavailable',{exact:true}).waitFor();assert.ok(await download.isHidden());assert.equal(catalogRequests,1);
-   await playback(f,'Play').click();await panel.getByText(/Recorded audio is not ready/).waitFor();
+   await f.locator("#db-settings > summary").click();await f.locator("#db-settings:not([open])").waitFor();await playback(f,'Play').click();await f.locator("#db-settings[open]").waitFor();await panel.getByText(/selected recorded voice is unavailable for LXX English/).waitFor();assert.equal(await narrator.inputValue(),officialID);
    console.log('OT book pack: exact text, rejected corrupt replacement, native recorded playback, witness separation');
    // Use the currently deployed NT text and a test-only Opus sample.
    const url='nt/data/john/01.json',response=await fetch(root+url);
@@ -97,7 +97,7 @@ try {
    await listen(f);
    const ntChoice=f.locator('#db-narrator-choice'),ntDelivery=f.locator('#audioPanel [data-audio-region=delivery]');
    await ntChoice.selectOption('personal-dgt-darren');await ntDelivery.getByText('Unavailable',{exact:true}).waitFor();
-   await f.locator('#db-audio-quick').click();await f.locator('#audioStatus').getByText(/Recorded audio is not ready/).waitFor();
+   await f.locator("#db-settings > summary").click();await f.locator("#db-settings:not([open])").waitFor();await f.locator('#db-audio-quick').click();await f.locator("#db-settings[open]").waitFor();await f.locator('#audioStatus').getByText(/selected recorded voice is not ready for this passage/).waitFor();assert.equal(await ntChoice.inputValue(),"personal-dgt-darren");
    await f.locator('#audioPanel').getByText('Offline audio',{exact:true}).click();
    await f.locator('#audioPanel').getByText('Advanced archive import',{exact:true}).click();
    await f.locator('#personalImport').setInputFiles({name:'qa-nt-book.zip',mimeType:'application/zip',buffer:zip(ntM,ntRec.path)});

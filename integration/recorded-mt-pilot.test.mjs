@@ -31,7 +31,7 @@ export async function verifyRecordedMTPilot(browser,base){
     panel=f.locator('#db-ot-listen[open]');voice=panel.getByLabel('Narrator');
     await panel.locator('[data-audio-region=delivery]').getByText('Unavailable',{exact:true}).waitFor();
     assert.equal(await voice.inputValue(),qaGenesisVoice);
-    await playback(f,'Play').click();await panel.getByText(/Recorded audio is not ready/).waitFor();assert.ok(await panel.locator('audio').evaluate(a=>a.paused));
+    await f.locator('#db-settings > summary').click();await f.locator('#db-settings:not([open])').waitFor();await playback(f,'Play').click();await f.locator('#db-settings[open]').waitFor();await panel.getByText(ref.includes('reading=lxx')?/selected recorded voice is unavailable for LXX English/:/selected recorded voice is not ready for this passage/).waitFor();assert.ok(await panel.locator('audio').evaluate(a=>a.paused));assert.equal(await voice.inputValue(),qaGenesisVoice);
    }
    console.log(width,'PASS retired pilot preference migrates; imported 31-verse voice pack plays offline, rejects unavailable witness/chapter without synthesis');
   }finally{await c.close()}
