@@ -20,7 +20,7 @@ self.onmessage=({data:d})=>{
    const d=f.locator('#db-ot-listen[open]'),voice=d.getByRole('combobox',{name:'Narrator'}),read=d.getByRole('combobox',{name:'Read aloud'});
    const groups=()=>voice.locator('optgroup').evaluateAll(g=>g.map(x=>x.label));
    await voice.locator('option[value="db-recorded-mt-pilot"]').waitFor({state:'attached'});
-   assert.deepEqual(await groups(),['Live narration','Prerecorded narration']);
+   assert.deepEqual(await groups(),['Live narration','Prerecorded narration','Advanced / legacy recordings']);
    await voice.selectOption('db-recorded-mt-pilot');
    await d.locator('.db-audio-play').click();
    await d.getByText(/Playing Gen 1:1 · Darethehair/).waitFor({timeout:20000});
@@ -31,7 +31,7 @@ self.onmessage=({data:d})=>{
    assert.equal(await read.isEnabled(),true);
    assert.equal(await read.locator('option').count(),4);
    await read.selectOption('english-lxx');
-   assert.deepEqual(await groups(),['Live narration','Prerecorded narration']);
+   assert.deepEqual(await groups(),['Live narration','Prerecorded narration','Advanced / legacy recordings']);
    assert.equal(await voice.inputValue(),'db-recorded-mt-pilot');
    await d.locator('[data-audio-region=delivery]').getByText('Unavailable',{exact:true}).waitFor();
    await d.getByRole('button',{name:'Resume',exact:true}).click();
@@ -46,7 +46,7 @@ self.onmessage=({data:d})=>{
    await d.getByRole('button',{name:'Pause',exact:true}).click();
    assert.equal(await read.isEnabled(),true);
    await read.selectOption('english-mt');
-   assert.deepEqual(await groups(),['Live narration','Prerecorded narration']);
+   assert.deepEqual(await groups(),['Live narration','Prerecorded narration','Advanced / legacy recordings']);
    await voice.selectOption('db-recorded-mt-pilot');
    await d.getByRole('button',{name:'Resume',exact:true}).click();
    await d.getByText(/Playing Gen 1:2 · Darethehair/).waitFor({timeout:20000});

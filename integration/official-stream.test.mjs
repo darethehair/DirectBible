@@ -49,7 +49,8 @@ export async function verifyOfficialStreams(browser,root) {
    assert.equal(await narrator.inputValue(),'db-stream:personal-db-darethehair-mt','Prior MT recorded choice did not migrate to the same streaming narrator');
    // Existing official imported local clip: verify exact manifest/audio is reused.
    const ps=sources.get('mt/Ps'),first=ps.manifest.recordings.find(e=>e.nativeId==='mt/wlc/Ps/1/1');
-   await panel.getByText('Manage downloads',{exact:true}).click();
+   await panel.getByText('Offline audio',{exact:true}).click();
+   await panel.getByText('Advanced archive import',{exact:true}).click();
    await panel.getByLabel('Import recorded book ZIP').setInputFiles({name:'psalm-local.zip',mimeType:'application/zip',buffer:zip(ps.manifest,first,resources.get(ps.path+first.path))});
    await panel.getByRole('status').filter({hasText:/Imported 1 verified recordings/}).waitFor();
    await narrator.selectOption('db-stream:personal-db-darethehair-mt');
@@ -67,7 +68,8 @@ export async function verifyOfficialStreams(browser,root) {
    await p.goto(root+'#nt/jude/1/1');await f.locator('#db-nt-quick-launch').click();
    assert.equal(await f.locator('#db-narrator-choice').inputValue(),'personal-db-stream-nt','Prior NT recorded choice did not migrate to the same streaming narrator');
    const jude=sources.get('nt/Jude'),j1=jude.manifest.recordings[0];
-   await f.locator('#audioPanel').getByText('Manage downloads',{exact:true}).click();
+   await f.locator('#audioPanel').getByText('Offline audio',{exact:true}).click();
+   await f.locator('#audioPanel').getByText('Advanced archive import',{exact:true}).click();
    await f.locator('#personalImport').setInputFiles({name:'jude-local.zip',mimeType:'application/zip',buffer:zip(jude.manifest,j1,resources.get(jude.path+j1.path))});
    await f.locator('#personalAudioStatus').getByText(/Imported 1/).waitFor();
    await f.locator('#db-narrator-choice').selectOption('personal-db-stream-nt');
