@@ -28,6 +28,8 @@ DirectBible main is the single authoritative AIDBT development baseline. BibleDo
 
 - **Narration help and options cleanup (v0.3.51)**: update playback credits, group legacy and manually imported audio separately, make Offline audio explain streaming first, retain advanced import, and correct stale pilot labels. Whole-book one-click saving is still follow-up.
 
+- **Saved voice deletion (v0.3.52)**: Delete a selected saved personal voice directly in both readers without recording/import consent; confirm its name, preserve other profiles and prerecorded audio, and stop playback if the deleted narrator is active. Desktop and phone-width browser verification passed.
+
 ## Active backlog: remaining scope only
 
 - **Narration storage and efficiency**: compare 24 kbps and 16 kbps Opus on representative passages before any LXX recording; judge intelligibility, vocal fidelity and actual bytes. Keep existing recordings intact, and do not transcode or regenerate the library without owner decision. Complete one-click whole-book offline saving without manual ZIPs and confirm physical-device performance.
@@ -112,3 +114,4 @@ v0.3.24 keeps the mini-player inside the reading column and reads the actual OT 
 v0.3.25 moved audio controls to the reading toolbar and buffers one upcoming Old Testament verse. The New Testament keeps its existing audio queue.
 
 OT and NT share narration panel styling, playback speed, verse stepping and progress. Starting with v0.3.27, both let you switch narrators while paused and resume the current verse. OT refreshes saved voices without replacing unchanged choices or interrupting an active dropdown. The sticky reading bar keeps Play/Pause visible even while the Narration panel is open and auto-scroll is active. Both readers now use the same Narration layout and Manage voices dialog, without replacing their playback engines. NT keeps its prerecorded catalog and imports; OT retains its own native witness and chapter selection.
+
