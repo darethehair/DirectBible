@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.52">
+<meta name="directbible-version" content="0.3.53">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -206,7 +206,7 @@ function improveOTStudy(){
  for(const id of ['show-leningrad','show-alexandrinus','db-ot-manuscript-layout']){
  const label=doc.getElementById(id)?.closest('label');if(label)controls.append(label);
  }
- passages.before(controls);
+ (doc.getElementById('db-settings-tools')||passages).before(controls);
  function study(book,ch,v){
  const input=doc.querySelector('#passage-query');
  input.value=book+' '+ch+':'+v;
@@ -491,7 +491,7 @@ function enforceVisualStandard(){
  listenDialog.append(buildOTListen(doc,listenDialog));
  const listenButton=doc.createElement('button');listenButton.type='button';listenButton.textContent='Listen';
  listenButton.setAttribute('aria-controls',listenDialog.id);listenButton.setAttribute('aria-expanded','false');
- listenButton.onclick=()=>{listenDialog.open=true};
+ listenButton.id='db-ot-voice-launch';listenButton.onclick=()=>{listenDialog.open=!listenDialog.open};
  listenDialog.addEventListener('toggle',()=>listenButton.setAttribute('aria-expanded',String(listenDialog.open)));
  bar.append(listenButton);
 
@@ -501,6 +501,12 @@ function enforceVisualStandard(){
 }
 // Existing on-device engines only. The OT reader supplies native verse IDs, never rewritten text.
 const dbAudioRates=[.5,.65,.75,.8,.9,1,1.1,1.25,1.5,1.75,2];
+function dbReadingFeedback(doc,message){const n=doc.getElementById('db-reading-feedback');if(n){const value=/(?:declined|unavailable|not ready|could not|failed|stopped|finished|error|retry|retired|download|checksum|mismatch|no verses)/i.test(message||'')?message:'';if(n.textContent!==value)n.textContent=value}}
+function dbQuickPlaybackLabel(button,label){
+ if(button.dataset.dbPlaybackLabel===label)return;button.dataset.dbPlaybackLabel=label;
+ const doc=button.ownerDocument,s=doc.createElementNS('http://www.w3.org/2000/svg','svg'),path=doc.createElementNS(s.namespaceURI,'path');
+ s.setAttribute('viewBox','0 0 12 12');s.setAttribute('aria-hidden','true');path.setAttribute('d',label==='Pause'?'M2 1H5V11H2ZM7 1H10V11H7Z':'M2 1L11 6 2 11Z');s.append(path);button.replaceChildren(s,doc.createTextNode(label));
+}
 function dbNarrationStyle(doc){
  if(doc.getElementById('db-narration-style'))return;
  const s=doc.createElement('style');s.id='db-narration-style';s.textContent=`
@@ -1133,7 +1139,9 @@ function buildOTListen(doc,panel){
  const key='directbible:saved-english-profile';
  let profiles=[],voiceRefresh=0,deferredVoiceRefresh=false;
  let preferred=win.localStorage.getItem(key)||'';
- let preferRecorded=win.localStorage.getItem('directbible:recorded-mt-pilot')==='yes';
+ let preferRecorded=false;
+ if(win.localStorage.getItem('directbible:recorded-mt-pilot')==='yes'){bookVoice=streamId;win.localStorage.setItem('directbible:recorded-book-voice',streamId);win.localStorage.removeItem('directbible:recorded-mt-pilot');win.localStorage.setItem('directbible:recorded-mt-retired-notice','yes')}
+ if(win.localStorage.getItem('directbible:recorded-mt-retired-notice')==='yes'){status.textContent='Genesis 1 pilot retired; using full MT recorded English. Existing saved audio is retained.';win.localStorage.removeItem('directbible:recorded-mt-retired-notice')}
  const saveRecorded=el('button','Save Genesis 1 MT audio offline'),saveStatus=el('p','');
  saveRecorded.type='button';saveStatus.setAttribute('role','status');saveStatus.className='audio-message';
  saveRecorded.hidden=saveStatus.hidden=true;
@@ -1170,7 +1178,7 @@ function buildOTListen(doc,panel){
    for(const p of packs)if(packPrefix+p.narrator.id!==officialBook)choices.push([p.narrator.name+' · Ready',packPrefix+p.narrator.id]);
    if(bookVoice&&importedVoice(bookVoice)&&bookVoice!==officialBook&&!choices.some(([,id])=>id===bookVoice))choices.push(['Saved recorded narrator · Unavailable',bookVoice]);
    choices.push(['Saved book (offline import) · '+(actual?'Ready':'Unavailable'),officialBook]);
-   if(recording||preferRecorded)choices.push(['Genesis 1 MT · Legacy recording · '+(recording?'Ready':'Unavailable'),recordedId]);
+   // The Genesis 1 pilot is superseded by the verified full MT stream.
   }
   const same=choices.length===voice.options.length&&choices.every(([label,id],i)=>{
    const option=voice.options[i];return option.value===id&&option.text===label;
@@ -1184,7 +1192,7 @@ function buildOTListen(doc,panel){
   deferredVoiceRefresh=false;
   if(!same||!voice.querySelector('optgroup')){
    const live=el('optgroup'),recorded=el('optgroup'),advanced=el('optgroup');
-   live.label='Live narration';recorded.label='Prerecorded narration';advanced.label='Advanced / legacy recordings';
+   live.label='Live narration';recorded.label='Prerecorded narration';advanced.label='Offline imports';
    for(const [title,id] of choices)(id===recordedId||id===officialBook?advanced:id===streamId||importedVoice(id)?recorded:live).append(new win.Option(title,id));
    voice.replaceChildren(live,...(recorded.children.length?[recorded]:[]),...(advanced.children.length?[advanced]:[]));
   }
@@ -1305,19 +1313,17 @@ function buildOTListen(doc,panel){
  }
  previous.onclick=()=>step(-1);next.onclick=()=>step(1);
  const dock=el('aside');dock.id='db-ot-audio-dock';dock.setAttribute('aria-label','Narration');
- const quick=el('button','▶ Play'),details=el('button','Voice'),miniStatus=el('span');
- for(const button of [quick,details])button.type='button';
- dock.append(quick,details,miniStatus);(doc.getElementById('db-reading-bar')||doc.body).append(dock);
- details.setAttribute('aria-controls',panel.id);details.onclick=()=>{panel.open=!panel.open};
+ const quick=el('button','▶︎ Play'),miniStatus=el('span');quick.id='db-ot-quick-play';miniStatus.setAttribute('role','status');
+ quick.type='button';
+ dock.append(quick,miniStatus);(doc.getElementById('db-reading-actions')||doc.body).append(dock);
  function reflect(){
   const playing=controller?(paused?'Resume':'Pause'):'Play';
   start.textContent=playing;
-  quick.textContent=(playing==='Pause'?'⏸ ':'▶ ')+playing;
+  dbQuickPlaybackLabel(quick,playing);
   quick.setAttribute('aria-label',playing+' narration');
   miniStatus.textContent=paused?'Paused':status.textContent;
-  miniStatus.title=status.textContent;
-  details.setAttribute('aria-expanded',String(panel.open));
-  dock.hidden=!panel.open&&!controller&&!doc.body.classList.contains('db-controls-collapsed');
+  miniStatus.title=status.textContent;dbReadingFeedback(doc,status.textContent);
+  dock.hidden=false;quick.title=status.textContent||playing+' narration';
   choice.disabled=voice.disabled=manage.disabled=!!controller&&!paused;
   previous.disabled=!controller||position<=0;
   next.disabled=!controller||position<0||position>=queueLength-1;
@@ -1621,7 +1627,7 @@ function buildOTListen(doc,panel){
     await waitIfPaused(signal);signal.throwIfAborted();
     if(jump!==null){i=takeJump();continue}
     pending.delete(i);
-    report('Playing '+verse.ref+' · '+(imported?imported.narrator.name:selectedVoice===recordedId?recordedLabel:profile?profile.name+' · Saved live voice':witnessLabel+' · Built-in voice')+' · '+(i+1)+' / '+verses.length);mark(verse);
+    report('Playing '+verse.ref+' · '+(imported?imported.narrator.name:(selectedVoice===streamId||selectedVoice===recordedId)?recordedLabel:profile?profile.name+' · Saved live voice':witnessLabel+' · Built-in voice')+' · '+(i+1)+' / '+verses.length);mark(verse);
     const playing=listenTo(result.blob,signal,i===from?fraction:0);fraction=0;started=true;
     for(let j=i+1;j<Math.min(i+4,verses.length);j++)queue(j);
     await playing;
@@ -1677,7 +1683,7 @@ async function comparisonLayers(ref,edition){
  throw Error('Verse unavailable');
 }
 function installConnections(){
- const doc=reader.contentDocument,nt=active==='nt',win=doc.defaultView,bar=doc.querySelector('#db-reading-bar');
+ const doc=reader.contentDocument,nt=active==='nt',win=doc.defaultView,bar=doc.querySelector('#db-settings-tools');
  if(!bar||doc.getElementById('db-connections'))return;
  const b=doc.createElement('button');b.id='db-connections';b.type='button';b.hidden=true;bar.append(b);
  const back=doc.createElement('button');back.type='button';back.textContent='Return to passage';back.hidden=!connectionReturn;bar.append(back);
@@ -2321,31 +2327,53 @@ function installReadingControls(){
  const controls=doc?.querySelector(nt?'.lookup':'#reader-controls'),header=doc?.querySelector('body > header');
  if(!controls||!header||doc.getElementById('db-reading-bar'))return;
  const style=doc.createElement('style');
- style.textContent='#db-reading-bar{position:sticky;top:0;z-index:12;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.5rem max(1rem,calc((100% - 66rem)/2));background:var(--paper,var(--card,#fff));color:var(--ink,inherit);border-bottom:1px solid var(--line);font:600 .85rem system-ui}#db-reading-bar button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line,currentColor);border-radius:7px;padding:.45rem .65rem;cursor:pointer}#db-reading-bar .db-passage-step{display:contents}#db-reading-bar .db-position{flex:1;text-align:center;min-width:min-content;overflow-wrap:normal;word-break:normal}#db-reading-bar .db-short-step{display:none}@media(max-width:700px){#db-reading-bar{flex-wrap:wrap}#db-reading-bar .db-passage-step{display:flex;align-items:center;gap:.25rem;flex:1 1 15rem;min-width:min(100%,15rem);max-width:100%}#db-reading-bar .db-passage-step button{flex:none;min-width:44px;min-height:44px;padding:.4rem}#db-reading-bar .db-long-step{display:none}#db-reading-bar .db-short-step{display:inline}#db-reading-bar .db-position{min-width:min-content;white-space:normal}}html[data-theme="dark"] #db-reading-bar{background:var(--paper,var(--card,#202124))}body.db-controls-collapsed '+(nt?'.lookup':'#reader-controls')+'{display:none!important}';
+
+ style.textContent=`
+ #db-reading-bar{position:sticky;top:0;z-index:12;display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;gap:.5rem;padding:.35rem max(1rem,calc((100% - 66rem)/2));background:var(--paper,var(--card,#fff));color:var(--ink,inherit);border-bottom:1px solid var(--line);font:600 .85rem system-ui}
+ #db-reading-bar button,#db-settings-tools button{font:inherit;color:var(--accent);background:transparent;border:1px solid var(--line,currentColor);border-radius:7px;padding:.45rem .65rem;cursor:pointer;min-height:44px;white-space:normal;text-decoration:none!important}
+ #db-reading-bar button:disabled{opacity:.45;cursor:default}
+ #db-reading-bar #db-previous,#db-reading-bar #db-next{font:2rem/1 system-ui;color:var(--ink);min-height:46px;min-width:48px;padding:.25rem;grid-row:1}
+ #db-previous{grid-column:1}#db-next{grid-column:3}
+ #db-reading-actions{grid-row:1;grid-column:2;display:flex;justify-content:center;align-items:center;gap:.45rem;min-width:0}
+ #db-reading-actions button{flex:none;padding-inline:.65rem}#db-reading-actions button svg{width:.85em;height:.85em;fill:currentColor;vertical-align:middle;margin-right:.3em}
+ #db-reading-bar #db-plan-listening{grid-column:1/-1}
+ #db-reading-bar #db-ot-audio-dock{display:flex;justify-content:center;gap:0}
+ #db-reading-feedback{grid-column:1/-1;font:.78rem/1.2 system-ui;text-align:center;overflow-wrap:anywhere;color:var(--muted);max-width:100%}#db-reading-feedback:empty{display:none!important}#db-reading-bar #db-ot-audio-dock span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #db-settings{box-sizing:border-box;margin:.85rem auto .5rem;border:1px solid var(--line);border-radius:8px;color:var(--accent);background:transparent}
+ body>#db-settings{width:calc(100% - 2 * var(--db-gutter));max-width:calc(var(--db-width) - 2 * var(--db-gutter))}
+ #db-settings>summary{cursor:pointer;font:650 .9rem/1.3 system-ui;padding:.55rem .7rem;color:var(--accent)}
+ #db-settings[open]>summary{border-bottom:1px solid var(--line)}
+ #db-settings>#reader-controls,#db-settings>.lookup{box-sizing:border-box;width:100%;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:.8rem;background:var(--paper,var(--card));color:var(--ink);min-width:0}
+ #db-settings-tools{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;padding:.65rem .8rem .8rem;border-top:1px solid var(--line);font:600 .85rem system-ui;background:var(--paper,var(--card))}
+ #db-settings-tools>.db-settings-label{flex:0 0 100%;color:var(--muted);font:700 .75rem system-ui;letter-spacing:.045em;text-transform:uppercase}
+ #db-settings-tools [hidden]{display:none!important}
+ #db-settings .db-inline-audio{width:100%;max-width:none;padding:.5rem .8rem}
+ #db-settings #directbible-quick-picker{display:none!important}
+ #db-settings :is(#reader-controls,.lookup,.db-ms-controls){color:var(--ink)}
+ #db-settings .db-ms-controls{width:100%;max-width:none!important;margin:.4rem 0;padding:.4rem .8rem}
+ #db-settings > .db-inline-audio :is(#audioPlay,.db-audio-play){display:none!important}
+ @media(max-width:400px){#db-reading-bar{grid-template-columns:48px minmax(0,1fr) 48px;gap:.25rem}#db-reading-actions{gap:.3rem}#db-reading-actions button{padding-inline:.42rem;min-width:0}#db-settings-tools button{min-height:44px}}
+ html[data-theme="dark"] #db-reading-bar{background:var(--paper,var(--card,#202124))}
+ `;
  doc.head.append(style);
  const bar=doc.createElement('nav');bar.id='db-reading-bar';bar.setAttribute('aria-label','Quick reading navigation');
- const button=(label,fn)=>{const b=doc.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;bar.append(b);return b};
- const toggle=button('Controls',()=>{setCollapsed(!doc.body.classList.contains('db-controls-collapsed'));if(!doc.body.classList.contains('db-controls-collapsed'))controls.scrollIntoView({block:'start'})});
- toggle.setAttribute('aria-controls',controls.id||(controls.id='db-native-controls'));
- const prev=button('← Previous',()=>step(-1));prev.setAttribute('aria-label','Previous passage');
- const pos=doc.createElement('span');pos.className='db-position';bar.append(pos);
- const next=button('Next →',()=>step(1));next.setAttribute('aria-label','Next passage');
- button('Picker',returnToPicker);
- prev.id='db-previous';next.id='db-next';
- // Keep the passage and its navigation together when the mobile toolbar wraps.
- const group=doc.createElement('div');group.className='db-passage-step';
- bar.insertBefore(group,prev);group.append(prev,pos,next);
- for(const [b,arrow] of [[prev,'←'],[next,'→']]){
- const long=doc.createElement('span');long.className='db-long-step';long.textContent=b.textContent;
- const short=doc.createElement('span');short.className='db-short-step';short.textContent=arrow;
- long.setAttribute('aria-hidden','true');short.setAttribute('aria-hidden','true');b.replaceChildren(long,short);
- }
- header.after(bar);
- const mini=doc.getElementById('db-ot-audio-dock'),otAudio=doc.getElementById('db-ot-listen-dock');if(mini)bar.append(mini);if(otAudio)bar.after(otAudio);
+ const button=(label,fn)=>{const b=doc.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;return b};
+ const prev=button('←',()=>step(-1));prev.id='db-previous';prev.setAttribute('aria-label','Previous passage');prev.title='Previous passage';
+ const next=button('→',()=>step(1));next.id='db-next';next.setAttribute('aria-label','Next passage');next.title='Next passage';
+ const center=doc.createElement('div');center.id='db-reading-actions';
+ const picker=button('Picker',returnToPicker);picker.id='db-picker-top';center.append(picker);
+ const feedback=doc.createElement('span');feedback.id='db-reading-feedback';feedback.setAttribute('role','status');bar.append(prev,center,next,feedback);header.after(bar);
+ const settings=doc.createElement('details');settings.id='db-settings';const summary=doc.createElement('summary');summary.textContent='Settings & tools';
+ if(!controls.id)controls.id='db-native-controls';controls.before(settings);settings.append(summary,controls);
+ const tools=doc.createElement('div');tools.id='db-settings-tools';tools.setAttribute('role','group');tools.setAttribute('aria-label','Tools and resources');
+ const label=doc.createElement('div');label.className='db-settings-label';label.textContent='Tools & resources';tools.append(label);settings.append(tools);
+ const mini=doc.getElementById('db-ot-audio-dock'),otAudio=doc.getElementById('db-ot-listen-dock');if(mini)center.append(mini);if(otAudio)settings.append(otAudio);
  const duplicates=doc.createElement('style');duplicates.id='db-hide-duplicate-navigation';duplicates.textContent='.verse-nav,.chapter-nav,.passage-nav{display:none!important}';doc.head.append(duplicates);
- function setCollapsed(value){doc.body.classList.toggle('db-controls-collapsed',value);toggle.setAttribute('aria-expanded',String(!value));toggle.textContent=value?'Show controls':'Hide controls';try{localStorage.setItem('directbible.controls.collapsed',String(value))}catch{}}
- let collapsed=false;try{collapsed=localStorage.getItem('directbible.controls.collapsed')==='true'}catch{}setCollapsed(collapsed);
- const visible=e=>!!e&&e.getClientRects().length>0;
+ function syncSettings(){doc.body.classList.toggle('db-controls-collapsed',!settings.open);try{localStorage.setItem('directbible.controls.collapsed',String(!settings.open))}catch{}}
+ let collapsed=false;try{collapsed=localStorage.getItem('directbible.controls.collapsed')==='true'}catch{}
+ settings.open=!collapsed;syncSettings();settings.addEventListener('toggle',syncSettings);
+ // Opening the section is explicit; never scroll on settings toggle or narration control.
+  const visible=e=>!!e&&e.getClientRects().length>0;
  function nativeNav(direction){
  const list=nt?(direction<0?['#prevVerse','#prevChapterTop','#prevCompactChapterTop','#chronologyPrev']:['#nextVerse','#nextChapterTop','#nextCompactChapterTop','#chronologyNext']):['.passage-nav [data-step="'+direction+'"]'];
  return list.flatMap(s=>[...doc.querySelectorAll(s)]).find(e=>!e.closest('[hidden]'));
@@ -2426,9 +2454,6 @@ function installReadingControls(){
  }
  void loadCatalog();
  function sync(){
- const input=doc.querySelector(nt?'#ref':'#passage-query');
- const p=nt?['#studyPosition','#chapterPositionTop','#compactPositionTop','#chronologyPosition','#rangeHeading'].map(s=>doc.querySelector(s)).find(e=>e&&!e.closest('[hidden]')):[...doc.querySelectorAll('.passage-nav [data-position],#chapter-heading')].find(e=>!e.closest('[hidden]'));
- pos.textContent=p?.textContent||input?.value||'Scripture';
  const range=rangeNavigation();for(const [b,d] of [[prev,-1],[next,1]]){const n=nativeNav(d);b.hidden=range!==null&&!range[-1]&&!range[1];b.disabled=range!==null?!range[d]:!n||n.disabled}
  }
  let scrollToken=0;
@@ -2686,7 +2711,7 @@ function dbRecordSample(doc,save,advanced,onDelete){
   for(const n of [preview,nameLabel,again,saveBtn])n.hidden=!review;
   lead.hidden=prompt.hidden=review;
   name.disabled=again.disabled=next==='saving';saveBtn.disabled=next==='saving'||!name.value.trim();
-  cancel.textContent=recording?'Discard':'Cancel';cancel.disabled=committing||deleting;
+  cancel.textContent=setup?'Done':recording?'Discard':'Cancel';cancel.disabled=committing||deleting;
  }
  function release(){
   win.clearInterval(interval);win.clearTimeout(deadline);
@@ -3069,10 +3094,11 @@ function installNTLiveVoice(){
     win.localStorage.setItem('directbible:nt-stream-migration-v1','yes');
     if(bookWanted){bookWanted=false;win.localStorage.removeItem(bookPreference);narrator.value=streamId;narrator.dispatchEvent(new win.Event('change',{bubbles:true}));}
    }
+   if(streamId&&narrator.value==='03'&&Array.from(narrator.options).some(o=>o.value===streamId)){narrator.value=streamId;narrator.dispatchEvent(new win.Event('change',{bubbles:true}));ao.textContent='Legacy custom stream retired; using verified recorded NT English.';}
    const selected=narrator.value,chosen=desired?prefix+desired:'live-english';
-   const live=doc.createElement('optgroup'),recorded=doc.createElement('optgroup'),advanced=doc.createElement('optgroup');live.label='Live narration';recorded.label='Prerecorded narration';advanced.label='Advanced / legacy recordings';
+   const live=doc.createElement('optgroup'),recorded=doc.createElement('optgroup'),advanced=doc.createElement('optgroup');live.label='Live narration';recorded.label='Prerecorded narration';advanced.label=streamId?'Offline imports':'Advanced / legacy recordings';
    for(const option of narrator.options){
-    if(option.value===officialBook)continue;
+    if(option.value===officialBook||streamId&&option.value==='03')continue;
     const copy=option.cloneNode(true);
     if(streamId&&option.value===streamId)copy.textContent='Darethehair · Recorded NT English · Stream';
     else if(option.value==='03')copy.textContent='Darethehair · Legacy NT stream';
@@ -3298,42 +3324,38 @@ function installNTLiveVoice(){
     delivery.box.after(enhancement.row);
    }
    const quick=doc.createElement('button');quick.id='db-audio-quick';quick.type='button';
-   const rail=doc.createElement('button');rail.id='db-nt-quick-launch';rail.type='button';
+   const rail=doc.createElement('span');
    const style=doc.createElement('style');style.textContent=
     '#db-audio-quick[hidden],#db-nt-quick-launch[hidden]{display:none!important}';
    doc.head.append(style);
-   rail.textContent='Voice';rail.setAttribute('aria-controls',panel.id);
+   
    const sync=()=>{
     const label=play.textContent.trim();
-    quick.textContent=(label==='Pause'?'⏸ ': '▶ ')+label;
+    dbQuickPlaybackLabel(quick,label);
     quick.setAttribute('aria-label',label+' narration');
     quick.disabled=play.disabled;
-    const visible=doc.body.classList.contains('db-controls-collapsed')||!dock.hidden;
-    quick.hidden=!visible;
-    rail.hidden=!visible;
-    rail.disabled=launch.disabled;
-    rail.setAttribute('aria-expanded',String(!dock.hidden&&panel.open));
+    quick.hidden=false;quick.title=ao.textContent||label+' narration';dbReadingFeedback(doc,ao.textContent);
    };
    quick.onclick=()=>{if(dock.hidden){launch.click();panel.open=false}play.click();sync()};
-   rail.onclick=()=>{launch.click();sync()};
+
    function wireListen(){
     const listen=[...doc.querySelectorAll('.lab-tools button')].find(b=>b.textContent.trim()==='Listen');
     if(!listen||listen.dataset.dbDirectListen)return;
-    listen.dataset.dbDirectListen='1';
+    listen.dataset.dbDirectListen='1';listen.id='db-nt-quick-launch';
     const oldOpen=listen.onclick;
     listen.onclick=event=>{
      if(launch.disabled||typeof launch.onclick!=='function'){oldOpen?.call(listen,event);return}
      if(dock.hidden||!panel.open)launch.click();
-     else panel.querySelector('select:not([hidden])')?.focus();
+     else panel.open=false;
     };
     listen.setAttribute('aria-controls','audioPanel');listen.removeAttribute('aria-haspopup');
     const reflectListen=()=>listen.setAttribute('aria-expanded',String(!dock.hidden&&panel.open));
     reflectListen();panel.addEventListener('toggle',reflectListen);
 
    }
-   const place=()=>{wireListen();const toolbar=doc.getElementById('db-reading-bar');if(toolbar&&!rail.isConnected){toolbar.append(quick,rail);toolbar.after(dock);dock.classList.add('db-inline-audio');sync()}};
+   const place=()=>{wireListen();const toolbar=doc.getElementById('db-reading-actions'),settings=doc.getElementById('db-settings');if(toolbar&&settings&&!quick.isConnected){toolbar.append(quick);settings.append(dock);dock.classList.add('db-inline-audio');sync()}};
    const observer=new win.MutationObserver(()=>{place();sync()});
-   observer.observe(play,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['disabled']});
+   observer.observe(play,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['disabled']});observer.observe(ao,{childList:true,characterData:true,subtree:true});
    observer.observe(launch,{attributes:true,attributeFilter:['disabled']});
    observer.observe(dock,{attributes:true,attributeFilter:['hidden']});
    observer.observe(doc.body,{childList:true,attributes:true,attributeFilter:['class']});
@@ -3982,7 +4004,7 @@ window.addEventListener('message',e=>{
  }
 });
 reader.addEventListener('load',()=>{try{
- const d=reader.contentDocument,bar=d.getElementById('db-reading-bar');
+ const d=reader.contentDocument,bar=d.getElementById('db-settings-tools');
  if(!bar||d.getElementById('db-reading-plans-link'))return;
  const button=d.createElement('button');button.id='db-reading-plans-link';button.type='button';button.textContent='Reading plans';
  button.onclick=()=>{
@@ -4155,7 +4177,7 @@ $dn('dn-close').onclick=close;
 page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 // Shared reader study menu: no auxiliary pages on the welcome screen.
 reader.addEventListener('load',()=>{try{
- const d=reader.contentDocument,bar=d.getElementById('db-reading-bar');
+ const d=reader.contentDocument,bar=d.getElementById('db-settings-tools');
  if(!bar||d.getElementById('db-study-tools'))return;
  const menu=d.createElement('dialog');menu.id='db-study-menu';menu.setAttribute('aria-labelledby','db-study-heading');
  const chartStyle=d.createElement('style');chartStyle.textContent=`

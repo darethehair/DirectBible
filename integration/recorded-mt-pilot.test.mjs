@@ -1,83 +1,47 @@
 import assert from 'node:assert/strict';
+import {openSettings,listen,playback,importGenesisQA,qaGenesisVoice} from './reader-settings.test-utils.mjs';
 
-export async function verifyRecordedMTPilot(browser, base) {
+// The retired pilot's published bytes are preserved as test fixtures, not as
+// a narrator choice. Verify migration and the replacement optional ZIP path.
+export async function verifyRecordedMTPilot(browser,base){
  for(const width of [390,1280]){
-  const context=await browser.newContext({viewport:{width,height:780}});
-  const p=await context.newPage();
-  const requests=[];
-  p.on('request',r=>requests.push(r.url()));
-  p.on('pageerror',e=>console.error('pageerror:',e.message));
-  p.on('dialog',d=>{console.error('unexpected download prompt',d.message());void d.dismiss()});
-  const open = async (route) =>{
-   await p.goto(base+route);
-   const frame=p.frameLocator('#reader');
-   await frame.locator('#compact-prose section').first().waitFor({timeout:30000});
-   await frame.locator('.lab-tools').getByRole('button',{name:'Listen',exact:true}).click();
-   return [frame,frame.locator('#db-ot-listen[open]')];
-  };
-  let [f,d]=await open('#ot/genesis/1?view=compact&reading=mt');
-  const voice=d.getByRole('combobox',{name:'Narrator'});
-  await voice.locator('option[value="db-recorded-mt-pilot"]').waitFor({state:'attached'});
-  assert.equal(requests.filter(x=>x.endsWith('.opus')).length,0);
-  await voice.selectOption('db-recorded-mt-pilot');
-  await d.locator('.db-audio-play').click();
-  const audio=d.locator('audio');
-  await p.waitForTimeout(300);
-  await d.getByText(/Playing Gen 1:1 · Darethehair/).waitFor({timeout:15000});
-  await audio.evaluate(a=>a.play());
-  assert.equal(await audio.evaluate(a=>!a.paused&&a.duration>1),true);
-  await d.getByRole('button',{name:'Pause',exact:true}).click();
-  assert.equal(await audio.evaluate(a=>a.paused),true);
-  await d.getByRole('button',{name:'Resume',exact:true}).click();
-  await d.getByRole('button',{name:'Next audio verse'}).click();
-  await d.getByText(/Playing Gen 1:2 · Darethehair/).waitFor({timeout:15000});
-  await d.getByRole('button',{name:'Stop',exact:true}).click();
-  await d.getByRole('button',{name:'Save Genesis 1 MT audio offline'}).click();
-  await d.getByText('Genesis 1 MT audio saved offline on this device.').waitFor({timeout:30000});
-  const cached=await p.evaluate(async()=> (await (await caches.open('directbible-mt-genesis-pilot-v1')).keys()).length);
-  assert.equal(cached,32);
-  await context.setOffline(true);
-  await d.locator('.db-audio-play').click();
-  await d.getByText(/Playing Gen 1:1 · Darethehair/).waitFor({timeout:15000});
-  await audio.evaluate(a=>a.play());
-  assert.equal(await audio.evaluate(a=>!a.paused&&a.duration>1),true);
-  await d.getByRole('button',{name:'Stop',exact:true}).click();
-  await context.setOffline(false);
-  assert.equal(requests.filter(x=>/streaming-lab.*(?:worker-|onnx|\.wasm)/.test(x)).length,0);
-  await p.goto('about:blank');
-  [f,d]=await open('#ot/genesis/1?view=compact&reading=lxx');
-  await d.locator('[data-audio-region=delivery]').getByText('Unavailable',{exact:true}).waitFor();
-  assert.equal(await d.getByRole('combobox',{name:'Narrator'}).inputValue(),'db-recorded-mt-pilot');
-  await d.locator('.db-audio-play').click();
-  await d.getByText(/Recorded audio is not ready/).waitFor();
-  assert.equal(await d.locator('audio').evaluate(a=>a.paused),true);
-  await p.goto('about:blank');
-  [f,d]=await open('#ot/genesis/2?view=compact&reading=mt');
-  await d.locator('[data-audio-region=delivery]').getByText('Unavailable',{exact:true}).waitFor();
-  assert.equal(await d.getByRole('combobox',{name:'Narrator'}).inputValue(),'db-recorded-mt-pilot');
-  await d.locator('.db-audio-play').click();
-  await d.getByText(/Recorded audio is not ready/).waitFor();
-  assert.equal(await d.locator('audio').evaluate(a=>a.paused),true);
-  console.log(width,'PASS: starts actual audio, pause/resume/next, saves 31 offline, plays offline, no model loads, reports unavailable for LXX and outside Genesis 1, no substitute');
-  await context.close();
+  const c=await browser.newContext({viewport:{width,height:780},serviceWorkers:'block'});
+  try{
+   const p=await c.newPage(),f=p.frameLocator('#reader'),requests=[];p.on('request',r=>requests.push(r.url()));p.on('dialog',d=>/Import 31 recordings/.test(d.message())?d.accept():d.dismiss());
+   await c.addInitScript(()=>{if(!localStorage.getItem('qa-migrated-pilot')){localStorage.setItem('qa-migrated-pilot','1');localStorage.setItem('directbible:recorded-mt-pilot','yes')}});
+   await p.goto(base+'#ot/genesis/1?view=compact&reading=mt');await f.locator('#compact-prose section').first().waitFor();
+   await listen(f);let panel=f.locator('#db-ot-listen[open]'),voice=panel.getByLabel('Narrator');
+   assert.equal(await voice.inputValue(),'db-stream:personal-db-darethehair-mt');
+   assert.equal(await voice.locator('option[value="db-recorded-mt-pilot"]').count(),0);
+   assert.equal(await panel.getByRole('button',{name:'Save Genesis 1 MT audio offline'}).count(),0);
+   assert.equal(await p.evaluate(()=>localStorage.getItem('directbible:recorded-mt-pilot')),null);
+   // Legitimately imported third-party/local voice packs remain first-class.
+   await importGenesisQA(f,base);assert.equal(await voice.inputValue(),qaGenesisVoice);
+   await playback(f,'Play').click();await panel.getByText(/Playing Gen 1:1 · Darethehair/).waitFor({timeout:20000});
+   const audio=panel.locator('audio');await audio.evaluate(a=>a.play());assert.ok(await audio.evaluate(a=>!a.paused&&a.duration>1));
+   await playback(f,'Pause').click();assert.ok(await audio.evaluate(a=>a.paused));
+   await playback(f,'Resume').click();await panel.getByRole('button',{name:'Next audio verse'}).click();await panel.getByText(/Playing Gen 1:2 · Darethehair/).waitFor();
+   await panel.getByRole('button',{name:'Stop',exact:true}).click();
+   await c.setOffline(true);await playback(f,'Play').click();await panel.getByText(/Playing Gen 1:1 · Darethehair/).waitFor();
+   await audio.evaluate(a=>a.play());assert.ok(await audio.evaluate(a=>!a.paused&&a.duration>1));await panel.getByRole('button',{name:'Stop',exact:true}).click();
+   await c.setOffline(false);
+   assert.equal(requests.filter(x=>/streaming-lab.*(?:worker-|onnx|\.wasm)/.test(x)).length,0);
+   for(const ref of ['#ot/genesis/1?view=compact&reading=lxx','#ot/genesis/2?view=compact&reading=mt']){
+    await p.goto('about:blank');await p.goto(base+ref);await f.locator('#compact-prose section').first().waitFor();await listen(f);
+    panel=f.locator('#db-ot-listen[open]');voice=panel.getByLabel('Narrator');
+    await panel.locator('[data-audio-region=delivery]').getByText('Unavailable',{exact:true}).waitFor();
+    assert.equal(await voice.inputValue(),qaGenesisVoice);
+    await playback(f,'Play').click();await panel.getByText(/Recorded audio is not ready/).waitFor();assert.ok(await panel.locator('audio').evaluate(a=>a.paused));
+   }
+   console.log(width,'PASS retired pilot preference migrates; imported 31-verse voice pack plays offline, rejects unavailable witness/chapter without synthesis');
+  }finally{await c.close()}
  }
- const fail=await browser.newContext({viewport:{width:390,height:780},serviceWorkers:'block'});
- const p=await fail.newPage(),modelRequests=[];
- p.on('request',r=>{if(/streaming-lab.*(?:worker-|onnx|\.wasm)/.test(r.url()))modelRequests.push(r.url())});
- await p.route('**/ot-recorded-pilot/001.opus',async r=>{
-  const exact=await r.fetch(),body=Buffer.from(await exact.body());
-  body[body.length-1]^=1;await r.fulfill({response:exact,body});
- });
- await p.goto(base+'#ot/genesis/1?view=compact&reading=mt');
- const f=p.frameLocator('#reader');
- await f.locator('#compact-prose section').first().waitFor({timeout:30000});
- await f.locator('.lab-tools').getByRole('button',{name:'Listen',exact:true}).click();
- const d=f.locator('#db-ot-listen[open]');
- await d.getByRole('combobox',{name:'Narrator'}).selectOption('db-recorded-mt-pilot');
- await d.locator('.db-audio-play').click();
- await d.getByText('The recorded clip did not match this release.').waitFor({timeout:15000});
- assert.equal(await d.locator('audio').evaluate(a=> a.paused&&!a.hasAttribute('src')),true);
- assert.deepEqual(modelRequests,[]);
- console.log('PASS: wrong clip bytes are rejected with no substitution or model download');
- await fail.close();
+ const c=await browser.newContext({viewport:{width:390,height:780},serviceWorkers:'block'});
+ try{
+  const p=await c.newPage(),f=p.frameLocator('#reader'),modelRequests=[];p.on('dialog',d=>/Import 31 recordings/.test(d.message())?d.accept():d.dismiss());p.on('request',r=>{if(/streaming-lab.*(?:worker-|onnx|\.wasm)/.test(r.url()))modelRequests.push(r.url())});
+  await p.goto(base+'#ot/genesis/1?view=compact&reading=mt');await f.locator('#compact-prose section').first().waitFor();await listen(f);
+  await importGenesisQA(f,base,{corrupt:true});assert.equal(await f.locator('#db-ot-listen').getByLabel('Narrator').locator('option[value="'+qaGenesisVoice+'"]').count(),0);
+  assert.deepEqual(modelRequests,[]);
+  console.log('PASS corrupt recording archive refused before publication to local narrator list');
+ }finally{await c.close()}
 }

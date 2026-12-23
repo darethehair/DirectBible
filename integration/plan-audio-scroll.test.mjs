@@ -1,3 +1,4 @@
+import {openSettings,listen,playback,importGenesisQA,qaGenesisVoice} from './reader-settings.test-utils.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
@@ -25,10 +26,11 @@ self.onmessage=({data:d})=>{
  if(d.kind==='speak'){postMessage({id:d.id,kind:'frame',frame:new Float32Array(240000)});postMessage({id:d.id,kind:'done'});}
 };
 `}));
-   await p.addInitScript(()=>{window.__spoken=[];localStorage.setItem('directbible:recorded-mt-pilot','yes');const orig=Worker.prototype.postMessage;
+   await p.addInitScript(()=>{window.__spoken=[];const orig=Worker.prototype.postMessage;
     Worker.prototype.postMessage=function(d,...r){if(d?.kind==='speak')window.__spoken.push(d.text);return orig.call(this,d,...r)};
    });
    const plan=p.frameLocator('#db-plan-frame'),f=p.frameLocator('#reader');
+   await p.goto(root+'#ot/genesis/1?view=compact&reading=mt');await f.locator('#compact-prose section').first().waitFor();await listen(f);await importGenesisQA(f,root);
    await p.goto(root+'#plans?scope=bible&order=canonical&start=2027-01-01&days=365&day=1');
    await plan.locator('#play-day').waitFor({state:'visible',timeout:30000});
    await plan.locator('#play-day').click({timeout:30000});
@@ -41,7 +43,7 @@ self.onmessage=({data:d})=>{
    await f.locator('body.db-plan-compact').waitFor();
    assert.equal(await f.locator('#db-plan-compact .db-plan-verse').count(),31);
    assert.equal(await f.locator('#db-plan-compact .db-audio-current[data-verse-id="mt/wlc/Gen/1/1"]').count(),1);
-   await d.getByRole('button',{name:'Pause',exact:true}).click();
+   await playback(f,'Pause').click();
    const paused=await a.evaluate(n=>({src:n.src,time:n.currentTime,paused:n.paused}));
    assert.equal(paused.paused,true);
    const planRange=await f.locator('#db-plan-listening').innerText();
@@ -54,7 +56,7 @@ self.onmessage=({data:d})=>{
    assert.equal(await f.locator('#db-plan-listening').innerText(),planRange);
    assert.equal(await f.locator('#db-plan-compact .db-audio-current[data-verse-id="mt/wlc/Gen/1/1"]').count(),1);
    assert.deepEqual(await a.evaluate(n=>({src:n.src,time:n.currentTime,paused:n.paused})),paused);
-   await d.getByRole('button',{name:'Resume',exact:true}).click();
+   await playback(f,'Resume').click();
    console.log(width,'PASS OT defaults Compact; changing Chapter/Compact preserves exact range and paused clip');
    for(let i=1;i<=31;i++){
     await d.getByText(new RegExp('Playing Gen 1:'+i+' · Darethehair')).waitFor({timeout:20000});
@@ -66,7 +68,7 @@ self.onmessage=({data:d})=>{
    await nextOT.locator('[data-audio-region=delivery]').getByText('Unavailable',{exact:true}).waitFor();
    assert.equal(await p.evaluate(()=>window.__spoken.length),0,'No silent narrator substitution at plan boundary');
    await nextOT.getByRole('combobox',{name:'Narrator'}).selectOption('');
-   await nextOT.getByRole('button',{name:'Play',exact:true}).click();
+   await playback(f,'Play').click();
    await nextOT.getByText(/Playing Gen 2:/).waitFor({timeout:30000});
    await f.locator('#db-plan-listening').getByRole('button',{name:'Return to plan'}).click();
    await plan.locator('#pages .prose').first().waitFor({timeout:30000});
@@ -74,6 +76,7 @@ self.onmessage=({data:d})=>{
    console.log(width,'PASS day queue advances and returns without marking read');
    // Use a partial chapter plan, not Genesis 1:1-31, to catch the original
    // accidental full-chapter expansion regardless of the display mode.
+   await p.goto(root+'#ot/genesis/1?view=compact&reading=mt');await f.locator('#compact-prose section').first().waitFor();await openSettings(f);if(!await f.locator('#db-ot-listen').evaluate(n=>n.open))await listen(f);await f.locator('#db-ot-listen').getByLabel('Narrator').selectOption(qaGenesisVoice);
    await p.goto(root+'#plans?scope=ot&order=canonical&start=2027-01-01&days=1500&day=1');
    const title=await plan.locator('#pages .prose h3 a').first().innerText({timeout:30000});
    const range=title.match(/Genesis 1:1–(\d+)/);assert.ok(range&&+range[1]<31,title);
@@ -81,12 +84,12 @@ self.onmessage=({data:d})=>{
    await f.locator('#db-plan-compact').waitFor({timeout:30000});
    await f.locator('#db-ot-listen').getByText(/Playing Gen 1:1 · Darethehair/).waitFor({timeout:30000});
    assert.equal(await f.locator('#db-plan-compact .db-plan-verse').count(),+range[1]);
-   await f.locator('#db-ot-listen').getByRole('button',{name:'Pause',exact:true}).click();
+   await playback(f,'Pause').click();
    await f.locator('[data-view="chapter"]').click();
    await f.locator('[data-view="compact"]').click();
    assert.equal(await f.locator('#db-plan-compact .db-plan-verse').count(),+range[1]);
    assert.match(await f.locator('#db-plan-listening').innerText(),new RegExp('Genesis 1:1-'+range[1]));
-   await f.locator('#db-ot-listen').getByRole('button',{name:'Resume',exact:true}).click();
+   await playback(f,'Resume').click();
    await f.locator('#db-plan-listening').getByRole('button',{name:'Return to plan'}).click();
    console.log(width,'PASS partial OT range stays partial after pause and mode toggles');
    // NT uses its existing chosen prerecorded narrator and exact native range.
@@ -106,7 +109,7 @@ self.onmessage=({data:d})=>{
    assert.equal(await f.locator('#audioPassage').inputValue(),'Matthew 1:1-25');
    await f.locator('body.db-plan-compact').waitFor();
    assert.equal(await f.locator('#rangeReading .db-plan-verse').count(),25);
-   await f.locator('#audioPlay').getByText('Pause',{exact:true}).click();
+   await playback(f,'Pause').click();
    const ntAudio=await f.locator('#recordedAudio').evaluate(a=>({src:a.src,time:a.currentTime,paused:a.paused}));
    await f.locator('[data-mode="chapter"]').click();
    assert.equal(await f.locator('#rangeView').isVisible(),true);
@@ -115,7 +118,7 @@ self.onmessage=({data:d})=>{
    assert.equal(await f.locator('#rangeReading .audio-current').count(),1);
    assert.equal(await f.locator('#audioPassage').inputValue(),'Matthew 1:1-25');
    assert.deepEqual(await f.locator('#recordedAudio').evaluate(a=>({src:a.src,time:a.currentTime,paused:a.paused})),ntAudio);
-   await f.locator('#audioPlay').getByText('Resume',{exact:true}).click();
+   await playback(f,'Resume').click();
    console.log(width,'PASS NT mode toggle preserves paused exact range and clip');
    await f.locator('#db-plan-listening').getByRole('button',{name:'Return to plan'}).click();
    await plan.locator('#read').getByText('Mark day read',{exact:true}).waitFor({timeout:30000});
@@ -150,7 +153,7 @@ self.onmessage=({data:d})=>{
    await lxxPanel.locator('[data-audio-region=delivery]').getByText('Unavailable',{exact:true}).waitFor();
    assert.equal(await p.evaluate(()=>window.__spoken.length),0);
    await lxxPanel.getByRole('combobox',{name:'Narrator'}).selectOption('');
-   await lxxPanel.getByRole('button',{name:'Play',exact:true}).click();
+   await playback(f,'Play').click();
    await p.waitForFunction(()=>window.__spoken.length>=2,{},{timeout:30000});
    assert.match((await p.evaluate(()=>window.__spoken))[1],/unseen and unprepared/);
    await f.locator('#db-plan-listening').getByRole('button',{name:'Return to plan'}).click();
@@ -173,3 +176,4 @@ self.onmessage=({data:d})=>{
   }finally{await c.close()}
  }
 }
+

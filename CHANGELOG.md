@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.53] — 2026-12-23
+
+- Consolidate reader settings and tools in a remembered collapsible section with larger fixed previous/next, Picker and Play/Pause in both NT and OT. Preserve passage ranges and reading position across display changes, add Done to voice management, retire redundant Genesis 1 pilot and superseded NT custom stream choices while keeping verified offline imports and existing recordings.
+
 ## [0.3.52] — 2026-12-23
 
 - Add Delete voice beside saved personal profiles in both readers, without recording/import consent. Confirm the named voice, remove only its private local sample, refresh narrator choices and stop playback if the removed voice was active. Preserve other voices and prerecorded audio.
