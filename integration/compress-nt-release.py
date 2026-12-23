@@ -5,7 +5,24 @@ import hashlib
 import json
 import re
 import sys
+import subprocess
 from pathlib import Path
+from stage_public_rights_fallback import (
+    NT_PRECACHE_RAW, NT_PRECACHE_GZIP,
+    NT_PRECACHE_FILTERED_RAW, NT_PRECACHE_FILTERED_GZIP,
+)
+
+def compress_nt_precache(worker):
+    """Keep the rights-gated concordance path while rewriting chapter URLs."""
+    matches=[(raw,gzip_variant) for raw,gzip_variant in (
+        (NT_PRECACHE_RAW,NT_PRECACHE_GZIP),
+        (NT_PRECACHE_FILTERED_RAW,NT_PRECACHE_FILTERED_GZIP),
+    ) for _ in range(worker.count(raw))]
+    if len(matches)!=1:
+        raise ValueError("Expected exactly one known raw NT precache anchor before gzip")
+    raw,gzip_variant=matches[0]
+    return worker.replace(raw,gzip_variant,1)
+
 
 def main():
     root = Path(sys.argv[1]).resolve()
@@ -32,7 +49,7 @@ def main():
     h = shell.read_text()
     h = replace_once(h, "async function comparisonJSON(path){", decoder+"async function comparisonJSON(path){if(/^nt\\/data\\/[^/]+\\/\\d+\\.json$/.test(path))return dbCompressedChapter(path);")
     s = sw.read_text()
-    s = replace_once(s, "await cache.addAll(ASSETS);", "await cache.addAll(ASSETS.map(path=>/^data\\/[^/]+\\/\\d+\\.json$/.test(path)?path+'.gz':path));")
+    s = compress_nt_precache(s)
     s, n = re.subn(r"const CACHE='(dgtbible-v\d+(?:-aidbt-[0-9a-f]{16})?)';", lambda m: "const CACHE='"+m[1]+"-gzip1';", s)
     s = replace_once(s, r'^dgtbible-v\d+(?:-aidbt-[0-9a-f]{16})?$', r'^dgtbible-v\d+(?:-aidbt-[0-9a-f]{16})?(?:-gzip1)?$')
     assert n == 1
@@ -57,6 +74,13 @@ def main():
         p.unlink()
     (root / "nt-compression-provenance.json").write_text(json.dumps({"chapters":receipt,"rawBytes":total,"gzipBytes":packed},indent=2)+"\n")
     print(f"Verified {len(chapters)} exact chapters: {total} -> {packed} bytes")
+    # Audio-only presentation adapter after the unchanged raw editorial
+    # fingerprint. Existing native scripts and source chapters stay unchanged.
+    subprocess.run([sys.executable,str(Path(__file__).with_name("stage-stream-adapter.py")),
+                    str(root),str(Path(__file__).resolve().parent)],check=True)
+    for rel in ("stream-service.mjs","nt/nt-stream-adapter.js","nt/index.html","nt/reader-lab.html"):
+        print(f"Recorded stream adapter SHA-256 {rel} {hashlib.sha256((root / rel).read_bytes()).hexdigest()}")
+
 
 if __name__ == "__main__":
     main()

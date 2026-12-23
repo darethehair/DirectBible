@@ -21,6 +21,7 @@ nt.write_text(s.replace(old,"if('serviceWorker'in navigator&&!(()=>{try{return p
 ot=out/'ot/offline.js';s=ot.read_text();anchor="if(!status||!('serviceWorker' in navigator))return;";assert s.count(anchor)==1
 ot.write_text(s.replace(anchor,anchor+"\n if((()=>{try{return parent!==window&&parent.location.origin===location.origin&&parent.directBibleUnifiedOffline}catch{return false}})()){status.textContent='Offline readiness is managed by DirectBible';return;}"))
 shutil.copyfile(work/'root-offline-core.js',out/'root-offline-core.js')
+shutil.copyfile(work/'root-recorded-offline.mjs',out/'root-recorded-offline.mjs')
 manifest={"id":"./","name":"DirectBible","short_name":"DirectBible","start_url":"./","scope":"./","display":"standalone","background_color":"#f5f2e9","theme_color":"#2d6650","icons":[{"src":"nt/icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
 (out/'manifest.webmanifest').write_text(json.dumps(manifest,separators=(',',':'))+'\n')
 ntassets=json.loads(subprocess.check_output(['node','-e',"""const fs=require('fs'),vm=require('vm');const s=fs.readFileSync(process.argv[1],'utf8').split("self.addEventListener")[0];console.log(JSON.stringify(vm.runInNewContext(s+';ASSETS')));""",str(src/'nt/sw.js')]))
@@ -33,7 +34,7 @@ def add(path,cat):
  if not f.is_file():raise SystemExit("Missing offline asset "+path)
  if path in files:return
  b=f.read_bytes();files[path]={"path":path,"category":cat,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}
-for p in ('index.html','manifest.webmanifest','root-offline-core.js','credits.html','epub.mjs','fonts/NotoSansPhoenician-Regular.ttf','fonts/OFL.txt','stream-service.mjs'):add(p,'App & fonts')
+for p in ('index.html','manifest.webmanifest','root-offline-core.js','root-recorded-offline.mjs','credits.html','epub.mjs','fonts/NotoSansPhoenician-Regular.ttf','fonts/OFL.txt','stream-service.mjs'):add(p,'App & fonts')
 for p in ntassets:
  if re.fullmatch(r'data/[^/]+/\d+\.json',p):p+='.gz'
  if p=='./':p='index.html'

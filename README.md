@@ -18,6 +18,10 @@
 
 Open **Settings & tools → Offline availability** to prepare the verified core (about 203 MB), then optionally download the existing cleared Great Isaiah Scroll photographs (about 35 MB). The readiness indicator checks the actual inventory and its file hashes, not just a cache marker. Local Scripture (NT, MT, LXX and Scroll), fonts, study/search and local charts/plans are included. The app reports device-storage estimates, progress and repair/retry. Full offline live-narration model preparation, personal-voice cold acceptance and direct whole-book audio downloads remain follow-up; streamed audio and external manuscript resources may require internet. No disputed manuscript images are included.
 
+## Next verified improvements (v0.3.56 candidate)
+
+Compact narration follows the selected spoken text automatically, without changing Study or Chapter layer choices. While listening you can still choose another text in **Settings & tools → Text**; the active verse is identified by native verse IDs and explicit MT/LXX correspondence, not by matching English words. Under **Settings & tools → Offline availability → Recorded English — save a book**, prepare a complete verified MT or NT book directly, with progress, cancellation and retry. No ZIP import is needed. Complete model preparation and personal-voice cold startup remain separate.
+
 ## Try DirectBible
 
 **Each example opens a real passage or chart in the live app.**
