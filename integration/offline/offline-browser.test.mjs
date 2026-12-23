@@ -26,6 +26,8 @@ try{
  await q.goto(root+'#ot/genesis/1/2?reading=parallel');await ff.getByText(/the earth was formless and empty/i).filter({visible:true}).first().waitFor({timeout:30000});await ff.getByText(/the earth was unseen and unprepared/i).filter({visible:true}).first().waitFor({timeout:30000});
  await q.goto(root+'#ot/isaiah/53/11?witnesses=scroll&scrolllayers=direct&scrollphoto=on');await ff.locator('[data-isaiah-id="mt/wlc/Isa/53/11"]').scrollIntoViewIfNeeded({timeout:30000});await ff.locator('[data-isaiah-id="mt/wlc/Isa/53/11"] [data-isaiah-layer=direct]').getByText(/light/i).first().waitFor({timeout:30000});
  const image=ff.locator('[data-isaiah-id="mt/wlc/Isa/53/11"] img');await image.waitFor();await image.evaluate(img=>img.decode());assert.ok(await image.evaluate(img=>img.naturalWidth>0));
+ const geo=await q.evaluate(async()=>{const r=await fetch('nt/geography/generated/context.json');if(!r.ok)throw Error('Offline map context unavailable');return r.json()});
+ assert.match(geo.source,/Sea of Galilee geometry © OpenStreetMap contributors, ODbL 1.0/);assert.equal(geo.geometryLicenses?.['Sea of Galilee'],'https://opendatacommons.org/licenses/odbl/1-0/');
  await q.goto(root+'#charts/manuscripts/leningrad');await q.getByRole('heading',{name:'Leningrad Codex',exact:true}).waitFor({timeout:30000});await q.locator('#bm-profile').getByText('Photographs rights-blocked',{exact:true}).waitFor();
  console.log('Unified offline core and optional Scroll photographs verified in disconnected new page; actual NT, MT, LXX, Scroll and manuscript catalogue');
  await c.close();

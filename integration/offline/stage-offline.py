@@ -2,6 +2,7 @@
 """Explicit final-stage non-editorial offline adapter. Never modify canonical source inputs."""
 import json,hashlib,subprocess,sys,tempfile,os,shutil
 from pathlib import Path
+from normalize_published import normalize
 BASE=Path(__file__).resolve().parent
 paths=('index.html','nt/app.js','ot/offline.js','manifest.webmanifest','root-offline-core.js','offline-inventory.json','sw.js')
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -10,12 +11,14 @@ def main():
  stage=Path(sys.argv[1]).resolve();artifact=Path(sys.argv[2]).resolve()
  if artifact.exists() or artifact.is_relative_to(stage):raise SystemExit('Artifact output must be new and outside integrated.')
  if not stage.is_dir():raise SystemExit('Staging directory missing')
+ normalization=normalize(stage)
  before={p.relative_to(stage).as_posix():sha(p) for p in stage.rglob('*') if p.is_file()}
  if any(p in before for p in paths[3:]):raise SystemExit('Refusing to overwrite an existing root offline package.')
  with tempfile.TemporaryDirectory(prefix='directbible-verified-offline-') as tmp:
   out=Path(tmp)/'preview';subprocess.run([sys.executable,str(BASE/'prepare-core.py'),str(stage),str(out)],check=True)
   receipt={'revision':os.environ.get('GITHUB_SHA','local-preview'),'component':'First-party unified offline adapter; existing approved source bytes and photos only','changes':{}}
   artifact.mkdir()
+  (artifact/'publication-normalization.json').write_text(json.dumps(normalization,indent=2)+'\n')
   for rel in paths:
    source=out/rel
    if not source.is_file() or source.is_symlink():raise SystemExit('Expected isolated generated file missing or symlink: '+rel)
