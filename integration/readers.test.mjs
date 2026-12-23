@@ -1790,7 +1790,18 @@ with zipfile.ZipFile(sys.argv[1]) as z:
  const mtSources=frame.locator(".study-card [data-tradition=mt] .db-inline-manuscript");
  // The inline viewer hydrates on intersection, not on control activation.
  await mtSources.first().scrollIntoViewIfNeeded();
- await mtSources.first().getByRole("link",{name:/Photographs: West Semitic Research/}).waitFor({timeout:20000});
+ // Wait until the asynchronous native folio lookup has replaced the initial source-only placeholder.
+ const mtDetails=mtSources.first().locator("details.db-manuscript-details");
+ await mtDetails.locator('a').filter({hasText:/Leningrad folio .*source photograph/}).first().waitFor({state:"attached",timeout:20000});
+ assert.equal(await mtDetails.evaluate(n=>n.open),false,"Source details are collapsed initially");
+ const mtCredit=mtDetails.locator('a').filter({hasText:/Photographs: West Semitic Research/});
+ assert.equal(await mtCredit.count(),1);
+ assert.equal(await mtCredit.isVisible(),false,"Credits should not dominate the verse layout");
+ await mtDetails.locator("summary").click();
+ await mtDetails.getByRole("link",{name:/Photographs: West Semitic Research/}).waitFor({timeout:20000});
+ assert.ok(await mtDetails.getByRole("link",{name:/Leningrad folio .*source photograph/}).first().isVisible());
+ await mtDetails.locator("summary").click();
+ assert.equal(await mtCredit.isVisible(),false);
  assert.equal(await mtSources.locator("img").count(),0,"Leningrad source links must not embed photographs");
  assert.ok(await frame.locator(".study-card [data-tradition=lxx] .db-inline-manuscript").count()>1);
  assert.equal(await frame.locator("#manuscript-range").isVisible(),false);
