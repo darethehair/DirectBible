@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.61] — 2026-12-23
+
+- Collapse repetitive manuscript source details and credits in both readers, retaining photographs, page labels, availability messages, and full provenance on expansion.
+
 ## [0.3.60] — 2026-12-23
 
 - Fix Compact narration scrolling while paused. Repainting the highlighted verse no longer pulls the Old Testament reader back from Settings; only playback transitions follow the verse, including Resume with Auto-scroll enabled. The shared New Testament sticky-bar correction also ignores paused highlight repaints. Preserve the mark, passage, chosen witness, voice and position.

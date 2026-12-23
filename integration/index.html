@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.60">
+<meta name="directbible-version" content="0.3.61">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -3510,6 +3510,74 @@ function installNTLiveVoice(){
 
  mount();
 }
+function dbInstallManuscriptDetails(){
+ const d=reader.contentDocument,w=d?.defaultView;
+ if(!d?.body||!w||d.getElementById('db-manuscript-details-style'))return;
+ const style=d.createElement('style');style.id='db-manuscript-details-style';
+ style.textContent=`
+ .db-manuscript-details{margin:.45rem 0;min-width:0;max-width:100%;overflow-wrap:anywhere;font: .83rem/1.45 system-ui;color:var(--ink)}
+ .db-manuscript-details>summary{cursor:pointer;font-weight:600;padding:.3rem 0;color:var(--muted,var(--ink));list-style:revert}
+ .db-manuscript-details>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+ .db-manuscript-details>summary::marker{color:inherit}
+ .db-manuscript-details>p,.db-manuscript-details>small{margin:.4rem 0}
+ `;
+ d.head.append(style);
+ const noteSelector='small.ms-note:not([data-manuscript-page]),p.ms-external-source,.db-isaiah-credit';
+ const leningradSelector='[aria-label="Leningrad Codex source links"],#range-leningrad,.db-inline-manuscript';
+ const marker='Leningrad Codex photographs open at the attributed source; no image is loaded here.';
+ const pending=new Set();
+ const isLeningrad=root=>root.matches(leningradSelector)&&root.firstElementChild?.matches('p')&&root.firstElementChild.textContent===marker;
+ function disclosure(root,label,nodes){
+  if(!nodes.length)return;
+  let detail=root.querySelector(':scope > details.db-manuscript-details');
+  if(!detail){
+   detail=d.createElement('details');detail.className='db-manuscript-details';
+   const summary=d.createElement('summary');summary.textContent=label;detail.append(summary);
+   root.append(detail);
+  }
+  // Relocate the original nodes: preserve text, individual URLs, events and rights notices.
+  detail.append(...nodes);
+ }
+ function process(root){
+  if(!root.isConnected||root.closest('.db-manuscript-details,.ms-dialog'))return;
+  if(isLeningrad(root)){
+   disclosure(root,'Leningrad Codex · source links only',[...root.children]);return;
+  }
+  const scroll=root.matches('.db-isaiah-scroll');
+  if(scroll){
+   disclosure(root,'Scroll sources & credits',[...root.children].filter(n=>n.matches('.db-isaiah-credit')));
+   return;
+  }
+  const notes=[...root.children].filter(n=>n.matches(noteSelector)&&!n.matches('.db-isaiah-credit'));
+  if(!notes.length)return;
+  // Alexandrinus combined ranges append the lookup beside the viewer body.
+  const child=root.querySelector(':scope > .ms-panel');
+  if(child&&notes.every(n=>n.matches('.ms-external-source'))){
+   disclosure(child,'Manuscript details & credits',notes);return;
+  }
+  disclosure(root,'Manuscript details & credits',notes);
+ }
+ function collect(node){
+  if(node.nodeType!==1||node.closest('.db-manuscript-details,.ms-dialog'))return;
+  if(node.matches(noteSelector))pending.add(node.parentElement);
+  if(node.matches(leningradSelector))pending.add(node);
+  if(node.matches('p')&&node.textContent===marker)pending.add(node.parentElement);
+  for(const n of node.querySelectorAll(noteSelector+','+leningradSelector)){
+   if(n.closest('.db-manuscript-details,.ms-dialog'))continue;
+   pending.add(n.matches(noteSelector)?n.parentElement:n);
+  }
+ }
+ let scheduled=false;
+ function flush(){scheduled=false;const roots=[...pending];pending.clear();for(const root of roots)if(root)process(root)}
+ const observer=new w.MutationObserver(records=>{
+  for(const record of records)for(const node of record.addedNodes)collect(node);
+  if(pending.size&&!scheduled){scheduled=true;w.queueMicrotask(flush)}
+ });
+ collect(d.body);flush();
+ observer.observe(d.body,{subtree:true,childList:true});
+ w.addEventListener('pagehide',()=>observer.disconnect(),{once:true});
+}
+reader.addEventListener('load',()=>{try{dbInstallManuscriptDetails()}catch(e){console.warn('Manuscript details layout unavailable',e)}});
 reader.addEventListener('load',()=>{installNTLiveVoice();enforceVisualStandard();installOverviews();installReadingControls();installConnections();restoreOTReadingPreference();persistManuscripts();improveOTStudy();installMTScript();addOTChapterGrid();consolidateBrand();unifyFooter();applyTheme();applyWidth();applyFonts();applyLayers()});
 applyTheme();applyWidth();applyFonts();applyLayers();
 function choose(key,pickerOnly=false){
