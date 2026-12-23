@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.55">
+<meta name="directbible-version" content="0.3.56">
 <title>DirectBible</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>window.directBibleUnifiedOffline=true;</script>
@@ -1235,7 +1235,69 @@ function buildOTListen(doc,panel){
   saveRecorded.hidden=saveStatus.hidden=!offeredRecording()||!win.caches||!preferRecorded;
   refreshDelivery();enhancement.sync();
  }};
- let sourceOverride=false,controller;
+ let sourceOverride=false,controller,compactFollowTurn=0,compactFollowAbort,compactProjection,compactFollowSource='',compactOrders={},compactCorrespondence=new Map(),markedExtras=[];
+ const followStyle=doc.createElement('style');
+ followStyle.textContent=`
+ #compact-prose.db-follow-hidden{display:none!important}
+ #db-compact-narration-projection{max-width:66rem;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:1rem 1.25rem;font-family:var(--english-font,Georgia,serif);font-size:calc(1.13rem * var(--english-scale,1));line-height:1.8}
+ #db-compact-narration-projection [lang=he]{font-family:var(--original-font,serif);font-size:calc(1.18em * var(--original-scale,1))}
+ #db-compact-narration-projection [lang=grc]{font-family:var(--original-font,serif)}
+ #db-compact-narration-projection p{margin:.6rem 0;overflow-wrap:break-word}
+ #db-compact-narration-projection .db-audio-current{background:color-mix(in srgb,var(--accent) 22%,var(--paper));color:var(--ink)}
+ #db-compact-narration-projection .db-paleo-line{font-family:DBPhoenician,serif}
+ `;
+ doc.head.append(followStyle);
+ function clearCompactProjection(){
+  compactFollowTurn++;compactFollowAbort?.abort();compactFollowAbort=null;
+  compactProjection?.remove();compactProjection=null;compactFollowSource='';compact?.classList.remove('db-follow-hidden');
+ }
+ function showCompactProjection(source,verses){
+  if(!compactShowing()||!verses.length)return;
+  const layer=source==='greek'||source==='hebrew'?'original':'direct';
+  const witness=source==='greek'||source==='english-lxx'?'lxx':source==='english-scroll'?'scroll':'mt';
+  const heading={mt:'Hebrew MT',lxx:'Greek LXX',scroll:'Hebrew Great Isaiah Scroll'}[witness];
+  // Native Compact direct view already exactly matches ordinary English playback.
+  // Keep its existing layout and optional verse numbers rather than replacing it.
+  const nativeCols=[...compact.querySelectorAll(':scope > section')];
+  if(!compactProjection&&layer==='direct'&&witness!=='scroll'&&nativeCols.length===1&&nativeCols[0].querySelector('h3')?.textContent===heading&&doc.getElementById('db-compact-text')?.value==='direct')return;
+  clearCompactProjection();
+  const root=el('div');root.id='db-compact-narration-projection';root.dataset.witness=witness;root.dataset.layer=layer;
+  const title=el('h3',heading),note=el('small','Following narration · '+dbCompactOptions[layer]);
+  root.append(title,note);let paragraph,chapter;
+  for(const verse of verses){
+   const parts=verse.id.split('/'),nativeChapter=parts.at(-2),nativeVerse=parts.at(-1);
+   if(!paragraph||chapter!==nativeChapter){paragraph=el('p');if(source==='hebrew'){paragraph.dir='rtl';paragraph.style.textAlign='left'}root.append(paragraph);chapter=nativeChapter}else paragraph.append(' ');
+   if(doc.querySelector('#continuous-numbers')?.checked){
+    const b=el('button',nativeVerse);b.type='button';b.className='compact-inline-number';b.title=verse.ref;
+    b.onclick=()=>{
+     const matching=[...compact.querySelectorAll('section')].find(n=>n.querySelector('h3')?.textContent===heading);
+     const original=[...(matching?.querySelectorAll('button.compact-inline-number')||[])].find(n=>n.title===verse.ref);
+     if(original){original.click();return}
+     const book=chapterLabel()[0],params=new URLSearchParams({ref:book+' '+nativeChapter+':'+nativeVerse,reading:witness==='lxx'?'lxx':'mt',tradition:witness==='lxx'?'lxx':'mt',view:'range'});
+     if(witness==='scroll'){params.set('witnesses','scroll');params.set('scrolllayers','direct')}
+     location.hash='#ot/range?'+params;
+    };paragraph.append(b);
+   }
+   const text=el('bdi');text.dataset.dbCompactVerseId=verse.id;
+   if(source==='hebrew'){const script=doc.getElementById('db-mt-script')?.value||'pointed';text.textContent=displayMTScript(verse.text,script);text.lang=script==='paleo'?'phn':'he';text.dir='rtl';if(script==='paleo')text.className='db-paleo-line'}
+   else{text.textContent=verse.text;text.lang=source==='greek'?'grc':'en';text.dir='ltr'}
+   paragraph.append(text);
+  }
+  compactProjection=root;compactFollowSource=source;(doc.getElementById('passages')||compact).after(root);compact.classList.add('db-follow-hidden');
+  const pick=doc.getElementById('db-compact-text');if(pick)pick.value=layer;
+ }
+ async function previewCompactNarration(){
+  if(!compactShowing())return;
+  const source=choice.value,turn=++compactFollowTurn;
+  compactFollowAbort?.abort();const token=new AbortController();compactFollowAbort=token;
+  try{const verses=await records(source,token.signal);if(turn===compactFollowTurn&&source===choice.value&&!token.signal.aborted)showCompactProjection(source,verses)}
+  catch(e){if(turn===compactFollowTurn&&!token.signal.aborted)status.textContent=e.message}
+ }
+ doc.addEventListener('change',e=>{
+  if(e.target.id==='db-compact-text')clearCompactProjection();
+  if(e.target.id==='db-mt-script'&&compactFollowSource)void previewCompactNarration();
+ });
+ if(compact)new win.MutationObserver(()=>{if(compactProjection)clearCompactProjection()}).observe(compact,{childList:true,attributes:true,attributeFilter:['hidden']});
  function syncReadingSource(){
   if(sourceOverride||controller)return;
   scrollAvailability();
@@ -1250,7 +1312,7 @@ function buildOTListen(doc,panel){
    choice.value=value;reflectVoices();applySpeed();
   }
  }
- choice.onchange=()=>{sourceOverride=true;packCatalog.resetBookDownloads();reflectVoices();applySpeed();if(controller&&paused)status.textContent=choice.value===activeSource&&voice.value===activeVoice?'Paused.':'Paused. Resume with the selected text and voice.'};
+ choice.onchange=()=>{sourceOverride=true;packCatalog.resetBookDownloads();reflectVoices();applySpeed();if(controller&&paused)status.textContent=choice.value===activeSource&&voice.value===activeVoice?'Paused.':'Paused. Resume with the selected text and voice.';void previewCompactNarration()};
  doc.addEventListener('change',e=>{
   if(e.target.id==='reading-mode'||/^db-(?:native-)?reading-/.test(e.target.id))win.requestAnimationFrame(syncReadingSource);
  });
@@ -1303,7 +1365,7 @@ function buildOTListen(doc,panel){
  rate.onchange=()=>{audio.playbackRate=Number(rate.value);localStorage.setItem(speedKey(),rate.value)};
  autoScroll.onchange=()=>localStorage.setItem('dgt-audio-scroll',autoScroll.checked?'on':'off');
  function clearMark(){
-  marked?.classList.remove('db-audio-current');marked=null;win.CSS?.highlights?.delete('db-narrated');
+  marked?.classList.remove('db-audio-current');for(const x of markedExtras)x.classList.remove('db-audio-current');markedExtras=[];marked=null;win.CSS?.highlights?.delete('db-narrated');
  }
  function mark(verse){
   clearMark();
@@ -1311,17 +1373,39 @@ function buildOTListen(doc,panel){
   const selector=scrollId?'[data-isaiah-id="'+win.CSS.escape(scrollId)+'"]':'[data-verse-id="'+win.CSS.escape(verse.id)+'"]';
   marked=[...doc.querySelectorAll(selector)].find(e=>e.getClientRects().length)||null;
   if(marked){marked.classList.add('db-audio-current');if(autoScroll.checked)dbKeepNarratedVisible(doc,marked.getBoundingClientRect());return}
-  if(!compactShowing()||verse.id.startsWith('1QIsa-a/'))return;
-  const column=[...compact.querySelectorAll('section')].find(n=>n.querySelector('h3')?.textContent===(verse.id.startsWith('mt/')?'Hebrew MT':'Greek LXX'));
-  if(!column)return;
-  const walker=doc.createTreeWalker(column,win.NodeFilter.SHOW_TEXT);
-  const matches=[];while(walker.nextNode())if(walker.currentNode.data===verse.display)matches.push(walker.currentNode);
-  if(matches.length!==1)return; // Never highlight the wrong occurrence of a repeated verse.
-  const r=doc.createRange();r.selectNode(matches[0]);
-  if(win.Highlight)win.CSS.highlights?.set('db-narrated',new win.Highlight(r));
-  if(autoScroll.checked)dbKeepNarratedVisible(doc,r.getBoundingClientRect());
+  if(!compactShowing())return;
+  const target=compactProjection?.querySelector('[data-db-compact-verse-id="'+win.CSS.escape(verse.id)+'"]');
+  if(target&&target.getClientRects().length){marked=target;marked.classList.add('db-audio-current');if(autoScroll.checked)dbKeepNarratedVisible(doc,marked.getBoundingClientRect());return}
+  function locate(id){
+   const wrap=compact.querySelector('[data-db-compact-verse-id="'+win.CSS.escape(id)+'"]');
+   if(wrap&&wrap.getClientRects().length)return {wrap};
+   const edition=id.startsWith('mt/')?'mt':id.startsWith('lxx/')?'lxx':null;
+   if(!edition)return null;
+   const column=[...compact.querySelectorAll('section')].find(n=>n.querySelector('h3')?.textContent===(edition==='mt'?'Hebrew MT':'Greek LXX'));
+   if(!column||!column.getClientRects().length)return null;
+   const order=compactOrders[edition]||[],nodes=[...column.querySelectorAll('p')].flatMap(p=>[...p.childNodes].filter(n=>n.nodeType===3&&n.data!==' '));
+   const at=order.indexOf(id);if(at<0||nodes.length!==order.length)return null;
+   if(id===verse.id&&nodes[at].data!==verse.display)return null;
+   const range=doc.createRange();range.selectNode(nodes[at]);return {range};
+  }
+  const anchor=verse.id.startsWith('1QIsa-a/')?verse.id.replace('1QIsa-a/','mt/wlc/'):verse.id;
+  const targets=[...new Set([verse.id,anchor,...(compactCorrespondence.get(anchor)||[])])].map(locate).filter(Boolean);
+  const ranges=[];let firstRect;
+  for(const t of targets){
+   if(t.wrap){t.wrap.classList.add('db-audio-current');if(!marked)marked=t.wrap;else markedExtras.push(t.wrap);firstRect??=t.wrap.getBoundingClientRect()}
+   else{ranges.push(t.range);firstRect??=t.range.getBoundingClientRect()}
+  }
+  if(ranges.length&&win.Highlight)win.CSS.highlights?.set('db-narrated',new win.Highlight(...ranges));
+  if(autoScroll.checked&&firstRect)dbKeepNarratedVisible(doc,firstRect);
  }
- doc.addEventListener('db-plan-presentation',()=>{if(controller&&marked&&activeVerses[position])mark(activeVerses[position])});
+ doc.addEventListener('db-plan-presentation',()=>{if(controller&&activeVerses[position])win.requestAnimationFrame(()=>{if(!controller||!activeVerses[position])return;if(compactShowing())showCompactProjection(activeSource,activeVerses);mark(activeVerses[position])})});
+ let compactMarkFrame=0;
+ function refreshCompactMark(){
+  if(!controller||!activeVerses[position]||compactMarkFrame)return;
+  compactMarkFrame=win.requestAnimationFrame(()=>{compactMarkFrame=0;if(controller&&activeVerses[position])mark(activeVerses[position])});
+ }
+ doc.addEventListener('db-compact-text-painted',refreshCompactMark);
+ if(compact)new win.MutationObserver(refreshCompactMark).observe(compact,{subtree:true,childList:true});
  function step(direction){
   const n=(jump??position)+direction;
   if(!controller||n<0||n>=queueLength)return;
@@ -1541,11 +1625,25 @@ function buildOTListen(doc,panel){
   const report=msg=>{if(controller===current)status.textContent=msg};
   reflect();
   const passage=doc.getElementById('passages');
-  if(passage){navObserver=new win.MutationObserver(records=>{if(records.some(r=>(r.target===passage||r.target===compact)&&r.type==='childList'))cancel('Playback stopped when the passage changed.');});navObserver.observe(passage,{childList:true});if(compactShowing())navObserver.observe(compact,{childList:true})}
+  if(passage){
+    const selection=()=>doc.documentElement.dataset.dbPlanAudio?'plan|'+doc.documentElement.dataset.dbPlanAudio:[chapterLabel().join('/'),doc.getElementById('passage-query')?.value].join('|');
+    const committed=selection();
+    navObserver=new win.MutationObserver(records=>{if(records.some(r=>(r.target===passage||r.target===compact)&&r.type==='childList')&&selection()!==committed)cancel('Playback stopped when the passage changed.');});
+    navObserver.observe(passage,{childList:true});if(compactShowing())navObserver.observe(compact,{childList:true})
+   }
   try{
    const witnessLabel={'english-mt':'MT English','english-lxx':'LXX English','english-scroll':'Great Isaiah Scroll English',greek:'LXX Greek',hebrew:'MT Hebrew'}[selected];
    report('Reading '+witnessLabel+'…');
    const verses=await records(selected,signal);signal.throwIfAborted();activeVerses=verses;queueLength=verses.length;
+   if(compactShowing()){
+    compactOrders={mt:await compactIds('mt',signal),lxx:await compactIds('lxx',signal)};
+    const mt=new Set(compactOrders.mt),lxx=new Set(compactOrders.lxx);compactCorrespondence=new Map();
+    for(const group of await correspondenceRows(signal))for(const card of group)if(card.mt?.some(id=>mt.has(id))||card.lxx?.some(id=>lxx.has(id))){
+     for(const id of card.mt||[])compactCorrespondence.set(id,card.lxx||[]);
+     for(const id of card.lxx||[])compactCorrespondence.set(id,card.mt||[]);
+    }
+    signal.throwIfAborted();showCompactProjection(selected,verses)
+   }
    if(resumeId){
     // Changed witnesses can split/merge verses. Resume at the start of the
     // first selected target in the same correspondence card, never by index.
@@ -3184,6 +3282,7 @@ function installNTLiveVoice(){
    if(bookWanted){refreshDelivery();void refreshBookReadiness();return}
    refreshDelivery();
    desired=id;writeChoice(id);
+   if(routePending?.key==='nt')pendingCompactFollow=true;
    narrator.value=id?'live-english':picked;
    narrator.dispatchEvent(new win.Event('change',{bubbles:true}));
   };
@@ -3197,7 +3296,21 @@ function installNTLiveVoice(){
   new win.MutationObserver(()=>{
    if(/^Imported \d+;|^Nothing to import/i.test(importStatus.textContent||''))void refreshBookReadiness();
   }).observe(importStatus,{childList:true,characterData:true,subtree:true});
-  narrator.addEventListener('change',names);
+  let compactVoiceTurn=0,pendingCompactFollow=false;
+  async function followNTCompact(){
+   // An explicit choice may arrive while the share-link restores Compact mode.
+   if(routePending?.key==='nt'){return}
+   pendingCompactFollow=false;
+   if(doc.getElementById('compactView')?.hidden!==false||!win.directBibleFollowCompactLayer)return;
+   const id=narrator.value,turn=++compactVoiceTurn;
+   let layer=id==='live-greek'?'original':id==='04'?'transliteration':['live-english','01','02','03','personal-db-stream-nt'].includes(id)?'direct':null;
+   if(!layer&&/^personal-/.test(id)){
+    try{const registry=win.createNarratorRegistry();await registry.restore();const source=registry.get(id)?.layer;layer={greek:'original',transliteration:'transliteration',literal:'literal',dgt:'direct'}[source]||null}catch{}
+   }
+   if(turn===compactVoiceTurn&&id===narrator.value&&layer)await win.directBibleFollowCompactLayer(layer);
+  }
+  narrator.addEventListener('change',()=>{names();void followNTCompact()});
+  doc.addEventListener('directbible-route-settled',()=>{if(pendingCompactFollow)void followNTCompact()});
   doc.getElementById('voiceDialog')?.addEventListener('close',()=>void loadProfiles());
   restoreSelection=name=>{
    bookWanted=false;win.localStorage.removeItem(bookPreference);
@@ -3310,6 +3423,7 @@ function installNTLiveVoice(){
    const click=button?.onclick;
    if(!click)return;
    button.onclick=async function(event){
+    if(!/pause|resume/i.test(button.textContent))await followNTCompact();
     if(narrator.value!=='live-greek'&&narrator.value!=='live-english')return click.call(this,event);
     if(checking)return;
     if(narrator.value==='live-english'&&desired&&!profiles.some(p=>p.id===desired)&&!/pause/i.test(button.textContent)){
@@ -3615,7 +3729,7 @@ function dbInstallCompactText(){
   const compact=!view.hidden&&!waiting;
   label.hidden=!compact;d.body.classList.toggle('db-compact-choice',compact);
   status.textContent='';prose.removeAttribute('aria-busy');
-  if(!compact||layer==='direct'||!prose.firstElementChild)return;
+  if(!compact||layer==='direct'||!prose.firstElementChild){if(compact)d.dispatchEvent(new win.Event('db-compact-text-painted'));return}
   const chapter=ch(),b=book();
   if(!/^\d+$/.test(chapter)||!b)return;
   prose.setAttribute('aria-busy','true');
@@ -3665,7 +3779,7 @@ function dbInstallCompactText(){
       const text=layer==='original'?displayMTScript(v.source_text,aram&&script==='paleo'?'pointed':script):v.layers[layer]?.text;
       if(typeof text!=='string'||!text.trim())throw Error('Text unavailable');
       changes.push(()=>{
-       const node=d.createElement('bdi');node.className='db-compact-source';node.textContent=text;
+       const node=d.createElement('bdi');node.className='db-compact-source';node.dataset.dbCompactVerseId=id;node.textContent=text;
        if(layer==='original'){node.lang=lang;node.dir=mt?'rtl':'ltr';if(paleo)node.classList.add('db-paleo-line')}
        target.replaceWith(node);painted.push(()=>node.replaceWith(target));
       });
@@ -3685,8 +3799,13 @@ function dbInstallCompactText(){
    if(!current())return;
    restore();pick.value='direct';
    status.textContent='That text isn’t available for this passage. Showing Direct translation.';
-  }finally{if(current())prose.removeAttribute('aria-busy')}
+  }finally{if(current()){prose.removeAttribute('aria-busy');d.dispatchEvent(new win.Event('db-compact-text-painted'))}}
  }
+ win.directBibleFollowCompactLayer=async layer=>{
+  if(view.hidden||!Object.hasOwn(dbCompactOptions,layer))return false;
+  if(pick.value!==layer){pick.value=layer;await render();remember()}
+  return pick.value===layer;
+ };
  pick.addEventListener('change',()=>{void render();remember()});
  d.addEventListener('change',e=>{if(e.target.id==='db-mt-script'&&!view.hidden)void render()});
  d.addEventListener('directbible-route-settled',()=>void render());

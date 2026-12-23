@@ -2,6 +2,11 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.56] — 2026-12-23
+
+- Compact reading follows the chosen narration language or witness automatically, without changing saved Study/Chapter layer choices. Manual Compact Text changes remain available while audio plays. Follow and highlight native verse IDs (and explicit mapped counterpart IDs where the user deliberately displays another witness) rather than matching English strings; preserve paused position, plan range and auto-scroll.
+- Add one-click optional verified recorded-English book saving under Offline availability. Choose MT or NT, verify source text and exact existing audio hashes, reuse already cached clips, show per-book bytes and progress, cancel/retry without losing verified clips. No ZIP import is required. Recorded LXX/Scroll and complete offline live-model preparation remain planned; no silent narrator or witness substitution.
+
 ## [0.3.55] — 2026-12-23
 
 - Add explicit Offline availability under Settings & tools, with one verified complete local core covering app/fonts, NT, MT/LXX, Great Isaiah Scroll text, local study/search, charts/maps and plans. Report checked readiness, size, device-storage estimate, progress, retry and errors; optional download of already rights-cleared Scroll photographs. Preserve existing browser data and legacy caches during migration; verify actual file bytes, not merely presence. External manuscript sources, network map detail, recorded-audio whole-book download and complete live-model/personal-voice cold acceptance remain separate follow-up work. No new manuscript images or narration assets.
