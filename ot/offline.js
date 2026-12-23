@@ -1,6 +1,7 @@
 (async()=>{
  const status=document.querySelector('#offline-status');
  if(!status||!('serviceWorker' in navigator))return;
+ if((()=>{try{return parent!==window&&parent.location.origin===location.origin&&parent.directBibleUnifiedOffline}catch{return false}})()){status.textContent='Offline readiness is managed by DirectBible';return;}
  status.textContent='Full offline Scripture setup starts after the first passage';
  const sw=navigator.serviceWorker;
  let started=false,verified=false,sequence=0;

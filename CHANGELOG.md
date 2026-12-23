@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.55] — 2026-12-23
+
+- Add explicit Offline availability under Settings & tools, with one verified complete local core covering app/fonts, NT, MT/LXX, Great Isaiah Scroll text, local study/search, charts/maps and plans. Report checked readiness, size, device-storage estimate, progress, retry and errors; optional download of already rights-cleared Scroll photographs. Preserve existing browser data and legacy caches during migration; verify actual file bytes, not merely presence. External manuscript sources, network map detail, recorded-audio whole-book download and complete live-model/personal-voice cold acceptance remain separate follow-up work. No new manuscript images or narration assets.
+
 ## [0.3.54] — 2026-12-23
 
 - Add Biblical Manuscripts under Charts: compare 19 curated Hebrew, Dead Sea Scroll, Septuagint and Greek NT witnesses on a common date axis. Explore sourced profiles, uncertain date ranges, institutions, textual extent, significance, precise DirectBible source relationships, image availability and Scripture links. Searchable, filterable local metadata and responsive light/dark presentation; no new manuscript photographs or disputed rights. When a selected saved or recorded voice cannot play, reveal Settings and Narration with specific guidance, preserving the chosen voice instead of substituting.
