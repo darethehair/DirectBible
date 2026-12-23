@@ -1,11 +1,14 @@
 let pocketEngine;
 let session,vocab,voice,encode,encodePiper,parseMmsTokens,encodeMms,config,kind,rate=24000;
 const report=text=>postMessage({type:'status',text});
+const dbGreekPins={"https://huggingface.co/justdataplz/pocket-tts-web/resolve/6b4b63629eade4a8fe97304421305ebe1d3e0deb/greek/bundle.json":{"sha256":"482545d2ad59487bfee8dbba3850126fa37f8fdf840a805782fba2a9fdfe1415","bytes":1237},"https://huggingface.co/justdataplz/pocket-tts-web/resolve/6b4b63629eade4a8fe97304421305ebe1d3e0deb/greek/tokenizer.json":{"sha256":"bd5115d5d994a5b052e66fb15f9a5172a85ba6418845c6e6c5dc0e318506aa69","bytes":104215},"https://huggingface.co/justdataplz/pocket-tts-web/resolve/6b4b63629eade4a8fe97304421305ebe1d3e0deb/greek/mimi_init.bin":{"sha256":"d8e6e57a0a6b306bcc53bc15ba26a27fdaa0f5e715c7d29a3077f0337d187b8f","bytes":2157988},"https://huggingface.co/justdataplz/pocket-tts-web/resolve/6b4b63629eade4a8fe97304421305ebe1d3e0deb/greek/text_conditioner.onnx":{"sha256":"2e05ebb7ea2d643453e18be3910a8c849ef4444dd58da1bc5b43167b1e99e45b","bytes":4097581},"https://huggingface.co/justdataplz/pocket-tts-web/resolve/6b4b63629eade4a8fe97304421305ebe1d3e0deb/greek/flow_lm_main.onnx":{"sha256":"1473e8d80cfd9a74ebac3269527da4ae848cfb6b8ad7d835c42231a281c0136e","bytes":76528630},"https://huggingface.co/justdataplz/pocket-tts-web/resolve/6b4b63629eade4a8fe97304421305ebe1d3e0deb/greek/flow_lm_flow.onnx":{"sha256":"c6c88f03f173c0f18a372152dbbb0515e43c99a218eae501c1031745fb3cba27","bytes":10059573},"https://huggingface.co/justdataplz/pocket-tts-web/resolve/6b4b63629eade4a8fe97304421305ebe1d3e0deb/greek/mimi_decoder.onnx":{"sha256":"604b03370d9c80ad4c0799a6d5945be744ae587028e0f6c6418764330bc7e812","bytes":22727703},"https://huggingface.co/justdataplz/pocket-tts-web/resolve/6b4b63629eade4a8fe97304421305ebe1d3e0deb/greek/voices/eleni.bin":{"sha256":"a3294915c04ca96cff1d7eb16745c0c6bfcbb7feedc7f15dc7858160eb25c419","bytes":4595732},"https://huggingface.co/justdataplz/pocket-tts-web/resolve/6b4b63629eade4a8fe97304421305ebe1d3e0deb/greek/voices/kostas.bin":{"sha256":"fb1037def6a24835da4218863af11d7554f578946cc8bb81d9de77091e612bec","bytes":4005908}};
 async function asset(cache,url){
- const hit=await cache.match(url);if(hit)return hit.arrayBuffer();
+ const pin=dbGreekPins[url],verify=async b=>!pin||(b.byteLength===pin.bytes&&Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('')===pin.sha256);
+ const hit=await cache.match(url);if(hit){const b=await hit.arrayBuffer();if(await verify(b))return b;await cache.delete(url)}
  report('Downloading '+url.split('/').at(-1)+' …');
  const response=await fetch(url);if(!response.ok)throw Error('Download failed: '+response.status);
- await cache.put(url,response.clone());return response.arrayBuffer();
+ const b=await response.arrayBuffer();if(!await verify(b))throw Error('Greek speech model checksum mismatch: '+url);
+ await cache.put(url,new Response(b,{headers:{'Content-Length':String(b.byteLength)}}));return b;
 }
 onmessage=async e=>{
  try{const m=e.data;

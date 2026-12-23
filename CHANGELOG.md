@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.57] — 2026-12-23
+
+- Add optional verified offline live speech preparation for English, Hebrew, Greek and personal English voice encoding. Reuse existing source-pinned models and verified shared runtime/cache bytes, show accurate download sizes and partial or verified file states, progress, cancellation and retry, preserve existing local voice profiles and recorded audio. Verify exact model metadata and engine dependencies without downloading models during core setup. Current on-device engine modes remain experimental; no original Aramaic speech or new remote model assets are published. Local cold browser restart tests exercised real NT and OT narration, original-language playback and saved synthetic test profiles with networking disabled.
+
 ## [0.3.56] — 2026-12-23
 
 - Compact reading follows the chosen narration language or witness automatically, without changing saved Study/Chapter layer choices. Manual Compact Text changes remain available while audio plays. Follow and highlight native verse IDs (and explicit mapped counterpart IDs where the user deliberately displays another witness) rather than matching English strings; preserve paused position, plan range and auto-scroll.

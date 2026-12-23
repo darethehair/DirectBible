@@ -1,5 +1,5 @@
 /* Generated inventory digest is substituted by prepare-core.py; not a wildcard cache. */
-const PIN='5865f49c451efe35cbc95fabb60f95f450c5aa6ae9a4f25273ba452524072cd3', VERSION='0.3.56';
+const PIN='b777895854b88cc453c7bbabdedaeb3548a0e5fcdcc2b76e64d8b6bcb6289a2a', VERSION='0.3.57';
 const BASE=self.registration.scope,CACHE='directbible-root-'+VERSION+'-'+PIN.slice(0,16),INV=new URL('offline-inventory.json',BASE).href;
 const hash=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('');
 let manifestPromise;
@@ -49,7 +49,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 let repairPromise;
 self.addEventListener('message',event=>{
- if(!['DB_ROOT_STATUS','DB_ROOT_REPAIR','DB_ROOT_FETCH_PHOTOS'].includes(event.data?.kind)||!event.ports[0])return;
+ if(!['DB_ROOT_STATUS','DB_ROOT_REPAIR','DB_ROOT_FETCH_PHOTOS','DB_ROOT_RUNTIME_STATUS'].includes(event.data?.kind)||!event.ports[0])return;
  event.waitUntil((async()=>{
   const inv=await manifest(),cache=await caches.open(CACHE),categories={};
   if(event.data.kind==='DB_ROOT_REPAIR'||event.data.kind==='DB_ROOT_FETCH_PHOTOS'){
@@ -58,8 +58,10 @@ self.addEventListener('message',event=>{
    })().finally(()=>repairPromise=null);
    await repairPromise;
   }
+  const runtime=event.data.kind==='DB_ROOT_RUNTIME_STATUS'?event.data.category:null;
+  if(runtime&&!['English / Hebrew speech runtime','Greek speech runtime'].includes(runtime))throw Error('Unknown speech runtime');
   const keys=new Set((await cache.keys()).map(r=>r.url));
-  for(const f of inv.files){
+  for(const f of inv.files){if(runtime&&f.category!==runtime)continue;
    const c=categories[f.category]??={ready:0,total:0,bytes:0,readyBytes:0,optional:!!f.optional};c.total++;c.bytes+=f.bytes;const url=new URL(f.path,BASE).href;
    if(keys.has(url)&&await validate(await cache.match(url),f)){c.ready++;c.readyBytes+=f.bytes}
   }
