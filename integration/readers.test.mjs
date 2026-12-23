@@ -366,14 +366,16 @@ self.onmessage=({data:d})=>{
     const panel=f.locator(section==='nt'?'#audioPanel[open]':'#db-ot-listen[open]');
     const layout=await panel.locator('.db-audio-surface').evaluate(n=>{
      const getStyle=x=>x.ownerDocument.defaultView.getComputedStyle(x);
-     const fields=n.querySelector('.audio-selection'),transport=n.querySelector('.audio-controls');
+     const fields=n.querySelector('[data-audio-region=fields]'),transport=n.querySelector('[data-audio-region=transport]');
      return {regions:[...n.children].map(x=>x.dataset.audioRegion).filter(Boolean),
       labels:[...fields.querySelectorAll('label')].slice(0,2).map(l=>l.firstChild.textContent.trim()),
       transport:[...transport.querySelectorAll('button')].map(e=>e.textContent.trim()),
       columns:getStyle(fields).gridTemplateColumns.split(' ').length, font:getStyle(n).fontFamily,
       buttonHeight:getStyle(transport.querySelector('button')).minHeight};
     });
-    assert.deepEqual(layout.regions,['fields','delivery','transport','progress','feedback','actions','extras']);
+    assert.deepEqual(layout.regions,['fields','delivery','enhancement','transport','progress','feedback','actions','extras']);
+    assert.equal(await panel.locator('[data-audio-region=enhancement] input[type=checkbox]').count(),1);
+    assert.equal(await panel.locator('[data-audio-region=transport].audio-controls').count(),1);
     assert.deepEqual(layout.labels,['Passage','Narrator']);
     if(narrationLayout)assert.deepEqual(layout,narrationLayout);
     else narrationLayout=layout;

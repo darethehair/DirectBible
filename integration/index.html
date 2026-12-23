@@ -550,7 +550,7 @@ function dbNarrationStyle(doc){
 function dbVoiceEnhancementControl(doc,eligible){
  const win=doc.defaultView,key='directbible:recorded-voice-enhancement-v1';
  const row=doc.createElement('div'),label=doc.createElement('label'),check=doc.createElement('input'),note=doc.createElement('small');
- row.className='audio-controls';row.dataset.audioRegion='enhancement';row.style.cssText='gap:.35rem .55rem;align-items:center';
+ row.className='db-voice-enhancement';row.dataset.audioRegion='enhancement';row.style.cssText='display:flex;flex-wrap:wrap;gap:.35rem .55rem;align-items:center';
  check.type='checkbox';check.id='db-recorded-enhancement';
  label.append(check,doc.createTextNode('Voice enhancement'));label.style.cssText='display:flex;align-items:center;gap:.35rem';
  note.style.cssText='font-size:.76rem;color:var(--muted)';row.append(label,note);
