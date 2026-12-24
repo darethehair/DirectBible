@@ -2,11 +2,13 @@
 
 DirectBible main is the single authoritative AIDBT development baseline. BibleDot owns ongoing linguistic/editorial work; application work must preserve those changes. Never replace newer data with old baselines. Use focused short-lived branches for disruptive changes and verified merges. Legacy projects are historical references or optional downstream readers, not authoritative inputs.
 
-## Candidate correction (v0.3.63)
+## Candidate correction (v0.3.64)
+
+- **Optional inline Scripture connection markers:** shared saved Appearance preference alongside continuous verse numbers; hide only inline marker buttons, leaving passage/chapter Connections and index unchanged, for either Testament.
+
+## Shipped in the public reader (verified v0.3.63)
 
 - **NT live speech device preflight:** apply the same check before the English model/encoder consent or normal playback, honoring NT's recent successful load and prior allocation failure. Nine total local OT/NT preflight cases and a Manage voices save guard tested; physical device confirmation remains separate.
-
-## Shipped in the public reader (verified v0.3.62)
 
 - **Live speech device preflight:** known OT English/Hebrew resource restrictions (including a prior language-specific memory failure) now surface before model consent or playback preparation. Recorded audio and Greek remain independent. Simulated slow-tablet and capable-device regression checks verify prompt ordering; physical-device confirmation remains separate.
 

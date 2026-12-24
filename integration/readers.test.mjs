@@ -8,6 +8,7 @@ import {gzipSync,gunzipSync} from "node:zlib";
 import {createHash} from "node:crypto";
 import {verifyHebrewCalendar} from "./hebrew-calendar-browser.test.mjs";
 import {verifyUnavailableNarrator} from './narrator-unavailable.test.mjs';
+import {verifyConnectionMarkers} from './connection-markers.test.mjs';
 import {verifyBiblicalManuscripts} from './biblical-manuscripts.test.mjs';
 import {verifyIsaiahScroll} from './isaiah-scroll-browser.test.mjs';
 import {chromium} from "playwright";
@@ -2073,4 +2074,5 @@ with zipfile.ZipFile(sys.argv[1]) as z:
  await verifyIsaiahScroll(browser,root);
  await verifyBiblicalManuscripts(browser,root);
  await verifyUnavailableNarrator(browser,root,false);
+ await verifyConnectionMarkers(browser,root);
 }finally{await browser.close()}

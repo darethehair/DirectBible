@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.63">
+<meta name="directbible-version" content="0.3.64">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -1811,6 +1811,20 @@ async function comparisonLayers(ref,edition){
 function installConnections(){
  const doc=reader.contentDocument,nt=active==='nt',win=doc.defaultView,bar=doc.querySelector('#db-settings-tools');
  if(!bar||doc.getElementById('db-connections'))return;
+ // Shared appearance preference: hide only per-verse markers, leaving the
+ // Connections tool and its complete index available in Settings & tools.
+ const markerPreference='directbible.connections.inline';
+ let showMarkers=true;try{showMarkers=localStorage.getItem(markerPreference)!=='off'}catch{}
+ const numberLabel=doc.querySelector(nt?'[data-continuous-verse-numbers]':'#continuous-numbers')?.closest('label');
+ if(numberLabel){
+  const label=doc.createElement('label'),toggle=doc.createElement('input');
+  label.className='continuous-number-toggle';toggle.type='checkbox';toggle.id='db-show-verse-connections';toggle.checked=showMarkers;
+  label.append(toggle,' Show Scripture connection markers');numberLabel.after(label);
+  toggle.addEventListener('change',()=>{
+   showMarkers=toggle.checked;try{localStorage.setItem(markerPreference,showMarkers?'on':'off')}catch{}
+   markVerses();
+  });
+ }
  const b=doc.createElement('button');b.id='db-connections';b.type='button';b.hidden=true;bar.append(b);
  const back=doc.createElement('button');back.type='button';back.textContent='Return to passage';back.hidden=!connectionReturn;bar.append(back);
  const dialog=doc.createElement('dialog');dialog.id='db-connections-dialog';dialog.style.cssText='width:min(600px,90vw);max-height:80vh;overflow:auto;background:var(--paper,var(--card,#fff));color:var(--ink,inherit);border:1px solid var(--line,#888);border-radius:12px;padding:1rem';doc.body.append(dialog);
@@ -2400,6 +2414,7 @@ function installConnections(){
  }
  }
  function markVerses(){
+ if(!showMarkers){for(const marker of doc.querySelectorAll('.db-verse-connection'))marker.remove();return}
  const book=doc.querySelector(nt?'#book':'#book-select')?.selectedOptions[0]?.textContent.trim(),ch=doc.querySelector(nt?'#chapter':'#chapter-select')?.value;
  const visible=e=>e.getClientRects().length>0;
  const candidates=[];

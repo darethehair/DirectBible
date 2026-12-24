@@ -6,7 +6,7 @@
 
 **66 books · 1,189 chapters · Hebrew, Aramaic and Greek**
 
-**Live version: v0.3.62** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/abb7e78b36708cdecbca4fee484fbb36b13fef10)
+**Live version: v0.3.63** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/194b10fa27119f9b6a338986f57b58319d7f89fb)
 
 [**📖 Open the Bible reader →**](https://darethehair.github.io/DirectBible/)
 
@@ -14,11 +14,15 @@
 
 </div>
 
-## Live speech device checks (v0.3.62; v0.3.63 candidate update)
+## Optional Scripture connection markers (v0.3.64 candidate)
+
+In either Testament, open **Settings & tools → Appearance** and uncheck **Show Scripture connection markers** to hide inline connection buttons. The preference is shared and saved on this browser. It is separate from **Show verse numbers in continuous reading**; turn both off for uncluttered Compact text. The Connections tool remains available in Settings & tools.
+
+## Live speech device checks (v0.3.62–v0.3.63)
 
 For Old Testament live English and Hebrew, known insufficient device resources or a previous memory failure are checked before asking to download a model. A device that passes the check can still encounter performance limits; recorded English remains independent, and saved model files are not removed.
 
-The v0.3.63 candidate applies the same ordering in NT English playback and personal English voice model preparation, taking account of the NT engine's own recent successful initialization or prior memory failure. Known incompatible devices receive the warning before model or encoder consent. Greek uses a separate model.
+v0.3.63 applies the same ordering in NT English playback and personal English voice model preparation, taking account of the NT engine's own recent successful initialization or prior memory failure. Known incompatible devices receive the warning before model or encoder consent. Greek uses a separate model.
 
 ## Manuscript details (v0.3.61)
 
