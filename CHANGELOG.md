@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.62] — 2026-12-23
+
+- Check Old Testament live speech device suitability before prompting for a large model download; preserve recorded narration, compatible device consent and saved files.
+
 ## [0.3.61] — 2026-12-23
 
 - Collapse repetitive manuscript source details and credits in both readers, retaining photographs, page labels, availability messages, and full provenance on expansion.

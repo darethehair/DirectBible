@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.61">
+<meta name="directbible-version" content="0.3.62">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -1474,9 +1474,9 @@ function buildOTListen(doc,panel){
  stop.onclick=()=>cancel('Playback stopped.');
  const engineAssets=new URL('nt/streaming-lab/',location.href);
  async function pocket(lang,signal,report,profile){
-  if(typeof WebAssembly!=='object'||(navigator.deviceMemory&&navigator.deviceMemory<=3)||/\bSM-T500\b/i.test(navigator.userAgent))throw Error('This device may not have enough resources for live speech. The speech lab has device diagnostics.');
   const riskKey='directbible:ot-voice-memory:'+lang;
-  if(localStorage.getItem(riskKey))throw Error('Live speech previously ran out of resources on this browser. Try the speech lab for diagnostics.');
+  const issue=dbOTSpeechResourceIssue(lang,win);
+  if(issue)throw Error(issue);
   signal.throwIfAborted();
   if(loadedPocket&&loadedPocket.lang!==lang)dispose();
   const w=worker||new Worker(new URL('assets/worker-CQgztgCF.js',engineAssets));worker=w;
@@ -1634,6 +1634,14 @@ function buildOTListen(doc,panel){
    }
   try{
    const witnessLabel={'english-mt':'MT English','english-lxx':'LXX English','english-scroll':'Great Isaiah Scroll English',greek:'LXX Greek',hebrew:'MT Hebrew'}[selected];
+   // Reject a known unsupported device before verse preparation or model consent.
+   const language=selected==='greek'?'greek':selected==='hebrew'?'hebrew':'english';
+   const imported=importedVoice(selectedVoice)?selectedBookPack(selectedVoice):null;
+   const isRecording=selectedVoice===streamId||selectedVoice===recordedId||!!imported;
+   if(!isRecording&&language!=='greek'){
+    const issue=dbOTSpeechResourceIssue(language,win);
+    if(issue){dbRevealNarration(doc,panel,voice);throw Error(issue)}
+   }
    report('Reading '+witnessLabel+'…');
    const verses=await records(selected,signal);signal.throwIfAborted();activeVerses=verses;queueLength=verses.length;
    if(compactShowing()){
@@ -1658,10 +1666,7 @@ function buildOTListen(doc,panel){
     from=mapped;
    }
    signal.throwIfAborted();
-   const language=selected==='greek'?'greek':selected==='hebrew'?'hebrew':'english';
    let runner;
-   const imported=importedVoice(selectedVoice)?selectedBookPack(selectedVoice):null;
-   const isRecording=selectedVoice===streamId||selectedVoice===recordedId||!!imported;
    if(selectedVoice===streamId){
     if(selected!=='english-mt')throw Error('Official recorded English is available only for MT. No other witness was substituted.');
     const streams=await getStream();signal.throwIfAborted();
@@ -2705,6 +2710,15 @@ function installOverviews(){
 // Ask only at the first large download for a specific pinned package. A complete
 // compatible local cache (including encoder if needed) is not a download.
 const dbPocketPin='110f5251188e9407b4f724acdd8b0dfd0b20692a',dbGreekPin='6b4b63629eade4a8fe97304421305ebe1d3e0deb';
+// Use the same suitability check for preflight and immediately before worker startup.
+// A supported device can still run out of resources later; do not promise success.
+function dbOTSpeechResourceIssue(lang,win=window){
+ if(typeof win.WebAssembly!=='object'||(win.navigator.deviceMemory&&win.navigator.deviceMemory<=3)||/\bSM-T500\b/i.test(win.navigator.userAgent))
+  return 'This device may not have enough resources for live speech. No model download requested. Try recorded English or the speech lab for device diagnostics.';
+ try{if(win.localStorage.getItem('directbible:ot-voice-memory:'+lang))
+  return 'Live speech previously ran out of resources on this browser. No model download requested. Try recorded English or the speech lab for diagnostics.';}catch{}
+ return '';
+}
 async function dbVoiceAllowed(kind,win=window,report=()=>{},valid=()=>true){
  if(window.directBibleModelDownloadActive){report('Live speech preparation is already running in Offline availability. Finish or cancel it before pressing Play again.');return false}
  const greek=kind==='greek',hebrew=kind==='hebrew',encoder=kind==='encoder';

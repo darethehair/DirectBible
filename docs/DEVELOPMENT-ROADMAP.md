@@ -2,9 +2,13 @@
 
 DirectBible main is the single authoritative AIDBT development baseline. BibleDot owns ongoing linguistic/editorial work; application work must preserve those changes. Never replace newer data with old baselines. Use focused short-lived branches for disruptive changes and verified merges. Legacy projects are historical references or optional downstream readers, not authoritative inputs.
 
-## Shipped in the public reader (verified v0.3.60)
+## Candidate correction (v0.3.62)
 
-- **Compact manuscript details (v0.3.61 candidate)**: independent collapsed source and credits disclosures for the OT/NT reader manuscript panels, including the Leningrad source links and Isaiah Scroll. Images, page labels, explicit missing-source status remain visible; no data, rights or export changes.
+- **Live speech device preflight:** known OT English/Hebrew resource restrictions (including a prior language-specific memory failure) now surface before model consent or playback preparation. Recorded audio and Greek remain independent. Simulated slow-tablet and capable-device regression checks verify prompt ordering; physical-device confirmation remains separate.
+
+## Shipped in the public reader (verified v0.3.61)
+
+- **Compact manuscript details (v0.3.61)**: independent collapsed source and credits disclosures for the OT/NT reader manuscript panels, including the Leningrad source links and Isaiah Scroll. Images, page labels, explicit missing-source status remain visible; no data, rights or export changes.
 
 - **Paused narration scroll (v0.3.60)**: OT highlighting can refresh without moving the viewport; the native NT sticky-bar correction does not follow a paused highlight repaint. Reproduced the OT jump with the exact v0.3.59 root and Genesis Compact playback. Regression checks cover live playback using controlled speech frames, retained highlighting, user scroll, and resume.
 - **Individual offline resources (v0.3.59)**: app/fonts, NT reading/study, NT search/concordance, NT local maps/charts/plans, OT MT/LXX reading/study and Scroll text may be prepared separately with authenticated dependency closure, exact remaining byte count and no unrelated prefetch. Verified actual cold restart read both testaments, added concordance and performed real offline search, independent Scroll addition, local map/plan UI, app-only warning and v58 selection migration; no rights or corpus changes. Physical-device acceptance remains planned.

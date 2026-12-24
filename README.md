@@ -6,7 +6,7 @@
 
 **66 books · 1,189 chapters · Hebrew, Aramaic and Greek**
 
-**Live version: v0.3.60** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/0c5b47f7ac10e8f69b633b40e75c13e7055dc356)
+**Live version: v0.3.61** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/3791de3dd67063f5a83dd6171b56cb16ed6b641e)
 
 [**📖 Open the Bible reader →**](https://darethehair.github.io/DirectBible/)
 
@@ -14,7 +14,11 @@
 
 </div>
 
-## Manuscript details (v0.3.61 candidate)
+## Live speech device check (v0.3.62 candidate)
+
+For Old Testament live English and Hebrew, known insufficient device resources or a previous memory failure are checked before asking to download a model. A device that passes the check can still encounter performance limits; recorded English remains independent, and saved model files are not removed.
+
+## Manuscript details (v0.3.61)
 
 Reader manuscript images keep their page captions and alignment or availability labels visible. Expand the compact **Manuscript details & credits** disclosure for source links, coverage notes and provenance. Leningrad remains source links only; Scroll sources and credits can be expanded separately. No image rights or verse data changed.
 
