@@ -2,6 +2,11 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.66] — 2026-12-24
+
+- Add optional experimental historical-vowel and earlier-Koine approximation for live NT/LXX Greek and limited Hebrew clarity for approved words, preserving original defaults, models, voice profiles, recordings and displayed text. Arm a separately verified final-stage speech adapter without changing existing editorial evidence. Real playback verified offline after Chromium restart.
+- Add five sourced Historical Jerusalem period layers, preserving the original AD 30 schematic and links; select six periods, explore 34 locations, and open native linked passage ranges with clear uncertainty and source labels.
+
 ## [0.3.65] — 2026-12-24
 
 - Keep Offline availability inside Settings & tools in both readers; remove the standalone welcome/picker bar and retain an on-demand recovery dialog when a required offline resource is missing.

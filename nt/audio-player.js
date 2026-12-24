@@ -78,7 +78,7 @@ function recordedAudioSource(base,registry,storage=offlineAudioStore(base)){
   const keys=await registry.keys(id);
   personalFiles.set(id,new Map(keys.map(key=>[key,`${personalPrefix}${id}:${key}`])));
  }
- async function recording(file,controller){
+ async function recording(file,controller,pronunciation='modern'){
   if(file.startsWith('live:')){
    const job=liveTail.then(async()=>{try{
     const [slug,ch,v]=file.slice(5).split('/'),key=slug+'/'+ch;
@@ -87,7 +87,7 @@ function recordedAudioSource(base,registry,storage=offlineAudioStore(base)){
     const text=liveChapter.verses.find(row=>Number(row.v)===Number(v))?.greek;
     if(!text)throw Error('Greek verse unavailable');
     const {greekSpeech}=await import('./live-greek.mjs');
-    return {kind:'ready',blob:await greekSpeech.synthesize(text,{signal:controller.signal})};
+    return {kind:'ready',blob:await greekSpeech.synthesize(text,{signal:controller.signal,pronunciation})};
    }catch(error){return {kind:'temporary',error:error.message};}});
    liveTail=job.catch(()=>{});return job;
   }
@@ -121,7 +121,12 @@ function createRecordedAudio({books,reader,reference,source,registry}){
  const element=id=>document.getElementById(id);
  const launch=element('openAudio'),dock=element('audioDock'),panel=element('audioPanel');
  const passage=element('audioPassage'),narrator=element('audioNarrator'),rate=element('audioRate');
- const autoScroll=element('audioScroll'),audio=element('recordedAudio'),play=element('audioPlay');
+ const greekPronunciation=element('audioGreekPronunciation')||document.createElement('select'),greekPronunciationLabel=element('audioGreekPronunciationLabel')||document.createElement('label');
+  if(!greekPronunciation.isConnected){greekPronunciation.id='audioGreekPronunciation';greekPronunciationLabel.id='audioGreekPronunciationLabel';greekPronunciationLabel.append('Greek pronunciation ',greekPronunciation);greekPronunciationLabel.hidden=true;greekPronunciationLabel.style.display='none';rate.closest('label').after(greekPronunciationLabel);for(const [id,name] of [['modern','Modern (default)'],['roman-vowels-approx','Historical vowels (experimental)'],['earlier-stops-approx','Earlier Koine approximation (experimental)']])greekPronunciation.add(new Option(name,id));}
+  const greekPronunciationKey='directbible:greek-pronunciation-v1',greekPronunciationModes=["modern", "roman-vowels-approx", "earlier-stops-approx"];
+  const readGreekPronunciation=()=>{try{const v=localStorage.getItem(greekPronunciationKey);return greekPronunciationModes.includes(v)?v:'modern'}catch{return 'modern'}};
+  greekPronunciation.value=readGreekPronunciation();
+  const autoScroll=element('audioScroll'),audio=element('recordedAudio'),play=element('audioPlay');
 
  let run=null,request=0,clipUrl='',mode='idle',current=null;
  let inventoryReady=false,coverageRequest=0,edited=false,retry=null,message='';
@@ -206,6 +211,8 @@ function createRecordedAudio({books,reader,reference,source,registry}){
  }
  function render(){
   const active=!!run&&['playing','paused','loading'].includes(mode);
+   greekPronunciationLabel.hidden=narrator.value!==LIVE_GREEK.id;
+   greekPronunciationLabel.style.display=greekPronunciationLabel.hidden?'none':'';
   const suffix=[];
   if(run?.missing.size)suffix.push(`Skipped ${run.missing.size.toLocaleString()} missing (${describe([...run.missing.values()])}).`);
   if(run?.offline.size)suffix.push(`${run.offline.size.toLocaleString()} unavailable offline.`);
@@ -246,7 +253,7 @@ function createRecordedAudio({books,reader,reference,source,registry}){
   let entry=session.downloads.get(verse.file);
   if(!entry){
    const controller=new AbortController();
-   const promise=source.recording(verse.file,controller);
+   const promise=source.recording(verse.file,controller,session.pronunciation);
    entry={controller,promise};
    session.downloads.set(verse.file,entry);
    promise.then(result=>{
@@ -342,7 +349,7 @@ function createRecordedAudio({books,reader,reference,source,registry}){
  }
  async function start(failed=null){
   cancel('Checking recordings…');
-  const tick=request, sessionAssignment=assignment;
+  const tick=request, sessionAssignment=assignment, pronunciation=greekPronunciation.value;
   mode='checking';
   render();
   try{
@@ -364,7 +371,7 @@ function createRecordedAudio({books,reader,reference,source,registry}){
     else if(file&&!source.isMissing(file))queue.push({...verse,file});
     else missing.set(verse.key,verse);
    }
-   run={queue,missing,offline,live,failed:new Map(),downloads:new Map(),prefetched:new Set(),position:0,turn:0,played:false,assignment:sessionAssignment};
+   run={queue,missing,offline,live,pronunciation,failed:new Map(),downloads:new Map(),prefetched:new Set(),position:0,turn:0,played:false,assignment:sessionAssignment};
    void coverage();
    if(!queue.length){finish(run);return}
    await advance(0);
@@ -411,7 +418,12 @@ function createRecordedAudio({books,reader,reference,source,registry}){
   localStorage.setItem('dgt-audio-scroll',autoScroll.checked?'on':'off');
   if(autoScroll.checked)mark(true);
  };
- narrator.onchange=()=>{
+ greekPronunciation.onchange=()=>{
+   try{localStorage.setItem(greekPronunciationKey,greekPronunciation.value)}catch{}
+   cancel("Pronunciation changed. Press Play.");
+  };
+  narrator.onchange=()=>{
+   greekPronunciation.value=readGreekPronunciation();
   localStorage.setItem('dgt-audio-narrator',narrator.value);
   cancel();
   void coverage();

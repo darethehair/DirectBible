@@ -72,9 +72,9 @@
     }));
    }
   },files:key=>key===id?officialFiles:source.files(key),
-  recording:async(file,controller)=>{
+  recording:async(file,controller,pronunciation='modern')=>{
    if(!file.startsWith(prefix)){
-    const result=await source.recording(file,controller);
+    const result=await source.recording(file,controller,pronunciation);
     return file.startsWith('slot-03/')||file.startsWith('personal:'+localId+':')?enhanced(result,controller.signal):result;
    }
    const signal=controller.signal,key=file.slice(prefix.length);
