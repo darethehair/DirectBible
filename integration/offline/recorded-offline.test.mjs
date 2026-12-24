@@ -12,8 +12,14 @@ export function createRecordedFixtures(){
 }
 export async function removeRecordedFixtures(){if(fixtureOwned){await rm(fixtureRoot,{recursive:true,force:true});fixtureOwned=false}}
 async function bookControls(p,witness,book){
- const f=p.frameLocator('#reader'),s=f.locator('#db-settings');await s.waitFor({timeout:60000});if(!await s.evaluate(n=>n.open))await s.locator(':scope > summary').click();
- const o=s.locator('#db-offline-availability');if(!await o.evaluate(n=>n.open))await o.locator('summary').first().click();
+ // Switching Testaments replaces the native reader iframe asynchronously.
+ // Do not inspect Settings in the old reader (both have #db-settings).
+ const f=p.frameLocator('#reader'),isNT=witness==='nt';
+ await f.locator(isNT?'#db-nt-quick-launch':'#db-ot-voice-launch').waitFor({state:'attached',timeout:60000});
+ const s=f.locator('#db-settings');await s.waitFor({timeout:60000});
+ if(!await s.evaluate(n=>n.open))await s.locator(':scope > summary').click();
+ const o=s.locator('#db-offline-availability');await o.waitFor({timeout:30000});
+ if(!await o.evaluate(n=>n.open))await o.locator('summary').first().click();
  const audio=o.locator('#db-offline-recorded-books');await audio.waitFor({timeout:30000});if(!await audio.evaluate(n=>n.open))await audio.locator('summary').click();
  await audio.getByLabel('Recorded audio testament').selectOption(witness);await audio.getByLabel('Recorded audio book').selectOption(book);
  return audio;
