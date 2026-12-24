@@ -6,13 +6,17 @@
 
 **66 books · 1,189 chapters · Hebrew, Aramaic and Greek**
 
-**Live version: v0.3.61** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/3791de3dd67063f5a83dd6171b56cb16ed6b641e)
+**Live version: v0.3.62** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/abb7e78b36708cdecbca4fee484fbb36b13fef10)
 
 [**📖 Open the Bible reader →**](https://darethehair.github.io/DirectBible/)
 
 [Old Testament](https://darethehair.github.io/DirectBible/#ot/genesis/1/1?reading=parallel) · [New Testament](https://darethehair.github.io/DirectBible/#nt/john/1/1) · [Divine Names](https://darethehair.github.io/DirectBible/#charts/divine-names) · [Historical Jerusalem](https://darethehair.github.io/DirectBible/#charts/jerusalem/temple)
 
 </div>
+
+## Live speech device check (v0.3.62)
+
+For Old Testament live English and Hebrew, known insufficient device resources or a previous memory failure are checked before asking to download a model. A device that passes the check can still encounter performance limits; recorded English remains independent, and saved model files are not removed.
 
 ## Manuscript details (v0.3.61)
 
