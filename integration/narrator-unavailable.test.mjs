@@ -62,6 +62,67 @@ export async function verifyUnavailableNarrator(b,root,includeMissing=true){
    console.log(label,'PASS: resource preflight / consent before model requests');
   }finally{await c.close()}
  }
+ // The NT Pocket runtime additionally remembers a language/browser-specific
+ // allocation failure or successful load; preserve those exact distinctions.
+ for(const [label,memory,tablet,prior,verified,blocked] of [
+  ['NT low memory',2,false,false,false,true],
+  ['NT known slow tablet',8,true,false,false,true],
+  ['NT prior resource failure',8,false,true,false,true],
+  ['NT capable device',8,false,false,false,false],
+  ['NT recently verified slow tablet',2,true,false,true,false]
+ ]){
+  const c=await b.newContext({viewport:{width:390,height:850},serviceWorkers:'block'});
+  try{
+   await c.addInitScript(({memory,tablet,prior,verified})=>{
+    Object.defineProperty(navigator,'deviceMemory',{configurable:true,value:memory});
+    if(tablet)Object.defineProperty(navigator,'userAgent',{configurable:true,value:'Mozilla/5.0 (Linux; Android 12; SM-T500) AppleWebKit/537.36 Chrome/130 Mobile Safari/537.36'});
+    localStorage.setItem('directbible.controls.collapsed','true');
+    const key='dgt-stream-risk-v1:english:'+(navigator.userAgent||'unknown');
+    if(prior){
+     localStorage.setItem(key,JSON.stringify({message:'memory allocation failure',at:Date.now()}));
+     localStorage.setItem('directbible:speech-download:english:110f5251188e9407b4f724acdd8b0dfd0b20692a','yes');
+    }
+    if(verified)localStorage.setItem(key+':success',String(Date.now()));
+   },{memory,tablet,prior,verified});
+   const p=await c.newPage(),f=p.frameLocator('#reader');
+   const dialogs=[],engine=[];
+   p.on('dialog',d=>{dialogs.push(d.message());void d.dismiss()});
+   p.on('request',r=>{if(/worker-CQgztgCF\.js|huggingface\.co.*pocket-tts|encoder\.onnx/.test(r.url()))engine.push(r.url())});
+   await p.goto(root+'#nt/jude/1/1');
+   const s=f.locator('#db-settings'),panel=f.locator('#audioPanel'),voice=f.locator('#db-narrator-choice'),status=f.locator('#audioStatus');
+   await s.waitFor({timeout:60000});
+   if(!await s.evaluate(e=>e.open))await s.locator(':scope > summary').click();
+   await f.locator('#db-nt-quick-launch').click();
+   await voice.selectOption('live-english');
+   await s.locator(':scope > summary').click();await f.locator('#db-settings:not([open])').waitFor();
+   await f.locator('#db-audio-quick').click();
+   if(blocked){
+    await f.locator('#db-settings[open]').waitFor({timeout:20000});
+    await p.waitForFunction(()=>document.querySelector('#reader').contentDocument.querySelector('#audioStatus').textContent.includes('No model download requested'),{},{timeout:20000});
+    assert.equal(dialogs.length,0,label+' unexpectedly prompted for a download');
+    assert.equal(await voice.inputValue(),'live-english');
+    assert.ok(await voice.isVisible());
+    if(label==='NT known slow tablet'){
+     await panel.getByRole('button',{name:'Manage voices',exact:true}).click();
+     const manager=f.locator('#db-record-voice');
+     await manager.getByLabel(/This is my voice/).check();
+     // Use a deliberately invalid test sample. The resource guard must happen
+     // before sample decoding, and must not request any model or save a profile.
+     await manager.locator('input[type=file]').setInputFiles({name:'fixture.wav',mimeType:'audio/wav',buffer:Buffer.from('preflight fixture')});
+     await manager.getByLabel('Voice name').fill('preflight fixture');
+     await manager.getByRole('button',{name:'Save & use voice'}).click();
+     await manager.getByText(/No model download requested/).waitFor({timeout:10000});
+     assert.equal(dialogs.length,0);
+     await manager.getByRole('button',{name:'Cancel',exact:true}).click();
+    }
+   }else{
+    await p.waitForFunction(()=>/download declined/i.test(document.querySelector('#reader').contentDocument.querySelector('#audioStatus').textContent),{},{timeout:20000});
+    assert.equal(dialogs.length,1);assert.match(dialogs[0],/Download the English model now/);
+   }
+   assert.deepEqual(engine,[],label+' unexpectedly started a worker or model download');
+   console.log(label,'PASS: resource preflight / consent before model requests');
+  }finally{await c.close()}
+ }
  if(!includeMissing)return;
  for(const [route,launch,select,chosen,play,status] of [
   ['ot/psalms/1?view=compact&reading=mt','#db-ot-voice-launch','#db-ot-listen label:has-text("Narrator") select','qa-missing-voice','#db-ot-quick-play','#db-ot-listen'],

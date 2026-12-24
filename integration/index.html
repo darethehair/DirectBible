@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.62">
+<meta name="directbible-version" content="0.3.63">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -1475,7 +1475,7 @@ function buildOTListen(doc,panel){
  const engineAssets=new URL('nt/streaming-lab/',location.href);
  async function pocket(lang,signal,report,profile){
   const riskKey='directbible:ot-voice-memory:'+lang;
-  const issue=dbOTSpeechResourceIssue(lang,win);
+  const issue=dbSpeechResourceIssue(lang,win);
   if(issue)throw Error(issue);
   signal.throwIfAborted();
   if(loadedPocket&&loadedPocket.lang!==lang)dispose();
@@ -1639,7 +1639,7 @@ function buildOTListen(doc,panel){
    const imported=importedVoice(selectedVoice)?selectedBookPack(selectedVoice):null;
    const isRecording=selectedVoice===streamId||selectedVoice===recordedId||!!imported;
    if(!isRecording&&language!=='greek'){
-    const issue=dbOTSpeechResourceIssue(language,win);
+    const issue=dbSpeechResourceIssue(language,win);
     if(issue){dbRevealNarration(doc,panel,voice);throw Error(issue)}
    }
    report('Reading '+witnessLabel+'…');
@@ -2712,15 +2712,34 @@ function installOverviews(){
 const dbPocketPin='110f5251188e9407b4f724acdd8b0dfd0b20692a',dbGreekPin='6b4b63629eade4a8fe97304421305ebe1d3e0deb';
 // Use the same suitability check for preflight and immediately before worker startup.
 // A supported device can still run out of resources later; do not promise success.
-function dbOTSpeechResourceIssue(lang,win=window){
- if(typeof win.WebAssembly!=='object'||(win.navigator.deviceMemory&&win.navigator.deviceMemory<=3)||/\bSM-T500\b/i.test(win.navigator.userAgent))
-  return 'This device may not have enough resources for live speech. No model download requested. Try recorded English or the speech lab for device diagnostics.';
- try{if(win.localStorage.getItem('directbible:ot-voice-memory:'+lang))
-  return 'Live speech previously ran out of resources on this browser. No model download requested. Try recorded English or the speech lab for diagnostics.';}catch{}
+function dbSpeechResourceIssue(lang,win=window,testament='ot'){
+ const noDownload=' No model download requested. Try recorded English or the speech lab for device diagnostics.';
+ const risk='This device may not have enough resources for live speech.'+noDownload;
+ const failed='Live speech previously ran out of resources on this browser.'+noDownload;
+ if(typeof win.WebAssembly!=='object')return risk;
+ try{
+  if(testament==='nt'){
+   // Mirror the native NT streaming lab's language/browser-specific risk record.
+   // A recent successful initialization takes priority over the conservative estimate.
+   const key='dgt-stream-risk-v1:'+lang+':'+(win.navigator.userAgent||'unknown');
+   let previous=null;
+   try{previous=JSON.parse(win.localStorage.getItem(key)||'null')}catch{}
+   if(previous)return failed;
+   const success=Number(win.localStorage.getItem(key+':success'));
+   if(success>0&&Date.now()-success<2592e6)return '';
+  }else if(win.localStorage.getItem('directbible:ot-voice-memory:'+lang))return failed;
+ }catch{}
+ if((win.navigator.deviceMemory&&win.navigator.deviceMemory<=3)||/\bSM-T500\b/i.test(win.navigator.userAgent))return risk;
  return '';
 }
 async function dbVoiceAllowed(kind,win=window,report=()=>{},valid=()=>true){
  if(window.directBibleModelDownloadActive){report('Live speech preparation is already running in Offline availability. Finish or cancel it before pressing Play again.');return false}
+ // NT English playback and personal voice preparation both use the same
+ // Pocket runtime; ask for neither the base model nor encoder if it will refuse.
+ if((kind==='english'||kind==='encoder')&&win.document.getElementById('audioPlay')){
+  const issue=dbSpeechResourceIssue('english',win,'nt');
+  if(issue)throw Error(issue);
+ }
  const greek=kind==='greek',hebrew=kind==='hebrew',encoder=kind==='encoder';
  const cacheName=greek?'dgt-pronunciation-pocket-greek-v1':'pocket-tts-models-v2';
  const base=greek?'https://huggingface.co/justdataplz/pocket-tts-web/resolve/'+dbGreekPin+'/greek/':
@@ -3164,6 +3183,8 @@ function installNTLiveVoice(){
   const openLegacy=manage.onclick?.bind(manage);
   let prepareLegacy;
   if(openLegacy)manage.onclick=dbRecordSample(doc,async(blob,name,report,signal)=>{
+   const issue=dbSpeechResourceIssue('english',win,'nt');
+   if(issue)throw Error(issue);
    await dbVoiceSamples(win,blob);
    signal.throwIfAborted();
    const prior=new Set((await savedProfiles()).map(p=>p.id));
@@ -3396,6 +3417,15 @@ function installNTLiveVoice(){
   doc.addEventListener('directbible-route-settled',()=>void refreshBookReadiness());
   void refreshBookReadiness();
   async function checkImportedClick(event){
+   // The native reader can replace onclick during initialization. A capture
+   // listener remains in place for the visible Play, sticky shortcut and Retry.
+   if(!bookWanted&&narrator.value==='live-english'&&!/pause/i.test(event.currentTarget.textContent)){
+    const issue=dbSpeechResourceIssue('english',win,'nt');
+    if(issue){
+     event.preventDefault();event.stopImmediatePropagation();
+     dbRevealNarration(doc,doc.getElementById('audioPanel'),visible);ao.textContent=issue;return;
+    }
+   }
    if(bookWanted&&!/pause/i.test(event.currentTarget.textContent)&&(!bookReady||readySlug!==bookSlug()||narrator.value!==officialBook)){
     const button=event.currentTarget;event.preventDefault();event.stopImmediatePropagation();
     const ready=await refreshBookReadiness();if(!bookWanted)return;

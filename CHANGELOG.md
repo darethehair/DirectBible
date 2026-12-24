@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.63] — 2026-12-23
+
+- Apply the local speech resource preflight before New Testament English playback and personal voice model/encoder preparation, matching Old Testament behavior and preserving recent verified device success.
+
 ## [0.3.62] — 2026-12-23
 
 - Check Old Testament live speech device suitability before prompting for a large model download; preserve recorded narration, compatible device consent and saved files.
