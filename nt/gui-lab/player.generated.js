@@ -127,9 +127,9 @@ function createRecordedAudio({books,reader,reference,source,registry}){
  const launch=element('openAudio'),dock=element('audioDock'),panel=element('audioPanel');
  const passage=element('audioPassage'),narrator=element('audioNarrator'),rate=element('audioRate');
  const greekPronunciation=element('audioGreekPronunciation')||document.createElement('select'),greekPronunciationLabel=element('audioGreekPronunciationLabel')||document.createElement('label');
- if(!greekPronunciation.isConnected){greekPronunciation.id='audioGreekPronunciation';greekPronunciationLabel.id='audioGreekPronunciationLabel';greekPronunciationLabel.append('Greek pronunciation ',greekPronunciation);greekPronunciationLabel.hidden=true;greekPronunciationLabel.style.display='none';rate.closest('label').after(greekPronunciationLabel);for(const [id,name] of [['modern','Modern (default)'],['roman-vowels-approx','Historical vowels (experimental)'],['earlier-stops-approx','Earlier Koine approximation (experimental)']])greekPronunciation.add(new Option(name,id));}
- const greekPronunciationKey='directbible:greek-pronunciation-v1',greekPronunciationModes=['modern','roman-vowels-approx','earlier-stops-approx'];
- const readGreekPronunciation=()=>{try{const v=localStorage.getItem(greekPronunciationKey);return greekPronunciationModes.includes(v)?v:'modern'}catch{return 'modern'}};
+ if(!greekPronunciation.isConnected){greekPronunciation.id='audioGreekPronunciation';greekPronunciationLabel.id='audioGreekPronunciationLabel';greekPronunciationLabel.append('Greek pronunciation ',greekPronunciation);greekPronunciationLabel.hidden=true;greekPronunciationLabel.style.display='none';rate.closest('label').after(greekPronunciationLabel);for(const [id,name] of [['earlier-stops-approx','Earlier Koine approximation (default · experimental)'],['roman-vowels-approx','Historical vowels approximation (experimental)'],['modern','Modern Greek']])greekPronunciation.add(new Option(name,id));}
+ const greekPronunciationKey='directbible:greek-pronunciation-v1',greekPronunciationModes=['earlier-stops-approx','roman-vowels-approx','modern'];
+ const readGreekPronunciation=()=>{try{const v=localStorage.getItem(greekPronunciationKey);return greekPronunciationModes.includes(v)?v:'earlier-stops-approx'}catch{return 'earlier-stops-approx'}};
  greekPronunciation.value=readGreekPronunciation();
  const autoScroll=element('audioScroll'),audio=element('recordedAudio'),play=element('audioPlay');
 

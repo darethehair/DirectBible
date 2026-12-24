@@ -2,6 +2,12 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.67] — 2026-12-24
+
+- Add Christ in the Scriptures: 162 included and 22 separately qualified original-context relationships, clickable endpoints/pairs, native verse IDs, aligned text layers, word information and existing manuscript access. Add 73 audited shared Scripture Connections (1,019 total); do not reconstruct absent textual variants.
+- Add Biblical Families & People: 1,295 scoped profiles/designations and 1,434 typed claims across selected Ruth, 1 Chronicles 1–9 and targeted Genesis/Exodus/Numbers corroborations. Search names, expand the tree, filter witnesses, open native Scripture and return to the chart. Existing Genesis and Jesus genealogy charts remain intact.
+- Default live Greek NT/LXX narration to the experimental Earlier Koine approximation; order Historical vowels next and Modern Greek last. Preserve explicit saved selections, unchanged pinned model/voice assets and Hebrew original default.
+
 ## [0.3.66] — 2026-12-24
 
 - Add optional experimental historical-vowel and earlier-Koine approximation for live NT/LXX Greek and limited Hebrew clarity for approved words, preserving original defaults, models, voice profiles, recordings and displayed text. Arm a separately verified final-stage speech adapter without changing existing editorial evidence. Real playback verified offline after Chromium restart.
