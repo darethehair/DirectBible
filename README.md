@@ -10,6 +10,8 @@
 
 [**📖 Open the Bible reader →**](https://darethehair.github.io/DirectBible/)
 
+[**Developers: start with the handoff guide**](docs/DEVELOPER-HANDOFF.md)
+
 [Old Testament](https://darethehair.github.io/DirectBible/#ot/genesis/1/1?reading=parallel) · [New Testament](https://darethehair.github.io/DirectBible/#nt/john/1/1) · [Divine Names](https://darethehair.github.io/DirectBible/#charts/divine-names) · [Historical Jerusalem](https://darethehair.github.io/DirectBible/#charts/jerusalem/temple)
 
 </div>
@@ -165,6 +167,7 @@ These are planned or continuing tasks, not claims of completed features. See the
 | [Public changelog](https://darethehair.github.io/DirectBible/CHANGELOG.md) | History of the deployed application |
 | [Source changelog](CHANGELOG.md) | Version history of this branch’s baseline; use the public changelog for the live version |
 | [Development roadmap](docs/DEVELOPMENT-ROADMAP.md) | Architecture principles, feature status and version policy |
+| [Developer handoff](docs/DEVELOPER-HANDOFF.md) | Start here: exact release lineage, local setup, tests, checkpoints, recovery and issue reconciliation |
 | [Preservation guide](preservation/README.md) | Original source snapshots and authoring toolkit |
 | [Unified private releases](docs/UNIFIED-RELEASES.md) | Historical verified local installer/update procedure |
 | [Integration verification](https://github.com/darethehair/DirectBible/actions/workflows/reuse-readers.yml) | Build and integration checks |

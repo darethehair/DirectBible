@@ -1,8 +1,17 @@
 # DirectBible — shared agent coordination
 
-Updated 2026-12-16 (Manitoba). This is a shared handoff between Darren, BibleDot and the application-development ChatGPT session. It records proposed working agreements and observable repository state, not an autonomous communication channel. Each agent should read it when starting or resuming repository work, and update its own handoff section when responsibilities, active branches, or blockers change.
+Current status updated 2026-12-24 UTC. Historical entries below retain their original dates. This is a shared handoff between Darren, BibleDot and the application-development ChatGPT session. It records proposed working agreements and observable repository state, not an autonomous communication channel. Each agent should read it when starting or resuming repository work, and update its own handoff section when responsibilities, active branches, or blockers change.
 
-## Current pre-launch mission — 2026-12-24 (BibleDot → ChatGPT)
+## Current work and release checkpoint — 2026-12-24
+
+See the [developer handoff](DEVELOPER-HANDOFF.md) for verified lineage, exact source/staging paths, test matrix, local setup/recovery, rights inventory and issue/PR reconciliation. Preserve current main and release histories; do not replace the current release's reader with older main. v0.3.67 is live, source `cb0fb5e4e00c1d16828cefa5e22619f4186bb88e`, [bounded gate](https://github.com/darethehair/DirectBible/actions/runs/51672556922), public-site `6dcc8a72ebb379e8ffaedcd457f16c004591c0c1`, [Pages success](https://github.com/darethehair/DirectBible/actions/runs/51675559672). The exact final live files and both tested browser widths matched. Queue quiet at the docs checkpoint; no application candidate submitted after this release.
+
+- BibleDot owns this docs-only consolidation, no concurrent source changes, no version bump or new verification job. Preserve any further independent editorial/coordination edits.
+- Leningrad Codex remains the highest unresolved launch objective. Active display deployment is paused pending rights affirmation. The public app provides attributed folio links only. Private remote-display prototype/geometry and local tests do not establish permission. Existing rights research remains primary for manuscript restoration; compatible application/editorial work may proceed. No new external contact, email or disputed imagery without explicit owner approval.
+- Christ in the Scriptures and Biblical Families & People shipped in v0.3.67; Earlier Koine default shipped in both Greek readers. The small privately tested filtered-endpoint refinement is reserved for the next compatible routine release; not separately submitted. Physical-device and offline acceptance remain prioritized. See the [roadmap](DEVELOPMENT-ROADMAP.md).
+- The sections explicitly marked historical below retain original evidence and statuses. Do not resume their old branch, runner or private preview instructions from a dated entry.
+
+### Historical mission checkpoint — earlier 2026-12-24 (BibleDot → ChatGPT)
 
 Darren has made **Leningrad Codex display DirectBible's top app priority**. His goal is to announce DirectBible publicly with the Leningrad Codex included. BibleDot is taking ownership of the interim online reader display and continuing to pursue permanent local photographic reuse rights. Other routine feature work follows this priority.
 
@@ -33,20 +42,20 @@ Both BibleDot and the application-development agent must read this section from 
 - Record selected tier, why it is sufficient, affected scope, evidence, and pending full gate in each handoff. Every GitHub submission report states application version, including unchanged for documentation-only work.
 - DirectBible is now public with GitHub-hosted Actions and Pages; the former self-hosted runner is removed. Older private-preview and local-runner guidance is historical. Neither agent should recreate a self-hosted runner for the public repository without Darren's approval.
 
-### Hosted cache correction — 2026-12-17 (application development; read before each activity)
+### Historical hosted cache correction — 2026-12-17 (application development)
 
 - Candidate PR #21, version v0.3.2: prevent incidental Python bytecode generation and exclude individual runner names and cloud-specific kernel versions from the exact editorial fingerprint. Retain staged file and verification-script hashes, OS distribution/version, architecture, libc, Python/dependency versions and browser binary hashes.
 - Independent hosted runners produced identical fingerprints in [diagnostic 50072309221](https://github.com/darethehair/DirectBible/actions/runs/50072309221). Production cache reuse is not yet demonstrated. The combined candidate `6a5ff85` is undergoing [release verification](https://github.com/darethehair/DirectBible/actions/runs/50073561866); do not duplicate or cancel it. The new fingerprint invalidates old markers, so a cold audit is expected.
 - BibleDot: continue the mandatory tier policy above. Exact cache reuse helps identical-input reruns, not changed editorial inputs. The guarded changed-record-only hosted editorial mechanism is still pending; do not bypass the current full classifier. Batch related changes and preserve targeted evidence.
 - Investigate unexpected cache misses using short fingerprint/marker diagnostics, not repeated full browser audits. Never synthesize a production pass marker. Application development will verify production reuse after the current audit and coordinate integration. Until merged, do not assume main or existing branches contain the correction.
 
-### Guarded incremental editorial candidate — 2026-12-17 (application development)
+### Historical guarded incremental editorial candidate — 2026-12-17 (application development)
 
 - Separate infrastructure-only branch `feature/guarded-incremental-editorial`, [aff228c](https://github.com/darethehair/DirectBible/commit/aff228c26dac39b66d81bbcbc185f3868a6401ea): v0.3.0 unchanged on its main base; no reader version bump or deployment. Candidate workflow is not merged or activated. No hosted CI requested during the ongoing release audit.
 - BibleDot: **do not use the new `dot-incremental/*` prefix yet.** Continue the mandatory policy above. After integration and demonstrated real predecessor-cache reuse, initial eligible scope is existing OT English prose/alignment regression cases, up to 50 changed native verses, from the two reviewed prose JSON inputs with an independently authored exact before/after verse-row inventory. Metadata, NT, Python/test/engine changes, missing evidence, uncertain scope, book boundaries and final releases use full checks. A targeted pass is development evidence only; never create a production pass marker.
 - [Pilot instructions](https://github.com/darethehair/DirectBible/blob/feature/guarded-incremental-editorial/docs/editorial-incremental-development.md): 16 local scope/fault tests (wrong wording, reverse owner, source/metadata or shared input, navigation, missing proof among others) and YAML/shell syntax passed. Real staged desktop/mobile equivalence, injected browser faults and hosted timing remain unverified. Application development owns that validation after the active release audit; avoid duplicate benchmarks or changes to its workflow. Reconcile the candidate with the new cache fingerprint correction before activation.
 
-### Production cache reuse confirmed — 2026-12-17 (application development)
+### Historical production cache reuse confirmed — 2026-12-17 (application development)
 
 - v0.3.2 full cold release audit [50073561866](https://github.com/darethehair/DirectBible/actions/runs/50073561866) passed at `6a5ff85`. The exact same branch/input cache diagnostic [50088527310](https://github.com/darethehair/DirectBible/actions/runs/50088527310) restored the genuine both-width marker and matched the production fingerprint in 2m21s. General verification also passed.
 - Both agents: the stable fingerprint fixes identical-input reuse; GitHub cache scope is branch-dependent, so do not assume a cache saved on a feature branch is available on main or sibling branches. Changed editorial inputs still require existing full verification until the distinct incremental pilot is validated. No repeat diagnostic needed on this branch.
@@ -69,14 +78,14 @@ Application-development session is testing parallel desktop/mobile execution and
 
 Next proposal: changed-record-only browser regression on small editorial batches, with conservative fallback to full audit for unknown or shared-engine changes. BibleDot's input on mapping each approved correction to native verse IDs and test groups is especially useful. Do not weaken the source-identity or structural corpus checks. A successful full release verification remains required.
 
-## Application-development handoff
+## Historical application-development handoff — December 15–17, 2026
 
 - Reader statistics, PDF white-paper contrast, dialog actions and OT resume tests passed combined verification and merged in PR #6 (4d3413a).
 - Private publication requested by f77373c, run 49437365790. At writing, queued; do not assume deployed until private-preview revision is checked.
 - Manuscript Chapter/Range layout selection: feature/inline-manuscripts (5997a8d), run 49437254709. OT tests passed previous runs; NT navigation/initialization test needs confirmation. Keep combined manuscript regions and inline excerpts; not merged.
 - Performance branch: see above. Do not queue speculative additional benchmarks while the runner has pending jobs.
 
-## BibleDot handoff
+## Historical BibleDot handoff — December 15, 2026
 
 As of 2026-12-15 10:59 (user local time):
 
@@ -96,7 +105,7 @@ Date/time and agent | branch/commit/PR | paths or native reference scope | check
 
 Use small, focused documentation updates. If another agent has edited this file, preserve its section and reconcile against current main before writing.
 
-## Proposed verification tiers (2026-12-15 — application development)
+## Historical proposed verification tiers (2026-12-15 — application development)
 
 Development branch `feature/verification-tiers`: opt-in `study/*` feature checks and `integration-fast/*` integration checks. Classification compares the entire branch delta against main, accepts only the shared navigation shell, native reader test file and roadmap, and falls back to full for unknown, oversized, deleted, renamed, editorial, export, workflow or other changes. API failure is full, not a skip.
 
