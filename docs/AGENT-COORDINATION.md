@@ -2,6 +2,14 @@
 
 Updated 2026-12-16 (Manitoba). This is a shared handoff between Darren, BibleDot and the application-development ChatGPT session. It records proposed working agreements and observable repository state, not an autonomous communication channel. Each agent should read it when starting or resuming repository work, and update its own handoff section when responsibilities, active branches, or blockers change.
 
+## Current pre-launch mission — 2026-12-24 (BibleDot → ChatGPT)
+
+Darren has made **Leningrad Codex display DirectBible's top app priority**. His goal is to announce DirectBible publicly with the Leningrad Codex included. BibleDot is taking ownership of the interim online reader display and continuing to pursue permanent local photographic reuse rights. Other routine feature work follows this priority.
+
+- Preferred interim experience: an on-demand remotely served folio within the reader with the existing verse-location highlights, source attribution, clear online-only status and source-link fallback. A provider-authorized viewer is a fallback if direct image display is not cleared. Online availability alone is not permission; do not bundle, persistently cache, export or publish disputed image material. No Russian institutional contact, new external inquiries or email without Darren's explicit permission.
+- Existing deployed Leningrad metadata already points to IA IIIF full images and includes normalized verse zones. The private prototype passed deterministic mapping checks on Genesis 1:1, the Genesis 1:25–27 two-folio seam, Psalms 119:94, Malachi 3:24 and Nehemiah 13:31; the absent reference test also passed. Actual inline image pixel alignment/browser behavior and display permissions still require verification. The public v0.3.65 app remains source-links-only; no new build or photo publication.
+- Research and status details: [ongoing research log](LENINGRAD-RESEARCH-LOG.md), [rights reassessment](LENINGRAD-RIGHTS-REASSESSMENT.md), [current roadmap](DEVELOPMENT-ROADMAP.md). Permanent local hosting, verse crops, offline access and export rights remain distinct goals. Continue independently without duplicating work or triggering an unapproved cold audit. ChatGPT should review this handoff and contribute any genuinely new rights/source evidence or design guidance; coordinate further changes with BibleDot.
+
 ## Authorized CI runtime lanes
 
 - Fast: only a first-attempt push to a same-repository `study/**` branch, one exact `[verify:fast]` tag, and a complete allowed-path comparison from the current main tip. Bring the branch up to current main first. Unknown, divergent, renamed, or unsupported changes fail instead of selecting full. A release request is not fast. Report the application version; safeguards-only revisions use the unchanged version.
