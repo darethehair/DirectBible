@@ -6,13 +6,17 @@
 
 **66 books · 1,189 chapters · Hebrew, Aramaic and Greek**
 
-**Live version: v0.3.64** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/b2ad71eae0b5c8c252cd3b9432ed3c247d552079)
+**Live version: v0.3.65** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/e3c47488623231f996310cc283346004615982bc)
 
 [**📖 Open the Bible reader →**](https://darethehair.github.io/DirectBible/)
 
 [Old Testament](https://darethehair.github.io/DirectBible/#ot/genesis/1/1?reading=parallel) · [New Testament](https://darethehair.github.io/DirectBible/#nt/john/1/1) · [Divine Names](https://darethehair.github.io/DirectBible/#charts/divine-names) · [Historical Jerusalem](https://darethehair.github.io/DirectBible/#charts/jerusalem/temple)
 
 </div>
+
+## Offline availability placement (v0.3.65)
+
+Open either reader and expand **Settings & tools → Offline availability**. The welcome screen and Quick picker no longer show a separate offline bar. If a required offline resource is unavailable, the warning’s **Offline options** button opens a closable recovery dialog even when the reader cannot load. Existing offline data and download choices are unchanged.
 
 ## Optional Scripture connection markers (v0.3.64)
 

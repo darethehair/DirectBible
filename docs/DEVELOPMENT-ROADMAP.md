@@ -2,7 +2,9 @@
 
 DirectBible main is the single authoritative AIDBT development baseline. BibleDot owns ongoing linguistic/editorial work; application work must preserve those changes. Never replace newer data with old baselines. Use focused short-lived branches for disruptive changes and verified merges. Legacy projects are historical references or optional downstream readers, not authoritative inputs.
 
-## Shipped in the public reader (verified v0.3.64)
+## Shipped in the public reader (verified v0.3.65)
+
+- **Offline availability placement:** maintain normal preparation in both readers’ Settings & tools, remove the redundant welcome/picker bar, and preserve an independent closable recovery dialog only when an actual missing-resource warning is present.
 
 - **Optional inline Scripture connection markers:** shared saved Appearance preference alongside continuous verse numbers; hide only inline marker buttons, leaving passage/chapter Connections and index unchanged, for either Testament.
 
