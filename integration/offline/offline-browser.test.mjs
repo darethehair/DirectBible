@@ -9,11 +9,25 @@ console.log(execFileSync(process.execPath,['integration/offline/model-files.test
 const root=process.env.DIRECTBIBLE_URL;
 assert.ok(root,'Expected existing CI HTTP fixture');
 const browser=await chromium.launch({headless:true});
+// The reader is the ordinary entry point; welcome/quick picker no longer
+// duplicate the full panel. Keep the independent warning recovery path.
+async function openReaderOffline(p){
+ await p.goto(root+'#nt/jude/1?view=compact');
+ const f=p.frameLocator('#reader');await f.getByText(/Jude, a servant of Jesus Christ/).filter({visible:true}).first().waitFor({timeout:30000});
+ const settings=f.locator('#db-settings');await settings.waitFor({timeout:30000});
+ if(!await settings.evaluate(x=>x.open))await settings.locator(':scope > summary').click();
+ const box=settings.locator('#db-offline-availability');await box.waitFor({timeout:30000});
+ if(!await box.evaluate(x=>x.open))await box.locator(':scope > summary').click();
+ return box;
+}
+
 try{
  const partial=await browser.newContext({viewport:{width:390,height:850},serviceWorkers:'allow'});
  try{
-  const p=await partial.newPage();p.on('dialog',d=>d.accept());await p.goto(root+'#picker');
-  const box=p.locator('#db-offline-startup #db-offline-availability');await box.locator(':scope > summary').click();
+  const p=await partial.newPage();p.on('dialog',d=>d.accept());await p.goto(root);await p.getByRole('button',{name:/Continue reading/}).waitFor();
+  assert.equal(await p.locator('#db-offline-availability').count(),0,'Welcome page should not contain a standalone panel');
+  await p.goto(root+'#picker');await p.locator('#picker:not([hidden])').waitFor();assert.equal(await p.locator('#db-offline-availability').count(),0,'Picker should not contain a standalone panel');
+  const box=await openReaderOffline(p);
   await box.getByRole('button',{name:'Prepare New Testament only',exact:true}).click();
   await box.getByText(/Verified New Testament offline package/).waitFor({timeout:120000});
   const proof=await p.evaluate(async()=>{
@@ -25,15 +39,19 @@ try{
   });
   assert.ok(proof.allPresent&&proof.selected<proof.whole);assert.equal(proof.unselected,0);assert.equal(proof.optional,0);
   await partial.setOffline(true);await p.close();const q=await partial.newPage();await q.goto(root+'#picker');
-  const fresh=q.locator('#db-offline-startup #db-offline-availability');await fresh.locator(':scope > summary').click();await fresh.getByText(/Verified New Testament offline package/).waitFor({timeout:30000});
+  await q.locator('#picker:not([hidden])').waitFor();assert.equal(await q.locator('#db-offline-availability').count(),0);
+  const fresh=await openReaderOffline(q);await fresh.getByText(/Verified New Testament offline package/).waitFor({timeout:30000});
   await q.goto(root+'#nt/jude/1?view=compact');await q.frameLocator('#reader').getByText(/Jude, a servant of Jesus Christ/).filter({visible:true}).first().waitFor({timeout:30000});
   await q.goto(root+'#ot/genesis/1/1?reading=mt');await q.getByText(/not completely available offline/).first().waitFor({timeout:30000});
+  await q.getByRole('button',{name:'Offline options',exact:true}).click();
+  const recovery=q.getByRole('dialog',{name:'Offline options'});await recovery.getByText(/Verified New Testament offline package/).waitFor({timeout:30000});
+  await recovery.getByRole('button',{name:'Close offline options'}).click();assert.equal(await recovery.isVisible(),false);
   console.log('Selective NT package exact dependency closure; no unselected or optional downloads; disconnected reader and unavailable OT warning verified');
  }finally{await partial.close()}
  const granular=await browser.newContext({viewport:{width:390,height:850},serviceWorkers:'allow'});
  try{
   let p=await granular.newPage();p.on('dialog',d=>d.accept());
-  async function openPrefs(){await p.goto(root+'#picker');const box=p.locator('#db-offline-startup #db-offline-availability');if(!await box.evaluate(x=>x.open))await box.locator(':scope > summary').click();const a=box.getByText('Choose individual offline resources',{exact:true});if(!await a.evaluate(x=>x.parentElement.open))await a.click();return box}
+  async function openPrefs(){const box=await openReaderOffline(p);const a=box.getByText('Choose individual offline resources',{exact:true});if(!await a.evaluate(x=>x.parentElement.open))await a.click();return box}
   let box=await openPrefs();await box.getByRole('button',{name:'Prepare App & fonts',exact:true}).click();await box.getByRole('button',{name:'Verify App & fonts',exact:true}).waitFor({timeout:120000});
   await box.getByRole('button',{name:'Prepare NT reading and study',exact:true}).click();await box.getByRole('button',{name:'Verify NT reading and study',exact:true}).waitFor({timeout:120000});
   const proof=await p.evaluate(async()=>{const inv=await(await fetch('offline-inventory.json')).json(),base=new URL('./',location.href),key=(await caches.keys()).find(k=>k.startsWith('directbible-root-'+inv.version+'-')),cache=await caches.open(key),stored=new Set((await cache.keys()).map(r=>new URL(r.url).pathname.slice(base.pathname.length)));return{all:inv.files.filter(f=>!f.optional&&f.packages.includes('nt-reading')).every(f=>stored.has(f.path)),concordance:stored.has('nt/concordance-index.json'),ot:stored.has('ot/corpus/index.json')}});

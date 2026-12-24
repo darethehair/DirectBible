@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.65] — 2026-12-24
+
+- Keep Offline availability inside Settings & tools in both readers; remove the standalone welcome/picker bar and retain an on-demand recovery dialog when a required offline resource is missing.
+
 ## [0.3.64] — 2026-12-23
 
 - Add a shared Appearance preference to hide inline Scripture connection markers in both readers, beside the continuous-reading verse numbers option. Keep the Connections tool and index available.

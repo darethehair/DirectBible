@@ -6,7 +6,7 @@
 
 **66 books · 1,189 chapters · Hebrew, Aramaic and Greek**
 
-**Live version: v0.3.63** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/194b10fa27119f9b6a338986f57b58319d7f89fb)
+**Live version: v0.3.64** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/b2ad71eae0b5c8c252cd3b9432ed3c247d552079)
 
 [**📖 Open the Bible reader →**](https://darethehair.github.io/DirectBible/)
 
@@ -14,7 +14,11 @@
 
 </div>
 
-## Optional Scripture connection markers (v0.3.64 candidate)
+## Offline availability placement (v0.3.65 candidate)
+
+Open either reader and expand **Settings & tools → Offline availability**. The welcome screen and Quick picker no longer show a separate offline bar. If a required offline resource is unavailable, the warning’s **Offline options** button opens a closable recovery dialog even when the reader cannot load. Existing offline data and download choices are unchanged.
+
+## Optional Scripture connection markers (v0.3.64)
 
 In either Testament, open **Settings & tools → Appearance** and uncheck **Show Scripture connection markers** to hide inline connection buttons. The preference is shared and saved on this browser. It is separate from **Show verse numbers in continuous reading**; turn both off for uncluttered Compact text. The Connections tool remains available in Settings & tools.
 
