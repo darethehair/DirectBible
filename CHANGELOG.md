@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.64] — 2026-12-23
+
+- Add a shared Appearance preference to hide inline Scripture connection markers in both readers, beside the continuous-reading verse numbers option. Keep the Connections tool and index available.
+
 ## [0.3.63] — 2026-12-23
 
 - Apply the local speech resource preflight before New Testament English playback and personal voice model/encoder preparation, matching Old Testament behavior and preserving recent verified device success.

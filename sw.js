@@ -1,5 +1,5 @@
 /* Generated inventory digest is substituted by prepare-core.py; not a wildcard cache. */
-const PIN='db9a2335162fca3f001eda51930f561dcf3283384f915d62a533e101b54d32a6', VERSION='0.3.63';
+const PIN='97af2a189f93ee00b3be6fd8416c6a7b7b681d420cd5f1f39f3f9d6d95b1fbbb', VERSION='0.3.64';
 const BASE=self.registration.scope,PREF='directbible-offline-selection-v1',SELECTION=new URL('offline-selection.json',BASE).href,CACHE='directbible-root-'+VERSION+'-'+PIN.slice(0,16),INV=new URL('offline-inventory.json',BASE).href;
 const hash=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('');
 let manifestPromise;
