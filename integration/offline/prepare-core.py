@@ -32,6 +32,22 @@ anchor='<title>DirectBible</title>'
 assert root.count(anchor)==1
 root=root.replace(anchor,anchor+'\n<link rel="manifest" href="manifest.webmanifest">\n<script>window.directBibleUnifiedOffline=true;</script>\n<script src="root-offline-core.js" defer></script>',1)
 (out/'index.html').write_text(root)
+# Additional post-editorial speech-only stage. Copy symlinked paths into
+# the private preview first: no change to the exact verified source baseline.
+for rel in ('nt/gui-lab',):
+ dest=out/rel
+ if dest.is_symlink():
+  dest.unlink();dest.mkdir()
+  for child in (src/rel).iterdir():(dest/child.name).symlink_to(child)
+for rel in ('nt/audio-player.js','nt/live-greek.mjs','nt/gui-lab/player.generated.js','nt/nt-stream-adapter.js','nt/sw.js'):
+ dest=out/rel
+ assert dest.is_symlink(),rel
+ dest.unlink();shutil.copyfile(src/rel,dest)
+from importlib.util import spec_from_file_location,module_from_spec
+spec=spec_from_file_location('stage_pronunciation',work.parent/'stage-pronunciation.py')
+pron=module_from_spec(spec);spec.loader.exec_module(pron);pron.stage(out,work.parent)
+root=(out/'index.html').read_text()
+
 nt=out/'nt/app.js';s=nt.read_text();old="if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');";assert s.count(old)==1
 nt.write_text(s.replace(old,"if('serviceWorker'in navigator&&!(()=>{try{return parent!==window&&parent.location.origin===location.origin&&parent.directBibleUnifiedOffline}catch{return false}})())navigator.serviceWorker.register('sw.js');"))
 ot=out/'ot/offline.js';s=ot.read_text();anchor="if(!status||!('serviceWorker' in navigator))return;";assert s.count(anchor)==1

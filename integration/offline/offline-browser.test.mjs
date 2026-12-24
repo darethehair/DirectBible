@@ -3,6 +3,7 @@ import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createRecordedFixtures,removeRecordedFixtures,verifyDownloadBooks,verifyDownloadedPlayback} from './recorded-offline.test.mjs';
+import {verifyPronunciationFinal} from '../pronunciation-final.test.mjs';
 // Runs on the exact final staged app after the existing native/editorial and
 // live narration tests. Does not modify or replace any of those checks.
 console.log(execFileSync(process.execPath,['integration/offline/model-files.test.mjs'],{encoding:'utf8'}).trim());
@@ -97,4 +98,6 @@ try{
  console.log('Unified offline core and optional Scroll photographs verified in disconnected new page; actual NT, MT, LXX, Scroll and manuscript catalogue');
  await q.goto(root+'#nt/jude/1?view=compact');await verifyDownloadedPlayback(q,root);
  await c.close();
+ // Additive final-staged playback routing checks; retain every existing test.
+ await verifyPronunciationFinal(browser,root);
 }finally{await browser.close();await removeRecordedFixtures()}

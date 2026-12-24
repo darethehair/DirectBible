@@ -1371,6 +1371,20 @@ self.onmessage=({data:d})=>{
  assert.notEqual(await page.locator("#j-map").getAttribute("viewBox"),"0 0 700 660");
  await page.locator("#j-reset").click();
  assert.equal(await page.locator("#j-map").getAttribute("viewBox"),"0 0 700 660");
+ // Existing AD30 route and drawing remain available, new periods are sourced
+ // schematic overlays with distinct route IDs and uncertain walls.
+ for(const [period,count] of [['david',4],['solomon',5],['hezekiah',7],['nehemiah',5],['pre70',6]]){
+  await page.locator('#j-period').selectOption(period);
+  assert.equal(await page.locator('#j-map .j-marker').count(),count);
+  assert.match(new URL(page.url()).hash,new RegExp('^#charts/jerusalem/'+period+'~'));
+  assert.equal(await page.locator('#j-period-history').isVisible(),true);
+  assert.ok(await page.locator('#j-detail a').count());
+  for(const wall of await page.locator('#j-map [data-kind="wall"]').all())assert.notEqual(await wall.evaluate(n=>getComputedStyle(n).strokeDasharray),'none');
+ }
+ await page.locator('#j-period').selectOption('ad30');
+ assert.equal(await page.locator('#j-map .j-marker').count(),7);
+ assert.equal(await page.locator('#j-city-layout .j-wall').count(),2);
+ assert.equal(new URL(page.url()).hash,'#charts/jerusalem/temple');
  await page.locator("#j-close").click();
  assert.equal(await page.locator("#reader").isVisible(),true);
  await frame.locator("#db-study-tools").click();

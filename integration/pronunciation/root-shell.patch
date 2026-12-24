@@ -1,0 +1,108 @@
+--- a/index.html
++++ b/index.html
+@@ -943,9 +943,27 @@
+  const win=doc.defaultView;
+  const el=(tag,text)=>{const n=doc.createElement(tag);if(text)n.textContent=text;return n};
+  dbNarrationStyle(doc);
+- const block=el('div'),hint=el('p','Live narration is generated on this device; the first model download needs internet. Prerecorded narration streams or plays saved clips. Greek and Hebrew use modern pronunciation. Biblical Aramaic audio is not supported.');
++ const block=el('div'),hint=el('p','Live narration is generated on this device; the first model download needs internet. Prerecorded narration streams or plays saved clips. Modern Greek and Hebrew are the defaults. Optional Greek approximations and a limited Hebrew clarity experiment are available. Biblical Aramaic audio is not supported.');
+  const label=el('label','Read aloud '),choice=el('select');
+- for(const [value,title] of [['english-mt','English — Hebrew MT translation'],['english-lxx','English — Greek LXX translation'],['greek','Greek — Swete LXX (experimental modern pronunciation)'],['hebrew','Hebrew — MT (experimental modern pronunciation)']])choice.add(new Option(title,value));
++  const greekPronunciationLabel=el('label','Greek pronunciation '),greekPronunciation=el('select');
++  const greekPronunciationKey='directbible:greek-pronunciation-v1',greekPronunciationModes=["modern", "roman-vowels-approx", "earlier-stops-approx"];
++  for(const [id,name] of [["modern", "Modern (default)"], ["roman-vowels-approx", "Historical vowels (experimental)"], ["earlier-stops-approx", "Earlier Koine approximation (experimental)"]])greekPronunciation.add(new Option(name,id));
++  const readGreekPronunciation=()=>{try{const v=win.localStorage.getItem(greekPronunciationKey);return greekPronunciationModes.includes(v)?v:'modern'}catch{return 'modern'}};
++  greekPronunciation.value=readGreekPronunciation();greekPronunciationLabel.append(greekPronunciation);
++  const hebrewPronunciationLabel=el('label','Hebrew pronunciation '),hebrewPronunciation=el('select');
++  const hebrewPronunciationKey='directbible:hebrew-clarity-v2';
++  for(const [id,name] of [['original','Original (default)'],['clarity','Clarity (selected words · experimental)']])hebrewPronunciation.add(new Option(name,id));
++  const readHebrewPronunciation=()=>{try{return win.localStorage.getItem(hebrewPronunciationKey)==='clarity'?'clarity':'original'}catch{return 'original'}};
++  hebrewPronunciation.value=readHebrewPronunciation();hebrewPronunciationLabel.append(hebrewPronunciation);
++  // Speech-only, exact pointed words. Never modify verse rows or IDs.
++  const hebrewClarityAliases=new Map([
++   ['אֱלֹהִים','אֶלוֹהִים'],['מֹשֶׁה','מוֹשֶׁה'],['יַעֲקֹב','יַעֲקוֹב'],['אַהֲרֹן','אַהֲרוֹן'],
++   ['יְרוּשָׁלִַם','יְרוּשָׁלַיִם'],['יְרוּשָׁלִָם','יְרוּשָׁלָיִם']
++  ].map(([a,b])=>[a.normalize('NFD'),b]));
++  function hebrewClarityInput(text){
++   return text.replace(/(?<![\p{L}\p{M}])(?:[\u05d0-\u05ea][\u0591-\u05bd\u05bf\u05c1-\u05c2\u05c4-\u05c5\u05c7]*)+(?![\p{L}\p{M}])/gu,word=>hebrewClarityAliases.get(word.normalize('NFD').replace(/[\u0591-\u05af]/gu,''))??word);
++  }
++ for(const [value,title] of [['english-mt','English — Hebrew MT translation'],['english-lxx','English — Greek LXX translation'],['greek','Greek — Swete LXX (experimental live pronunciation)'],['hebrew','Hebrew — MT (experimental modern pronunciation)']])choice.add(new Option(title,value));
+  const compact=doc.querySelector('#compact-prose');
+  const compactShowing=()=>!!compact&&!compact.hidden&&!!compact.querySelector('section');
+  const chapterLabel=()=>[doc.getElementById('book-select')?.value,doc.getElementById('chapter-select')?.value];
+@@ -1178,6 +1196,8 @@
+  saveRecorded.onclick=startOfflineSave;
+ 
+  function reflectVoices(fromRefresh=false){
++   greekPronunciationLabel.hidden=choice.value!=='greek';greekPronunciationLabel.style.display=greekPronunciationLabel.hidden?'none':'';
++   hebrewPronunciationLabel.hidden=choice.value!=='hebrew';hebrewPronunciationLabel.style.display=hebrewPronunciationLabel.hidden?'none':'';
+   const english=choice.value.startsWith('english');
+   const choices=[[english?'Built-in English':'Built-in '+(choice.value==='greek'?'Greek':'Hebrew'),'']];
+   const recording=offeredRecording()&&!!win.crypto?.subtle;
+@@ -1310,7 +1330,7 @@
+    choice.value=value;reflectVoices();applySpeed();
+   }
+  }
+- choice.onchange=()=>{sourceOverride=true;packCatalog.resetBookDownloads();reflectVoices();applySpeed();if(controller&&paused)status.textContent=choice.value===activeSource&&voice.value===activeVoice?'Paused.':'Paused. Resume with the selected text and voice.';void previewCompactNarration()};
++ choice.onchange=()=>{greekPronunciation.value=readGreekPronunciation();hebrewPronunciation.value=readHebrewPronunciation();sourceOverride=true;packCatalog.resetBookDownloads();reflectVoices();applySpeed();if(controller&&paused)status.textContent=choice.value===activeSource&&voice.value===activeVoice?'Paused.':'Paused. Resume with the selected text and voice.';void previewCompactNarration()};
+  doc.addEventListener('change',e=>{
+   if(e.target.id==='reading-mode'||/^db-(?:native-)?reading-/.test(e.target.id))win.requestAnimationFrame(syncReadingSource);
+  });
+@@ -1342,13 +1362,15 @@
+  manage.onclick=()=>{if(!controller||paused)record()};
+  reflectVoices();void refreshVoices();
+  const controls=el('div');controls.className='audio-controls';
+- controls.append(previous,start,next,stop,rateLabel,scrollLabel);
++ controls.append(previous,start,next,stop,rateLabel,scrollLabel,greekPronunciationLabel,hebrewPronunciationLabel);
++  greekPronunciation.onchange=()=>{try{win.localStorage.setItem(greekPronunciationKey,greekPronunciation.value)}catch{}if(paused){status.textContent='Paused. Resume with the selected pronunciation.';reflect()}else cancel('Pronunciation changed. Press Play.')};
++  hebrewPronunciation.onchange=()=>{try{win.localStorage.setItem(hebrewPronunciationKey,hebrewPronunciation.value)}catch{}if(paused){status.textContent='Paused. Resume with the selected pronunciation.';reflect()}else cancel('Pronunciation changed. Press Play.')};
+  for(const n of [hint,loadBox])n.className='audio-message';
+  dbArrangeNarration(doc,block,{passage:passageLabel,narrator:voiceLabel,readAloud:label,transport:controls,
+   timeline,notices:[status,saveStatus],actions:[retry,manage,saveRecorded,close],technical:[hint,loadBox],offline:offlinePanel,media:audio,delivery:delivery.box});
+  delivery.box.after(enhancement.row);
+  let worker,loadedPocket,exchangeCount=0,clipURL,navObserver,sequence=0,paused=false;
+- let position=-1,queueLength=0,jump=null,endClip=null,retryAt=null,marked=null,activeVoice='',activeSource='',activeVerses=[];
++ let position=-1,queueLength=0,jump=null,endClip=null,retryAt=null,marked=null,activeVoice='',activeSource='',activeGreekPronunciation='modern',activeHebrewPronunciation='original',activeVerses=[];
+  function describePassage(){
+   passageText.textContent=doc.querySelector('#passage-query')?.value.trim()||chapterLabel().filter(Boolean).join(' ')||'Selected passage';
+  }
+@@ -1425,7 +1447,7 @@
+   miniStatus.textContent=paused?'Paused':status.textContent;
+   miniStatus.title=status.textContent;dbReadingFeedback(doc,status.textContent);
+   dock.hidden=false;quick.title=status.textContent||playing+' narration';
+-  choice.disabled=voice.disabled=manage.disabled=!!controller&&!paused;
++  choice.disabled=voice.disabled=manage.disabled=greekPronunciation.disabled=hebrewPronunciation.disabled=!!controller&&!paused;
+   previous.disabled=!controller||position<=0;
+   next.disabled=!controller||position<0||position>=queueLength-1;
+  }
+@@ -1445,7 +1467,7 @@
+  }
+  function togglePlayback(){
+   if(!controller){void playPassage();return}
+-  if(paused&&(voice.value!==activeVoice||choice.value!==activeSource)){
++  if(paused&&(voice.value!==activeVoice||choice.value!==activeSource||(choice.value==='greek'&&greekPronunciation.value!==activeGreekPronunciation)||(choice.value==='hebrew'&&hebrewPronunciation.value!==activeHebrewPronunciation))){
+    // Match NT: resume the exact verse at the approximate same fraction.
+    // A different voice needs freshly synthesized current and buffered clips.
+    const fraction=jump===null&&audio.hasAttribute('src')&&audio.duration>0&&Number.isFinite(audio.duration)
+@@ -1621,7 +1643,7 @@
+   }
+   cancel();syncReadingSource();
+   const current=new AbortController(),signal=current.signal;controller=current;choice.disabled=true;stop.disabled=false;
+-  const selected=activeSource=choice.value,selectedVoice=activeVoice=voice.value;activeVerses=[];
++  const selected=activeSource=choice.value,selectedVoice=activeVoice=voice.value,selectedPronunciation=activeGreekPronunciation=greekPronunciation.value,selectedHebrewPronunciation=activeHebrewPronunciation=hebrewPronunciation.value;activeVerses=[];
+   const profile=selected.startsWith('english')&&selectedVoice?profiles.find(p=>p.id===selectedVoice):null;
+   const report=msg=>{if(controller===current)status.textContent=msg};
+   reflect();
+@@ -1715,10 +1737,10 @@
+    if(!await dbVoiceAllowed(language,win,report,()=>!signal.aborted)){cancel();return}
+    const {greekSpeech,waveBlob}=await import(new URL('nt/live-greek.mjs',location.href).href);
+    if(selected==='greek'){
+-    runner=text=>greekSpeech.synthesize(text,{signal,status:msg=>report('Preparing Greek · '+msg)});
++    runner=text=>greekSpeech.synthesize(text,{signal,pronunciation:selectedPronunciation,status:msg=>report('Preparing Greek · '+msg)});
+    }else{
+     const model=await pocket(selected==='hebrew'?'hebrew':'english',signal,report,profile);
+-    runner=async text=>waveBlob(await model(text));
++    runner=async text=>waveBlob(await model(selected==='hebrew'&&selectedHebrewPronunciation==='clarity'?hebrewClarityInput(text):text));
+    }
+    }
+    // Like NT, buffer two verses before initial play and keep up to three ahead.
