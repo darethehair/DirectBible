@@ -2736,7 +2736,7 @@ async function dbVoiceAllowed(kind,win=window,report=()=>{},valid=()=>true){
  if(window.directBibleModelDownloadActive){report('Live speech preparation is already running in Offline availability. Finish or cancel it before pressing Play again.');return false}
  // NT English playback and personal voice preparation both use the same
  // Pocket runtime; ask for neither the base model nor encoder if it will refuse.
- if((kind==='english'||kind==='encoder')&&win.document.getElementById('audioPlay')){
+ if((kind==='english'||kind==='encoder')&&win.document?.getElementById('audioPlay')){
   const issue=dbSpeechResourceIssue('english',win,'nt');
   if(issue)throw Error(issue);
  }
