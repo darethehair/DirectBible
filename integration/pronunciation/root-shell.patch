@@ -5,13 +5,13 @@
   const el=(tag,text)=>{const n=doc.createElement(tag);if(text)n.textContent=text;return n};
   dbNarrationStyle(doc);
 - const block=el('div'),hint=el('p','Live narration is generated on this device; the first model download needs internet. Prerecorded narration streams or plays saved clips. Greek and Hebrew use modern pronunciation. Biblical Aramaic audio is not supported.');
-+ const block=el('div'),hint=el('p','Live narration is generated on this device; the first model download needs internet. Prerecorded narration streams or plays saved clips. Modern Greek and Hebrew are the defaults. Optional Greek approximations and a limited Hebrew clarity experiment are available. Biblical Aramaic audio is not supported.');
++ const block=el('div'),hint=el('p','Live narration is generated on this device; the first model download needs internet. Prerecorded narration streams or plays saved clips. Earlier Koine is the default experimental Greek approximation; Modern Greek and Historical vowels remain available. Original Hebrew and optional selected-word clarity remain available. Biblical Aramaic audio is not supported.');
   const label=el('label','Read aloud '),choice=el('select');
 - for(const [value,title] of [['english-mt','English — Hebrew MT translation'],['english-lxx','English — Greek LXX translation'],['greek','Greek — Swete LXX (experimental modern pronunciation)'],['hebrew','Hebrew — MT (experimental modern pronunciation)']])choice.add(new Option(title,value));
 +  const greekPronunciationLabel=el('label','Greek pronunciation '),greekPronunciation=el('select');
-+  const greekPronunciationKey='directbible:greek-pronunciation-v1',greekPronunciationModes=["modern", "roman-vowels-approx", "earlier-stops-approx"];
-+  for(const [id,name] of [["modern", "Modern (default)"], ["roman-vowels-approx", "Historical vowels (experimental)"], ["earlier-stops-approx", "Earlier Koine approximation (experimental)"]])greekPronunciation.add(new Option(name,id));
-+  const readGreekPronunciation=()=>{try{const v=win.localStorage.getItem(greekPronunciationKey);return greekPronunciationModes.includes(v)?v:'modern'}catch{return 'modern'}};
++  const greekPronunciationKey='directbible:greek-pronunciation-v1',greekPronunciationModes=["earlier-stops-approx", "roman-vowels-approx", "modern"];
++  for(const [id,name] of [["earlier-stops-approx", "Earlier Koine approximation (default · experimental)"], ["roman-vowels-approx", "Historical vowels approximation (experimental)"], ["modern", "Modern Greek"]])greekPronunciation.add(new Option(name,id));
++  const readGreekPronunciation=()=>{try{const v=win.localStorage.getItem(greekPronunciationKey);return greekPronunciationModes.includes(v)?v:'earlier-stops-approx'}catch{return 'earlier-stops-approx'}};
 +  greekPronunciation.value=readGreekPronunciation();greekPronunciationLabel.append(greekPronunciation);
 +  const hebrewPronunciationLabel=el('label','Hebrew pronunciation '),hebrewPronunciation=el('select');
 +  const hebrewPronunciationKey='directbible:hebrew-clarity-v2';
@@ -62,7 +62,7 @@
   delivery.box.after(enhancement.row);
   let worker,loadedPocket,exchangeCount=0,clipURL,navObserver,sequence=0,paused=false;
 - let position=-1,queueLength=0,jump=null,endClip=null,retryAt=null,marked=null,activeVoice='',activeSource='',activeVerses=[];
-+ let position=-1,queueLength=0,jump=null,endClip=null,retryAt=null,marked=null,activeVoice='',activeSource='',activeGreekPronunciation='modern',activeHebrewPronunciation='original',activeVerses=[];
++ let position=-1,queueLength=0,jump=null,endClip=null,retryAt=null,marked=null,activeVoice='',activeSource='',activeGreekPronunciation='earlier-stops-approx',activeHebrewPronunciation='original',activeVerses=[];
   function describePassage(){
    passageText.textContent=doc.querySelector('#passage-query')?.value.trim()||chapterLabel().filter(Boolean).join(' ')||'Selected passage';
   }

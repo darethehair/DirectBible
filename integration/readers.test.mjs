@@ -6,6 +6,8 @@ import {verifyCompactNarrationFollow} from './compact-narration-follow.test.mjs'
 import {verifyRecordedMTPilot} from './recorded-mt-pilot.test.mjs';
 import {gzipSync,gunzipSync} from "node:zlib";
 import {createHash} from "node:crypto";
+import {verifyBiblicalFamilies} from './biblical-families-browser.test.mjs';
+import {verifyChristChart} from './christ-chart-browser.test.mjs';
 import {verifyHebrewCalendar} from "./hebrew-calendar-browser.test.mjs";
 import {verifyUnavailableNarrator} from './narrator-unavailable.test.mjs';
 import {verifyConnectionMarkers} from './connection-markers.test.mjs';
@@ -649,6 +651,8 @@ self.onmessage=({data:d})=>{
    }
  }
  await verifyHebrewCalendar(browser,root);
+ await verifyChristChart(browser,root);
+ await verifyBiblicalFamilies(browser,root);
  // World Context uses one chronological scale, with independently filterable lanes.
  for(const width of [1280,390]){
    const wc=await browser.newContext({viewport:{width,height:900},colorScheme:width===390?'dark':'light',serviceWorkers:'block'});
@@ -961,7 +965,7 @@ self.onmessage=({data:d})=>{
     await frame.getByRole('button',{name:'Charts',exact:true}).click();
     const menu=frame.getByRole('dialog',{name:'Charts'});
     await menu.waitFor();
-    assert.equal(await menu.locator('.db-chart-card').count(),10);
+    assert.equal(await menu.locator('.db-chart-card').count(),12);
     assert.ok(await menu.getByRole('button',{name:'Biblical Manuscripts',exact:true}).isVisible());
     assert.equal(await menu.locator('.db-chart-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width===390?1:2);
     assert.ok(await menu.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Chart menu must not scroll sideways');
