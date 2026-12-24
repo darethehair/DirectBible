@@ -10,7 +10,7 @@
    for(const [key,node] of v.rows){const row=state.categories[key];if(!row){node.textContent='Not verified';continue}
     const verified=row.ready??0,total=row.total??0;node.textContent=(verified===total&&total?'Ready':verified?'Partial':'Not downloaded')+' · '+verified+'/'+total+' · '+mb(row.bytes||0)+(notes[key]?' · '+notes[key]:'');}}
  }
- function makeView(doc,container,startup=false){
+ function makeView(doc,container){
   if(container.querySelector(':scope > #db-offline-availability'))return;
   const box=doc.createElement('details');box.id='db-offline-availability';box.className='db-offline-availability';box.style.cssText='box-sizing:border-box;border:1px solid var(--line,#777);border-radius:8px;padding:.45rem .65rem;margin:.5rem 0;color:var(--ink,inherit);background:var(--paper,transparent);font:inherit;min-width:0';
   const title=doc.createElement('summary');title.textContent='Offline availability';box.append(title);
@@ -48,8 +48,17 @@
    const status=doc.getElementById('wordStatus');if(status)status.textContent='NT concordance index is not completely available offline. Reconnect and prepare NT concordance and search in Offline availability.';
   }
  },true)}
- const rootStartup=document.getElementById('startup');if(rootStartup){const top=document.createElement('div');top.id='db-offline-startup';top.style.cssText='max-width:62rem;margin:.5rem auto;width:calc(100% - 1.5rem)';rootStartup.before(top);makeView(document,top,true);
-  const sync=()=>{top.hidden=rootStartup.hidden};new MutationObserver(sync).observe(rootStartup,{attributes:true,attributeFilter:['hidden']});sync()}
+ // Normal preparation lives in the reader's Settings & tools. Only a
+ // resource warning can open an independent recovery panel if the reader is
+ // inaccessible (for example, a partially prepared book while disconnected).
+ let recovery;
+ function openRecovery(){
+  if(!recovery){
+   recovery=document.createElement('dialog');recovery.id='db-offline-recovery';recovery.setAttribute('aria-label','Offline options');recovery.style.cssText='box-sizing:border-box;max-width:min(94vw,62rem);max-height:90dvh;overflow:auto;width:100%;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:1rem';
+   const dismiss=document.createElement('button');dismiss.type='button';dismiss.textContent='Close offline options';dismiss.onclick=()=>recovery.close();recovery.append(dismiss);document.body.append(recovery);makeView(document,recovery)
+  }
+  const box=recovery.querySelector('#db-offline-availability');box.open=true;if(!recovery.open)recovery.showModal()
+ }
  const frame=document.getElementById('reader');let inFrame;
  function mount(){try{const d=frame.contentDocument;if(!d?.body)return;const attempt=()=>{const settings=d.getElementById('db-settings');if(settings)makeView(d,settings);bindSelectiveSearch(d)};inFrame?.disconnect();inFrame=new MutationObserver(attempt);inFrame.observe(d.body,{childList:true,subtree:true});attempt()}catch{}}
  frame?.addEventListener('load',mount);mount();
@@ -123,7 +132,7 @@
    message('Downloading cleared Scroll photographs…');const result=await query(registration.active,'DB_ROOT_FETCH_PHOTOS');if(!result?.categories){await showReady(await query(registration.active));throw Error(result?.message||'Scroll photograph download interrupted. Existing verified files are retained; retry to continue.')}await showReady(result);
   }catch(e){message(e.message)}finally{state.busy=false;update();void storage()}}
  if(!sw){message('Offline preparation unavailable in this browser.');return}
- const warning=document.createElement('div');warning.hidden=true;warning.setAttribute('role','status');warning.style.cssText='padding:.6rem 1rem;background:var(--paper,#fff9ed);border:1px solid var(--line,#b58949);color:var(--ink,#332b20)';const msg=document.createElement('span'),close=document.createElement('button'),options=document.createElement('button');close.type=options.type='button';close.textContent='Dismiss';options.textContent='Offline options';close.onclick=()=>warning.hidden=true;options.onclick=()=>{location.hash='#picker';warning.hidden=true};warning.append(msg,options,close);document.body.prepend(warning);
+ const warning=document.createElement('div');warning.hidden=true;warning.setAttribute('role','status');warning.style.cssText='padding:.6rem 1rem;background:var(--paper,#fff9ed);border:1px solid var(--line,#b58949);color:var(--ink,#332b20)';const msg=document.createElement('span'),close=document.createElement('button'),options=document.createElement('button');close.type=options.type='button';close.textContent='Dismiss';options.textContent='Offline options';close.onclick=()=>warning.hidden=true;options.onclick=()=>{openRecovery();warning.hidden=true};warning.append(msg,options,close);document.body.prepend(warning);
  function updateRouteWarning(){
   const key=location.hash.match(/^#(nt|ot)(?:\/|$)/)?.[1];
   const wanted=key==='nt'?'nt-reading':key==='ot'?(new URLSearchParams(location.hash.split('?')[1]||'').get('witnesses')?.includes('scroll')?'scroll':'ot-reading'):null;
