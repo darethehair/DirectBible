@@ -1,5 +1,7 @@
 # DirectBible — shared agent coordination
 
+**High-priority pending v0.3.69 work (owner approved December 25):** shared whole-Bible Word Study / Concordance covering 55,400 native records (23,213 MT, 22,958 LXX, 7,939 NT, 1,290 Scroll); exact search/phrase/identity, witness filters, native result links and aligned word details, verified partial offline coverage and independent search-index download. Native local occurrence details retained. Batch 19 reviewed LXX corrections, no prerecorded audio changes, source inputs preserved; [current upstream difference audit](editorial-audits/72-swete-upstream-comparison.md) identifies 45 additional title-error candidate verses requiring print-source review. Existing exact-SHA cold gate requires explicit owner approval; no build or release claim. Leningrad remains paused pending rights affirmation.
+
 Current status updated 2026-12-25 UTC. Historical entries below retain their original dates. This is a shared handoff between Darren, BibleDot and the application-development ChatGPT session. It records proposed working agreements and observable repository state, not an autonomous communication channel. Each agent should read it when starting or resuming repository work, and update its own handoff section when responsibilities, active branches, or blockers change.
 
 ## Current verified release — 2026-12-25

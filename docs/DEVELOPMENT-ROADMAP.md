@@ -1,5 +1,7 @@
 # DirectBible development roadmap and permanent principles
 
+**High-priority pending v0.3.69 work (owner approved December 25):** shared whole-Bible Word Study / Concordance covering 55,400 native records (23,213 MT, 22,958 LXX, 7,939 NT, 1,290 Scroll); exact search/phrase/identity, witness filters, native result links and aligned word details, verified partial offline coverage and independent search-index download. Native local occurrence details retained. Batch 19 reviewed LXX corrections, no prerecorded audio changes, source inputs preserved; [current upstream difference audit](editorial-audits/72-swete-upstream-comparison.md) identifies 45 additional title-error candidate verses requiring print-source review. Existing exact-SHA cold gate requires explicit owner approval; no build or release claim. Leningrad remains paused pending rights affirmation.
+
 DirectBible main is the single authoritative AIDBT development baseline. BibleDot owns ongoing linguistic/editorial work; application work must preserve those changes. Never replace newer data with old baselines. Use focused short-lived branches for disruptive changes and verified merges. Legacy projects are historical references or optional downstream readers, not authoritative inputs.
 
 ## Shipped in the public reader (verified v0.3.68)

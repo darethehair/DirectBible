@@ -1,5 +1,7 @@
 # DirectBible developer handoff
 
+**High-priority pending v0.3.69 work (owner approved December 25):** shared whole-Bible Word Study / Concordance covering 55,400 native records (23,213 MT, 22,958 LXX, 7,939 NT, 1,290 Scroll); exact search/phrase/identity, witness filters, native result links and aligned word details, verified partial offline coverage and independent search-index download. Native local occurrence details retained. Batch 19 reviewed LXX corrections, no prerecorded audio changes, source inputs preserved; [current upstream difference audit](editorial-audits/72-swete-upstream-comparison.md) identifies 45 additional title-error candidate verses requiring print-source review. Existing exact-SHA cold gate requires explicit owner approval; no build or release claim. Leningrad remains paused pending rights affirmation.
+
 **Start here when taking over development.** This is a navigation and recovery guide, not a second specification or permission to publish. The current [AGENTS.md](../AGENTS.md), [coordination and mandatory CI policy](AGENT-COORDINATION.md), [roadmap](DEVELOPMENT-ROADMAP.md), rights records, and exact release workflow take precedence. Historical notes remain useful evidence, not instructions to resume an obsolete deployment. The project owner must approve new cold audits, new external communications, changes to release safeguards, and disputed-source publication.
 
 ## 1. Identify the authoritative checkout

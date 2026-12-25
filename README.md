@@ -1,4 +1,6 @@
 <div align="center">
+**Pending candidate v0.3.69:** unified whole-Bible Word Study / Concordance and 19 independently reviewed LXX corrections; no MT/NT or recordings changed. Requires separately authorized exact cold release gate; no hosted build started.
+
 
 # DirectBible
 
