@@ -1,5 +1,5 @@
 <div align="center">
-**Pending candidate v0.3.69:** unified whole-Bible Word Study / Concordance and 70 independently reviewed LXX verse corrections; no MT/NT or recordings changed. The first exact gate stopped before the cold audit due to a stale reading-plan index binding; the successor requires separate exact cold authorization.
+**Pending candidate v0.3.69:** unified whole-Bible Word Study / Concordance and 70 independently reviewed LXX verse corrections; no MT/NT or recordings changed. The repaired candidate passed the cold editorial audit, EPUB and narration checks but failed a later offline dialog test. [Exact owner-approved audit recovery](docs/editorial-audits/75-v69-late-failure-recovery.md); the corrected candidate still requires all remaining verification and deployment.
 
 
 # DirectBible

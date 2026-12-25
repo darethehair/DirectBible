@@ -1,0 +1,44 @@
+# v0.3.69 exact cold audit recovery (pending verification)
+
+The project owner approved recovery of the **specific** editorial evidence on
+2026-12-25. The candidate remains unpublished until the normal full gate,
+including the offline browser checks, and public verification pass.
+
+- [First repaired source](https://github.com/darethehair/DirectBible/commit/1660a31cd1fd626b3fedb17cb9d51d7ee77257c3),
+  [owner-dispatched first-attempt run 51792552741](https://github.com/darethehair/DirectBible/actions/runs/51792552741),
+  stage job 160117107567.
+- Native readers, cold editorial at both 1280 and 390 px, cache save, native
+  evidence upload, EPUBCheck, independent rendering, compressed reader and
+  actual streaming narration all passed. The job failed later at step 39,
+  `integration/offline/offline-browser.test.mjs:66`: an open native
+  `#labPanel` modal blocked a pointer click on the unified search button.
+  The release preparation step was skipped. The failure is not a release pass.
+- Repair: dismiss the existing native word-study modal with its actual Close
+  button and wait for it to be hidden before clicking unified Word Study /
+  Concordance. All subsequent offline coverage, alignment, native search
+  and both-reader tests remain intact. Syntax checked, and actual public
+  predecessor's native dialog dismissal verified through the root Jude Compact
+  route. The complete candidate browser suite still requires the hosted gate.
+- Exact native digest:
+  `3dbbd8da173c13e259c7c59f7cb017dfe180dc873a72bc925f821e2c164ffd3b`;
+  exact full legacy digest:
+  `9b3ffe0b42f8bfc06b65de968f7bf31ad8f5a5e8fc7af492eb06a82340c77281`.
+  [Native receipt artifact](https://github.com/darethehair/DirectBible/actions/runs/51792552741/artifacts/17852842290)
+  ZIP SHA-256
+  `83334e06ff2b3d871a5d74818478dbe6aed6307ef61de04bee73e047cab91ded`;
+  locally downloaded bytes matched, one receipt reported both audited widths.
+- `integration/editorial_evidence.py` admits this one exact original
+  receipt only after independent current native input fingerprint equality,
+  exact authenticated owner/first-attempt producer metadata, the pinned
+  artifact checksum, all original steps 1–38 (including two expected skips),
+  both passed editorial viewports and evidence upload, the sole later failure
+  at offline step 39, and release preparation skipped. No synthesized marker,
+  arbitrary failed run, missing or changed proof, or changed reader input is
+  admitted. `tests/test_v69_late_editorial_evidence.py` passes using the
+  authentic receipt bytes and API metadata fixtures, including 27 rejection
+  cases. This is not a change to the workflow YAML, immutable source,
+  translation, voice data or release gates.
+- The next exact source must run the ordinary reuse-only full verification
+  under its existing 20-minute ceiling. No cold retry by default. All other
+  verification steps and exact public artifact checks remain required. If
+  native input or runner fingerprint changes, stop rather than repeat cold.

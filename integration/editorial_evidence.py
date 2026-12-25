@@ -108,6 +108,76 @@ def verified_job(api,run_id,sha,branch,attempt,new):
     matches=[j for j in jobs if job_ok(j,run_id,sha,branch,new)]
     return matches[0] if len(matches)==1 else None
 
+# Owner-authorized exact v0.3.69 recovery (2026-12-25). The cold audit
+# completed and was saved before the unrelated final offline dialog test
+# failed. This is NOT an admission of a failed release, a new cold marker,
+# or a general allowance for unsuccessful producer jobs. The new candidate
+# must independently match the native input digest and rerun all other gates.
+V69_LATE_FAILURE = {
+    'run': 51792552741, 'attempt': 1, 'job': 160117107567,
+    'sha': '1660a31cd1fd626b3fedb17cb9d51d7ee77257c3',
+    'branch': 'release/full/1660a31cd1fd626b3fedb17cb9d51d7ee77257c3',
+    'digest': '3dbbd8da173c13e259c7c59f7cb017dfe180dc873a72bc925f821e2c164ffd3b',
+    'artifact': 17852842290,
+    'checksum': 'sha256:83334e06ff2b3d871a5d74818478dbe6aed6307ef61de04bee73e047cab91ded',
+}
+
+def exact_late_failure_job(api, artifact, expected):
+    p = V69_LATE_FAILURE
+    if (artifact.get('id') != p['artifact'] or artifact.get('digest') != p['checksum'] or
+        expected != receipt(p['digest'],p['run'],p['attempt'],p['sha'],p['branch'])):
+        return None
+    run = get(api, f"/actions/runs/{p['run']}")
+    branch = p['branch']
+    if not (run.get('id') == p['run'] and run.get('run_attempt') == p['attempt']
+            and run.get('head_sha') == p['sha'] and run.get('head_branch') == branch
+            and run.get('workflow_id') == WORKFLOW_ID
+            and run.get('repository',{}).get('id') == REPOSITORY_ID
+            and run.get('head_repository',{}).get('id') == REPOSITORY_ID
+            and run.get('event') == 'workflow_dispatch'
+            and run.get('path') in (proof.WORKFLOW_PATH,proof.WORKFLOW_PATH+'@'+branch)
+            and run.get('actor',{}).get('login','').lower() == 'darethehair'
+            and run.get('triggering_actor',{}).get('login','').lower() == 'darethehair'
+            and run.get('status') == 'completed' and run.get('conclusion') == 'failure'):
+        return None
+    jobs = api.list(f"/actions/runs/{p['run']}/attempts/{p['attempt']}/jobs",'jobs')
+    if len(jobs) != 1:
+        return None
+    job = jobs[0]
+    if not (job.get('id') == p['job'] and job.get('run_id') == p['run']
+            and job.get('head_sha') == p['sha'] and job.get('head_branch') == branch
+            and job.get('name') == proof.JOB_KEY and job.get('status') == 'completed'
+            and job.get('conclusion') == 'failure'):
+        return None
+    rows = job.get('steps',[])
+    if (type(rows) is not list or any(type(s.get('number')) is not int for s in rows)
+            or len({s['number'] for s in rows}) != len(rows)):
+        return None
+    by_number = {s['number']:s for s in rows}
+    # Exact first-attempt workflow sequence, including the two expected skips.
+    # Any changed, absent, cancelled or earlier failed step invalidates proof.
+    for n in range(1,39):
+        step = by_number.get(n,{})
+        if (step.get('status') != 'completed' or
+                step.get('conclusion') != ('skipped' if n in (5,23) else 'success')):
+            return None
+    required = {2:'Require owner authorization for this exact full run',
+                20:'Test native readers', 24:COLD,25:SAVE,26:RECORD,27:UPLOAD,
+                30:'Validate actual EPUB downloads with W3C EPUBCheck',
+                33:'Render EPUBs in an independent reading engine',
+                36:'Compress verified NT deployment and retest browser',
+                38:'Verify actual streaming narration in browser'}
+    if not all(by_number[n].get('name') == name for n,name in required.items()):
+        return None
+    if not (all(s.get('status') == 'completed' and s.get('conclusion') in
+                ('success','skipped','failure') for s in rows)
+            and [s['number'] for s in rows if s.get('conclusion') == 'failure'] == [39]
+            and by_number[39].get('name') == 'Stage explicit unified offline adapter and run offline browser checks'
+            and by_number.get(40,{}).get('name') == 'Prepare complete verified release'
+            and by_number[40].get('conclusion') == 'skipped'):
+        return None
+    return job
+
 def receipt(digest,run_id,attempt,sha,branch):
     return dict(schema=1,execution='cold-full',digest=digest,run_id=run_id,
                 attempt=attempt,sha=sha,branch=branch,widths=[1280,390],
@@ -141,6 +211,8 @@ def candidate(api,artifact,digest,current_run):
     if set(value)!=set(expected) or any(type(value[k]) is not type(v) or value[k]!=v for k,v in expected.items()) or any(type(w) is not int for w in value['widths']):
         return False
     job=verified_job(api,rid,expected['sha'],expected['branch'],expected['attempt'],True)
+    if not job:
+        job=exact_late_failure_job(api,artifact,expected)
     if not job:
         return False
     created=proof.timestamp(artifact['created_at'])
@@ -241,7 +313,10 @@ def main(argv):
         if result is None:
             print('Native editorial evidence: no verified equivalent cold pass; full audit required.')
             return 1
-        print(f'Native editorial evidence: verified both viewports from successful run {result}.')
+        if result == V69_LATE_FAILURE['run']:
+            print(f'Native editorial evidence: verified both viewports from run {result}; its later offline check failed and must be rerun.')
+        else:
+            print(f'Native editorial evidence: verified both viewports from successful run {result}.')
     elif cmd=='emit' and len(args)==4:
         emit(*args)
     else:

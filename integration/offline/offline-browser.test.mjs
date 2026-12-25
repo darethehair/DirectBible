@@ -63,6 +63,9 @@ try{
   // Existing native concordance remains explicitly unavailable; unified search
   // can use only the verified downloaded native NT reading records, with
   // all three other witness coverages honestly zero.
+  const nativeWordDialog=f.locator('#labPanel');
+  await nativeWordDialog.getByRole('button',{name:'Close',exact:true}).click();
+  await nativeWordDialog.waitFor({state:'hidden'});
   await f.locator('#db-unified-word-search').click();
   const word=p.getByRole('dialog',{name:'Word Study / Concordance'});
   await word.locator('#db-word-query').fill('immanuel');
@@ -131,3 +134,4 @@ try{
  await verifyPronunciationFinal(browser,root);
  await verifyUnifiedSearch(browser,root);
 }finally{await browser.close();await removeRecordedFixtures()}
+
