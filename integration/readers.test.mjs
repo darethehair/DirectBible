@@ -1696,7 +1696,8 @@ with zipfile.ZipFile(sys.argv[1]) as z:
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#verse-select")?.value==="2");
  await frame.locator("#directbible-verses").getByRole("button",{name:"1",exact:true}).click();
  await page.waitForFunction(()=>document.querySelector("#reader").contentDocument.querySelector("#verse-select")?.value==="1");
- await frame.getByText("Scripture lookup",{exact:true}).first().waitFor();
+ await frame.locator('label[for="passage-query"]').waitFor();
+ assert.equal((await frame.locator('label[for="passage-query"]').textContent()).trim(),"Passage lookup");
  const otTools=frame.locator(".lab-tools");
  await otTools.getByRole("button",{name:"Listen",exact:true}).click();
  const otListen=frame.locator("#db-ot-listen[open]");
