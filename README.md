@@ -1,6 +1,4 @@
 <div align="center">
-**Pending candidate v0.3.69:** unified whole-Bible Word Study / Concordance and 19 independently reviewed LXX corrections; no MT/NT or recordings changed. Requires separately authorized exact cold release gate; no hosted build started.
-
 
 # DirectBible
 
@@ -8,7 +6,7 @@
 
 **66 books · 1,189 chapters · Hebrew, Aramaic and Greek**
 
-**Current verified live version: v0.3.68** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/80b6f06150dab65d588dd0c744cca70b4375bd4b)
+**Current verified live version: v0.3.69** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/12b35fedb56e62abd5d9394b17417f8320220ea6)
 
 [**📖 Open the Bible reader →**](https://darethehair.github.io/DirectBible/)
 
@@ -17,6 +15,10 @@
 [Old Testament](https://darethehair.github.io/DirectBible/#ot/genesis/1/1?reading=parallel) · [New Testament](https://darethehair.github.io/DirectBible/#nt/john/1/1) · [Divine Names](https://darethehair.github.io/DirectBible/#charts/divine-names) · [Historical Jerusalem](https://darethehair.github.io/DirectBible/#charts/jerusalem/temple)
 
 </div>
+
+## Current release (v0.3.69)
+
+Unified whole-Bible Word Study / Concordance covers 55,400 native MT, LXX, NT and Scroll records, with independent witness filters and verified partial offline coverage. Seventy independently reviewed Greek LXX verse corrections are included; MT, NT, Scroll and recorded audio are unchanged. [Verification and recovery record](docs/editorial-audits/75-v69-late-failure-recovery.md). The public version is verified online; a retained old-data cache in an existing Firefox profile remains an upgrade issue, tracked in the [roadmap](docs/DEVELOPMENT-ROADMAP.md).
 
 ## Offline availability placement (v0.3.65)
 
