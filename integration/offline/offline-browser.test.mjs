@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createRecordedFixtures,removeRecordedFixtures,verifyDownloadBooks,verifyDownloadedPlayback} from './recorded-offline.test.mjs';
 import {verifyPronunciationFinal} from '../pronunciation-final.test.mjs';
+import {verifyUnifiedSearch} from './word-search-browser.test.mjs';
 // Runs on the exact final staged app after the existing native/editorial and
 // live narration tests. Does not modify or replace any of those checks.
 console.log(execFileSync(process.execPath,['integration/offline/model-files.test.mjs'],{encoding:'utf8'}).trim());
@@ -58,9 +59,23 @@ try{
   const proof=await p.evaluate(async()=>{const inv=await(await fetch('offline-inventory.json')).json(),base=new URL('./',location.href),key=(await caches.keys()).find(k=>k.startsWith('directbible-root-'+inv.version+'-')),cache=await caches.open(key),stored=new Set((await cache.keys()).map(r=>new URL(r.url).pathname.slice(base.pathname.length)));return{all:inv.files.filter(f=>!f.optional&&f.packages.includes('nt-reading')).every(f=>stored.has(f.path)),concordance:stored.has('nt/concordance-index.json'),ot:stored.has('ot/corpus/index.json')}});
   assert.deepEqual(proof,{all:true,concordance:false,ot:false});
   await granular.setOffline(true);await p.close();p=await granular.newPage();await p.goto(root+'#nt/jude/1?view=compact');let f=p.frameLocator('#reader');await f.getByText(/Jude, a servant of Jesus Christ/).filter({visible:true}).first().waitFor({timeout:30000});
-  const settings=f.locator('#db-settings');if(!await settings.evaluate(x=>x.open))await settings.locator(':scope > summary').click();const offline=f.locator('#db-offline-availability');await offline.locator(':scope > summary').click();await offline.getByText(/Verified NT reading and study offline package/).waitFor({timeout:30000});await offline.locator(':scope > summary').click();await f.getByRole('button',{name:'Word study',exact:true}).click();await f.locator('#wordQuery').fill('love');await f.getByRole('button',{name:'Find verses',exact:true}).click();await f.getByText(/concordance index is not completely available offline/i).waitFor({timeout:30000});
+  const settings=f.locator('#db-settings');if(!await settings.evaluate(x=>x.open))await settings.locator(':scope > summary').click();const offline=f.locator('#db-offline-availability');await offline.locator(':scope > summary').click();await offline.getByText(/Verified NT reading and study offline package/).waitFor({timeout:30000});await offline.locator(':scope > summary').click();await f.getByRole('button',{name:'Current-reader word details',exact:true}).click();await f.locator('#wordQuery').fill('love');await f.getByRole('button',{name:'Find verses',exact:true}).click();await f.getByText(/concordance index is not completely available offline/i).waitFor({timeout:30000});
+  // Existing native concordance remains explicitly unavailable; unified search
+  // can use only the verified downloaded native NT reading records, with
+  // all three other witness coverages honestly zero.
+  await f.locator('#db-unified-word-search').click();
+  const word=p.getByRole('dialog',{name:'Word Study / Concordance'});
+  await word.locator('#db-word-query').fill('immanuel');
+  await word.getByRole('button',{name:'Search',exact:true}).click();
+  await word.getByText(/^1 matching native verse$/).waitFor({timeout:120000});
+  assert.equal(await word.locator('#db-word-coverage').getByText(/Greek NT: Complete/).count(),1);
+  assert.equal(await word.locator('#db-word-coverage').getByText(/Not searched/).count(),3);
+  assert.equal(await word.locator('[data-native-id]').first().getAttribute('data-native-id'),'nt/matthew/1/23');
+  await word.locator('[data-native-id]').getByRole('button',{name:'Aligned words'}).click();
+  await word.locator('.ws-token').first().waitFor({timeout:20000});
+  await word.getByRole('button',{name:'Done',exact:true}).click();
   await granular.setOffline(false);p.on('dialog',d=>d.accept());box=await openPrefs();await box.getByRole('button',{name:'Prepare NT concordance and search',exact:true}).click();await box.getByRole('button',{name:'Verify NT concordance and search',exact:true}).waitFor({timeout:120000});
-  await granular.setOffline(true);await p.close();p=await granular.newPage();await p.goto(root+'#nt/jude/1?view=compact');f=p.frameLocator('#reader');await f.getByText(/Jude, a servant of Jesus Christ/).filter({visible:true}).first().waitFor({timeout:30000});if(!await f.locator('#db-settings').evaluate(x=>x.open))await f.locator('#db-settings > summary').click();await f.getByRole('button',{name:'Word study',exact:true}).click();await f.locator('#wordQuery').fill('love');await f.getByRole('button',{name:'Find verses',exact:true}).click();await f.locator('#wordResults li').first().waitFor({timeout:30000});assert.match(await f.locator('#wordResults li').first().innerText(),/love/i);
+  await granular.setOffline(true);await p.close();p=await granular.newPage();await p.goto(root+'#nt/jude/1?view=compact');f=p.frameLocator('#reader');await f.getByText(/Jude, a servant of Jesus Christ/).filter({visible:true}).first().waitFor({timeout:30000});if(!await f.locator('#db-settings').evaluate(x=>x.open))await f.locator('#db-settings > summary').click();await f.getByRole('button',{name:'Current-reader word details',exact:true}).click();await f.locator('#wordQuery').fill('love');await f.getByRole('button',{name:'Find verses',exact:true}).click();await f.locator('#wordResults li').first().waitFor({timeout:30000});assert.match(await f.locator('#wordResults li').first().innerText(),/love/i);
   console.log('Granular app/reading package, deliberate absent concordance, exact independent addition and disconnected actual search verified');
  }finally{await granular.close()}
  createRecordedFixtures();
@@ -70,7 +85,7 @@ try{
  if(!await settings.evaluate(n=>n.open))await settings.locator(':scope > summary').click();
  const sec=f.locator('#db-offline-availability');await sec.locator(':scope > summary').click();
  await sec.getByRole('button',{name:'Prepare offline'}).click();await sec.getByText(/Verified core offline ready/).waitFor({timeout:120000});
- assert.equal(await sec.getByText(/Ready ·/).count(),7);
+ assert.equal(await sec.getByText(/Ready ·/).count(),8);
  assert.ok(await sec.getByText(/Not downloaded · 0\/1335/).isVisible());
  const model=sec.locator('#db-offline-models');await model.locator(':scope > summary').click();
  await model.getByText(/^Not downloaded ·/).first().waitFor({timeout:30000});
@@ -81,7 +96,7 @@ try{
  console.log('Four optional model/encoder groups, honest missing-file statuses, no automatic model download.');
 
  await sec.getByRole('button',{name:'Download Scroll photographs'}).click();await sec.getByText(/Ready · 1335\/1335/).waitFor({timeout:120000});
- assert.equal(await sec.getByText(/Ready ·/).count(),8);
+ assert.equal(await sec.getByText(/Ready ·/).count(),9);
  const scopes=await p.evaluate(async()=>({scopes:(await navigator.serviceWorker.getRegistrations()).map(r=>r.scope),control:navigator.serviceWorker.controller?.scriptURL}));
  assert.deepEqual(scopes.scopes,[root]);assert.equal(scopes.control,root+'sw.js');
  await verifyDownloadBooks(p,root);
@@ -103,7 +118,16 @@ try{
  await q.goto(root+'#charts/manuscripts/leningrad');await q.getByRole('heading',{name:'Leningrad Codex',exact:true}).waitFor({timeout:30000});await q.locator('#bm-profile').getByText('Photographs rights-blocked',{exact:true}).waitFor();
  console.log('Unified offline core and optional Scroll photographs verified in disconnected new page; actual NT, MT, LXX, Scroll and manuscript catalogue');
  await q.goto(root+'#nt/jude/1?view=compact');await verifyDownloadedPlayback(q,root);
+ // Full offline core includes the new compact all-witness search index.
+ await q.goto(root+'#picker');await q.locator('#db-picker-word-search').click();
+ const wordAll=q.getByRole('dialog',{name:'Word Study / Concordance'});
+ await wordAll.locator('#db-word-query').fill('immanuel');
+ await wordAll.getByRole('button',{name:'Search',exact:true}).click();
+ await wordAll.getByText(/^6 matching native verses$/).waitFor({timeout:120000});
+ assert.equal(await wordAll.locator('#db-word-coverage').getByText(/Complete/).count(),4);
+ await wordAll.getByRole('button',{name:'Done',exact:true}).click();
  await c.close();
  // Additive final-staged playback routing checks; retain every existing test.
  await verifyPronunciationFinal(browser,root);
+ await verifyUnifiedSearch(browser,root);
 }finally{await browser.close();await removeRecordedFixtures()}

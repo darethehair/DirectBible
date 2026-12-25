@@ -10,6 +10,8 @@ import re
 import subprocess
 from pathlib import Path
 from mt_titles import apply_names, cat
+from swete_print_errata import load as load_print_errata, transform as transform_print_errata
+from reading_plan_binding import bind_plan_index
 
 def require(condition, message):
     if not condition:
@@ -6028,6 +6030,8 @@ def apply(base,out,pins):
     metadata=read(Path(__file__).with_name('swete-metadata-corrections.json'))
     prose=read(Path(__file__).with_name('prose-duplicate-corrections.json'))
     corrected_prose=set()
+    print_errata=load_print_errata()
+    applied_print_errata=set()
     extra_prose=read(Path(__file__).with_name('reviewed-prose-corrections.json'))
     kept_prose=set()
     stripped_metadata=lambda t: [{**{k:v for k,v in w.items() if k not in ('morphology','components')},
@@ -6036,6 +6040,7 @@ def apply(base,out,pins):
     # Derive the release-specific native-ID → shard map from the same
     # validated inputs being edited. Shard ordinals survive content renaming.
     part_by_id={}
+    mt_plan_counts={}
     for ordinal,part in enumerate(idx['parts']['verses']):
         key='ot/corpus/'+part['file']
         require(re.fullmatch(r'verses-[0-9a-f]{64}\.json\.gz',part['file']),key)
@@ -6115,10 +6120,20 @@ def apply(base,out,pins):
                 rewrite(v,'direct',edits)
                 did_change=True
             title=apply_names(v,rewrite,require,tally)
-            if not (did_change or title): continue
+            if ref.startswith("mt/wlc/"):
+                mt_plan_counts[ref]=len(v["layers"]["direct"]["text"].split())
+            if not (did_change or title or ref in print_errata): continue
             require(ref not in changed,ref)
-            require(original_identity()==pinned,(ref,'pinned source changed'))
+            require(original_identity()==pinned,(ref,'ordinary editorial stage changed pinned source'))
             validate_ot(v)
+            if ref in print_errata:
+                spec=print_errata[ref]
+                corrected=transform_print_errata(v,spec)
+                require(transform_print_errata(corrected,spec,reverse=True)==v,(ref,'print errata not reversible'))
+                v.clear()
+                v.update(corrected)
+                validate_ot(v)
+                applied_print_errata.add(ref)
             changed.add(ref);found.append(ref)
         if not found: continue
         zr=gzip.compress(dump(rows),compresslevel=6,mtime=0)
@@ -6132,6 +6147,8 @@ def apply(base,out,pins):
     manifest['mt_title_occurrences']={k:v for k,v in names.items() if k}
     manifest['mt_title_edits']={' / '.join(k):v for k,v in sorted(tally.items())}
     manifest['swete_metadata_corrections']=sorted(corrected_meta)
+    require(applied_print_errata==set(print_errata),'incomplete print errata')
+    manifest['swete_print_errata']={ref:{k:print_errata[ref][k] for k in ('before_sha256','after_sha256','print_evidence')} for ref in sorted(applied_print_errata)}
     require(corrected_prose=={r['remove'] for rows in prose.values() for r in rows},'incomplete duplicate-word corrections')
     manifest['removed_redundant_supplied_tokens']=sorted(corrected_prose)
     require(kept_prose=={r['remove'] for rows in extra_prose.values() for r in rows},'incomplete reviewed prose edits')
@@ -6143,6 +6160,10 @@ def apply(base,out,pins):
     idx['passageParts']=[part_by_id[v['id']][0] for v in nav]
     files[ck]=dump(idx)
     manifest['ot_index']={'input':sha(idxraw),'output':sha(files[ck])}
+    if (out/'index.html').is_file():
+        shell=(out/'index.html').read_bytes()
+        files['index.html'],manifest['reading_plan_binding']=bind_plan_index(shell,files[ck],mt_plan_counts)
+        print('Verified reading plan weights for',len(mt_plan_counts),'MT records; bound exact staged index.')
     for key in ('nt/sw.js','ot/sw.js'):
         raw=(base/key).read_bytes()
         require(sha(raw)==pins['files'][key],key)

@@ -46,7 +46,30 @@ for rel in ('nt/audio-player.js','nt/live-greek.mjs','nt/gui-lab/player.generate
 from importlib.util import spec_from_file_location,module_from_spec
 spec=spec_from_file_location('stage_pronunciation',work.parent/'stage-pronunciation.py')
 pron=module_from_spec(spec);spec.loader.exec_module(pron);pron.stage(out,work.parent)
+# Add shared search only in the final native stage; legacy raw inputs remain intact.
+for rel,old,new,expected in [('nt/reader-lab.html','DGT English word','Direct English word',1),('nt/index.html','DGT English word','Direct English word',1),('nt/concordance.js','DGT English','Direct English',3)]:
+ dest=out/rel
+ assert dest.is_symlink(),rel
+ text=(src/rel).read_text()
+ assert text.count(old)==expected,(rel,text.count(old))
+ dest.unlink();text=text.replace(old,new)
+ if rel.endswith('.html'):
+  assert text.count('The English DGT text')==1
+  text=text.replace('The English DGT text','The Direct English text')
+ dest.write_text(text)
+for name in ('word-search-core.mjs','word-search-worker.mjs','word-search-ui.mjs'):
+ shutil.copyfile(work/name,out/name)
+subprocess.run([sys.executable,str(work/'build-word-search.py'),str(src),str(out/'word-search')],check=True)
 root=(out/'index.html').read_text()
+search_anchor='<script src="root-offline-core.js" defer></script>'
+assert root.count(search_anchor)==1
+root=root.replace(search_anchor,search_anchor+'\n<script type="module" src="word-search-ui.mjs"></script>',1)
+# Chart word-search buttons use the same dialog when available. The native
+# fallback still runs in the pre-stage/standalone reader and is unchanged.
+anchor='async function searchNative(tr,query,mode){'
+assert root.count(anchor)==1
+root=root.replace(anchor,anchor+"\n if(window.dbOpenWordSearch){const kind=({english:'direct',greek:'original',roman:'transliteration',lexical:'identity',lemma:'identity',auto:'all'})[mode]||mode;window.dbOpenWordSearch(query,kind,tr);return;}",1)
+(out/'index.html').write_text(root)
 
 nt=out/'nt/app.js';s=nt.read_text();old="if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');";assert s.count(old)==1
 nt.write_text(s.replace(old,"if('serviceWorker'in navigator&&!(()=>{try{return parent!==window&&parent.location.origin===location.origin&&parent.directBibleUnifiedOffline}catch{return false}})())navigator.serviceWorker.register('sw.js');"))
@@ -66,7 +89,8 @@ def add(path,cat):
  if not f.is_file():raise SystemExit("Missing offline asset "+path)
  if path in files:return
  b=f.read_bytes();files[path]={"path":path,"category":cat,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}
-for p in ('index.html','manifest.webmanifest','root-offline-core.js','root-recorded-offline.mjs','credits.html','epub.mjs','fonts/NotoSansPhoenician-Regular.ttf','fonts/OFL.txt','stream-service.mjs'):add(p,'App & fonts')
+for p in ('index.html','manifest.webmanifest','root-offline-core.js','root-recorded-offline.mjs','credits.html','epub.mjs','fonts/NotoSansPhoenician-Regular.ttf','fonts/OFL.txt','stream-service.mjs','word-search-core.mjs','word-search-worker.mjs','word-search-ui.mjs','word-search/index.json'):add(p,'App & fonts')
+for p in sorted((out/'word-search').glob('*.json.gz')):add('word-search/'+p.name,'Whole-Bible search index')
 for p in ntassets:
  if re.fullmatch(r'data/[^/]+/\d+\.json',p):p+='.gz'
  if p=='./':p='index.html'
@@ -106,6 +130,8 @@ def nt_read(f):
  return boot(f) or f['path']=='nt/geography/generated/nt-index.json' or (f['path'].startswith('nt/') and f['category'] in ('NT text','Study metadata'))
 def ot_read(f):
  return boot(f) or f['path'] in ('nt/geography/generated/context.json','nt/geography/generated/relief-etopo-v1.png') or (f['path'].startswith('ot/') and f['category'] in ('MT & LXX text','Study metadata'))
+def searchpart(f):return f['category']=='Whole-Bible search index'
+def ntpart(f):return searchpart(f) and f['path'].startswith('word-search/nt-')
 def concordance(f):return nt_read(f) or f['path']=='nt/concordance-index.json'
 def charts(f):return nt_read(f) or f['category']=='Charts, maps & plans'
 def scroll(f):return ot_read(f) or f['category']=='Scroll text'
@@ -114,10 +140,11 @@ definitions={
  'nt-reading':('New Testament reading and study',nt_read),
  'nt-search':('NT concordance and search',concordance),
  'nt-charts':('NT local charts, maps & plans',charts),
+ 'whole-search':('Whole-Bible search index',lambda f:boot(f) or searchpart(f)),
  'ot-reading':('MT & LXX reading and study',ot_read),
  'scroll':('Great Isaiah Scroll text',scroll),
- 'nt':('Complete New Testament package',lambda f:concordance(f) or charts(f)),
- 'ot':('Old Testament + Isaiah Scroll',scroll),
+ 'nt':('Complete New Testament package',lambda f:concordance(f) or charts(f) or ntpart(f)),
+ 'ot':('Old Testament + Isaiah Scroll',lambda f:scroll(f) or (searchpart(f) and not ntpart(f))),
  'all':('Complete Bible',lambda f:True)
 }
 for f in files.values():

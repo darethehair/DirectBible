@@ -2,6 +2,13 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.69] — 2026-12-25
+
+- Unify Word Study / Concordance across four native witnesses: independent filters, exact original, transliteration (including native MT word grouping), Literal and Direct English, and witness-specific dictionary identities. Bounded compact search, exact result links, aligned native word details, partial offline coverage and optional preparable search package; no semantic substitution.
+- Apply 70 independently reviewed LXX verse corrections with reversible source-preserving errata: the original 19-record review (sixteen Lord-title forms and Gad, six missing printed words in three of the records, and two independent Genesis editorial changes), plus 45 further printed Swete verses (47 Lord-title occurrences; 20 Direct English updates) and a final six residual verses (seven corrected title forms; two restored printed words, Jacob and the walking verb; three Direct English changes). Preserve raw inputs, native references, MT/NT/Scroll and prerecorded audio. Unrelated possible digital defects remain separate review candidates.
+
+- Verify all canonical MT reading-plan IDs and all 23,213 Direct English word weights during editorial staging, then bind the existing strict plan index fingerprint to the exact staged corpus. A changed MT order or count requires explicit review; LXX-only fixes do not disable reading plans.
+
 ## [0.3.68] — 2026-12-24
 
 - Add the Old Testament Atlas first curated installment across patriarchal, Joseph/Egypt, Exodus/wilderness, Joshua/tribal, divided kingdoms, exile and Persian-era return: 142 sites or regions, 28 textual itineraries and 749 distinct native verse records; sourced uncertainty and shared offline terrain. Refine Christ chart filtered endpoints and exact native-LXX navigation. Preserve all accepted Scripture and original reader inputs.
