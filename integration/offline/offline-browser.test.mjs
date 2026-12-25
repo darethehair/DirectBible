@@ -74,6 +74,45 @@ try{
 
   console.log('Selective NT package exact dependency closure; no unselected or optional downloads; disconnected reader and unavailable OT warning verified');
  }finally{await partial.close()}
+ // Mirror the actual NT-only flow with a fresh OT-only context. A separate
+ // package must not acquire unrelated NT chapters or optional images/models.
+ const otPartial=await browser.newContext({viewport:{width:390,height:850},serviceWorkers:'allow'});
+ try{
+  const p=await otPartial.newPage();p.on('dialog',d=>d.accept());
+  await p.goto(root+'#ot/genesis/1/2?reading=parallel');
+  const f=p.frameLocator('#reader');await f.getByText(/the earth was formless and empty/i).filter({visible:true}).first().waitFor({timeout:30000});
+  const settings=f.locator('#db-settings');await settings.waitFor({timeout:30000});if(!await settings.evaluate(e=>e.open))await settings.locator(':scope > summary').click();
+  const box=settings.locator('#db-offline-availability');await box.waitFor({timeout:30000});if(!await box.evaluate(e=>e.open))await box.locator(':scope > summary').click();
+  await box.getByRole('button',{name:'Prepare Old Testament + Scroll only',exact:true}).click();
+  await box.getByText(/Verified Old Testament \+ Scroll offline package/).waitFor({timeout:120000});
+  const proof=await p.evaluate(async()=>{
+   const inv=await(await fetch('offline-inventory.json')).json(),base=new URL('./',location.href);
+   const key=(await caches.keys()).find(k=>k.startsWith('directbible-root-'+inv.version+'-'));const cache=await caches.open(key);
+   const stored=new Set((await cache.keys()).map(r=>new URL(r.url).pathname.slice(base.pathname.length)));
+   const selected=inv.files.filter(f=>!f.optional&&f.packages.includes('ot'));
+   return {allPresent:selected.every(f=>stored.has(f.path)),unselected:inv.files.filter(f=>!f.optional&&!f.packages.includes('ot')&&stored.has(f.path)).length,optional:inv.files.filter(f=>f.optional&&stored.has(f.path)).length,selected:selected.length,whole:inv.files.filter(f=>!f.optional).length};
+  });
+  assert.ok(proof.allPresent&&proof.selected<proof.whole);assert.equal(proof.unselected,0);assert.equal(proof.optional,0);
+  await otPartial.setOffline(true);await p.close();const q=await otPartial.newPage();
+  await q.goto(root+'#ot/genesis/1/2?reading=parallel');const ff=q.frameLocator('#reader');
+  await ff.getByText(/the earth was formless and empty/i).filter({visible:true}).first().waitFor({timeout:30000});
+  await ff.getByText(/the earth was unseen and unprepared/i).filter({visible:true}).first().waitFor({timeout:30000});
+  assert.equal(await q.evaluate(()=>navigator.onLine),false);
+  const qs=ff.locator('#db-settings');if(!await qs.evaluate(x=>x.open))await qs.locator(':scope > summary').click();
+  const about=qs.getByRole('link',{name:'About DirectBible',exact:true});
+  const popPromise=q.waitForEvent('popup');await about.click();const pop=await popPromise;
+  try{await pop.getByRole('heading',{name:'Dedication',exact:true}).waitFor({timeout:30000});assert.match(await pop.locator('#dedication').innerText(),/Soli Deo Gloria/)}finally{await pop.close()}
+  await q.goto(root+'#verses?'+new URLSearchParams({ref:'Genesis 1:1, Jude 1:1',reading:'parallel',scroll:'off'}));
+  await q.locator('#cc-selection').filter({hasText:/^2 distinct native verses/}).waitFor({timeout:30000});
+  await q.waitForFunction(()=>document.querySelectorAll('#cc-cards article .native-fragment').length===2,null,{timeout:30000});
+  assert.deepEqual(await q.locator('#cc-cards article[data-native-id]').evaluateAll(xs=>xs.map(x=>x.dataset.nativeId)),['mt/wlc/Gen/1/1','lxx/swete/Gen/1/1']);
+  assert.match(await q.locator('#cc-lookup-issues').innerText(),/Jude 1:1.*(?:unavailable|not downloaded|fetch)/i);
+  await q.goto(root+'#nt/jude/1/1');await q.getByText(/not completely available offline/).first().waitFor({timeout:30000});
+  await q.getByRole('button',{name:'Offline options',exact:true}).click();
+  const recovery=q.getByRole('dialog',{name:'Offline options'});await recovery.getByText(/Verified Old Testament \+ Scroll offline package/).waitFor({timeout:30000});
+  await recovery.getByRole('button',{name:'Close offline options'}).click();assert.equal(await recovery.isVisible(),false);
+  console.log('Selective OT package exact closure, offline About and two-witness text, mixed lookup and unavailable NT warning verified');
+ }finally{await otPartial.close()}
  const granular=await browser.newContext({viewport:{width:390,height:850},serviceWorkers:'allow'});
  try{
   let p=await granular.newPage();p.on('dialog',d=>d.accept());

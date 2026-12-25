@@ -6,7 +6,7 @@
 
 **66 books · 1,189 chapters · Hebrew, Aramaic and Greek**
 
-**Current verified live version: v0.3.71** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/7267048d8cc15096b8f51575c0c6e404782f19cf)
+**Current verified live version: v0.3.72** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/30b74728faee35a6b6b11e156e609e7e642a6bd6)
 
 [**📖 Open the Bible reader →**](https://darethehair.github.io/DirectBible/)
 
@@ -16,7 +16,23 @@
 
 </div>
 
-**Candidate v0.3.72 (not deployed):** 82 reviewed MT/LXX native records, including 17 stray suffix annotations, 81 explicit grammatical particle annotations, and three visually print-confirmed Greek transcription records (Deut 28:20, Jer 51:14, Ezek 33:2). Direct English and prerecorded audio unchanged. Local 4,821 records across 16 exact affected shards passed occurrence and preservation checks; full cold verification requires separate owner approval. Also restores Alexandrinus retrieval via the same facsimile’s official IIIF cropped-image service, with explicit fallback and loading/error handling. [Evidence](docs/editorial-audits/76-literal-annotations-and-print-errata.md).
+## Dedication
+
+*Soli Deo Gloria — To God alone be the glory.*
+
+To the glory of the Most High, and in gratitude for His Word.
+
+With appreciation for the generations of scribes, scholars, translators and faithful believers who have preserved and transmitted the Scriptures across the centuries.
+
+Dedicated to all who seek to understand the Scriptures faithfully, who treasure truth above tradition, and who approach the Word of God with humility, curiosity and reverence.
+
+DirectBible is offered freely in the hope of making the original languages of Scripture more accessible to everyone.
+
+May it serve as a window into His Word, never as a substitute for it, and may it draw its readers closer to Him.
+
+**Candidate v0.3.73 (not deployed):** owner-approved Christmas dedication (app About, welcome, Settings, footer and README), remaining common reader labels and embedded titles, NT source notes in secondary disclosure; OT-only disconnected package acceptance and both-reader light/dark About tests. Native identifiers, source attributions, Scripture and narration unchanged. Exact bounded verification pending.
+
+**Shipped v0.3.72 (December 25):** 82 reviewed MT/LXX native records, including 17 stray suffix annotations, 81 explicit grammatical particle annotations, and three visually print-confirmed Greek transcription records (Deut 28:20, Jer 51:14, Ezek 33:2). Direct English and prerecorded audio unchanged; 4,739 other records in the affected shards unchanged. Restores Alexandrinus retrieval via the same facsimile’s official IIIF cropped-image service, with explicit fallback and loading/error handling. [Exact source](https://github.com/darethehair/DirectBible/tree/30b74728faee35a6b6b11e156e609e7e642a6bd6), tree `a474498efa2eef28b2ed06d7fc2fa12b5c9df2bd`; [owner-approved cold verification](https://github.com/darethehair/DirectBible/actions/runs/51828984450) passed all reader, editorial, EPUB, narration and offline checks after repair of the duplicate literal-title stage call. [Public commit](https://github.com/darethehair/DirectBible/tree/34e6f32d2b5bbcea633ed03d8f1a068aae31f6b9), tree `17b7f051a1d5a062c5b851c4e30c0e8edc58c5c6`, [Pages deployment](https://github.com/darethehair/DirectBible/actions/runs/51834013727); 3,389 public blobs verified, with 24 superseded content-addressed files replaced. [Evidence](docs/editorial-audits/76-literal-annotations-and-print-errata.md).
 
 **Shipped v0.3.71 (December 25):** unified NT/OT passage-list input and Quick picker with mixed-Testament references, grouped Verses navigation, native witness correspondence, order/deduplication, shareable URL and explicit partial coverage. Shared reading-plan/chronological entry points and reading-mode controls. [Exact source](https://github.com/darethehair/DirectBible/tree/7267048d8cc15096b8f51575c0c6e404782f19cf), tree `9a7cc5cb8e89c94413007a8da393eaa878b1ae49`; [bounded verification](https://github.com/darethehair/DirectBible/actions/runs/51818058233) passed in 14m29s (identical native/editorial evidence reused, final desktop/mobile and selective/full offline checks passed). Initial run 51815304356 failed selective-offline lookup; the repaired grouped lookup consumes only checksum-verified cached resources when disconnected, including compressed NT chapters, without network fallback. Fifteen native resolver cases plus deterministic offline resource regression passed. No original, literal or Direct English data, voice or audio changed. [Public bytes](https://github.com/darethehair/DirectBible/tree/9ffb81105559c899dbd52b2a61f3fc5051f7477a), tree `e5fb57b287e4e407347a953eaea85531baac11a8`; [Pages](https://github.com/darethehair/DirectBible/actions/runs/51820438052). All 3,389 public files reconciled, both native workers explicitly preserved and 587 dependency proofs checked. Physical-device and existing-profile update coverage remain scoped follow-up.
 

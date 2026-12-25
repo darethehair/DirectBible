@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.73] — 2026-12-25
+
+- Add the Christmas Day dedication in the app About page and README, linked from both readers and welcome. Align remaining common passage lookup and NT layer labels and embedded document titles; retain native control identities, historical credits and witness differences. Add OT-only disconnected package and final both-reader parity checks. No Scripture, recordings, or native baseline changes.
+
 ## [0.3.72] — 2026-12-25
 
 - Correct 82 MT/LXX native verse records: remove 17 leaked literal suffix labels while retaining shared occurrence links; mark 81 genuine grammatical particle annotations explicitly with brackets and grammatical edges; correct printed Greek transcription in Deuteronomy 28:20, Jeremiah 51:14 and Ezekiel 33:2 using the reversible print-source errata manifest. Preserve all Direct English wording, audio, native references and source component IDs. Add a stage invariant against recurrence of these unbracketed technical labels.

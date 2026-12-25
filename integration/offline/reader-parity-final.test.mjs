@@ -12,10 +12,11 @@ const roots=[
 const common=['PDF / print','Bible statistics','Book connections','Reading plans','Chronological reading','Charts','Word Study / Concordance'];
 export async function verifyFinalReaderParity(browser,root){
  for(const width of [1280,390]){
-  const c=await browser.newContext({viewport:{width,height:850},hasTouch:width===390,serviceWorkers:'block'});
+  const c=await browser.newContext({viewport:{width,height:850},hasTouch:width===390,colorScheme:width===390?'dark':'light',serviceWorkers:'block'});
   try{
    await c.grantPermissions(['clipboard-read','clipboard-write'],{origin:new URL(root).origin});
    const page=await c.newPage(),frame=page.frameLocator('#reader');
+   await page.goto(root);await page.getByRole('link',{name:'About DirectBible',exact:true}).filter({visible:true}).waitFor({timeout:30000});
    for(const {name,route,settled} of roots){
     await page.goto(root+route);
     const settings=frame.locator('#db-settings');
@@ -31,6 +32,41 @@ export async function verifyFinalReaderParity(browser,root){
     const toolbar=frame.locator('#db-reading-bar');
     const labels=await toolbar.locator('button:visible').evaluateAll(buttons=>buttons.map(b=>b.getAttribute('aria-label')||b.textContent.trim()));
     assert.deepEqual(labels,['Previous passage','Picker','Play narration','Next passage'],name);
+    // User-visible branding and labels only, never native identifiers or witness data.
+    const lookup=frame.getByRole('textbox',{name:'Passage lookup',exact:true}).or(frame.getByRole('searchbox',{name:'Passage lookup',exact:true}));
+    assert.equal(await lookup.count(),1,name+' shared accessible lookup label');
+    assert.equal(await page.locator('#reader').evaluate(el=>el.contentDocument.title),(await page.title())+' · '+(name==='NT'?'New Testament':'Old Testament'));
+    const about=tools.getByRole('link',{name:'About DirectBible',exact:true});await about.waitFor();
+    assert.equal(await about.count(),1);assert.match(await about.getAttribute('href'),/credits\.html#dedication$/);
+    if(name==='NT')await frame.locator('#verseCard').getByText(settled,{exact:true}).first().waitFor();
+    else await frame.getByRole('heading',{name:settled,exact:true}).first().waitFor();
+    const savedRoute=await page.evaluate(()=>location.hash);
+    const popPromise=page.waitForEvent('popup');await about.click();const pop=await popPromise;
+    try{
+     await pop.getByRole('heading',{name:'Dedication',exact:true}).waitFor({timeout:30000});
+     assert.deepEqual(await pop.locator('#dedication p').allTextContents(),[
+      'Soli Deo Gloria — To God alone be the glory.',
+      'To the glory of the Most High, and in gratitude for His Word.',
+      'With appreciation for the generations of scribes, scholars, translators and faithful believers who have preserved and transmitted the Scriptures across the centuries.',
+      'Dedicated to all who seek to understand the Scriptures faithfully, who treasure truth above tradition, and who approach the Word of God with humility, curiosity and reverence.',
+      'DirectBible is offered freely in the hope of making the original languages of Scripture more accessible to everyone.',
+      'May it serve as a window into His Word, never as a substitute for it, and may it draw its readers closer to Him.'
+     ]);
+     assert.equal(await pop.locator('#dedication').evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);
+     assert.equal(await pop.evaluate(()=>matchMedia('(prefers-color-scheme: dark)').matches),width===390);
+    }finally{await pop.close()}
+    assert.equal(await page.evaluate(()=>location.hash),savedRoute,name+' About must not interrupt reading');
+    if(name==='NT'){
+     for(const id of ['#chapterView','#rangeView']){
+      const labels=frame.locator(id+' .layer-toggles label');
+      assert.equal(await labels.filter({hasText:'Direct translation'}).count(),1);
+      assert.equal(await labels.filter({hasText:/^\s*DGT\s*$/}).count(),0);
+      assert.equal(await frame.locator(id+' input[data-layer="dgt"]').count(),1,'native layer identity preserved');
+     }
+     assert.equal(await frame.locator('#db-nt-source-notes').evaluate(n=>n.open),false);
+    }else{
+     for(const witness of ['mt','lxx'])assert.equal(await frame.locator('input[data-toggle="'+witness+'.direct"]').count(),1,'native witness layer retained');
+    }
     const header=frame.locator('header');
     const obsolete=await header.locator('.app-version:visible').allTextContents();
     assert.equal(obsolete.length,0,name+' obsolete native version visible: '+obsolete);
