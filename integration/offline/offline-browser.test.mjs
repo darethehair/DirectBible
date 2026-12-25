@@ -5,6 +5,8 @@ import {readFileSync} from 'node:fs';
 import {createRecordedFixtures,removeRecordedFixtures,verifyDownloadBooks,verifyDownloadedPlayback} from './recorded-offline.test.mjs';
 import {verifyPronunciationFinal} from '../pronunciation-final.test.mjs';
 import {verifyUnifiedSearch} from './word-search-browser.test.mjs';
+import {verifyLookupResolver,verifyGroupedOfflineIO} from './grouped-lookup.test.mjs';
+import {gunzipSync} from 'node:zlib';
 import {verifyFinalReaderParity} from './reader-parity-final.test.mjs';
 // Runs on the exact final staged app after the existing native/editorial and
 // live narration tests. Does not modify or replace any of those checks.
@@ -12,6 +14,16 @@ console.log(execFileSync(process.execPath,['integration/offline/model-files.test
 console.log(execFileSync('python3',['integration/offline/native-prerequisites.test.py'],{encoding:'utf8'}).trim());
 const root=process.env.DIRECTBIBLE_URL;
 assert.ok(root,'Expected existing CI HTTP fixture');
+// Deterministic resolver checks run against the actual final staged corpus.
+const sourceBase=root.endsWith('/')?root:root+'/';
+const fetchChecked=async p=>{const r=await fetch(new URL(p,sourceBase));assert.ok(r.ok,'staged '+p);return r};
+const [stagedHTML,stagedNT,stagedBooks,stagedOT]=await Promise.all([
+ fetchChecked('index.html').then(r=>r.text()),fetchChecked('nt/scripture-index.json').then(r=>r.json()),fetchChecked('nt/data/books.json').then(r=>r.json()),fetchChecked('ot/corpus/index.json').then(r=>r.json())
+]);
+const stagedMappings=(await Promise.all(stagedOT.parts.correspondence.map(async part=>{const r=await fetchChecked('ot/corpus/'+part.file),b=Buffer.from(await r.arrayBuffer()),rows=JSON.parse(b[0]===0x1f?gunzipSync(b):b);assert.equal(rows.length,part.count);return rows}))).flat();
+assert.equal(verifyLookupResolver(stagedHTML,stagedNT,stagedBooks,stagedOT,stagedMappings),15);
+assert.equal(await verifyGroupedOfflineIO(stagedHTML,stagedNT,stagedOT),true);
+
 const browser=await chromium.launch({headless:true});
 // The reader is the ordinary entry point; welcome/quick picker no longer
 // duplicate the full panel. Keep the independent warning recovery path.
@@ -46,10 +58,20 @@ try{
   await q.locator('#picker:not([hidden])').waitFor();assert.equal(await q.locator('#db-offline-availability').count(),0);
   const fresh=await openReaderOffline(q);await fresh.getByText(/Verified New Testament offline package/).waitFor({timeout:30000});
   await q.goto(root+'#nt/jude/1?view=compact');await q.frameLocator('#reader').getByText(/Jude, a servant of Jesus Christ/).filter({visible:true}).first().waitFor({timeout:30000});
+  // Actual offline NT-only mixed lookup must keep available NT text and report OT unavailable.
+  assert.equal(await q.evaluate(()=>navigator.onLine),false);
+  await q.goto(root+'#verses?'+new URLSearchParams({ref:'Jude 1:1, Genesis 1:1',reading:'mt'}));
+  await q.locator('#cc-selection').filter({hasText:/distinct native verse/}).waitFor({timeout:30000});
+  assert.match(await q.locator('#cc-selection').innerText(),/^1 distinct native verse\b/,await q.locator('#cc-lookup-issues').innerText());
+  await q.locator('#cc-cards article[data-native-kind="nt"] .native-fragment').waitFor({timeout:30000});
+  assert.match(await q.locator('#cc-lookup-issues').innerText(),/Genesis 1:1.*(?:unavailable|not downloaded|fetch)/i);
+  assert.equal(await q.locator('#cc-cards article[data-native-kind="mt"]').count(),0);
   await q.goto(root+'#ot/genesis/1/1?reading=mt');await q.getByText(/not completely available offline/).first().waitFor({timeout:30000});
   await q.getByRole('button',{name:'Offline options',exact:true}).click();
   const recovery=q.getByRole('dialog',{name:'Offline options'});await recovery.getByText(/Verified New Testament offline package/).waitFor({timeout:30000});
   await recovery.getByRole('button',{name:'Close offline options'}).click();assert.equal(await recovery.isVisible(),false);
+
+
   console.log('Selective NT package exact dependency closure; no unselected or optional downloads; disconnected reader and unavailable OT warning verified');
  }finally{await partial.close()}
  const granular=await browser.newContext({viewport:{width:390,height:850},serviceWorkers:'allow'});
@@ -131,6 +153,21 @@ try{
  await wordAll.getByText(/^6 matching native verses$/).waitFor({timeout:120000});
  assert.equal(await wordAll.locator('#db-word-coverage').getByText(/Complete/).count(),4);
  await wordAll.getByRole('button',{name:'Done',exact:true}).click();
+ // Fully prepared, disconnected mixed passage range renders every native card.
+ await q.goto(root+'#verses?'+new URLSearchParams({ref:'Isaiah 7:14, Matthew 1:23',reading:'parallel',scroll:'off',manuscripts:'none'}));
+ await q.locator('#cc-selection').filter({hasText:/3 distinct native verses/}).waitFor({timeout:30000});
+ await q.waitForFunction(()=>document.querySelectorAll('#cc-cards article .native-fragment').length===3,null,{timeout:30000});
+ assert.deepEqual(await q.locator('#cc-cards article[data-native-id]').evaluateAll(xs=>xs.map(x=>x.dataset.nativeId)),['mt/wlc/Isa/7/14','lxx/swete/Isa/7/14','nt/matthew/1/23']);
+ const removedNTIndex=await q.evaluate(async()=>{let removed=false;for(const key of await caches.keys()){if(!/^(?:directbible-root-|dgt-ot-core-|dgtbible-v)/.test(key))continue;const cache=await caches.open(key);removed=await cache.delete(new URL('nt/scripture-index.json',location.href))||removed}return removed});
+ assert.equal(removedNTIndex,true,'remove only the disposable test context NT index');
+ const otOnly=await c.newPage();await otOnly.goto(root+'#verses?'+new URLSearchParams({ref:'Isaiah 7:14, Matthew 1:23',reading:'mt',scroll:'off',manuscripts:'none'}));
+ await otOnly.locator('#cc-selection').filter({hasText:/distinct native verse/}).waitFor({timeout:30000});
+ assert.match(await otOnly.locator('#cc-selection').innerText(),/^1 distinct native verse\b/,await otOnly.locator('#cc-lookup-issues').innerText());
+ await otOnly.locator('#cc-cards article[data-native-kind="mt"] .native-fragment').waitFor({timeout:30000});
+ assert.match(await otOnly.locator('#cc-lookup-issues').innerText(),/Matthew 1:23.*(?:unavailable|not downloaded|fetch)/i);
+ assert.equal(await otOnly.locator('#cc-cards article[data-native-kind="nt"]').count(),0);
+
+
  await c.close();
  // Additive final-staged playback routing checks; retain every existing test.
  await verifyPronunciationFinal(browser,root);

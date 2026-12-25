@@ -9,7 +9,7 @@ const roots=[
  {name:'NT',route:'#nt/john/3/16',settled:'John 3:16'},
  {name:'OT',route:'#ot/genesis/1/1?reading=mt',settled:'Genesis 1:1'}
 ];
-const common=['PDF / print','Bible statistics','Book connections','Reading plans','Charts','Word Study / Concordance'];
+const common=['PDF / print','Bible statistics','Book connections','Reading plans','Chronological reading','Charts','Word Study / Concordance'];
 export async function verifyFinalReaderParity(browser,root){
  for(const width of [1280,390]){
   const c=await browser.newContext({viewport:{width,height:850},hasTouch:width===390,serviceWorkers:'block'});
@@ -62,8 +62,74 @@ export async function verifyFinalReaderParity(browser,root){
     await global.waitFor({timeout:10000});
     assert.equal(await global.locator('input[type=checkbox]:checked').count(),4);
     await global.getByRole('button',{name:'Done',exact:true}).click();
-    console.log(width,name,'FINAL parity common tools, root reference, toolbar, terminology and copy affordance');
+    // Common three real mode controls, including synchronized pressed state.
+    const nativeModes=frame.locator('.db-shared-mode button:visible');
+    assert.deepEqual(await nativeModes.allTextContents(),['Study','Chapter','Compact']);
+    assert.equal(await frame.locator('.db-shared-mode button[aria-pressed="true"]:visible').count(),1);
+    if(name==='NT'){
+     const earlier=frame.locator('#db-earlier-nt-tools');
+     await earlier.waitFor();
+     assert.equal(await earlier.evaluate(x=>x.open),false,'previous NT tools are secondary, not competing everyday controls');
+     await earlier.locator(':scope > summary').click();
+     await earlier.getByRole('button',{name:'Earlier NT chronology',exact:true}).waitFor();
+     await earlier.getByRole('button',{name:'Earlier NT plans',exact:true}).click();
+     await frame.locator('#labPanel #planOrder').waitFor();
+     await frame.locator('#labPanel').getByRole('button',{name:'Close',exact:true}).click();
+     await earlier.locator(':scope > summary').click();
+    }else{
+     assert.equal(await frame.locator('#db-earlier-nt-tools').count(),0);
+     await frame.locator('#offline-status.db-redundant-status').waitFor({state:'hidden',timeout:10000});
+    }
+    // The new shared chronological entry uses the existing sequence, not an
+    // NT-only parallel plan or an invented approximate order.
+    await frame.locator('#db-chronological-link').click();
+    await page.waitForFunction(scope=>location.hash.startsWith('#plans/sequence?')&&new URLSearchParams(location.hash.split('?')[1]).get('scope')===scope,name.toLowerCase(),{timeout:30000});
+    const plan=page.frameLocator('#db-plan-frame');
+    await plan.locator('#mode').waitFor({timeout:30000});
+    await page.waitForFunction(scope=>{const d=document.querySelector('#db-plan-frame')?.contentDocument;return d?.getElementById('mode')?.value==='sequence'&&d?.getElementById('scope')?.value===scope},name.toLowerCase(),{timeout:30000});
+    assert.equal(await plan.locator('#scope').inputValue(),name.toLowerCase());
+    await plan.locator('#leave').click();await frame.locator('#db-settings').waitFor({timeout:30000});
+    console.log(width,name,'FINAL parity common tools, root reference, toolbar, terminology, chronology and copy affordance');
    }
+   await verifyMixedPassages(page,root,width);
   }finally{await c.close()}
  }
+}
+
+
+async function verifyMixedPassages(page,root,width){
+ const frame=page.frameLocator('#reader');
+ async function cards(expected){
+  await page.getByRole('heading',{name:'Selected passages',exact:true}).waitFor({timeout:30000});
+  await page.locator('#cc-selection').filter({hasText:new RegExp('^'+expected.length+' distinct native verse')}).waitFor({timeout:30000});
+  await page.waitForFunction(n=>document.querySelectorAll('#cc-cards article .native-fragment').length===n,expected.length,{timeout:30000});
+  assert.deepEqual(await page.locator('#cc-cards article[data-native-id]').evaluateAll(xs=>xs.map(x=>x.dataset.nativeId)),expected);
+ }
+ async function settingsOpen(){
+  const d=frame.locator('#db-settings');await d.waitFor({timeout:30000});
+  if(!await d.evaluate(x=>x.open))await d.locator(':scope > summary').click();
+ }
+ await page.goto(root+'#picker');await page.locator('#picker-reference').fill('Isaiah 7:14, Matthew 1:23, Isaiah 7:14');
+ await page.locator('#picker-lookup button').click();
+ await cards(['mt/wlc/Isa/7/14','lxx/swete/Isa/7/14','nt/matthew/1/23']);
+ const copied=page.locator('#cc-copy');await copied.click();
+ await page.locator('#cc-copy-status').filter({hasText:'Copied'}).waitFor();
+ const shared=await page.evaluate(()=>navigator.clipboard.readText());assert.ok(new URL(shared).hash.startsWith('#verses?'));
+ assert.match(new URL(shared).hash,/Isaiah/);await page.reload();
+ await cards(['mt/wlc/Isa/7/14','lxx/swete/Isa/7/14','nt/matthew/1/23']);
+ await page.goto(root+'#nt/john/3/16');await settingsOpen();
+ await frame.locator('#ref').fill('Matthew 1:23, Isaiah 7:14');
+ await frame.locator('#refForm button').first().click();
+ await cards(['nt/matthew/1/23','mt/wlc/Isa/7/14','lxx/swete/Isa/7/14']);
+ await page.locator('#cc-close').click();await page.waitForFunction(()=>location.hash.startsWith('#nt/john/3/16'),null,{timeout:30000});
+ await page.goto(root+'#ot/range?ref=Genesis+32%3A2&view=range&reading=lxx&tradition=lxx');await settingsOpen();
+ await frame.locator('#passage-query').fill('Joshua 15:59a, John 1:1');
+ await frame.locator('#find-passage').click();
+ await cards(['lxx/swete/Josh/15/59a','nt/john/1/1']);
+ assert.match(await page.locator('#cc-cards article').first().innerText(),/Joshua 15:59a/);
+ await page.locator('#cc-lookup-query').fill('John 7:53–8:2, Genesis 999:1');
+ await page.locator('#cc-lookup-form button[type="submit"], #cc-lookup-form button:not([type])').first().click();
+ await cards(['nt/john/7/53','nt/john/8/1','nt/john/8/2']);
+ assert.match(await page.locator('#cc-lookup-issues').innerText(),/Genesis 999:1.*not present/);
+ console.log(width+'px picker and both native lookup entries, share/reload, source order/deduplication, LXX suffix, cross-chapter range and partial error passed');
 }
