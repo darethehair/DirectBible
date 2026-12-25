@@ -6,7 +6,7 @@
 
 **66 books · 1,189 chapters · Hebrew, Aramaic and Greek**
 
-**Current verified live version: v0.3.72** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/30b74728faee35a6b6b11e156e609e7e642a6bd6)
+**Current verified live version: v0.3.73** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/a5de5412294391ade1afe924e008876033f7a8b5)
 
 [**📖 Open the Bible reader →**](https://darethehair.github.io/DirectBible/)
 
@@ -15,6 +15,22 @@
 [Old Testament](https://darethehair.github.io/DirectBible/#ot/genesis/1/1?reading=parallel) · [New Testament](https://darethehair.github.io/DirectBible/#nt/john/1/1) · [Divine Names](https://darethehair.github.io/DirectBible/#charts/divine-names) · [Historical Jerusalem](https://darethehair.github.io/DirectBible/#charts/jerusalem/temple)
 
 </div>
+
+## Dedication
+
+*Soli Deo Gloria — To God alone be the glory.*
+
+To the glory of the Most High, and in gratitude for His Word.
+
+With appreciation for the generations of scribes, scholars, translators and faithful believers who have preserved and transmitted the Scriptures across the centuries.
+
+Dedicated to all who seek to understand the Scriptures faithfully, who treasure truth above tradition, and who approach the Word of God with humility, curiosity and reverence.
+
+DirectBible is offered freely in the hope of making the original languages of Scripture more accessible to everyone.
+
+May it serve as a window into His Word, never as a substitute for it, and may it draw its readers closer to Him.
+
+**Shipped v0.3.73 (December 25):** owner-approved Christmas dedication (app About, welcome, Settings, footer and README), shared Passage lookup label and document titles, consistent NT layer names, and secondary NT source-notes disclosure retaining attribution. Both-reader desktop/mobile light/dark tests, selectable NT-only and OT-only disconnected packages including About, and native mixed-passage recovery passed. Physical-device and predecessor-installed browser update acceptance remain open. No Scripture, recording, baseline or workflow changes. [Exact source](https://github.com/darethehair/DirectBible/tree/a5de5412294391ade1afe924e008876033f7a8b5), tree `ebaa59b9a96f6c4fcb13e669032013b403c3eea2`; [owner-approved guarded push verification](https://github.com/darethehair/DirectBible/actions/runs/51842241786) succeeded in 16m18s with unchanged exact editorial evidence, no cold audit; earlier stale test label and transient license-download failure corrected. The pinned build archive now supplies the byte-identical license and checksums, with bounded transient HTTP retries and regression tests. [Public commit](https://github.com/darethehair/DirectBible/tree/9a2ee1f5569d4befaccc6baffaed716103f3acfd), tree `b97a28abae9b1c15d5d218497d3e10e940e0eb0f`, [Pages deployment](https://github.com/darethehair/DirectBible/actions/runs/51844489096); all 3,389 public blobs reconciled, five changed HTTPS files matched exactly, live Chromium confirmed the dedication and links/lookup in both readers.
 
 **Shipped v0.3.72 (December 25):** 82 reviewed MT/LXX native records, including 17 stray suffix annotations, 81 explicit grammatical particle annotations, and three visually print-confirmed Greek transcription records (Deut 28:20, Jer 51:14, Ezek 33:2). Direct English and prerecorded audio unchanged; 4,739 other records in the affected shards unchanged. Restores Alexandrinus retrieval via the same facsimile’s official IIIF cropped-image service, with explicit fallback and loading/error handling. [Exact source](https://github.com/darethehair/DirectBible/tree/30b74728faee35a6b6b11e156e609e7e642a6bd6), tree `a474498efa2eef28b2ed06d7fc2fa12b5c9df2bd`; [owner-approved cold verification](https://github.com/darethehair/DirectBible/actions/runs/51828984450) passed all reader, editorial, EPUB, narration and offline checks after repair of the duplicate literal-title stage call. [Public commit](https://github.com/darethehair/DirectBible/tree/34e6f32d2b5bbcea633ed03d8f1a068aae31f6b9), tree `17b7f051a1d5a062c5b851c4e30c0e8edc58c5c6`, [Pages deployment](https://github.com/darethehair/DirectBible/actions/runs/51834013727); 3,389 public blobs verified, with 24 superseded content-addressed files replaced. [Evidence](docs/editorial-audits/76-literal-annotations-and-print-errata.md).
 
