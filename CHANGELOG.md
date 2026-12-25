@@ -2,6 +2,11 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.71] — 2026-12-25
+
+- Accept comma-separated mixed NT/OT passages in both reader lookup fields and the Quick picker; reuse the existing grouped Verses view and precise native correspondence, show partial errors, preserve request order, duplicate elimination, display settings, sharing and return navigation.
+- Unify everyday reading-plan and chronological-reading entry points and three reading-mode controls. Keep prior NT-only plan and chronological progress under a labelled secondary disclosure; retain actual offline errors while removing redundant OT readiness copy. Add real-data resolver and final both-reader, picker and offline regression checks. No new Scripture or audio material.
+
 ## [0.3.70] — 2026-12-25
 
 - Align common OT/NT copy/share controls and reader labels; clarify the whole-Bible versus current-reader word-study distinction. Package both exact native service workers and verify their release-specific dependencies, retaining final-stage mutation guards and existing caches. Add focused parity and stale-worker regressions; no translation or recording changes.
