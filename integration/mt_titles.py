@@ -228,4 +228,4 @@ def apply_names(v,rewrite,require,tally):
         note='“God Almighty” renders the Hebrew title El Shaddai. The precise origin of the name Shaddai is uncertain.'
         if note not in v['notes']:
             v['notes'].append(note);changed=True
-    return repair_adonai_metadata(v,rewrite,require,tally) or changed
+    return changed
