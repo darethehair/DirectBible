@@ -1,6 +1,4 @@
 <div align="center">
-**Pending candidate v0.3.69:** unified whole-Bible Word Study / Concordance and 70 independently reviewed LXX verse corrections; no MT/NT or recordings changed. The repaired candidate passed the cold editorial audit, EPUB and narration checks but failed a later offline dialog test. [Exact owner-approved audit recovery](docs/editorial-audits/75-v69-late-failure-recovery.md); the corrected candidate still requires all remaining verification and deployment.
-
 
 # DirectBible
 
@@ -8,7 +6,7 @@
 
 **66 books · 1,189 chapters · Hebrew, Aramaic and Greek**
 
-**Current verified live version: v0.3.68** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/80b6f06150dab65d588dd0c744cca70b4375bd4b)
+**Current verified live version: v0.3.69** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/12b35fedb56e62abd5d9394b17417f8320220ea6)
 
 [**📖 Open the Bible reader →**](https://darethehair.github.io/DirectBible/)
 
@@ -17,6 +15,12 @@
 [Old Testament](https://darethehair.github.io/DirectBible/#ot/genesis/1/1?reading=parallel) · [New Testament](https://darethehair.github.io/DirectBible/#nt/john/1/1) · [Divine Names](https://darethehair.github.io/DirectBible/#charts/divine-names) · [Historical Jerusalem](https://darethehair.github.io/DirectBible/#charts/jerusalem/temple)
 
 </div>
+
+**Candidate v0.3.70 (not deployed):** targeted common NT/OT permalink controls and reader labels, clear whole-Bible versus local occurrence study, and exact native-worker publication prerequisites. Both native workers are separately packaged and their staged inventory dependencies verified, including the OT corpus-index cache identity; no translation or recordings changed. Six dependency/packaging tests pass, and the authenticated v0.3.69 payload validates all 587 native dependencies while the actual stale OT worker is refused. Root/module syntax and application version checks pass. Final hosted both-reader 1280/390 clipboard/reopen/word-detail bridge regression is prepared but not yet run; local Chromium executable is missing and its download is unavailable, and the cloud browser cannot reach the local preview. Reuse-only full verification required; no approval for a new cold run. The live release remains v0.3.69. Broader previous-installed Firefox/Chromium upgrade testing, mixed-Testament arbitrary passage lookup and additional parity rows remain follow-up.
+
+## Current release (v0.3.69)
+
+Unified whole-Bible Word Study / Concordance covers 55,400 native MT, LXX, NT and Scroll records, with independent witness filters and verified partial offline coverage. Seventy independently reviewed Greek LXX verse corrections are included; MT, NT, Scroll and recorded audio are unchanged. [Verification and recovery record](docs/editorial-audits/75-v69-late-failure-recovery.md). The public version is verified online; the omitted exact verified OT offline worker has been restored and its live checksum verified; the owner confirmed normal Firefox recovered after restart, and future release/upgrade safeguards remain tracked in the [roadmap](docs/DEVELOPMENT-ROADMAP.md).
 
 ## Offline availability placement (v0.3.65)
 

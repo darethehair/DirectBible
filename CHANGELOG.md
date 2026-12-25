@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.70] — 2026-12-25
+
+- Align common OT/NT copy/share controls and reader labels; clarify the whole-Bible versus current-reader word-study distinction. Package both exact native service workers and verify their release-specific dependencies, retaining final-stage mutation guards and existing caches. Add focused parity and stale-worker regressions; no translation or recording changes.
+
 ## [0.3.69] — 2026-12-25
 
 - Unify Word Study / Concordance across four native witnesses: independent filters, exact original, transliteration (including native MT word grouping), Literal and Direct English, and witness-specific dictionary identities. Bounded compact search, exact result links, aligned native word details, partial offline coverage and optional preparable search package; no semantic substitution.

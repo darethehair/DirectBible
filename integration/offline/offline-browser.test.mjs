@@ -5,9 +5,11 @@ import {readFileSync} from 'node:fs';
 import {createRecordedFixtures,removeRecordedFixtures,verifyDownloadBooks,verifyDownloadedPlayback} from './recorded-offline.test.mjs';
 import {verifyPronunciationFinal} from '../pronunciation-final.test.mjs';
 import {verifyUnifiedSearch} from './word-search-browser.test.mjs';
+import {verifyFinalReaderParity} from './reader-parity-final.test.mjs';
 // Runs on the exact final staged app after the existing native/editorial and
 // live narration tests. Does not modify or replace any of those checks.
 console.log(execFileSync(process.execPath,['integration/offline/model-files.test.mjs'],{encoding:'utf8'}).trim());
+console.log(execFileSync('python3',['integration/offline/native-prerequisites.test.py'],{encoding:'utf8'}).trim());
 const root=process.env.DIRECTBIBLE_URL;
 assert.ok(root,'Expected existing CI HTTP fixture');
 const browser=await chromium.launch({headless:true});
@@ -133,5 +135,6 @@ try{
  // Additive final-staged playback routing checks; retain every existing test.
  await verifyPronunciationFinal(browser,root);
  await verifyUnifiedSearch(browser,root);
+ await verifyFinalReaderParity(browser,root);
 }finally{await browser.close();await removeRecordedFixtures()}
 

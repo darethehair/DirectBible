@@ -3,6 +3,7 @@
 import json,hashlib,subprocess,sys,tempfile,os,shutil,re
 from pathlib import Path
 from normalize_published import normalize
+from native_prerequisites import package_native_prerequisites
 BASE=Path(__file__).resolve().parent
 paths=('index.html','nt/app.js','ot/offline.js','manifest.webmanifest','root-offline-core.js','offline-inventory.json','sw.js','root-recorded-offline.mjs','nt/streaming-lab/assets/worker-CQgztgCF.js','nt/pronunciation-lab/engine.js','root-model-files.mjs','root-model-ui.mjs','nt/audio-player.js','nt/live-greek.mjs','nt/gui-lab/player.generated.js','nt/nt-stream-adapter.js','nt/sw.js','nt/reader-lab.html','nt/index.html','nt/concordance.js','word-search-core.mjs','word-search-worker.mjs','word-search-ui.mjs','word-search/index.json')
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -36,6 +37,10 @@ def main():
   changed={p for p in before.keys()|after.keys() if before.get(p)!=after.get(p)}
   assert changed==set(approved_paths),changed
   for rel,rec in receipt['changes'].items():assert after[rel]==rec['sha256']
+  # Native workers may have changed before this adapter. Authenticate and
+  # export both as separate publication prerequisites, not fake mutations.
+  prerequisites=package_native_prerequisites(stage,artifact,after,receipt['revision'])
+  receipt['nativePrerequisites']={'path':'native-prerequisites.json','sha256':sha(artifact/'native-prerequisites.json'),'workers':{p:r['sha256'] for p,r in prerequisites['workers'].items()}}
   (artifact/'offline-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
   print('Verified explicit offline adapter changes:',', '.join(sorted(changed)))
 if __name__=='__main__':main()
