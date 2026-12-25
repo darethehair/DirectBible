@@ -18,7 +18,7 @@
 
 ## Current release (v0.3.69)
 
-Unified whole-Bible Word Study / Concordance covers 55,400 native MT, LXX, NT and Scroll records, with independent witness filters and verified partial offline coverage. Seventy independently reviewed Greek LXX verse corrections are included; MT, NT, Scroll and recorded audio are unchanged. [Verification and recovery record](docs/editorial-audits/75-v69-late-failure-recovery.md). The public version is verified online; a retained old-data cache in an existing Firefox profile remains an upgrade issue, tracked in the [roadmap](docs/DEVELOPMENT-ROADMAP.md).
+Unified whole-Bible Word Study / Concordance covers 55,400 native MT, LXX, NT and Scroll records, with independent witness filters and verified partial offline coverage. Seventy independently reviewed Greek LXX verse corrections are included; MT, NT, Scroll and recorded audio are unchanged. [Verification and recovery record](docs/editorial-audits/75-v69-late-failure-recovery.md). The public version is verified online; the omitted exact verified OT offline worker has been restored and its live checksum verified; the owner confirmed normal Firefox recovered after restart, and future release/upgrade safeguards remain tracked in the [roadmap](docs/DEVELOPMENT-ROADMAP.md).
 
 ## Offline availability placement (v0.3.65)
 
