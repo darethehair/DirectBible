@@ -248,7 +248,7 @@
    const parts=tokens(raw), key=parts.join('');
    if(parts.length>1){
     if(mode==='lexical'){status.textContent='Related inflection searches accept one word or lexical ID. Choose an exact phrase search instead.';return}
-    const kinds=mode==='auto'?[['english','DGT English'],['greek','Greek'],['roman','Transliteration']]:[[mode,mode==='english'?'DGT English':mode==='greek'?'Greek':'Transliteration']];
+    const kinds=mode==='auto'?[['english','Direct English'],['greek','Greek'],['roman','Transliteration']]:[[mode,mode==='english'?'Direct English':mode==='greek'?'Greek':'Transliteration']];
     const options=kinds.map(([k,label])=>({k,label,found:phraseRows(d,k,parts)}));
     const matches=options.filter(o=>o.found.length);
     for(const o of matches){const b=document.createElement('button');b.type='button';b.textContent=o.label+' phrase ('+o.found.length+' verses)';b.onclick=()=>showRows(o.found,raw+' · '+o.label+' phrase',o.k,parts);choices.append(b)}
@@ -258,7 +258,7 @@
    }
    if(mode==="auto"){
     if(parts.length===1){
-     const options=[["english","DGT English"],["greek","Greek form"],["roman","Transliteration"]].filter(([k])=>Object.hasOwn(d.indexes[k],parts[0]));
+     const options=[["english","Direct English"],["greek","Greek form"],["roman","Transliteration"]].filter(([k])=>Object.hasOwn(d.indexes[k],parts[0]));
      const ids=[...new Set([...(d.greekIds[key]||[]),...(d.romanIds[key]||[])])];
      for(const [k,label] of options){const b=document.createElement("button");b.type="button";b.textContent=label+" ("+d.indexes[k][parts[0]].length+" verses)";b.onclick=()=>{kind.value=k;void search()};choices.append(b)}
      if(ids.length){const b=document.createElement("button");b.type="button";b.textContent="Related Greek inflections";b.onclick=()=>{kind.value="lexical";void search()};choices.append(b)}
