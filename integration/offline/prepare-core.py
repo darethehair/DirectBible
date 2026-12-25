@@ -105,7 +105,7 @@ def boot(f):
 def nt_read(f):
  return boot(f) or f['path']=='nt/geography/generated/nt-index.json' or (f['path'].startswith('nt/') and f['category'] in ('NT text','Study metadata'))
 def ot_read(f):
- return boot(f) or (f['path'].startswith('ot/') and f['category'] in ('MT & LXX text','Study metadata'))
+ return boot(f) or f['path'] in ('nt/geography/generated/context.json','nt/geography/generated/relief-etopo-v1.png') or (f['path'].startswith('ot/') and f['category'] in ('MT & LXX text','Study metadata'))
 def concordance(f):return nt_read(f) or f['path']=='nt/concordance-index.json'
 def charts(f):return nt_read(f) or f['category']=='Charts, maps & plans'
 def scroll(f):return ot_read(f) or f['category']=='Scroll text'

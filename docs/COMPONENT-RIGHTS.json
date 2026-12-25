@@ -60,7 +60,7 @@
       }
     },
     "directbible-first-party": {
-      "attribution": "Darren Enns / DirectBible contributors",
+      "attribution": "Darethehair / DirectBible contributors",
       "evidence": "Owner release authorization and version-controlled review",
       "exclusions": "No blanket permission over linked or embedded dependencies",
       "license": "Project-owned first-party changes; preserve upstream notices",
@@ -91,7 +91,6 @@
           "embed"
         ],
         "leningrad-photos": [
-          "embed",
           "link"
         ],
         "live-greek-weights": [
@@ -200,13 +199,13 @@
     "leningrad-photos": {
       "attribution": "Bruce and Kenneth Zuckerman, WSR and Ancient Biblical Manuscript Center",
       "evidence": "Pinned public credits and manuscript provenance; prevailing host terms retained",
-      "exclusions": "No bundled photographs or embedded export",
+      "exclusions": "No bundled photographs, embedded export or application-managed offline photo cache; remote inline display pending.",
       "license": "Project documents photographer assertion and separate photograph rights",
       "paths": [],
       "remote_ids": [
         "leningrad-photos"
       ],
-      "scope": "Retained remote-only reading under the owner\u2019s December 16 decision; output is a reference link",
+      "scope": "Current public reader: source and attributed folio hyperlinks only. Remote inline display remains pending source rights affirmation; no bundled, offline-cached or exported photographs. Historical December 16 decision documented separately.",
       "source": "https://archive.org/details/Leningrad_Codex_Color_Images",
       "uses": {
         "bundle": "excluded",
@@ -298,6 +297,21 @@
       "remote_ids": [],
       "scope": "Unmodified pinned font plus OFL and provenance",
       "source": "https://github.com/notofonts/phoenician",
+      "uses": {
+        "bundle": "approved"
+      }
+    },
+    "ot-atlas-place-metadata": {
+      "attribution": "OpenBible.info; Wikidata contributors; GeoNames; original DirectBible editorial notes",
+      "evidence": "Selected source and coordinate provenance recorded in the inline atlas catalogue and docs/OT-ATLAS-EVIDENCE.md; independently checked native verse references and content-addressed source shards.",
+      "exclusions": "No third-party site photographs, OSM-derived place geometries, detailed tiles, reconstructed routes, or point substitution for uncertain regions. Citation-only sources remain separate.",
+      "license": "CC BY 4.0 adapted OpenBible.info metadata and GeoNames factual coordinates; Wikidata CC0 structured coordinates; original DirectBible description and schematic links",
+      "paths": [
+        "index.html"
+      ],
+      "remote_ids": [],
+      "scope": "Selected native witness-linked OT place metadata and qualified coordinates embedded in the existing shell; preserve individual credits and adaptation notice. Existing shared basemap rights unchanged.",
+      "source": "https://github.com/openbibleinfo/Bible-Geocoding-Data/tree/7eb18a5ee62f27b9b93bd6689ea272d76dd23b8f",
       "uses": {
         "bundle": "approved"
       }
