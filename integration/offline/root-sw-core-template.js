@@ -27,7 +27,7 @@ async function reused(url,file,old){
  for(const key of old){const c=await caches.open(key),r=await c.match(url,{ignoreSearch:true}),ok=await validate(r,file);if(ok)return ok}
  return null;
 }
-const choices=new Set(['app','nt-reading','nt-search','nt-charts','ot-reading','scroll','nt','ot','all']);
+const choices=new Set(['app','nt-reading','nt-search','nt-charts','whole-search','ot-reading','scroll','nt','ot','all']);
 function members(inv,choice){
  if(!choices.has(choice))throw Error('Unknown Scripture package');
  return inv.files.filter(f=>!f.optional&&(choice==='all'||f.packages?.includes(choice)));
