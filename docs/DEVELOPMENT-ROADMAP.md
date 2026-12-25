@@ -161,6 +161,8 @@ Every public release follows the [documentation and attribution checklist](../AG
 
 ## OT and NT reader parity
 
+- **Approved backlog: cross-Testament multi-passage Scripture lookup.** Accept comma-separated independent passages such as `Isaiah 7:14, Matthew 1:23` from both reader lookup boxes and the Quick picker, not only connected passages or references in one Testament. Reuse the existing grouped Verses display and native range resolution, retaining witness identity, exact MT/LXX/NT numbering, selected text layers, optional manuscript/aligned word details where supported, shareable URL, Back/return behavior, keyboard/touch, and offline coverage. Preserve explicit user order, deduplicate exact native records, and clearly identify invalid/unavailable passages and partial offline data instead of silently dropping or substituting them. Test both entry routes, mixed and same-Testament lists, ranges, invalid input, reload/share and desktop/mobile/offline. Keep existing one-passage/range and chart connection behavior unchanged. Pending implementation in a compatible routine release; no separate build for this roadmap entry.
+
 **Active reconciliation:** use the [living OT/NT parity matrix](feature-parity.md) for the recovered exact release history, both-reader implementation/test map, remaining gaps and mandatory per-release parity checklist. Existing delivered parity features and current unified concordance are not separate duplicate backlog assignments. Coordinate targeted compatible fixes; the historic entries below retain their original evidence.
 
 
