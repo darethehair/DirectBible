@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.69">
+<meta name="directbible-version" content="0.3.70">
 <title>DirectBible</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>window.directBibleUnifiedOffline=true;</script>
@@ -132,7 +132,15 @@ function consolidateBrand(){
  if(!brand||doc.getElementById('directbible-brand-bridge'))return;
  const style=doc.createElement('style');style.id='directbible-brand-bridge';
  style.textContent='.db-picker{font:inherit;cursor:pointer;padding:.45rem .7rem;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;white-space:nowrap}.db-logo{cursor:pointer}';
+ if(nt)style.textContent+='header .brand .app-version,#verseCard .db-obsolete-badge{display:none!important}';
  doc.head.append(style);
+ if(nt){
+  const badge=doc.querySelector('#verseCard .badge');
+  if(badge?.textContent.trim()==='DGT'){badge.classList.add('db-obsolete-badge');badge.setAttribute('aria-hidden','true')}
+  const about=doc.querySelector('main .about'),copy=about?.querySelector('p');
+  const heading=about?.querySelector('h2');if(heading)heading.textContent='About DirectBible';
+  if(copy){copy.textContent=copy.textContent.replace('DGTBible is an experimental original-language study Bible.','DirectBible is an experimental original-language study Bible.').replace('The English DGT text','The Direct English text')}
+ }
  const title=brand.querySelector('h1'),logo=brand.querySelector(nt?'.mark':'.app-mark'),subtitle=brand.querySelector('p');
  if(title)title.textContent='DirectBible';
  if(subtitle)subtitle.textContent='AI Direct Bible Translation · '+DB_VERSION_LABEL;
@@ -2537,6 +2545,28 @@ function installReadingControls(){
  const feedback=doc.createElement('span');feedback.id='db-reading-feedback';feedback.setAttribute('role','status');bar.append(prev,center,next,feedback);header.after(bar);
  const settings=doc.createElement('details');settings.id='db-settings';const summary=doc.createElement('summary');summary.textContent='Settings & tools';
  if(!controls.id)controls.id='db-native-controls';controls.before(settings);settings.append(summary,controls);
+ // One common share action in Settings. Preserve the native buttons and their
+ // internal handlers for standalone readers; suppress duplicate embedded affordances.
+ let copyPassage=doc.getElementById('copy-passage-link');
+ if(nt){
+  copyPassage=button('Copy passage link',()=>{});copyPassage.id='copy-passage-link';
+  const meta=doc.createElement('div');meta.className='db-ot-lookup-meta';meta.append(copyPassage);
+  const lookup=doc.getElementById('refForm');if(lookup)lookup.after(meta);
+  style.textContent+='\n#copyLink,#rangeCopy{display:none!important}.db-ot-lookup-meta{display:flex;align-items:center;margin-top:.35rem}.db-ot-lookup-meta button{font:600 .78rem system-ui;color:var(--accent);padding:.25rem 0}';
+ }
+ if(copyPassage){
+  copyPassage.textContent='Copy passage link';copyPassage.setAttribute('aria-label','Copy passage link');
+  copyPassage.addEventListener('click',async event=>{
+   event.preventDefault();event.stopImmediatePropagation();
+   if(routePending||resumePending||reader.contentDocument!==doc){dbReadingFeedback(doc,'Passage not ready; retry');return}
+   const current=remember();
+   if(!current?.startsWith('#'+active+'/')){dbReadingFeedback(doc,'Passage link not ready; retry');return}
+   syncReaderRoute(current,true);
+   try{await win.navigator.clipboard.writeText(new URL(location.pathname+current,location.origin).href);
+    copyPassage.textContent='Copied';win.setTimeout(()=>{copyPassage.textContent='Copy passage link'},1200);
+   }catch{dbReadingFeedback(doc,'Could not copy passage link; copy the address bar instead.')}
+  },true);
+ }
  const tools=doc.createElement('div');tools.id='db-settings-tools';tools.setAttribute('role','group');tools.setAttribute('aria-label','Tools and resources');
  const label=doc.createElement('div');label.className='db-settings-label';label.textContent='Tools & resources';tools.append(label);settings.append(tools);
  const mini=doc.getElementById('db-ot-audio-dock'),otAudio=doc.getElementById('db-ot-listen-dock');if(mini)center.append(mini);if(otAudio)settings.append(otAudio);
@@ -3717,7 +3747,7 @@ function remember(){
    hash='#'+new URLSearchParams({ref:label,view,reading,anchor:b.value,rangeTradition:tr}).toString();
  }
  last={key:active,label,hash};localStorage.setItem('directbible.last',JSON.stringify(last));
- syncReaderRoute(readerRoute(active,label,hash,ntView));
+ const current=readerRoute(active,label,hash,ntView);syncReaderRoute(current);return current;
  }catch{}
 }
 setInterval(remember,750);
@@ -4534,7 +4564,7 @@ async function searchNative(tr,query,mode){
    const d=reader.contentDocument,ready=nt?d.querySelector('#openTodayReading')?.disabled===false:!d.querySelector('#reader-controls')?.hidden;
    const panel=d.querySelector(nt?'#wordStudy':'#word-study');
    const q=d.querySelector(nt?'#wordQuery':'#word-query'),k=d.querySelector(nt?'#wordKind':'#search-kind');
-   const tool=[...d.querySelectorAll('button')].find(b=>b.textContent.trim()==='Word study'&&b.getAttribute('aria-controls')==='labPanel')||[...d.querySelectorAll('.lab-tools button')].find(b=>b.textContent.trim()==='Word study');
+   const tool=d.querySelector('[data-db-native-word-details]')||[...d.querySelectorAll('.lab-tools button')].find(b=>['Word study','Current-reader word details'].includes(b.textContent.trim()));
    if(ready&&panel&&q&&k&&tool){
     tool.click();panel.open=true;if(!nt)d.querySelector('#search-tradition').value=tr;
     q.value=query;k.value=mode;

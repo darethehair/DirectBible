@@ -138,11 +138,31 @@ if(picker&&pickerTitle&&!document.getElementById('db-picker-word-search')){
 function mount(){
  try{
   const d=reader.contentDocument,bar=d?.getElementById('db-settings-tools');if(!bar||d.getElementById('db-unified-word-search'))return;
-  const b=d.createElement('button');b.type='button';b.id='db-unified-word-search';b.textContent='Word Study / Concordance';b.onclick=()=>open();bar.append(b);
-  // Preserve the native reader's local occurrence details and programmatic
-  // hooks; its ordinary search entry opens the same whole-Bible dialog.
-  for(const old of d.querySelectorAll('.lab-tools button'))if(old.textContent.trim()==='Word study'){old.textContent='Current-reader word details';old.title='Native occurrence-level study for this reader'}
-  const native=d.getElementById('word-study');if(native){const summary=native.querySelector(':scope > summary');if(summary){summary.textContent='Current-reader word details'}}
+  const b=d.createElement('button');b.type='button';b.id='db-unified-word-search';b.textContent='Word Study / Concordance';b.onclick=()=>open();
+  const label=bar.querySelector('.db-settings-label');if(label)label.after(b);else bar.prepend(b);
+  // The primary concordance is whole-Bible. Keep a clearly scoped local
+  // occurrence tool for original reader controls, with an explicit bridge.
+  for(const old of d.querySelectorAll('.lab-tools button'))if(old.textContent.trim()==='Word study'){
+   old.textContent='Current-reader word details';old.title='Native occurrence-level study for this reader';old.dataset.dbNativeWordDetails='true';
+   old.addEventListener('click',()=>queueMicrotask(()=>{
+    const panel=d.getElementById('labPanel'),heading=panel?.querySelector('h2');
+    if(panel?.open&&heading&&/^Word study/i.test(heading.textContent))heading.textContent='Current-reader word details';
+   }));
+  }
+  const native=d.getElementById('word-study')||d.getElementById('wordStudy');
+  if(native){
+   const summary=native.querySelector(':scope > summary');if(summary)summary.textContent='Current-reader word details';
+   if(!native.querySelector('#db-native-to-whole-search')){
+    const link=d.createElement('button');link.type='button';link.id='db-native-to-whole-search';link.textContent='Search the whole Bible';
+    const note=d.createElement('p');note.textContent='Results here are limited to the current Testament. For all four witnesses:';note.append(' ',link);if(summary)summary.after(note);else native.prepend(note);
+    link.onclick=()=>{
+     const value=d.querySelector('#word-query,#wordQuery')?.value.trim()||'';
+     const panel=d.getElementById('labPanel');if(panel?.open)panel.close();
+     Object.values(checks).forEach(c=>c.checked=true);mode.value='all';
+     if(value)open(value,'all');else open();
+    };
+   }
+  }
   for(const o of d.querySelectorAll('#wordKind option'))if(o.textContent.trim()==='DGT English word')o.textContent='Direct English word';
  }catch{}
 }
