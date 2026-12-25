@@ -23,6 +23,7 @@ Before starting or resuming any translation or supplementary manuscript witness,
 ## Integration lessons: verify the actual app entry point
 
 - DirectBible embeds `nt/reader-lab.html` and `ot/index.html` from its root shell. The NT unified reader uses `nt/gui-lab/player.generated.js`, not the original standalone `nt/index.html` / `nt/audio-player.js` pair. Before adapting an externally prepared patch, trace the deployed route, script/worker imports and staging pipeline; a clean patch against published files does not establish that the active reader uses those files.
+- Native LXX references are not MT-anchored Study references. When opening an exact Greek verse from chart or atlas evidence, use the existing native range route with reading=lxx and tradition=lxx, and view=range where applicable; test offset cases (e.g. Genesis MT 32:3 / Swete 32:2), not just identical numbering. Preserve the existing reader default.
 - Preserve the immutable reader baselines and stage explicit checked presentation adapters. Test through the unified root reader in both Testaments, with relevant mobile/desktop, paused/resumed, voice/source-switch, and offline cases; distinguish controlled routing fixtures from actual engine playback. If a shared function has multiple entry points, verify each intended route. Prefer shared implementations over duplicating fixes. Record the relevant code paths in the handoff.
 
 ## Required documentation review for every public release
