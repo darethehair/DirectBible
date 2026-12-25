@@ -127,6 +127,21 @@ export async function verifyFinalReaderParity(browser,root){
     await plan.locator('#leave').click();await frame.locator('#db-settings').waitFor({timeout:30000});
     console.log(width,name,'FINAL parity common tools, root reference, toolbar, terminology, chronology and copy affordance');
    }
+   // Regression: an auxiliary textual variant must not bleed into SBLGNT
+   // transliteration or the exact source occurrence's linked English.
+   await page.goto(root+'#nt/john/1/34?view=study&manuscripts=none');
+   const johnFrame=page.frameLocator('#reader');
+   const chosen=johnFrame.locator('#studyView .align-token[data-ids="w9"]');
+   const greek=chosen.filter({hasText:'ἐκλεκτὸς'});
+   await greek.waitFor({timeout:30000});
+   const labels=await chosen.allTextContents();
+   assert.ok(labels.includes('eklektos'),labels);
+   assert.ok(!labels.includes('huios'),labels);
+   assert.ok(labels.includes('Chosen')&&labels.includes('One'),labels);
+   await greek.hover();
+   const linked=await johnFrame.locator('#studyView .align-token.active[data-ids="w9"]').allTextContents();
+   assert.ok(linked.includes('eklektos')&&linked.includes('Chosen')&&linked.includes('One'),linked);
+   console.log(width,'John 1:34 exact Greek, transliteration and chosen-one occurrence links verified');
    await verifyMixedPassages(page,root,width);
   }finally{await c.close()}
  }

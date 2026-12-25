@@ -6369,6 +6369,8 @@ def apply(base,out,pins):
             forms=con['morphology'][str(i)]
             require(forms[str(pos)]==old,(slug,ch,vn,forms.get(str(pos))))
             forms[str(pos)]=new
+        from nt_alignment_repair import apply as apply_nt_alignment_repair
+        apply_nt_alignment_repair(base,root,con,manifest,nt_chapters)
         tmp.write_bytes(dump(con))
         tmp.replace(root/'concordance-index.json')
         stats=root/'gui-lab/statistics-index.json'

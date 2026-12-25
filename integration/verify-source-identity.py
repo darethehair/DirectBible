@@ -3,6 +3,7 @@ from pathlib import Path
 import sys,json,gzip,hashlib
 from collections import Counter
 from swete_print_errata import load as load_print_errata, transform as transform_print_errata
+from nt_alignment_repair import load_plan, reverse_against_plan, PLAN as NT_PLAN, sha as nt_sha
 a,b=map(Path,sys.argv[1:3])
 def read(p): return json.loads(p.read_bytes())
 def rows(root,name):return json.loads(gzip.decompress((root/'ot/corpus'/name).read_bytes()))
@@ -49,6 +50,13 @@ totals['editorial OT records']=len(seen)
 nt_catalog=read(a/'nt/data/books.json')['books']
 chapters=[f for book in nt_catalog for f in sorted((a/'nt/data'/book['slug']).glob('[0-9][0-9].json'))]
 assert len(chapters)==260
+nt_plan=load_plan();nt_rows={};nt_seen=set()
+assert delta['nt_alignment_repair']['plan_sha256']==nt_sha(NT_PLAN.read_bytes())
+assert delta['nt_alignment_repair']['verses']==len(nt_plan['verse_changes'])
+assert delta['nt_alignment_repair']['direct_english_changes']==0
+for row in nt_plan['verse_changes']:
+ _,book,ch,v=row['native_id'].split('/')
+ nt_rows.setdefault(f'nt/data/{book}/{int(ch):02d}.json',{})[int(v)]=row
 for f in chapters:
  key=f.relative_to(a);dest=b/key
  if f.read_bytes()==dest.read_bytes():
@@ -59,6 +67,7 @@ for f in chapters:
  numbers=spec.get('verses',[spec.get('verse')])
  for x,y in zip(read(f)['verses'],read(dest)['verses'],strict=True):
   assert x['v']==y['v']
+  y=reverse_against_plan(y,nt_rows.get(str(key),{}),nt_seen)
   if x['v'] not in numbers:
    assert x==y
    totals['unchanged NT verses']+=1
@@ -68,6 +77,7 @@ for f in chapters:
    fields=lambda list_: [(t['text'],t['ids'],t['after']) for t in list_]
    assert fields(x['alignment']['greek'])==fields(y['alignment']['greek'])
    totals['editorial NT records']+=1
+assert nt_seen=={row['native_id'] for row in nt_plan['verse_changes']},(len(nt_seen),len(nt_plan['verse_changes']))
 assert totals['unchanged NT verses']+totals['editorial NT records']==7939
 assert totals['native OT verses']==46171
 print(dict(totals))
