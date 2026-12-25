@@ -6,7 +6,7 @@
 
 **66 books · 1,189 chapters · Hebrew, Aramaic and Greek**
 
-**Current verified live version: v0.3.69** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/12b35fedb56e62abd5d9394b17417f8320220ea6)
+**Current verified live version: v0.3.70** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/9f1e408ef60f4fd9c673a3e36338aff92ab638e3)
 
 [**📖 Open the Bible reader →**](https://darethehair.github.io/DirectBible/)
 
@@ -16,7 +16,9 @@
 
 </div>
 
-## Current release (v0.3.69)
+**Shipped v0.3.70 (December 25):** shared root passage-copy affordance and labels in both readers, whole-Bible versus current-reader word-study distinction and native-worker publication safeguard. [Exact source](https://github.com/darethehair/DirectBible/tree/9f1e408ef60f4fd9c673a3e36338aff92ab638e3), [bounded gate](https://github.com/darethehair/DirectBible/actions/runs/51808059545) passed in 14m55s with reused authenticated editorial evidence, six prerequisite tests and final desktop/mobile both-reader clipboard/reload/word-details bridge checks; offline tests passed. Both workers and all 587 referenced native dependencies authenticated; 2,155 offline inventory records checked against exact gated or verified predecessor bytes. No new cold audit, Scripture or recording changes. [Public commit](https://github.com/darethehair/DirectBible/tree/213d738783b0a6beb822abc2128baf659c80e441) and [Pages deployment](https://github.com/darethehair/DirectBible/actions/runs/51810669648) verified; all 3,389 public file blobs match expected tree. Actual live Chrome verified John 3:16 and Genesis 1:1, common tools, OT local-to-whole-Bible search bridge, all six Immanuel matches across 55,400 native verses, and exact HTTPS bytes for the changed root assets and both native workers. Broader predecessor-installed Firefox/Chromium upgrade coverage, remaining reading-plan and study-control parity and arbitrary mixed-Testament passage lookup are the next compatible batch.
+
+## Previous release (v0.3.69)
 
 Unified whole-Bible Word Study / Concordance covers 55,400 native MT, LXX, NT and Scroll records, with independent witness filters and verified partial offline coverage. Seventy independently reviewed Greek LXX verse corrections are included; MT, NT, Scroll and recorded audio are unchanged. [Verification and recovery record](docs/editorial-audits/75-v69-late-failure-recovery.md). The public version is verified online; the omitted exact verified OT offline worker has been restored and its live checksum verified; the owner confirmed normal Firefox recovered after restart, and future release/upgrade safeguards remain tracked in the [roadmap](docs/DEVELOPMENT-ROADMAP.md).
 
