@@ -1,4 +1,4 @@
-import {cropLayout,iiifCropUrl,cropVerseRegions} from './engine.mjs';
+import {cropLayout,iiifCropUrl,cropVerseRegions,alexandrinusIIIFUrl} from './engine.mjs';
 const ns='http://www.w3.org/2000/svg';
 let nextMask=0;
 function el(n,attrs){const e=document.createElementNS(ns,n);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e}
@@ -19,23 +19,36 @@ function inlineOverlay(p,b){
 }
 function photo(p,b,highlight=false,name='Manuscript',previewWidth=null){
  const wrap=document.createElement('div');wrap.className='ms-picture';wrap.style.aspectRatio=String(p.width*b.w)+' / '+String(p.height*b.h);
- const im=document.createElement('img');im.alt=name+' '+p.id;im.draggable=false;
  const contextOverlay=previewWidth===null||p.metadata.approximate?null:inlineOverlay(p,b);
- if(contextOverlay)contextOverlay.style.visibility='hidden';
  const cssCrop='position:absolute;max-width:none;width:'+(100/b.w)+'%;height:'+(100/b.h)+'%;left:'+(-100*b.x/b.w)+'%;top:'+(-100*b.y/b.h)+'%;';
- const cropUrl=previewWidth===null?null:iiifCropUrl(p,b,previewWidth);
  const directCrop='position:absolute;max-width:none;width:100%;height:100%;left:0;top:0;';
- const unavailable=()=>{wrap.replaceChildren();wrap.textContent='Photograph unavailable.'};
- function setPhoto(url,style,onError){
-  im.style.cssText=style;
-  if(previewWidth!==null){im.style.visibility='hidden';im.onload=()=>{im.style.visibility='visible';if(contextOverlay)contextOverlay.style.visibility='visible'};im.decoding='async'}
-  im.onerror=onError;im.src=url;
+ const cropUrl=previewWidth===null?null:iiifCropUrl(p,b,previewWidth);
+ const alex=alexandrinusIIIFUrl(p);
+ const choices=[];
+ if(cropUrl)choices.push([cropUrl,directCrop]);
+ // The bounded crop is the first attempt; preserve the full-page photograph
+ // and coordinate geometry if it fails. One smaller full image and the
+ // original provider URL remain available without rehosting or proxying.
+ if(alex)choices.push([previewWidth===null?alex:alex.replace('/full/max/','/full/1600,/'),cssCrop]);
+ if(alex&&previewWidth===null)choices.push([alex.replace('/full/max/','/full/1600,/'),cssCrop]);
+ if(!choices.some(c=>c[0]===p.url))choices.push([p.url,cssCrop]);
+ let highlightOverlay=null;
+ if(highlight&&!p.metadata.pageOnly){const svg=el('svg',{viewBox:'0 0 1000 1000',preserveAspectRatio:'none','aria-hidden':'true'});svg.classList.add('ms-overlay');for(const r of p.regions)svg.append(el('rect',{x:r.x*1000,y:r.y*1000,width:r.w*1000,height:r.h*1000,fill:'#ffc000','fill-opacity':p.metadata.approximate?.12:.25,stroke:'#ba8700','stroke-width':'1.5',...(p.metadata.approximate?{'stroke-dasharray':'7 5'}:{})}));highlightOverlay=svg}
+ const overlays=[contextOverlay,highlightOverlay].filter(Boolean);
+ let attempt=0;
+ function next(){
+  if(attempt>=choices.length){wrap.replaceChildren();wrap.textContent='Photograph unavailable. Try opening the full manuscript page or the source link.';return}
+  const [url,style]=choices[attempt++],im=document.createElement('img'),status=document.createElement('span');
+  im.alt=name+' '+p.id;im.draggable=false;im.style.cssText=style;im.style.visibility='hidden';im.decoding='async';
+  status.textContent='Loading manuscript photograph…';
+  wrap.replaceChildren(im,status);
+  // Do not show masking/verse overlays over an empty or failed photograph.
+  for(const overlay of overlays)overlay.style.visibility='hidden';
+  im.onload=()=>{if(im.parentNode!==wrap)return;im.style.visibility='visible';status.remove();for(const overlay of overlays){overlay.style.visibility='visible';wrap.append(overlay)}};
+  im.onerror=()=>{if(im.parentNode===wrap)next()};
+  im.src=url;
  }
- wrap.append(im);if(contextOverlay)wrap.append(contextOverlay);
- if(cropUrl)setPhoto(cropUrl,directCrop,()=>setPhoto(p.url,cssCrop,unavailable));
- else setPhoto(p.url,cssCrop,unavailable);
- if(highlight&&!p.metadata.pageOnly){const svg=el('svg',{viewBox:'0 0 1000 1000',preserveAspectRatio:'none','aria-hidden':'true'});svg.classList.add('ms-overlay');for(const r of p.regions)svg.append(el('rect',{x:r.x*1000,y:r.y*1000,width:r.w*1000,height:r.h*1000,fill:'#ffc000','fill-opacity':p.metadata.approximate?.12:.25,stroke:'#ba8700','stroke-width':1.5,...(p.metadata.approximate?{'stroke-dasharray':'7 5'}:{})}));wrap.append(svg)}
- return wrap
+ next();return wrap
 }
 function link(label,url){const a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
 export function mountViewer(root,{name='Manuscript',credits:sourceCredits=[]}={}){

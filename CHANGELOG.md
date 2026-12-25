@@ -2,6 +2,11 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.72] — 2026-12-25
+
+- Correct 82 MT/LXX native verse records: remove 17 leaked literal suffix labels while retaining shared occurrence links; mark 81 genuine grammatical particle annotations explicitly with brackets and grammatical edges; correct printed Greek transcription in Deuteronomy 28:20, Jeremiah 51:14 and Ezekiel 33:2 using the reversible print-source errata manifest. Preserve all Direct English wording, audio, native references and source component IDs. Add a stage invariant against recurrence of these unbracketed technical labels.
+- Restore Alexandrinus inline manuscript retrieval using the Internet Archive’s official IIIF image service for the same public-domain facsimile; request a bounded region first, use a reduced full page and prior source URL as fallbacks, and show loading/error states without an empty overlay. All 1,595 page identities and dimensions matched the provider manifest; the actual Isaiah 7:14 crop was retrieved and inspected. No photographs bundled and no changes to Leningrad rights or other witness providers.
+
 ## [0.3.71] — 2026-12-25
 
 - Accept comma-separated mixed NT/OT passages in both reader lookup fields and the Quick picker; reuse the existing grouped Verses view and precise native correspondence, show partial errors, preserve request order, duplicate elimination, display settings, sharing and return navigation.

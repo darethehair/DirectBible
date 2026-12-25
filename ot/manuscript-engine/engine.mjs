@@ -32,9 +32,16 @@ export function cropLayout(p){
 
 // Derive a bounded IIIF region request only from a known full-page IIIF URL.
 // Use the same photograph and orientation as the existing CSS crop.
+// DirectBible: verified IA Presentation manifest lists all 1,595 page
+// canvases with this identical file-name and 4096 × 6144 geometry.
+export function alexandrinusIIIFUrl(p){
+ const m=String(p.url).match(/^https:\/\/archive\.org\/download\/codex-alexandrinus\/page\/n(\d+)\.jpg$/);
+ if(!m||p.id!=='n'+m[1]||Number(m[1])>=1595||p.width!==4096||p.height!==6144)return null;
+ return 'https://iiif.archive.org/image/iiif/3/codex-alexandrinus%2FCodexAlexandrinus_jp2.zip%2FCodexAlexandrinus_jp2%2FCodexAlexandrinus_'+m[1].padStart(4,'0')+'.jp2/full/max/0/default.jpg';
+}
 export function iiifCropUrl(p,b,targetWidth=1100){
  let url;
- try{url=new URL(p.url)}catch{return null}
+ try{url=new URL(alexandrinusIIIFUrl(p)||p.url)}catch{return null}
  if(url.protocol!=='https:'||url.hostname!=='iiif.archive.org'||!/^\/image\/iiif\/[23]\//.test(url.pathname)||!/\/full\/(?:max|full)\/0\/default\.jpg$/.test(url.pathname))return null;
  const x=Math.floor(b.x*p.width),y=Math.floor(b.y*p.height);
  const right=Math.min(Math.floor(p.width),Math.ceil((b.x+b.w)*p.width));
