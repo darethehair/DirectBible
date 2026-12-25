@@ -1263,6 +1263,8 @@ self.onmessage=({data:d})=>{
  const alexN628="https://archive.org/download/codex-alexandrinus/page/n628.jpg";
  const fixtureN628=route=>route.fulfill({contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="4096" height="6144"><rect width="4096" height="6144" fill="#eee"/></svg>'});
  await linkPage.route(alexN628,fixtureN628);
+ const alexIIIF628=/^https:\/\/iiif\.archive\.org\/image\/iiif\/3\/codex-alexandrinus.*CodexAlexandrinus_0628\.jp2\//;
+ await linkPage.route(alexIIIF628,fixtureN628);
  for (const [mt,lxx,greek,top] of [[24,5,/ἀποκαταστήσει/,504],[22,6,/Μνήσθητε/,540]]){
    await linkPage.goto(root+"#ot/malachi/3/"+mt+"?reading=parallel&manuscripts=alexandrinus");
    const mtNative=linkPage.frameLocator("#reader").locator('[data-verse-id="mt/wlc/Mal/3/'+mt+'"]:visible').first();
@@ -1274,10 +1276,42 @@ self.onmessage=({data:d})=>{
    assert.match(await lxxNative.locator('[data-manuscript-page="n628"]').textContent(),/visual review/);
    await crop.click();
    const fullPage=linkPage.frameLocator("#reader").getByRole("dialog",{name:"Full manuscript page"});
+   await fullPage.locator(".ms-overlay rect").waitFor({timeout:60000});
    assert.equal(await fullPage.locator(".ms-overlay rect").getAttribute("y"),String(top));
    await fullPage.getByRole("button",{name:/close/i}).click();
  }
  await linkPage.unroute(alexN628,fixtureN628);
+ await linkPage.unroute(alexIIIF628,fixtureN628);
+ // Isaiah 7:14 uses the same verified public-domain leaf, but requests only
+ // a bounded IIIF region; a failed crop falls back to a smaller full image.
+ const alexIIIF634=/^https:\/\/iiif\.archive\.org\/image\/iiif\/3\/codex-alexandrinus.*CodexAlexandrinus_0634\.jp2\//;
+ const alexLegacy634="https://archive.org/download/codex-alexandrinus/page/n634.jpg";
+ const requests634=[];let failCrop=false, failAll=false;
+ const fixture634=route=>{
+   const url=route.request().url();requests634.push(url);
+   if(failAll||(failCrop&&!url.includes('/full/')))return route.abort();
+   return fixtureN628(route);
+ };
+ await linkPage.route(alexIIIF634,fixture634);
+ await linkPage.route(alexLegacy634,fixture634);
+ async function isaiahCrop(){
+   await linkPage.goto(root+"#ot/isaiah/7/14?reading=lxx&manuscripts=alexandrinus");
+   const crop=linkPage.frameLocator("#reader").getByRole("button",{name:"Explore full manuscript page n634"});
+   await crop.waitFor({timeout:60000});return crop;
+ }
+ let isaCrop=await isaiahCrop();
+ await isaCrop.locator("img").waitFor({state:"visible",timeout:60000});
+ assert.ok(requests634.some(u=>u.includes('/2048,2258,1361,379/1100,/0/default.jpg')),JSON.stringify(requests634));
+ // Reload rather than merely toggling a preference to discard old DOM/state.
+ failCrop=true;requests634.length=0;await linkPage.reload();isaCrop=await isaiahCrop();
+ await isaCrop.locator("img").waitFor({state:"visible",timeout:60000});
+ assert.ok(requests634.some(u=>u.includes('/full/1600,/0/default.jpg')),JSON.stringify(requests634));
+ failAll=true;requests634.length=0;await linkPage.reload();isaCrop=await isaiahCrop();
+ await isaCrop.getByText(/Photograph unavailable/).waitFor({timeout:60000});
+ assert.equal(await isaCrop.locator("img, .ms-overlay").count(),0);
+ assert.ok(requests634.some(u=>u===alexLegacy634),JSON.stringify(requests634));
+ await linkPage.unroute(alexIIIF634,fixture634);await linkPage.unroute(alexLegacy634,fixture634);
+
  await linkPage.goto(root+"#nt/john/1/1?layers=original,direct&manuscripts=sinaiticus");
  await linkPage.waitForFunction(()=>{const d=document.querySelector("#reader").contentDocument;return d.querySelector("#openTodayReading")?.disabled===false&&d.querySelector('input[data-layer="greek"]')?.checked===true&&d.querySelector('input[data-layer="translit"]')?.checked===false&&d.querySelector("#showManuscript")?.checked===true},{},{timeout:60000});
  // The sticky toolbar is minimal at all widths; the native heading owns passage identity.

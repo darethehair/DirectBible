@@ -20,6 +20,79 @@ def cat(c):
     return {'410':'El','430':'Elohim','433':'Eloah','136':'Adonai','5945':'Elyon',
             '7706':'Shaddai','6635':'hosts'}.get(lemma,'')
 
+# Reviewed literal-only Adonai annotation leak (16 native Isaiah verses).
+# Both Hebrew components express a single conventional divine title.
+ADONAI_METADATA = {
+    'mt/wlc/Isa/3/15': ('236Tj/1', '236Tj/2', 16),
+    'mt/wlc/Isa/3/17': ('23sEP/1', '23sEP/2', 7),
+    'mt/wlc/Isa/3/18': ('23x62/1', '23x62/2', 9),
+    'mt/wlc/Isa/4/4': ('23r2Z/1', '23r2Z/2', 4),
+    'mt/wlc/Isa/6/1': ('23cUw/1', '23cUw/2', 17),
+    'mt/wlc/Isa/6/8': ('23Lgy/1', '23Lgy/2', 9),
+    'mt/wlc/Isa/6/11': ('23mry/1', '23mry/2', 6),
+    'mt/wlc/Isa/7/7': ('23PRD/1', '23PRD/2', 3),
+    'mt/wlc/Isa/7/14': ('23tSL/1', '23tSL/2', 5),
+    'mt/wlc/Isa/7/20': ('23peZ/1', '23peZ/2', 8),
+    'mt/wlc/Isa/8/7': ('234pW/1', '234pW/2', 5),
+    'mt/wlc/Isa/9/7': ('23XGn/1', '23XGn/2', 4),
+    'mt/wlc/Isa/9/16': ('235TM/1', '235TM/2', 10),
+    'mt/wlc/Isa/10/12': ('235Aa/1', '235Aa/2', 7),
+    'mt/wlc/Isa/10/23': ('23Pym/1', '23Pym/2', 7),
+    'mt/wlc/Isa/10/24': ('23yeC/1', '23yeC/2', 5),
+}
+def repair_adonai_metadata(v,rewrite,require,tally):
+    ref=v['id']; text=v['layers']['literal']['text']
+    if ref not in ADONAI_METADATA:
+        require('divine title suffix' not in text,(ref,'unreviewed title metadata in literal text'))
+        return False
+    base_code,suffix_code,first=ADONAI_METADATA[ref]
+    base,suffix=(f'{ref}/src/{x}' for x in (base_code,suffix_code))
+    ids=[f'{ref}/literal/{i}' for i in range(first,first+4)]
+    source={c['id']:c for w in v['source_tokens'] for c in w['components']}
+    a,b=source[base],source[suffix]
+    require(a['lemma_id']=='oshb:136' and a['morphology']=='Ncmpc' and b['lemma_id'] is None and b['morphology']=='Sp1cs' and a['parent_id']==b['parent_id'] and normalized(a['surface']+b['surface'])=='אדני',(ref,'source title changed'))
+    layer=v['layers']['literal']
+    pos=next(i for i,t in enumerate(layer['tokens']) if t['id']==ids[0])
+    span=layer['tokens'][pos:pos+4]
+    require([t['id'] for t in span]==ids and [t['surface'] for t in span]==['Lord','divine','title','suffix'] and text[span[0]['start']:span[-1]['end']]=='Lord divine title suffix' and text.count('divine title suffix')==1,(ref,'unexpected literal title span'))
+    edges=[e for e in v['edges'] if e['target_layer']=='literal' and (set(e['target_ids'])&set(ids) or base in e['source_ids'] or suffix in e['source_ids'])]
+    require(len(edges)==2 and all(e['relation']=='lexical' for e in edges),(ref,'unexpected title alignment'))
+    stem=next(e for e in edges if e['source_ids']==[base]);ending=next(e for e in edges if e['source_ids']==[suffix])
+    require(stem['target_ids']==ids[:1] and ending['target_ids']==ids[1:],(ref,'unexpected title occurrence links'))
+    expected=text.replace('Lord divine title suffix','Lord')
+    # Keep both occurrence edges; the suffix now points at the same title word.
+    ending['target_ids']=ids[:1]
+    rewrite(v,'literal',{t['id']:(t['surface'],None) for t in span[1:]})
+    require(layer['text']==expected,(ref,'unintended literal change'))
+    tally['literal','Adonai title metadata removed']+=1
+    return True
+
+def repair_mt_literal_metadata(v,rewrite,require,tally):
+    changed=repair_adonai_metadata(v,rewrite,require,tally)
+    ref=v['id']
+    layer=v['layers']['literal']
+    text=layer['text']
+    if ref!='mt/wlc/Isa/19/17':
+        require('feminine suffix' not in text,(ref,'unreviewed feminine suffix metadata'))
+        return changed
+    ids=[f'{ref}/literal/{i}' for i in (14,15,16)]
+    base,suffix=(f'{ref}/src/23113/{i}' for i in (1,2))
+    source={c['id']:c for w in v['source_tokens'] for c in w['components']}
+    a,b=source[base],source[suffix]
+    require(a['lemma_id']=='oshb:853' and a['morphology']=='To' and b['lemma_id'] is None and b['morphology']=='Sp3fs' and a['parent_id']==b['parent_id'] and normalized(a['surface']+b['surface'])=='אתה',(ref,'source object pronoun changed'))
+    pos=next(i for i,t in enumerate(layer['tokens']) if t['id']==ids[0])
+    span=layer['tokens'][pos:pos+3]
+    require([t['id'] for t in span]==ids and [t['surface'] for t in span]==['it','feminine','suffix'] and text[span[0]['start']:span[-1]['end']]=='it feminine suffix' and text.count('feminine suffix')==1,(ref,'unexpected literal pronoun span'))
+    edges=[e for e in v['edges'] if e['target_layer']=='literal' and (set(e['target_ids'])&set(ids) or base in e['source_ids'] or suffix in e['source_ids'])]
+    require(len(edges)==2 and all(e['relation']=='lexical' for e in edges),(ref,'unexpected pronoun alignment'))
+    stem=next(e for e in edges if e['source_ids']==[base]);ending=next(e for e in edges if e['source_ids']==[suffix])
+    require(stem['target_ids']==ids[:1] and ending['target_ids']==ids[1:],(ref,'unexpected pronoun occurrence links'))
+    ending['target_ids']=ids[:1]
+    rewrite(v,'literal',{t['id']:(t['surface'],None) for t in span[1:]})
+    require(layer['text']==text.replace('it feminine suffix','it'),(ref,'unintended literal wording change'))
+    tally['literal','Object pronoun suffix metadata removed']+=1
+    return True
+
 def apply_names(v,rewrite,require,tally):
     if not v['id'].startswith('mt/wlc/'):
         return False
@@ -155,4 +228,4 @@ def apply_names(v,rewrite,require,tally):
         note='“God Almighty” renders the Hebrew title El Shaddai. The precise origin of the name Shaddai is uncertain.'
         if note not in v['notes']:
             v['notes'].append(note);changed=True
-    return changed
+    return repair_adonai_metadata(v,rewrite,require,tally) or changed

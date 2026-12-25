@@ -9,7 +9,7 @@ import json
 import re
 import subprocess
 from pathlib import Path
-from mt_titles import apply_names, cat
+from mt_titles import apply_names, cat, repair_mt_literal_metadata
 from swete_print_errata import load as load_print_errata, transform as transform_print_errata
 from reading_plan_binding import bind_plan_index
 
@@ -148,6 +148,102 @@ def exact_edge(v, layer, ss, targets, relation='lexical'):
     found=[e for e in v['edges'] if all(e.get(k)==vv for k,vv in goal.items())]
     require(len(found)==1,(v['id'],goal))
     return found[0]
+
+# Explicit literal-layer annotations, not English lexical words.
+# Preserve original form, chosen gloss, native IDs and Direct English.
+PARTICLE_ANNOTATIONS = {
+    'lxx/swete/1Chr/19/3': [('7/1', 'Μὴ', 'pilot-grc:μή', 'PARTICLE', '8', '9', 'question particle')],
+    'lxx/swete/1Kgs/11/38': [('7/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '10', '11', 'modal particle')],
+    'lxx/swete/Deut/17/10': [('7/1', 'ἐὰν', 'pilot-grc:ἐάν', 'CONJ', '10', '11', 'contingency particle'), ('14/1', 'ἀν', 'pilot-grc:ἄν', 'PARTICLE', '21', '22', 'contingency particle'), ('25/1', 'ἐὰν', 'pilot-grc:ἐάν', 'CONJ', '38', '39', 'contingency particle')],
+    'lxx/swete/Deut/17/11': [('10/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '11', '12', 'contingency particle'), ('20/1', 'ἐὰν', 'pilot-grc:ἐάν', 'CONJ', '30', '31', 'contingency particle')],
+    'lxx/swete/Deut/17/12': [('6/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '5', '6', 'contingency particle'), ('30/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '33', '34', 'contingency particle')],
+    'lxx/swete/Deut/17/20': [('21/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '30', '31', 'contingency particle')],
+    'lxx/swete/Deut/17/8': [('41/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '53', '54', 'contingency particle')],
+    'lxx/swete/Deut/17/9': [('7/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '9', '10', 'contingency particle')],
+    'lxx/swete/Deut/18/18': [('21/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '32', '33', 'contingency particle')],
+    'lxx/swete/Deut/18/19/p1': [('5/1', 'ἐὰν', 'pilot-grc:ἐάν', 'CONJ', '5', '6', 'contingency particle'), ('9/1', 'ἐὰν', 'pilot-grc:ἐάν', 'CONJ', '10', '11', 'contingency particle'), ('26/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '32', '33', 'contingency particle'), ('40/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '52', '53', 'contingency particle'), ('66/1', 'ἐὰν', 'pilot-grc:ἐάν', 'CONJ', '85', '86', 'contingency particle')],
+    'lxx/swete/Deut/18/6': [('27/1', 'ἄν', 'pilot-grc:ἄν', 'PARTICLE', '34', '35', 'contingency particle')],
+    'lxx/swete/Deut/19/15': [('20/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '24', '25', 'contingency particle')],
+    'lxx/swete/Deut/19/17': [('23/1', 'ἐὰν', 'pilot-grc:ἐάν', 'CONJ', '25', '26', 'contingency particle')],
+    'lxx/swete/Deut/19/4': [('9/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '11', '12', 'contingency particle'), ('15/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '20', '21', 'contingency particle')],
+    'lxx/swete/Deut/19/5': [('3/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '3', '4', 'contingency particle')],
+    'lxx/swete/Deut/20/13': [('2/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '2', '3', 'contingency particle')],
+    'lxx/swete/Deut/20/14': [('9/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '9', '10', 'contingency particle')],
+    'lxx/swete/Deut/20/20': [('26/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '37', '38', 'contingency particle')],
+    'lxx/swete/Deut/21/16': [('4/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '7', '8', 'contingency particle')],
+    'lxx/swete/Deut/21/17': [('16/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '21', '22', 'contingency particle')],
+    'lxx/swete/Deut/22/12': [('12/1', 'ἐὰν', 'pilot-grc:ἐάν', 'CONJ', '17', '18', 'contingency particle')],
+    'lxx/swete/Deut/22/2': [('25/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '31', '32', 'contingency particle')],
+    'lxx/swete/Deut/22/3': [('16/1', 'ἐὰν', 'pilot-grc:ἐάν', 'CONJ', '22', '23', 'contingency particle')],
+    'lxx/swete/Deut/22/9': [('16/1', 'ἐὰν', 'pilot-grc:ἐάν', 'CONJ', '21', '22', 'contingency particle')],
+    'lxx/swete/Deut/23/19': [('16/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '24', '25', 'contingency particle')],
+    'lxx/swete/Deut/24/8': [('15/1', 'ἐὰν', 'pilot-grc:ἐάν', 'CONJ', '23', '24', 'contingency particle')],
+    'lxx/swete/Deut/25/6': [('6/1', 'ἐὰν', 'pilot-grc:ἐάν', 'CONJ', '8', '9', 'contingency particle')],
+    'lxx/swete/Deut/26/2': [('28/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '40', '41', 'contingency particle')],
+    'lxx/swete/Deut/27/19': [('3/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '2', '3', 'contingency particle')],
+    'lxx/swete/Deut/27/2': [('4/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '4', '5', 'contingency particle')],
+    'lxx/swete/Deut/27/25': [('3/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '2', '3', 'contingency particle')],
+    'lxx/swete/Deut/27/3': [('14/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '17', '18', 'contingency particle'), ('19/1', 'ἐὰν', 'pilot-grc:ἐάν', 'CONJ', '24', '25', 'contingency particle')],
+    'lxx/swete/Deut/27/4': [('4/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '6', '7', 'contingency particle')],
+    'lxx/swete/Deut/28/20': [('22/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '25', '26', 'contingency particle'), ('27/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '32', '33', 'contingency particle')],
+    'lxx/swete/Deut/28/21': [('8/1', 'ἀν', 'pilot-grc:ἄν', 'PARTICLE', '10', '11', 'contingency particle')],
+    'lxx/swete/Deut/28/22': [('21/1', 'ἃν', 'pilot-grc:ἄν', 'PARTICLE', '25', '26', 'contingency particle')],
+    'lxx/swete/Deut/28/24': [('19/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '23', '24', 'contingency particle'), ('24/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '31', '32', 'contingency particle')],
+    'lxx/swete/Deut/28/36': [('9/1', 'ἐὰν', 'pilot-grc:ἐάν', 'CONJ', '11', '12', 'contingency particle')],
+    'lxx/swete/Deut/28/45': [('16/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '19', '20', 'contingency particle'), ('21/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '26', '27', 'contingency particle')],
+    'lxx/swete/Deut/28/48': [('27/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '33', '34', 'contingency particle')],
+    'lxx/swete/Deut/28/51': [('33/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '42', '43', 'contingency particle')],
+    'lxx/swete/Deut/28/52': [('9/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '12', '13', 'contingency particle')],
+    'lxx/swete/Deut/28/54': [('25/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '30', '31', 'contingency particle')],
+    'lxx/swete/Deut/28/55': [('12/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '18', '19', 'contingency particle'), ('30/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '44', '45', 'contingency particle')],
+    'lxx/swete/Deut/28/57': [('15/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '18', '19', 'contingency particle')],
+    'lxx/swete/Deut/28/61': [('21/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '24', '25', 'contingency particle')],
+    'lxx/swete/Deut/28/67': [('5/1', 'ἄν', 'pilot-grc:ἄν', 'PARTICLE', '7', '8', 'contingency particle'), ('13/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '20', '21', 'contingency particle')],
+    'lxx/swete/Ps/104/45': [('2/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '3', '4', 'potential particle')],
+    'lxx/swete/Ps/107/7': [('2/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '3', '4', 'potential particle')],
+    'lxx/swete/Ps/109/1': [('12/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '14', '15', 'potential particle')],
+    'lxx/swete/Ps/118/101': [('10/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '12', '13', 'potential particle')],
+    'lxx/swete/Ps/118/11': [('10/1', 'ἄν', 'pilot-grc:ἄν', 'PARTICLE', '12', '13', 'potential particle')],
+    'lxx/swete/Ps/118/71': [('7/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '10', '11', 'potential particle')],
+    'lxx/swete/Ps/118/80': [('11/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '13', '14', 'potential particle')],
+    'lxx/swete/Ps/118/92': [('11/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '11', '12', 'potential particle')],
+    'lxx/swete/Ps/124/3': [('14/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '20', '21', 'potential particle')],
+    'lxx/swete/Ps/91/8': [('16/1', 'ἂν', 'pilot-grc:ἄν', 'PARTICLE', '20', '21', 'potential particle')],
+    'mt/wlc/1Chr/14/10': [('13ZYF/1', 'הַ', 'oshb:i', 'Ti', '8', '9', 'question particle')],
+    'mt/wlc/1Chr/17/6': [('13M8D/1', 'הֲ', 'oshb:i', 'Ti', '10', '11', 'question particle')],
+    'mt/wlc/1Chr/19/3': [('13h9p/1', 'הַֽ', 'oshb:d', 'Ti', '10', '11', 'question particle'), ('13qYw/1', 'הֲ', 'oshb:i', 'Ti', '26', '27', 'question particle')],
+    'mt/wlc/1Chr/21/17': [('13dNA/1', 'הֲ', 'oshb:i', 'Ti', '7', '8', 'question particle')],
+    'mt/wlc/1Chr/21/3': [('13TCm/1', 'הֲ', 'oshb:i', 'Ti', '16', '17', 'question particle')],
+    'mt/wlc/1Chr/22/18': [('1352Z/1', 'הֲ', 'oshb:i', 'Ti', '1', '2', 'question particle')],
+}
+
+def verify_literal_annotation_boundary(v):
+    # Do not mistake intentionally bracketed grammatical annotations for English.
+    literal=re.sub(r'\[[^\]]*\]', '', v['layers']['literal']['text'])
+    require(not re.search(r'\b(?:divine title suffix|feminine suffix|remaining prefix|(?:question|contingency|indefinite|potential|modal) particle)\b',literal),(v['id'],'unreviewed literal grammar annotation'))
+
+def repair_particle_annotations(v,rewrite,require,tally):
+    ref=v['id']
+    rows=PARTICLE_ANNOTATIONS.get(ref,())
+    if not rows:
+        return False
+    literal=v['layers']['literal']; text=literal['text']; tokens={t['id']:t for t in literal['tokens']}
+    src=sources(v); changes={}
+    for sid,surface,lemma,morphology,a,b,label in rows:
+        source=f'{ref}/src/{sid}'
+        c=src[source]
+        require((c['surface'],c['lemma_id'],c['morphology'])==(surface,lemma,morphology),(ref,source,'unexpected source identity'))
+        ids=[f'{ref}/literal/{n}' for n in (a,b)]
+        first,last=[tokens[t] for t in ids]
+        require(text[first['start']:last['end']]==label and first['surface']+' '+last['surface']==label,(ref,ids,'unexpected annotation span'))
+        edges=[e for e in v['edges'] if e['target_layer']=='literal' and (set(e['target_ids'])&set(ids) or source in e['source_ids'])]
+        require(len(edges)==1 and edges[0]['source_ids']==[source] and edges[0]['target_ids']==ids and edges[0]['relation']=='lexical',(ref,source,'unexpected literal edge'))
+        edges[0]['relation']='grammatical'
+        changes[ids[0]]=(first['surface'],'['+first['surface'])
+        changes[ids[1]]=(last['surface'],last['surface']+']')
+        tally['literal','Explicit grammatical particle annotation']+=1
+    rewrite(v,'literal',changes)
+    return True
 
 def move(v, ss, src_targets, old, old_targets, n, former='lexical',*,dest_relation='lexical',new_lexical=False):
     a=exact_edge(v,'direct',ss,src_targets,dest_relation)
@@ -6120,9 +6216,15 @@ def apply(base,out,pins):
                 rewrite(v,'direct',edits)
                 did_change=True
             title=apply_names(v,rewrite,require,tally)
+            if ref.startswith("mt/wlc/") and repair_mt_literal_metadata(v,rewrite,require,tally):
+                did_change=True
+            if repair_particle_annotations(v,rewrite,require,tally):
+                did_change=True
             if ref.startswith("mt/wlc/"):
                 mt_plan_counts[ref]=len(v["layers"]["direct"]["text"].split())
-            if not (did_change or title or ref in print_errata): continue
+            if not (did_change or title or ref in print_errata):
+                verify_literal_annotation_boundary(v)
+                continue
             require(ref not in changed,ref)
             require(original_identity()==pinned,(ref,'ordinary editorial stage changed pinned source'))
             validate_ot(v)
@@ -6134,6 +6236,7 @@ def apply(base,out,pins):
                 v.update(corrected)
                 validate_ot(v)
                 applied_print_errata.add(ref)
+            verify_literal_annotation_boundary(v)
             changed.add(ref);found.append(ref)
         if not found: continue
         zr=gzip.compress(dump(rows),compresslevel=6,mtime=0)
@@ -6144,6 +6247,8 @@ def apply(base,out,pins):
     require(changed_cases==CASES,('missing OT verses',CASES-changed_cases))
     require(corrected_meta=={r['id'] for rows in metadata.values() for r in rows},'incomplete metadata corrections')
     require(names['YHWH']==6828 and names['Yah']==50,names)
+    require(tally['literal','Adonai title metadata removed']==16 and tally['literal','Object pronoun suffix metadata removed']==1,('MT literal metadata repair coverage',tally))
+    require(tally['literal','Explicit grammatical particle annotation']==79,('particle annotation coverage',tally))
     manifest['mt_title_occurrences']={k:v for k,v in names.items() if k}
     manifest['mt_title_edits']={' / '.join(k):v for k,v in sorted(tally.items())}
     manifest['swete_metadata_corrections']=sorted(corrected_meta)
