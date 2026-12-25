@@ -94,6 +94,12 @@ try{
  const image=ff.locator('[data-isaiah-id="mt/wlc/Isa/53/11"] img');await image.waitFor();await image.evaluate(img=>img.decode());assert.ok(await image.evaluate(img=>img.naturalWidth>0));
  const geo=await q.evaluate(async()=>{const r=await fetch('nt/geography/generated/context.json');if(!r.ok)throw Error('Offline map context unavailable');return r.json()});
  assert.match(geo.source,/Sea of Galilee geometry © OpenStreetMap contributors, ODbL 1.0/);assert.equal(geo.geometryLicenses?.['Sea of Galilee'],'https://opendatacommons.org/licenses/odbl/1-0/');
+ const otAtlasClosure=await q.evaluate(async()=>{const inv=await(await fetch('offline-inventory.json')).json();return ['nt/geography/geometry.mjs','nt/geography/generated/context.json','nt/geography/generated/relief-etopo-v1.png'].map(path=>inv.files.find(f=>f.path===path)?.packages.includes('ot-reading'))});
+ assert.deepEqual(otAtlasClosure,[true,true,true],'OT-only package must include the shared atlas geometry/context/relief without unrelated NT data');
+ await q.goto(root+'#charts/ot-atlas');await q.locator('#oa-map .oa-stop').first().waitFor({timeout:30000});
+ await q.waitForFunction(()=>document.querySelector('#oa-map image')?.dataset.loaded==='true',{},{timeout:30000});
+ assert.ok(await q.locator('#oa-detail a[data-native-id]').count());
+ console.log('Disconnected OT atlas map, relief and native links verified');
  await q.goto(root+'#charts/manuscripts/leningrad');await q.getByRole('heading',{name:'Leningrad Codex',exact:true}).waitFor({timeout:30000});await q.locator('#bm-profile').getByText('Photographs rights-blocked',{exact:true}).waitFor();
  console.log('Unified offline core and optional Scroll photographs verified in disconnected new page; actual NT, MT, LXX, Scroll and manuscript catalogue');
  await q.goto(root+'#nt/jude/1?view=compact');await verifyDownloadedPlayback(q,root);

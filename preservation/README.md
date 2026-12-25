@@ -1,5 +1,7 @@
 # AIDBT preservation checkpoint
 
+**Historical preservation record.** These are the pinned inputs and historical authoring sources, not the current app checkout. For present-day public release lineage, exact local setup, verification, rights and remaining recovery gaps, start with the [developer handoff](../docs/DEVELOPER-HANDOFF.md). The archive’s original private-scope cautions below are retained as historical evidence; rights remain component-specific even where a preserved file is now publicly reachable.
+
 This private preservation area is an immutable import of the final original project source trees, not a second active translation. DirectBible main and its editorial corrections remain authoritative.
 
 - NT: 6c388d2280b9b4bb6b65ea8704588d548cedbdea (tree f126244e97a62b800a361e3cde5a78137ba235ac)

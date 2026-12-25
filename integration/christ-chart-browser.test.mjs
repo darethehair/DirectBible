@@ -18,6 +18,25 @@ export async function verifyChristChart(browser,root){
    assert.equal(await chart.locator('#cc-cards [data-error]').count(),0);
    const route=p.url();await p.reload();await chart.locator('#cc-verses').waitFor({state:'visible'});assert.equal(await chart.locator('#cc-cards article').count(),11);
    await chart.locator('#cc-back').click();assert.equal(await chart.locator('#cc-search').inputValue(),'Psalms 2:7');
+   // Filtering affects visible graph edges, not the full included endpoint set.
+   await chart.locator('#cc-evidence').selectOption('Explicit quotation');
+   assert.equal(await chart.locator('#cc-count').innerText(),'3 relationships · 1 OT endpoints · 3 NT endpoints');
+   assert.match(await chart.locator('#cc-ot button').first().innerText(),/3 shown · 9 linked/);
+   await chart.locator('#cc-ot button').first().click();
+   await chart.locator('#cc-verses').waitFor({state:'visible'});
+   assert.match(await chart.locator('#cc-selection').innerText(),/^9 connected relationships/);
+   assert.equal(await chart.locator('#cc-cards article').count(),11);
+   await p.reload();await chart.locator('#cc-verses').waitFor({state:'visible'});
+   assert.equal(await chart.locator('#cc-cards article').count(),11);
+   await chart.locator('#cc-back').click();
+   assert.equal(await chart.locator('#cc-evidence').inputValue(),'Explicit quotation');
+   assert.equal(await chart.locator('#cc-search').inputValue(),'Psalms 2:7');
+   await chart.locator('#cc-graph svg g').first().focus();await p.keyboard.press('Enter');
+   await chart.locator('#cc-verses').waitFor({state:'visible'});
+   assert.match(await chart.locator('#cc-selection').innerText(),/^1 connected relationship$/);
+   assert.equal(await chart.locator('#cc-cards article').count(),3);
+   await chart.locator('#cc-back').click();
+   await chart.locator('#cc-evidence').selectOption('All evidence');
    // Actual pointer and keyboard highlight exercise distinct graph/OT functions.
    const curves=chart.locator('#cc-graph svg g'),curve=curves.first();
    if(width===1280){
@@ -40,6 +59,13 @@ export async function verifyChristChart(browser,root){
     assert.match(await chart.locator('#cc-quick-word').innerText(),/Strong’s G2532/);
     await chart.locator('#cc-quick-word').getByRole('button',{name:'Close',exact:true}).click();
    }
+   // Native LXX numbering differs from the default MT-anchored Study view.
+   await p.goto(root+'#charts/christ/state?q=Psalms+22%3A8&selection=c-9a110efa6eb3d671&manuscripts=none');
+   const greekLink=chart.locator('[data-native-id="lxx/swete/Ps/21/8"] a').filter({hasText:'Open in regular reader'});
+   await greekLink.waitFor({timeout:60000});
+   assert.equal(await greekLink.getAttribute('href'),'#ot/psalms/21/8?view=range&reading=lxx&tradition=lxx');
+   await greekLink.click();await p.frameLocator('#reader').getByText(/Swete reference: Psalms 21:8/).first().waitFor({timeout:60000});
+   await p.goBack();await chart.locator('#cc-verses').waitFor({timeout:60000});
    await p.goto(root+'#charts/christ/state?q=Luke+23%3A34&selection=c-7f5d51c1ffa1ad50&qualified=1&manuscripts=none');
    const variant=chart.locator('[data-native-id="nt:Luke 23:34"] .variant-marker');await variant.waitFor({timeout:60000});await variant.click();
    assert.match(await chart.locator('#variant-note').innerText(),/SBLGNT retains the prayer/);

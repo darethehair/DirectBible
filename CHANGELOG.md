@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.68] — 2026-12-24
+
+- Add the Old Testament Atlas first curated installment across patriarchal, Joseph/Egypt, Exodus/wilderness, Joshua/tribal, divided kingdoms, exile and Persian-era return: 142 sites or regions, 28 textual itineraries and 749 distinct native verse records; sourced uncertainty and shared offline terrain. Refine Christ chart filtered endpoints and exact native-LXX navigation. Preserve all accepted Scripture and original reader inputs.
+
 ## [0.3.67] — 2026-12-24
 
 - Add Christ in the Scriptures: 162 included and 22 separately qualified original-context relationships, clickable endpoints/pairs, native verse IDs, aligned text layers, word information and existing manuscript access. Add 73 audited shared Scripture Connections (1,019 total); do not reconstruct absent textual variants.
