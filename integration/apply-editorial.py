@@ -13,6 +13,7 @@ from mt_titles import apply_names, cat, repair_mt_literal_metadata
 from swete_print_errata import load as load_print_errata, transform as transform_print_errata, load_direct_english
 from reading_plan_binding import bind_plan_index
 from swete_followup_exact import load as load_followup, transform as transform_followup
+from mt_audio_repair import load as load_mt_audio, transform as transform_mt_audio
 
 def require(condition, message):
     if not condition:
@@ -6120,6 +6121,8 @@ def apply(base,out,pins):
     require('1:22' not in d['notes'],key)
     d['notes']['1:22']=['The pinned Greek ἀποκατηλλάγητε is a second-person plural passive: “you were reconciled.” The English preserves that voice rather than making “he reconciled” the main verb.']
     files[key]=dump(d);manifest['nt'][key]={'input':sha(raw),'output':sha(files[key]),'verses':['1:22']}
+    from nt_held_wording_notes import apply as apply_held_wording_notes
+    apply_held_wording_notes(base,files,manifest)
     ck='ot/corpus/index.json'; idxraw=(base/ck).read_bytes()
     require(sha(idxraw)==pins['files'][ck],ck)
     idx=json.loads(idxraw); oldidx=deepcopy(idx); changed=set(); changed_cases=set(); corrected_meta=set()
@@ -6130,6 +6133,7 @@ def apply(base,out,pins):
     print_errata=load_print_errata()
     applied_print_errata=set()
     followup=load_followup(); applied_followup=set()
+    mt_audio=load_mt_audio(); applied_mt_audio=False
     direct_english=load_direct_english(); applied_direct_english=set()
     require(not set(direct_english)&set(print_errata),'overlap in exact editorial specs')
     extra_prose=read(Path(__file__).with_name('reviewed-prose-corrections.json'))
@@ -6226,7 +6230,7 @@ def apply(base,out,pins):
                 did_change=True
             if ref.startswith("mt/wlc/"):
                 mt_plan_counts[ref]=len(v["layers"]["direct"]["text"].split())
-            if not (did_change or title or ref in print_errata or ref in direct_english or ref in followup):
+            if not (did_change or title or ref in print_errata or ref in direct_english or ref in followup or ref==mt_audio['native_id']):
                 verify_literal_annotation_boundary(v)
                 continue
             require(ref not in changed,ref)
@@ -6255,6 +6259,15 @@ def apply(base,out,pins):
                 v.clear();v.update(corrected)
                 validate_ot(v)
                 applied_followup.add(ref)
+            if ref==mt_audio['native_id']:
+                require(not applied_mt_audio,ref)
+                corrected=transform_mt_audio(v,mt_audio)
+                require(transform_mt_audio(corrected,mt_audio,reverse=True)==v,(ref,'MT audio correction not reversible'))
+                v.clear();v.update(corrected)
+                validate_ot(v)
+                require(original_identity()==pinned,(ref,'MT audio correction altered native source'))
+                mt_plan_counts[ref]=len(v['layers']['direct']['text'].split())
+                applied_mt_audio=True
             verify_literal_annotation_boundary(v)
             changed.add(ref);found.append(ref)
         if not found: continue
@@ -6275,6 +6288,8 @@ def apply(base,out,pins):
     manifest['direct_english_exact']={ref:{k:direct_english[ref][k] for k in ('before_sha256','after_sha256','editorial_evidence')} for ref in sorted(applied_direct_english)}
     require(applied_print_errata==set(print_errata),'incomplete print errata')
     manifest['swete_print_errata']={ref:{k:print_errata[ref][k] for k in ('before_sha256','after_sha256','print_evidence')} for ref in sorted(applied_print_errata)}
+    require(applied_mt_audio,'MT audio correction missing')
+    manifest['mt_audio_exact']={k:mt_audio[k] for k in ('native_id','before_sha256','after_sha256','old_text_sha256','new_text_sha256','old_audio_sha256','new_audio_sha256','audio_bytes','source_evidence','reason')}
     require(applied_followup==set(followup),'incomplete exact LXX follow-up corrections')
     manifest['swete_followup_exact']={ref:{k:followup[ref][k] for k in ('kind','before_sha256','after_sha256','evidence')} for ref in sorted(applied_followup)}
     require(corrected_prose=={r['remove'] for rows in prose.values() for r in rows},'incomplete duplicate-word corrections')
@@ -6396,6 +6411,8 @@ def apply(base,out,pins):
         apply_nt_alignment_repair(base,root,con,manifest,nt_chapters)
         from nt_lexical_followup import apply as apply_nt_lexical_followup
         apply_nt_lexical_followup(base,root,con,manifest,nt_chapters)
+        from nt_recorded_text_followup import apply as apply_nt_recorded_text_followup
+        apply_nt_recorded_text_followup(base,root,con,manifest,nt_chapters)
         tmp.write_bytes(dump(con))
         tmp.replace(root/'concordance-index.json')
         stats=root/'gui-lab/statistics-index.json'
