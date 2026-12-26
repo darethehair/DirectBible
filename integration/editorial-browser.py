@@ -6461,6 +6461,57 @@ with sync_playwright() as w:
      expect(line.locator('.word-lexicon')).not_to_contain_text('he did')
     panel.get_by_role('button',name='Close').dispatch_event('click')
    print(width,row['native_id'],'reviewed lexical follow-up',flush=True)
+  # Seven exact corrected Direct narrations: check actual native reader text,
+  # the added source-linked words in both directions, and the witness note.
+  recorded_cases={
+   'nt/john/5/2':['w13'],
+   'nt/revelation/18/3':['w10'],
+   'nt/john/8/6':['w21','w22'],
+   'nt/luke/8/43':['w12','w13','w16'],
+   'nt/john/8/9':['w7','w8'],
+   'nt/john/8/10':['w6','w7','w19'],
+   'nt/romans/14/21':['w17','w19']}
+  for slug,ch,v,word,expected in [
+    ('luke',3,32,'son of Obed','Jobel'),
+    ('acts',20,5,'These went on ahead','having approached'),
+    ('romans',10,5,'these things will live by them','ἐν αὐτῇ')]:
+   p.goto(f'{BASE}/nt/reader-lab.html#{slug}.{ch}.{v}',wait_until='domcontentloaded')
+   expect(p.locator('#english')).to_contain_text(word,timeout=25000)
+   expect(p.locator('#notes')).to_contain_text(expected,use_inner_text=False)
+   print(width,slug,ch,v,'retained Direct wording with explicit note',flush=True)
+  for row in json.loads(Path(__file__).with_name('nt-recorded-text-followup.json').read_text())['verse_changes']:
+   _,slug,ch,v=row['native_id'].split('/')
+   p.goto(f'{BASE}/nt/reader-lab.html#{slug}.{ch}.{v}',wait_until='domcontentloaded')
+   expect(p.locator('#reference')).to_contain_text(f'{slug.capitalize()} {ch}:{v}',timeout=25000)
+   final=row['after'];expect(p.locator('#english')).to_contain_text(final['dgt'],timeout=25000,use_inner_text=False)
+   expect(p.locator('#notes')).to_contain_text(final['notes'][-1],use_inner_text=False)
+   for sid in recorded_cases[row['native_id']]:
+    greek=next(t['text'] for t in final['alignment']['greek'] if t['ids']==[sid])
+    words=[t for t in final['alignment']['dgt'] if sid in t['ids']]
+    source=p.locator(f'#greek [data-ids="{sid}"]')
+    expect(source).to_have_text(greek, timeout=25000)
+    if width==390:source.tap()
+    else:source.dispatch_event('mouseover')
+    expect(p.locator('#english [data-ids].active')).to_have_text([t['text'] for t in words],use_inner_text=False)
+    p.locator('header').dispatch_event('click')
+    for t in words:
+     key=','.join(t['ids'])
+     target=p.locator(f'#english [data-ids="{key}"]').filter(has_text=re.compile('^'+re.escape(t['text'])+'$'))
+     if width==390:target.tap()
+     else:target.dispatch_event('mouseover')
+     expect(source).to_have_class(re.compile(r'\bactive\b'))
+     assert set(p.locator('#greek [data-ids].active').evaluate_all("(ts) => ts.flatMap(n => n.dataset.ids.split(','))"))==set(t['ids'])
+     p.locator('header').dispatch_event('click')
+    if row['native_id']=='nt/revelation/18/3' and sid=='w10':
+     if width==390:source.tap();source.tap()
+     else:source.dispatch_event('click',{'pointerType':'mouse'})
+     panel=p.locator('#quickWordInfo');expect(panel).to_be_visible()
+     line=panel.locator('.word-detail-entry')
+     expect(line).to_contain_text('Strong’s G4098')
+     expect(line).to_contain_text('they have fallen')
+     expect(line).not_to_contain_text('Strong’s G4095')
+     panel.get_by_role('button',name='Close').dispatch_event('click')
+   print(width,row['native_id'],'approved Direct and witness note',flush=True)
   for row in json.loads(Path(__file__).with_name('nt-variant-spillover-edits.json').read_text()):
    slug,ch,v=(row[k] for k in ('book','chapter','verse'))
    p.goto(f'{BASE}/nt/reader-lab.html#{slug}.{ch}.{v}',wait_until='domcontentloaded')
@@ -6503,6 +6554,23 @@ with sync_playwright() as w:
   verify_mt_2kgs_10_6(p,width)
   verify_swete_grammar_metadata(p,width)
   verify_swete_print_corrections(p,width)
+  r='mt/wlc/Exod/4/9'
+  params=urlencode(dict(ref='Exodus 4:9',view='range',reading='mt',rangeTradition='mt'))
+  p.goto(f'{BASE}/ot/?sample={quote(r)}#{params}',wait_until='domcontentloaded')
+  card=p.locator(f'[data-verse-id="{r}"]:visible').first
+  expect(card.locator('.layer-direct')).to_contain_text('and do not heed your voice',timeout=25000)
+  expect(card.locator('.layer-direct')).not_to_contain_text('or they heed your voice')
+  original=card.locator(f'.layer-original button[data-token="{r}/src/02rnW/2"]')
+  direct=card.locator(f'.layer-direct button[data-token="{r}/direct/e1"]')
+  expect(original).to_have_text('לֹ֤א')
+  expect(direct).to_have_text('not')
+  original.dispatch_event('click',{'pointerType':'touch' if width==390 else 'mouse'})
+  expect(direct).to_have_class(re.compile(r'\bactive\b'))
+  p.locator('header').first.dispatch_event('click')
+  direct.dispatch_event('click',{'pointerType':'touch' if width==390 else 'mouse'})
+  expect(original).to_have_class(re.compile(r'\bactive\b'))
+  print(width,r,'MT second explicit negative retained and linked',flush=True)
+
   last_lookup_url=None
   for label,r,sid,surface,tid,eng,expected_sources,lemma in SWETE_LOOKUP_CASES:
    params=urlencode({'ref':label,'view':'range','reading':'lxx','rangeTradition':'lxx'})

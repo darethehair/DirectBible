@@ -16,7 +16,7 @@ async function checkEnhancedPCM(locator){
 }
 
 const official='https://darethehair.github.io/DirectBible-Audio/',prefix='recorded-english-v1/';
-const catalogPin='c825f07ab91f40ca72caff82428db9490ed939fc9bafa6d67d4b6441a9ba9594';
+const catalogPin='1c16ffb2091e0730c5df88ff7b8cc60977b12eb859c280e9f78a9494cbb65582';
 const fetchBytes=async(path,expected,size)=>{const r=await fetch(official+path,{signal:AbortSignal.timeout(15000)});assert.ok(r.ok,path);const b=Buffer.from(await r.arrayBuffer());assert.equal(sha(b),expected,path);if(size!==undefined)assert.equal(b.length,size);return b};
 const zip=(manifest,entry,clip)=>execFileSync('python3',['-c','import sys,json,zipfile,io,base64; a=json.load(sys.stdin); b=io.BytesIO(); z=zipfile.ZipFile(b,"w",compression=zipfile.ZIP_STORED); z.writestr("manifest.json",json.dumps(a["manifest"])); z.writestr(a["path"],base64.b64decode(a["clip"])); z.close(); sys.stdout.buffer.write(b.getvalue())'],{input:JSON.stringify({manifest:{...manifest,recordings:[entry]},path:entry.path,clip:clip.toString('base64')})});
 export async function verifyOfficialStreams(browser,root) {
@@ -28,15 +28,27 @@ export async function verifyOfficialStreams(browser,root) {
  const adapter=await fetch(root+'nt/nt-stream-adapter.js');assert.ok(adapter.ok,'Compressed stage omitted official stream adapter');
  assert.match(await adapter.text(),/dbOfficialNTStreamId/);
  const service=await fetch(root+'stream-service.mjs');assert.ok(service.ok,'Compressed stage omitted recorded stream service');
- const cat=await fetchBytes('catalog.json',catalogPin),catalog=JSON.parse(cat);
+ const cat=await fetchBytes('catalog-v2.json',catalogPin),catalog=JSON.parse(cat);
  assert.equal(catalog.packs.length,66);
- const resources=new Map([['catalog.json',cat]]),sources=new Map();
+ const resources=new Map([['catalog-v2.json',cat]]),sources=new Map();
  for(const [witness,book] of [['mt','Ps'],['mt','Obad'],['nt','Jude']]){
   const row=catalog.packs.find(r=>r.witness===witness&&r.book===book);assert.ok(row);
   const path=prefix+witness+'/'+book+'/',buf=await fetchBytes(path+'manifest.json',row.manifestSha256),manifest=JSON.parse(buf);
   resources.set(path+'manifest.json',buf);sources.set(witness+'/'+book,{path,manifest});
   const entries=manifest.recordings.filter(v=>v.nativeId.split('/')[3]==='1').slice(0,6);
   for(const e of entries)resources.set(path+e.path,await fetchBytes(path+e.path,e.audioSha256,e.bytes));
+ }
+ // Corrected verses exercise the same real Pages service, not a substitute voice.
+ const fixes=[['mt','Exod','mt/wlc/Exod/4/9','mt/wlc/Exod/4/8'],['nt','John','nt/dgt/John/5/2','nt/dgt/John/5/1']];
+ for(const [witness,book,repaired,adjacent] of fixes){
+  const row=catalog.packs.find(r=>r.witness===witness&&r.book===book);assert.equal(row.streamTag,'recorded-english-v2');
+  const path=row.streamTag+'/'+witness+'/'+book+'/',buf=await fetchBytes(path+'manifest.json',row.manifestSha256),manifest=JSON.parse(buf);
+  resources.set(path+'manifest.json',buf);
+  for(const id of [repaired,adjacent]){
+   const e=manifest.recordings.find(v=>v.nativeId===id);assert.ok(e);
+   const clipPath=(row.replacementIds.includes(id)?row.streamTag:'recorded-english-v1')+'/'+witness+'/'+book+'/'+e.path;
+   resources.set(clipPath,await fetchBytes(clipPath,e.audioSha256,e.bytes));
+  }
  }
  const localBase=new URL('/DirectBible-Audio/',root).href;
  for(const width of [390,1280]){
@@ -92,6 +104,34 @@ export async function verifyOfficialStreams(browser,root) {
    await p.route(root+'nt/data/jude/01.json.gz',r=>r.fulfill({body:gzipSync(JSON.stringify(payload)),contentType:'application/gzip'}));
    await p.reload();await listen(f);await f.locator('#db-narrator-choice').selectOption('personal-db-stream-nt');await f.locator('#audioPassage').fill('Jude 1:1');await f.locator('#db-audio-quick').click();await f.locator('#audioStatus').getByText(/Scripture text changed/).waitFor();assert.ok(await f.locator('#recordedAudio').evaluate(e=>e.paused));await p.unroute(root+'nt/data/jude/01.json.gz');
    await p.goto(root+'#ot/obadiah/1?view=compact&reading=mt');await listen(f);const op=f.locator('#db-ot-listen');await op.getByLabel('Narrator').selectOption('db-stream:personal-db-darethehair-mt');network='bad';await playback(f,'Play').click();await op.getByText(/checksum or format mismatch/).first().waitFor();assert.ok(await op.locator('audio').evaluate(e=>e.paused&&!e.src.startsWith('blob:')));
+   network='normal';
+   await p.goto(root+'#ot/exodus/4/9?view=compact&reading=mt');
+   // The actual in-app offline manager verifies the entire Scripture/recorded
+   // book text inventory and the shared stream service uses versioned URLs.
+   const repaired=await p.evaluate(async({root,fixes})=>{
+    const {createRecordedStreams}=await import(new URL('stream-service.mjs',root));
+    const {createOfflineRecordingManager}=await import(new URL('root-recorded-offline.mjs',root));
+    const audioBase=new URL('/DirectBible-Audio/',location.origin),scriptureBase=new URL(root);
+    const stream=createRecordedStreams(audioBase),manager=createOfflineRecordingManager({audioBase,scriptureBase});
+    const results=[];
+    for(const [w,book,repaired,adjacent] of fixes){
+     const prepared=await manager.prepare(w,book);
+     const m=await stream.manifest(w,book);
+     for(const id of [repaired,adjacent]){
+      const blob=await stream.clip(m,id,prepared.texts.get(id),{save:true});
+      const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('');
+      if(digest!==m.clips.get(id).audioSha256)throw Error('Wrong corrected stream bytes');
+      const tag=id===repaired?'recorded-english-v2':'recorded-english-v1';
+      if(!m.clipURL(m.clips.get(id)).pathname.includes(tag+'/'))throw Error('Wrong clip route');
+     }
+     const state=await manager.inspect(prepared);
+     if(!state.metadataReady||state.verified<2)throw Error('Corrected/prior cached clip proof missing');
+     results.push([w,book,prepared.texts.get(repaired),state.verified]);
+    }
+    return results;
+   },{root,fixes});
+   assert.equal(repaired.length,2);assert.match(repaired[0][2],/and do not heed your voice/);assert.match(repaired[1][2],/Bethesda/);
+   console.log('Actual corrected MT and NT streams, whole-book text checks and mixed cached versioned URLs at '+width+'px');
    console.log('Official MT/NT streams: exact imported reuse, actual audio, pause/resume, offline replay, witness/text/audio refusal at '+width+'px');
   }finally{await ctx.close()}
  }

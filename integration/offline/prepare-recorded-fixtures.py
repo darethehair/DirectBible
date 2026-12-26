@@ -9,8 +9,8 @@ def sha(b):return hashlib.sha256(b).hexdigest()
 def fetch(url):return urllib.request.urlopen(url,timeout=25).read()
 def main():
  dest=Path(sys.argv[1]);assert not dest.exists()
- catalog=fetch('https://darethehair.github.io/DirectBible-Audio/catalog.json')
- assert sha(catalog)=='c825f07ab91f40ca72caff82428db9490ed939fc9bafa6d67d4b6441a9ba9594'
+ catalog=fetch('https://darethehair.github.io/DirectBible-Audio/catalog-v2.json')
+ assert sha(catalog)=='1c16ffb2091e0730c5df88ff7b8cc60977b12eb859c280e9f78a9494cbb65582'
  rows=json.loads(catalog)['packs']
  fixtures={}
  for witness,book,count in [('mt','Obad',21),('nt','Jude',25)]:
@@ -28,7 +28,7 @@ def main():
     fixtures[root+path]=clip
  assert len(fixtures)==48
  dest.mkdir()
- for path,b in {'catalog.json':catalog,**fixtures}.items():
+ for path,b in {'catalog-v2.json':catalog,**fixtures}.items():
   p=dest/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
  print('Temporary actual recording fixtures: 46 pinned clips, 2 manifests, catalog.')
 if __name__=='__main__':main()

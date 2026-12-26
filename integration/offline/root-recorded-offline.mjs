@@ -1,8 +1,6 @@
 // Prototype: optional verified full-book saving using the existing stream
 // cache and its exact pinned catalog. No ZIP import or alternate voice.
-import {createRecordedStreams} from './stream-service.mjs';
-const CACHE='directbible-verified-recorded-streams-v1';
-const CATALOG_SHA='c825f07ab91f40ca72caff82428db9490ed939fc9bafa6d67d4b6441a9ba9594';
+import {createRecordedStreams,RECORDED_STREAM_CACHE as CACHE} from './stream-service.mjs';
 const hash=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('');
 export function createOfflineRecordingManager({audioBase=new URL('/DirectBible-Audio/',location.origin),scriptureBase=new URL('./',location.href),parallel=4}={}){
  const stream=createRecordedStreams(audioBase);
@@ -52,13 +50,13 @@ export function createOfflineRecordingManager({audioBase=new URL('/DirectBible-A
   if(!globalThis.caches)throw Error('Browser offline storage unavailable.');
   const cache=await caches.open(CACHE),missing=[],result={total:m.clips.size,verified:0,bytes:0,totalBytes:0,missing};
   const f=async(url,pin)=>{const r=await cache.match(url);return !!r?.ok&&await hash(await r.arrayBuffer())===pin};
-  result.metadataReady=await f(new URL('catalog.json',audioBase),CATALOG_SHA)&&await f(new URL('manifest.json',m.root),m.row.manifestSha256);
+  result.metadataReady=await f(m.catalogURL,m.catalogSha)&&await f(new URL('manifest.json',m.root),m.row.manifestSha256);
   let done=0;
   const entries=[...m.clips];
   for(let i=0;i<entries.length;i+=parallel){
    signal?.throwIfAborted();
    const rows=await Promise.all(entries.slice(i,i+parallel).map(async([id,entry])=>{
-    const r=await cache.match(new URL(entry.path,m.root));if(!r?.ok)return [id,entry,false];
+    const r=await cache.match(m.clipURL(entry));if(!r?.ok)return [id,entry,false];
     const data=await r.arrayBuffer();return [id,entry,data.byteLength===entry.bytes&&await hash(data)===entry.audioSha256];
    }));
    for(const [id,entry,ok] of rows){result.totalBytes+=entry.bytes;if(ok){result.verified++;result.bytes+=entry.bytes}else missing.push(id);done++}

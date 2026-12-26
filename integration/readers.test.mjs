@@ -50,9 +50,18 @@ try {
    await tc.addInitScript(()=>localStorage.setItem('directbible.controls.collapsed','true'));
    const tp=await tc.newPage(),f=tp.frameLocator('#reader');tp.on('dialog',d=>d.accept());
    let catalogRequests=0;
-   const official='https://github.com/darethehair/DirectBible-Audio/releases/download/qa/qa-mt-Gen.zip';
-   await tp.route('https://raw.githubusercontent.com/darethehair/DirectBible-Audio/main/catalog.json',route=>{
-    catalogRequests++;return route.fulfill({json:{schema:1,packs:[{witness:'mt',book:'Gen',name:'QA saved MT',recorded:1,expected:31,bytes:good.length,sha256:hash(good),manifestSha256:hash(Buffer.from(JSON.stringify(manifest))),url:official}]},headers:{'Access-Control-Allow-Origin':'*'}});
+   // The production reader now pins the versioned archive catalog. Use
+   // the real authorized catalog bytes, not an invented QA catalog. The
+   // private QA ZIP remains a deliberately separate manual-import fixture.
+   const catResponse=await fetch('https://darethehair.github.io/DirectBible-Audio/catalog-v2.json',{signal:AbortSignal.timeout(15000)});
+   assert.ok(catResponse.ok,'Published recording catalog unavailable');
+   const cat=Buffer.from(await catResponse.arrayBuffer());
+   assert.equal(hash(cat),'1c16ffb2091e0730c5df88ff7b8cc60977b12eb859c280e9f78a9494cbb65582');
+   const rows=JSON.parse(cat).packs;
+   const official=rows.find(r=>r.witness==='mt'&&r.book==='Gen').url;
+   const officialNT=rows.find(r=>r.witness==='nt'&&r.book==='John').url;
+   await tp.route(new URL('/DirectBible-Audio/catalog-v2.json',root).href,route=>{
+    catalogRequests++;return route.fulfill({status:200,body:cat,contentType:'application/json'});
    });
    await tp.goto(root+'#ot/genesis/1/1?reading=mt');
    await listen(f);
@@ -102,7 +111,7 @@ try {
    await tp.goto(root+'#nt/john/1/1');
    await listen(f);
    const ntChoice=f.locator('#db-narrator-choice'),ntDelivery=f.locator('#audioPanel [data-audio-region=delivery]');
-   await ntChoice.selectOption('personal-dgt-darren');await ntDelivery.getByText('Unavailable',{exact:true}).waitFor();
+   await ntChoice.selectOption('personal-dgt-darren');await ntDelivery.getByText('Download required',{exact:true}).waitFor();assert.equal(await ntDelivery.getByRole('link',{name:/Download .* ZIP/}).getAttribute('href'),officialNT);
    await f.locator("#db-settings > summary").click();await f.locator("#db-settings:not([open])").waitFor();await f.locator('#db-audio-quick').click();await f.locator("#db-settings[open]").waitFor();await f.locator('#audioStatus').getByText(/selected recorded voice is not ready for this passage/).waitFor();assert.equal(await ntChoice.inputValue(),"personal-dgt-darren");
    await f.locator('#audioPanel').getByText('Offline audio',{exact:true}).click();
    await f.locator('#audioPanel').getByText('Advanced archive import',{exact:true}).click();
@@ -129,7 +138,7 @@ try {
   const c=await browser.newContext({viewport:{width:390,height:850},serviceWorkers:'block'});
   try{await c.addInitScript(()=>localStorage.setItem('directbible.controls.collapsed','true'));
    const p=await c.newPage(),f=p.frameLocator('#reader');
-   await p.route('https://raw.githubusercontent.com/darethehair/DirectBible-Audio/main/catalog.json',r=>r.abort());
+   await p.route(new URL('/DirectBible-Audio/catalog-v2.json',root).href,r=>r.abort());
    await p.goto(root+'#'+route);await openSettings(f);await f.locator(open).click();await f.locator(select).selectOption(id);
    const d=f.locator('[data-audio-region=delivery]');await d.getByText('Download unavailable',{exact:true}).waitFor();
    assert.ok(await d.getByRole('button',{name:'Retry catalog'}).isVisible());assert.equal(await f.locator(select).inputValue(),id);
