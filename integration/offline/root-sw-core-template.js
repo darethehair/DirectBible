@@ -1,6 +1,9 @@
 /* Generated inventory digest is substituted by prepare-core.py; not a wildcard cache. */
 const PIN='__INVENTORY_PIN__', VERSION='__VERSION__';
 const BASE=self.registration.scope,PREF='directbible-offline-selection-v1',SELECTION=new URL('offline-selection.json',BASE).href,CACHE='directbible-root-'+VERSION+'-'+PIN.slice(0,16),INV=new URL('offline-inventory.json',BASE).href;
+const SCOPE=new URL(BASE);
+function inScope(value){try{const u=new URL(value);return u.origin===SCOPE.origin&&u.pathname.startsWith(SCOPE.pathname)}catch{return false}}
+async function localWindows(){return (await self.clients.matchAll({type:'window',includeUncontrolled:true})).filter(c=>inScope(c.url))}
 const hash=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('');
 let manifestPromise;
 async function checkedManifest(network=false){
@@ -46,7 +49,7 @@ async function savePreference(selection){
  if(!Array.isArray(selection)||!selection.length||!selection.every(k=>choices.has(k)))throw Error('Unknown Scripture package');
  const c=await caches.open(PREF);await c.put(SELECTION,new Response(JSON.stringify({choices:selection}),{headers:{'Content-Type':'application/json'}}));
 }
-async function notify(done,total,category){for(const c of await self.clients.matchAll({includeUncontrolled:true}))c.postMessage({kind:'DB_ROOT_PROGRESS',done,total,category})}
+async function notify(done,total,category){for(const c of await localWindows())c.postMessage({kind:'DB_ROOT_PROGRESS',done,total,category})}
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  try{const inv=await checkedManifest(true),old=await candidates();let done=0;const core=selectedMembers(inv,await preferred());
@@ -69,7 +72,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 let repairPromise,repairKey;
 self.addEventListener('message',event=>{
- if(!['DB_ROOT_STATUS','DB_ROOT_REPAIR','DB_ROOT_FETCH_PHOTOS','DB_ROOT_RUNTIME_STATUS','DB_ROOT_PREPARE_PACKAGE'].includes(event.data?.kind)||!event.ports[0])return;
+ if(!inScope(event.source?.url)||!['DB_ROOT_STATUS','DB_ROOT_REPAIR','DB_ROOT_FETCH_PHOTOS','DB_ROOT_RUNTIME_STATUS','DB_ROOT_PREPARE_PACKAGE'].includes(event.data?.kind)||!event.ports[0])return;
  event.waitUntil((async()=>{
   const inv=await manifest(),cache=await caches.open(CACHE),categories={};
   if(event.data.kind==='DB_ROOT_REPAIR'||event.data.kind==='DB_ROOT_FETCH_PHOTOS'||event.data.kind==='DB_ROOT_PREPARE_PACKAGE'){
@@ -94,7 +97,7 @@ self.addEventListener('message',event=>{
 });
 self.addEventListener('fetch',event=>{
  const req=event.request,u=new URL(req.url);
- if(req.method!=='GET'||req.headers.has('range')||!u.href.startsWith(BASE)||u.pathname.endsWith('/version.json')||u.pathname.endsWith('.opus'))return;
+ if(req.method!=='GET'||req.headers.has('range')||!inScope(u.href)||u.pathname.endsWith('/version.json')||u.pathname.endsWith('.opus'))return;
  event.respondWith((async()=>{
   const inv=await manifest(),cache=await caches.open(CACHE),canonical=new URL(u.pathname,u.origin).href;
   const path=canonical===BASE?'index.html':canonical.slice(BASE.length);
@@ -104,5 +107,5 @@ self.addEventListener('fetch',event=>{
   const fresh=await reused(url,f,await candidates())||await validate(await fetch(url,{cache:'reload'}),f);
   if(!fresh)throw Error('Offline asset checksum mismatch: '+path);
   await cache.put(url,fresh.clone());return fresh;
- })().catch(async()=>{try{const inv=await manifest(),path=u.pathname.slice(new URL(BASE).pathname.length),f=inv.files.find(f=>f.path===path||f.path===path+'index.html');if(f){for(const c of await self.clients.matchAll({includeUncontrolled:true}))c.postMessage({kind:'DB_ROOT_ASSET_UNAVAILABLE',category:f.category,path:f.path})}}catch{}return Response.error()}));
+ })().catch(async()=>{try{const inv=await manifest(),path=u.pathname.slice(new URL(BASE).pathname.length),f=inv.files.find(f=>f.path===path||f.path===path+'index.html');if(f){for(const c of await localWindows())c.postMessage({kind:'DB_ROOT_ASSET_UNAVAILABLE',category:f.category,path:f.path})}}catch{}return Response.error()}));
 });

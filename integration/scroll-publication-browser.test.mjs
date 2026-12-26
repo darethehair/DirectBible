@@ -12,6 +12,12 @@ async function dialog(p,root){
  await f.getByRole('button',{name:'PDF / print',exact:true}).click();
  const d=f.locator('#db-publish-dialog');await d.waitFor({state:'visible'});return d;
 }
+async function openStudyOptions(d){
+ const panel=d.locator('details').filter({hasText:'Study material and notes'});
+ assert.equal(await panel.count(),1);
+ if(!await panel.evaluate(e=>e.open))await panel.locator(':scope > summary').click();
+ assert.ok(await panel.evaluate(e=>e.open));
+}
 async function sources(d,enabled){
  for(const label of labels)await d.getByLabel(label,{exact:true}).setChecked(enabled.includes(label));
 }
@@ -52,7 +58,7 @@ export async function verifyScrollPublication(browser,root){
   const p=await context.newPage();let d=await dialog(p,root);
   await sources(d,[labels[2]]);
   await d.getByLabel('Preset',{exact:true}).selectOption('study');
-  await d.getByLabel('Translation notes',{exact:true}).selectOption('yes');
+  await openStudyOptions(d);await d.getByLabel('Translation notes',{exact:true}).selectOption('yes');
   await d.getByLabel('Word statistics',{exact:true}).selectOption('yes');
   let q=await preview(p,d);
   try{
@@ -65,6 +71,7 @@ export async function verifyScrollPublication(browser,root){
    assert.match(await q.locator('.scroll-verse-block').innerText(),/Column 44, lines 19, 20/);
    assert.match(await q.locator('.publication-notes').innerText(),/Isaiah 53:11/);
    assert.match(await q.locator('body').innerText(),/Native verse records: 1/);
+   assert.ok(await q.locator('.publication-notes a').count()>0);
    assert.ok(await q.locator('.publication-notes a').evaluateAll(xs=>xs.every(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))))));
    await noPictures(q);await checkPdf(q);
   }finally{await q.close()}
@@ -85,7 +92,7 @@ export async function verifyScrollPublication(browser,root){
    const book=await epub(p,d,'Isaiah-Scroll',true);assert.equal(book.scroll,1290);assert.equal(book.scrollGaps,1);assert.equal(book.nt+book.ot,0);assert.equal(book.chapters.length,66);
   }else{
    // Cross the known transcript gap with all four layers and linked notes.
-   d=await dialog(p,root);await sources(d,[labels[2]]);await d.getByLabel('Verse reference').fill('Isaiah 2:9-11');await d.getByLabel('Preset',{exact:true}).selectOption('study');await d.getByLabel('Translation notes',{exact:true}).selectOption('yes');
+   d=await dialog(p,root);await sources(d,[labels[2]]);await d.getByLabel('Verse reference').fill('Isaiah 2:9-11');await d.getByLabel('Preset',{exact:true}).selectOption('study');await openStudyOptions(d);await d.getByLabel('Translation notes',{exact:true}).selectOption('yes');
    const sample=await epub(p,d,'Isaiah-Scroll-2-9-11',true);
    assert.equal(sample.scroll,2);assert.equal(sample.scrollGaps,1);assert.equal(sample.nt+sample.ot,0);assert.ok(sample.rtl>=2&&sample.internalLinks>=2);assert.match(sample.text,/Isaiah 2:10.*no transcribed text/i);assert.match(sample.text,/And a human bowed down/);assert.match(sample.text,/Yahweh will be exalted alone on that day/);
    d=await dialog(p,root);await sources(d,[labels[2]]);await d.getByLabel('Verse reference').fill('Genesis 1:1');assert.equal(await d.getByLabel(labels[2],{exact:true}).isVisible(),false);

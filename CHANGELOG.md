@@ -5,6 +5,8 @@ Versions describe the unified application, not the pinned NT/OT source-reader re
 ## [0.3.81] — 2026-12-26
 
 - Add independent Great Isaiah Scroll PDF and EPUB text export (Isaiah passage, chapter, range or complete book; four source layers, source positions, optional notes, RTL Hebrew, explicit Isaiah 2:10 transcription gap, noncommercial transcription attribution, offline text package). Existing NT and MT/LXX exports remain unchanged; no manuscript images, Scripture, recordings or workflow changes.
+- Harden DirectBible PWA isolation: scope worker messages and fetches to this installation, and permanently test that neighboring app requests, notifications and caches remain untouched. No changes to existing downloads, personal voices or native Scripture.
+
 
 ## [0.3.80] — 2026-12-26
 
