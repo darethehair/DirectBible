@@ -28,6 +28,8 @@ test('Scroll passage scope and documented gap fail closed without witness substi
 test('EPUB Scroll license metadata is explicit and does not alter other witness exports',async()=>{
  const sections=[{title:'Isaiah',body:'<p dir="rtl" lang="hbo" xml:lang="hbo">אור</p>'}];
  const read=async scrollText=>new TextDecoder().decode(await makeEpub('Isaiah',sections,{identifier:'urn:test:scroll',modified:'2026-12-26T00:00:00Z',scrollText}).arrayBuffer());
- assert.match(await read(true),/<dc:rights>[^<]*CC BY-NC 4\.0/);
+ const scroll=await read(true);assert.match(scroll,/<dc:rights>[^<]*CC BY-NC 4\.0/);
+ assert.match(scroll,/<p dir="rtl" lang="hbo" xml:lang="hbo">/);
+ assert.doesNotMatch(scroll,/direction\s*:/,'EPUB 3 forbids direction in CSS; use HTML dir');
  assert.doesNotMatch(await read(false),/<dc:rights>/);
 });

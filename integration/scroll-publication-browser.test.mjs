@@ -10,7 +10,9 @@ async function dialog(p,root){
  await p.goto(root+'#ot/isaiah/53/11?reading=mt');
  const f=p.frameLocator('#reader');await openSettings(f);
  await f.getByRole('button',{name:'PDF / print',exact:true}).click();
- const d=f.locator('#db-publish-dialog');await d.waitFor({state:'visible'});return d;
+ const d=f.locator('#db-publish-dialog');await d.waitFor({state:'visible'});
+ // Select an explicit publication reference through the same editable input a reader uses.
+ await d.getByLabel('Verse reference',{exact:true}).fill('Isaiah 53:11');return d;
 }
 async function openStudyOptions(d){
  const panel=d.locator('details').filter({hasText:'Study material and notes'});
@@ -68,7 +70,7 @@ export async function verifyScrollPublication(browser,root){
    assert.match(values[0],/יראה אור/);assert.match(values[1],/yrʾh ʾwr/);
    assert.match(values[2],/he will see light and be satisfied/);assert.equal(values[3],LIGHT);
    assert.equal(await q.locator('.original-scroll span').getAttribute('dir'),'rtl');
-   assert.match(await q.locator('.scroll-verse-block').innerText(),/Column 44, lines 19, 20/);
+   assert.match(await q.locator('.scroll-verse-block > small').textContent(),/^Column 44, lines 19, 20$/);
    assert.match(await q.locator('.publication-notes').innerText(),/Isaiah 53:11/);
    assert.match(await q.locator('body').innerText(),/Native verse records: 1/);
    assert.ok(await q.locator('.publication-notes a').count()>0);
