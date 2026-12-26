@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.74] — 2026-12-25
+
+- Compare all 7,939 native New Testament verses against pinned SBLGNT and all 137,741 aligned Greek/transliteration tokens across 260 chapters. Apply 413 source-faithful transliteration corrections and 62 reviewed lexical/index corrections (13 recovered positions), including John 1:34, with 12 literal-token corrections. Preserve all Greek source wording, Direct English, native verse and occurrence IDs, and recordings. Retain ten documented transliteration conventions rather than overcorrect them. Add exact reversible source-identity checks, independent index/word-link regressions, and a separate pending audio-impact ledger.
+
 ## [0.3.73] — 2026-12-25
 
 - Add the Christmas Day dedication in the app About page and README, linked from both readers and welcome. Align remaining common passage lookup and NT layer labels and embedded document titles; retain native control identities, historical credits and witness differences. Add OT-only disconnected package and final both-reader parity checks. No Scripture, recordings, or native baseline changes.
