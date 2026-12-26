@@ -47,7 +47,12 @@ async function backFromResult(p,d,before){
  await p.goBack();await assertResultsRestored(p,d,before);
 }
 async function dismissed(p,d,method){
- if(method==='Escape')await p.keyboard.press('Escape');
+ if(method==='Escape'){
+  const input=d.locator('#db-word-query');
+  await input.focus();
+  await p.waitForFunction(()=>document.activeElement?.id==='db-word-query');
+  await p.keyboard.press('Escape');
+ }
  else await d.getByRole('button',{name:'Done',exact:true}).click();
  await d.waitFor({state:'hidden'});
  assert.notEqual(await p.evaluate(()=>history.state?.dbWordSearch),true,'closed modal must not leave an active search-history marker');

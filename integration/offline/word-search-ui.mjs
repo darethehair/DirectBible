@@ -90,6 +90,14 @@ function restoreHistory(){
  else if(dialog.open){rememberView();dialog.close()}
 }
 window.addEventListener('popstate',restoreHistory);
+// A focused input[type=search] may consume Escape before the browser emits
+// the dialog cancel event. Capture it before that native input action or any
+// background chart/reader shortcuts, using exactly the Done history path.
+function escapeSearch(e){
+ if(e.key!=='Escape'||!dialog.open||e.isComposing)return;
+ e.preventDefault();e.stopImmediatePropagation();dismiss();
+}
+window.addEventListener('keydown',escapeSearch,true);
 dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss()});
 function go(id){
  rememberView();dialog.close();
@@ -180,6 +188,9 @@ if(picker&&pickerTitle&&!document.getElementById('db-picker-word-search')){
 function mount(){
  try{
   const d=reader.contentDocument,bar=d?.getElementById('db-settings-tools');if(!bar||d.getElementById('db-unified-word-search'))return;
+  // Handle Escape if focus is still in the embedded reader during opening.
+  // When the search is closed, native reader keyboard handling is unchanged.
+  d.defaultView.addEventListener('keydown',escapeSearch,true);
   const b=d.createElement('button');b.type='button';b.id='db-unified-word-search';b.textContent='Word Study / Concordance';b.onclick=()=>open();
   const label=bar.querySelector('.db-settings-label');if(label)label.after(b);else bar.prepend(b);
   // The primary concordance is whole-Bible. Keep a clearly scoped local
