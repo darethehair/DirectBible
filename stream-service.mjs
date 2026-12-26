@@ -1,7 +1,11 @@
 // Verified per-verse endpoint: no fallback to a different narrator or witness.
 const TAG='recorded-english-v1';
+const NEW_TAG='recorded-english-v2';
 const PIN='c825f07ab91f40ca72caff82428db9490ed939fc9bafa6d67d4b6441a9ba9594';
-const CACHE='directbible-verified-recorded-streams-v1';
+// Bind to the verified, finalized v2 catalog before release; draft placeholder cannot play.
+const NEW_PIN='1c16ffb2091e0730c5df88ff7b8cc60977b12eb859c280e9f78a9494cbb65582';
+export const RECORDED_STREAM_CACHE='directbible-verified-recorded-streams-v1';
+const CACHE=RECORDED_STREAM_CACHE;
 const shaPattern=/^[a-f0-9]{64}$/;
 const hash=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
 function validOpus(buffer){
@@ -13,7 +17,7 @@ function validOpus(buffer){
  }return o===d.length&&!!(last&4);
 }
 export function createRecordedStreams(base=new URL('/DirectBible-Audio/',location.origin)){
- let catalog;const books=new Map();
+ let catalog,legacyFallback=false;const books=new Map();
  const cache=()=>globalThis.caches?.open(CACHE).catch(()=>null);
  async function checked(url,expected,{limit=8*1024*1024,signal,bytes,opus=false,save=false}={}){
   signal?.throwIfAborted();const store=await cache();
@@ -26,17 +30,28 @@ export function createRecordedStreams(base=new URL('/DirectBible-Audio/',locatio
   return data;
  }
  async function loadCatalog(){
-  if(!catalog)catalog=(async()=>{const data=JSON.parse(new TextDecoder().decode(await checked(new URL('catalog.json',base),PIN,{limit:128*1024,save:true})));if(data.schema!==1||data.packs.length!==66)throw Error('Recording catalog mismatch.');return data.packs})().catch(e=>{catalog=null;throw e});
+  if(!catalog)catalog=(async()=>{
+   const read=async(path,pin)=>{const url=new URL(path,base);const data=JSON.parse(new TextDecoder().decode(await checked(url,pin,{limit:128*1024,save:true})));if(data.schema!==1||!Array.isArray(data.packs)||data.packs.length!==66||data.pendingAudioCorrections)throw Error('Recording catalog mismatch.');return {rows:data.packs,url,pin}};
+   try{return await read('catalog-v2.json',NEW_PIN)}
+   catch(e){if(navigator.onLine!==false)throw e;legacyFallback=true;return await read('catalog.json',PIN)}
+  })().catch(e=>{catalog=null;throw e});
   return catalog;
  }
  async function manifest(witness,book){
   if(!['mt','nt'].includes(witness)||!/^\w{1,12}$/.test(book))throw Error('No recordings available for this witness.');
+  if(legacyFallback&&navigator.onLine!==false){catalog=null;books.clear();legacyFallback=false}
   const id=witness+'/'+book;
   if(!books.has(id))books.set(id,(async()=>{
-   const row=(await loadCatalog()).find(x=>x.witness===witness&&(x.book===book||x.slug===book));if(!row)throw Error('This book has no recorded audio.');
-   const root=new URL(TAG+'/'+witness+'/'+row.book+'/',base);
+   const catalogInfo=await loadCatalog();
+   const row=catalogInfo.rows.find(x=>x.witness===witness&&(x.book===book||x.slug===book));if(!row)throw Error('This book has no recorded audio.');
+   const tag=row.streamTag??TAG;
+   if(tag!==TAG&&tag!==NEW_TAG)throw Error('Unsafe recorded stream tag.');
+   const replacementIds=new Set(row.replacementIds??[]);
+   if(tag===NEW_TAG&&(!Array.isArray(row.replacementIds)||!replacementIds.size||replacementIds.size!==row.replacementIds.length)||tag===TAG&&replacementIds.size)throw Error('Invalid recorded replacement routing.');
+   const root=new URL(tag+'/'+witness+'/'+row.book+'/',base);
+   const oldRoot=new URL(TAG+'/'+witness+'/'+row.book+'/',base);
    const m=JSON.parse(new TextDecoder().decode(await checked(new URL('manifest.json',root),row.manifestSha256,{save:true})));
-   if(m.book!==row.book||m.recordings.length!==row.recorded||m.narrator?.format!=='opus'||m.narrator.id!==(witness==='mt'?'personal-db-darethehair-mt':'personal-dgt-darren'))throw Error('Recorded manifest mismatch.');
+   if(m.pendingAudioCorrections||m.book!==row.book||m.recordings.length!==row.recorded||m.narrator?.format!=='opus'||m.narrator.id!==(witness==='mt'?'personal-db-darethehair-mt':'personal-dgt-darren'))throw Error('Recorded manifest mismatch.');
    const clips=new Map();
    for(const v of m.recordings){
     const mat=v.nativeId?.match(/^(mt\/wlc|nt\/dgt)\/([A-Za-z0-9]+)\/([1-9]\d*)\/([1-9]\d*)([A-Za-z]?)(?:\/(p[1-9]\d*))?$/);
@@ -45,13 +60,15 @@ export function createRecordedStreams(base=new URL('/DirectBible-Audio/',locatio
     if(path!==v.path)throw Error('Recorded path mismatch.');
     clips.set(v.nativeId,v);
    }
-   return {root,row,clips};
+   for(const id of replacementIds)if(!clips.has(id))throw Error('Recorded replacement missing from exact manifest.');
+   const clipURL=entry=>new URL(entry.path,replacementIds.has(entry.nativeId)?root:oldRoot);
+   return {root,row,clips,clipURL,catalogURL:catalogInfo.url,catalogSha:catalogInfo.pin};
   })().catch(e=>{books.delete(id);throw e}));return books.get(id);
  }
  async function clip(m,nativeId,text,{signal,save=true}={}){
   const entry=m.clips.get(nativeId);if(!entry||typeof text!=='string'||await hash(new TextEncoder().encode(text))!==entry.textSha256)throw Error('Recording missing or Scripture text changed. No other narrator was substituted.');
   signal?.throwIfAborted();
-  return new Blob([await checked(new URL(entry.path,m.root),entry.audioSha256,{limit:entry.bytes,bytes:entry.bytes,opus:true,save,signal})],{type:'audio/ogg; codecs=opus'});
+  return new Blob([await checked(m.clipURL(entry),entry.audioSha256,{limit:entry.bytes,bytes:entry.bytes,opus:true,save,signal})],{type:'audio/ogg; codecs=opus'});
  }
  return {manifest,clip};
 }

@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.77] — 2026-12-26
+
+- Correct seven NT and one MT Direct English verses, synchronize the matching eight owner-generated recordings using a versioned five-book audio overlay. Add three translation notes without changing their accepted Direct wording or audio. Preserve original witness wording, other records, previous recording archives and unchanged clip cache identities; stale text fingerprints are rejected rather than silently substituted.
+
 ## [0.3.76] — 2026-12-26
 
 - Correct 463 reviewed LXX native records and 14 NT lexical/concordance occurrences without changing recorded English; unify OT/NT terrain behavior and remove superseded NT-only reading tools.
