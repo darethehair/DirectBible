@@ -119,6 +119,8 @@ DirectBible main is the single authoritative AIDBT development baseline. BibleDo
 
 ## Active backlog: remaining scope only
 
+- **Biblical personal names with divine elements (owner direction, December 26):** add a collapsed-by-default, searchable catalogue within Divine Names & Titles rather than another top-level chart. Discover candidate name forms across the whole Bible, including Greek renderings and NT-native names, from pinned name inventories and independent lexical/onomastic evidence; verify native MT/LXX/Scroll/NT occurrences and aliases before publication. Show original spelling, transliteration, concise sourced name meaning, visibly identified divine element(s) and their meanings (e.g. El = God; Yah/Yahu/Yeho/Yo = Yahweh), links back to the divine designation and native Scripture/person profiles where available. Distinguish securely supported, proposed and uncertain etymologies; no substring guesses, no conflation of distinct names or witnesses. Separately label other ancient deity elements if included. Preserve existing layout, mobile/offline support and Scripture data; no narration regeneration implied. Batch with a compatible release under existing bounded verification rules. Do not claim comprehensive coverage until the source inventory and rejected/uncertain items have been reconciled.
+
 
 
 
