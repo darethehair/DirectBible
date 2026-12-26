@@ -102,18 +102,13 @@ export async function verifyFinalReaderParity(browser,root){
     const nativeModes=frame.locator('.db-shared-mode button:visible');
     assert.deepEqual(await nativeModes.allTextContents(),['Study','Chapter','Compact']);
     assert.equal(await frame.locator('.db-shared-mode button[aria-pressed="true"]:visible').count(),1);
-    if(name==='NT'){
-     const earlier=frame.locator('#db-earlier-nt-tools');
-     await earlier.waitFor();
-     assert.equal(await earlier.evaluate(x=>x.open),false,'previous NT tools are secondary, not competing everyday controls');
-     await earlier.locator(':scope > summary').click();
-     await earlier.getByRole('button',{name:'Earlier NT chronology',exact:true}).waitFor();
-     await earlier.getByRole('button',{name:'Earlier NT plans',exact:true}).click();
-     await frame.locator('#labPanel #planOrder').waitFor();
-     await frame.locator('#labPanel').getByRole('button',{name:'Close',exact:true}).click();
-     await earlier.locator(':scope > summary').click();
-    }else{
-     assert.equal(await frame.locator('#db-earlier-nt-tools').count(),0);
+    // The owner retired the redundant NT-only tools after the shared
+    // controls replaced them. Both Testaments use the same current controls.
+    assert.equal(await frame.locator('#db-earlier-nt-tools').count(),0,name+' has no redundant earlier NT tools');
+    for(const label of ['Earlier NT chronology','Earlier NT plans']){
+     assert.equal(await frame.getByRole('button',{name:label,exact:true}).count(),0,name+' no obsolete '+label);
+    }
+    if(name!=='NT'){
      await frame.locator('#offline-status.db-redundant-status').waitFor({state:'hidden',timeout:10000});
     }
     // The new shared chronological entry uses the existing sequence, not an
