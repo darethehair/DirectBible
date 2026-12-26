@@ -134,9 +134,25 @@ V74_LATE_FAILURE = {
     'checksum': 'sha256:43cbc7b671704728776a56962de8bf78f87c03751dd5fed0aa81e869ba735221',
 }
 
+# Exact v0.3.76 producer, first owner-dispatched cold run. Native editorial
+# tests, EPUB and streaming passed; only offline normalization failed because
+# eight reviewed NT chapter pins were stale. This exception is restricted to
+# the authenticated immutable receipt; no release gate is bypassed.
+V76_LATE_FAILURE = {
+    'run': 51953355668, 'attempt': 1, 'job': 160629982510,
+    'sha': '7ea6e666fcc599c8a47823c98fd80d2c63a274fa',
+    'branch': 'release/full/7ea6e666fcc599c8a47823c98fd80d2c63a274fa',
+    'digest': 'ceed111913ef5f3efaffca632f2d8ef474faa02b09411548e16f7953a133d675',
+    'artifact': 17915650998,
+    'checksum': 'sha256:fde7c0673cf067aa93ab72874c5a5833d5f9e2bee640fa5c7dba8e9a6b6892e1',
+}
+
 def exact_late_failure_job(api, artifact, expected):
-    # Only two individually reviewed immutable producer receipts.
-    if artifact.get('id') == V74_LATE_FAILURE['artifact']:
+    # Only individually reviewed immutable producer receipts.
+    if artifact.get('id') == V76_LATE_FAILURE['artifact']:
+        p = V76_LATE_FAILURE
+        skipped = (5,)
+    elif artifact.get('id') == V74_LATE_FAILURE['artifact']:
         p = V74_LATE_FAILURE
         skipped = (5,)
     else:
@@ -331,7 +347,7 @@ def main(argv):
         if result is None:
             print('Native editorial evidence: no verified equivalent cold pass; full audit required.')
             return 1
-        if result in (V69_LATE_FAILURE['run'], V74_LATE_FAILURE['run']):
+        if result in (V69_LATE_FAILURE['run'], V74_LATE_FAILURE['run'], V76_LATE_FAILURE['run']):
             print(f'Native editorial evidence: verified both viewports from run {result}; its later offline check failed and must be rerun.')
         else:
             print(f'Native editorial evidence: verified both viewports from successful run {result}.')
