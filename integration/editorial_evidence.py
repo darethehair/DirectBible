@@ -147,9 +147,26 @@ V76_LATE_FAILURE = {
     'checksum': 'sha256:fde7c0673cf067aa93ab72874c5a5833d5f9e2bee640fa5c7dba8e9a6b6892e1',
 }
 
+# Exact .77 first owner cold dispatch; native audit and EPUB checks completed,
+# then pre-offline compression test mistakenly imported the not-yet-staged
+# offline manager. The repaired successor must rerun every non-editorial gate.
+V77_LATE_FAILURE = {
+    'run': 51965280462, 'attempt': 1, 'job': 160667522218,
+    'sha': '57ba3d8593c0d121ba2a63e34062549a5681e9ca',
+    'branch': 'release/full/57ba3d8593c0d121ba2a63e34062549a5681e9ca',
+    'digest': '6fb6646c95f2702e3f49a0ae3744cfb8540bb521990d54355f5063b5868af50c',
+    'artifact': 17920206858,
+    'checksum': 'sha256:6c6d89cd1dd7437a5123672b187451bb2cb44411299f5ea535950a01a824e74c',
+}
+
 def exact_late_failure_job(api, artifact, expected):
     # Only individually reviewed immutable producer receipts.
-    if artifact.get('id') == V76_LATE_FAILURE['artifact']:
+    failure_step = 39
+    if artifact.get('id') == V77_LATE_FAILURE['artifact']:
+        p = V77_LATE_FAILURE
+        skipped = (5,)
+        failure_step = 36
+    elif artifact.get('id') == V76_LATE_FAILURE['artifact']:
         p = V76_LATE_FAILURE
         skipped = (5,)
     elif artifact.get('id') == V74_LATE_FAILURE['artifact']:
@@ -190,7 +207,7 @@ def exact_late_failure_job(api, artifact, expected):
     by_number = {s['number']:s for s in rows}
     # Exact first-attempt workflow sequence, including the exact expected skips for that producer.
     # Any changed, absent, cancelled or earlier failed step invalidates proof.
-    for n in range(1,39):
+    for n in range(1,failure_step):
         step = by_number.get(n,{})
         if (step.get('status') != 'completed' or
                 step.get('conclusion') != ('skipped' if n in skipped else 'success')):
@@ -201,12 +218,13 @@ def exact_late_failure_job(api, artifact, expected):
                 33:'Render EPUBs in an independent reading engine',
                 36:'Compress verified NT deployment and retest browser',
                 38:'Verify actual streaming narration in browser'}
-    if not all(by_number[n].get('name') == name for n,name in required.items()):
+    if not all(by_number.get(n,{}).get('name') == name for n,name in required.items()):
         return None
     if not (all(s.get('status') == 'completed' and s.get('conclusion') in
                 ('success','skipped','failure') for s in rows)
-            and [s['number'] for s in rows if s.get('conclusion') == 'failure'] == [39]
-            and by_number[39].get('name') == 'Stage explicit unified offline adapter and run offline browser checks'
+            and [s['number'] for s in rows if s.get('conclusion') == 'failure'] == [failure_step]
+            and by_number[failure_step].get('name') == required.get(failure_step,'Stage explicit unified offline adapter and run offline browser checks')
+            and all(by_number.get(n,{}).get('conclusion')=='skipped' for n in range(failure_step+1,40))
             and by_number.get(40,{}).get('name') == 'Prepare complete verified release'
             and by_number[40].get('conclusion') == 'skipped'):
         return None
@@ -347,8 +365,8 @@ def main(argv):
         if result is None:
             print('Native editorial evidence: no verified equivalent cold pass; full audit required.')
             return 1
-        if result in (V69_LATE_FAILURE['run'], V74_LATE_FAILURE['run'], V76_LATE_FAILURE['run']):
-            print(f'Native editorial evidence: verified both viewports from run {result}; its later offline check failed and must be rerun.')
+        if result in (V69_LATE_FAILURE['run'], V74_LATE_FAILURE['run'], V76_LATE_FAILURE['run'], V77_LATE_FAILURE['run']):
+            print(f'Native editorial evidence: verified both viewports from run {result}; its later release check failed and must be rerun.')
         else:
             print(f'Native editorial evidence: verified both viewports from successful run {result}.')
     elif cmd=='emit' and len(args)==4:

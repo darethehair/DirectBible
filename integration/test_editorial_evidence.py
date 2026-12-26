@@ -106,6 +106,43 @@ class EvidenceTests(unittest.TestCase):
             run['actor']={'login':'other'}
             self.assertIsNone(e.exact_late_failure_job(API(),artifact,expected))
 
+    def test_v77_pre_offline_failure_exact_only(self):
+        p=e.V77_LATE_FAILURE
+        run=dict(id=p['run'],run_attempt=1,head_sha=p['sha'],head_branch=p['branch'],
+                 workflow_id=e.WORKFLOW_ID,repository={'id':e.REPOSITORY_ID},
+                 head_repository={'id':e.REPOSITORY_ID},event='workflow_dispatch',
+                 path=e.proof.WORKFLOW_PATH,actor={'login':'darethehair'},
+                 triggering_actor={'login':'darethehair'},status='completed',conclusion='failure')
+        names={2:'Require owner authorization for this exact full run',20:'Test native readers',
+               24:e.COLD,25:e.SAVE,26:e.RECORD,27:e.UPLOAD,
+               30:'Validate actual EPUB downloads with W3C EPUBCheck',
+               33:'Render EPUBs in an independent reading engine',
+               36:'Compress verified NT deployment and retest browser',
+               37:'Install source-pinned streaming phonemizer and credits',
+               38:'Verify actual streaming narration in browser',
+               39:'Stage explicit unified offline adapter and run offline browser checks',
+               40:'Prepare complete verified release'}
+        steps=[dict(number=n,name=names.get(n,'other'),status='completed',
+                    conclusion='skipped' if n==5 or n>36 else 'failure' if n==36 else 'success')
+               for n in range(1,41)]
+        job=dict(id=p['job'],run_id=p['run'],head_sha=p['sha'],head_branch=p['branch'],
+                 name=e.proof.JOB_KEY,status='completed',conclusion='failure',steps=steps)
+        artifact=dict(id=p['artifact'],digest=p['checksum'])
+        expected=e.receipt(p['digest'],p['run'],p['attempt'],p['sha'],p['branch'])
+        class API:
+            def list(self,*args,**kwargs):return [job]
+        with patch.object(e,'get',return_value=run):
+            self.assertEqual(e.exact_late_failure_job(API(),artifact,expected),job)
+            self.assertIsNone(e.exact_late_failure_job(API(),dict(artifact,id=1),expected))
+            self.assertIsNone(e.exact_late_failure_job(API(),dict(artifact,digest='sha256:'+H),expected))
+            self.assertIsNone(e.exact_late_failure_job(API(),artifact,dict(expected,digest=H)))
+            for n in (24,25,26,27,30,33,36,37,38,39,40):
+                step=steps[n-1];old=step['conclusion'];step['conclusion']='cancelled'
+                self.assertIsNone(e.exact_late_failure_job(API(),artifact,expected),n)
+                step['conclusion']=old
+            run['triggering_actor']={'login':'other'}
+            self.assertIsNone(e.exact_late_failure_job(API(),artifact,expected))
+
     def test_archive_invalid(self):
         with self.assertRaises(ValueError):e.read_receipt(b'bad','sha256:'+H)
 

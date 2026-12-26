@@ -1,6 +1,7 @@
 import {openSettings,listen,playback,importGenesisQA,qaGenesisVoice} from './reader-settings.test-utils.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {gzipSync,gunzipSync} from 'node:zlib';
 const sha=b=>createHash('sha256').update(b).digest('hex');
@@ -37,18 +38,6 @@ export async function verifyOfficialStreams(browser,root) {
   resources.set(path+'manifest.json',buf);sources.set(witness+'/'+book,{path,manifest});
   const entries=manifest.recordings.filter(v=>v.nativeId.split('/')[3]==='1').slice(0,6);
   for(const e of entries)resources.set(path+e.path,await fetchBytes(path+e.path,e.audioSha256,e.bytes));
- }
- // Corrected verses exercise the same real Pages service, not a substitute voice.
- const fixes=[['mt','Exod','mt/wlc/Exod/4/9','mt/wlc/Exod/4/8'],['nt','John','nt/dgt/John/5/2','nt/dgt/John/5/1']];
- for(const [witness,book,repaired,adjacent] of fixes){
-  const row=catalog.packs.find(r=>r.witness===witness&&r.book===book);assert.equal(row.streamTag,'recorded-english-v2');
-  const path=row.streamTag+'/'+witness+'/'+book+'/',buf=await fetchBytes(path+'manifest.json',row.manifestSha256),manifest=JSON.parse(buf);
-  resources.set(path+'manifest.json',buf);
-  for(const id of [repaired,adjacent]){
-   const e=manifest.recordings.find(v=>v.nativeId===id);assert.ok(e);
-   const clipPath=(row.replacementIds.includes(id)?row.streamTag:'recorded-english-v1')+'/'+witness+'/'+book+'/'+e.path;
-   resources.set(clipPath,await fetchBytes(clipPath,e.audioSha256,e.bytes));
-  }
  }
  const localBase=new URL('/DirectBible-Audio/',root).href;
  for(const width of [390,1280]){
@@ -104,7 +93,41 @@ export async function verifyOfficialStreams(browser,root) {
    await p.route(root+'nt/data/jude/01.json.gz',r=>r.fulfill({body:gzipSync(JSON.stringify(payload)),contentType:'application/gzip'}));
    await p.reload();await listen(f);await f.locator('#db-narrator-choice').selectOption('personal-db-stream-nt');await f.locator('#audioPassage').fill('Jude 1:1');await f.locator('#db-audio-quick').click();await f.locator('#audioStatus').getByText(/Scripture text changed/).waitFor();assert.ok(await f.locator('#recordedAudio').evaluate(e=>e.paused));await p.unroute(root+'nt/data/jude/01.json.gz');
    await p.goto(root+'#ot/obadiah/1?view=compact&reading=mt');await listen(f);const op=f.locator('#db-ot-listen');await op.getByLabel('Narrator').selectOption('db-stream:personal-db-darethehair-mt');network='bad';await playback(f,'Play').click();await op.getByText(/checksum or format mismatch/).first().waitFor();assert.ok(await op.locator('audio').evaluate(e=>e.paused&&!e.src.startsWith('blob:')));
-   network='normal';
+   console.log('Official MT/NT streams: exact imported reuse, actual audio, pause/resume, offline replay, witness/text/audio refusal at '+width+'px');
+  }finally{await ctx.close()}
+ }
+}
+
+
+// This acceptance check requires the final root offline adapter. Calling it
+// before stage-offline.py would test a file that deliberately does not exist.
+// Require the actual staged module byte-for-byte; no test substitute.
+export async function verifyCorrectedStreams(browser,root) {
+ const moduleResponse=await fetch(root+'root-recorded-offline.mjs');
+ assert.ok(moduleResponse.ok,'Final stage omitted root recorded-offline module');
+ const actual=Buffer.from(await moduleResponse.arrayBuffer());
+ assert.equal(sha(actual),sha(readFileSync(new URL('./offline/root-recorded-offline.mjs',import.meta.url))),'Staged offline manager differs from reviewed source');
+ const cat=await fetchBytes('catalog-v2.json',catalogPin),catalog=JSON.parse(cat);
+ assert.equal(catalog.packs.length,66);
+ const resources=new Map([['catalog-v2.json',cat]]);
+ // Corrected verses exercise the same real Pages service, not a substitute voice.
+ const fixes=[['mt','Exod','mt/wlc/Exod/4/9','mt/wlc/Exod/4/8'],['nt','John','nt/dgt/John/5/2','nt/dgt/John/5/1']];
+ for(const [witness,book,repaired,adjacent] of fixes){
+  const row=catalog.packs.find(r=>r.witness===witness&&r.book===book);assert.equal(row.streamTag,'recorded-english-v2');
+  const path=row.streamTag+'/'+witness+'/'+book+'/',buf=await fetchBytes(path+'manifest.json',row.manifestSha256),manifest=JSON.parse(buf);
+  resources.set(path+'manifest.json',buf);
+  for(const id of [repaired,adjacent]){
+   const e=manifest.recordings.find(v=>v.nativeId===id);assert.ok(e);
+   const clipPath=(row.replacementIds.includes(id)?row.streamTag:'recorded-english-v1')+'/'+witness+'/'+book+'/'+e.path;
+   resources.set(clipPath,await fetchBytes(clipPath,e.audioSha256,e.bytes));
+  }
+ }
+ const localBase=new URL('/DirectBible-Audio/',root).href;
+ for(const width of [390,1280]){
+  const ctx=await browser.newContext({viewport:{width,height:850},serviceWorkers:'block'});
+  try{
+   const p=await ctx.newPage();
+   await p.route(localBase+'**',r=>{const path=r.request().url().slice(localBase.length),b=resources.get(path);return b?r.fulfill({body:b,contentType:path.endsWith('.opus')?'audio/ogg':'application/json'}):r.fulfill({status:404})});
    await p.goto(root+'#ot/exodus/4/9?view=compact&reading=mt');
    // The actual in-app offline manager verifies the entire Scripture/recorded
    // book text inventory and the shared stream service uses versioned URLs.
@@ -132,7 +155,6 @@ export async function verifyOfficialStreams(browser,root) {
    },{root,fixes});
    assert.equal(repaired.length,2);assert.match(repaired[0][2],/and do not heed your voice/);assert.match(repaired[1][2],/Bethesda/);
    console.log('Actual corrected MT and NT streams, whole-book text checks and mixed cached versioned URLs at '+width+'px');
-   console.log('Official MT/NT streams: exact imported reuse, actual audio, pause/resume, offline replay, witness/text/audio refusal at '+width+'px');
   }finally{await ctx.close()}
  }
 }

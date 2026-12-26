@@ -8,6 +8,7 @@ import {verifyUnifiedSearch} from './word-search-browser.test.mjs';
 import {verifyLookupResolver,verifyGroupedOfflineIO} from './grouped-lookup.test.mjs';
 import {gunzipSync} from 'node:zlib';
 import {verifyFinalReaderParity} from './reader-parity-final.test.mjs';
+import {verifyCorrectedStreams} from '../official-stream.test.mjs';
 // Runs on the exact final staged app after the existing native/editorial and
 // live narration tests. Does not modify or replace any of those checks.
 console.log(execFileSync(process.execPath,['integration/offline/model-files.test.mjs'],{encoding:'utf8'}).trim());
@@ -38,6 +39,7 @@ async function openReaderOffline(p){
 }
 
 try{
+ await verifyCorrectedStreams(browser,sourceBase);
  const partial=await browser.newContext({viewport:{width:390,height:850},serviceWorkers:'allow'});
  try{
   const p=await partial.newPage();p.on('dialog',d=>d.accept());await p.goto(root);await p.getByRole('button',{name:/Continue reading/}).waitFor();
