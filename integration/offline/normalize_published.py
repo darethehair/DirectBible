@@ -1,4 +1,4 @@
-"""Normalize the exact, already published interface-only release inputs.
+"""Normalize exact reviewed native release inputs and published predecessors.
 
 This is after raw native verification. Preserve decompressed Scripture exactly
 and preserve the public map's existing attribution; do not silently accept any
@@ -38,5 +38,5 @@ def normalize(stage):
   atomic(p,d)
  else:assert old==published,'Map context has changed; separate reviewed publication required'
  receipt['context']={'before':old,'published':published,'geometryChanged':False,'restoredExistingAttribution':old==native}
- print('Exact predecessor normalization: 260 unchanged NT raw chapters, deterministic published gzip header, existing map attribution.')
+ print('Exact reviewed normalization: 260 pinned NT raw chapters, deterministic gzip header, existing map attribution.')
  return receipt
