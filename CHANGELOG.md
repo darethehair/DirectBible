@@ -4,7 +4,7 @@ Versions describe the unified application, not the pinned NT/OT source-reader re
 
 ## [0.3.79] — 2026-12-26
 
-- Add the optional Biblical Names catalogue with explicit divine elements; restore concordance results position on Back; improve Divine Names chart spacing; consolidate redundant OT Explore links under Charts; honor double-column PDF layout for Study and Reading output outside paired comparisons; the sole Greek NT edition is included automatically, and selection errors identify the actual missing choice. Single text layers flow continuously with optional verse numbers, and OT/whole-Bible sources are grouped separately from text layers.
+- Add the optional Biblical Names catalogue with explicit divine elements; restore concordance results position on Back; improve Divine Names chart spacing; consolidate redundant Explore shortcuts under Charts, preserving NT Atlas, Places, and Timeline and contextual NT detailed statistics; honor double-column PDF layout for Study and Reading output outside paired comparisons; the sole Greek NT edition is included automatically, and selection errors identify the actual missing choice. Single text layers flow continuously with optional verse numbers, and OT/whole-Bible sources are grouped separately from text layers.
 
 ## [0.3.78] — 2026-12-26
 

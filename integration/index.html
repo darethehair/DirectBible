@@ -4739,6 +4739,33 @@ reader.addEventListener('load',()=>{try{
  add('kp-reader-link','Kings & Prophets',()=>document.dispatchEvent(new Event('directbible-open-kings')),"Trace reigns, prophets, and key transitions");
  add('world-history-reader-link','Biblical History in World Context',()=>document.dispatchEvent(new Event('directbible-open-world-history')),"Compare Scripture with dated rulers, events, and artifacts");
  add('biblical-manuscripts-reader-link','Biblical Manuscripts',()=>document.dispatchEvent(new Event('directbible-open-manuscripts')),"Compare Hebrew, Dead Sea, Greek OT and NT manuscripts on a common timeline");
+ // The embedded NT's earlier Explore group contains native navigation and
+ // detailed statistics. Keep the actual native controls and event handlers,
+ // move the typography reset back into Appearance, and expose the old
+ // destinations as chart cards rather than a second Explore menu.
+ if(active==='nt'){
+  const legacy=[...d.querySelectorAll('.lab-tools button')].find(b=>b.textContent.trim()==='Explore');
+  const nativePanel=d.getElementById('labPanel'),places=d.getElementById('openPlaces'),group=places?.closest('.lab-group');
+  const atlas=group?.querySelector('a[title="The world of the New Testament"]');
+  const timeline=[...group?.querySelectorAll('a')||[]].find(a=>a.textContent.trim()==='Timeline');
+  const stats=group?.querySelector('.stats-panel'),reset=d.getElementById('resetTypography'),appearance=d.getElementById('appearancePanel');
+  if(legacy&&nativePanel&&group&&atlas&&timeline&&stats&&reset&&appearance){
+   // Fail closed if a future native revision changes the expected structure:
+   // the original menu remains available rather than losing a native tool.
+   const launch=(element,prepare=false)=>{
+    if(prepare){legacy.click();nativePanel.querySelector('.lab-head button').click()}
+    element.click();
+   };
+   add('nt-atlas-reader-link','New Testament Atlas',()=>launch(atlas),"Native regional maps and journeys");
+   add('nt-places-reader-link','New Testament Places',()=>launch(places),"Search native places and verse associations");
+   add('nt-timeline-reader-link','New Testament Timeline',()=>launch(timeline,true),"Historical chronology of the selected passage");
+   for(const item of [atlas,places,timeline]){item.hidden=true;item.style.setProperty('display','none','important')}
+   appearance.append(reset);
+   legacy.textContent='NT detailed statistics';legacy.id='db-nt-detailed-statistics';
+   legacy.addEventListener('click',()=>{d.getElementById('labTitle').textContent='NT detailed statistics';stats.querySelector('details').open=true});
+   bar.append(legacy);
+  }
+ }
  const closeMenu=d.createElement('button');closeMenu.id='db-study-close';closeMenu.type='button';closeMenu.textContent='Close';closeMenu.onclick=()=>menu.close();menu.append(closeMenu);
  const b=d.createElement('button');b.id='db-study-tools';b.type='button';b.textContent='Charts';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls',menu.id);b.onclick=()=>menu.showModal();bar.append(b);d.body.append(menu);
  }catch{}});
