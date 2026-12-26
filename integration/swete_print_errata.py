@@ -44,3 +44,16 @@ def transform(record, spec, *, reverse=False):
         ptr[key]=copy.deepcopy(e[new])
     need(digest(result)==spec[new+'_sha256'],(ref,'unexpected entire output',new))
     return result
+
+
+def load_direct_english():
+    """Exact Direct English-only typo correction, not print-source evidence."""
+    spec=json.loads((HERE/'direct-english-exact.json').read_bytes())
+    need(spec['schema']==1,'wrong Direct English correction schema')
+    for ref,r in spec['records'].items():
+        need(ref.startswith('lxx/swete/') and r['native_id']==ref,ref)
+        need(r['review_status']=='accepted-for-candidate' and r['editorial_evidence'],ref)
+        need(r['before_sha256']!=r['after_sha256'],ref)
+        need(len(r['changes'])==1 and r['changes'][0]['path']==['layers','direct'],ref)
+        need(r['changes'][0]['before']!=r['changes'][0]['after'],ref)
+    return spec['records']

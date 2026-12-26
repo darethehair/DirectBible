@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys,json,gzip,hashlib
 from collections import Counter
-from swete_print_errata import load as load_print_errata, transform as transform_print_errata
+from swete_print_errata import load as load_print_errata, transform as transform_print_errata, load_direct_english
 from nt_alignment_repair import load_plan, reverse_against_plan, PLAN as NT_PLAN, sha as nt_sha
 a,b=map(Path,sys.argv[1:3])
 def read(p): return json.loads(p.read_bytes())
@@ -18,6 +18,9 @@ assert old['parts']['correspondence']==new['parts']['correspondence']
 approved={v for item in delta['ot'].values() for v in item['verses']}
 seen=set(); totals=Counter()
 print_errata=load_print_errata(); print_seen=set()
+direct_english=load_direct_english(); direct_seen=set()
+assert not set(direct_english)&set(print_errata)
+assert delta['direct_english_exact']=={ref:{k:spec[k] for k in ('before_sha256','after_sha256','editorial_evidence')} for ref,spec in direct_english.items()}
 assert delta['swete_print_errata']=={ref:{k:spec[k] for k in ('before_sha256','after_sha256','print_evidence')} for ref,spec in print_errata.items()}
 for p,q in zip(old['parts']['verses'],new['parts']['verses'],strict=True):
  assert p['count']==q['count'] and p['book']==q['book']
@@ -40,12 +43,18 @@ for p,q in zip(old['parts']['verses'],new['parts']['verses'],strict=True):
    y=transform_print_errata(corrected,spec,reverse=True)
    assert transform_print_errata(y,spec)==corrected
    print_seen.add(x['id'])
+  if x['id'] in direct_english:
+   spec=direct_english[x['id']]; corrected=y
+   y=transform_print_errata(corrected,spec,reverse=True)
+   assert transform_print_errata(y,spec)==corrected
+   direct_seen.add(x['id'])
   for k in ['id','source_text','native_reference','source_artifact','revision','review']:
    assert x[k]==y[k],(x['id'],k)
   assert normal_source(x['source_tokens'])==normal_source(y['source_tokens']),x['id']
   assert x['layers']['transliteration']==y['layers']['transliteration'],x['id']
 assert seen==approved,(len(seen),len(approved))
 assert print_seen==set(print_errata),(print_seen,set(print_errata))
+assert direct_seen==set(direct_english),(direct_seen,set(direct_english))
 totals['editorial OT records']=len(seen)
 nt_catalog=read(a/'nt/data/books.json')['books']
 chapters=[f for book in nt_catalog for f in sorted((a/'nt/data'/book['slug']).glob('[0-9][0-9].json'))]

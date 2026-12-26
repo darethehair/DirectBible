@@ -10,7 +10,7 @@ import re
 import subprocess
 from pathlib import Path
 from mt_titles import apply_names, cat, repair_mt_literal_metadata
-from swete_print_errata import load as load_print_errata, transform as transform_print_errata
+from swete_print_errata import load as load_print_errata, transform as transform_print_errata, load_direct_english
 from reading_plan_binding import bind_plan_index
 
 def require(condition, message):
@@ -6128,6 +6128,8 @@ def apply(base,out,pins):
     corrected_prose=set()
     print_errata=load_print_errata()
     applied_print_errata=set()
+    direct_english=load_direct_english(); applied_direct_english=set()
+    require(not set(direct_english)&set(print_errata),'overlap in exact editorial specs')
     extra_prose=read(Path(__file__).with_name('reviewed-prose-corrections.json'))
     kept_prose=set()
     stripped_metadata=lambda t: [{**{k:v for k,v in w.items() if k not in ('morphology','components')},
@@ -6222,7 +6224,7 @@ def apply(base,out,pins):
                 did_change=True
             if ref.startswith("mt/wlc/"):
                 mt_plan_counts[ref]=len(v["layers"]["direct"]["text"].split())
-            if not (did_change or title or ref in print_errata):
+            if not (did_change or title or ref in print_errata or ref in direct_english):
                 verify_literal_annotation_boundary(v)
                 continue
             require(ref not in changed,ref)
@@ -6236,6 +6238,14 @@ def apply(base,out,pins):
                 v.update(corrected)
                 validate_ot(v)
                 applied_print_errata.add(ref)
+            if ref in direct_english:
+                spec=direct_english[ref]
+                corrected=transform_print_errata(v,spec)
+                require(transform_print_errata(corrected,spec,reverse=True)==v,(ref,'Direct English correction not reversible'))
+                v.clear(); v.update(corrected)
+                validate_ot(v)
+                require(original_identity()==pinned,(ref,'Direct English changed source'))
+                applied_direct_english.add(ref)
             verify_literal_annotation_boundary(v)
             changed.add(ref);found.append(ref)
         if not found: continue
@@ -6252,6 +6262,8 @@ def apply(base,out,pins):
     manifest['mt_title_occurrences']={k:v for k,v in names.items() if k}
     manifest['mt_title_edits']={' / '.join(k):v for k,v in sorted(tally.items())}
     manifest['swete_metadata_corrections']=sorted(corrected_meta)
+    require(applied_direct_english==set(direct_english),'incomplete exact Direct English corrections')
+    manifest['direct_english_exact']={ref:{k:direct_english[ref][k] for k in ('before_sha256','after_sha256','editorial_evidence')} for ref in sorted(applied_direct_english)}
     require(applied_print_errata==set(print_errata),'incomplete print errata')
     manifest['swete_print_errata']={ref:{k:print_errata[ref][k] for k in ('before_sha256','after_sha256','print_evidence')} for ref in sorted(applied_print_errata)}
     require(corrected_prose=={r['remove'] for rows in prose.values() for r in rows},'incomplete duplicate-word corrections')

@@ -5889,6 +5889,86 @@ SWETE_PRINT_CORRECTION_CASES.extend([{'id': 'lxx/swete/Deut/32/9', 'label': 'Deu
 # Residual title occurrences from the independent pinned-source scan.
 SWETE_PRINT_CORRECTION_CASES.extend([{'id': 'lxx/swete/Deut/1/45', 'label': 'Deuteronomy 1:45', 'source': 'lxx/swete/Deut/1/45/src/5/1', 'surface': 'Κυρίου', 'lemma': 'κύριος', 'morph': 'N.GEN.SG.M', 'links': {'literal': [('lxx/swete/Deut/1/45/literal/28', 'the'), ('lxx/swete/Deut/1/45/literal/9', 'Lord')], 'direct': [('lxx/swete/Deut/1/45/direct/29', 'the'), ('lxx/swete/Deut/1/45/direct/9', 'Lord')], 'transliteration': [('lxx/swete/Deut/1/45/transliteration/5', 'Kyriou')]}}, {'id': 'lxx/swete/Deut/8/6', 'label': 'Deuteronomy 8:6', 'source': 'lxx/swete/Deut/8/6/src/5/1', 'surface': 'Κυρίου', 'lemma': 'κύριος', 'morph': 'N.GEN.SG.M', 'links': {'literal': [('lxx/swete/Deut/8/6/literal/8', 'Lord')], 'direct': [('lxx/swete/Deut/8/6/direct/8', 'the'), ('lxx/swete/Deut/8/6/direct/9', 'Lord')], 'transliteration': [('lxx/swete/Deut/8/6/transliteration/5', 'Kyriou')]}}, {'id': 'lxx/swete/Deut/8/6', 'label': 'Deuteronomy 8:6', 'source': 'lxx/swete/Deut/8/6/src/15/1', 'surface': 'πορεύεσθαι', 'lemma': 'πορεύομαι', 'morph': 'V.PRES.MID.INF', 'links': {'literal': [('lxx/swete/Deut/8/6/literal/20', 'to'), ('lxx/swete/Deut/8/6/literal/21', 'walk')], 'direct': [('lxx/swete/Deut/8/6/direct/13', 'to'), ('lxx/swete/Deut/8/6/direct/14', 'walk')], 'transliteration': [('lxx/swete/Deut/8/6/transliteration/15', 'poreuesthai')]}}, {'id': 'lxx/swete/Deut/12/18', 'label': 'Deuteronomy 12:18', 'source': 'lxx/swete/Deut/12/18/src/4/1', 'surface': 'Κυρίου', 'lemma': 'κύριος', 'morph': 'N.GEN.SG.M', 'links': {'literal': [('lxx/swete/Deut/12/18/literal/4', 'Lord')], 'direct': [('lxx/swete/Deut/12/18/direct/4', 'the'), ('lxx/swete/Deut/12/18/direct/5', 'Lord')], 'transliteration': [('lxx/swete/Deut/12/18/transliteration/4', 'Kyriou')]}}, {'id': 'lxx/swete/Deut/12/18', 'label': 'Deuteronomy 12:18', 'source': 'lxx/swete/Deut/12/18/src/48/1', 'surface': 'Κυρίου', 'lemma': 'κύριος', 'morph': 'N.GEN.SG.M', 'links': {'literal': [('lxx/swete/Deut/12/18/literal/57', 'Lord')], 'direct': [('lxx/swete/Deut/12/18/direct/53', 'the'), ('lxx/swete/Deut/12/18/direct/54', 'Lord')], 'transliteration': [('lxx/swete/Deut/12/18/transliteration/48', 'Kyriou')]}}, {'id': 'lxx/swete/Deut/27/9', 'label': 'Deuteronomy 27:9', 'source': 'lxx/swete/Deut/27/9/src/23/1', 'surface': 'Κυρίῳ', 'lemma': 'κύριος', 'morph': 'N.DAT.SG.M', 'links': {'literal': [('lxx/swete/Deut/27/9/literal/32', 'for'), ('lxx/swete/Deut/27/9/literal/33', 'the'), ('lxx/swete/Deut/27/9/literal/34', 'Lord')], 'direct': [('lxx/swete/Deut/27/9/direct/30', 'for'), ('lxx/swete/Deut/27/9/direct/31', 'the'), ('lxx/swete/Deut/27/9/direct/32', 'Lord')], 'transliteration': [('lxx/swete/Deut/27/9/transliteration/23', 'Kyriōi')]}}, {'id': 'lxx/swete/Num/29/12', 'label': 'Numbers 29:12', 'source': 'lxx/swete/Num/29/12/src/23/1', 'surface': 'Κυρίου', 'lemma': 'κύριος', 'morph': 'N.GEN.SG.M', 'links': {'literal': [('lxx/swete/Num/29/12/literal/30', 'of'), ('lxx/swete/Num/29/12/literal/35', 'the'), ('lxx/swete/Num/29/12/literal/31', 'Lord')], 'direct': [('lxx/swete/Num/29/12/direct/38', 'of'), ('lxx/swete/Num/29/12/direct/44', 'the'), ('lxx/swete/Num/29/12/direct/39', 'Lord')], 'transliteration': [('lxx/swete/Num/29/12/transliteration/23', 'Kyriou')]}}])
 
+# Additional exact v0.3.75 print-source corrections, source/layer and reverse hover tested at both viewports.
+SWETE_PRINT_CORRECTION_CASES.extend([{'id': 'lxx/swete/Gen/12/8',
+  'label': 'Genesis 12:8',
+  'source': 'lxx/swete/Gen/12/8/src/eb/1',
+  'surface': 'Ἀγγαὶ',
+  'lemma': 'Ἀγγαί',
+  'morph': 'PROPN',
+  'links': {'literal': [('lxx/swete/Gen/12/8/literal/eb-1', 'Angai')],
+            'direct': [('lxx/swete/Gen/12/8/direct/eb-1', 'Angai')],
+            'transliteration': [('lxx/swete/Gen/12/8/transliteration/eb-1', 'Angai')]}},
+ {'id': 'lxx/swete/Num/10/6',
+  'label': 'Numbers 10:6',
+  'source': 'lxx/swete/Num/10/6/src/eb/1',
+  'surface': 'λίβα',
+  'lemma': 'λίψ',
+  'morph': 'N.ACC.SG.M',
+  'links': {'literal': [('lxx/swete/Num/10/6/literal/eb-1', 'southwest')],
+            'direct': [('lxx/swete/Num/10/6/direct/em-1', 'to'),
+                       ('lxx/swete/Num/10/6/direct/em-2', 'the'),
+                       ('lxx/swete/Num/10/6/direct/em-3', 'southwest')],
+            'transliteration': [('lxx/swete/Num/10/6/transliteration/eb-1', 'liba')]}},
+ {'id': 'lxx/swete/Job/1/19',
+  'label': 'Job 1:19',
+  'source': 'lxx/swete/Job/1/19/src/7/1',
+  'surface': 'ἐρήμου',
+  'lemma': 'ἔρημος',
+  'morph': 'ADJ.GEN.SG.F',
+  'links': {'literal': [('lxx/swete/Job/1/19/literal/8', 'wilderness')],
+            'direct': [('lxx/swete/Job/1/19/direct/ea-1', 'wilderness')],
+            'transliteration': [('lxx/swete/Job/1/19/transliteration/7', 'erēmou')]}},
+ {'id': 'lxx/swete/Gen/31/39',
+  'label': 'Genesis 31:39',
+  'source': 'lxx/swete/Gen/31/39/src/eb/1',
+  'surface': 'ἀπετίννυον',
+  'lemma': 'ἀποτίνυμι',
+  'morph': 'V.IMPF.ACT.IND.1SG',
+  'links': {'literal': [('lxx/swete/Gen/31/39/literal/eb-1', 'paid')],
+            'direct': [('lxx/swete/Gen/31/39/direct/eb-1', 'paid'), ('lxx/swete/Gen/31/39/direct/ee-1', 'for')],
+            'transliteration': [('lxx/swete/Gen/31/39/transliteration/eb-1', 'apetinnyon')]}},
+ {'id': 'lxx/swete/Exod/26/16',
+  'label': 'Exodus 26:16',
+  'source': 'lxx/swete/Exod/26/16/src/5/1',
+  'surface': 'στύλον',
+  'lemma': 'στῦλος',
+  'morph': 'N.ACC.SG.M',
+  'links': {'literal': [('lxx/swete/Exod/26/16/literal/7', 'pillar')],
+            'direct': [('lxx/swete/Exod/26/16/direct/5', 'pillar')],
+            'transliteration': [('lxx/swete/Exod/26/16/transliteration/5', 'stylon')]}},
+ {'id': 'lxx/swete/2Kgs/10/33',
+  'label': '2 Kings 10:33',
+  'source': 'lxx/swete/2Kgs/10/33/src/ea/1',
+  'surface': 'Ῥουβὴν',
+  'lemma': 'Ῥουβήν',
+  'morph': 'PROPN',
+  'links': {'literal': [('lxx/swete/2Kgs/10/33/literal/ea-1', 'Reuben')],
+            'direct': [('lxx/swete/2Kgs/10/33/direct/ea-1', 'Reuben')],
+            'transliteration': [('lxx/swete/2Kgs/10/33/transliteration/ea-1', 'Rhoubēn')]}},
+ {'id': 'lxx/swete/Judg/14/2',
+  'label': 'Judges 14:2',
+  'source': 'lxx/swete/Judg/14/2/src/ec/1',
+  'surface': 'θυγατέρων',
+  'lemma': 'θυγάτηρ',
+  'morph': 'N.GEN.PL.F',
+  'links': {'literal': [('lxx/swete/Judg/14/2/literal/ec-1', 'daughters'),
+                        ('lxx/swete/Judg/14/2/literal/ec-2', 'of'),
+                        ('lxx/swete/Judg/14/2/literal/ec-3', 'the')],
+            'direct': [('lxx/swete/Judg/14/2/direct/ec-1', 'daughters'),
+                       ('lxx/swete/Judg/14/2/direct/ec-2', 'of'),
+                       ('lxx/swete/Judg/14/2/direct/ec-3', 'the')],
+            'transliteration': [('lxx/swete/Judg/14/2/transliteration/ec-1', 'thygaterōn')]}},
+ {'id': 'lxx/swete/Judg/6/35',
+  'label': 'Judges 6:35',
+  'source': 'lxx/swete/Judg/6/35/src/ea/1',
+  'surface': 'Ἀσὴρ',
+  'lemma': 'Ἀσήρ',
+  'morph': 'PROPN',
+  'links': {'literal': [('lxx/swete/Judg/6/35/literal/ea-1', 'Asher')],
+            'direct': [('lxx/swete/Judg/6/35/direct/ea3-1', 'Asher')],
+            'transliteration': [('lxx/swete/Judg/6/35/transliteration/ea-1', 'Asēr')]}}])
+
 def verify_swete_print_corrections(p,width):
  for c in SWETE_PRINT_CORRECTION_CASES:
   r=c['id']
@@ -5916,6 +5996,15 @@ def verify_swete_print_corrections(p,width):
     expect(src).to_have_class(re.compile(r'\bactive\b'))
     p.locator('header').first.dispatch_event('click')
   print(width,r,'print/Genesis correction',flush=True)
+ # The separate English-only wording-order typo must not regress into the
+ # old malformed phrase, and its native Greek stays exactly as pinned.
+ r='lxx/swete/Josh/4/18'
+ params=urlencode(dict(ref='Joshua 4:18',view='range',reading='lxx',rangeTradition='lxx'))
+ p.goto(f'{BASE}/ot/?sample={quote(r)}#{params}',wait_until='domcontentloaded')
+ direct=p.locator(f'[data-verse-id="{r}"]:visible').first.locator('.layer-direct')
+ expect(direct).to_contain_text('throughout the whole bank',timeout=25000)
+ expect(direct).not_to_contain_text('throughout whole the bank')
+ print(width,r,'Direct English typo',flush=True)
 
 def verify_swete_grammar_metadata(p,width):
  def engage(el,kind):
