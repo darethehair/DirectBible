@@ -14,6 +14,7 @@ import {verifyUnavailableNarrator} from './narrator-unavailable.test.mjs';
 import {verifyConnectionMarkers} from './connection-markers.test.mjs';
 import {verifyBiblicalManuscripts} from './biblical-manuscripts.test.mjs';
 import {verifyIsaiahScroll} from './isaiah-scroll-browser.test.mjs';
+import {verifyWelcomeIntro} from './welcome-intro.test.mjs';
 import {chromium} from "playwright";
 import assert from "node:assert/strict";
 import {readFileSync,copyFileSync,mkdirSync} from "node:fs";
@@ -28,6 +29,7 @@ try {
  const page=await browser.newPage();
  const linkPage=await browser.newPage();
  const root=process.env.DIRECTBIBLE_URL||"http://127.0.0.1:8000/";
+ if(level==='full')await verifyWelcomeIntro(browser,root);
  if(level!=='feature')await verifyOfficialStreams(browser,root);
  if(level!=='feature')await verifyRecordedMTPilot(browser,root);
  if(level!=='feature')await verifyPausedWitness(browser,root);

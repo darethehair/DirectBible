@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.79">
+<meta name="directbible-version" content="0.3.80">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -44,8 +44,77 @@ body:has(#startup:not([hidden])){overflow-x:hidden}
 #startup:has(#picker:not([hidden])) .welcome-line,#startup:has(#picker:not([hidden])) .welcome-divider,#startup:has(#picker:not([hidden])) .welcome-languages,#startup:has(#picker:not([hidden])) .welcome-emblem,#startup:has(#picker:not([hidden])) .welcome-version{display:none}
 #startup:has(#picker:not([hidden])) h1{font-size:2rem}#picker-lookup{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem auto;align-items:center}#picker-lookup label{flex:0 0 100%;text-align:left;font-weight:600}#picker-reference{flex:1;min-width:0;padding:.55rem;border:1px solid var(--line);border-radius:8px;background:var(--paper)}#picker-lookup-status{margin:.3rem 0}
 .welcome-about{display:inline-block;color:var(--accent);font-size:.9rem;text-decoration:underline;text-underline-offset:.16em;margin:.25rem auto .35rem;min-height:2rem;padding:.25rem .5rem}.welcome-about:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* Optional local welcome introduction, never a reader startup gate. */
+@font-face{font-family:DBIntroPaleo;src:url("fonts/NotoSansPhoenician-Regular.ttf") format("truetype");font-display:swap}
+@font-face{font-family:DBIntroMajuscule;src:url("fonts/POxy2162-Theoroi.woff2") format("woff2");font-display:swap}
+#startup .db-intro-panel{position:relative;overflow:hidden;isolation:isolate;width:100%;padding:clamp(.85rem,2vw,1.4rem);border:1px solid #bda36a;border-radius:16px;background:radial-gradient(ellipse at 50% 20%,#21334b,#111c30 59%,#0b1323);color:#f7eddb;text-align:center;font:400 1rem/1.35 Georgia,serif;box-shadow:0 7px 24px #10192722;opacity:1}
+:root[data-theme=dark] #startup .db-intro-panel{box-shadow:0 6px 26px #0006}
+#startup .db-intro-panel .db-intro-caption{font:500 .67rem/1.1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#d9bf86;margin:0}
+#startup .db-intro-panel .db-intro-passage{display:grid;gap:.28rem;margin-block:.36rem}
+#startup .db-intro-panel .db-intro-ref{font:600 .72rem/1.15 system-ui,sans-serif;letter-spacing:.09em;color:#d9bf86;text-transform:uppercase;margin:0}
+#startup .db-intro-panel .db-intro-script{display:grid;place-items:center;min-height:2.45rem;line-height:1.45;font-size:clamp(1.15rem,3vw,1.85rem);font-weight:400;color:#e4c989}
+#startup .db-intro-panel .db-intro-script>span{grid-area:1/1;white-space:normal;overflow-wrap:anywhere;unicode-bidi:isolate}
+#startup .db-intro-panel .db-intro-paleo{font-family:DBIntroPaleo,"Noto Sans Phoenician",sans-serif}
+#startup .db-intro-panel .db-intro-majuscule{font-family:DBIntroMajuscule,"Times New Roman",serif;letter-spacing:.06em}
+#startup .db-intro-panel .db-intro-english{font:400 clamp(.93rem,2.1vw,1.14rem)/1.3 Georgia,serif;color:#f7eddb;margin:0}
+#startup .db-intro-panel .db-intro-rule{display:flex;align-items:center;justify-content:center;gap:.5rem;margin:.4rem auto;max-width:11rem;color:#d9bf86;font-size:.66rem}
+#startup .db-intro-panel .db-intro-rule::before,#startup .db-intro-panel .db-intro-rule::after{content:"";height:1px;flex:1;background:currentColor;opacity:.4}
+#startup .db-intro-panel .db-intro-brand{font:600 clamp(1.2rem,3.5vw,1.75rem)/1.12 Georgia,serif;color:#f7eddb;letter-spacing:.01em;margin:.65rem 0 .23rem}
+#startup .db-intro-panel .db-intro-dedication{font:500 .7rem/1.25 system-ui,sans-serif;color:#dbc18a;letter-spacing:.13em;margin:0}
+#startup .db-intro-panel .db-intro-ancient{opacity:0}
+#startup .db-intro-panel .db-intro-modern{opacity:1}
+#startup .db-intro-panel.db-intro-playing .db-intro-reveal{animation:db-intro-reveal .8s var(--intro-delay,0s) ease-out both}
+#startup .db-intro-panel.db-intro-playing .db-intro-ancient{animation:db-intro-ancient-out 1.5s 4.1s ease-in-out both}
+#startup .db-intro-panel.db-intro-playing .db-intro-modern{animation:db-intro-modern-in 1.5s 4.1s ease-in-out both}
+#startup .db-intro-panel.db-intro-playing .db-intro-word{animation:db-intro-word .8s 3.45s ease-out both}
+#startup .db-intro-panel.db-intro-ending{animation:db-intro-end .45s ease-out both}
+#startup .db-intro-panel .db-intro-skip{margin:.8rem auto 0;min-height:44px;border-color:#d9bf86;color:#f7eddb;background:#26374c;font-size:.78rem;padding:.35rem .7rem}
+#startup .db-intro-panel .db-intro-skip:focus-visible{outline:2px solid #f7eddb;outline-offset:3px}
+#startup .db-intro-options{display:flex;align-items:center;justify-content:center;gap:.45rem .8rem;flex-wrap:wrap;font-size:.76rem;color:var(--ink);margin:.25rem 0 .3rem}
+#startup .db-intro-options button{min-height:44px;padding:.3rem .55rem;font-size:.78rem}
+#startup .db-intro-options label{display:flex;align-items:center;min-height:44px;gap:.3rem}
+#startup:has(#db-intro-panel:not([hidden]))>.welcome-emblem,#startup:has(#db-intro-panel:not([hidden]))>h1,#startup:has(#db-intro-panel:not([hidden]))>.welcome-subtitle,#startup:has(#db-intro-panel:not([hidden]))>.welcome-line,#startup:has(#db-intro-panel:not([hidden]))>.welcome-divider,#startup:has(#db-intro-panel:not([hidden]))>.welcome-languages{display:none}
+#startup:has(#db-intro-panel:not([hidden])) .choices{margin:.65rem 0 .4rem}
+#startup:has(#db-intro-panel:not([hidden])) .choices button{height:clamp(5.2rem,18vh,9rem);padding:.45rem .55rem;gap:.35rem}
+#startup:has(#picker:not([hidden])) .db-intro-options,#startup:has(#picker:not([hidden])) #db-intro-panel{display:none!important}
+@keyframes db-intro-reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes db-intro-ancient-out{from{opacity:1}to{opacity:0}}
+@keyframes db-intro-modern-in{from{opacity:0}to{opacity:1}}
+@keyframes db-intro-word{from{text-shadow:none}to{text-shadow:0 0 9px #d9bf8680;color:#fff2c9}}
+@keyframes db-intro-end{from{opacity:1}to{opacity:0}}
+@media(max-width:480px){#startup:has(#db-intro-panel:not([hidden])){padding:.75rem}#startup .db-intro-panel{padding:.8rem .5rem}#startup .db-intro-panel .db-intro-script{min-height:2.15rem}#startup .db-intro-panel .db-intro-passage{margin-block:.25rem}}
+@media(max-height:650px){#startup .db-intro-panel{padding:.6rem .5rem}#startup .db-intro-panel .db-intro-passage{gap:.15rem;margin-block:.18rem}#startup .db-intro-panel .db-intro-script{min-height:1.95rem;font-size:clamp(1rem,3vw,1.45rem)}#startup .db-intro-panel .db-intro-brand{margin:.4rem 0 .1rem}#startup .db-intro-panel .db-intro-rule{margin:.22rem auto}#startup .db-intro-panel .db-intro-skip{margin:.5rem auto 0}}
+@media(prefers-reduced-motion:reduce){#startup .db-intro-panel * ,#startup .db-intro-panel{animation:none!important;transform:none!important}#startup .db-intro-panel .db-intro-ancient,#startup .db-intro-panel .db-intro-modern{opacity:1!important;grid-area:auto}}
+
 </style>
-<main id="startup"><div class="welcome-emblem" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 14C18 9 10 9 5 11v25c7-2 13-1 19 3 6-4 12-5 19-3V11c-5-2-13-2-19 3Zm0 0v25M10 17c4-.5 7 .3 10 2M10 22c4-.5 7 .3 10 2M10 27c4-.5 7 .3 10 2M28 19c3-1.7 6-2.5 10-2M28 24c3-1.7 6-2.5 10-2M28 29c3-1.7 6-2.5 10-2M24 4v5M17 6l3 4M31 6l-3 4"/></svg></div><h1>DirectBible</h1><small class="welcome-subtitle">AI Direct Bible Translation</small><p class="welcome-line">Explore Scripture through its original languages.</p><div class="welcome-divider" aria-hidden="true">◆</div><div class="choices" id="startup-choices"><button id="resume" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v15M12 5C9 2 4 3 2 4v15c4-2 8-1 10 1 2-2 6-3 10-1V4c-2-1-7-2-10 1Z"/></svg><strong>Continue reading</strong><span id="last-passage">John 1:1</span><small>Last selection</small></button><button id="quick-picker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg><strong>Quick picker</strong><span>Choose passage</span><small>Entire Bible</small></button></div><div class="welcome-languages"><span lang="he" dir="rtl">עברית</span><span aria-hidden="true">·</span><span lang="arc" dir="rtl">ארמית</span><span aria-hidden="true">·</span><span lang="grc">Ἑλληνική</span><span aria-hidden="true">·</span><span>English</span></div><small class="welcome-version">Study edition</small><a class="welcome-about" href="credits.html#dedication" target="_blank" rel="noopener noreferrer">About DirectBible</a><section id="picker" hidden><button id="picker-back">← Back</button><h2 id="picker-title"></h2><form id="picker-lookup"><label for="picker-reference">Scripture lookup</label><input id="picker-reference" maxlength="2000" placeholder="Isaiah 7:14, Matthew 1:23" required><button>Go</button></form><p id="picker-lookup-status" role="status"></p><div id="picker-grid"></div></section></main><header hidden><div class="brand"><span class="mark">DB</span><div><strong>DirectBible</strong><small id="db-shell-version">AI Direct Bible Translation</small></div><nav aria-label="Testament"><button id="ot" aria-pressed="false">Old Testament</button><button id="nt" aria-pressed="true">New Testament</button></nav></div><div class="toolbar"><label>Theme <select id="shared-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Width <select id="shared-width"><option value="standard">Standard</option><option value="wide">Wide</option><option value="full">Full</option></select></label><details id="shared-fonts"><summary>Fonts</summary><label>Greek <select id="shared-greek"><option value="default">Original</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option><option value="gentium">Gentium</option><option value="sbl">SBL Greek</option></select></label> <label>English <select id="shared-english"><option value="default">Original</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option></select></label></details><details id="shared-layers"><summary>Text layers</summary><label><input type="checkbox" id="shared-original" checked> Original</label> <label><input type="checkbox" id="shared-transliteration" checked> Transliteration</label> <label><input type="checkbox" id="shared-literal" checked> Literal English</label> <label><input type="checkbox" id="shared-direct" checked> Direct English</label></details><form id="lookup"><input id="reference" aria-label="Bible reference" placeholder="Genesis 1:1, John 3:16" required><button>Go</button></form><span id="lookup-status" role="status"></span></div></header>
+<main id="startup"><div class="welcome-emblem" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 14C18 9 10 9 5 11v25c7-2 13-1 19 3 6-4 12-5 19-3V11c-5-2-13-2-19 3Zm0 0v25M10 17c4-.5 7 .3 10 2M10 22c4-.5 7 .3 10 2M10 27c4-.5 7 .3 10 2M28 19c3-1.7 6-2.5 10-2M28 24c3-1.7 6-2.5 10-2M28 29c3-1.7 6-2.5 10-2M24 4v5M17 6l3 4M31 6l-3 4"/></svg></div><h1>DirectBible</h1><small class="welcome-subtitle">AI Direct Bible Translation</small><p class="welcome-line">Explore Scripture through its original languages.</p><div class="welcome-divider" aria-hidden="true">◆</div><section id="db-intro-panel" class="db-intro-panel" aria-label="Scripture introduction" hidden>
+ <p class="db-intro-caption">Opening clauses · modern script presentations</p>
+ <div class="db-intro-passage">
+  <p class="db-intro-ref db-intro-reveal" style="--intro-delay:0s">Genesis 1:1</p>
+  <div class="db-intro-script db-intro-reveal" style="--intro-delay:.2s">
+   <span class="db-intro-ancient db-intro-paleo" lang="he-Phnx" dir="rtl" aria-hidden="true">𐤁𐤓𐤀𐤔𐤉𐤕 𐤁𐤓𐤀 𐤀𐤋𐤄𐤉𐤌</span>
+   <span class="db-intro-modern" lang="he" dir="rtl">בְּרֵאשִׁית בָּרָא אֱלֹהִים</span>
+  </div>
+  <p class="db-intro-english db-intro-reveal" style="--intro-delay:.6s">In the beginning God created.</p>
+ </div>
+ <div class="db-intro-rule db-intro-reveal" style="--intro-delay:2s" aria-hidden="true">◆</div>
+ <div class="db-intro-passage">
+  <p class="db-intro-ref db-intro-reveal" style="--intro-delay:2.3s">John 1:1</p>
+  <div class="db-intro-script db-intro-reveal" style="--intro-delay:2.5s">
+   <span class="db-intro-ancient db-intro-majuscule" lang="grc" dir="ltr" aria-hidden="true">ΕΝ ΑΡΧΗ ΗΝ Ο ΛΟΓΟϹ</span>
+   <span class="db-intro-modern" lang="grc" dir="ltr">Ἐν ἀρχῇ ἦν ὁ λόγος</span>
+  </div>
+  <p class="db-intro-english db-intro-reveal" style="--intro-delay:2.9s">In the beginning was the <span class="db-intro-word">Word</span>.</p>
+ </div>
+ <p class="db-intro-brand db-intro-reveal" style="--intro-delay:5.8s">DirectBible</p>
+ <p class="db-intro-dedication db-intro-reveal" style="--intro-delay:6.3s" lang="la">SOLI DEO GLORIA</p>
+ <button class="db-intro-skip" id="db-intro-skip" type="button">Skip introduction</button>
+</section>
+<div class="choices" id="startup-choices"><button id="resume" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v15M12 5C9 2 4 3 2 4v15c4-2 8-1 10 1 2-2 6-3 10-1V4c-2-1-7-2-10 1Z"/></svg><strong>Continue reading</strong><span id="last-passage">John 1:1</span><small>Last selection</small></button><button id="quick-picker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg><strong>Quick picker</strong><span>Choose passage</span><small>Entire Bible</small></button></div><div class="welcome-languages"><span lang="he" dir="rtl">עברית</span><span aria-hidden="true">·</span><span lang="arc" dir="rtl">ארמית</span><span aria-hidden="true">·</span><span lang="grc">Ἑλληνική</span><span aria-hidden="true">·</span><span>English</span></div><div class="db-intro-options" id="db-intro-options">
+ <button id="db-intro-replay" type="button">Play introduction</button>
+ <label><input id="db-intro-disabled" type="checkbox">Don't show introduction automatically</label>
+</div>
+<small class="welcome-version">Study edition</small><a class="welcome-about" href="credits.html#dedication" target="_blank" rel="noopener noreferrer">About DirectBible</a><section id="picker" hidden><button id="picker-back">← Back</button><h2 id="picker-title"></h2><form id="picker-lookup"><label for="picker-reference">Scripture lookup</label><input id="picker-reference" maxlength="2000" placeholder="Isaiah 7:14, Matthew 1:23" required><button>Go</button></form><p id="picker-lookup-status" role="status"></p><div id="picker-grid"></div></section></main><header hidden><div class="brand"><span class="mark">DB</span><div><strong>DirectBible</strong><small id="db-shell-version">AI Direct Bible Translation</small></div><nav aria-label="Testament"><button id="ot" aria-pressed="false">Old Testament</button><button id="nt" aria-pressed="true">New Testament</button></nav></div><div class="toolbar"><label>Theme <select id="shared-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Width <select id="shared-width"><option value="standard">Standard</option><option value="wide">Wide</option><option value="full">Full</option></select></label><details id="shared-fonts"><summary>Fonts</summary><label>Greek <select id="shared-greek"><option value="default">Original</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option><option value="gentium">Gentium</option><option value="sbl">SBL Greek</option></select></label> <label>English <select id="shared-english"><option value="default">Original</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option></select></label></details><details id="shared-layers"><summary>Text layers</summary><label><input type="checkbox" id="shared-original" checked> Original</label> <label><input type="checkbox" id="shared-transliteration" checked> Transliteration</label> <label><input type="checkbox" id="shared-literal" checked> Literal English</label> <label><input type="checkbox" id="shared-direct" checked> Direct English</label></details><form id="lookup"><input id="reference" aria-label="Bible reference" placeholder="Genesis 1:1, John 3:16" required><button>Go</button></form><span id="lookup-status" role="status"></span></div></header>
 <iframe hidden id="reader" title="Original Bible reader"></iframe>
 <script>
 // One authoritative application version, independent of the pinned reader versions.
@@ -7343,5 +7412,53 @@ $('close').onclick=close;page.addEventListener('keydown',e=>{if(e.key==='Escape'
 })();
 
 if(location.hash)applyRoute();
+</script>
+<script>
+// Non-blocking welcome animation. Navigation and Scripture loading never wait for it.
+(()=>{
+ const panel=document.getElementById('db-intro-panel'),startup=document.getElementById('startup');
+ const picker=document.getElementById('picker'),choices=document.getElementById('startup-choices');
+ const replay=document.getElementById('db-intro-replay'),skip=document.getElementById('db-intro-skip'),disable=document.getElementById('db-intro-disabled');
+ const seenKey='directbible.intro.seen.v1',disableKey='directbible.intro.disabled';
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let timer=0,epoch=0;
+ function read(k){try{return localStorage.getItem(k)}catch{return null}}
+ function save(k,v){try{localStorage.setItem(k,v);return localStorage.getItem(k)===v}catch{return false}}
+ function available(){return !startup.hidden&&picker.hidden&&!choices.hidden}
+ function close(restoreFocus=false){
+  epoch++;clearTimeout(timer);const held=panel.contains(document.activeElement);
+  panel.hidden=true;panel.classList.remove('db-intro-playing','db-intro-ending');replay.disabled=false;skip.textContent='Skip introduction';
+  if(restoreFocus&&held&&available())replay.focus({preventScroll:true});
+ }
+ function play(manual=false){
+  if(!available()||!panel.hidden)return;
+  if(!manual&&(reduce.matches||disable.checked))return;
+  save(seenKey,'yes');const token=++epoch;panel.hidden=false;replay.disabled=true;
+  if(reduce.matches){skip.textContent='Close introduction';return} // static, deliberate replay
+  panel.classList.add('db-intro-playing');
+  // 6.3s dedication + .8s fade + brief settling; no gate on the reading controls.
+  timer=window.setTimeout(()=>{
+    if(token!==epoch||!available()){close();return}
+    panel.classList.add('db-intro-ending');
+    timer=window.setTimeout(()=>{if(token===epoch)close(true)},450);
+  },7350);
+ }
+ disable.checked=read(disableKey)==='yes';
+ disable.addEventListener('change',()=>{
+  save(disableKey,disable.checked?'yes':'no');
+  if(disable.checked)close(true);
+ });
+ replay.addEventListener('click',()=>play(true));skip.addEventListener('click',()=>close(true));
+ panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close(true)}});
+ choices.addEventListener('click',()=>close(),true);
+ const observer=new MutationObserver(()=>{if(!available()&&!panel.hidden)close()});
+ for(const node of [startup,picker,choices])observer.observe(node,{attributes:true,attributeFilter:['hidden']});
+ window.addEventListener('hashchange',()=>{if(location.hash&&!panel.hidden)close()});
+ window.addEventListener('popstate',()=>{if(location.hash&&!panel.hidden)close()});
+ reduce.addEventListener?.('change',()=>{if(reduce.matches&&!panel.hidden)close(true)});
+ // No automatic display on any deep link. If persistence is unavailable,
+ // do not risk playing on every launch. Mark reduced-motion visits as seen.
+ if(!location.hash&&available()&&read(seenKey)!=='yes'&&save(seenKey,'yes')&&!disable.checked&&!reduce.matches)play();
+})();
 </script>
 </html>

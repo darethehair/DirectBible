@@ -9,6 +9,7 @@ import {verifyLookupResolver,verifyGroupedOfflineIO} from './grouped-lookup.test
 import {gunzipSync} from 'node:zlib';
 import {verifyFinalReaderParity} from './reader-parity-final.test.mjs';
 import {verifyCorrectedStreams} from '../official-stream.test.mjs';
+import {verifyOfflineWelcomeIntro} from '../welcome-intro.test.mjs';
 // Runs on the exact final staged app after the existing native/editorial and
 // live narration tests. Does not modify or replace any of those checks.
 console.log(execFileSync(process.execPath,['integration/offline/model-files.test.mjs'],{encoding:'utf8'}).trim());
@@ -56,7 +57,7 @@ try{
    return {allPresent:selected.every(f=>stored.has(f.path)),unselected:inv.files.filter(f=>!f.optional&&!f.packages.includes('nt')&&stored.has(f.path)).length,optional:inv.files.filter(f=>f.optional&&stored.has(f.path)).length,selected:selected.length,whole:inv.packages.all.total};
   });
   assert.ok(proof.allPresent&&proof.selected<proof.whole);assert.equal(proof.unselected,0);assert.equal(proof.optional,0);
-  await partial.setOffline(true);await p.close();const q=await partial.newPage();await q.goto(root+'#picker');
+  await partial.setOffline(true);await p.close();const q=await partial.newPage();await verifyOfflineWelcomeIntro(q,root);await q.goto(root+'#picker');
   await q.locator('#picker:not([hidden])').waitFor();assert.equal(await q.locator('#db-offline-availability').count(),0);
   const fresh=await openReaderOffline(q);await fresh.getByText(/Verified New Testament offline package/).waitFor({timeout:30000});
   await q.goto(root+'#nt/jude/1?view=compact');await q.frameLocator('#reader').getByText(/Jude, a servant of Jesus Christ/).filter({visible:true}).first().waitFor({timeout:30000});

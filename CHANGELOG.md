@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.80] — 2026-12-26
+
+- Add an optional silent welcome introduction with the verified opening clauses of Genesis 1:1 and John 1:1. Simultaneous Paleo-Hebrew/Greek majuscule to pointed/polytonic script crossfade, a small openly licensed papyrus-inspired Greek font, and Soli Deo Gloria dedication. Replay, disable, immediate skip, reduced-motion static alternative, deep-link and offline support; reading is never blocked.
+
 ## [0.3.79] — 2026-12-26
 
 - Add the optional Biblical Names catalogue with explicit divine elements; restore concordance results position on Back; improve Divine Names chart spacing; consolidate redundant Explore shortcuts under Charts, preserving NT Atlas, Places, and Timeline and contextual NT detailed statistics; honor double-column PDF layout for Study and Reading output outside paired comparisons; the sole Greek NT edition is included automatically, and selection errors identify the actual missing choice. Single text layers flow continuously with optional verse numbers, and OT/whole-Bible sources are grouped separately from text layers.

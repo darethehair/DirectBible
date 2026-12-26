@@ -89,7 +89,7 @@ def add(path,cat):
  if not f.is_file():raise SystemExit("Missing offline asset "+path)
  if path in files:return
  b=f.read_bytes();files[path]={"path":path,"category":cat,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}
-for p in ('index.html','manifest.webmanifest','root-offline-core.js','root-recorded-offline.mjs','credits.html','epub.mjs','fonts/NotoSansPhoenician-Regular.ttf','fonts/OFL.txt','stream-service.mjs','word-search-core.mjs','word-search-worker.mjs','word-search-ui.mjs','word-search/index.json'):add(p,'App & fonts')
+for p in ('index.html','manifest.webmanifest','root-offline-core.js','root-recorded-offline.mjs','credits.html','epub.mjs','fonts/NotoSansPhoenician-Regular.ttf','fonts/OFL.txt','fonts/POxy2162-Theoroi.woff2','fonts/OpenGreek-LICENSE.txt','stream-service.mjs','word-search-core.mjs','word-search-worker.mjs','word-search-ui.mjs','word-search/index.json'):add(p,'App & fonts')
 for p in sorted((out/'word-search').glob('*.json.gz')):add('word-search/'+p.name,'Whole-Bible search index')
 for p in ntassets:
  if re.fullmatch(r'data/[^/]+/\d+\.json',p):p+='.gz'
