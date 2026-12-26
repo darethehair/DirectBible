@@ -624,8 +624,54 @@ self.onmessage=({data:d})=>{
  await linkPage.goto(root+"#charts/divine-names/yhwh");
  await linkPage.locator("#divine-names-page").waitFor({state:"visible"});
  assert.equal(await linkPage.locator("#dn-yhwh").evaluate(e=>e.open),true);
+ const assertDivineNodeSpacing=async target=>{
+   await target.evaluate(()=>document.fonts.ready);
+   const boxes=await target.locator("#dn-map a").evaluateAll(nodes=>nodes.map(a=>{
+     const rect=a.querySelector("rect").getBBox(),[original,caption]=[...a.querySelectorAll("text")].map(t=>t.getBBox());
+     return {name:a.getAttribute("aria-label"),gap:caption.y-original.y-original.height,top:original.y-rect.y,bottom:rect.y+rect.height-caption.y-caption.height};
+   }));
+   assert.ok(boxes.length>=10);
+   for(const b of boxes){
+     assert.ok(b.gap>=1,`Overlapping divine name node (${b.name}): ${JSON.stringify(b)}`);
+     assert.ok(b.top>=0&&b.bottom>=0,`Divine name text exceeds box (${b.name}): ${JSON.stringify(b)}`);
+   }
+ };
+ await assertDivineNodeSpacing(linkPage);
+ await linkPage.goto(root+"#charts/divine-names");
+ const namesPanel=linkPage.locator("#dn-person-catalogue");
+ await namesPanel.waitFor({state:"visible"});
+ assert.equal(await namesPanel.evaluate(d=>d.open),false,"Name catalogue should initially be collapsed");
+ await namesPanel.locator(":scope > summary").click();
+ await linkPage.locator("#dn-person-search").fill("Elijah");
+ const elijah=linkPage.locator("#dn-name-h452");
+ await elijah.waitFor();
+ assert.ok((await elijah.locator(".dn-name-meaning").textContent()).includes("My God is Yahweh"));
+ assert.ok(await elijah.locator('mark[data-component="el"]').count(),"El must be visibly identified");
+ assert.ok(await elijah.locator('mark[data-component="yahu"]').count(),"Yahu must be visibly identified");
+ assert.ok((await elijah.locator('a[data-native-id="mt/wlc/1Kgs/17/1"]').getAttribute("href")).includes("tradition=mt"));
+ await elijah.locator(".dn-name-variants > summary").click();
+ assert.ok(await elijah.locator('a[data-native-id="nt/matthew/17/3"]').isVisible());
+ await elijah.getByRole("button",{name:"Yahu = Yahweh",exact:true}).first().click();
+ assert.equal(new URL(linkPage.url()).hash,"#charts/divine-names/nameparts");
+ await linkPage.goto(root+"#charts/divine-names/name-h3110");
+ const johnName=linkPage.locator("#dn-name-h3110");
+ await johnName.waitFor();
+ assert.ok((await johnName.textContent()).includes("John"),"Transmitted Greek John must remain searchable under Johanan");
+ await johnName.locator(".dn-name-variants > summary").click();
+ assert.ok(await johnName.locator('a[data-native-id="nt/acts/1/13"]').isVisible());
+ await linkPage.locator("#dn-person-search").fill("Diotrephes");
+ await linkPage.locator("#dn-person-scope").selectOption("other");
+ await linkPage.locator("#dn-name-g1361").waitFor();
+ assert.ok(await linkPage.locator("#dn-name-g1361").getByText(/Zeus/).count());
+ await linkPage.goto(root+"#charts/divine-names");
+ assert.equal(await namesPanel.evaluate(d=>d.open),false);
  // Every new chart has a direct route, a usable mobile layout and native links.
  await linkPage.setViewportSize({width:390,height:844});
+ await assertDivineNodeSpacing(linkPage);
+ await linkPage.goto(root+"#charts/divine-names/name-h452");
+ await linkPage.locator("#dn-name-h452").waitFor();
+ assert.ok(await linkPage.locator("#dn-person-catalogue").evaluate(e=>e.scrollWidth<=e.clientWidth+2),"Catalogue must fit mobile width");
+ assert.ok(await linkPage.locator("#dn-person-search").isVisible());
  for(const [route,selector] of [
    ["hebrew-calendar/nisan","#db-calendar"],
    ["genesis-genealogies/abraham","#db-genesis-family"],
@@ -1392,6 +1438,8 @@ self.onmessage=({data:d})=>{
  await frame.locator("#audioPanel > summary").click();
  await frame.locator("#db-audio-quick").waitFor({state:"visible"});
  await frame.locator("#db-study-tools").click({timeout:60000});
+ assert.equal(await frame.locator(".lab-tools").getByRole("button",{name:"Explore",exact:true}).count(),0);
+ for(const id of ["j-reader-link","kp-reader-link","world-history-reader-link"])await frame.locator("#db-study-menu #"+id).waitFor({state:"visible"});
  await frame.locator("#dn-reader-link").click();
  await page.locator("#divine-names-page").waitFor({state:"visible"});
  assert.ok(await page.locator("#dn-map a").count()>=10,"Clickable relationship map missing");
@@ -1504,10 +1552,22 @@ self.onmessage=({data:d})=>{
    const dialog=frame.locator("dialog").filter({has:frame.getByRole("heading",{name:"DirectBible PDF publishing",exact:true})});
    await dialog.getByRole("textbox",{name:"Verse reference"}).fill(reference);
    await dialog.getByLabel("Preset",{exact:true}).selectOption(preset);
+   await dialog.locator("#db-publication-layers legend").getByText("Text layers to print",{exact:true}).waitFor();
+   const sourcesGroup=dialog.locator("#db-publication-sources");
+   const ntEdition=dialog.getByLabel("Greek NT",{exact:true});
+   if(await ntEdition.count()){
+     assert.equal(await ntEdition.isChecked(),true,"The only NT edition must always be included");
+     assert.equal(await ntEdition.isVisible(),false,"Users should not need to select the sole NT edition");
+     assert.equal(await sourcesGroup.isVisible(),/^Bible$/i.test(reference),"NT source group is only needed for whole-Bible export");
+   }else{
+     assert.equal(await sourcesGroup.isVisible(),true,"OT source options are independently grouped");
+     assert.ok(await sourcesGroup.getByLabel("Hebrew/Aramaic MT",{exact:true}).count());
+     assert.ok(await sourcesGroup.getByLabel("Greek LXX",{exact:true}).count());
+   }
    for(const [label,value] of Object.entries(options)){
      const control=dialog.getByLabel(label,{exact:true});
      await control.evaluate(e=>{const group=e.closest("details");if(group)group.open=true});
-     await control.selectOption(value);
+     if(typeof value==='boolean')await control.setChecked(value);else await control.selectOption(value);
    }
    const opened=page.waitForEvent("popup");
    await dialog.getByRole("button",{name:"Preview / print",exact:true}).click();
@@ -1519,11 +1579,43 @@ self.onmessage=({data:d})=>{
    return report;
  }
 
+ // Verify computed screen and print layout plus actual multicolumn study
+ // block geometry, not just the option label or presence of a style rule.
+ async function assertPublicationColumns(report,{flows,study,verses}){
+   for(const media of ['screen','print']){
+     await report.emulateMedia({media});
+     const layout=await report.locator('.publication-double-columns').evaluateAll(containers=>containers.map(c=>{
+       const blocks=[...c.querySelectorAll(':scope > section')];
+       return {columns:getComputedStyle(c).columnCount,breaks:blocks.map(b=>getComputedStyle(b).breakInside),
+         layers:blocks.map(b=>b.querySelectorAll('.layers > p').length),
+         x:[...new Set(blocks.map(b=>Math.round(b.getBoundingClientRect().left)))].sort((a,b)=>a-b)};
+     }));
+     assert.equal(layout.length,flows,media+' column flows');
+     for(const item of layout){
+       assert.equal(item.columns,'2',media+' must honor the selected classic double column');
+       if(study){assert.equal(item.breaks.length,verses);assert.ok(item.breaks.every(b=>b==='avoid'));assert.ok(item.layers.every(n=>n===4));if(media==='screen')assert.equal(item.x.length,2,'Study verse blocks must actually flow into both columns');}
+     }
+   }
+   await report.emulateMedia({media:'screen'});
+ }
+
  async function epubExport(reference,preset,options={}){
    await frame.getByRole("button",{name:"PDF / print",exact:true}).click();
    const dialog=frame.locator("#db-publish-dialog");
    await dialog.getByRole("textbox",{name:"Verse reference"}).fill(reference);
    await dialog.getByLabel("Preset",{exact:true}).selectOption(preset);
+   await dialog.locator("#db-publication-layers legend").getByText("Text layers to print",{exact:true}).waitFor();
+   const sourcesGroup=dialog.locator("#db-publication-sources");
+   const ntEdition=dialog.getByLabel("Greek NT",{exact:true});
+   if(await ntEdition.count()){
+     assert.equal(await ntEdition.isChecked(),true,"The only NT edition must always be included");
+     assert.equal(await ntEdition.isVisible(),false,"Users should not need to select the sole NT edition");
+     assert.equal(await sourcesGroup.isVisible(),/^Bible$/i.test(reference),"NT source group is only needed for whole-Bible export");
+   }else{
+     assert.equal(await sourcesGroup.isVisible(),true,"OT source options are independently grouped");
+     assert.ok(await sourcesGroup.getByLabel("Hebrew/Aramaic MT",{exact:true}).count());
+     assert.ok(await sourcesGroup.getByLabel("Greek LXX",{exact:true}).count());
+   }
    for(const [label,value] of Object.entries(options)){
      const control=dialog.getByLabel(label,{exact:true});
      await control.evaluate(e=>{const group=e.closest("details");if(group)group.open=true});
@@ -1571,6 +1663,13 @@ with zipfile.ZipFile(sys.argv[1]) as z:
    const style=await action.evaluate(e=>({border:parseFloat(getComputedStyle(e).borderTopWidth),height:e.getBoundingClientRect().height}));
    assert.ok(style.border>=1&&style.height>=40,"Unrecognizable action: "+label);
  }
+ const ntColumns=publishDialog.getByLabel('Reading columns',{exact:true});
+ assert.ok(await ntColumns.isEnabled());
+ await publishDialog.getByLabel('Preset',{exact:true}).selectOption('parallel');
+ assert.ok(await ntColumns.isDisabled());assert.match(await publishDialog.locator('#db-publication-columns-hint').innerText(),/already displays layers side by side/);
+ await publishDialog.getByLabel('Original language',{exact:true}).uncheck();assert.ok(await ntColumns.isEnabled(),'one layer has no side-by-side comparison');
+ await publishDialog.getByLabel('Original language',{exact:true}).check();assert.ok(await ntColumns.isDisabled());
+ await publishDialog.getByLabel('Preset',{exact:true}).selectOption('study');assert.ok(await ntColumns.isEnabled());
  await publishDialog.getByRole("button",{name:"Close publishing dialog",exact:true}).click();
  await publishDialog.waitFor({state:"detached"});
  await frame.getByRole("button",{name:"PDF / print",exact:true}).click();
@@ -1590,6 +1689,7 @@ with zipfile.ZipFile(sys.argv[1]) as z:
  const johnReport=await pdfPreview("John 1-2","reading",{"Reading columns":"2","Word statistics":"yes","Chapter summaries":"yes"});
  assert.equal(await johnReport.locator(".reading-paragraph sup").count(),76);
  assert.equal(await johnReport.locator(".reading-paragraph").count(),11);
+ await assertPublicationColumns(johnReport,{flows:1,study:false});
  assert.ok(await johnReport.locator("body").innerText().then(t=>t.includes("In the beginning was the Word")&&t.includes("Scripture statistics")&&t.includes("SBL Greek New Testament")));
  assert.equal(await johnReport.locator(".editorial-overview").count(),2);
  const pdfBytes=await johnReport.pdf({preferCSSPageSize:true,printBackground:true});
@@ -1604,9 +1704,18 @@ with zipfile.ZipFile(sys.argv[1]) as z:
  const photoRequests=[];
  const blockExportPhoto=async route=>{photoRequests.push(route.request().url());await route.abort()};
  await page.context().route(/theosislibrary\.com\/assets\/scans\//,blockExportPhoto);
- const studyAppendices=await pdfPreview("John 1:19-28","study",{"Historical timeline (NT)":"yes","Geography (NT)":"yes","Manuscript (NT)":"yes"});
+ const studyAppendices=await pdfPreview("John 1:19-28","study",{"Reading columns":"2","Historical timeline (NT)":"yes","Geography (NT)":"yes","Manuscript (NT)":"yes"});
+ await assertPublicationColumns(studyAppendices,{flows:1,study:true,verses:10});
+ const previewViewport=studyAppendices.viewportSize();
+ await studyAppendices.setViewportSize({width:390,height:840});
+ assert.equal(await studyAppendices.locator('.publication-double-columns').evaluate(e=>getComputedStyle(e).columnCount),'2','phone-width PDF preview preserves the selected columns');
+ assert.equal(await studyAppendices.locator('.publication-double-columns > section').count(),10);
+ if(previewViewport)await studyAppendices.setViewportSize(previewViewport);
+ assert.equal(await studyAppendices.locator('.publication-double-columns .publication-notes').count(),0,'endnotes must remain outside the column flow');
+ assert.equal(await studyAppendices.locator('.publication-notes').count(),1);
+ const studyPdf=await studyAppendices.pdf({preferCSSPageSize:true,printBackground:true});assert.equal(studyPdf.subarray(0,5).toString(),'%PDF-');assert.ok(studyPdf.length>10000);
  const appendixText=await studyAppendices.locator("body").innerText();
- assert.ok(appendixText.includes("Historical timeline")&&appendixText.includes("Biblical geography")&&appendixText.includes("Codex Sinaiticus references"));
+ assert.ok(appendixText.includes("Historical timeline")&&appendixText.includes("Biblical geography")&&appendixText.includes("Codex Sinaiticus references")&&appendixText.includes("Scripture connections"));
  assert.ok(!appendixText.includes("Unavailable:"),"Optional appendix failed: "+appendixText.slice(-2500));
  assert.ok(await studyAppendices.locator('svg[aria-label="Schematic coordinates of biblical place candidates"] circle').count()>0,"Mapped places missing");
  assert.equal(await studyAppendices.getByRole('link',{name:/Codex Sinaiticus Q80-1r.*source photograph/}).count(),1);
@@ -1614,7 +1723,24 @@ with zipfile.ZipFile(sys.argv[1]) as z:
  assert.deepEqual(photoRequests,[],"Export fetched a manuscript photograph");
  await page.context().unroute(/theosislibrary\.com\/assets\/scans\//,blockExportPhoto);
  assert.ok(appendixText.includes("CC BY-NC-SA 3.0")&&appendixText.toLowerCase().includes("openbible.info"),"Missing appendix attribution: "+appendixText.slice(-2500));
+ const ntLayerSamples=await studyAppendices.locator('.verse-block').first().locator('.layers > p > span').allTextContents();
+ assert.equal(ntLayerSamples.length,4);
  await studyAppendices.close();
+ // Single-layer output must flow like a normal reading Bible even when Study
+ // supplied the checkboxes. Compare exact content with the same Study record.
+ const layerLabels=['Original language','Transliteration','Literal English','Direct English'];
+ for(const [i,layer] of layerLabels.slice(0,3).entries()){
+   const options=Object.fromEntries(layerLabels.map(name=>[name,name===layer]));
+   options['Reading columns']='2';options['Verse numbers']=i===0?'no':'yes';
+   const singleLayer=await pdfPreview('John 1:19-21','study',options);
+   await assertPublicationColumns(singleLayer,{flows:1,study:false});
+   const anchors=singleLayer.locator('.reading-paragraph > span[id]');
+   assert.equal(await anchors.count(),3);assert.equal(await singleLayer.locator('.verse-block,.reading-paragraph small').count(),0);
+   assert.equal(await singleLayer.locator('.reading-paragraph sup').count(),i===0?0:3);
+   assert.equal(await anchors.first().evaluate(e=>{const copy=e.cloneNode(true);copy.querySelector('sup')?.remove();return copy.textContent.trim()}),ntLayerSamples[i],layer+' must use the selected exact layer');
+   assert.equal(await singleLayer.locator('.chapter-heading').count(),1);assert.equal(await singleLayer.locator('.publication-notes').count(),1);
+   await singleLayer.close();
+ }
 
 
  if(level==="full"){
@@ -1726,9 +1852,10 @@ with zipfile.ZipFile(sys.argv[1]) as z:
  assert.equal(await otListen.getByRole("button",{name:"Stop",exact:true}).isEnabled(),false);
  assert.equal(await otListen.locator("audio").isVisible(),false);
  await otListen.getByRole("button",{name:"Hide",exact:true}).click();
- await otTools.getByRole("button",{name:"Explore",exact:true}).click();
- await frame.getByRole("dialog",{name:"Explore"}).getByRole("link",{name:"Biblical History in World Context"}).waitFor();
- await frame.getByRole("dialog",{name:"Explore"}).getByRole("button",{name:"Close",exact:true}).click();
+ assert.equal(await otTools.getByRole("button",{name:"Explore",exact:true}).count(),0,"Superseded OT Explore shortcut should not duplicate Charts");
+ await frame.locator("#db-study-tools").click();
+ for(const id of ["j-reader-link","kp-reader-link","world-history-reader-link"])await frame.locator("#db-study-menu #"+id).waitFor({state:"visible"});
+ await frame.locator("#db-study-close").click();
  await frame.locator(".lab-tools").getByRole("button",{name:"Appearance",exact:true}).click();
  const appearanceClose=frame.locator("#labPanel").getByRole("button",{name:"Close",exact:true});
  assert.ok(await appearanceClose.isVisible());
@@ -1772,19 +1899,39 @@ with zipfile.ZipFile(sys.argv[1]) as z:
  const numbering=otDialog.getByLabel("OT selection numbering",{exact:true});
  await otScope.fill("Genesis 1:1-3");
  assert.ok(await layout.isVisible()&&await source.isHidden()&&await numbering.isHidden());
- await layout.selectOption("paired");assert.ok(await numbering.isVisible());
+ const otColumns=otDialog.getByLabel('Reading columns',{exact:true});
+ await layout.selectOption("paired");assert.ok(await numbering.isVisible());assert.ok(await otColumns.isDisabled());assert.match(await otDialog.locator('#db-publication-columns-hint').innerText(),/already use aligned side-by-side columns/);
  await otDialog.getByLabel("Greek LXX",{exact:true}).uncheck();
- assert.ok(await layout.isHidden()&&await numbering.isHidden());
- await otDialog.getByLabel("Greek LXX",{exact:true}).check();
+ assert.ok(await layout.isHidden()&&await numbering.isHidden()&&await otColumns.isEnabled());
+ await otDialog.getByLabel("Greek LXX",{exact:true}).check();assert.ok(await otColumns.isDisabled());
  await otScope.fill("Bible");assert.ok(await source.isVisible()&&await layout.isHidden()&&await numbering.isHidden());
  await otScope.fill("Genesis 1:1-3");assert.ok(await source.isHidden()&&await layout.isVisible());
  await otDialog.getByRole("button",{name:"Cancel",exact:true}).click();
- const separateReport=await pdfPreview("Genesis 1:1-3","study");
+ const separateReport=await pdfPreview("Genesis 1:1-3","study",{"Reading columns":"2"});
+ await assertPublicationColumns(separateReport,{flows:2,study:true,verses:3});
  assert.ok((await separateReport.locator("body").innerText()).includes("MT and LXX are printed as independent native selections"));
  assert.ok(await separateReport.locator(".original-mt").count()===3);
  assert.ok(await separateReport.locator('[id^="note-source-lxx/"]').count()===3);
+ const mtOriginalSample=await separateReport.locator('.original-mt > span').first().innerText();
  await separateReport.close();
+ const singleReport=await pdfPreview("Genesis 1:1-3","study",{"Greek LXX":false,"Reading columns":"2"});
+ await assertPublicationColumns(singleReport,{flows:1,study:true,verses:3});
+ assert.equal(await singleReport.locator('.original-mt').count(),3);assert.equal(await singleReport.locator('[id^="note-source-lxx/"]').count(),0);
+ const singlePdf=await singleReport.pdf({preferCSSPageSize:true,printBackground:true});assert.equal(singlePdf.subarray(0,5).toString(),'%PDF-');
+ await singleReport.close();
+ const mtOriginal=await pdfPreview('Genesis 1:1-3','study',{'Greek LXX':false,'Reading columns':'2','Transliteration':false,'Literal English':false,'Direct English':false});
+ await assertPublicationColumns(mtOriginal,{flows:1,study:false});
+ const mtFlow=mtOriginal.locator('.ot-reading-paragraph.original-mt');
+ assert.equal(await mtFlow.count(),1);assert.equal(await mtFlow.locator(':scope > span[id]').count(),3);assert.equal(await mtFlow.locator('sup').count(),3);
+ assert.equal(await mtFlow.locator(':scope > span[id] > span[dir="rtl"]').first().innerText(),mtOriginalSample);
+ assert.equal(await mtOriginal.locator('.ot-reading-paragraph small,.ot-reading-paragraph .layers').count(),0);
+ for(const media of ['screen','print']){
+   await mtOriginal.emulateMedia({media});assert.deepEqual(await mtFlow.evaluate(e=>({dir:getComputedStyle(e).direction,align:getComputedStyle(e).textAlign})),{dir:'rtl',align:'left'});
+ }
+ const mtFlowPdf=await mtOriginal.pdf({preferCSSPageSize:true,printBackground:true});assert.equal(mtFlowPdf.subarray(0,5).toString(),'%PDF-');
+ await mtOriginal.close();
  const otReport=await pdfPreview("Genesis 1:1-3","study",{"OT edition layout":"paired","Word statistics":"yes"});
+ assert.equal(await otReport.locator('.publication-double-columns').count(),0,'paired MT/LXX must not nest a second column flow');
  // A standalone about:blank publication must not inherit the browser's dark canvas.
  await otReport.emulateMedia({colorScheme:"dark",media:"screen"});
  const paperColors=()=>otReport.evaluate(()=>({

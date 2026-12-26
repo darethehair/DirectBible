@@ -179,6 +179,12 @@ try{
  assert.match(geo.source,/Sea of Galilee geometry © OpenStreetMap contributors, ODbL 1.0/);assert.equal(geo.geometryLicenses?.['Sea of Galilee'],'https://opendatacommons.org/licenses/odbl/1-0/');
  const otAtlasClosure=await q.evaluate(async()=>{const inv=await(await fetch('offline-inventory.json')).json();return ['nt/geography/geometry.mjs','nt/geography/generated/context.json','nt/geography/generated/relief-etopo-v1.png'].map(path=>inv.files.find(f=>f.path===path)?.packages.includes('ot-reading'))});
  assert.deepEqual(otAtlasClosure,[true,true,true],'OT-only package must include the shared atlas geometry/context/relief without unrelated NT data');
+ await q.goto(root+'#charts/divine-names/name-h452');
+ await q.locator('#dn-name-h452').waitFor({timeout:30000});
+ assert.ok((await q.locator('#dn-name-h452 .dn-name-meaning').textContent()).includes('My God is Yahweh'),'Name catalogue should remain available offline');
+ assert.equal(await q.locator('#dn-person-catalogue').evaluate(d=>d.open),true);
+ await q.locator('#dn-name-h452 a[data-native-id="mt/wlc/1Kgs/17/1"]').click();
+ await ff.locator('.study-card').filter({visible:true}).first().waitFor({timeout:30000});
  await q.goto(root+'#charts/ot-atlas');await q.locator('#oa-map .oa-stop').first().waitFor({timeout:30000});
  await q.waitForFunction(()=>document.querySelector('#oa-map image')?.dataset.loaded==='true',{},{timeout:30000});
  assert.ok(await q.locator('#oa-detail a[data-native-id]').count());
@@ -187,13 +193,33 @@ try{
  console.log('Unified offline core and optional Scroll photographs verified in disconnected new page; actual NT, MT, LXX, Scroll and manuscript catalogue');
  await q.goto(root+'#nt/jude/1?view=compact');await verifyDownloadedPlayback(q,root);
  // Full offline core includes the new compact all-witness search index.
+ // Keep the actual previous passage, so closing the modal can be tested
+ // separately from browser Back across normal reader/picker entries.
+ const beforeOfflinePicker=await q.evaluate(()=>location.hash);
  await q.goto(root+'#picker');await q.locator('#db-picker-word-search').click();
  const wordAll=q.getByRole('dialog',{name:'Word Study / Concordance'});
  await wordAll.locator('#db-word-query').fill('immanuel');
  await wordAll.getByRole('button',{name:'Search',exact:true}).click();
  await wordAll.getByText(/^6 matching native verses$/).waitFor({timeout:120000});
  assert.equal(await wordAll.locator('#db-word-coverage').getByText(/Complete/).count(),4);
+ const offlineResult=wordAll.locator('[data-native-id="nt/matthew/1/23"]');
+ await offlineResult.getByRole('link').scrollIntoViewIfNeeded();
+ const offlineScroll=await wordAll.evaluate(d=>{window.__offlineSearchFirst=d.querySelector('.ws-card');return d.scrollTop});
+ await offlineResult.getByRole('link').click();await wordAll.waitFor({state:'hidden'});
+ await q.frameLocator('#reader').locator('#verseCard').getByText('Matthew 1:23',{exact:true}).first().waitFor({timeout:30000});
+ await q.waitForFunction(()=>!routePending,null,{timeout:30000});
+ await q.goBack();await wordAll.waitFor({state:'visible',timeout:10000});
+ assert.equal(await wordAll.locator('#db-word-query').inputValue(),'immanuel');
+ assert.equal(await wordAll.locator('#db-word-coverage').getByText(/Complete/).count(),4);
+ assert.equal(await wordAll.evaluate(d=>d.querySelector('.ws-card')===window.__offlineSearchFirst),true,'offline Back keeps result DOM');
+ assert.ok(Math.abs(await wordAll.evaluate(d=>d.scrollTop)-offlineScroll)<=30);
  await wordAll.getByRole('button',{name:'Done',exact:true}).click();
+ await wordAll.waitFor({state:'hidden'});
+ assert.equal(await q.evaluate(()=>location.hash),'#picker','offline Done returns to picker');
+ assert.notEqual(await q.evaluate(()=>history.state?.dbWordSearch),true);
+ await q.goBack();await wordAll.waitFor({state:'hidden'});
+ await q.waitForFunction(path=>location.hash.split('?')[0]===path,beforeOfflinePicker.split('?')[0],{timeout:10000});
+ await q.goForward();await q.waitForFunction(()=>location.hash==='#picker');await wordAll.waitFor({state:'hidden'});
  // Fully prepared, disconnected mixed passage range renders every native card.
  await q.goto(root+'#verses?'+new URLSearchParams({ref:'Isaiah 7:14, Matthew 1:23',reading:'parallel',scroll:'off',manuscripts:'none'}));
  await q.locator('#cc-selection').filter({hasText:/3 distinct native verses/}).waitFor({timeout:30000});

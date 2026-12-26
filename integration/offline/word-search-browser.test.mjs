@@ -13,6 +13,45 @@ async function query(d,q,mode,count,timeout=90000){
  await d.getByText(new RegExp('^'+count+' matching native verse')).waitFor({timeout});
  return await d.locator('[data-native-id]').evaluateAll(x=>x.map(n=>n.dataset.nativeId));
 }
+// Exercise the same root modal and native reader routes that users use.
+// Mark the actual result DOM to detect even a visually identical re-search.
+async function savedResults(p,d,action){
+ await action.scrollIntoViewIfNeeded();
+ const before=await d.evaluate(dialog=>{
+  window.__wordSearchResultNodes=[...dialog.querySelectorAll('.ws-card')];
+  return {query:dialog.querySelector('#db-word-query').value,mode:dialog.querySelector('#db-word-type').value,
+   witnesses:[...dialog.querySelectorAll('[data-witness]:checked')].map(x=>x.value),
+   status:dialog.querySelector('#db-word-status').textContent,scroll:dialog.scrollTop,
+   ids:window.__wordSearchResultNodes.map(x=>x.dataset.nativeId)};
+ });
+ await action.click();await d.waitFor({state:'hidden'});
+ return before;
+}
+async function assertResultsRestored(p,d,before){
+ await d.waitFor({state:'visible',timeout:10000});
+ const after=await d.evaluate(dialog=>{
+  const nodes=[...dialog.querySelectorAll('.ws-card')];
+  return {query:dialog.querySelector('#db-word-query').value,mode:dialog.querySelector('#db-word-type').value,
+   witnesses:[...dialog.querySelectorAll('[data-witness]:checked')].map(x=>x.value),
+   status:dialog.querySelector('#db-word-status').textContent,scroll:dialog.scrollTop,
+   ids:nodes.map(x=>x.dataset.nativeId),
+   same:nodes.length===window.__wordSearchResultNodes.length&&nodes.every((n,i)=>n===window.__wordSearchResultNodes[i])};
+ });
+ assert.equal(await p.evaluate(()=>history.state?.dbWordSearch),true,'Back returned to modal entry');
+ assert.ok(after.same,'Back must reuse existing result DOM, not rerun a query');
+ assert.ok(Math.abs(after.scroll-before.scroll)<=30,'Back restores the result scroll position');
+ const {same,scroll,...actual}=after,{scroll:priorScroll,...expected}=before;
+ assert.deepEqual(actual,expected);
+}
+async function backFromResult(p,d,before){
+ await p.goBack();await assertResultsRestored(p,d,before);
+}
+async function dismissed(p,d,method){
+ if(method==='Escape')await p.keyboard.press('Escape');
+ else await d.getByRole('button',{name:'Done',exact:true}).click();
+ await d.waitFor({state:'hidden'});
+ assert.notEqual(await p.evaluate(()=>history.state?.dbWordSearch),true,'closed modal must not leave an active search-history marker');
+}
 const all=['mt/wlc/Isa/7/14','mt/wlc/Isa/8/8','lxx/swete/Isa/7/14','nt/matthew/1/23','1QIsa-a/Isa/7/14','1QIsa-a/Isa/8/8'].sort();
 export async function verifyUnifiedSearch(b,root){
  await Promise.all([1280,390].map(async width=>{
@@ -28,8 +67,23 @@ export async function verifyUnifiedSearch(b,root){
   const details=mt.locator('.ws-linked');await details.locator('.ws-token').first().waitFor({timeout:15000});
   await details.getByRole('button',{name:'Immanuel',exact:true}).dispatchEvent(width===390?'click':'pointerenter');
   assert.ok(await details.locator('.ws-token.active').count()>=2);
-  await d.locator('[data-native-id="lxx/swete/Isa/7/14"]').getByRole('button',{name:'Open verse'}).click();
-  const f=p.frameLocator('#reader');await f.locator('[data-verse-id="lxx/swete/Isa/7/14"]:visible').first().waitFor({timeout:30000});
+  const beforeLXX=await savedResults(p,d,d.locator('[data-native-id="lxx/swete/Isa/7/14"]').getByRole('button',{name:'Open verse'}));
+  const f=p.frameLocator('#reader'),lxxVerse=f.locator('[data-verse-id="lxx/swete/Isa/7/14"]:visible').first();
+  await lxxVerse.waitFor({timeout:30000});
+  await p.waitForFunction(()=>!routePending,null,{timeout:30000});
+  await backFromResult(p,d,beforeLXX);
+  assert.equal(await mt.getByRole('button',{name:'Hide aligned words'}).count(),1,'expanded occurrence details retained');
+  await p.goForward();await d.waitFor({state:'hidden'});await lxxVerse.waitFor({timeout:30000});
+  await p.waitForFunction(()=>!routePending,null,{timeout:30000});
+  await backFromResult(p,d,beforeLXX);
+  await dismissed(p,d,'Done');
+  // A newly opened modal can be cancelled without leaving a misleading Back step.
+  await f.locator('#verseCard').getByText('Matthew 1:23',{exact:true}).first().waitFor({timeout:30000});
+  const ntSettings=f.locator('#db-settings');if(!await ntSettings.evaluate(x=>x.open))await ntSettings.locator(':scope > summary').click();
+  await f.locator('#db-unified-word-search').click();await d.waitFor();
+  const beforeDismiss=await p.evaluate(()=>location.hash);
+  await dismissed(p,d,'Escape');
+  assert.equal(await p.evaluate(()=>location.hash),beforeDismiss,'Escape returns to its original passage URL');
   d=await entry(p,'#ot/isaiah/8/10?view=range&reading=mt',root);
   ids=await query(d,'immanu el','transliteration',3);
   assert.deepEqual(ids.sort(),['mt/wlc/Isa/7/14','mt/wlc/Isa/8/8','mt/wlc/Isa/8/10'].sort());
@@ -38,6 +92,16 @@ export async function verifyUnifiedSearch(b,root){
   ids=await query(d,'God is with us','direct',5);assert.ok(ids.includes('mt/wlc/Isa/8/10')&&ids.includes('lxx/swete/Isa/8/10')&&ids.includes('1QIsa-a/Isa/8/10'));
   for(const w of ['mt','lxx','scroll'])await d.locator('input[data-witness="'+w+'"]').uncheck();
   await query(d,'G2962G','identity',582);
+  await d.getByRole('button',{name:'Next results',exact:true}).click();
+  await d.getByText('41–80 of 582',{exact:true}).waitFor();
+  const ntLink=d.locator('.ws-card').nth(5).getByRole('link');
+  const ntLabel=(await ntLink.innerText()).split(' · ')[0];
+  const beforeNT=await savedResults(p,d,ntLink);
+  const ntVerse=f.locator('#verseCard').getByText(ntLabel,{exact:true}).first();
+  await ntVerse.waitFor({timeout:30000});
+  await p.waitForFunction(()=>!routePending,null,{timeout:30000});
+  await backFromResult(p,d,beforeNT);
+  assert.ok(await d.getByText('41–80 of 582',{exact:true}).isVisible(),'paged results retained');
   for(const w of ['mt','lxx','scroll'])await d.locator('input[data-witness="'+w+'"]').check();
   ids=await query(d,'immanuel','all',6);
   await d.locator('[data-native-id="1QIsa-a/Isa/7/14"]').getByRole('button',{name:'Open verse'}).click();

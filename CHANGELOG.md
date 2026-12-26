@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.79] — 2026-12-26
+
+- Add the optional Biblical Names catalogue with explicit divine elements; restore concordance results position on Back; improve Divine Names chart spacing; consolidate redundant OT Explore links under Charts; honor double-column PDF layout for Study and Reading output outside paired comparisons; the sole Greek NT edition is included automatically, and selection errors identify the actual missing choice. Single text layers flow continuously with optional verse numbers, and OT/whole-Bible sources are grouped separately from text layers.
+
 ## [0.3.78] — 2026-12-26
 
 - Apply the final owner-approved batch of twelve Swete LXX native records, with print-verified restorations, exact occurrence/link fixes, and explicit uncertainty notes for 1 Kings 9:26 and 10:24. Preserve native numbering and unchanged MT, NT, Scroll, and recordings. Rebuild whole-Bible search against corrected LXX records. This closes the targeted review batch, not an exhaustive Scripture certification.
