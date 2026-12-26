@@ -1,5 +1,5 @@
 import {JOURNEYS,resolveJourney} from './journeys.mjs?v=139';
-import {Z,WORLD,extent,local,contextExtent,clampAtlas,centeredAtlas,scaleBarKm,latitudeAt,tileRange,elevation,kmPerPixel} from './geometry.mjs';
+import {Z,WORLD,extent,local,contextExtent,clampAtlas,centeredAtlas,scaleBarKm,latitudeAt,tileRange,elevation,kmPerPixel,createAtlasTileController} from './geometry.mjs';
 import {adaptIndex,validRef as isValidRef,refLabel,within,initialPlace} from './nt-atlas-data.mjs?v=131';
 const pilot=await fetch('./galilee.json').then(r=>{if(!r.ok)throw Error('Map data unavailable');return r.json()});
 const $=id=>document.getElementById(id),svg=$('map'),NS='http://www.w3.org/2000/svg',b=extent(pilot.bounds);
@@ -35,9 +35,9 @@ function el(tag,attrs={},parent=svg){const e=document.createElementNS(NS,tag);fo
 function txt(parent,x,y,t,attrs={}){const e=el('text',{x,y,...attrs},parent);e.textContent=t;return e}
 function path(rings){return rings.map(r=>r.map((p,i)=>{const [x,y]=local(p,b);return (i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)}).join(' ')+' Z').join(' ')}
 el('rect',{x:outer.x,y:outer.y,width:outer.w,height:outer.h,fill:'#9fc3c6'});
-let wideRelief=null,wideReliefLoaded=false,localReliefLoaded=false;
+let wideRelief=null,wideReliefLoaded=false,localReliefLoaded=false,terrainTiles=null;
 function terrainStatus(){
- if(tileReady){$('terrain').textContent=mapStyle==='modern'?'Modern map · © OpenStreetMap contributors':'Detailed shaded terrain'+(renderedZoom<targetZoom?' (nearby zoom fallback)':'')+' · Mapzen / USGS / NOAA';return}
+ if(terrainTiles?.state.ready){$('terrain').textContent=mapStyle==='modern'?'Modern map · © OpenStreetMap contributors':'Detailed shaded terrain'+(terrainTiles.state.renderedZoom<terrainTiles.state.targetZoom?' (nearby zoom fallback)':'')+' · Mapzen / USGS / NOAA';return}
  if(mapStyle==='modern'){$('terrain').textContent='Modern map unavailable/loading · terrain fallback';return}
  $('terrain').textContent=localReliefLoaded&&isGalilee(selectedPoint())&&view.w<=b.w*2.5?'Galilee detailed relief · Mapzen / USGS':wideReliefLoaded?'Regional shaded elevation · NOAA NCEI ETOPO 2022 (CC0)':'Generalized land and water · elevation unavailable';
 }
@@ -126,82 +126,10 @@ const journeyDetails=document.createElement('div');journeyDetails.id='journeyDet
 if(adapted.full)$('placeSearch').closest('aside').prepend(journeyPanel);
 journeySelect.onchange=()=>chooseJourney(journeySelect.value);
 
-let mapStyle='terrain',tileTimer,tileGeneration=0,activeTileKey='',tileReady=false,activeCoverage=null,renderedZoom=null,targetZoom=null;
-const tileCache=new Map();
-function loadImage(url,cors){return new Promise((resolve,reject)=>{const image=new Image();if(cors)image.crossOrigin='anonymous';image.onload=()=>resolve(image);image.onerror=reject;image.src=url})}
-async function shadeTile(z,x,y){
- const key=z+'/'+x+'/'+y;
- if(tileCache.has(key))return tileCache.get(key);
- const url='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/'+key+'.png';
- // A corrupted cached tile must not permanently disable a zoom level.
- const req=new Request(url,{mode:'cors'});
- let cache;try{cache=await caches.open('dgt-terrain-v1')}catch{}
- async function decode(res){
-  if(!res?.ok)throw Error('Terrain unavailable');
-  const objectUrl=URL.createObjectURL(await res.blob());
-  try{return await loadImage(objectUrl,false)}finally{URL.revokeObjectURL(objectUrl)}
- }
- let img;
- try{const cached=await cache?.match(req);if(cached)img=await decode(cached)}catch{try{await cache?.delete(req)}catch{}}
- if(!img){
-  const res=await fetch(req,{signal:AbortSignal.timeout(8000)});
-  img=await decode(res.clone());
-  if(cache)try{await cache.put(req,res);const keys=await cache.keys();for(const old of keys.slice(0,Math.max(0,keys.length-180)))await cache.delete(old)}catch{}
- }
- const c=document.createElement('canvas');c.width=c.height=256;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);
- const im=ctx.getImageData(0,0,256,256),a=im.data,h=new Float32Array(65536);
- for(let i=0;i<h.length;i++)h[i]=elevation(a[i*4],a[i*4+1],a[i*4+2]);
- const factor=2**(Z-z),meters=kmPerPixel(latitudeAt((y+.5)*256*factor))*1000*factor;
- for(let j=0;j<256;j++)for(let i=0;i<256;i++){const k=j*256+i,v=h[k],dx=(h[j*256+Math.min(255,i+1)]-h[j*256+Math.max(0,i-1)])/(2*meters),dy=(h[Math.min(255,j+1)*256+i]-h[Math.max(0,j-1)*256+i])/(2*meters),light=(.55*dx+.55*dy+.78)/Math.hypot(1,dx*1.7,dy*1.7),shade=Math.max(.62,Math.min(1.25,1+(light-.78)*.8)),f=Math.max(0,Math.min(1,v/1800)),rgb=[215-10*f,220-36*f,183-20*f];for(let n=0;n<3;n++)a[k*4+n]=rgb[n]*shade;a[k*4+3]=255}
- ctx.putImageData(im,0,0);const result=c.toDataURL();tileCache.set(key,result);if(tileCache.size>100)tileCache.delete(tileCache.keys().next().value);return result;
-}
-function scheduleTiles(){
- ++tileGeneration;clearTimeout(tileTimer);tileTimer=setTimeout(updateTiles,180);
-}
-function clearTiles(){
- tileLayer.replaceChildren();activeTileKey='';activeCoverage=null;tileReady=false;renderedZoom=null;
- delete tileLayer.dataset.zoom;waterOverlay.style.display='';terrainStatus();
-}
-function tileSpec(z,v,style){
- const size=256*2**(Z-z),world=2**z;
- const x0=Math.max(0,Math.floor((v.x+b.x)/size)),x1=Math.min(world-1,Math.floor((v.x+b.x+v.w)/size));
- const y0=Math.max(0,Math.floor((v.y+b.y)/size)),y1=Math.min(world-1,Math.floor((v.y+b.y+v.h)/size));
- return {z,size,x0,x1,y0,y1,key:[style,z,x0,x1,y0,y1].join('/')};
-}
-async function updateTiles(){
- const generation=++tileGeneration,style=mapStyle,r=svg.getBoundingClientRect(),v={...view};
- const z=Math.max(3,Math.min(style==='terrain'?13:17,Math.ceil(Z+Math.log2(Math.max(256,r.width)/v.w))));
- targetZoom=z;tileLayer.dataset.requestedZoom=String(z);
- if(style==='terrain'&&z<=7){clearTiles();return}
- if(tileSpec(z,v,style).key===activeTileKey&&tileReady)return;
- // Retain a complete, previously painted terrain view until a replacement
- // is ready. Never retain partial coverage or a different map style.
- const a=activeCoverage;
- const covers=a&&a.style===style&&a.x<=v.x&&a.y<=v.y&&a.x+a.w>=v.x+v.w&&a.y+a.h>=v.y+v.h;
- if(!covers||style==='modern')clearTiles();
- const levels=style==='terrain'?[z,...[z-1,z-2].filter(k=>k>=8)]:[z];
- for(const level of levels){
-  if(generation!==tileGeneration||style!==mapStyle)return;
-  const {size,x0,x1,y0,y1,key}=tileSpec(level,v,style);
-  if((x1-x0+1)*(y1-y0+1)>48)continue;
-  if(key===activeTileKey&&tileReady){terrainStatus();return}
-  const jobs=[];for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++)jobs.push({x,y});
-  try{
-   const results=await Promise.all(jobs.map(async ({x,y})=>{const href=style==='terrain'?await shadeTile(level,x,y):'https://tile.openstreetmap.org/'+level+'/'+x+'/'+y+'.png';if(style==='modern')await loadImage(href,false);return {x,y,href}}));
-   if(generation!==tileGeneration||style!==mapStyle)return;
-   // Swap only after a complete level has loaded. A single missing tile
-   // tries a nearby level instead of falling directly to the z6 mosaic.
-   tileLayer.replaceChildren();if(style==='terrain'&&wideContext)tileLayer.setAttribute('clip-path','url(#terrainLand)');else tileLayer.removeAttribute('clip-path');
-   waterOverlay.style.display=style==='modern'?'none':'';
-   for(const {x,y,href} of results)el('image',{x:x*size-b.x,y:y*size-b.y,width:size,height:size,href,preserveAspectRatio:'none'},tileLayer);
-   activeTileKey=key;tileReady=true;renderedZoom=level;tileLayer.dataset.zoom=String(level);
-   activeCoverage={style,x:x0*size-b.x,y:y0*size-b.y,w:(x1-x0+1)*size,h:(y1-y0+1)*size};
-   terrainStatus();return;
-  }catch{if(generation!==tileGeneration||style!==mapStyle)return}
- }
- if(generation===tileGeneration){if(!covers||!tileReady)clearTiles();else terrainStatus()}
-}
-styleSelect.onchange=()=>{mapStyle=styleSelect.value;tileGeneration++;clearTiles();apply()};
+let mapStyle='terrain';
+terrainTiles=createAtlasTileController({svg,origin:b,layer:tileLayer,waterOverlay,clipId:wideContext?'terrainLand':null,getView:()=>view,getStyle:()=>mapStyle,onStatus:terrainStatus});
+const scheduleTiles=()=>terrainTiles.schedule();
+styleSelect.onchange=()=>{mapStyle=styleSelect.value;terrainTiles.clear();apply()};
 window.addEventListener('resize',scheduleTiles);window.addEventListener('online',scheduleTiles);
 function apply(){svg.setAttribute('viewBox',[view.x,view.y,view.w,view.h].join(' '));const localScale=view.w<=b.w*2.5;localLand.style.display=!wideContext&&localScale&&(!wideReliefLoaded||localReliefLoaded)?'':'none';relief.style.display=!wideContext&&localScale&&localReliefLoaded?'':'none';terrainStatus();$('mapScale').textContent=view.w<=b.w*2.5?(isGalilee(selectedPoint())?'Local · Galilee':'Local view'):view.w<=b.w*15?'Regional context':'Wider biblical world';$('plus').disabled=view.w<=b.w/4*1.001;$('minus').disabled=view.w>=outer.w*.999;$('regional').disabled=!context;$('wide').disabled=!context;draw();scheduleTiles()}
 function draw(){drawGrid();labels.replaceChildren();markers.replaceChildren();ornaments.replaceChildren();journeyLayer.replaceChildren();const s=view.w/b.w;
