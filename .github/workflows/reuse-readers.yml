@@ -213,10 +213,21 @@ jobs:
           npm install --no-save --no-package-lock playwright@1.56.1
           npx playwright install chromium
           source integration/ci-http.sh integrated
+          if [[ "${{ steps.scope.outputs.level }}" == "full" ]]; then timeout --kill-after=1s 8s python3 integration/phase-shadow.py --phase native-browser --boundary before --stage integrated --output "$RUNNER_TEMP/phase-shadow/native-before.json" || echo "Advisory phase capture unavailable; required verification continues."; fi
           node integration/readers.test.mjs
           if [[ "${{ steps.scope.outputs.visual }}" == "true" ]]; then
             node integration/visual-audit.mjs
           fi
+          if [[ "${{ steps.scope.outputs.level }}" == "full" ]]; then timeout --kill-after=1s 8s python3 integration/phase-shadow.py --phase native-browser --boundary after --stage integrated --output "$RUNNER_TEMP/phase-shadow/native-after.json" || echo "Advisory phase capture unavailable; required verification continues."; fi
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true
+        timeout-minutes: 1
+        if: steps.scope.outputs.level == 'full'
+        with:
+          name: phase-shadow-native
+          path: ${{ runner.temp }}/phase-shadow/native-*.json
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Prepare exact editorial browser audit fingerprint
         if: steps.scope.outputs.level == 'full'
         id: editorial-key
@@ -393,6 +404,7 @@ jobs:
           node --check integrated/nt/app.js
           node --check integrated/nt/sw.js
           source integration/ci-http.sh integrated
+          if [[ "${{ steps.scope.outputs.level }}" == "full" ]]; then timeout --kill-after=1s 8s python3 integration/phase-shadow.py --phase compressed-browser --boundary before --stage integrated --output "$RUNNER_TEMP/phase-shadow/compressed-before.json" || echo "Advisory phase capture unavailable; required verification continues."; fi
           node integration/readers.test.mjs
           node --input-type=module <<'JS'
           import {chromium} from 'playwright';
@@ -416,6 +428,16 @@ jobs:
             console.log('Compressed offline cache: all 260 chapters and offline reader verified');
           } finally {await browser.close()}
           JS
+          if [[ "${{ steps.scope.outputs.level }}" == "full" ]]; then timeout --kill-after=1s 8s python3 integration/phase-shadow.py --phase compressed-browser --boundary after --stage integrated --output "$RUNNER_TEMP/phase-shadow/compressed-after.json" || echo "Advisory phase capture unavailable; required verification continues."; fi
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true
+        timeout-minutes: 1
+        if: steps.scope.outputs.level == 'full'
+        with:
+          name: phase-shadow-compressed
+          path: ${{ runner.temp }}/phase-shadow/compressed-*.json
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Install source-pinned streaming phonemizer and credits
         if: steps.scope.outputs.level == 'full'
         run: |
