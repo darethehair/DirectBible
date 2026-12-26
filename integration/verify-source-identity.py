@@ -5,6 +5,7 @@ from collections import Counter
 from swete_print_errata import load as load_print_errata, transform as transform_print_errata, load_direct_english
 from swete_followup_exact import load as load_followup, transform as transform_followup
 from mt_audio_repair import load as load_mt_audio, transform as transform_mt_audio
+from swete_interrogative_exact import load as load_interrogative, transform as transform_interrogative
 from nt_alignment_repair import load_plan, reverse_against_plan, PLAN as NT_PLAN, sha as nt_sha
 from nt_lexical_followup import load_plan as load_nt_followup, reverse_against_plan as reverse_nt_followup, verify_artifacts as verify_nt_followup
 from nt_recorded_text_followup import load_plan as load_nt_recorded_text, reverse_against_plan as reverse_nt_recorded_text, verify_artifacts as verify_nt_recorded_text
@@ -24,6 +25,8 @@ seen=set(); totals=Counter()
 print_errata=load_print_errata(); print_seen=set()
 direct_english=load_direct_english(); direct_seen=set()
 followup=load_followup(); followup_seen=set()
+interrogative=load_interrogative(); interrogative_seen=set()
+assert delta['swete_interrogative_exact']=={ref:{k:spec[k] for k in ('kind','before_sha256','after_sha256','evidence')} for ref,spec in interrogative.items()}
 mt_audio=load_mt_audio(); mt_audio_seen=False
 assert delta['mt_audio_exact']=={k:mt_audio[k] for k in ('native_id','before_sha256','after_sha256','old_text_sha256','new_text_sha256','old_audio_sha256','new_audio_sha256','audio_bytes','source_evidence','reason')}
 assert not set(direct_english)&set(print_errata)
@@ -46,6 +49,11 @@ for p,q in zip(old['parts']['verses'],new['parts']['verses'],strict=True):
   if x['id']==mt_audio['native_id']:
    corrected=y; y=transform_mt_audio(corrected,mt_audio,reverse=True); assert transform_mt_audio(y,mt_audio)==corrected
    mt_audio_seen=True
+  if x['id'] in interrogative:
+   spec=interrogative[x['id']]; corrected=y
+   y=transform_interrogative(corrected,spec,reverse=True)
+   assert transform_interrogative(y,spec)==corrected
+   interrogative_seen.add(x['id'])
   if x['id'] in followup:
    spec=followup[x['id']]; corrected=y
    y=transform_followup(corrected,spec,reverse=True)
@@ -70,6 +78,7 @@ for p,q in zip(old['parts']['verses'],new['parts']['verses'],strict=True):
   assert x['layers']['transliteration']==y['layers']['transliteration'],x['id']
 assert seen==approved,(len(seen),len(approved))
 assert mt_audio_seen
+assert interrogative_seen==set(interrogative)
 assert followup_seen==set(followup),(len(followup_seen),len(followup))
 assert print_seen==set(print_errata),(print_seen,set(print_errata))
 assert direct_seen==set(direct_english),(direct_seen,set(direct_english))

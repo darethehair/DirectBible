@@ -14,6 +14,7 @@ from swete_print_errata import load as load_print_errata, transform as transform
 from reading_plan_binding import bind_plan_index
 from swete_followup_exact import load as load_followup, transform as transform_followup
 from mt_audio_repair import load as load_mt_audio, transform as transform_mt_audio
+from swete_interrogative_exact import load as load_interrogative, transform as transform_interrogative
 
 def require(condition, message):
     if not condition:
@@ -6133,6 +6134,7 @@ def apply(base,out,pins):
     print_errata=load_print_errata()
     applied_print_errata=set()
     followup=load_followup(); applied_followup=set()
+    interrogative=load_interrogative(); applied_interrogative=set()
     mt_audio=load_mt_audio(); applied_mt_audio=False
     direct_english=load_direct_english(); applied_direct_english=set()
     require(not set(direct_english)&set(print_errata),'overlap in exact editorial specs')
@@ -6230,7 +6232,7 @@ def apply(base,out,pins):
                 did_change=True
             if ref.startswith("mt/wlc/"):
                 mt_plan_counts[ref]=len(v["layers"]["direct"]["text"].split())
-            if not (did_change or title or ref in print_errata or ref in direct_english or ref in followup or ref==mt_audio['native_id']):
+            if not (did_change or title or ref in print_errata or ref in direct_english or ref in followup or ref in interrogative or ref==mt_audio['native_id']):
                 verify_literal_annotation_boundary(v)
                 continue
             require(ref not in changed,ref)
@@ -6259,6 +6261,13 @@ def apply(base,out,pins):
                 v.clear();v.update(corrected)
                 validate_ot(v)
                 applied_followup.add(ref)
+            if ref in interrogative:
+                spec=interrogative[ref]
+                corrected=transform_interrogative(v,spec)
+                require(transform_interrogative(corrected,spec,reverse=True)==v,(ref,'interrogative follow-up not reversible'))
+                v.clear();v.update(corrected)
+                validate_ot(v)
+                applied_interrogative.add(ref)
             if ref==mt_audio['native_id']:
                 require(not applied_mt_audio,ref)
                 corrected=transform_mt_audio(v,mt_audio)
@@ -6290,6 +6299,8 @@ def apply(base,out,pins):
     manifest['swete_print_errata']={ref:{k:print_errata[ref][k] for k in ('before_sha256','after_sha256','print_evidence')} for ref in sorted(applied_print_errata)}
     require(applied_mt_audio,'MT audio correction missing')
     manifest['mt_audio_exact']={k:mt_audio[k] for k in ('native_id','before_sha256','after_sha256','old_text_sha256','new_text_sha256','old_audio_sha256','new_audio_sha256','audio_bytes','source_evidence','reason')}
+    require(applied_interrogative==set(interrogative),'incomplete exact LXX interrogative follow-up')
+    manifest['swete_interrogative_exact']={ref:{k:interrogative[ref][k] for k in ('kind','before_sha256','after_sha256','evidence')} for ref in sorted(applied_interrogative)}
     require(applied_followup==set(followup),'incomplete exact LXX follow-up corrections')
     manifest['swete_followup_exact']={ref:{k:followup[ref][k] for k in ('kind','before_sha256','after_sha256','evidence')} for ref in sorted(applied_followup)}
     require(corrected_prose=={r['remove'] for rows in prose.values() for r in rows},'incomplete duplicate-word corrections')

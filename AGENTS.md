@@ -42,3 +42,5 @@ Use **Darethehair** or **DirectBible project** for discretionary project attribu
 
 - Reconcile every changed normalized NT chapter against all 260 raw and compressed SHA-256/length pins in `integration/offline/published-nt-gzip-pins.json`, accounting for unchanged predecessor bytes. Run the actual normalization preflight before admission; update changed pins only after exact native staging. Do not recycle stale pins from an earlier release.
 - When removing, renaming or consolidating a UI control, search the full release test inventory (including final offline/reader parity tests) for the old selector, title and route. Verify intended absence and retained replacement behavior through both staged root readers. Correct stale expectations rather than bypass tests. Reuse prior exact native evidence only with existing owner-approved admission.
+
+- For each acceptance test that imports a staged module, trace the workflow phase at which the module is first installed. Tests that require the explicit final offline adapter must run after that stage and verify the actual deployed source bytes, not a test substitute.
