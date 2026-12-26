@@ -39,35 +39,37 @@ export async function verifyWelcomeIntro(browser,root){
    assert.equal(await panel.locator('audio,video').count(),0,'silent intro');
    await p.locator('#db-intro-skip').click();await panel.waitFor({state:'hidden'});
    assert.equal(await p.evaluate(()=>location.hash),'');assert.ok(await p.locator('#resume').isVisible());
-   await p.reload();assert.equal(await panel.isVisible(),false,'seen intro never repeats on reload');
-   await p.locator('#db-intro-replay').click();await panel.waitFor();await p.locator('#quick-picker').click();await p.locator('#picker:not([hidden])').waitFor();assert.equal(await panel.isVisible(),false,'picker navigation is never blocked');
-   await p.locator('#picker-back').click();await p.locator('#db-intro-replay').waitFor({state:'visible'});
+   assert.equal(await p.locator('#db-intro-replay').count(),0,'no replay button');
+   await p.reload();await panel.waitFor({state:'visible'});
+   await p.locator('#quick-picker').click();await p.locator('#picker:not([hidden])').waitFor();assert.equal(await panel.isVisible(),false,'picker navigation is never blocked');
+   await p.locator('#picker-back').click();await p.locator('#db-intro-disabled').waitFor({state:'visible'});
    assert.equal(await p.evaluate(()=>location.hash),'','picker Back restores the actual welcome URL');
-   await p.locator('#db-intro-disabled').check();await p.reload();
-   await p.locator('#db-intro-replay').waitFor({state:'visible'});
+   assert.equal(await panel.isVisible(),false,'returning to welcome in same document does not replay');
+   await p.reload();await panel.waitFor({state:'visible'});
+   await p.locator('#db-intro-disabled').check();await panel.waitFor({state:'hidden'});
+   await p.reload();await p.locator('#db-intro-disabled').waitFor({state:'visible'});
    assert.ok(await p.locator('#db-intro-disabled').isChecked());assert.equal(await panel.isVisible(),false);
-   // Keep explicit replay available when automatic display is disabled.
-   await p.locator('#db-intro-replay').click();await panel.waitFor();await p.locator('#db-intro-skip').press('Escape');await panel.waitFor({state:'hidden'});
+   // The disable setting remains reversible; re-enable affects next fresh launch.
+   await p.locator('#db-intro-disabled').uncheck();assert.equal(await panel.isVisible(),false);
+   await p.reload();await panel.waitFor({state:'visible'});await p.locator('#db-intro-skip').press('Escape');await panel.waitFor({state:'hidden'});
   }finally{await c.close()}
  }
  const c=await browser.newContext({viewport:{width:390,height:740},reducedMotion:'reduce',serviceWorkers:'block'});
  try{
   const p=await c.newPage();await p.goto(root+'#ot/genesis/1/1');assert.equal(await p.locator('#db-intro-panel').isVisible(),false,'deep link bypasses introduction');
   await p.goto(root+'#picker');await p.locator('#picker:not([hidden])').waitFor();
-  await p.locator('#picker-back').click();await p.locator('#db-intro-replay').waitFor({state:'visible'});
+  await p.locator('#picker-back').click();await p.locator('#db-intro-disabled').waitFor({state:'visible'});
   assert.equal(await p.evaluate(()=>location.hash),'','direct picker route also returns to welcome');
-  await p.reload();await p.locator('#db-intro-replay').waitFor({state:'visible'});
-  const panel=p.locator('#db-intro-panel');assert.equal(await panel.isVisible(),false,'reduced motion suppresses autoplay');
-  await p.locator('#db-intro-replay').click();await panel.waitFor();const staticProof=await panel.evaluate(d=>({running:d.getAnimations({subtree:true}).some(a=>a.playState==='running'),visible:[...d.querySelectorAll('.db-intro-script>span')].every(e=>Number(getComputedStyle(e).opacity)===1)}));
+  await p.reload();await p.locator('#db-intro-disabled').waitFor({state:'visible'});
+  const panel=p.locator('#db-intro-panel');await panel.waitFor({state:'visible'});const staticProof=await panel.evaluate(d=>({running:d.getAnimations({subtree:true}).some(a=>a.playState==='running'),visible:[...d.querySelectorAll('.db-intro-script>span')].every(e=>Number(getComputedStyle(e).opacity)===1)}));
   assert.ok(!staticProof.running&&staticProof.visible,'reduced motion stays static and shows both scripts');await p.locator('#db-intro-skip').click();await panel.waitFor({state:'hidden'});
  }finally{await c.close()}
- console.log('Welcome introduction desktop/mobile, exact script crossfade, immediate dismissal, replay, persisted disable and deep-link/reduced-motion safety passed.');
+ console.log('Welcome introduction desktop/mobile, exact script crossfade, immediate dismissal, fresh launches, persisted disable and deep-link/reduced-motion safety passed.');
 }
 export async function verifyOfflineWelcomeIntro(p,root){
  // Caller has shut and reopened the context's page while disconnected; app+fonts prepared.
  await p.goto(root);const intro=p.locator('#db-intro-panel');
- assert.equal(await intro.isVisible(),false);
- await p.locator('#db-intro-replay').click();await intro.waitFor();
+ await intro.waitFor({state:'visible'});
  const proof=await p.evaluate(async()=>{
   const inventory=await(await fetch('offline-inventory.json')).json();
   const needed=['fonts/POxy2162-Theoroi.woff2','fonts/OpenGreek-LICENSE.txt','fonts/NotoSansPhoenician-Regular.ttf'];
@@ -80,5 +82,5 @@ export async function verifyOfflineWelcomeIntro(p,root){
  });
  assert.deepEqual(proof,{offline:true,paths:true,loaded:2,fetched:[true,true,true]});
  await p.locator('#db-intro-skip').click();await intro.waitFor({state:'hidden'});
- console.log('Disconnected welcome replay and both bundled fonts/Greek licence verified.');
+ console.log('Disconnected welcome startup and both bundled fonts/Greek licence verified.');
 }

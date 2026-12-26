@@ -71,7 +71,6 @@ body:has(#startup:not([hidden])){overflow-x:hidden}
 #startup .db-intro-panel .db-intro-skip{margin:.8rem auto 0;min-height:44px;border-color:#d9bf86;color:#f7eddb;background:#26374c;font-size:.78rem;padding:.35rem .7rem}
 #startup .db-intro-panel .db-intro-skip:focus-visible{outline:2px solid #f7eddb;outline-offset:3px}
 #startup .db-intro-options{display:flex;align-items:center;justify-content:center;gap:.45rem .8rem;flex-wrap:wrap;font-size:.76rem;color:var(--ink);margin:.25rem 0 .3rem}
-#startup .db-intro-options button{min-height:44px;padding:.3rem .55rem;font-size:.78rem}
 #startup .db-intro-options label{display:flex;align-items:center;min-height:44px;gap:.3rem}
 #startup:has(#db-intro-panel:not([hidden]))>.welcome-emblem,#startup:has(#db-intro-panel:not([hidden]))>h1,#startup:has(#db-intro-panel:not([hidden]))>.welcome-subtitle,#startup:has(#db-intro-panel:not([hidden]))>.welcome-line,#startup:has(#db-intro-panel:not([hidden]))>.welcome-divider,#startup:has(#db-intro-panel:not([hidden]))>.welcome-languages{display:none}
 #startup:has(#db-intro-panel:not([hidden])) .choices{margin:.65rem 0 .4rem}
@@ -111,8 +110,7 @@ body:has(#startup:not([hidden])){overflow-x:hidden}
  <button class="db-intro-skip" id="db-intro-skip" type="button">Skip introduction</button>
 </section>
 <div class="choices" id="startup-choices"><button id="resume" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v15M12 5C9 2 4 3 2 4v15c4-2 8-1 10 1 2-2 6-3 10-1V4c-2-1-7-2-10 1Z"/></svg><strong>Continue reading</strong><span id="last-passage">John 1:1</span><small>Last selection</small></button><button id="quick-picker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg><strong>Quick picker</strong><span>Choose passage</span><small>Entire Bible</small></button></div><div class="welcome-languages"><span lang="he" dir="rtl">עברית</span><span aria-hidden="true">·</span><span lang="arc" dir="rtl">ארמית</span><span aria-hidden="true">·</span><span lang="grc">Ἑλληνική</span><span aria-hidden="true">·</span><span>English</span></div><div class="db-intro-options" id="db-intro-options">
- <button id="db-intro-replay" type="button">Play introduction</button>
- <label><input id="db-intro-disabled" type="checkbox">Don't show introduction automatically</label>
+ <label><input id="db-intro-disabled" type="checkbox">Disable startup introduction</label>
 </div>
 <small class="welcome-version">Study edition</small><a class="welcome-about" href="credits.html#dedication" target="_blank" rel="noopener noreferrer">About DirectBible</a><section id="picker" hidden><button id="picker-back">← Back</button><h2 id="picker-title"></h2><form id="picker-lookup"><label for="picker-reference">Scripture lookup</label><input id="picker-reference" maxlength="2000" placeholder="Isaiah 7:14, Matthew 1:23" required><button>Go</button></form><p id="picker-lookup-status" role="status"></p><div id="picker-grid"></div></section></main><header hidden><div class="brand"><span class="mark">DB</span><div><strong>DirectBible</strong><small id="db-shell-version">AI Direct Bible Translation</small></div><nav aria-label="Testament"><button id="ot" aria-pressed="false">Old Testament</button><button id="nt" aria-pressed="true">New Testament</button></nav></div><div class="toolbar"><label>Theme <select id="shared-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Width <select id="shared-width"><option value="standard">Standard</option><option value="wide">Wide</option><option value="full">Full</option></select></label><details id="shared-fonts"><summary>Fonts</summary><label>Greek <select id="shared-greek"><option value="default">Original</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option><option value="gentium">Gentium</option><option value="sbl">SBL Greek</option></select></label> <label>English <select id="shared-english"><option value="default">Original</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option></select></label></details><details id="shared-layers"><summary>Text layers</summary><label><input type="checkbox" id="shared-original" checked> Original</label> <label><input type="checkbox" id="shared-transliteration" checked> Transliteration</label> <label><input type="checkbox" id="shared-literal" checked> Literal English</label> <label><input type="checkbox" id="shared-direct" checked> Direct English</label></details><form id="lookup"><input id="reference" aria-label="Bible reference" placeholder="Genesis 1:1, John 3:16" required><button>Go</button></form><span id="lookup-status" role="status"></span></div></header>
 <iframe hidden id="reader" title="Original Bible reader"></iframe>
@@ -7418,8 +7416,8 @@ if(location.hash)applyRoute();
 (()=>{
  const panel=document.getElementById('db-intro-panel'),startup=document.getElementById('startup');
  const picker=document.getElementById('picker'),choices=document.getElementById('startup-choices');
- const replay=document.getElementById('db-intro-replay'),skip=document.getElementById('db-intro-skip'),disable=document.getElementById('db-intro-disabled');
- const seenKey='directbible.intro.seen.v1',disableKey='directbible.intro.disabled';
+ const resume=document.getElementById('resume'),skip=document.getElementById('db-intro-skip'),disable=document.getElementById('db-intro-disabled');
+ const disableKey='directbible.intro.disabled';
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
  let timer=0,epoch=0;
  function read(k){try{return localStorage.getItem(k)}catch{return null}}
@@ -7427,14 +7425,13 @@ if(location.hash)applyRoute();
  function available(){return !startup.hidden&&picker.hidden&&!choices.hidden}
  function close(restoreFocus=false){
   epoch++;clearTimeout(timer);const held=panel.contains(document.activeElement);
-  panel.hidden=true;panel.classList.remove('db-intro-playing','db-intro-ending');replay.disabled=false;skip.textContent='Skip introduction';
-  if(restoreFocus&&held&&available())replay.focus({preventScroll:true});
+  panel.hidden=true;panel.classList.remove('db-intro-playing','db-intro-ending');skip.textContent='Skip introduction';
+  if(restoreFocus&&held&&available())resume.focus({preventScroll:true});
  }
- function play(manual=false){
-  if(!available()||!panel.hidden)return;
-  if(!manual&&(reduce.matches||disable.checked))return;
-  save(seenKey,'yes');const token=++epoch;panel.hidden=false;replay.disabled=true;
-  if(reduce.matches){skip.textContent='Close introduction';return} // static, deliberate replay
+ function play(){
+  if(!available()||!panel.hidden||disable.checked)return;
+  const token=++epoch;panel.hidden=false;
+  if(reduce.matches){skip.textContent='Close introduction';return} // static, no forced delay
   panel.classList.add('db-intro-playing');
   // 6.3s dedication + .8s fade + brief settling; no gate on the reading controls.
   timer=window.setTimeout(()=>{
@@ -7448,7 +7445,7 @@ if(location.hash)applyRoute();
   save(disableKey,disable.checked?'yes':'no');
   if(disable.checked)close(true);
  });
- replay.addEventListener('click',()=>play(true));skip.addEventListener('click',()=>close(true));
+ skip.addEventListener('click',()=>close(true));
  panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close(true)}});
  choices.addEventListener('click',()=>close(),true);
  const observer=new MutationObserver(()=>{if(!available()&&!panel.hidden)close()});
@@ -7456,9 +7453,11 @@ if(location.hash)applyRoute();
  window.addEventListener('hashchange',()=>{if(location.hash&&!panel.hidden)close()});
  window.addEventListener('popstate',()=>{if(location.hash&&!panel.hidden)close()});
  reduce.addEventListener?.('change',()=>{if(reduce.matches&&!panel.hidden)close(true)});
- // No automatic display on any deep link. If persistence is unavailable,
- // do not risk playing on every launch. Mark reduced-motion visits as seen.
- if(!location.hash&&available()&&read(seenKey)!=='yes'&&save(seenKey,'yes')&&!disable.checked&&!reduce.matches)play();
+ // Fresh unqualified welcome document only. Returning to the welcome route
+ // within the existing document never restarts the introduction. Preserve
+ // the old disable setting; the former 'seen' flag no longer suppresses startup.
+ // If persistence is blocked, do not impose an unavoidable introduction.
+ if(!location.hash&&available()&&!disable.checked&&save(disableKey,'no'))play();
 })();
 </script>
 </html>
