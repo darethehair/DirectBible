@@ -4,7 +4,7 @@ Versions describe the unified application, not the pinned NT/OT source-reader re
 
 ## [0.3.80] — 2026-12-26
 
-- Add an optional silent welcome introduction with the verified opening clauses of Genesis 1:1 and John 1:1. Simultaneous Paleo-Hebrew/Greek majuscule to pointed/polytonic script crossfade, a small openly licensed papyrus-inspired Greek font, and Soli Deo Gloria dedication. Replay, disable, immediate skip, reduced-motion static alternative, deep-link and offline support; reading is never blocked.
+- Add an optional silent welcome introduction with the verified opening clauses of Genesis 1:1 and John 1:1. Simultaneous Paleo-Hebrew/Greek majuscule to pointed/polytonic script crossfade, a small openly licensed papyrus-inspired Greek font, and Soli Deo Gloria dedication. Replay, disable, immediate skip, reduced-motion static alternative, deep-link and offline support; reading is never blocked. The top-level Quick picker Back button now restores the welcome URL so reloading cannot reopen the dismissed picker.
 
 ## [0.3.79] — 2026-12-26
 

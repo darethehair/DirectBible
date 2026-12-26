@@ -41,7 +41,11 @@ export async function verifyWelcomeIntro(browser,root){
    assert.equal(await p.evaluate(()=>location.hash),'');assert.ok(await p.locator('#resume').isVisible());
    await p.reload();assert.equal(await panel.isVisible(),false,'seen intro never repeats on reload');
    await p.locator('#db-intro-replay').click();await panel.waitFor();await p.locator('#quick-picker').click();await p.locator('#picker:not([hidden])').waitFor();assert.equal(await panel.isVisible(),false,'picker navigation is never blocked');
-   await p.locator('#picker-back').click();await p.locator('#db-intro-disabled').check();await p.reload();assert.ok(await p.locator('#db-intro-disabled').isChecked());assert.equal(await panel.isVisible(),false);
+   await p.locator('#picker-back').click();await p.locator('#db-intro-replay').waitFor({state:'visible'});
+   assert.equal(await p.evaluate(()=>location.hash),'','picker Back restores the actual welcome URL');
+   await p.locator('#db-intro-disabled').check();await p.reload();
+   await p.locator('#db-intro-replay').waitFor({state:'visible'});
+   assert.ok(await p.locator('#db-intro-disabled').isChecked());assert.equal(await panel.isVisible(),false);
    // Keep explicit replay available when automatic display is disabled.
    await p.locator('#db-intro-replay').click();await panel.waitFor();await p.locator('#db-intro-skip').press('Escape');await panel.waitFor({state:'hidden'});
   }finally{await c.close()}
@@ -49,7 +53,11 @@ export async function verifyWelcomeIntro(browser,root){
  const c=await browser.newContext({viewport:{width:390,height:740},reducedMotion:'reduce',serviceWorkers:'block'});
  try{
   const p=await c.newPage();await p.goto(root+'#ot/genesis/1/1');assert.equal(await p.locator('#db-intro-panel').isVisible(),false,'deep link bypasses introduction');
-  await p.goto(root);const panel=p.locator('#db-intro-panel');assert.equal(await panel.isVisible(),false,'reduced motion suppresses autoplay');
+  await p.goto(root+'#picker');await p.locator('#picker:not([hidden])').waitFor();
+  await p.locator('#picker-back').click();await p.locator('#db-intro-replay').waitFor({state:'visible'});
+  assert.equal(await p.evaluate(()=>location.hash),'','direct picker route also returns to welcome');
+  await p.reload();await p.locator('#db-intro-replay').waitFor({state:'visible'});
+  const panel=p.locator('#db-intro-panel');assert.equal(await panel.isVisible(),false,'reduced motion suppresses autoplay');
   await p.locator('#db-intro-replay').click();await panel.waitFor();const staticProof=await panel.evaluate(d=>({running:d.getAnimations({subtree:true}).some(a=>a.playState==='running'),visible:[...d.querySelectorAll('.db-intro-script>span')].every(e=>Number(getComputedStyle(e).opacity)===1)}));
   assert.ok(!staticProof.running&&staticProof.visible,'reduced motion stays static and shows both scripts');await p.locator('#db-intro-skip').click();await panel.waitFor({state:'hidden'});
  }finally{await c.close()}

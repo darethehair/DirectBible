@@ -3991,7 +3991,7 @@ async function renderNativeChoices(){
 }
 function returnToPicker(){remember();routePending=null;writeRoute('#picker');document.getElementById('last-passage').textContent=last.label;reader.hidden=true;startup.hidden=false;pickerStage=0;renderPicker()}
 document.getElementById('quick-picker').onclick=()=>{writeRoute('#picker');pickerStage=0;renderPicker()};
-document.getElementById('picker-back').onclick=()=>{if(pickerStage===0){picker.hidden=true;document.getElementById('startup-choices').hidden=false;pickerStage=-1}else if(pickerStage===3){pickerStage=2;renderNativeChoices()}else{pickerStage--;renderPicker()}};
+document.getElementById('picker-back').onclick=()=>{if(pickerStage===0){picker.hidden=true;document.getElementById('startup-choices').hidden=false;pickerStage=-1;writeRoute('',true)}else if(pickerStage===3){pickerStage=2;renderNativeChoices()}else{pickerStage--;renderPicker()}};
 
 document.getElementById('picker-lookup').addEventListener('submit',e=>{
  e.preventDefault();const ref=document.getElementById('picker-reference').value.trim(),status=document.getElementById('picker-lookup-status');
