@@ -1,0 +1,151 @@
+{
+  "status": "Pending review and coordinated audio regeneration; no Direct English changes in v0.3.74 candidate.",
+  "baseline": "v0.3.73",
+  "records": [
+    {
+      "native_id": "nt/john/5/2",
+      "category": "Direct English cross-witness candidate",
+      "status": "confirmed",
+      "reason": "Pinned SBLGNT exact source Βηθεσδά; alternate TAGNT name Bethzatha should be documented, not displayed as same source.",
+      "exact_old_direct": "Now in Jerusalem by the Sheep Gate there is a pool, called in Hebrew Bethzatha, which has five covered colonnades.",
+      "proposed_direct": "Now in Jerusalem by the Sheep Gate there is a pool, called in Hebrew Bethesda, which has five covered colonnades.",
+      "direct_before_sha256": "7d9ef7d196d42572fc04cb12a8e6f3d97d9641cb902129e7c86abb52bbb57676",
+      "direct_after_sha256": "ec5a82c669c0ec1e06baba4803218e4b4bcee285dd77047a32e790de4678c335",
+      "audio_regeneration": "required if accepted; current recording preserved until new text/audio coordinated",
+      "exact_audio_manifest": {
+        "native_id": "nt/dgt/John/5/2",
+        "app_native_id": "nt/john/5/2",
+        "narrator_id": "personal-dgt-darren",
+        "manifest_url": "https://darethehair.github.io/DirectBible-Audio/recorded-english-v1/nt/John/manifest.json",
+        "manifest_sha256": "83a4461e33383320358608221880bf1b3a97276002d5f7d53e1453f7442930ae",
+        "clip_url": "https://darethehair.github.io/DirectBible-Audio/recorded-english-v1/nt/John/John/005/002.opus",
+        "clip": {
+          "audioSha256": "ab82b8f0d680136d30932a59f3ccca7c93da7427659e413dc4f8bab26e1d8f34",
+          "bytes": 26744,
+          "nativeId": "nt/dgt/John/5/2",
+          "path": "John/005/002.opus",
+          "seconds": 9.04,
+          "textSha256": "7d9ef7d196d42572fc04cb12a8e6f3d97d9641cb902129e7c86abb52bbb57676"
+        },
+        "zip_asset": "https://github.com/darethehair/DirectBible-Audio/releases/download/recorded-english-v1/nt-John-personal-dgt-darren.zip"
+      },
+      "published": false
+    },
+    {
+      "native_id": "nt/revelation/18/3",
+      "category": "Direct English cross-witness candidate",
+      "status": "confirmed",
+      "reason": "Pinned SBLGNT πέπτωκαν perfect of πίπτω, fallen; drinking belongs to variant πέπωκαν.",
+      "exact_old_direct": "because all the nations have drunk from the wine of the passion of her sexual immorality, and the kings of the earth committed sexual immorality with her, and the merchants of the earth became rich from the power of her luxury.",
+      "proposed_direct": "because all the nations have fallen because of the wine of the passion of her sexual immorality, and the kings of the earth committed sexual immorality with her, and the merchants of the earth became rich from the power of her luxury.",
+      "direct_before_sha256": "7a472238d7bfac98278309e135865ac0036d19969e33fd22a5eaaa44b9cfa13e",
+      "direct_after_sha256": "b012d26e86bd767f2b7be3ff41dbc1363e468466a0e1e02233e95f00d93bf6d3",
+      "audio_regeneration": "required if accepted; current recording preserved until new text/audio coordinated",
+      "exact_audio_manifest": {
+        "native_id": "nt/dgt/Rev/18/3",
+        "app_native_id": "nt/revelation/18/3",
+        "narrator_id": "personal-dgt-darren",
+        "manifest_url": "https://darethehair.github.io/DirectBible-Audio/recorded-english-v1/nt/Rev/manifest.json",
+        "manifest_sha256": "ae2f38c0f46794df45ecb3d1d1d15a6637d65c58c9145b40e4df1e44c9c0d2b1",
+        "clip_url": "https://darethehair.github.io/DirectBible-Audio/recorded-english-v1/nt/Rev/Rev/018/003.opus",
+        "clip": {
+          "audioSha256": "6dcf29ff8abdfabe2b5f4bca05373e6aab70666de8ecf4f81d0d105875c7f7c7",
+          "bytes": 43496,
+          "nativeId": "nt/dgt/Rev/18/3",
+          "path": "Rev/018/003.opus",
+          "seconds": 14.48,
+          "textSha256": "7a472238d7bfac98278309e135865ac0036d19969e33fd22a5eaaa44b9cfa13e"
+        },
+        "zip_asset": "https://github.com/darethehair/DirectBible-Audio/releases/download/recorded-english-v1/nt-Rev-personal-dgt-darren.zip"
+      },
+      "published": false
+    },
+    {
+      "native_id": "nt/luke/3/32",
+      "category": "Direct English cross-witness candidate",
+      "status": "needs-editorial-decision",
+      "reason": "Actual SBLGNT Ἰωβήλ, separately identify as the ancestral figure conventionally known as Obed; preserve spelling difference.",
+      "exact_old_direct": "son of Jesse, son of Obed, son of Boaz, son of Sala, son of Nahshon,",
+      "proposed_direct": "son of Jesse, son of Jobel, son of Boaz, son of Sala, son of Nahshon,",
+      "direct_before_sha256": "c22b15c98352486786c381418ec00dcc7c62c58261ae9cf5426422dc2d399db7",
+      "direct_after_sha256": "69759ceb3ea324a1077463168a41d30321c3142dca66cc4a36b365a94637e5b1",
+      "audio_regeneration": "required if accepted; current recording preserved until new text/audio coordinated",
+      "exact_audio_manifest": {
+        "native_id": "nt/dgt/Luke/3/32",
+        "app_native_id": "nt/luke/3/32",
+        "narrator_id": "personal-dgt-darren",
+        "manifest_url": "https://darethehair.github.io/DirectBible-Audio/recorded-english-v1/nt/Luke/manifest.json",
+        "manifest_sha256": "3b17b0d603cc5f00fe4e17d04253738cb6f49c823ed83b896f2ab30c5a2feee1",
+        "clip_url": "https://darethehair.github.io/DirectBible-Audio/recorded-english-v1/nt/Luke/Luke/003/032.opus",
+        "clip": {
+          "audioSha256": "1a5f3e104fd631b88efc26df84cbccbc7809dc1ce6e71c08028611cc3fda1ddf",
+          "bytes": 17995,
+          "nativeId": "nt/dgt/Luke/3/32",
+          "path": "Luke/003/032.opus",
+          "seconds": 5.92,
+          "textSha256": "c22b15c98352486786c381418ec00dcc7c62c58261ae9cf5426422dc2d399db7"
+        },
+        "zip_asset": "https://github.com/darethehair/DirectBible-Audio/releases/download/recorded-english-v1/nt-Luke-personal-dgt-darren.zip"
+      },
+      "published": false
+    },
+    {
+      "native_id": "nt/acts/20/5",
+      "category": "Direct English cross-witness candidate",
+      "status": "needs-editorial-decision",
+      "reason": "SBLGNT προσελθόντες, came/approached, unlike TAGNT προελθόντες went ahead. Avoid doubling Troas in proposed rendering.",
+      "exact_old_direct": "These went on ahead and were waiting for us in Troas.",
+      "proposed_direct": "These came and were waiting for us in Troas.",
+      "direct_before_sha256": "d3d44ac511d7b30bf103b37fb483b8112a210d5ec11c0fa72c80816b19f57d96",
+      "direct_after_sha256": "e00e93d398e8806f34109336e7b917f4278a6942632b1b20fd6de0780308ffed",
+      "audio_regeneration": "required if accepted; current recording preserved until new text/audio coordinated",
+      "exact_audio_manifest": {
+        "native_id": "nt/dgt/Acts/20/5",
+        "app_native_id": "nt/acts/20/5",
+        "narrator_id": "personal-dgt-darren",
+        "manifest_url": "https://darethehair.github.io/DirectBible-Audio/recorded-english-v1/nt/Acts/manifest.json",
+        "manifest_sha256": "2a13462b5fe682daa7dbe81a942a9f937c96047aae8e2ce0e6f04935a371f100",
+        "clip_url": "https://darethehair.github.io/DirectBible-Audio/recorded-english-v1/nt/Acts/Acts/020/005.opus",
+        "clip": {
+          "audioSha256": "6f6e7bf141ff343da384529065d8e516de2b296930cc2250d1b491fc9b0fad24",
+          "bytes": 11093,
+          "nativeId": "nt/dgt/Acts/20/5",
+          "path": "Acts/020/005.opus",
+          "seconds": 3.76,
+          "textSha256": "d3d44ac511d7b30bf103b37fb483b8112a210d5ec11c0fa72c80816b19f57d96"
+        },
+        "zip_asset": "https://github.com/darethehair/DirectBible-Audio/releases/download/recorded-english-v1/nt-Acts-personal-dgt-darren.zip"
+      },
+      "published": false
+    },
+    {
+      "native_id": "nt/romans/10/5",
+      "category": "Direct English cross-witness candidate",
+      "status": "confirmed-number-mismatch-needs-editorial-decision",
+      "reason": "Actual source ἐν αὐτῇ feminine singular, referring to righteousness, unlike auxiliary plural αὐτά/αὐτοῖς. Existing direct plural these things/by them reflects another reading. Propose source-faithful syntax, review before publication.",
+      "exact_old_direct": "For Moses writes about the righteousness from the law, “The person who does these things will live by them.”",
+      "proposed_direct": "For Moses writes that the person who does the righteousness that is from the law will live by it.",
+      "direct_before_sha256": "b97a8cd9c9da4f7057b55b3d1d0ef3937440359de0f0dd34baf963e84dd2a791",
+      "direct_after_sha256": "9c10c54b8f87b04155a1ce18678839e2d5e14f266f5941e4c1f261694572338a",
+      "audio_regeneration": "required if accepted; current recording preserved pending coordinated release",
+      "exact_audio_manifest": {
+        "native_id": "nt/dgt/Rom/10/5",
+        "app_native_id": "nt/romans/10/5",
+        "narrator_id": "personal-dgt-darren",
+        "manifest_url": "https://darethehair.github.io/DirectBible-Audio/recorded-english-v1/nt/Rom/manifest.json",
+        "manifest_sha256": "adbd22c3dffd0375735038360c66e0aba233c4a0922e37cbedac5703e3e77d28",
+        "clip_url": "https://darethehair.github.io/DirectBible-Audio/recorded-english-v1/nt/Rom/Rom/010/005.opus",
+        "clip": {
+          "audioSha256": "d4eb409cc7163bd8b71343a97bb9165b43e03ce39ff5bcc95de79c8b3b5998af",
+          "bytes": 18744,
+          "nativeId": "nt/dgt/Rom/10/5",
+          "path": "Rom/010/005.opus",
+          "seconds": 6.24,
+          "textSha256": "b97a8cd9c9da4f7057b55b3d1d0ef3937440359de0f0dd34baf963e84dd2a791"
+        },
+        "zip_asset": "https://github.com/darethehair/DirectBible-Audio/releases/download/recorded-english-v1/nt-Rom-personal-dgt-darren.zip"
+      },
+      "published": false
+    }
+  ]
+}

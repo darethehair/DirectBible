@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.76] — 2026-12-26
+
+- Correct 463 reviewed LXX native records and 14 NT lexical/concordance occurrences without changing recorded English; unify OT/NT terrain behavior and remove superseded NT-only reading tools.
+
 ## [0.3.75] — 2026-12-26
 
 - Correct 44 additional individually print-verified Swete LXX native records and one Direct English-only Joshua 4:18 typo, with exact reversible source/layer/occurrence changes and updated witness notes. Preserve all 73 earlier print errata, MT/NT/Scroll, native numbering and existing recordings. Thirty-two Direct English changes affect LXX live reading only; no prerecorded audio regeneration is required. Rebuild the whole-Bible search projection and bind its exact native corpus, retaining unchanged MT/NT/Scroll text and validated MT reading-plan weights. This is a targeted correction, not a claim of exhaustive linguistic or print review.
