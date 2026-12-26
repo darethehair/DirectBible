@@ -12,6 +12,7 @@ from pathlib import Path
 from mt_titles import apply_names, cat, repair_mt_literal_metadata
 from swete_print_errata import load as load_print_errata, transform as transform_print_errata, load_direct_english
 from reading_plan_binding import bind_plan_index
+from swete_followup_exact import load as load_followup, transform as transform_followup
 
 def require(condition, message):
     if not condition:
@@ -6128,6 +6129,7 @@ def apply(base,out,pins):
     corrected_prose=set()
     print_errata=load_print_errata()
     applied_print_errata=set()
+    followup=load_followup(); applied_followup=set()
     direct_english=load_direct_english(); applied_direct_english=set()
     require(not set(direct_english)&set(print_errata),'overlap in exact editorial specs')
     extra_prose=read(Path(__file__).with_name('reviewed-prose-corrections.json'))
@@ -6224,7 +6226,7 @@ def apply(base,out,pins):
                 did_change=True
             if ref.startswith("mt/wlc/"):
                 mt_plan_counts[ref]=len(v["layers"]["direct"]["text"].split())
-            if not (did_change or title or ref in print_errata or ref in direct_english):
+            if not (did_change or title or ref in print_errata or ref in direct_english or ref in followup):
                 verify_literal_annotation_boundary(v)
                 continue
             require(ref not in changed,ref)
@@ -6246,6 +6248,13 @@ def apply(base,out,pins):
                 validate_ot(v)
                 require(original_identity()==pinned,(ref,'Direct English changed source'))
                 applied_direct_english.add(ref)
+            if ref in followup:
+                spec=followup[ref]
+                corrected=transform_followup(v,spec)
+                require(transform_followup(corrected,spec,reverse=True)==v,(ref,'LXX follow-up not reversible'))
+                v.clear();v.update(corrected)
+                validate_ot(v)
+                applied_followup.add(ref)
             verify_literal_annotation_boundary(v)
             changed.add(ref);found.append(ref)
         if not found: continue
@@ -6266,6 +6275,8 @@ def apply(base,out,pins):
     manifest['direct_english_exact']={ref:{k:direct_english[ref][k] for k in ('before_sha256','after_sha256','editorial_evidence')} for ref in sorted(applied_direct_english)}
     require(applied_print_errata==set(print_errata),'incomplete print errata')
     manifest['swete_print_errata']={ref:{k:print_errata[ref][k] for k in ('before_sha256','after_sha256','print_evidence')} for ref in sorted(applied_print_errata)}
+    require(applied_followup==set(followup),'incomplete exact LXX follow-up corrections')
+    manifest['swete_followup_exact']={ref:{k:followup[ref][k] for k in ('kind','before_sha256','after_sha256','evidence')} for ref in sorted(applied_followup)}
     require(corrected_prose=={r['remove'] for rows in prose.values() for r in rows},'incomplete duplicate-word corrections')
     manifest['removed_redundant_supplied_tokens']=sorted(corrected_prose)
     require(kept_prose=={r['remove'] for rows in extra_prose.values() for r in rows},'incomplete reviewed prose edits')
@@ -6383,6 +6394,8 @@ def apply(base,out,pins):
             forms[str(pos)]=new
         from nt_alignment_repair import apply as apply_nt_alignment_repair
         apply_nt_alignment_repair(base,root,con,manifest,nt_chapters)
+        from nt_lexical_followup import apply as apply_nt_lexical_followup
+        apply_nt_lexical_followup(base,root,con,manifest,nt_chapters)
         tmp.write_bytes(dump(con))
         tmp.replace(root/'concordance-index.json')
         stats=root/'gui-lab/statistics-index.json'
@@ -6392,7 +6405,7 @@ def apply(base,out,pins):
         changed_buckets={k for k in new_stats['chapters'] if new_stats['chapters'][k]!=old_stats['chapters'][k]}
         require('hebrews/2' in changed_buckets and changed_buckets<={f'{slug}/{ch}' for slug,ch in nt_chapters},'unexpected NT statistics changes')
         require(all(new_stats['nt']['counts'][k]==old_stats['nt']['counts'][k] for k in ('greek','translit')),'original NT statistics changed')
-        manifest['derived']={x:sha((out/x).read_bytes()) for x in ('nt/concordance-index.json','nt/gui-lab/statistics-index.json')}
+        manifest['derived']={x:sha((out/x).read_bytes()) for x in ('nt/concordance-index.json','nt/gui-lab/statistics-index.json','nt/nt-lexicon.json')}
         (out/'editorial-provenance.json').write_bytes(dump(manifest))
     print(f'Verified {len(changed)} OT verse edits, {sum(map(len,nt_chapters.values()))} NT verse edits, three NT notes updated')
 

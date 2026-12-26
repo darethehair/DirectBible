@@ -44,7 +44,8 @@ def fingerprint(root, manifest=False):
 
     for name in ('editorial-browser.py', 'editorial-verification.py',
                  'ci-http.py', 'ci-http.sh', 'nt-reviewed-fallbacks.json',
-                 'nt-reviewed-literal-spans.json', 'nt-variant-spillover-edits.json'):
+                 'nt-reviewed-literal-spans.json', 'nt-variant-spillover-edits.json',
+                 'nt-lexical-followup.json'):
         file('test/' + name, HERE / name)
 
     # Hosted runner identity is not a software compatibility property.

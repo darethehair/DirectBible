@@ -5969,6 +5969,62 @@ SWETE_PRINT_CORRECTION_CASES.extend([{'id': 'lxx/swete/Gen/12/8',
             'direct': [('lxx/swete/Judg/6/35/direct/ea3-1', 'Asher')],
             'transliteration': [('lxx/swete/Judg/6/35/transliteration/ea-1', 'Asēr')]}}])
 
+# v0.3.76 print and lexical metadata follow-up: exact original and layer links.
+SWETE_PRINT_CORRECTION_CASES.extend([{'id': 'lxx/swete/2Chr/5/10',
+  'label': '2 Chronicles 5:10',
+  'source': 'lxx/swete/2Chr/5/10/src/13/1',
+  'surface': 'Χωρήβ',
+  'lemma': 'Χωρήβ',
+  'morph': 'N.PROPER.INDECL',
+  'links': {'literal': [('lxx/swete/2Chr/5/10/literal/14', 'Choreb')],
+            'direct': [('lxx/swete/2Chr/5/10/direct/14', 'Horeb')],
+            'transliteration': [('lxx/swete/2Chr/5/10/transliteration/13', 'Chōrēb')]}},
+ {'id': 'lxx/swete/Job/1/1',
+  'label': 'Job 1:1',
+  'source': 'lxx/swete/Job/1/1/src/12/1',
+  'surface': 'ἦν',
+  'lemma': 'εἰμί',
+  'morph': 'V.IMPF.ACT.IND.3SG',
+  'links': {'literal': [('lxx/swete/Job/1/1/literal/16', 'was')],
+            'direct': [('lxx/swete/Job/1/1/direct/19', 'was')],
+            'transliteration': [('lxx/swete/Job/1/1/transliteration/12', 'ēn')]}},
+ {'id': 'lxx/swete/Ezek/37/25',
+  'label': 'Ezekiel 37:25',
+  'source': 'lxx/swete/Ezek/37/25/src/14/1',
+  'surface': 'οὗ',
+  'lemma': 'οὗ',
+  'morph': 'ADV',
+  'links': {'literal': [('lxx/swete/Ezek/37/25/literal/19', 'where')],
+            'direct': [('lxx/swete/Ezek/37/25/direct/16', 'where')],
+            'transliteration': [('lxx/swete/Ezek/37/25/transliteration/14', 'hou')]}},
+ {'id': 'lxx/swete/1Chr/15/12',
+  'label': '1 Chronicles 15:12',
+  'source': 'lxx/swete/1Chr/15/12/src/22/1',
+  'surface': 'οὗ',
+  'lemma': 'οὗ',
+  'morph': 'ADV',
+  'links': {'literal': [('lxx/swete/1Chr/15/12/literal/34', 'where')],
+            'direct': [('lxx/swete/1Chr/15/12/direct/37', 'where')],
+            'transliteration': [('lxx/swete/1Chr/15/12/transliteration/22', 'hou')]}},
+ {'id': 'lxx/swete/1Chr/21/29',
+  'label': '1 Chronicles 21:29',
+  'source': 'lxx/swete/1Chr/21/29/src/4/1',
+  'surface': 'ἣν',
+  'lemma': 'ὅς',
+  'morph': 'REL.ACC.SG.F',
+  'links': {'literal': [('lxx/swete/1Chr/21/29/literal/5', 'which')],
+            'direct': [('lxx/swete/1Chr/21/29/direct/8', 'which')],
+            'transliteration': [('lxx/swete/1Chr/21/29/transliteration/4', 'hēn')]}},
+ {'id': 'lxx/swete/1Kgs/12/4',
+  'label': '1 Kings 12:4',
+  'source': 'lxx/swete/1Kgs/12/4/src/27/1',
+  'surface': 'οὗ',
+  'lemma': 'ὅς',
+  'morph': 'REL.GEN.SG.M',
+  'links': {'literal': [('lxx/swete/1Kgs/12/4/literal/34', 'which')],
+            'direct': [('lxx/swete/1Kgs/12/4/direct/26', 'which')],
+            'transliteration': [('lxx/swete/1Kgs/12/4/transliteration/27', 'hou')]}}])
+
 def verify_swete_print_corrections(p,width):
  for c in SWETE_PRINT_CORRECTION_CASES:
   r=c['id']
@@ -6365,6 +6421,46 @@ with sync_playwright() as w:
     expect(source).to_have_class(re.compile(r'\bactive\b'))
     if width==390:p.locator('header').dispatch_event('click')
   print(width,'john',1,34,'two literal link fixes',flush=True)
+  # The exact NT lexical follow-up uses the real word information entry point,
+  # including index-only occurrences and the new noun dictionary.
+  for row in json.loads(Path(__file__).with_name('nt-lexical-followup.json').read_text())['verse_changes']:
+   _,slug,ch,v=row['native_id'].split('/')
+   p.goto(f'{BASE}/nt/reader-lab.html#{slug}.{ch}.{v}',wait_until='domcontentloaded')
+   expect(p.locator('#reference')).to_contain_text(f'{slug.capitalize()} {ch}:{v}',timeout=25000)
+   for change in row['changes']:
+    sid=','.join(change['greek_after']['ids'])
+    source=p.locator(f'#greek [data-ids="{sid}"]')
+    expect(source).to_have_text(change['greek_after']['text'],timeout=25000)
+    # Test literal link in both directions when the literal wording changed.
+    if 'literal' in change:
+     word=change['literal']['after']['text']
+     target=p.locator(f'#literal [data-ids="{sid}"]').filter(has_text=re.compile('^'+re.escape(word)+'$'))
+     expect(target).to_have_text(word)
+     source.dispatch_event('mouseover')
+     expect(target).to_have_class(re.compile(r'\bactive\b'))
+     target.dispatch_event('mouseover')
+     expect(source).to_have_class(re.compile(r'\bactive\b'))
+    if width==390:
+     source.tap()
+     source.tap()
+    else:source.dispatch_event('click',{'pointerType':'mouse'})
+    panel=p.locator('#quickWordInfo')
+    expect(panel).to_be_visible()
+    line=panel.locator('.word-detail-entry')
+    expect(line).to_have_count(1)
+    code,morph,gloss=change['index_after']
+    strong=re.fullmatch(r'G(\d+)([A-Z]?)',code)
+    label='Strong’s G'+str(int(strong[1]))+((' (source variant '+strong[2]+')') if strong[2] else '')
+    expect(line).to_contain_text(label)
+    expect(line).to_contain_text('['+morph+']')
+    expect(line).to_contain_text(gloss)
+    expect(line.get_by_role('button',name='Find all related forms')).to_be_visible()
+    if code=='G4162':
+     expect(line.locator('.word-lexicon')).to_contain_text('a doing')
+     expect(line.locator('.word-lexicon')).to_contain_text('TBESG')
+     expect(line.locator('.word-lexicon')).not_to_contain_text('he did')
+    panel.get_by_role('button',name='Close').dispatch_event('click')
+   print(width,row['native_id'],'reviewed lexical follow-up',flush=True)
   for row in json.loads(Path(__file__).with_name('nt-variant-spillover-edits.json').read_text()):
    slug,ch,v=(row[k] for k in ('book','chapter','verse'))
    p.goto(f'{BASE}/nt/reader-lab.html#{slug}.{ch}.{v}',wait_until='domcontentloaded')

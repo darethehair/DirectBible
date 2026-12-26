@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+const terrainPattern='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/**';
+const terrainFixture=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAIAAADTED8xAAAB+0lEQVR42u3TQQ0AAAjEMA7lSOeNBloJS5ZJwVstAQYAA4ABwABgADAAGAAMAAYAA4ABwABgADAAGAAMAAYAA4ABwABgADAAGAAMAAYAA4ABwABgADAAGAAMAAYAA4ABwABgADAAGAAMAAYAA4ABwABgADAAGAAMAAYAA4ABMAAYAAwABgADgAHAAGAAMAAYAAwABgADgAHAAGAAMAAYAAwABgADgAHAAGAAMAAYAAwABgADgAHAAGAAMAAYAAwABgADgAHAAGAAMAAYAAwABgADgAHAAGAAMAAYAAwABsAAYAAwABgADAAGAAOAAcAAYAAwABgADAAGAAOAAcAAYAAwABgADAAGAAOAAcAAYAAwABgADAAGAAOAAcAAYAAwABgADAAGAAOAAcAAYAAwABgADAAGAAOAAcAAYAAwAAYAA4ABwABgADAAGAAMAAYAA4ABwABgADAAGAAMAAYAA4ABwABgADAAGAAMAAYAA4ABwABgADAAGAAMAAYAA4ABwABgADAAGAAMAAYAA4ABwABgADAAGAAMAAYAA4ABwAAYAAwABgADgAHAAGAAMAAYAAwABgADgAHAAGAAMAAYAAwABgADgAHAAGAAMAAYAAwABgADgAHAAGAAMAAYAAwABgADgAHAAGAAMAAYAAwABgADgAHAAGAAMABcC8VnAoFcTpKRAAAAAElFTkSuQmCC','base64');
+const fulfillTerrain=route=>route.fulfill({status:200,contentType:'image/png',headers:{'Access-Control-Allow-Origin':'*'},body:terrainFixture});
 const file=readFileSync(new URL('./index.html',import.meta.url),'utf8');
 const parsed=file.match(/\/\/ OT atlas: reuse the shipped atlas projection[\s\S]*?const dataset=(\{[^\n]+\});/);
 assert.ok(parsed,'Missing exact OT atlas data');
@@ -13,11 +16,13 @@ const mapped=sites.get(first.stops[mappedIdx].siteId);
 const known=mapped.refs.mt.find(id=>/^mt\/wlc\/Gen\/\d+\/\d+$/.test(id));
 assert.ok(known,'Need exact Genesis native reference for integration fixture');
 export async function verifyOTAtlas(browser,root){
+ await import('./atlas-terrain-engine.test.mjs');
  for(const width of [1280,390]){
  const c=await browser.newContext({viewport:{width,height:850},colorScheme:width===390?'dark':'light',serviceWorkers:'block'});
  const p=await c.newPage(),errors=[],externals=[];
  p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url())&&new URL(r.url()).origin!==new URL(root).origin)externals.push(r.url())});
  try{
+ await p.route(terrainPattern,fulfillTerrain);
  await p.goto(root+'#charts/ot-atlas/state?journey='+encodeURIComponent(first.id)+'&step='+mappedIdx);
  const chart=p.locator('#db-ot-atlas');await chart.waitFor({timeout:60000});
  await chart.locator('#oa-map .oa-stop').first().waitFor({timeout:60000});
@@ -78,14 +83,43 @@ export async function verifyOTAtlas(browser,root){
  if(sites.has('carchemish')){
   await p.goto(root+'#charts/ot-atlas/state?place=carchemish');await chart.locator('#oa-detail h2').filter({hasText:/Carchemish/}).waitFor();
   assert.equal(await chart.locator('a[data-native-id="mt/wlc/Jer/46/2"]').first().getAttribute('href'),'#ot/jeremiah/46/2?reading=mt&tradition=mt');
+  await chart.locator('#oa-locate').click();
+  await chart.locator('#oa-tile-layer image').first().waitFor({timeout:30000});
+  assert.match(await chart.locator('#oa-status').innerText(),/Detailed shaded terrain/);
+  assert.equal(await chart.locator('#oa-water-overlay').isVisible(),true);
+  await chart.locator('#oa-relief').uncheck();
+  assert.equal(await chart.locator('#oa-tile-layer image').count(),0);
+  assert.match(await chart.locator('#oa-status').innerText(),/relief hidden/);
+  await chart.locator('#oa-relief').check();
+  await chart.locator('#oa-tile-layer image').first().waitFor({timeout:30000});
   const lxx=chart.locator('a[data-native-id="lxx/swete/Jer/26/2"]').first();
   assert.equal(await lxx.getAttribute('href'),'#ot/jeremiah/26/2?view=range&reading=lxx&tradition=lxx');
   await lxx.click();await p.frameLocator('#reader').getByText(/Swete reference: Jeremiah 26:2/).first().waitFor({timeout:60000});
   await p.goto(root+'#charts/ot-atlas/state?place=tel-abib');await chart.locator('#oa-detail h2').filter({hasText:/Tel-abib/}).waitFor();
   assert.ok(await chart.locator('#oa-detail a[data-native-id="mt/wlc/Ezek/3/15"]').count());assert.equal(await chart.locator('#oa-detail a[data-native-id^="lxx/"]').count(),0);
  }
- assert.deepEqual(errors,[]);assert.deepEqual(externals,[],'Map should not fetch external imagery or tiles');
+ assert.deepEqual(errors,[]);assert.ok(externals.every(u=>u.startsWith('https://s3.amazonaws.com/elevation-tiles-prod/terrarium/')),'Only the reviewed terrain provider may be fetched');
  console.log('OT atlas checked map, relief, native route, filtered search, missing waypoint and share/return at',width);
  }finally{await c.close()}
  }
+ // Deliberately deny the requested detailed level in a fresh browser cache.
+ const c=await browser.newContext({viewport:{width:1280,height:850},serviceWorkers:'block'});
+ try{
+  const p=await c.newPage();let deniedZoom=null;
+  await p.route(terrainPattern,async route=>{
+   const z=Number(new URL(route.request().url()).pathname.split('/')[3]);
+   if(deniedZoom===null)deniedZoom=z;
+   if(z===deniedZoom)return route.fulfill({status:503,headers:{'Access-Control-Allow-Origin':'*'},body:'Terrain unavailable'});
+   return fulfillTerrain(route);
+  });
+  await p.goto(root+'#charts/ot-atlas/state?place=carchemish');
+  const chart=p.locator('#db-ot-atlas');
+  await chart.locator('#oa-map image[data-loaded="true"]').first().waitFor({timeout:60000});
+  await chart.locator('#oa-locate').click();
+  await chart.locator('#oa-tile-layer image').first().waitFor({timeout:30000});
+  assert.match(await chart.locator('#oa-status').innerText(),/nearby zoom fallback/);
+  const layer=chart.locator('#oa-tile-layer');
+  assert.ok(Number(await layer.getAttribute('data-zoom'))<Number(await layer.getAttribute('data-requested-zoom')));
+ }finally{await c.close()}
+
 }

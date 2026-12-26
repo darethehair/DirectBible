@@ -1044,6 +1044,10 @@ self.onmessage=({data:d})=>{
    await p.waitForURL(/#ot\//);
    await reader.getByRole('button',{name:'Reading plans'}).waitFor();
    await p.goto(root+'#nt/john/1?view=compact');
+   await reader.locator('#db-reading-plans-link').waitFor();
+   assert.equal(await reader.locator('#db-earlier-nt-tools').count(),0,'No redundant legacy NT plans section');
+   assert.ok(!await reader.locator('.mode-switch [data-mode="chronological"]').isVisible(),'Native superseded chronology is hidden in unified reader');
+   assert.ok(await reader.locator('#db-chronological-link').isVisible(),'Unified chronology remains available');
    await reader.getByRole('button',{name:'Reading plans'}).click();
    await loc('#pages .prose').first().waitFor({timeout:25000});
    assert.ok(await loc('#witness').isDisabled());

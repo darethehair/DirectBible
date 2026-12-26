@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.75">
+<meta name="directbible-version" content="0.3.76">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -390,7 +390,7 @@ function enforceVisualStandard(){
  if(modes)modes.classList.add('db-shared-mode');
  if(nt){
   const modeButtons=[...(modes?.querySelectorAll('[data-mode]')||[])];
-  const syncMode=()=>{for(const b of modeButtons)b.setAttribute('aria-pressed',String(b.classList.contains('active')));const earlier=doc.getElementById('db-earlier-nt-tools');if(earlier&&modeButtons.some(b=>b.dataset.mode==='chronological'&&b.classList.contains('active')))earlier.open=true};
+  const syncMode=()=>{for(const b of modeButtons)b.setAttribute('aria-pressed',String(b.classList.contains('active')))};
   const modeObserver=new doc.defaultView.MutationObserver(syncMode);
   for(const b of modeButtons)modeObserver.observe(b,{attributes:true,attributeFilter:['class']});
   syncMode();
@@ -4478,17 +4478,11 @@ reader.addEventListener('load',()=>{try{
  chronological.onclick=()=>{remember();dbPlanReturn=routeCandidate||location.hash;const hash='#plans/sequence?scope='+active;writeRoute(hash);dbOpenPlans(hash)};
  bar.append(chronological);
  if(active==='nt'){
+  // The unified reading tools supersede the preserved NT-only controls.
+  // Keep the original DOM nodes/data intact for the native reader internals.
   const originalMode=d.querySelector('.mode-switch [data-mode="chronological"]');
   const earlierPlans=[...d.querySelectorAll('.lab-tools button')].find(b=>b.textContent.trim()==='Plans');
-  if(originalMode||earlierPlans){
-   const details=d.createElement('details'),summary=d.createElement('summary'),body=d.createElement('div');
-   details.id='db-earlier-nt-tools';summary.textContent='Earlier NT reading tools';body.style.cssText='display:flex;gap:.4rem;flex-wrap:wrap;padding:.35rem 0';
-   const note=d.createElement('small');note.textContent='Existing NT-only plan progress and earlier chronological position remain available here.';
-   if(originalMode){originalMode.textContent='Earlier NT chronology';body.append(originalMode)}
-   if(earlierPlans){earlierPlans.textContent='Earlier NT plans';body.append(earlierPlans)}
-   details.append(summary,note,body);bar.append(details);
-   details.open=originalMode?.classList.contains('active')||false;
-  }
+  for(const obsolete of [originalMode,earlierPlans])if(obsolete){obsolete.hidden=true;obsolete.style.display='none'}
  }
 }catch{}});
 
@@ -7042,7 +7036,7 @@ page.innerHTML=`<style>
 <div class="oa-mapbox"><svg id="oa-map" role="group" tabindex="0" aria-describedby="oa-map-hint" aria-label="Old Testament geographical map" xmlns="http://www.w3.org/2000/svg"></svg></div>
 <p id="oa-status" role="status" class="oa-muted"></p><p id="oa-map-hint" class="oa-muted">Drag horizontally or vertically on desktop; swipe horizontally on touch, use arrow keys to pan, +/− to zoom. Vertical mobile page scrolling remains available.</p>
 <div class="oa-key"><span><i class="oa-dot"></i>Established identification</span><span><i class="oa-dot proposed"></i>Probable or disputed</span><span><i class="oa-dot region"></i>Representative region</span><span><i class="oa-dash"></i>Schematic link</span><span><i class="oa-dash uncertain"></i>Uncertain endpoint</span></div>
-<details><summary>Map source and limitations</summary><p>Reuses the existing DirectBible atlas geometry and modern geographical context, not ancient boundaries. Offline regional elevation: NOAA NCEI ETOPO 2022 (CC0). <a href="nt/geography/README.md">Original atlas method and component credits</a> · <a href="https://doi.org/10.25921/fd45-gt74">NOAA source</a>. Detailed external tiles are not used here.</p><p>Selected place metadata adapted from <a href="https://github.com/openbibleinfo/Bible-Geocoding-Data/tree/7eb18a5ee62f27b9b93bd6689ea272d76dd23b8f">OpenBible.info's pinned geocoding dataset</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); factual point coordinates credited to Wikidata contributors (CC0) or GeoNames (CC BY 4.0), as stated individually. Changes: selected and reconciled native verse associations, independent notes, confidence qualifications and rounded point coordinates. No third-party site photographs or OSM-derived candidate geometries are imported. Evidence links are citation-only where indicated.</p></details><p class="oa-muted">Modern context: <a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>) · <a href="https://doi.org/10.25921/fd45-gt74">NOAA NCEI ETOPO 2022</a> (CC0).</p></section>
+<details><summary>Map source and limitations</summary><p>Reuses the existing DirectBible atlas geometry and modern geographical context, not ancient boundaries. Offline regional elevation: NOAA NCEI ETOPO 2022 (CC0). <a href="nt/geography/README.md">Original atlas method and component credits</a> · <a href="https://doi.org/10.25921/fd45-gt74">NOAA source</a>. At closer zooms the atlas uses the same on-demand shaded terrain as the NT Atlas: <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen terrain</a>, courtesy of USGS and NOAA (<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">data-source credits and terms</a>). The modern heights are locally shaded; no bulk downloads or tile redistributions. The bundled regional terrain remains available offline.</p><p>Selected place metadata adapted from <a href="https://github.com/openbibleinfo/Bible-Geocoding-Data/tree/7eb18a5ee62f27b9b93bd6689ea272d76dd23b8f">OpenBible.info's pinned geocoding dataset</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); factual point coordinates credited to Wikidata contributors (CC0) or GeoNames (CC BY 4.0), as stated individually. Changes: selected and reconciled native verse associations, independent notes, confidence qualifications and rounded point coordinates. No third-party site photographs or OSM-derived candidate geometries are imported. Evidence links are citation-only where indicated.</p></details><p class="oa-muted">Modern context: <a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>) · <a href="https://doi.org/10.25921/fd45-gt74">NOAA NCEI ETOPO 2022</a> (CC0).</p></section>
 <aside class="oa-panel"><div id="oa-journey-info"></div><div class="oa-nav" id="oa-nav" hidden><button id="oa-prev" aria-label="Previous waypoint">←</button><button id="oa-next" aria-label="Next waypoint">→</button><span id="oa-position"></span></div><div id="oa-place-list" class="oa-list" aria-label="Places and waypoints"></div><div id="oa-detail" aria-live="polite"></div></aside></div></div>`;
 document.body.append(page);
 const $=id=>page.querySelector('#oa-'+id),svg=$('map'),NS='http://www.w3.org/2000/svg';
@@ -7051,7 +7045,7 @@ function el(tag,attrs={},parent=svg){const n=document.createElementNS(NS,tag);fo
 function textNode(parent,label,x,y,s,attrs={}){let n=el('text',{x,y,'font-size':12*s,'stroke-width':2.5*s,...attrs},parent);n.textContent=label;return n}
 const choice=$('journey');choice.append(new Option('All selected places',''));const periodGroups=new Map();for(const j of journeys.values()){const label=j.period||'Curated journeys';if(!periodGroups.has(label)){const group=document.createElement('optgroup');group.label=label;periodGroups.set(label,group);choice.append(group)}periodGroups.get(label).append(new Option(j.title,j.id))}
 $('scope').textContent=dataset.scope+' · '+sites.size+' place records · '+journeys.size+' curated journeys';
-let geo=null,context=null,origin=null,outer=null,view=null,basemap=null,relief=null,markers=null,legLayer=null,labels=null,ready=false,loadPromise=null;
+let geo=null,context=null,origin=null,outer=null,view=null,basemap=null,relief=null,markers=null,legLayer=null,labels=null,ready=false,loadPromise=null,terrainTiles=null;
 let selectedSite='',selectedJourney='',step=0,selectedCandidate=-1,drag=null,moved=false,loadError='',returnRoute='';
 const nativeRef=id=>{const m=/^(mt\/wlc|lxx\/swete(?:-old-greek)?)\/([A-Za-z0-9-]+)\/(\d+)\/(\d+)$/.exec(id);if(!m)return null;const name=Object.entries(dbOTBookCodes()).find(([,code])=>code===m[2])?.[0];if(!name)return null;const witness=m[1].startsWith('mt')?'mt':'lxx';return {witness,label:name+' '+m[3]+':'+m[4],href:'#ot/'+bookSlug(name)+'/'+m[3]+'/'+m[4]+ (witness==='lxx'?'?view=range&reading=lxx&tradition=lxx':'?reading=mt&tradition=mt')}}
 function refLinks(parent,refs){for(const [ed,label] of [['mt','Hebrew/Aramaic MT'],['lxx','Greek LXX']]){const ids=refs?.[ed]||[];if(!ids.length)continue;dom('strong',label,parent);const box=dom('div','',parent);box.className='oa-refs';for(const id of [...new Set(ids)]){const r=nativeRef(id);if(!r){dom('span',id+' (native label; no reader link)',box);continue}const a=dom('a',r.label,box);a.href=r.href;a.dataset.nativeId=id}}}
@@ -7106,7 +7100,7 @@ function draw(){
  textNode(labels,'N ↑',view.x+view.w-25*s,view.y+20*s,s,{'text-anchor':'middle','font-weight':'bold'});
  $('plus').disabled=view.w<=origin.w/4*1.01;$('minus').disabled=view.w>=outer.w*.999;$('locate').disabled=!coordinates(currentSite());
 }
-function setView(x){if(!ready)return;view=geo.clampAtlas(x,origin,outer);draw()}
+function setView(x){if(!ready)return;view=geo.clampAtlas(x,origin,outer);draw();terrainTiles?.schedule()}
 function focusSite(){const p=coordinates(currentSite());if(!ready||!p)return;const site=currentSite(),width=origin.w*(site.confidence==='region'?10:4);setView(geo.centeredAtlas(geo.local(p,origin),width,origin,outer))}
 function fit(){if(!ready)return;const j=currentJourney(),points=(j?j.stops.map(s=>sites.get(s.siteId)):[...sites.values()]).map(coordinates).filter(Boolean).map(p=>geo.local(p,origin));if(!points.length){setView(outer);return}const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const w=Math.max(origin.w*4,(x1-x0)*1.25,(y1-y0)*origin.w/origin.h*1.25);setView(geo.centeredAtlas([(x0+x1)/2,(y0+y1)/2],w,origin,outer))}
 function chooseCandidate(i,locate){const c=currentSite()?.candidates?.[i];if(!coordinates(c))return;selectedCandidate=i;renderList();if(locate&&ready)setView(geo.centeredAtlas(geo.local(coordinates(c),origin),origin.w*6,origin,outer));draw();saveRoute()}
@@ -7114,6 +7108,11 @@ function selectSite(id,locate){if(!sites.has(id))return;selectedSite=id;selected
 function selectStop(i,locate){const j=currentJourney();if(!j||i<0||i>=j.stops.length)return;step=i;selectedSite=j.stops[i].siteId;selectedCandidate=-1;renderList();if(locate&&coordinates(currentSite()))focusSite();draw();saveRoute()}
 function chooseJourney(id,update=true){selectedJourney=journeys.has(id)?id:'';choice.value=selectedJourney;step=0;selectedCandidate=-1;selectedSite=currentJourney()?.stops[0]?.siteId||[...sites.keys()][0]||'';renderList();fit();if(update)saveRoute()}
 function zoom(k,fx=.5,fy=.5){if(!ready)return;const w=Math.max(origin.w/4,Math.min(outer.w,view.w*k)),h=w*origin.h/origin.w;setView({x:view.x+(view.w-w)*fx,y:view.y+(view.h-h)*fy,w})}
+function terrainStatus(){
+ if(!$('relief').checked){$('status').textContent='Generalized land and water · relief hidden';return}
+ if(terrainTiles?.state.ready){const t=terrainTiles.state;$('status').textContent='Detailed shaded terrain'+(t.renderedZoom<t.targetZoom?' (nearby zoom fallback)':'')+' · Mapzen / USGS / NOAA';return}
+ $('status').textContent=relief?.dataset.loaded==='true'?'Regional shaded elevation · NOAA NCEI ETOPO 2022 (CC0)':'Generalized land and water · elevation unavailable';
+}
 async function initMap(){
  if(ready)return true;if(loadPromise)return loadPromise;
  loadPromise=(async()=>{try{
@@ -7126,19 +7125,25 @@ async function initMap(){
   const defs=el('defs',{},basemap),clip=el('clipPath',{id:'oa-land-clip',clipPathUnits:'userSpaceOnUse'},defs);
   for(const rings of context.land)el('path',{d:dPath(rings),'clip-rule':'evenodd'},clip);
   relief=el('image',{x:outer.x,y:outer.y,width:outer.w,height:outer.h,preserveAspectRatio:'none','clip-path':'url(#oa-land-clip)'},basemap);
-  relief.addEventListener('load',()=>{$('status').textContent='Regional shaded elevation · NOAA NCEI ETOPO 2022 (CC0)';relief.dataset.loaded='true'});
-  relief.addEventListener('error',()=>{$('status').textContent='Regional relief unavailable; generalized land and water retained.'});
+  relief.addEventListener('load',()=>{relief.dataset.loaded='true';terrainStatus()});
+  relief.addEventListener('error',()=>{delete relief.dataset.loaded;terrainStatus()});
   relief.setAttribute('href','nt/geography/generated/relief-etopo-v1.png');
-  for(const rings of context.lakes)el('path',{d:dPath(rings),fill:'#9fc3c6','fill-rule':'evenodd'},basemap);
+  const tileLayer=el('g',{id:'oa-tile-layer','pointer-events':'none'},basemap),waterOverlay=el('g',{id:'oa-water-overlay','pointer-events':'none'},basemap);
+  // Keep modern water visible over the shaded raster; below-sea-level land is not water.
+  const ocean='M '+outer.x+' '+outer.y+' h '+outer.w+' v '+outer.h+' h '+(-outer.w)+' Z';
+  el('path',{d:ocean+' '+context.land.map(dPath).join(' '),fill:'#9fc3c6','fill-rule':'evenodd'},waterOverlay);
+  for(const rings of context.lakes)el('path',{d:dPath(rings),fill:'#9fc3c6','fill-rule':'evenodd'},waterOverlay);
+  terrainTiles=geo.createAtlasTileController({svg,origin,layer:tileLayer,waterOverlay,clipId:'oa-land-clip',getView:()=>view,getStyle:()=>$('relief').checked?'terrain':'none',isVisible:()=>!page.hidden,onStatus:terrainStatus});
+  relief.style.display=$('relief').checked?'':'none';
   legLayer=el('g',{'aria-hidden':'true'});markers=el('g');labels=el('g',{'aria-hidden':'true'});
-  ready=true;svg.hidden=false;$('status').textContent='Modern geographical context · generalized land and water';fit();renderList();return true
+  ready=true;svg.hidden=false;terrainStatus();fit();renderList();return true
  }catch(e){loadError=e.message;svg.hidden=true;$('status').textContent='Map unavailable. Place descriptions, sources and native Bible links remain available. Prepare OT offline resources or reconnect and reopen this chart.';return false}finally{loadPromise=null}})();return loadPromise
 }
 choice.onchange=()=>chooseJourney(choice.value);
 $('search').oninput=()=>{renderList();draw();saveRoute(true)};
 $('fit').onclick=fit;$('plus').onclick=()=>zoom(.7);$('minus').onclick=()=>zoom(1/.7);$('wide').onclick=()=>setView(outer);$('locate').onclick=focusSite;
 $('prev').onclick=()=>selectStop(step-1,false);$('next').onclick=()=>selectStop(step+1,false);
-$('relief').onchange=()=>{if(!relief)return;relief.style.display=$('relief').checked?'':'none';$('status').textContent=$('relief').checked?(relief.dataset.loaded?'Regional shaded elevation · NOAA NCEI ETOPO 2022 (CC0)':'Regional relief unavailable; generalized context'):'Generalized land and water · relief hidden'};
+$('relief').onchange=()=>{if(!relief)return;relief.style.display=$('relief').checked?'':'none';if($('relief').checked)terrainTiles?.schedule();else terrainTiles?.clear();terrainStatus()};
 svg.addEventListener('wheel',e=>{if(!ready)return;e.preventDefault();const r=svg.getBoundingClientRect();zoom(e.deltaY>0?1.15:1/1.15,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)},{passive:false});
 svg.addEventListener('pointerdown',e=>{if(!ready||e.button!==0||!e.isPrimary)return;moved=false;drag={x:e.clientX,y:e.clientY,v:{...view},id:e.pointerId};if(!e.target.closest('.oa-stop'))svg.setPointerCapture(e.pointerId)});
 svg.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId||!ready)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>5)moved=true;if(!moved)return;svg.classList.add('oa-drag');const r=svg.getBoundingClientRect();setView({x:drag.v.x-dx/r.width*drag.v.w,y:drag.v.y-dy/r.height*drag.v.h,w:drag.v.w})});
@@ -7150,8 +7155,8 @@ function open(){const before=!reader.hidden;if(before){remember();returnRoute=ro
  choice.value=selectedJourney;selectedSite=j?j.stops[step]?.siteId:sites.has(q.get('place'))?q.get('place'):[...sites.keys()][0]||'';selectedCandidate=Number.parseInt(q.get('candidate')||'-1',10);if(!coordinates(currentSite()?.candidates?.[selectedCandidate]))selectedCandidate=-1;
  renderList();if(ready){fit();if(selectedCandidate>=0)setView(geo.centeredAtlas(geo.local(coordinates(currentSite().candidates[selectedCandidate]),origin),origin.w*6,origin,outer))}else initMap().then(ok=>{if(ok&&selectedCandidate>=0)setView(geo.centeredAtlas(geo.local(coordinates(currentSite().candidates[selectedCandidate]),origin),origin.w*6,origin,outer))});page.scrollTop=0;saveRoute(true);
 }
-function close(){page.hidden=true;if(active&&returnRoute){writeRoute(returnRoute);applyRoute()}else if(active){reader.hidden=false;remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
-$('close').onclick=close;page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});chartRoutes.set('ot-atlas',open);document.addEventListener('directbible-open-ot-atlas',()=>{writeRoute('#charts/ot-atlas');open()});window.addEventListener('resize',draw);
+function close(){page.hidden=true;terrainTiles?.clear();if(active&&returnRoute){writeRoute(returnRoute);applyRoute()}else if(active){reader.hidden=false;remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
+$('close').onclick=close;page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});chartRoutes.set('ot-atlas',open);document.addEventListener('directbible-open-ot-atlas',()=>{writeRoute('#charts/ot-atlas');open()});window.addEventListener('resize',()=>{draw();terrainTiles?.schedule()});window.addEventListener('online',()=>terrainTiles?.schedule());
 })();
 
 if(location.hash)applyRoute();
