@@ -120,3 +120,9 @@ OT parallel/single MT and LXX, language-specific grammar and typography, native 
 ## Dialog action usability — 2026-12-14
 
 User testing in Firefox identified publishing controls that resembled plain text. The publishing dialog now has a distinct primary action, outlined secondary actions, Cancel and a labelled top-right close button, sticky header/footer and visible keyboard focus. The shared reader-tool close buttons, NT voice and geography close buttons, and Scripture Connections action class receive matching treatment. Automated checks cover publishing actions and the OT Appearance close button; full Firefox and other native dialog interaction checks remain outstanding. Inline Scripture token and verse controls are intentionally excluded from the action styling.
+
+
+### Dec 26 post-v0.3.75 parity follow-up
+
+- OT Atlas deep zoom currently uses the regional-only raster while NT supports detailed on-demand terrain. Owner approved shared terrain behavior, bounded caching, nearby-level/offline fallback and attribution. Private candidate and ten targeted deterministic tests prepared; desktop/mobile browser and deployment checks pending.
+- The unified Reading plans supersede earlier NT-only controls. Owner approved removal of the secondary menu in DirectBible; retained native storage and standalone reader are untouched. Candidate regression checks prepared; deployment pending.
