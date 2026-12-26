@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.78] — 2026-12-26
+
+- Apply the final owner-approved batch of twelve Swete LXX native records, with print-verified restorations, exact occurrence/link fixes, and explicit uncertainty notes for 1 Kings 9:26 and 10:24. Preserve native numbering and unchanged MT, NT, Scroll, and recordings. Rebuild whole-Bible search against corrected LXX records. This closes the targeted review batch, not an exhaustive Scripture certification.
+
 ## [0.3.77] — 2026-12-26
 
 - Correct seven NT and one MT Direct English verses, synchronize the matching eight owner-generated recordings using a versioned five-book audio overlay. Add three translation notes without changing their accepted Direct wording or audio. Preserve original witness wording, other records, previous recording archives and unchanged clip cache identities; stale text fingerprints are rejected rather than silently substituted.
