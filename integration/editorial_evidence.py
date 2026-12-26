@@ -122,8 +122,26 @@ V69_LATE_FAILURE = {
     'checksum': 'sha256:83334e06ff2b3d871a5d74818478dbe6aed6307ef61de04bee73e047cab91ded',
 }
 
+# Owner-approved v0.3.74 cold result. Only offline normalization failed.
+# Independently require the exact receipt, first owner dispatch, all 38
+# preceding steps, and sole step 39 failure; no general failed-run reuse.
+V74_LATE_FAILURE = {
+    'run': 51865597986, 'attempt': 1, 'job': 160350490192,
+    'sha': '04ad4261effe1d0d647a06c257c4bf959d1ac30b',
+    'branch': 'release/full/04ad4261effe1d0d647a06c257c4bf959d1ac30b',
+    'digest': '1cefc31ec5dd8095bffc9e8051fa37e7b5542fa782c9ca8de66a9e095bca501a',
+    'artifact': 17881260621,
+    'checksum': 'sha256:43cbc7b671704728776a56962de8bf78f87c03751dd5fed0aa81e869ba735221',
+}
+
 def exact_late_failure_job(api, artifact, expected):
-    p = V69_LATE_FAILURE
+    # Only two individually reviewed immutable producer receipts.
+    if artifact.get('id') == V74_LATE_FAILURE['artifact']:
+        p = V74_LATE_FAILURE
+        skipped = (5,)
+    else:
+        p = V69_LATE_FAILURE
+        skipped = (5,23)
     if (artifact.get('id') != p['artifact'] or artifact.get('digest') != p['checksum'] or
         expected != receipt(p['digest'],p['run'],p['attempt'],p['sha'],p['branch'])):
         return None
@@ -154,12 +172,12 @@ def exact_late_failure_job(api, artifact, expected):
             or len({s['number'] for s in rows}) != len(rows)):
         return None
     by_number = {s['number']:s for s in rows}
-    # Exact first-attempt workflow sequence, including the two expected skips.
+    # Exact first-attempt workflow sequence, including the exact expected skips for that producer.
     # Any changed, absent, cancelled or earlier failed step invalidates proof.
     for n in range(1,39):
         step = by_number.get(n,{})
         if (step.get('status') != 'completed' or
-                step.get('conclusion') != ('skipped' if n in (5,23) else 'success')):
+                step.get('conclusion') != ('skipped' if n in skipped else 'success')):
             return None
     required = {2:'Require owner authorization for this exact full run',
                 20:'Test native readers', 24:COLD,25:SAVE,26:RECORD,27:UPLOAD,
@@ -313,7 +331,7 @@ def main(argv):
         if result is None:
             print('Native editorial evidence: no verified equivalent cold pass; full audit required.')
             return 1
-        if result == V69_LATE_FAILURE['run']:
+        if result in (V69_LATE_FAILURE['run'], V74_LATE_FAILURE['run']):
             print(f'Native editorial evidence: verified both viewports from run {result}; its later offline check failed and must be rerun.')
         else:
             print(f'Native editorial evidence: verified both viewports from successful run {result}.')
