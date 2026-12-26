@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.75] — 2026-12-26
+
+- Correct 44 additional individually print-verified Swete LXX native records and one Direct English-only Joshua 4:18 typo, with exact reversible source/layer/occurrence changes and updated witness notes. Preserve all 73 earlier print errata, MT/NT/Scroll, native numbering and existing recordings. Thirty-two Direct English changes affect LXX live reading only; no prerecorded audio regeneration is required. Rebuild the whole-Bible search projection and bind its exact native corpus, retaining unchanged MT/NT/Scroll text and validated MT reading-plan weights. This is a targeted correction, not a claim of exhaustive linguistic or print review.
+
 ## [0.3.74] — 2026-12-25
 
 - Compare all 7,939 native New Testament verses against pinned SBLGNT and all 137,741 aligned Greek/transliteration tokens across 260 chapters. Apply 413 source-faithful transliteration corrections and 62 reviewed lexical/index corrections (13 recovered positions), including John 1:34, with 12 literal-token corrections. Preserve all Greek source wording, Direct English, native verse and occurrence IDs, and recordings. Retain ten documented transliteration conventions rather than overcorrect them. Add exact reversible source-identity checks, independent index/word-link regressions, and a separate pending audio-impact ledger.
