@@ -212,6 +212,10 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
           npx playwright install chromium
+          if [[ "${{ steps.scope.outputs.level }}" == full ]]; then
+            DB_VISUAL_AUDIT="${{ steps.scope.outputs.visual }}" bash integration/run-reader-phases-parallel.sh
+            exit 0
+          fi
           source integration/ci-http.sh integrated
           if [[ "${{ steps.scope.outputs.level }}" == "full" ]]; then timeout --kill-after=1s 8s python3 integration/phase-shadow.py --phase native-browser --boundary before --stage integrated --output "$RUNNER_TEMP/phase-shadow/native-before.json" || echo "Advisory phase capture unavailable; required verification continues."; fi
           node integration/readers.test.mjs
@@ -403,31 +407,18 @@ jobs:
           python3 integration/compress-nt-release.py integrated
           node --check integrated/nt/app.js
           node --check integrated/nt/sw.js
+          if [[ "${{ steps.scope.outputs.level }}" == full ]]; then
+            test "$(cat "$RUNNER_TEMP/directbible-parallel-reader-pass-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT")" = "$GITHUB_SHA"
+            tested="$RUNNER_TEMP/directbible-compressed-stage-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+            python3 integration/verify-stage-equivalence.py "$tested" integrated
+            rm -rf -- "$tested" "$DIRECTBIBLE_EPUB_DIR-compressed"
+            rm -f -- "$RUNNER_TEMP/directbible-parallel-reader-pass-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+            exit 0
+          fi
           source integration/ci-http.sh integrated
           if [[ "${{ steps.scope.outputs.level }}" == "full" ]]; then timeout --kill-after=1s 8s python3 integration/phase-shadow.py --phase compressed-browser --boundary before --stage integrated --output "$RUNNER_TEMP/phase-shadow/compressed-before.json" || echo "Advisory phase capture unavailable; required verification continues."; fi
           node integration/readers.test.mjs
-          node --input-type=module <<'JS'
-          import {chromium} from 'playwright';
-          import assert from 'node:assert/strict';
-          const browser=await chromium.launch();
-          try {
-            const context=await browser.newContext();
-            const page=await context.newPage();
-            const base=process.env.DIRECTBIBLE_URL || 'http://127.0.0.1:8000/';
-            await page.goto(new URL('nt/reader-lab.html',base).href);
-            await page.evaluate(async()=>{await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready});
-            await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-            const keys=await page.evaluate(async()=>{const names=await caches.keys();const name=names.find(x=>x.endsWith('-gzip1'));if(!name)throw Error('Compressed cache missing');return (await (await caches.open(name)).keys()).map(x=>x.url)});
-            assert.equal(keys.filter(x=>/\/data\/[^/]+\/\d+\.json\.gz$/.test(x)).length,260);
-            assert.equal(keys.filter(x=>/\/data\/[^/]+\/\d+\.json$/.test(x)).length,0);
-            await context.setOffline(true);
-            await page.reload();
-            await page.locator('#ref').fill('John 1:1');
-            await page.locator('#refForm').getByRole('button',{name:'Go',exact:true}).click();
-            await page.getByText('In the beginning was the Word, and the Word was with God, and the Word was God.',{exact:false}).first().waitFor({timeout:60000});
-            console.log('Compressed offline cache: all 260 chapters and offline reader verified');
-          } finally {await browser.close()}
-          JS
+          node integration/compressed-cache-browser.test.mjs
           if [[ "${{ steps.scope.outputs.level }}" == "full" ]]; then timeout --kill-after=1s 8s python3 integration/phase-shadow.py --phase compressed-browser --boundary after --stage integrated --output "$RUNNER_TEMP/phase-shadow/compressed-after.json" || echo "Advisory phase capture unavailable; required verification continues."; fi
       - uses: actions/upload-artifact@v4
         continue-on-error: true
