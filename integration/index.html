@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.80">
+<meta name="directbible-version" content="0.3.81">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -1953,10 +1953,10 @@ function installConnections(){
  function openPublication(statsOnly){
  const ref=selection(),report=doc.createElement('dialog');report.style.cssText='width:min(680px,94vw);max-height:85vh;overflow:auto;padding:1rem';
  const make=(tag,text)=>{const e=doc.createElement(tag);if(text!==undefined)e.textContent=text;return e};
- report.append(make('h2',statsOnly?'Bible statistics':'DirectBible PDF publishing'),make('p','Enter a verse, chapter, same-book passage range, whole book, NT (New Testament), OT (Old Testament), or Bible (both Testaments). Choose the text layers to include. For OT passages, select the Scripture sources and choose separate sections or mapped side-by-side comparison. Whole Bible export uses Bible Reading mode and one OT tradition.'));
+ report.append(make('h2',statsOnly?'Bible statistics':'DirectBible PDF publishing'),make('p','Enter a verse, chapter, same-book passage range, whole book, NT (New Testament), OT (Old Testament), or Bible (both Testaments). Choose the text layers to include. For OT passages, select the Scripture sources and choose separate sections or mapped side-by-side comparison. Whole Bible export uses Bible Reading mode and one OT tradition. The independent Great Isaiah Scroll can be exported for Isaiah selections only.'));
  const input=make('input');input.value=ref;input.setAttribute('aria-label','Verse reference');report.append(input);
  const options=make('fieldset'),checks=[];options.id='db-publication-layers';options.className='publish-choice-group';options.append(make('legend','Text layers to print'));for(const [key,label] of [['0','Original language'],['1','Transliteration'],['2','Literal English'],['3','Direct English']]){const l=make('label'),c=make('input');c.type='checkbox';c.checked=true;checks.push(c);l.append(c,label+' ');options.append(l)}report.append(options);
- const editions=make('div'),editionChecks=[];for(const [key,label] of (nt?[['nt','Greek NT']]:[['mt','Hebrew/Aramaic MT'],['lxx','Greek LXX']])){const l=make('label'),c=make('input');c.type='checkbox';c.checked=true;c.disabled=nt;editionChecks.push([key,c,label]);l.append(c,label+' ');editions.append(l)}report.append(editions);
+ const editions=make('div'),editionChecks=[];for(const [key,label] of (nt?[['nt','Greek NT']]:[['mt','Hebrew/Aramaic MT'],['lxx','Greek LXX'],['scroll','Great Isaiah Scroll (1QIsaᵃ)']])){const l=make('label'),c=make('input');c.type='checkbox';c.checked=key!=='scroll';c.disabled=nt;editionChecks.push([key,c,label]);l.append(c,label+' ');editions.append(l)}report.append(editions);
  const l=make('label'),connections=make('input');connections.type='checkbox';connections.checked=true;l.append(connections,' Include indexed connections');report.append(l);
  const settings=make('div');
  function choice(label,values){const l=make('label'),select=make('select');select.setAttribute('aria-label',label);for(const [value,text] of values){const o=make('option',text);o.value=value;select.append(o)}l.append(label+' ',select);settings.append(l,' ');return select}
@@ -1968,14 +1968,30 @@ function installConnections(){
  const disclaimer=choice('Introduction',[['yes','Include'],['no','Omit']]);
  const verseNumbers=choice('Verse numbers',[['yes','Include'],['no','Omit']]);
  const relatedText=choice('Connection text',[['refs','References only'],['text','Include direct English']]);
- const notesOption=choice('Translation notes',[['no','Omit'],['yes','Include as endnotes (NT / MT / LXX)']]);
+ const notesOption=choice('Translation notes',[['no','Omit'],['yes','Include as endnotes (NT / MT / LXX / Scroll)']]);
  const anchorEdition=nt?null:choice('OT selection numbering',[['mt','Hebrew MT'],['lxx','Greek LXX']]);
  const printMTScript=nt?null:choice('Hebrew MT script in export',[['pointed','Pointed Hebrew'],['paleo','Paleo-Hebrew letters (Biblical Hebrew only)']]);
  const otLayout=nt?null:choice('OT edition layout',[['separate','Separate sections (MT, then LXX)'],['paired','Side by side (mapped verses)']]);
  const editionHint=make('p');editionHint.style.cssText='font-size:.9em;margin:.4rem 0 .65rem';editionHint.setAttribute('aria-live','polite');
  if(otLayout)report.insertBefore(otLayout.parentElement,l);report.insertBefore(editionHint,l);
  const showControl=(control,visible)=>{if(control){control.parentElement.hidden=!visible;control.disabled=!visible}};
- function syncPublicationScope(){if(statsOnly)return;const whole=/^(?:bible|whole bible|entire bible)$/i.test(input.value.trim());const both=!nt&&!whole&&editionChecks.every(x=>x[1].checked);sourceGroup.hidden=nt&&!whole;editions.hidden=whole||nt;showControl(bibleEdition,whole);showControl(otLayout,both);showControl(anchorEdition,both&&otLayout.value==='paired');const paired=both&&otLayout.value==='paired',layerComparison=preset.value==='parallel'&&checks.filter(c=>c.checked).length>1;columns.disabled=paired||layerComparison;columnsHint.textContent=paired?'Mapped MT/LXX already use aligned side-by-side columns. Choose separate sections for classic double-column text.':layerComparison?'The Parallel preset already displays layers side by side. Choose Study, Bible Reading or a single layer for classic double-column text.':'Applies to PDF reading and Study text. EPUB reflows to the reader’s display.';showControl(printMTScript,!whole&&!nt&&checks[0].checked&&editionChecks.some(([key,check])=>key==='mt'&&check.checked));editionHint.textContent=whole?'Whole Bible: choose one OT source under Publication layout. Use Bible Reading with Direct English only.':nt?'Greek New Testament is included automatically; choose the text layers above.':both?(otLayout.value==='paired'?'MT and LXX are shown side by side using mapped correspondences. Choose the native numbering under Publication layout.':'Both editions included: the complete MT selection appears first, followed by the complete LXX selection.'):editionChecks.some(([,c])=>c.checked)?'Only the checked OT edition is included, using its own native verse numbering.':'Select Hebrew/Aramaic MT, Greek LXX, or both.';}
+ function syncPublicationScope(){
+ if(statsOnly)return;
+ const whole=/^(?:bible|whole bible|entire bible)$/i.test(input.value.trim());
+ const scrollCheck=editionChecks.find(([key])=>key==='scroll')?.[1];
+ const scrollAvailable=!nt&&!whole&&/^Isaiah(?:\s|$)/i.test(input.value.trim());
+ if(scrollCheck){scrollCheck.closest('label').hidden=!scrollAvailable;scrollCheck.disabled=!scrollAvailable;if(!scrollAvailable)scrollCheck.checked=false}
+ const scroll=Boolean(scrollCheck?.checked&&!scrollCheck.disabled);
+ const both=!nt&&!whole&&['mt','lxx'].every(key=>editionChecks.find(x=>x[0]===key)?.[1].checked);
+ const mappedPair=both&&!scroll;
+ if(scroll&&otLayout)otLayout.value='separate';
+ sourceGroup.hidden=nt&&!whole;editions.hidden=whole||nt;showControl(bibleEdition,whole);showControl(otLayout,mappedPair);showControl(anchorEdition,mappedPair&&otLayout.value==='paired');
+ const paired=mappedPair&&otLayout.value==='paired',layerComparison=preset.value==='parallel'&&checks.filter(c=>c.checked).length>1;
+ columns.disabled=paired||layerComparison;
+ columnsHint.textContent=paired?'Mapped MT/LXX already use aligned side-by-side columns. Choose separate sections for classic double-column text.':layerComparison?'The Parallel preset already displays layers side by side. Choose Study, Bible Reading or a single layer for classic double-column text.':'Applies to PDF reading and Study text. EPUB reflows to the reader’s display.';
+ showControl(printMTScript,!whole&&!nt&&checks[0].checked&&editionChecks.some(([key,check])=>key==='mt'&&check.checked));
+ editionHint.textContent=whole?'Whole Bible: choose one OT source. Use Bible Reading with Direct English only.':nt?'Greek New Testament is included automatically; choose the text layers above.':scroll?'Great Isaiah Scroll is an independent witness. Selected editions are exported as separate sections; Scroll labels are transcription reference keys, not manuscript verse numbers. Text only, with noncommercial source terms.':both?(otLayout.value==='paired'?'MT and LXX are shown side by side using mapped correspondences. Choose the native numbering under Publication layout.':'Both editions included: the complete MT selection appears first, followed by the complete LXX selection.'):editionChecks.some(([,c])=>c.checked&&!c.disabled)?'Only the checked OT edition is included, using its own native reference labels.':'Select at least one available Scripture source.';
+ }
  input.addEventListener('input',syncPublicationScope);for(const [,checkbox] of editionChecks)checkbox.addEventListener('change',syncPublicationScope);if(otLayout)otLayout.onchange=syncPublicationScope;for(const check of checks)check.addEventListener('change',syncPublicationScope);
  const bookSummary=choice('Book introductions',[['no','Omit'],['yes','Include']]);
  const chapterSummary=choice('Chapter summaries',[['no','Omit'],['yes','Include']]);
@@ -2037,10 +2053,12 @@ function installConnections(){
  const statsBook=target.replace(/\s+\d+(?::\d+)?(?:\s*-\s*\d+(?::\d+)?)?$/,'').toLowerCase();
  const isNT=statsOnly?(/^(?:nt|new testament)$/i.test(target)||ntBooks.some(b=>b.toLowerCase()===statsBook)):nt;
  const statsEditions=statsMode==='both'?['mt','lxx']:[statsMode];
- const selected=statsOnly?(combined||!isNT?statsEditions.map(ed=>[ed,null,ed==='mt'?'Hebrew / Aramaic MT':'Greek LXX']):[['nt',null,'Greek NT']]):combined?[[bibleEdition.value,null,bibleEdition.value==='mt'?'Hebrew/Aramaic MT':'Greek LXX']]:nt?[['nt',null,'Greek NT']]:editionChecks.filter(x=>x[1].checked),layers=checks.map(x=>x.checked),include=connections.checked;
+ const selected=statsOnly?(combined||!isNT?statsEditions.map(ed=>[ed,null,ed==='mt'?'Hebrew / Aramaic MT':'Greek LXX']):[['nt',null,'Greek NT']]):combined?[[bibleEdition.value,null,bibleEdition.value==='mt'?'Hebrew/Aramaic MT':'Greek LXX']]:nt?[['nt',null,'Greek NT']]:editionChecks.filter(x=>x[1].checked&&!x[1].disabled),layers=checks.map(x=>x.checked),include=connections.checked;
+ const scrollSelected=selected.some(x=>x[0]==='scroll'),nativeSelected=selected.filter(x=>x[0]!=='scroll');
+ const includeIndexed=include&&nativeSelected.length>0;
  if(combined&&(preset.value!=='reading'||!layers[3]||layers.filter(Boolean).length!==1)){status.textContent='Whole Bible export requires Bible Reading mode with Direct English only.';return}
  const wantPaleo=!statsOnly&&!isNT&&!combined&&layers[0]&&selected.some(x=>x[0]==='mt')&&printMTScript?.value==='paleo';
- const parallel=selected.length===2&&otLayout?.value==='paired'||preset.value==='parallel'&&layers.filter(Boolean).length>1;
+ const parallel=!scrollSelected&&nativeSelected.length===2&&otLayout?.value==='paired'||preset.value==='parallel'&&layers.filter(Boolean).length>1;
  // The number of flowing text columns is independent of the preset and
  // selected layers. Do not nest them within side-by-side comparisons;
  // EPUB is reflowable and deliberately does not inherit PDF column layout.
@@ -2054,12 +2072,12 @@ function installConnections(){
  const wholeOT=combined||!isNT&&/^(?:ot|old testament)$/i.test(target);
  const wholeBook=!parsed&&!wholeNT&&!wholeOT;
  if(!target){status.textContent='Enter a supported Scripture passage, book, or Testament.';return}
- if(!selected.length){status.textContent='Choose Hebrew/Aramaic MT, Greek LXX, or both.';return}
+ if(!selected.length){status.textContent='Choose at least one available Scripture source.';return}
  if(!layers.some(Boolean)){status.textContent='Choose at least one text layer (for example, Direct English).';return}
  if(asEpub&&(manuscriptOption.value==='yes'||(otManuscriptOption&&otManuscriptOption.value!=='no')||mapOption.value==='yes'||timelineOption.value==='yes')){status.textContent='EPUB currently supports text and notes only. Turn off manuscript, map and timeline options.';return}
  const popup=asEpub||statsOnly?null:window.open('','_blank');if(!asEpub&&!statsOnly&&!popup){status.textContent='Allow popups to preview the report.';return}
  run.disabled=epub.disabled=true;status.textContent=statsOnly?'Calculating…':asEpub?'Preparing EPUB…':'Preparing preview…';if(statsOnly)report.querySelector('#db-statistics-results').replaceChildren();try{
- const d=asEpub||statsOnly?document.implementation.createHTMLDocument('DirectBible'):popup.document;d.title='DirectBible — '+target;const el=(tag,text)=>{const e=d.createElement(tag);if(text!==undefined)e.textContent=text;return e};
+ const d=asEpub||statsOnly?document.implementation.createHTMLDocument('DirectBible'):popup.document;d.title='DirectBible — '+target+(scrollSelected&&!nativeSelected.length?' — Great Isaiah Scroll':'');const el=(tag,text)=>{const e=d.createElement(tag);if(text!==undefined)e.textContent=text;return e};
  const style=el('style','html{color-scheme:only light;background:#fff}body{background:#fff;font:'+fontSize+'px/'+(compact?'1.35':'1.55')+' Georgia,"Noto Serif",serif;color:#222;max-width:'+(direction==='landscape'?'1050':'760')+'px;margin:2rem auto;padding:0 1rem}h1,h2{color:'+(monochrome?'#222':'#294c3d')+'}h2{font-size:1.15rem}small{display:block;font:11px system-ui;color:#555;text-transform:uppercase}section{break-inside:avoid;border-top:1px solid #bbb;padding:.7rem 0}.editions{display:grid;grid-template-columns:'+(parallel&&selected.length>1?'repeat(2,minmax(0,1fr))':'minmax(0,1fr)')+';gap:1.5rem}.layers.parallel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.layers p{margin:.45em 0;overflow-wrap:anywhere}.original-mt{direction:rtl;text-align:left;font-family:"Noto Serif Hebrew","SBL Hebrew",serif}footer{font:11px system-ui;margin-top:2rem;border-top:1px solid #bbb;padding-top:1rem}@page{size:'+paperSize+' '+direction+';margin:18mm}@media print{button{display:none}body{margin:0;padding:0;max-width:none}}');d.head.append(style);
  const cssString=value=>JSON.stringify(String(value).replace(/[\r\n\f]/g,' ')).replace(/</g,'\\3c ');
  const pageDecorations=(runningHeaders.value==='yes'?'@top-left{content:"AIDBT · DirectBible";font:9pt Georgia;color:#555}@top-right{content:'+cssString(target)+';font:9pt Georgia;color:#555}':'')+(pageNumbers.value==='yes'?'@bottom-center{content:counter(page);font:9pt Georgia;color:#555}':'');
@@ -2099,7 +2117,7 @@ function installConnections(){
  function rememberOT(ed,id,ref,book){const parts=id.split('/');if(parts.length<5)return;otReportRefs.set(id,{edition:ed,code:parts[2],chapter:parts[3],verse:parts[4],label:ref,book,oldGreek:parts[1]==='swete-old-greek'})}
  const totals=new Map(),seenStats=new Set(),missingOverviews=new Set(),shownOverviews=new Set();
  const segmenters=new Map();
- const wordCount=(text,edition,layer)=>{const locale=layer===0?(edition==='mt'?'he':'el'):'en';if(typeof Intl.Segmenter!=='function')return (text.match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}]*/gu)||[]).length;if(!segmenters.has(locale))segmenters.set(locale,new Intl.Segmenter(locale,{granularity:'word'}));let n=0;for(const part of segmenters.get(locale).segment(text))if(part.isWordLike)n++;return n};
+ const wordCount=(text,edition,layer)=>{const locale=layer===0?(['mt','scroll'].includes(edition)?'he':'el'):'en';if(typeof Intl.Segmenter!=='function')return (text.match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}]*/gu)||[]).length;if(!segmenters.has(locale))segmenters.set(locale,new Intl.Segmenter(locale,{granularity:'word'}));let n=0;for(const part of segmenters.get(locale).segment(text))if(part.isWordLike)n++;return n};
  function tally(ed,id,values){if(statistics.value!=='yes'||seenStats.has(ed+' '+id))return;seenStats.add(ed+' '+id);const n=totals.get(ed)||[0,0,0,0,0];n[0]++;values.forEach((v,i)=>{if(typeof v==='string')n[i+1]+=wordCount(v,ed,i)});totals.set(ed,n)}
  function overview(parent,book,ch,ed){const isBook=ch===null;if((isBook?bookSummary:chapterSummary).value!=='yes')return;
  const key=ed+' '+book+' '+(isBook?'book':ch);if(shownOverviews.has(key))return;shownOverviews.add(key);
@@ -2157,7 +2175,7 @@ function installConnections(){
  const first=parsed?+c:0,last=parsed?(end?(v&&!ev?first:+end):first):Infinity,from=v?+v:0,to=end?(v&&!ev?+end:ev?+ev:Infinity):v?+v:Infinity;
  if(last<first||(last===first&&to<from))throw Error('Invalid passage range');
  const wrapper=el('div');d.body.append(wrapper);
- const paired=!statsOnly&&selected.length===2&&otLayout?.value==='paired';
+ const paired=!statsOnly&&!scrollSelected&&nativeSelected.length===2&&otLayout?.value==='paired';
  if(paired){
  const anchor=anchorEdition.value,byId=new Map(idx.navigation.map(n=>[n.id,n]));
  const loadPart=async part=>{const path='ot/corpus/'+part.file;return comparisonResource(path,async()=>{const response=await fetch(path);if(!response.ok||!response.body)throw Error('Corpus part unavailable');const data=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json();if(!Array.isArray(data)||data.length!==part.count)throw Error('Incomplete corpus part');return data})};
@@ -2190,9 +2208,9 @@ function installConnections(){
  }
  if(!count)throw Error('No mapped passages available');
  }else{
- if(selected.length>1)wrapper.append(el('p','MT and LXX are printed as independent native selections, not as verse-aligned correspondences.'));
+ if(nativeSelected.length>1)wrapper.append(el('p','MT and LXX are printed as independent native selections, not as verse-aligned correspondences.'));
  let total=0;
- for(const [ed,,label] of selected){
+ for(const [ed,,label] of nativeSelected){
  const edition=el('div');edition.append(el('h2',label));wrapper.append(edition);
  const content=textFlow();edition.append(content);
  for(const [name,code] of books){
@@ -2219,6 +2237,41 @@ function installConnections(){
  if(!total)throw Error('No available OT records for this selection.');
  }
  };
+ const renderScroll=async()=>{
+ const module=await import(new URL('isaiah-scroll/reader.mjs',location.href).href);
+ const source=await comparisonResource('scroll-publication-source',()=>comparisonJSON('isaiah-scroll/source.json'));
+ if(source.id!=='ETCBC/dss'||source.edition!=='Text-Fabric 2.0'||source.commit!=='f051578775b77b36164cfa16c402563d7d211a55'||source.license!=='CC BY-NC 4.0')throw Error('The pinned Great Isaiah Scroll transcription and license could not be verified.');
+ const rows=await module.loadIsaiahPublication(target);
+ const wrapper=el('div');wrapper.className='scroll-publication';d.body.append(wrapper);
+ wrapper.append(el('h2','Hebrew Great Isaiah Scroll (1QIsaᵃ)'),el('p','Independent manuscript witness · noncommercial text export. Canonical Isaiah labels are navigation keys for the pinned transcription, not ancient manuscript verse numbers. No MT or LXX text is substituted. Square brackets mark restored text; # and ? mark uncertainty. Ancient insertions, deletions and corrections retain the original transcription marks. Transliteration is consonantal; vowels are not reconstructed.'));
+ const content=textFlow();wrapper.append(content);
+ if(!parsed||contentsOption.value==='yes')bookStart(content,'Isaiah — Great Isaiah Scroll','scroll');
+ d.head.append(el('style','.original-scroll{direction:rtl;text-align:left;font-family:"Noto Serif Hebrew","SBL Hebrew",serif}.scroll-reading-paragraph{margin:0 0 .65em;orphans:2;widows:2}.scroll-transcription-gap{font-size:.9em;color:#555;border-inline-start:2px solid #aaa;padding-inline-start:.55em}.scroll-verse-block{break-inside:avoid}'));
+ let prevChapter=0,paragraph=null;
+ const wantOverview=bookSummary.value==='yes'||chapterSummary.value==='yes';
+ if(wantOverview)missingOverviews.add('Isaiah (Great Isaiah Scroll-specific introductions or summaries)');
+ for(const r of rows){
+   if(r.chapter!==prevChapter){const h=el('h2','Isaiah '+r.chapter+' · Great Isaiah Scroll');h.className='chapter-heading';content.append(h);prevChapter=r.chapter;paragraph=null}
+   if(r.missing){paragraph=null;const gap=el('p',r.ref+' — no transcribed text in the pinned Great Isaiah Scroll edition. No other witness was substituted.');gap.className='scroll-transcription-gap';content.append(gap);continue}
+   tally('scroll',r.id,r.values);
+   const noteID='note-source-'+r.id;
+   addNotes('scroll',r.ref,noteID,['Transcription location: '+r.location,...r.notes]);
+   if(reading){
+     if(!paragraph){paragraph=el('p');paragraph.className='scroll-reading-paragraph';if(readingLayer===0){paragraph.dir='rtl';paragraph.lang='hbo';paragraph.classList.add('original-scroll')}content.append(paragraph)}
+     if(paragraph.childNodes.length)paragraph.append(' ');
+     const span=el('span');span.id='verse-scroll-'+r.ref;
+     const noteAnchor=el('span');noteAnchor.id=noteID;span.append(noteAnchor);
+     if(verseNumbers.value==='yes'){const n=el('sup',String(r.verse));n.className='verse-number';if(readingLayer===0)n.dir='ltr';span.append(n,' ')}
+     const value=el('span',r.values[readingLayer]);if(readingLayer===0){value.dir='rtl';value.lang='hbo';span.dir='rtl'}else if(readingLayer===1)value.lang='hbo-Latn';span.append(value);paragraph.append(span);
+   }else{
+     const section=el('section');section.id=noteID;section.className='scroll-verse-block';section.append(el('h3',r.ref+' · 1QIsaᵃ'),el('small',r.location));
+     const grid=el('div');grid.className='layers'+(preset.value==='parallel'?' parallel':'');
+     r.values.forEach((value,i)=>{if(!layers[i])return;const p=el('p'),span=el('span',value);p.append(el('small',['Original Hebrew (marked transcription)','Consonantal transliteration','AIDBT Literal English','AIDBT Direct English'][i]),span);if(i===0){p.classList.add('original-scroll');span.dir='rtl';span.lang='hbo'}else if(i===1)span.lang='hbo-Latn';grid.append(p)});
+     section.append(grid);content.append(section);
+   }
+ }
+ if(!rows.some(r=>!r.missing))wrapper.append(el('p','No Scroll Scripture text is available for this selection.'));
+ };
  if(combined){
  const idx=await comparisonResource('ot-index',()=>comparisonJSON('ot/corpus/index.json'));
  const expected={Gen:50,Exod:40,Lev:27,Num:36,Deut:34,Josh:24,Judg:21,Ruth:4,'1Sam':31,'2Sam':24,'1Kgs':22,'2Kgs':25,'1Chr':29,'2Chr':36,Ezra:10,Neh:13,Esth:10,Job:42,Ps:150,Prov:31,Eccl:12,Song:8,Isa:66,Jer:52,Lam:5,Ezek:48,Dan:12,Hos:14,Joel:4,Amos:9,Obad:1,Jonah:4,Mic:7,Nah:3,Hab:3,Zeph:3,Hag:2,Zech:14,Mal:3};
@@ -2229,7 +2282,7 @@ function installConnections(){
  if(incomplete.length)throw Error('Whole Bible unavailable: the installed OT corpus is incomplete ('+incomplete.join(', ')+'). Install the completed verified corpus first.');
  d.body.append(el('h1','Old Testament — '+bibleEdition.value.toUpperCase()));await renderOT();
  const heading=el('h1','New Testament');heading.style.breakBefore='page';d.body.append(heading);await renderNT();
- }else if(isNT)await renderNT();else await renderOT();
+ }else if(isNT)await renderNT();else{if(nativeSelected.length)await renderOT();if(scrollSelected)await renderScroll()}
  if(statsOnly){
  const output=report.querySelector('#db-statistics-results'),number=n=>n.toLocaleString();
  const table=make('table');table.style.cssText='width:100%;border-collapse:collapse;font-size:.9em';
@@ -2248,7 +2301,8 @@ function installConnections(){
  contents.append(el('h2','Contents'));const list=el('ol');for(const book of bookEntries){const li=el('li'),link=el('a',book.label+(selected.length>1?' ('+book.edition.toUpperCase()+')':''));link.href='#'+book.id;li.append(link);list.append(li)}contents.append(list);
  }else contents.remove();
  if(notesOption.value==='yes'){const section=el('div');section.className='publication-notes';section.append(el('h2','Translation notes'),el('p','Editorial notes from the installed source-specific translation data; not Scripture.'));if(!publicationNotes.length)section.append(el('p','No translation notes for the selected records.'));for(const n of publicationNotes){const p=el('p'),label=n.ref+' ('+n.ed.toUpperCase()+')';if(d.getElementById(n.anchor)){const link=el('a',label);link.href='#'+encodeURIComponent(n.anchor);p.append(link)}else p.append(label);p.append(' — '+n.note);section.append(p)}d.body.append(section);}
- if(include){const section=el('div');section.append(el('h2','Scripture connections'),el('p','Existing indexed connections; editorial categories remain under review.'));
+ if(include&&scrollSelected&&!includeIndexed)d.body.append(el('p','The existing Scripture connection index applies to the MT/LXX and NT. No witness-specific Scroll connections are asserted in this export.'));
+ if(includeIndexed){const section=el('div');section.append(el('h2','Scripture connections'),el('p','Existing indexed connections; editorial categories remain under review.'+(scrollSelected?' These links use MT/LXX and NT references, not independent Scroll wording.':'')));
  const scope=(wholeNT||wholeOT)?scriptureConnections:matches(target.replace(/[–—]/g,'-'));
  const appendRef=(p,reference,edition='nt')=>{const id='verse-'+(edition==='nt'?'':edition+'-')+reference;if(d.getElementById(id)){const link=el('a',reference);link.href='#'+encodeURIComponent(id);p.append(link)}else p.append(reference)};
  for(const row of scope){const p=el('p');appendRef(p,row[0]);p.append(' ↔ ');appendRef(p,row[1],'mt');if(row[2]!==row[1]||d.getElementById('verse-lxx-'+row[2])){p.append(' · LXX ');appendRef(p,row[2],'lxx')}p.append(' · '+(row[4]||'Candidate')+' — '+row[3]);section.append(p);
@@ -2256,7 +2310,7 @@ function installConnections(){
  }if(!scope.length)section.append(el('p','No indexed connections for this selection.'));d.body.append(section)}
  if(missingOverviews.size){const note=el('p','Requested editorial material unavailable or not mapped to native numbering: '+[...missingOverviews].join('; '));d.body.append(note)}
  if(statistics.value==='yes'){const section=el('div');section.append(el('h2','Scripture statistics'),el('p','Counts use Unicode word segmentation of distinct exported native verse records; excludes notes and references. Mapped groups may extend beyond the selected range.'));
- for(const [ed,n] of totals){section.append(el('h3',({nt:'Greek NT',mt:'Hebrew / Aramaic MT',lxx:'Greek LXX'})[ed]),el('p','Native verse records: '+n[0]+' · Original words: '+n[1]+' · Transliteration: '+n[2]+' · Literal English: '+n[3]+' · Direct English: '+n[4]),el('p','English-to-original word ratio: literal '+(n[1]?(n[3]/n[1]).toFixed(2):'—')+' · direct '+(n[1]?(n[4]/n[1]).toFixed(2):'—')))}d.body.append(section)}
+ for(const [ed,n] of totals){section.append(el('h3',({nt:'Greek NT',mt:'Hebrew / Aramaic MT',lxx:'Greek LXX',scroll:'Great Isaiah Scroll (1QIsaᵃ)'})[ed]),el('p','Native verse records: '+n[0]+' · Original words: '+n[1]+' · Transliteration: '+n[2]+' · Literal English: '+n[3]+' · Direct English: '+n[4]),el('p','English-to-original word ratio: literal '+(n[1]?(n[3]/n[1]).toFixed(2):'—')+' · direct '+(n[1]?(n[4]/n[1]).toFixed(2):'—')))}d.body.append(section)}
  const studySection=(title)=>{const section=el('div');section.append(el('h2',title));d.body.append(section);return section};
  const optional=async(title,enabled,build)=>{if(!enabled)return;const section=studySection(title);if(!nt&&!combined){section.append(el('p','Not available for OT exports yet.'));return}try{await build(section)}catch(error){section.append(el('p','Unavailable: '+error.message))}};
  const refKeys=new Set(reportRefs.map(r=>r.slug+'.'+r.chapter+'.'+r.verse));
@@ -2303,7 +2357,8 @@ function installConnections(){
  if(missing.length)section.append(el('p','Missing or partial references: '+missing.join(', ')));
  for(const [label,url] of [['Codex Sinaiticus Project','https://codexsinaiticus.org/'],['Theosis Library','https://theosislibrary.com/sources/'],['CC BY-NC-SA 3.0 (derived transcription index)','https://creativecommons.org/licenses/by-nc-sa/3.0/']]){const a=el('a',label);a.href=url;section.append(a,' · ')}
  });
- if(!nt&&!combined&&otManuscriptOption.value!=='no'){
+ if(!nt&&!combined&&otManuscriptOption.value!=='no'&&scrollSelected){d.body.append(el('p','Great Isaiah Scroll: textual column and line references are available in the witness notes; no manuscript photograph or photographic crop is exported.'));}
+ if(!nt&&!combined&&nativeSelected.length&&otManuscriptOption.value!=='no'){
  const section=studySection('Old Testament manuscripts');
  section.append(el('p','Native references and candidate manuscript locations. Approximate indexing is not a certified verse transcription. Photographs are linked to their sources, not embedded in this report.'));
  const link=(label,url)=>{const a=el('a',label);a.href=url;return a};
@@ -2334,10 +2389,11 @@ function installConnections(){
  }
  const attribution=el('div');attribution.className='source-attribution';attribution.append(el('h2','Source acknowledgments'),el('p','AI Direct Bible Translation (AIDBT) · DirectBible · AI-assisted translation and editorial project.'));
  const credit=(text,links)=>{const p=el('p',text+' ');links.forEach(([label,url],i)=>{if(i)p.append(' · ');const link=el('a',label);link.href=url;p.append(link)});attribution.append(p)};
- const relatedIncluded=include&&relatedText.value==='text';
+ const relatedIncluded=includeIndexed&&relatedText.value==='text';
  if(nt||combined||relatedIncluded)credit('Greek NT: SBL Greek New Testament (SBLGNT), © 2010 Society of Biblical Literature and Logos Bible Software, CC BY 4.0; apparatus sigla omitted. Supplementary data: STEPBible TAGNT, CC BY 4.0, adapted for word alignment.',[['SBLGNT','https://github.com/Faithlife/SBLGNT'],['STEPBible','https://github.com/STEPBible/STEPBible-Data'],['CC BY 4.0','https://creativecommons.org/licenses/by/4.0/']]);
  if(((!nt||combined)&&selected.some(x=>x[0]==='mt'))||(nt&&relatedIncluded))credit('Hebrew/Aramaic MT: Westminster Leningrad Codex (WLC), public-domain text; Open Scriptures Hebrew Bible annotations, CC BY 4.0. Original work of the Open Scriptures Hebrew Bible.',[['OSHB','https://github.com/openscriptures/morphhb/tree/db6c5c9b46b8f39346f10915ddb1a70dcd429901'],['CC BY 4.0','https://creativecommons.org/licenses/by/4.0/']]);
  if(((!nt||combined)&&selected.some(x=>x[0]==='lxx'))||(nt&&relatedIncluded))credit('Greek OT: H. B. Swete, The Old Testament in Greek; First1KGreek digital source adaptation, CC BY-SA 4.0, with OpenLXX Ecclesiastes source (CC0 1.0). Native references preserved; Daniel uses Old Greek.',[['First1KGreek','https://github.com/OpenGreekAndLatin/First1KGreek/tree/eb81494731fd632f582c4b94634127bdbd596b43'],['CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/'],['Source inventory','https://github.com/darethehair/DGTBible-OT/blob/baf09f220da4b60f8fcd652b19c38b492c95e91b/docs/SOURCE-PINS.md']]);
+ if(scrollSelected)credit('Great Isaiah Scroll (1QIsaᵃ): ETCBC/dss Text-Fabric 2.0, Martin G. Abegg Jr., James E. Bowley and Edward M. Cook; ETCBC conversion by Jarod Jacobs, Martijn Naaijer and Dirk Roorda. CC BY-NC 4.0, noncommercial use only. DirectBible extracts and orders the independent source rows, adds consonantal transliteration and original Literal and Direct English translations and notes; no manuscript images are included. Pinned revision f051578775b77b36164cfa16c402563d7d211a55.',[['Pinned transcription','https://github.com/ETCBC/dss/tree/f051578775b77b36164cfa16c402563d7d211a55/tf/2.0'],['CC BY-NC 4.0','https://creativecommons.org/licenses/by-nc/4.0/']]);
  try{const provenance=await comparisonResource('report-provenance',()=>comparisonJSON('reader-provenance.json'));const pins=[];for(const key of ['nt','ot'])if(provenance[key]?.revision)pins.push(key.toUpperCase()+' '+provenance[key].revision);if(pins.length)attribution.append(el('p','Scripture snapshot: '+pins.join(' · ')));else attribution.append(el('p','Scripture snapshot revision unavailable.'))}catch{attribution.append(el('p','Scripture snapshot revision unavailable in this installation.'))}
  let fontPackage;
  if(usedPaleo){
@@ -2357,7 +2413,7 @@ function installConnections(){
    credit('Paleo-Hebrew is a letter-shape projection of the Hebrew MT, not a facsimile or different textual witness. Biblical Aramaic is unchanged. Font: Noto Sans Phoenician, © The Noto Project Authors, SIL Open Font License 1.1.',[['Noto Sans Phoenician','https://github.com/notofonts/phoenician'],['OFL 1.1','https://openfontlicense.org/open-font-license-official-text/']]);
  }
  credit('Project and further source details:',[['DirectBible','https://github.com/darethehair/DirectBible']]);d.body.append(attribution);
- d.body.append(el('footer','Experimental report · '+paperSize+' · '+direction+' · '+new Date().toISOString().slice(0,10)+' · '+document.title+' · Source and redistribution notices must be checked before sharing.'));if(asEpub){const {downloadPublication}=await import(new URL('epub.mjs',location.href).href);downloadPublication(d,target,fontPackage?{paleo:fontPackage}:undefined);status.textContent='EPUB download prepared.';}else{if(d.fonts?.ready)await d.fonts.ready;print.disabled=false;status.textContent='Preview opened in a new tab. Page margin headers and numbering require browser support.';}
+ d.body.append(el('footer','Experimental report · '+paperSize+' · '+direction+' · '+new Date().toISOString().slice(0,10)+' · '+document.title+' · Source and redistribution notices must be checked before sharing.'));if(asEpub){const {downloadPublication}=await import(new URL('epub.mjs',location.href).href);downloadPublication(d,scrollSelected&&!nativeSelected.length?target+' — Great Isaiah Scroll':target,{...(fontPackage?{paleo:fontPackage}:{}),...(scrollSelected?{scrollText:true}: {})});status.textContent='EPUB download prepared.';}else{if(d.fonts?.ready)await d.fonts.ready;print.disabled=false;status.textContent='Preview opened in a new tab. Page margin headers and numbering require browser support.';}
  }catch(error){status.textContent=error.message;if(popup&&!popup.closed){popup.document.body.replaceChildren();const message=popup.document.createElement('p');message.textContent='Report not generated: '+error.message;popup.document.body.append(message)}}finally{run.disabled=epub.disabled=false}
  }
  };

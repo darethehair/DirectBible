@@ -10,6 +10,7 @@ import {gunzipSync} from 'node:zlib';
 import {verifyFinalReaderParity} from './reader-parity-final.test.mjs';
 import {verifyCorrectedStreams} from '../official-stream.test.mjs';
 import {verifyOfflineWelcomeIntro} from '../welcome-intro.test.mjs';
+import {verifyOfflineScrollPublication} from '../scroll-publication-browser.test.mjs';
 // Runs on the exact final staged app after the existing native/editorial and
 // live narration tests. Does not modify or replace any of those checks.
 console.log(execFileSync(process.execPath,['integration/offline/model-files.test.mjs'],{encoding:'utf8'}).trim());
@@ -105,6 +106,7 @@ try{
   const about=qs.getByRole('link',{name:'About DirectBible',exact:true});
   const popPromise=q.waitForEvent('popup');await about.click();const pop=await popPromise;
   try{await pop.getByRole('heading',{name:'Dedication',exact:true}).waitFor({timeout:30000});assert.match(await pop.locator('#dedication').innerText(),/Soli Deo Gloria/)}finally{await pop.close()}
+  await verifyOfflineScrollPublication(q,root);
   await q.goto(root+'#verses?'+new URLSearchParams({ref:'Genesis 1:1, Jude 1:1',reading:'parallel',scroll:'off'}));
   await q.locator('#cc-selection').filter({hasText:/^2 distinct native verses/}).waitFor({timeout:30000});
   await q.waitForFunction(()=>document.querySelectorAll('#cc-cards article .native-fragment').length===2,null,{timeout:30000});

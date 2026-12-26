@@ -1,7 +1,8 @@
 // Exercise an independent EPUB reading engine with the actual exported files.
 import {chromium} from "playwright";
 import assert from "node:assert/strict";
-import {readFileSync,mkdirSync} from "node:fs";
+import {readFileSync,mkdirSync,readdirSync} from "node:fs";
+import {execFileSync} from "node:child_process";
 import {join} from "node:path";
 import {createRequire} from "node:module";
 const require=createRequire(import.meta.url);
@@ -10,6 +11,12 @@ assert.ok(["integration","full"].includes(level),"Invalid EPUB rendering tier");
 const root=process.env.DIRECTBIBLE_EPUB_DIR;
 assert.ok(root,"Missing EPUB test directory");
 mkdirSync("epub-render-audit",{recursive:true});
+if(level==="full"){
+ // The workflow already downloads and verifies the pinned validator.
+ const jars=d=>readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?jars(join(d,e.name)):e.name==="epubcheck.jar"?[join(d,e.name)]:[]);
+ const installed=jars(join(root,"validator"));assert.equal(installed.length,1,"Pinned EPUBCheck jar not found");
+ for(const sample of ["Isaiah-Scroll","Isaiah-Scroll-2-9-11"])execFileSync("java",["-Xmx2g","-jar",installed[0],"--failonwarnings","--quiet","--json",join("epub-render-audit",sample+"-epubcheck.json"),join(root,sample+".epub")],{stdio:"inherit"});
+}
 const browser=await chromium.launch({headless:true});
 try {
  for(const [name,needle,chapter,rtl] of [
@@ -17,8 +24,10 @@ try {
   ["Hebrews-2-9","Hebrews","Hebrews",false],
   ["Genesis-1-1-3","Genesis","Genesis",true],
   ["Bible-mt","Genesis","Genesis 1",false],
-  ["Bible-lxx","Genesis","Genesis 1",false]
- ].filter(([name])=>level==="full"||!name.startsWith("Bible-"))){
+  ["Bible-lxx","Genesis","Genesis 1",false],
+  ["Isaiah-Scroll-2-9-11","Isaiah 2:9","Isaiah 2 · Great Isaiah Scroll",true],
+  ["Isaiah-Scroll","Isaiah 1","Isaiah 1 · Great Isaiah Scroll",false]
+ ].filter(([name])=>level==="full"||(!name.startsWith("Bible-")&&!name.startsWith("Isaiah-Scroll")))){
   const page=await browser.newPage({viewport:{width:800,height:1000}});
   try {
    await page.setContent('<html><body><div id="reader"></div></body></html>');
@@ -39,11 +48,12 @@ try {
     if(!rendered.some(x=>x.text.includes(needle)))throw Error("Missing rendered text "+needle);
     if(rtl&&!rendered.some(x=>x.rtl))throw Error("RTL not rendered");
     let navigated=false;
-    if(name==="John-1-2"||name.startsWith("Bible-")){
-     const next=toc.find(x=>x.label.trim()===(name==="John-1-2"?"John 2":"Revelation 22"));
+    if(name==="John-1-2"||name.startsWith("Bible-")||name==="Isaiah-Scroll"){
+     const destination=name==="John-1-2"?"John 2":name==="Isaiah-Scroll"?"Isaiah 66 · Great Isaiah Scroll":"Revelation 22";
+     const next=toc.find(x=>x.label.trim()===(destination));
      if(!next)throw Error("Missing navigation destination");
      await rendition.display(next.href);
-     if(!contents().some(x=>x.text.includes(name==="John-1-2"?"John 2":"Revelation 22")))throw Error("Destination did not render");
+     if(!contents().some(x=>x.text.includes(destination)))throw Error("Destination did not render");
      navigated=true;
      await rendition.display(target.href);
     }

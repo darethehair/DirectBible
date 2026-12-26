@@ -35,15 +35,18 @@ with zipfile.ZipFile(sys.argv[1]) as z:
                 links+=1
     toc=docs['nav.xhtml'].findall('.//x:a',ns)
     assert [a.get('href') for a in toc]==spine
-    nt=ot=rtl=0; chapters=[]; texts=[]
+    nt=ot=rtl=scroll=scroll_gaps=0; chapters=[]; texts=[]
     for p in spine:
         d=docs[p]
         for e in d.iter():
             cls=e.get('class','').split()
             if 'reading-paragraph' in cls: nt+=sum(1 for v in e.findall('x:span',ns) if v.get('id'))
             if 'ot-reading-paragraph' in cls: ot+=sum(1 for v in e.findall('x:span',ns) if v.get('id'))
+            if 'scroll-reading-paragraph' in cls: scroll+=sum(1 for v in e.findall('x:span',ns) if v.get('id'))
+            if 'scroll-verse-block' in cls: scroll+=1
+            if 'scroll-transcription-gap' in cls: scroll_gaps+=1
             if 'chapter-heading' in cls: chapters.append(''.join(e.itertext()))
             if e.get('dir')=='rtl': rtl+=1
         if len(texts)<10: texts.append(' '.join(d.itertext()))
     # Preserve short note exports in full; cap the diagnostic JSON for whole Bibles.
-    print(json.dumps(dict(nt=nt,ot=ot,rtl=rtl,chapters=chapters,sections=len(spine),internalLinks=links,text=' '.join(texts)[:100000]),ensure_ascii=False))
+    print(json.dumps(dict(nt=nt,ot=ot,scroll=scroll,scrollGaps=scroll_gaps,rtl=rtl,chapters=chapters,sections=len(spine),internalLinks=links,text=' '.join(texts)[:100000]),ensure_ascii=False))
