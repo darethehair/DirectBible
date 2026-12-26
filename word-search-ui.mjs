@@ -41,7 +41,7 @@ const css=el('style',`
 #db-word-search .ws-coverage{font-size:.9rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.25rem .6rem;padding:.4rem 0}
 @media(max-width:550px){#db-word-search{width:96vw;padding:.65rem}#db-word-search button,#db-word-search select{min-height:44px}#db-word-search .ws-coverage{grid-template-columns:1fr}}
 `);document.head.append(css);
-const title=el('div',undefined,'ws-bar');title.append(el('h2','Word Study / Concordance'),btn('Done',()=>dialog.close()));dialog.append(title);
+const title=el('div',undefined,'ws-bar');title.append(el('h2','Word Study / Concordance'),btn('Done',dismiss));dialog.append(title);
 const form=el('form'),query=el('input');query.type='search';query.id='db-word-query';query.placeholder='Word, exact phrase or dictionary ID';query.setAttribute('aria-label','Word or phrase');query.required=true;
 const mode=el('select');mode.id='db-word-type';mode.setAttribute('aria-label','Search type');for(const k of ['all','direct','literal','original','transliteration','identity']){const o=el('option',layerNames[k]);o.value=k;mode.append(o)}
 const row=el('div',undefined,'ws-actions');const submit=el('button','Search');submit.type='submit';const cancel=btn('Cancel search',()=>worker?.postMessage({event:'cancel',id:seq}));cancel.disabled=true;row.append(mode,submit,cancel);
@@ -61,7 +61,52 @@ function begin(){
 }
 form.addEventListener('submit',e=>{e.preventDefault();begin()});
 function page(n){offset=n;results.replaceChildren(el('p','Loading results…'));positions.clear();getWorker().postMessage({event:'page',id:seq,offset:n})}
-function go(id){dialog.close();location.hash=route(id)}
+// The modal has its own joint-session-history entry, without replacing the
+// shareable passage URL. Going Back from a verse therefore restores the exact
+// existing results DOM (including paged/aligned results), not a fresh search.
+let savedView=null,dismissPending=false;
+const inHistory=()=>history.state?.dbWordSearch===true;
+function rememberView(){
+ savedView={scroll:dialog.scrollTop,focus:dialog.contains(document.activeElement)?document.activeElement:null};
+}
+function showSearch(restore=false){
+ if(dialog.open)return;
+ dialog.showModal();
+ if(restore&&savedView){
+  if(savedView.focus?.isConnected&&dialog.contains(savedView.focus))savedView.focus.focus({preventScroll:true});
+  dialog.scrollTop=savedView.scroll;
+ }else query.focus();
+}
+function dismiss(){
+ if(!dialog.open||dismissPending)return;
+ rememberView();
+ if(inHistory()){
+  dismissPending=true;history.back();
+ }else dialog.close();
+}
+function restoreHistory(){
+ dismissPending=false;
+ if(inHistory())showSearch(true);
+ else if(dialog.open){rememberView();dialog.close()}
+}
+window.addEventListener('popstate',restoreHistory);
+// A focused input[type=search] may consume Escape before the browser emits
+// the dialog cancel event. Capture it before that native input action or any
+// background chart/reader shortcuts, using exactly the Done history path.
+function escapeSearch(e){
+ if(e.key!=='Escape'||!dialog.open||e.isComposing)return;
+ e.preventDefault();e.stopImmediatePropagation();dismiss();
+}
+window.addEventListener('keydown',escapeSearch,true);
+dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss()});
+function go(id){
+ rememberView();dialog.close();
+ const target=route(id);
+ // A result that is already the current URL still needs a separate entry so
+ // the browser's Back action restores the modal rather than skipping it.
+ if(location.hash===target)history.pushState(null,'',location.href);
+ else location.hash=target;
+}
 function renderHit(hit){
  const ref=reference(hit.id),card=el('article',undefined,'ws-card');card.dataset.nativeId=hit.id;
  const link=el('a',ref.label+' · '+labels[ref.w]);link.href=route(hit.id);link.onclick=e=>{e.preventDefault();go(hit.id)};
@@ -125,9 +170,14 @@ function renderAligned(target,w,row,ref){
 }
 function open(value=null,type=null,witness=null){
  if(value!==null){query.value=value;if(type)mode.value=type;if(witness)Object.entries(checks).forEach(([k,c])=>c.checked=k===witness);begin()}
- if(!dialog.open)dialog.showModal();query.focus();
+ if(!inHistory())history.pushState({...history.state,dbWordSearch:true},'',location.href);
+ showSearch();
+ query.focus();
 }
 window.dbOpenWordSearch=open;
+// Reloading a modal entry can reopen the form; only live in-memory results
+// are restored, never silently re-run a query.
+if(inHistory())showSearch(true);
 // The picker is available even with only the optional compact search package
 // prepared offline. Do not add another fixed control to reader pages.
 const picker=document.getElementById('picker'),pickerTitle=document.getElementById('picker-title');
@@ -138,6 +188,9 @@ if(picker&&pickerTitle&&!document.getElementById('db-picker-word-search')){
 function mount(){
  try{
   const d=reader.contentDocument,bar=d?.getElementById('db-settings-tools');if(!bar||d.getElementById('db-unified-word-search'))return;
+  // Handle Escape if focus is still in the embedded reader during opening.
+  // When the search is closed, native reader keyboard handling is unchanged.
+  d.defaultView.addEventListener('keydown',escapeSearch,true);
   const b=d.createElement('button');b.type='button';b.id='db-unified-word-search';b.textContent='Word Study / Concordance';b.onclick=()=>open();
   const label=bar.querySelector('.db-settings-label');if(label)label.after(b);else bar.prepend(b);
   // The primary concordance is whole-Bible. Keep a clearly scoped local
