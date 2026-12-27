@@ -228,6 +228,17 @@ try{
  await q.waitForFunction(()=>document.querySelector('#oa-map image')?.dataset.loaded==='true',{},{timeout:30000});
  assert.ok(await q.locator('#oa-detail a[data-native-id]').count());
  console.log('Disconnected OT atlas map, relief and native links verified');
+ await q.goto(root+'#charts/ot-atlas/state?period=joshua&ref=Josh%2F20%2F8&witness=mt');
+ await q.locator('#oa-map .oa-territory-hit').first().waitFor({timeout:30000});
+ assert.equal(await q.locator('.oa-territory-hit').count(),13);
+ assert.equal(await q.locator('#oa-place-list [data-city]').count(),48);
+ await q.waitForFunction(()=>document.querySelector('#oa-map image')?.dataset.loaded==='true',{},{timeout:30000});
+ await q.locator('#oa-place-list [data-city="lev-a0cd098"]').click();
+ assert.match(await q.locator('#oa-detail').innerText(),/Disputed proposal/);
+ await q.locator('#oa-detail a[data-native-id="mt/wlc/Josh/20/8"]').first().click();
+ await ff.getByText(/Bezer in the wilderness/i).filter({visible:true}).first().waitFor({timeout:30000});
+ console.log('Disconnected Joshua territory polygons, relief, alternate city proposals and native Scripture link verified');
+
  await q.goto(root+'#charts/manuscripts/leningrad');await q.getByRole('heading',{name:'Leningrad Codex',exact:true}).waitFor({timeout:30000});await q.locator('#bm-profile').getByText('Photographs rights-blocked',{exact:true}).waitFor();
  console.log('Unified offline core and optional Scroll photographs verified in disconnected new page; actual NT, MT, LXX, Scroll and manuscript catalogue');
  await q.goto(root+'#nt/jude/1?view=compact');await verifyDownloadedPlayback(q,root);

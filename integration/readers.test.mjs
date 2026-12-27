@@ -667,6 +667,10 @@ self.onmessage=({data:d})=>{
  await linkPage.goto(root+"#ot/genesis/1?view=compact&reading=parallel");
  await linkPage.waitForFunction(()=>document.querySelector("#reader")?.contentDocument?.querySelectorAll("#compact-prose section[data-db-paragraph-layout]").length===2,null,{timeout:60000});
  const otProse=()=>typography.locator("#compact-prose > section").evaluateAll(sections=>sections.map(s=>{const copy=s.cloneNode(true);copy.querySelectorAll("button").forEach(x=>x.remove());return {paragraphs:s.querySelectorAll(":scope > p").length,text:copy.textContent}}));
+ for(const section of await typography.locator('#compact-prose > section').all()){
+  const starts=await section.locator('.db-quote-prefix').evaluateAll(ps=>ps.map(p=>p.closest('[data-db-compact-verse-id]').dataset.dbCompactVerseId.split('/').at(-1)));
+  assert.deepEqual(starts,['3','6','9','11','14','20','22','24','26','28','29'],"Genesis creation series must treat all eleven divine utterances consistently");
+ }
  await verifyQuoteMargin('[data-db-compact-verse-id="mt/wlc/Gen/1/14"]');
  await verifyQuoteMargin('[data-db-compact-verse-id="lxx/swete/Gen/1/14"]');
  const beforeParagraphs=await otProse();

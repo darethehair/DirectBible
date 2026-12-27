@@ -98,6 +98,34 @@ export async function verifyOTAtlas(browser,root){
   await p.goto(root+'#charts/ot-atlas/state?place=tel-abib');await chart.locator('#oa-detail h2').filter({hasText:/Tel-abib/}).waitFor();
   assert.ok(await chart.locator('#oa-detail a[data-native-id="mt/wlc/Ezek/3/15"]').count());assert.equal(await chart.locator('#oa-detail a[data-native-id^="lxx/"]').count(),0);
  }
+ // Historical allocations are the same terrain atlas, not a separate image.
+ await p.goto(root+'#charts/ot-atlas/state?period=joshua&ref=Josh%2F20%2F8&witness=mt');
+ await chart.locator('.oa-territory-hit').first().waitFor({timeout:60000});
+ assert.equal(await chart.locator('.oa-territory-hit').count(),13);
+ assert.equal(await chart.locator('#oa-place-list [data-region]').count(),14);
+ assert.equal(await chart.locator('#oa-place-list [data-city]').count(),48);
+ assert.equal(await chart.locator('#oa-map [data-city]').count(),21);
+ assert.match(await chart.locator('#oa-place-list [data-city="lev-a0cd098"]').innerText(),/Bezer.*passage match/);
+ await chart.locator('#oa-place-list [data-region="benjamin"]').click();
+ assert.match(await chart.locator('#oa-detail h2').innerText(),/Benjamin/);
+ await chart.locator('#oa-plus').click();const viewport=(await chart.locator('#oa-map').getAttribute('viewBox')).split(' ').map(Number);
+ await p.reload();await chart.locator('#oa-map .oa-territory-hit').first().waitFor({timeout:60000});
+ assert.match(await chart.locator('#oa-detail h2').innerText(),/Benjamin/);
+ assert.ok((await chart.locator('#oa-map').getAttribute('viewBox')).split(' ').every((x,i)=>Math.abs(Number(x)-viewport[i])<.02));
+ await chart.locator('#oa-fill').uncheck();assert.equal(await chart.locator('path[data-region="benjamin"]').getAttribute('fill'),'none');
+ await chart.locator('#oa-boundary').uncheck();assert.equal(await chart.locator('.oa-territory-hit').count(),0);
+ await chart.locator('#oa-boundary').check();await chart.locator('#oa-fill').check();
+ await chart.locator('#oa-cities').uncheck();assert.equal(await chart.locator('g[data-city]:visible').count(),0);
+ await chart.locator('#oa-cities').check();await chart.locator('#oa-water').uncheck();assert.equal(await chart.locator('#oa-water-overlay').evaluate(e=>e.style.display),'none');await chart.locator('#oa-water').check();
+ await chart.locator('#oa-place-list [data-city="lev-a0cd098"]').click();assert.match(await chart.locator('#oa-detail').innerText(),/Disputed proposal/);
+ const bezer=chart.locator('a[data-native-id="mt/wlc/Josh/20/8"]').first();await bezer.click();
+ await p.frameLocator('#reader').locator('#db-settings').waitFor({timeout:60000});
+ const rf=p.frameLocator('#reader');if(!await rf.locator('#db-settings').evaluate(e=>e.open))await rf.locator('#db-settings > summary').click();
+ await rf.locator('#db-study-tools').click();await rf.locator('#oa-reader-link').click();
+ await chart.locator('#oa-place-list [data-city="lev-a0cd098"]').waitFor({timeout:60000});assert.match(await chart.locator('#oa-place-list [data-city="lev-a0cd098"]').innerText(),/passage match/);
+ assert.match(p.url(),/period=joshua/);
+ await chart.locator('#oa-period').selectOption('');assert.equal(await chart.locator('.oa-territory-hit').count(),0);assert.equal(await chart.locator('#oa-place-list [data-site]').count(),142);
+ console.log('Joshua allocation overlays, exact passage context, map/verse return and independent layers verified at',width);
  assert.deepEqual(errors,[]);assert.ok(externals.every(u=>u.startsWith('https://s3.amazonaws.com/elevation-tiles-prod/terrarium/')),'Only the reviewed terrain provider may be fetched');
  console.log('OT atlas checked map, relief, native route, filtered search, missing waypoint and share/return at',width);
  }finally{await c.close()}
