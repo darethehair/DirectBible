@@ -10,7 +10,7 @@ export async function verifyWelcomeIntro(browser,root){
   const c=await browser.newContext({viewport:{width,height:width===390?740:900},serviceWorkers:'block',reducedMotion:'no-preference'});
   try{
    const p=await c.newPage();await p.goto(root);const panel=p.locator('#db-intro-panel');
-   await panel.waitFor({state:'visible'});assert.ok(await p.locator('#resume').isEnabled());assert.ok(await p.locator('#quick-picker').isEnabled());
+   await panel.waitFor({state:'visible'});assert.equal(await panel.locator('.db-intro-caption').count(),0);assert.ok(await p.locator('#resume').isEnabled());assert.ok(await p.locator('#quick-picker').isEnabled());
    // Check real computed CSS timings and both crossfade layers in one stable grid,
    // seeking via the browser animation timeline without spending 7s per context.
    const proof=await panel.evaluate(async d=>{
@@ -69,7 +69,7 @@ export async function verifyWelcomeIntro(browser,root){
 export async function verifyOfflineWelcomeIntro(p,root){
  // Caller has shut and reopened the context's page while disconnected; app+fonts prepared.
  await p.goto(root);const intro=p.locator('#db-intro-panel');
- await intro.waitFor({state:'visible'});
+ await intro.waitFor({state:'visible'});assert.equal(await intro.locator('.db-intro-caption').count(),0);
  const proof=await p.evaluate(async()=>{
   const inventory=await(await fetch('offline-inventory.json')).json();
   const needed=['fonts/POxy2162-Theoroi.woff2','fonts/OpenGreek-LICENSE.txt','fonts/NotoSansPhoenician-Regular.ttf'];

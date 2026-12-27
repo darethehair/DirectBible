@@ -11,6 +11,10 @@ export async function verifyChristChart(browser,root){
    await chart.locator('#cc-chart').waitFor({state:'visible',timeout:60000});
    assert.equal(await chart.locator('#cc-count').innerText(),'9 relationships · 1 OT endpoints · 9 NT endpoints');
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Chart page overflow');
+   await p.waitForFunction(()=>document.querySelector('#cc-graph .line')?.getAttribute('d')?.length>4);
+   const geometry=await chart.locator('#cc-graph').evaluate(graph=>{const left=graph.querySelector('#cc-ot button').getBoundingClientRect(),right=graph.querySelector('#cc-nt button').getBoundingClientRect(),g=graph.getBoundingClientRect();return {gap:right.left-left.right,width:g.width}});
+   assert.ok(width===1280?geometry.gap>geometry.width*.55:geometry.gap>50,JSON.stringify(geometry));
+
    await chart.locator('#cc-ot button').first().click();
    await chart.locator('#cc-verses').waitFor({state:'visible'});
    await p.waitForFunction(()=>document.querySelectorAll('#cc-cards [data-loading]').length===0,{},{timeout:60000});
