@@ -37,7 +37,7 @@
 +   greekPronunciationLabel.hidden=choice.value!=='greek';greekPronunciationLabel.style.display=greekPronunciationLabel.hidden?'none':'';
 +   hebrewPronunciationLabel.hidden=choice.value!=='hebrew';hebrewPronunciationLabel.style.display=hebrewPronunciationLabel.hidden?'none':'';
    const english=choice.value.startsWith('english');
-   const choices=[[english?'Built-in English':'Built-in '+(choice.value==='greek'?'Greek':'Hebrew'),'']];
+   const choices=english?dbEnglishPresetOptions(''):[['Built-in '+(choice.value==='greek'?'Greek':'Hebrew'),'']];
    const recording=offeredRecording()&&!!win.crypto?.subtle;
 @@ -1310,7 +1330,7 @@
     choice.value=value;reflectVoices();applySpeed();
@@ -100,7 +100,7 @@
 -    runner=text=>greekSpeech.synthesize(text,{signal,status:msg=>report('Preparing Greek · '+msg)});
 +    runner=text=>greekSpeech.synthesize(text,{signal,pronunciation:selectedPronunciation,status:msg=>report('Preparing Greek · '+msg)});
     }else{
-     const model=await pocket(selected==='hebrew'?'hebrew':'english',signal,report,profile);
+     const model=await pocket(selected==='hebrew'?'hebrew':'english',signal,report,profile,preset);
 -    runner=async text=>waveBlob(await model(text));
 +    runner=async text=>waveBlob(await model(selected==='hebrew'&&selectedHebrewPronunciation==='clarity'?hebrewClarityInput(text):text));
     }

@@ -46,11 +46,21 @@ class NtOfflineAssemblyOrderTest(unittest.TestCase):
             # preserved native HTML entry points, as a complete staged reader does.
             for name in ("index.html", "reader-lab.html"):
                 (root / "nt" / name).write_bytes((BASELINE / name).read_bytes())
+            lab_rel = "streaming-lab/assets/index-DLKONtPI.js"
+            lab = root / "nt" / lab_rel
+            lab.parent.mkdir(parents=True)
+            lab_raw = (BASELINE / lab_rel).read_bytes()
+            lab.write_bytes(lab_raw)
             (root / "nt/sw.js").write_text(adapted)
             for i in range(1, 261):
                 (chapter_dir / f"{i:03}.json").write_text(str(i))
             subprocess.run([sys.executable, str(INTEGRATION / "compress-nt-release.py"), str(root)],
                            check=True)
+            old = b'let n=await fetch(`../data/`+e+`.json`);if(!n.ok)throw Error(`Passage unavailable: `+e);let r=await n.json();'
+            new = b'let n=await fetch(`../data/`+e+`.json.gz`);if(!n.ok||!n.body)throw Error(`Passage unavailable: `+e);let r=await new Response(n.body.pipeThrough(new DecompressionStream(`gzip`))).json();'
+            self.assertEqual(lab_raw.count(old), 1)
+            self.assertEqual(lab.read_bytes(), lab_raw.replace(old, new, 1))
+            self.assertEqual((BASELINE / lab_rel).read_bytes(), lab_raw)
             self.assertEqual(len(list(chapter_dir.glob("*.json.gz"))), 260)
             self.assertFalse(list(chapter_dir.glob("*.json")))
             self.assertEqual(gzip.decompress((chapter_dir / "001.json.gz").read_bytes()), b"1")
