@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.86">
+<meta name="directbible-version" content="0.3.87">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -4340,7 +4340,12 @@ function dbApplyCompactQuotation(rows){
     const original=row.text.firstChild;
     const make=(name,value)=>{const n=d.createElement('span');n.className=name;n.textContent=value;return n};
     const parts=[];
-    if(start)parts.push(make('db-quote-narrative db-quote-prefix',texts[i].slice(0,start)));
+    if(start){
+     parts.push(make('db-quote-narrative db-quote-prefix',texts[i].slice(0,start)));
+     // The attribution and its original marker(s) belong to the narrative line.
+     row.outer.classList.add('db-quote-leadin-row');
+     restores.push(()=>row.outer.classList.remove('db-quote-leadin-row'));
+    }
     parts.push(d.createTextNode(texts[i].slice(start,end)));
     if(end<texts[i].length)parts.push(make('db-quote-narrative db-quote-suffix',texts[i].slice(end)));
     row.text.replaceChildren(...parts);
@@ -4355,8 +4360,9 @@ function dbApplyCompactQuotation(rows){
 const dbCompactQuotationCSS=`
  .db-compact-quotation{display:block;margin:.32em 0;padding-inline-start:clamp(.65rem,2vw,1.35rem);line-height:inherit}
  .db-compact-quotation .db-quote-narrative{display:block;margin-inline-start:calc(-1 * clamp(.65rem,2vw,1.35rem))}
- .db-compact-quotation .db-quote-prefix{display:inline;margin-inline-start:0}
- .db-compact-quotation .db-quote-prefix::after{content:"";display:block}
+ /* Lay out the narrative at the original full width; offset its own line and floated verse markers together. */
+ .db-compact-quotation .db-quote-prefix{display:block;clear:none;margin-inline-start:0;margin-inline-end:calc(-1 * clamp(.65rem,2vw,1.35rem));position:relative;inset-inline-start:calc(-1 * clamp(.65rem,2vw,1.35rem))}
+ .db-compact-quotation .db-quote-leadin-row > :is(button,.variant-number){float:inline-start;position:relative;inset-inline-start:calc(-1 * clamp(.65rem,2vw,1.35rem))}
  .db-compact-quotation .db-quote-suffix{margin-block-start:.1em}
  /* The authored punctuation itself conveys quotation semantics. No added
     blockquote punctuation, decorative border, color, italics or extra controls. */

@@ -624,6 +624,28 @@ self.onmessage=({data:d})=>{
  await linkPage.goto(root+"#nt/acts/1?view=compact");
  const typography=linkPage.frameLocator("#reader");
  await linkPage.waitForFunction(()=>document.querySelector("#reader")?.contentDocument?.querySelectorAll("#compactReading .db-compact-quotation").length===4,null,{timeout:60000});
+ // Narrative attribution belongs at the ordinary paragraph margin. In a
+ // numbered view the original marker starts there and the words follow it.
+ const verifyQuoteMargin=async selector=>{
+  const p=typography.locator(selector+" .db-quote-prefix");
+  await p.waitFor({timeout:60000});
+  const g=await p.evaluate(prefix=>{
+   const block=prefix.closest(".db-compact-quotation"),row=prefix.closest(".db-quote-leadin-row");
+   const range=prefix.ownerDocument.createRange();
+   range.selectNodeContents(prefix);const lead=[...range.getClientRects()];
+   range.selectNode(prefix.nextSibling);const speech=range.getClientRects()[0];
+   const markers=[...row.children].filter(n=>n.matches("button,.variant-number")&&n.getClientRects().length).map(n=>n.getBoundingClientRect()).filter(r=>r.width>0);
+   const suffix=block.querySelector(".db-quote-suffix");
+   let end=null;if(suffix){range.selectNodeContents(suffix);end=range.getClientRects()[0]?.x}
+   return {margin:block.parentElement.getBoundingClientRect().x,indent:parseFloat(getComputedStyle(block).paddingInlineStart),lead:lead.map(r=>({x:r.x,y:r.y})),speech:{x:speech.x,y:speech.y},markers:markers.map(r=>({x:r.x,right:r.right})),end};
+  });
+  assert.ok(Math.abs(g.speech.x-g.margin-g.indent)<3,"Only speech should start at the indented margin");
+  assert.ok(g.speech.y>g.lead[0].y,"Speech starts after the narrative lead-in");
+  if(g.markers.length){assert.ok(Math.abs(g.markers[0].x-g.margin)<3,"Verse marker at narrative margin");assert.ok(g.lead[0].x>=Math.max(...g.markers.map(m=>m.right))-2,"Lead-in must not overlap markers")}
+  else assert.ok(Math.abs(g.lead[0].x-g.margin)<3,"Unnumbered lead-in starts at narrative margin");
+  if(g.end!==null)assert.ok(Math.abs(g.end-g.margin)<3,"Closing narrative returns to normal margin");
+ };
+ await verifyQuoteMargin("#compact-v7");
  const ntWords=()=>typography.locator("#compactReading .compact-verse .compact-text").allTextContents();
  const beforeWords=await ntWords();
  const red=typography.locator("#db-red-letter-compact");
@@ -645,6 +667,8 @@ self.onmessage=({data:d})=>{
  await linkPage.goto(root+"#ot/genesis/1?view=compact&reading=parallel");
  await linkPage.waitForFunction(()=>document.querySelector("#reader")?.contentDocument?.querySelectorAll("#compact-prose section[data-db-paragraph-layout]").length===2,null,{timeout:60000});
  const otProse=()=>typography.locator("#compact-prose > section").evaluateAll(sections=>sections.map(s=>{const copy=s.cloneNode(true);copy.querySelectorAll("button").forEach(x=>x.remove());return {paragraphs:s.querySelectorAll(":scope > p").length,text:copy.textContent}}));
+ await verifyQuoteMargin('[data-db-compact-verse-id="mt/wlc/Gen/1/14"]');
+ await verifyQuoteMargin('[data-db-compact-verse-id="lxx/swete/Gen/1/14"]');
  const beforeParagraphs=await otProse();
  assert.deepEqual(beforeParagraphs.map(s=>s.paragraphs),[6,6]);
  await compactPicker.evaluate(e=>{e.value="original";e.dispatchEvent(new Event("change",{bubbles:true}))});

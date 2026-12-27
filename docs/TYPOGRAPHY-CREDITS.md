@@ -71,3 +71,7 @@ Greek→English restoration, native Genesis 1, Psalms 78, Exodus 38, 1 Kings 12,
 and LXX exact-text roundtrips. Existing controlled narration-follow fixture passed:
 NT Greek, OT Hebrew→Greek, paused repaint without scroll, manual literal override
 and independent Scroll English speech with exact native highlighting. No recording changes.
+
+## Quotation lead-in layout follow-up
+
+**v0.3.87 candidate (verification pending):** Keep narrative lead-ins and their verse/connection markers at the ordinary paragraph margin, while only the actual substantial quotation is indented. Re-scan all 55,400 native Direct English verses across MT, LXX, NT and Scroll: 1,397 eligible blocks, 1,107 containing nonblank lead-ins, 106 closing narrative phrases. Local desktop and phone-width checks verify Acts 1:7, Genesis 1:14 (both witnesses), long wrapped John 21:17, visible/hidden verse numbers, closing phrases, red-letter toggles, alternate text layers and controlled narration/highlighting. No text, audio, source or rights changes. [Boundary audit](quote-boundary-audit.json). The quotation eligibility and all text/source/audio bytes are unchanged.

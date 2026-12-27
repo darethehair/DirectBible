@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.87] — 2026-12-27
+
+- Keep narrative quotation lead-ins, verse numbers and connection markers at the normal margin in both Testaments, with actual quotation text indented. Preserve closing narrative, paragraphing, exact Scripture text, optional red letters and narration.
+
 ## [0.3.86] — 2026-12-27
 
 - Add independent OT compact editorial paragraphing across all 39 books, preserve NT paragraphs, and distinguish substantial multi-verse quotations in both Testaments. Add optional words of Jesus in red for NT Compact Direct English, with exact native passage and text guards; ambiguous cases remain unmarked. No Scripture, translation, narration or recordings changed. Credit the independent source and adapted layout/speaker metadata separately.
