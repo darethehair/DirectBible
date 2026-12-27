@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.84">
+<meta name="directbible-version" content="0.3.85">
 <title>DirectBible</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>window.directBibleUnifiedOffline=true;</script>
@@ -91,7 +91,6 @@ body:has(#startup:not([hidden])){overflow-x:hidden}
 
 </style>
 <main id="startup"><div class="welcome-emblem" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 14C18 9 10 9 5 11v25c7-2 13-1 19 3 6-4 12-5 19-3V11c-5-2-13-2-19 3Zm0 0v25M10 17c4-.5 7 .3 10 2M10 22c4-.5 7 .3 10 2M10 27c4-.5 7 .3 10 2M28 19c3-1.7 6-2.5 10-2M28 24c3-1.7 6-2.5 10-2M28 29c3-1.7 6-2.5 10-2M24 4v5M17 6l3 4M31 6l-3 4"/></svg></div><h1>DirectBible</h1><small class="welcome-subtitle">AI Direct Bible Translation</small><p class="welcome-line">Explore Scripture through its original languages.</p><div class="welcome-divider" aria-hidden="true">◆</div><section id="db-intro-panel" class="db-intro-panel" aria-label="Scripture introduction" hidden>
- <p class="db-intro-caption">Opening clauses · modern script presentations</p>
  <div class="db-intro-passage">
   <p class="db-intro-ref db-intro-reveal" style="--intro-delay:0s">Genesis 1:1</p>
   <div class="db-intro-script db-intro-reveal" style="--intro-delay:.2s">
@@ -5922,10 +5921,10 @@ page.innerHTML=`<style>
 #db-christ-chart .wrap{max-width:76rem;margin:auto}#db-christ-chart .head,#db-christ-chart .controls{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}#db-christ-chart .head h1{flex:1}#db-christ-chart .controls label{display:grid;gap:.2rem}
 #db-christ-chart button,#db-christ-chart input,#db-christ-chart select{min-height:2.6rem} #db-christ-chart .controls label:has(input[type=checkbox]){display:flex;align-items:center;gap:.45rem;min-height:2.6rem} #db-christ-chart input[type=checkbox]{width:1.1rem;height:1.1rem;min-height:0;flex:none;accent-color:var(--accent)} #db-christ-chart a{color:var(--accent)} #db-christ-chart .align-token,#db-christ-chart button[data-token]{cursor:pointer;color:inherit;display:inline;padding:0;border:0;min-height:0;border-radius:.14rem;background:transparent;font:inherit} #db-christ-chart .align-token.active,#db-christ-chart button[data-token].active{background:#f3ca60;color:#191919} #db-christ-chart .align-token:focus-visible,#db-christ-chart button[data-token]:focus-visible{outline:2px solid var(--accent)} #db-christ-chart .native-fragment [data-layer]{margin:.3rem 0} #db-christ-chart .native-fragment small{display:block} #db-christ-chart .native-fragment section>h2{display:none} #db-christ-chart .db-isaiah-scroll figure img{display:block;width:100%;height:auto} #db-christ-chart .db-isaiah-hebrew[dir=rtl]{text-align:left} #db-christ-chart .db-isaiah-word{display:inline;min-height:0;padding:0;border:0;background:transparent;color:inherit;font:inherit} #db-christ-chart .db-isaiah-word.db-isaiah-active{background:#ffd268;color:#251900} #db-christ-chart .db-isaiah-token-group{display:inline-block;white-space:nowrap;unicode-bidi:isolate} #db-christ-chart .db-isaiah-credit{font-size:.8rem} #db-christ-chart #cc-verses>details{margin:.4rem 0;border:1px solid var(--line);padding:.5rem;border-radius:.4rem;background:var(--paper)}
 #db-christ-chart .viewport{background:var(--paper);border:1px solid var(--line);border-radius:.6rem;overflow:auto}
-#cc-graph{position:relative;min-width:310px;display:grid;grid-template-columns:minmax(95px,1fr) minmax(60px,1fr) minmax(95px,1fr);gap:.2rem;padding:.6rem}
+#cc-graph{position:relative;min-width:310px;display:grid;grid-template-columns:clamp(9rem,20%,13rem) minmax(60px,1fr) clamp(9rem,20%,13rem);gap:.2rem;padding:.6rem}
 #db-christ-chart .side{display:grid;align-content:start;gap:.45rem;min-width:0;position:relative;z-index:2}
 #db-christ-chart .side button{padding:.42rem .5rem;text-align:start;white-space:normal;font:inherit;min-width:0;line-height:1.2;border:1px solid var(--line);border-inline-start:6px solid var(--book);color:var(--ink);background:var(--paper);border-radius:.4rem}
-#db-christ-chart .side small{display:block;opacity:.8;font-size:.75em}
+#db-christ-chart #cc-ot button{text-align:end;border-inline-start:1px solid var(--line);border-inline-end:6px solid var(--book)}#cc-ot>strong{text-align:end} #db-christ-chart .side small{display:block;opacity:.8;font-size:.75em}
 #db-christ-chart .side button.active{outline:3px solid var(--accent)}
 #cc-graph svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 #cc-graph .line{fill:none;stroke:var(--book);stroke-width:2;opacity:.65;pointer-events:none}
@@ -5936,7 +5935,7 @@ page.innerHTML=`<style>
 #cc-lookup-form{display:flex;flex-wrap:wrap;align-items:end;gap:.5rem;margin:.5rem 0}#cc-lookup-form label{display:grid;gap:.25rem;min-width:0;flex:1 1 12rem}#cc-lookup-form input,#cc-lookup-form select{max-width:100%;min-width:0;padding:.45rem;border:1px solid var(--line);border-radius:.4rem;background:var(--paper)}#cc-lookup-issues p{border-left:3px solid var(--accent);padding-left:.5rem}#db-christ-chart .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:.6rem}
 #db-christ-chart article{padding:.7rem;border:1px solid var(--line);background:var(--paper);border-radius:.65rem}#db-christ-chart article h3{margin:.2rem 0}
 #db-christ-chart [hidden]{display:none!important}#cc-list button{display:block;width:100%;white-space:normal;text-align:start;margin:.4rem 0}
-@media(max-width:520px){#db-christ-chart .head h1{font-size:1.55rem}#db-christ-chart .controls select,#db-christ-chart .controls input[type=search]{max-width:100%}#cc-graph{grid-template-columns:minmax(90px,1fr) minmax(56px,.6fr) minmax(90px,1fr);font-size:.85rem;padding:.35rem}#db-christ-chart{padding:.4rem}}
+@media(max-width:520px){#db-christ-chart .head h1{font-size:1.55rem}#db-christ-chart .controls select,#db-christ-chart .controls input[type=search]{max-width:100%}#cc-graph{grid-template-columns:minmax(90px,.9fr) minmax(56px,1.2fr) minmax(90px,.9fr);font-size:.85rem;padding:.35rem}#db-christ-chart{padding:.4rem}}
 </style><div class="wrap"><div class="head"><h1>Christ in the Scriptures</h1><button id="cc-close">Back to Bible</button></div><p>Explore quotations, fulfillment, typology and thematic parallels. Related passages are not all direct predictions; native verse numbering can differ.</p><div id="cc-chart"><div class="controls"><label>Evidence<select id="cc-evidence"></select></label><label>Passage or word<input id="cc-search" type="search" placeholder="Isaiah, Hebrews, shepherd…"></label><label><span>Include qualified interpretations</span><input type="checkbox" id="cc-qualified"></label></div><p id="cc-count" role="status"></p><p>Choose a passage for all its linked passages (even when the graph is filtered), or a curve for only that pair.</p><div class="viewport"><div id="cc-graph"><svg aria-label="Scripture relationship lines"></svg><div class="side" id="cc-ot"></div><div></div><div class="side" id="cc-nt"></div></div></div><details><summary>Exact link list (touch and keyboard alternative)</summary><div id="cc-list"></div></details></div><section id="cc-verses" hidden><div class="head"><h2>Verses · connected passages</h2><button id="cc-back">Return to chart</button></div><p id="cc-selection" role="status"></p><form id="cc-lookup-form" hidden><label>Passages<input id="cc-lookup-query" maxlength="2000" placeholder="Isaiah 7:14, Matthew 1:23" required></label><label>OT numbering / witness<select id="cc-lookup-reading"><option value="parallel">MT + mapped LXX</option><option value="mt">MT only</option><option value="lxx">LXX only</option></select></label><button>Go</button><button type="button" id="cc-copy">Copy passage link</button><span id="cc-copy-status" role="status"></span></form><div id="cc-lookup-issues" role="status" hidden></div><details><summary>Relationship notes</summary><div id="cc-notes"></div></details><details><summary>Reading layers</summary><div class="controls" id="cc-layers"></div></details><details><summary>Appearance and additional witnesses</summary><div class="controls" id="cc-appearance"></div><div id="cc-scroll-controls" hidden></div><p>Script and font choices affect display only; authored alignment and native text data stay unchanged. Great Isaiah Scroll is an independent witness and appears only for indexed Isaiah verses.</p></details><details><summary>Manuscripts and source availability</summary><div class="controls" id="cc-ms-controls"></div><p>Photographs use the existing approved manuscript viewers only. Leningrad is source-links-only; no photographs are loaded in-app.</p><div id="cc-ms-panels"></div></details><div class="cards" id="cc-cards"></div></section><p><small id="cc-footer-note">Editorial study resource. Every passage uses its native witness; qualified interpretations and source-text differences are identified. Existing manuscript availability and source terms apply.</small></p></div>`;
 document.body.append(page);
 const $=x=>page.querySelector('#cc-'+x),svg=page.querySelector('svg');
@@ -7350,7 +7349,8 @@ page.innerHTML=`<style>
 #db-biblical-manuscripts .bm-mark.bm-approx{background:repeating-linear-gradient(135deg,var(--series) 0,var(--series) 4px,color-mix(in srgb,var(--series) 25%,var(--paper)) 4px,color-mix(in srgb,var(--series) 25%,var(--paper)) 8px)}
 #db-biblical-manuscripts .bm-row[data-selected=true] .bm-name{outline:2px solid var(--accent);outline-offset:-2px;background:color-mix(in srgb,var(--accent) 12%,var(--paper))}
 #db-biblical-manuscripts .bm-row[data-selected=true] .bm-mark{outline:2px solid var(--ink);outline-offset:2px}
-#db-biblical-manuscripts .bm-profile{background:var(--paper);border:1px solid var(--line);border-radius:.7rem;padding:clamp(.75rem,2vw,1.2rem);min-width:0}
+#db-biblical-manuscripts .bm-profile{background:var(--paper);border:1px solid var(--line);border-radius:.7rem;padding:clamp(.75rem,2vw,1.2rem);min-width:0;position:sticky;grid-column:2;grid-row:1 / 3;top:.65rem;max-height:calc(100dvh - 4rem);overflow:auto;box-sizing:border-box;overscroll-behavior:contain}
+#db-biblical-manuscripts .bm-profile-head{position:sticky;top:0;background:var(--paper);z-index:1;display:flex;align-items:start;justify-content:space-between;gap:.45rem}
 #db-biblical-manuscripts .bm-profile h2{margin:.1rem 0 .45rem}
 #db-biblical-manuscripts .bm-profile dl{margin:.55rem 0;display:grid;gap:.3rem .55rem;grid-template-columns:minmax(5.5rem,auto) minmax(0,1fr)}
 #db-biblical-manuscripts .bm-profile dt{font-weight:700;color:var(--muted)}
@@ -7362,8 +7362,8 @@ page.innerHTML=`<style>
 #db-biblical-manuscripts .bm-profile p{margin:.3rem 0 .6rem}
 #db-biblical-manuscripts .bm-profile ul{padding-left:1.2rem;margin:.3rem 0}
 #db-biblical-manuscripts .bm-profile li{margin:.35rem 0}
-#db-biblical-manuscripts #bm-back-top{display:none;margin:.3rem 0}
-@media(max-width:860px){#db-biblical-manuscripts .bm-layout{grid-template-columns:minmax(0,1fr)}#db-biblical-manuscripts #bm-back-top{display:inline-flex}#db-biblical-manuscripts .bm-plot{--heading:9rem}}
+#db-biblical-manuscripts .bm-layout-note{grid-column:1;margin-top:0}#db-biblical-manuscripts #bm-back-top{display:none;margin:.3rem 0}
+@media(max-width:860px){#db-biblical-manuscripts .bm-layout{grid-template-columns:minmax(0,1fr)}#db-biblical-manuscripts .bm-profile{position:fixed;grid-column:auto;grid-row:auto;inset:auto .6rem .6rem;z-index:20;max-height:calc(100dvh - 1.2rem);box-shadow:0 .5rem 1.5rem #0007}#db-biblical-manuscripts .bm-profile:not([data-open=true]){display:none}#db-biblical-manuscripts #bm-back-top{display:inline-flex;flex:none}#db-biblical-manuscripts .bm-plot{--heading:9rem}}
 @media(max-width:600px){#db-biblical-manuscripts .bm-highlights{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){#db-biblical-manuscripts .bm-filter label{flex:1 1 100%}#db-biblical-manuscripts .bm-filter button{width:100%}#db-biblical-manuscripts .bm-profile dl{grid-template-columns:1fr}}
 </style><div class="bm-wrap"><div id="bm-top" class="bm-header"><div><h1 id="bm-title">Biblical Manuscripts</h1><p>Compare surviving witnesses across the Hebrew Bible, Dead Sea Scrolls, Septuagint and Greek New Testament.</p></div><button id="bm-close" type="button">Back to Bible</button></div>
@@ -7371,16 +7371,19 @@ page.innerHTML=`<style>
 <div id="bm-highlights" class="bm-highlights"></div>
 <div class="bm-filter"><label>Tradition<select id="bm-tradition" aria-label="Tradition"><option value="all">All traditions</option></select></label><label>Image / text availability<select id="bm-availability" aria-label="Image / text availability"><option value="all">All availability</option></select></label><label>Search manuscripts<input id="bm-search" aria-label="Search manuscripts" type="search" placeholder="Name, shelfmark or institution"></label><button id="bm-reset" type="button">Reset filters</button></div>
 <div id="bm-legend" class="bm-legend"></div><p id="bm-count" class="bm-count" aria-live="polite"></p>
-<div class="bm-layout"><div id="bm-scroll" class="bm-scroll" tabindex="0" role="region" aria-label="Scrollable chronological manuscript comparison"><div class="bm-plot" id="bm-plot"></div></div><article id="bm-profile" class="bm-profile" aria-labelledby="bm-profile-title"><h2 id="bm-profile-title">Manuscript profile</h2><button id="bm-back-top" type="button">Back to chronology</button><div id="bm-profile-content"></div></article></div>
-<p class="bm-hint">This is a curated catalogue, not a claim that every cited manuscript has been transcribed into DirectBible. Image availability varies by passage and rights. A source link does not grant permission to download or republish photographs. DirectBible uses the WLC/OSHB Hebrew text, Swete’s Greek OT edition, an independent ETCBC-based Isaiah Scroll witness, and the <a href="https://sblgnt.com/about/introduction/" target="_blank" rel="noopener noreferrer">critically edited SBLGNT</a> with TAGNT lexical data.</p></div>`;
+<div class="bm-layout"><div id="bm-scroll" class="bm-scroll" tabindex="0" role="region" aria-label="Scrollable chronological manuscript comparison"><div class="bm-plot" id="bm-plot"></div></div><article id="bm-profile" class="bm-profile" aria-labelledby="bm-profile-title"><div class="bm-profile-head"><h2 id="bm-profile-title">Manuscript profile</h2><button id="bm-back-top" type="button">Close details</button></div><div id="bm-profile-content"></div></article>
+<p class="bm-hint bm-layout-note">This is a curated catalogue, not a claim that every cited manuscript has been transcribed into DirectBible. Image availability varies by passage and rights. A source link does not grant permission to download or republish photographs. DirectBible uses the WLC/OSHB Hebrew text, Swete’s Greek OT edition, an independent ETCBC-based Isaiah Scroll witness, and the <a href="https://sblgnt.com/about/introduction/" target="_blank" rel="noopener noreferrer">critically edited SBLGNT</a> with TAGNT lexical data.</p></div></div>`;
 document.body.append(page);
 const $=id=>page.querySelector('#bm-'+id),make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
-let selected=null;
+let selected=null,profileAnchor=null;
+const narrow=matchMedia('(max-width:860px)');
+function syncProfileRole(){if(narrow.matches)$('profile').setAttribute('role','dialog');else $('profile').removeAttribute('role')}
+syncProfileRole();narrow.addEventListener('change',syncProfileRole);
 for(const [id,t] of Object.entries(traditions)){$('tradition').append(new Option(t.label,id));const swatch=make('span'),dot=make('i',undefined,'bm-dot');dot.style.setProperty('--series',t.color);swatch.append(dot,t.label);$('legend').append(swatch)}
 for(const [id,label] of Object.entries(availability))$('availability').append(new Option(label,id));
 for(const [id,title,detail] of [['ketef-hinnom','Earliest inscriptions in this selection','Ketef Hinnom · c. 600 BCE (amulets, not a codex)'],['great-isaiah','Early near-complete biblical book','Great Isaiah Scroll · c. 125 BCE'],['leningrad','Oldest securely dated complete Hebrew Bible','Leningrad Codex · 1008–1009 CE']]){
  const m=entries.find(r=>r.id===id);if(!m)continue;
- const card=make('button',undefined,'bm-highlight');card.type='button';card.style.setProperty('--series',traditions[m.groups[0]].color);card.append(make('strong',title),make('small',detail));card.onclick=()=>{$('tradition').value='all';$('availability').value='all';$('search').value='';render();choose(m,true)};$('highlights').append(card);
+ const card=make('button',undefined,'bm-highlight');card.type='button';card.style.setProperty('--series',traditions[m.groups[0]].color);card.append(make('strong',title),make('small',detail));card.onclick=()=>{$('tradition').value='all';$('availability').value='all';$('search').value='';render();choose(m,true,card)};$('highlights').append(card);
 }
 const axisYear=y=>y<0?y+1:y;const min=axisYear(-800),max=axisYear(1400);
 const pct=y=>100*(axisYear(y)-min)/(max-min);const ticks=[-800,-600,-400,-200,1,200,400,600,800,1000,1200,1400];const year=y=>y<0?(-y)+' BCE':y+' CE';
@@ -7390,13 +7393,13 @@ function grid(track,labels=false){for(const y of ticks){const line=make('span',u
 function render(){const shown=filter(),plot=$('plot');plot.replaceChildren();$('count').textContent=shown.length+' of '+entries.length+' manuscripts';
  const axis=make('div',undefined,'bm-axis'),title=make('strong','Manuscript / date','bm-axis-name'),track=make('div',undefined,'bm-track');grid(track,true);axis.append(title,track);plot.append(axis);
  for(const m of shown){const row=make('div',undefined,'bm-row');row.dataset.id=m.id;row.dataset.selected=String(selected===m.id);row.style.setProperty('--series',traditions[m.groups[0]].color);
-  const button=make('button',m.name,'bm-name');button.type='button';button.setAttribute('aria-pressed',String(selected===m.id));button.append(make('small',m.date));button.onclick=()=>choose(m,true);
+  const button=make('button',m.name,'bm-name');button.type='button';button.setAttribute('aria-pressed',String(selected===m.id));button.append(make('small',m.date));button.onclick=()=>choose(m,true,button);
   const track=make('div',undefined,'bm-track');grid(track);
-  const mark=make('button',undefined,'bm-mark'+(m.approx?' bm-approx':''));mark.type='button';mark.setAttribute('aria-label',m.name+', '+m.date);mark.setAttribute('aria-pressed',String(selected===m.id));mark.title=m.name+' · '+m.date;mark.style.left=pct(m.start)+'%';mark.style.width=Math.max(0,pct(m.end)-pct(m.start))+'%';mark.onclick=()=>choose(m,true);
+  const mark=make('button',undefined,'bm-mark'+(m.approx?' bm-approx':''));mark.type='button';mark.setAttribute('aria-label',m.name+', '+m.date);mark.setAttribute('aria-pressed',String(selected===m.id));mark.title=m.name+' · '+m.date;mark.style.left=pct(m.start)+'%';mark.style.width=Math.max(0,pct(m.end)-pct(m.start))+'%';mark.onclick=()=>choose(m,true,mark);
   track.append(mark);row.append(button,track);plot.append(row);}
  if(!shown.length){const n=make('p','No manuscripts match these filters.');n.style.padding='1rem';plot.append(n)}
  if(!shown.some(m=>m.id===selected))showProfile(null);}
-function showProfile(m){const card=$('profile-content');card.replaceChildren();$('profile-title').textContent=m?m.name:'Manuscript profile';
+function showProfile(m){const card=$('profile-content'),profile=$('profile');card.replaceChildren();$('profile-title').textContent=m?m.name:'Manuscript profile';profile.dataset.open=String(!!m);profile.scrollTop=0;if(!m)profileAnchor=null;
  if(!m){card.append(make('p','Select a manuscript name or date bar to see its history, contents and source links.'));return}
  const badges=make('div',undefined,'bm-badges');for(const g of m.groups){const badge=make('span',traditions[g].label,'bm-badge');badge.style.borderColor=traditions[g].color;badges.append(badge)}
  badges.append(make('span',availability[m.availability.type],'bm-badge'));card.append(badges);
@@ -7404,15 +7407,16 @@ function showProfile(m){const card=$('profile-content');card.replaceChildren();$
  for(const [title,value] of [['Why it matters',m.significance],['DirectBible relationship',m.relationship],['Image and text availability',m.availability.detail]]){card.append(make('h3',title),make('p',value))}
  if(m.verses?.length){card.append(make('h3','Read related Scripture'));const links=make('div',undefined,'bm-links');for(const v of m.verses){const a=make('a',v.label,'bm-link');a.href=v.href;links.append(a)}card.append(links);card.append(make('small','A passage link opens the reader’s available text, not necessarily this manuscript.'))}
  card.append(make('h3','Sources'));const ul=make('ul');for(const source of m.sources){const li=make('li'),a=make('a',source.label);a.href=source.url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);ul.append(li)}card.append(ul);}
-function choose(m,reveal=false){selected=m.id;for(const row of $('plot').querySelectorAll('.bm-row')){const active=row.dataset.id===selected;row.dataset.selected=String(active);for(const button of row.querySelectorAll('button'))button.setAttribute('aria-pressed',String(active))}
- showProfile(m);writeRoute('#charts/manuscripts/'+m.id);if(reveal&&matchMedia('(max-width:860px)').matches){$('profile').scrollIntoView({block:'start'});$('profile-title').tabIndex=-1;$('profile-title').focus({preventScroll:true})}}
+function choose(m,reveal=false,anchor=null){selected=m.id;profileAnchor=anchor;for(const row of $('plot').querySelectorAll('.bm-row')){const active=row.dataset.id===selected;row.dataset.selected=String(active);for(const button of row.querySelectorAll('button'))button.setAttribute('aria-pressed',String(active))}
+ showProfile(m);writeRoute('#charts/manuscripts/'+m.id);if(reveal&&narrow.matches){$('profile-title').tabIndex=-1;$('profile-title').focus({preventScroll:true})}}
 function reset(){selected=null;$('tradition').value='all';$('availability').value='all';$('search').value='';render();showProfile(null);writeRoute('#charts/manuscripts')}
 function onFilter(){selected=null;render();showProfile(null);writeRoute('#charts/manuscripts')}
 $('tradition').onchange=onFilter;$('availability').onchange=onFilter;$('search').oninput=onFilter;$('reset').onclick=reset;
-$('back-top').onclick=()=>{$('top').scrollIntoView({block:'start'});$('tradition').focus({preventScroll:true})};
+function dismissProfile(){ $('profile').dataset.open='false';const anchor=profileAnchor?.isConnected?profileAnchor:$('plot').querySelector('.bm-row[data-selected=true] .bm-name');(anchor||$('tradition')).focus({preventScroll:true});profileAnchor=null; }
+ $('back-top').onclick=dismissProfile;
 function open(id=''){if(!reader.hidden){remember();if(routeCandidate)writeRoute(routeCandidate)}hideChartPages();reader.hidden=true;startup.hidden=true;picker.hidden=true;pickerStage=-1;page.hidden=false;page.scrollTop=0;selected=null;$('tradition').value='all';$('availability').value='all';$('search').value='';render();const m=entries.find(x=>x.id===id);if(m)choose(m,true);else{showProfile(null);writeRoute('#charts/manuscripts')}}
 function close(){page.hidden=true;if(active){reader.hidden=false;remember();if(routeCandidate)writeRoute(routeCandidate);reader.contentDocument?.getElementById('db-study-tools')?.focus({preventScroll:true})}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
-$('close').onclick=close;page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('directbible-open-manuscripts',()=>open());chartRoutes.set('manuscripts',open);
+$('close').onclick=close;page.addEventListener('keydown',e=>{if(e.key==='Escape'){if(narrow.matches&&$('profile').dataset.open==='true'){e.preventDefault();dismissProfile()}else close()}});document.addEventListener('directbible-open-manuscripts',()=>open());chartRoutes.set('manuscripts',open);
 })();
 
 // OT atlas: reuse the shipped atlas projection, context geometry and local NOAA relief.

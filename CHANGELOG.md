@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.85] — 2026-12-27
+
+- Simplify the welcome animation caption; keep selected manuscript details in view on desktop and in a dismissible mobile panel; narrow Christ in the Scriptures reference columns for wider connecting curves. Preserve text, links and accessibility.
+
 ## [0.3.84] — 2026-12-27
 
 - Offer four built-in English Pocket TTS narrator choices (Alba, Anna, Michael, Liat) consistently for NT and OT, retaining personal voices and repairing the compressed speech lab passage lookup.
