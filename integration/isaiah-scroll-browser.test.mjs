@@ -137,6 +137,42 @@ export async function verifyIsaiahScroll(browser,root){
    await page.reload();await check(modes);
    assert.equal(await frame.locator('#show-great-isaiah-literal').isChecked(),false);
    assert.equal(await photo.isChecked(),true);
+   // At the exact reported range, all four links highlight together only for
+   // an active pointer, keyboard focus or intentional touch selection.
+   await go('isaiah/1/1-2','?witnesses=mt,scroll&scrollphoto=off&scrolllayers=original,transliteration,literal,direct');
+   await check(['mt','scroll']);
+   const reported=verse(1,1);await bring(reported);
+   const roman1=reported.locator('.layer-transliteration');
+   await reported.getByText('Consonantal transliteration (unpointed)',{exact:true}).waitFor();
+   assert.match(await roman1.textContent(),/yš⟨ʿ⟩yhw/);
+   assert.match(await roman1.textContent(),/by⟨w⟩my/);
+   assert.match(await reported.locator('.db-isaiah-hebrew').textContent(),/יש\(\^ ע \^\)יהו/);
+   assert.ok(!(await roman1.textContent()).includes('^'));
+   const jerusalem=reported.locator('[data-isaiah-layer=direct]').getByRole('button',{name:'Jerusalem',exact:true});
+   const highlighted=reported.locator('.db-isaiah-active');
+   const gloss=reported.locator('.db-isaiah-gloss');
+   const heading1=reported.locator('h2');
+   await tapOrHover(jerusalem);
+   assert.equal(await highlighted.count(),4);
+   assert.match(await gloss.textContent(),/ירושלם/);
+   if(mobile){
+    await jerusalem.tap();assert.equal(await highlighted.count(),0);
+    await jerusalem.tap();assert.equal(await highlighted.count(),4);
+    await heading1.tap();
+   }else{
+    await heading1.hover();assert.equal(await highlighted.count(),0);
+    await jerusalem.click();await heading1.hover();
+   }
+   assert.equal(await highlighted.count(),0);assert.equal(await gloss.textContent(),'');
+   if(!mobile){
+    // Keyboard users must still be able to inspect linked words, then dismiss.
+    await page.keyboard.press('Tab');
+    await jerusalem.focus();
+    assert.equal(await highlighted.count(),4);
+    await page.keyboard.press('Escape');assert.equal(await highlighted.count(),0);
+    await page.keyboard.press('Tab');assert.ok(await highlighted.count()>0);
+    await heading1.click();assert.equal(await highlighted.count(),0);
+   }
    await go('isaiah/1/26','?witnesses=mt,lxx,scroll&scrollphoto=on');
    const cross=verse(1,26);await bring(cross);
    await cross.locator('figure').nth(1).waitFor();
@@ -187,3 +223,4 @@ if(process.argv[1] && pathToFileURL(realpathSync(process.argv[1])).href===import
  const browser=await chromium.launch({executablePath:process.env.DIRECTBIBLE_CHROMIUM||undefined,headless:true,args:['--no-sandbox']});
  try{await verifyIsaiahScroll(browser,root)}finally{await browser.close()}
 }
+
