@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.83] — 2026-12-27
+
+- Add optional manuscript-style Greek script for NT and LXX readers, mixed Verses, PDF and EPUB; preserve underlying Greek Unicode and embed a rights-cleared font.
+
 ## [0.3.82] — 2026-12-27
 
 - Clear Great Isaiah Scroll linked-word highlighting and gloss on mouse exit, keyboard dismissal or touch deselection. Label consonantal transliteration explicitly and display supralinear correction marks compactly without altering manuscript consonants, English, word IDs, or recordings.
