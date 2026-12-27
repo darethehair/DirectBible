@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.86] — 2026-12-27
+
+- Add independent OT compact editorial paragraphing across all 39 books, preserve NT paragraphs, and distinguish substantial multi-verse quotations in both Testaments. Add optional words of Jesus in red for NT Compact Direct English, with exact native passage and text guards; ambiguous cases remain unmarked. No Scripture, translation, narration or recordings changed. Credit the independent source and adapted layout/speaker metadata separately.
+
 ## [0.3.85] — 2026-12-27
 
 - Simplify the welcome animation caption; keep selected manuscript details in view on desktop and in a dismissible mobile panel; narrow Christ in the Scriptures reference columns for wider connecting curves. Preserve text, links and accessibility.
