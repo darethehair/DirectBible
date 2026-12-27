@@ -4362,7 +4362,7 @@ const dbCompactQuotationCSS=`
  .db-compact-quotation .db-quote-narrative{display:block;margin-inline-start:calc(-1 * clamp(.65rem,2vw,1.35rem))}
  /* Lay out the narrative at the original full width; offset its own line and floated verse markers together. */
  .db-compact-quotation .db-quote-prefix{display:block;clear:none;margin-inline-start:0;margin-inline-end:calc(-1 * clamp(.65rem,2vw,1.35rem));position:relative;inset-inline-start:calc(-1 * clamp(.65rem,2vw,1.35rem))}
- .db-compact-quotation .db-quote-leadin-row > :is(button,.variant-number){float:inline-start;position:relative;inset-inline-start:calc(-1 * clamp(.65rem,2vw,1.35rem))}
+ .db-compact-quotation .db-quote-leadin-row > :is(button,.variant-number){float:inline-start;position:relative;inset-inline-start:calc(-1 * clamp(.65rem,2vw,1.35rem));z-index:1}
  .db-compact-quotation .db-quote-suffix{margin-block-start:.1em}
  /* The authored punctuation itself conveys quotation semantics. No added
     blockquote punctuation, decorative border, color, italics or extra controls. */

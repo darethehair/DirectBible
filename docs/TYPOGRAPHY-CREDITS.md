@@ -79,3 +79,5 @@ and independent Scroll English speech with exact native highlighting. No recordi
 ## Genesis 1 editorial sequence follow-up
 
 For v0.3.88, the repeated divine utterances in native MT and LXX Genesis 1 use one contextual exception: all eleven authored balanced speech spans per witness are formatted consistently (including short/single-verse utterances), with narrative lead-ins and closing text unindented. No general quotation threshold change elsewhere. Verification pending.
+
+Initial bounded v0.3.88 run 52176681354 correctly rejected a hit-testing regression at Genesis 1:26: the displaced narrative lead-in intercepted clicks on the adjacent connection marker. The candidate raises the positioned marker stacking order above the narrative box, leaving line positioning and source text unchanged. The unchanged existing connection-marker test and additional real pointer checks across both Genesis 1 witness columns at 1280 and 390 pixels passed locally. Exact repaired bounded verification remains pending.

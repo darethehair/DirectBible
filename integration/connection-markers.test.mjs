@@ -47,6 +47,19 @@ export async function verifyConnectionMarkers(browser,root){
    assert.ok(await ot.locator('.compact-inline-number').first().isVisible());
    await p.goto(root+'#nt/jude/1?view=compact');await f.locator('#compact-v5 .compact-text').waitFor({timeout:60000});await appearance();assert.equal(await toggle.evaluate(n=>n.checked),false);await toggle.check();await closeAppearance();await jude.waitFor({timeout:10000});
    assert.equal(await verse.textContent(),before);
+   // Genesis 1's contextual quotation layout has offset narrative lead-ins.
+   // Exercise real pointer clicks on each connection control in both witnesses;
+   // do not use force-click, DOM dispatch, or merely test visibility.
+   await p.goto(root+'#ot/genesis/1?view=compact&reading=parallel');
+   await p.waitForFunction(()=>document.querySelector('#reader')?.contentDocument?.querySelectorAll('#compact-prose .db-quote-prefix').length===22,null,{timeout:60000});
+   const creationMarkers=f.locator('#compact-prose .db-quote-leadin-row .db-verse-connection');
+   await p.waitForFunction(()=>document.querySelector('#reader')?.contentDocument?.querySelectorAll('#compact-prose .db-quote-leadin-row .db-verse-connection').length===4,null,{timeout:10000});
+   assert.equal(await creationMarkers.count(),4);
+   for(let i=0;i<4;i++){
+    await creationMarkers.nth(i).click({timeout:10000});
+    await f.locator('#db-connections-dialog').getByText(/Scripture Connections/).first().waitFor();
+    await f.locator('#db-connections-dialog').getByRole('button',{name:'Close',exact:true}).click();
+   }
    console.log(width,'PASS default clickable markers, hide/reload, NT↔OT shared preference, independent numbers, unchanged verse and Connections tool, restore');
   }finally{await c.close()}
  }
