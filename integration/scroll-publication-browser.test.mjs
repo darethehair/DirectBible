@@ -6,13 +6,16 @@ import {execFileSync} from 'node:child_process';
 import {openSettings} from './reader-settings.test-utils.mjs';
 const LIGHT='From the toil of his life he will see light and be satisfied. And by his knowledge the righteous one, his servant, will establish right for many, and their iniquities he will carry.';
 const labels=['Hebrew/Aramaic MT','Greek LXX','Great Isaiah Scroll (1QIsaᵃ)'];
-async function dialog(p,root){
- await p.goto(root+'#ot/isaiah/53/11?reading=mt');
- const f=p.frameLocator('#reader');await openSettings(f);
+async function openPublisher(p,{settingsOpen=false}={}){
+ const f=p.frameLocator('#reader');if(!settingsOpen)await openSettings(f);
  await f.getByRole('button',{name:'PDF / print',exact:true}).click();
  const d=f.locator('#db-publish-dialog');await d.waitFor({state:'visible'});
  // Select an explicit publication reference through the same editable input a reader uses.
  await d.getByLabel('Verse reference',{exact:true}).fill('Isaiah 53:11');return d;
+}
+async function dialog(p,root){
+ await p.goto(root+'#ot/isaiah/53/11?reading=mt');
+ return openPublisher(p);
 }
 async function openStudyOptions(d){
  const panel=d.locator('details').filter({hasText:'Study material and notes'});
@@ -27,7 +30,7 @@ async function preview(p,d){
  const pending=p.waitForEvent('popup');await d.getByRole('button',{name:'Preview / print',exact:true}).click();const q=await pending;
  await q.waitForFunction(()=>document.body.textContent.includes('Report not generated:')||[...document.querySelectorAll('button')].some(x=>x.textContent==='Print / Save PDF'&&!x.disabled),null,{timeout:120000});
  assert.ok(!(await q.locator('body').innerText()).includes('Report not generated:'),'Actual Scroll preview error: '+(await q.locator('body').innerText()).slice(0,600));
- await d.getByRole('button',{name:'Cancel',exact:true}).click();return q;
+ await d.getByRole('button',{name:'Cancel',exact:true}).click();await d.waitFor({state:'detached'});return q;
 }
 async function checkPdf(q){
  const bytes=await q.pdf({preferCSSPageSize:true,printBackground:true,timeout:120000});assert.equal(bytes.subarray(0,5).toString(),'%PDF-');assert.ok(bytes.length>10000);
@@ -48,7 +51,7 @@ with zipfile.ZipFile(sys.argv[1]) as z:
     assert 'Martin G. Abegg Jr.' in text and 'f051578775b77b36164cfa16c402563d7d211a55' in text
 `,path],{encoding:'utf8'});
  if(save&&process.env.DIRECTBIBLE_EPUB_DIR){mkdirSync(process.env.DIRECTBIBLE_EPUB_DIR,{recursive:true});copyFileSync(path,join(process.env.DIRECTBIBLE_EPUB_DIR,name+'.epub'))}
- await d.getByRole('button',{name:'Cancel',exact:true}).click();return result;
+ await d.getByRole('button',{name:'Cancel',exact:true}).click();await d.waitFor({state:'detached'});return result;
 }
 async function noPictures(q){assert.equal(await q.locator('img,svg').count(),0);assert.match(await q.locator('.source-attribution').innerText(),/CC BY-NC 4.0/);assert.match(await q.locator('.source-attribution').innerText(),/Martin G. Abegg Jr./)}
 export async function verifyScrollPublication(browser,root){
@@ -111,7 +114,9 @@ export async function verifyOfflineScrollPublication(p,root){
  await sources(d,[labels[2]]);await d.getByLabel('Preset',{exact:true}).selectOption('reading');await d.getByLabel('Verse reference').fill('Isaiah 53:11');
  const q=await preview(p,d);
  try{assert.equal(await q.locator('.scroll-reading-paragraph > span[id]').count(),1);assert.match(await q.locator('.scroll-reading-paragraph').innerText(),/he will see light/);await noPictures(q);await checkPdf(q)}finally{await q.close()}
- const d2=await dialog(p,root);await sources(d2,[labels[2]]);await d2.getByLabel('Preset',{exact:true}).selectOption('reading');await d2.getByLabel('Verse reference').fill('Isaiah 2:9-11');
+ // The PDF preview closed, but the original reader and its Settings remain open.
+ // Use the same user control again, without reloading/recreating the offline iframe.
+ const d2=await openPublisher(p,{settingsOpen:true});await sources(d2,[labels[2]]);await d2.getByLabel('Preset',{exact:true}).selectOption('reading');await d2.getByLabel('Verse reference').fill('Isaiah 2:9-11');
  const x=await epub(p,d2,'offline-scroll',false);assert.equal(x.scroll,2);assert.equal(x.scrollGaps,1);assert.equal(x.nt+x.ot,0);
  console.log('Actual disconnected Isaiah Scroll PDF and EPUB from selective OT+Scroll text pack passed, photographs not downloaded.');
 }
