@@ -166,12 +166,19 @@ export async function verifyIsaiahScroll(browser,root){
    assert.equal(await highlighted.count(),0);assert.equal(await gloss.textContent(),'');
    if(!mobile){
     // Keyboard users must still be able to inspect linked words, then dismiss.
+    await page.bringToFront();
     await page.keyboard.press('Tab');
     await jerusalem.focus();
+    assert.ok(await jerusalem.evaluate(e=>e.ownerDocument.activeElement===e),'Keyboard focus must be inside the Scroll iframe');
     assert.equal(await highlighted.count(),4);
-    await page.keyboard.press('Escape');assert.equal(await highlighted.count(),0);
-    await page.keyboard.press('Tab');assert.ok(await highlighted.count()>0);
-    await heading1.click();assert.equal(await highlighted.count(),0);
+    // Send genuine keyboard input through the focused locator, rather than
+    // an unscoped page keyboard when other native-suite pages are open.
+    await jerusalem.press('Escape');
+    await highlighted.first().waitFor({state:'detached'});
+    assert.equal(await highlighted.count(),0);assert.equal(await gloss.textContent(),'');
+    await jerusalem.press('Tab');await highlighted.first().waitFor({state:'visible'});
+    await heading1.click();await highlighted.first().waitFor({state:'detached'});
+    assert.equal(await highlighted.count(),0);
    }
    await go('isaiah/1/26','?witnesses=mt,lxx,scroll&scrollphoto=on');
    const cross=verse(1,26);await bring(cross);
