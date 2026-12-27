@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.82">
+<meta name="directbible-version" content="0.3.83">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -243,6 +243,33 @@ function displayMTScript(text,mode){
  const plain=text.normalize('NFD').replace(/[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/gu,'');
  if(mode==='plain')return plain;
  return Array.from(plain,c=>paleoLetters[c]??({'־':'-','׃':':','׀':'|','׳':"'",'״':'"'}[c]??c)).join('');
+}
+// Greek majuscule is a font-only projection: Unicode text is untouched.
+const greekScriptKey='directbible.greek.script';
+const greekScriptChoices=[['polytonic','Polytonic Greek'],['majuscule','Greek majuscule (papyrus style)']];
+const greekScriptModes=greekScriptChoices.map(([mode])=>mode);
+const greekFontPath='fonts/DirectBible-ManuscriptGreek.ttf';
+function savedGreekScript(){try{const mode=localStorage.getItem(greekScriptKey);if(greekScriptModes.includes(mode))return mode}catch{}return 'polytonic'}
+function saveGreekScript(mode){try{localStorage.setItem(greekScriptKey,mode)}catch{}}
+function greekScriptCSS(fontURL){return '@font-face{font-family:DBManuscriptGreek;src:url('+JSON.stringify(fontURL)+') format("truetype");font-display:swap}'}
+function installGreekScript(){
+ const doc=reader.contentDocument,nt=active==='nt',fontControl=doc?.querySelector(nt?'#greekFont':'#greek-font');
+ if(!fontControl||doc.getElementById('db-greek-script'))return;
+ const label=doc.createElement('label'),select=doc.createElement('select');
+ select.id='db-greek-script';select.setAttribute('aria-label','Greek script');
+ for(const [value,name] of greekScriptChoices)select.add(new Option(name,value));
+ label.append('Greek script ',select);fontControl.closest('label').after(label);
+ const hint=doc.createElement('p');hint.className='hint';hint.textContent='Papyrus-inspired capitals and lunate sigma; accents and breathings are visually omitted, iota subscript is shown beside the vowel. The original Greek text, word links and pronunciation are unchanged. Choose the export script separately.';label.after(hint);
+ select.value=savedGreekScript();
+ const style=doc.createElement('style');style.id='db-greek-script-style';
+ const targets=nt?'#greek,.cv-greek,#compactReading .compact-text[lang=grc]':'[data-tradition=lxx] .layer-original,#compact-prose .db-compact-source[lang=grc],#db-compact-narration-projection [lang=grc]';
+ // :is() covers every aligned descendant and overrides user font selectors
+ // only while majuscule mode is selected. No DOM text transformations.
+ style.textContent=greekScriptCSS(new URL(greekFontPath,location.href).href)+' html[data-db-greek-script=majuscule] :is('+targets+'),html[data-db-greek-script=majuscule] :is('+targets+') :is(span,button){font-family:DBManuscriptGreek,"Noto Serif",Georgia,serif!important}';
+ doc.head.append(style);
+ const render=()=>{doc.documentElement.dataset.dbGreekScript=select.value;};
+ select.onchange=()=>{saveGreekScript(select.value);render();remember()};
+ render();
 }
 function installMTScript(){
  if(active!=='ot')return;
@@ -1971,6 +1998,7 @@ function installConnections(){
  const notesOption=choice('Translation notes',[['no','Omit'],['yes','Include as endnotes (NT / MT / LXX / Scroll)']]);
  const anchorEdition=nt?null:choice('OT selection numbering',[['mt','Hebrew MT'],['lxx','Greek LXX']]);
  const printMTScript=nt?null:choice('Hebrew MT script in export',[['pointed','Pointed Hebrew'],['paleo','Paleo-Hebrew letters (Biblical Hebrew only)']]);
+ const printGreekScript=choice('Greek script in export',greekScriptChoices);
  const otLayout=nt?null:choice('OT edition layout',[['separate','Separate sections (MT, then LXX)'],['paired','Side by side (mapped verses)']]);
  const editionHint=make('p');editionHint.style.cssText='font-size:.9em;margin:.4rem 0 .65rem';editionHint.setAttribute('aria-live','polite');
  if(otLayout)report.insertBefore(otLayout.parentElement,l);report.insertBefore(editionHint,l);
@@ -1990,6 +2018,7 @@ function installConnections(){
  columns.disabled=paired||layerComparison;
  columnsHint.textContent=paired?'Mapped MT/LXX already use aligned side-by-side columns. Choose separate sections for classic double-column text.':layerComparison?'The Parallel preset already displays layers side by side. Choose Study, Bible Reading or a single layer for classic double-column text.':'Applies to PDF reading and Study text. EPUB reflows to the reader’s display.';
  showControl(printMTScript,!whole&&!nt&&checks[0].checked&&editionChecks.some(([key,check])=>key==='mt'&&check.checked));
+ showControl(printGreekScript,!whole&&checks[0].checked&&(nt||editionChecks.some(([key,check])=>key==='lxx'&&check.checked)));
  editionHint.textContent=whole?'Whole Bible: choose one OT source. Use Bible Reading with Direct English only.':nt?'Greek New Testament is included automatically; choose the text layers above.':scroll?'Great Isaiah Scroll is an independent witness. Selected editions are exported as separate sections; Scroll labels are transcription reference keys, not manuscript verse numbers. Text only, with noncommercial source terms.':both?(otLayout.value==='paired'?'MT and LXX are shown side by side using mapped correspondences. Choose the native numbering under Publication layout.':'Both editions included: the complete MT selection appears first, followed by the complete LXX selection.'):editionChecks.some(([,c])=>c.checked&&!c.disabled)?'Only the checked OT edition is included, using its own native reference labels.':'Select at least one available Scripture source.';
  }
  input.addEventListener('input',syncPublicationScope);for(const [,checkbox] of editionChecks)checkbox.addEventListener('change',syncPublicationScope);if(otLayout)otLayout.onchange=syncPublicationScope;for(const check of checks)check.addEventListener('change',syncPublicationScope);
@@ -2014,7 +2043,7 @@ function installConnections(){
  report.style.cssText+=';background:var(--paper,var(--card,#fff));color:var(--ink,inherit);border:1px solid var(--line,#888);border-radius:12px;box-sizing:border-box';
  const formStyle=make('style','#db-publish-dialog [hidden]{display:none!important}#db-publish-dialog .publish-choice-group{border:1px solid var(--line,#777);border-radius:.65rem;padding:.65rem .85rem;margin:.65rem 0;min-width:0}#db-publish-dialog .publish-choice-group legend{font-weight:650;padding:0 .3rem}#db-publish-dialog .publish-choice-group label{padding:.2rem 0}#db-publish-dialog label{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}#db-publish-dialog select,#db-publish-dialog input:not([type=checkbox]){max-width:100%;min-width:0;box-sizing:border-box}#db-publish-dialog input[aria-label="Verse reference"]{width:100%;margin:.5rem 0}#db-publish-dialog details{margin:.6rem 0;border-top:1px solid var(--line,#aaa);padding:.65rem 0}#db-publish-dialog summary{cursor:pointer;font-weight:600}#db-publish-dialog .publish-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:.65rem;padding:.7rem 0}#db-publish-dialog .publish-options label{justify-content:space-between}#db-publish-dialog .publish-options select{font-size:.9em}#db-publish-dialog .publish-actions{display:flex;gap:.6rem;position:sticky;bottom:0;background:var(--paper,var(--card,#fff));padding:.65rem 0}');report.id='db-publish-dialog';report.append(formStyle);
  function group(title,controls,open=false){const details=make('details'),grid=make('div');details.open=open;details.append(make('summary',title));grid.className='publish-options';for(const control of controls.filter(Boolean))grid.append(control.parentElement);details.append(grid);report.append(details)}
- group('Publication layout',[contentsOption,columns,disclaimer,verseNumbers,printMTScript],true);
+ group('Publication layout',[contentsOption,columns,disclaimer,verseNumbers,printMTScript,printGreekScript],true);
  group('Study material and notes',[notesOption,bookSummary,chapterSummary,statistics,relatedText,timelineOption,mapOption,manuscriptOption,otManuscriptOption]);
  group('Paper and typography',[orientation,paper,font,ink,spacing,runningHeaders,pageNumbers]);
  const run=make('button','Preview / print'),close=make('button',statsOnly?'Close':'Cancel'),status=make('p','');const actions=make('div');actions.className='publish-actions';const epub=make('button','Download EPUB');run.className='db-primary';
@@ -2057,6 +2086,7 @@ function installConnections(){
  const scrollSelected=selected.some(x=>x[0]==='scroll'),nativeSelected=selected.filter(x=>x[0]!=='scroll');
  const includeIndexed=include&&nativeSelected.length>0;
  if(combined&&(preset.value!=='reading'||!layers[3]||layers.filter(Boolean).length!==1)){status.textContent='Whole Bible export requires Bible Reading mode with Direct English only.';return}
+ const wantGreekMajuscule=!statsOnly&&!combined&&layers[0]&&(nt||selected.some(x=>x[0]==='lxx'))&&printGreekScript.value==='majuscule';
  const wantPaleo=!statsOnly&&!isNT&&!combined&&layers[0]&&selected.some(x=>x[0]==='mt')&&printMTScript?.value==='paleo';
  const parallel=!scrollSelected&&nativeSelected.length===2&&otLayout?.value==='paired'||preset.value==='parallel'&&layers.filter(Boolean).length>1;
  // The number of flowing text columns is independent of the preset and
@@ -2085,7 +2115,8 @@ function installConnections(){
  const print=el('button','Print / Save PDF');print.disabled=true;print.onclick=()=>popup.print();d.body.append(print,el('h1',target),el('p','DirectBible · AI Direct Bible Translation (AIDBT)'));
  if(disclaimer.value==='yes')d.body.append(el('p','About this edition: AIDBT is an AI-assisted translation project based on original-language Scripture. This experimental edition is not an official ecclesiastical translation; readers are encouraged to consult the source texts and other translations. Editorial notes are distinct from Scripture.'));
  const reportRefs=[],otReportRefs=new Map(),bookEntries=[],publicationNotes=[],seenNotes=new Set();
- let usedPaleo=false;
+ let usedPaleo=false,usedGreekMajuscule=false;
+ function greekOriginalLayer(span){span.lang='grc';if(wantGreekMajuscule){span.classList.add('greek-majuscule-export');usedGreekMajuscule=true}return span}
  function otOriginalLayer(p,span,verse,value){
    p.classList.add('original-mt');span.dir='rtl';
    if(!wantPaleo)return;
@@ -2157,8 +2188,8 @@ function installConnections(){
  const values=[verse.greek,transliterateGreek(verse.greek),verse.literal,verse.dgt];
  tally('nt',entry.slug+'/'+ch+'/'+verse.v,values);
  if(statsOnly)continue;
- if(reading){if(!paragraph||(paragraphs.chapters[String(ch)]||[]).includes(verse.v)){paragraph=el('p');paragraph.className='reading-paragraph';content.append(paragraph)}if(paragraph.childNodes.length)paragraph.append(' ');const n=el('sup',String(verse.v));n.className='verse-number';const anchor=el('span');anchor.id='verse-'+entry.name+' '+ch+':'+verse.v;if(verseNumbers.value==='yes')anchor.append(n,' ');anchor.append(values[readingLayer]);paragraph.append(anchor);}
- else {const block=el('section');block.className='verse-block';block.id='verse-'+entry.name+' '+ch+':'+verse.v;block.append(el('h3',entry.name+' '+ch+':'+verse.v));const grid=el('div');grid.className='layers'+(parallel?' parallel':'');values.forEach((value,i)=>{if(!layers[i])return;const p=el('p');p.append(el('small',['Original Greek','Transliteration','AIDBT Literal English','AIDBT Direct English'][i]),el('span',value));grid.append(p)});block.append(grid);content.append(block)}
+ if(reading){if(!paragraph||(paragraphs.chapters[String(ch)]||[]).includes(verse.v)){paragraph=el('p');paragraph.className='reading-paragraph';content.append(paragraph)}if(paragraph.childNodes.length)paragraph.append(' ');const n=el('sup',String(verse.v));n.className='verse-number';const anchor=el('span');anchor.id='verse-'+entry.name+' '+ch+':'+verse.v;if(verseNumbers.value==='yes')anchor.append(n,' ');anchor.append(readingLayer===0?greekOriginalLayer(el('span',values[0])):values[readingLayer]);paragraph.append(anchor);}
+ else {const block=el('section');block.className='verse-block';block.id='verse-'+entry.name+' '+ch+':'+verse.v;block.append(el('h3',entry.name+' '+ch+':'+verse.v));const grid=el('div');grid.className='layers'+(parallel?' parallel':'');values.forEach((value,i)=>{if(!layers[i])return;const p=el('p');const span=el('span',value);p.append(el('small',['Original Greek','Transliteration','AIDBT Literal English','AIDBT Direct English'][i]),i===0?greekOriginalLayer(span):span);grid.append(p)});block.append(grid);content.append(block)}
  addNotes('nt',entry.name+' '+ch+':'+verse.v,'verse-'+entry.name+' '+ch+':'+verse.v,[...(verse.notes||[]),...(editorial?.notes?.[ch+':'+verse.v]||[])]);
  }
  }
@@ -2199,7 +2230,7 @@ function installConnections(){
  for(const ed of ['mt','lxx']){
  const col=el('div');col.append(el('h3',ed==='mt'?'Hebrew / Aramaic MT':'Greek LXX'));
  if(!g[ed].length)col.append(el('p','No mapped counterpart'));
- for(const id of g[ed]){const verse=found.get(id),n=byId.get(id);const nativeRef=n?.native_reference||verse.native_reference||id,heading=el('h4',nativeRef);heading.id='note-source-'+id;col.append(heading);addOTNotes(ed,verse,nativeRef,heading.id);const values=[verse.source_text,verse.layers.transliteration.text,verse.layers.literal.text,verse.layers.direct.text];rememberOT(ed,id,n?.native_reference||verse.native_reference||id,name);tally(ed,id,values);values.forEach((value,i)=>{if(!layers[i])return;if(typeof value!=='string')throw Error('Missing layer: '+id);const p=el('p'),span=el('span',value);p.append(el('small',['Original language','Transliteration','AIDBT Literal English','AIDBT Direct English'][i]),span);if(ed==='mt'&&i===0)otOriginalLayer(p,span,verse,value);col.append(p)})}
+ for(const id of g[ed]){const verse=found.get(id),n=byId.get(id);const nativeRef=n?.native_reference||verse.native_reference||id,heading=el('h4',nativeRef);heading.id='note-source-'+id;col.append(heading);addOTNotes(ed,verse,nativeRef,heading.id);const values=[verse.source_text,verse.layers.transliteration.text,verse.layers.literal.text,verse.layers.direct.text];rememberOT(ed,id,n?.native_reference||verse.native_reference||id,name);tally(ed,id,values);values.forEach((value,i)=>{if(!layers[i])return;if(typeof value!=='string')throw Error('Missing layer: '+id);const p=el('p'),span=el('span',value);p.append(el('small',['Original language','Transliteration','AIDBT Literal English','AIDBT Direct English'][i]),span);if(ed==='mt'&&i===0)otOriginalLayer(p,span,verse,value);else if(ed==='lxx'&&i===0)greekOriginalLayer(span);col.append(p)})}
  grid.append(col)}
  const expanded=g[anchor].some(id=>!wanted.has(id));
  if(g.relation||expanded)row.append(el('small',(g.relation?'Correspondence: '+g.relation:'')+(expanded?' · includes additional verses in the mapped group':'')+(g.provenance?' · '+g.provenance:'')));
@@ -2228,8 +2259,8 @@ function installConnections(){
  if(!parsed||contentsOption.value==='yes')bookStart(content,name,ed);overview(content,name,null,ed);let previousChapter='',paragraph=null;
  for(const n of nav){const verse=found.get(n.id),id=n.id.split('/'),ch=id[3],vlabel=id[4]+(id[5]?' '+id[5]:'');if(ch!==previousChapter){const h=el('h2',name+' '+ch);h.className='chapter-heading';h.style.breakAfter='avoid';content.append(h);previousChapter=ch;paragraph=null;overview(content,name,ch,ed)}
  const values=[verse.source_text,verse.layers.transliteration.text,verse.layers.literal.text,verse.layers.direct.text];if(values.some(x=>typeof x!=='string'))throw Error('Missing layer: '+n.native_reference);rememberOT(ed,n.id,n.native_reference,name);tally(ed,n.id,values);if(statsOnly){total++;continue}addOTNotes(ed,verse,n.native_reference,'note-source-'+n.id);
- if(reading){if(!paragraph){paragraph=el('p');paragraph.className='ot-reading-paragraph';content.append(paragraph)}if(paragraph.childNodes.length)paragraph.append(' ');const span=el('span');span.id='verse-'+ed+'-'+(n.native_reference||name+' '+ch+':'+vlabel);const noteAnchor=el('span');noteAnchor.id='note-source-'+n.id;span.append(noteAnchor);if(verseNumbers.value==='yes'){const number=el('sup',vlabel);number.className='verse-number';if(ed==='mt'&&readingLayer===0)number.dir='ltr';span.append(number,' ')}if(ed==='mt'&&readingLayer===0){paragraph.dir='rtl';span.dir='rtl';const original=el('span',values[readingLayer]);span.append(original);otOriginalLayer(paragraph,original,verse,values[readingLayer])}else span.append(values[readingLayer]);paragraph.append(span);}
- else{const section=el('section');section.id='note-source-'+n.id;section.append(el('h3',n.native_reference||name+' '+ch+':'+vlabel));const grid=el('div');grid.className='layers'+(preset.value==='parallel'?' parallel':'');values.forEach((value,i)=>{if(!layers[i])return;const p=el('p'),span=el('span',value);p.append(el('small',['Original language','Transliteration','AIDBT Literal English','AIDBT Direct English'][i]),span);if(ed==='mt'&&i===0)otOriginalLayer(p,span,verse,value);grid.append(p)});section.append(grid);content.append(section)}
+ if(reading){if(!paragraph){paragraph=el('p');paragraph.className='ot-reading-paragraph';content.append(paragraph)}if(paragraph.childNodes.length)paragraph.append(' ');const span=el('span');span.id='verse-'+ed+'-'+(n.native_reference||name+' '+ch+':'+vlabel);const noteAnchor=el('span');noteAnchor.id='note-source-'+n.id;span.append(noteAnchor);if(verseNumbers.value==='yes'){const number=el('sup',vlabel);number.className='verse-number';if(ed==='mt'&&readingLayer===0)number.dir='ltr';span.append(number,' ')}if(ed==='mt'&&readingLayer===0){paragraph.dir='rtl';span.dir='rtl';const original=el('span',values[readingLayer]);span.append(original);otOriginalLayer(paragraph,original,verse,values[readingLayer])}else span.append(ed==='lxx'&&readingLayer===0?greekOriginalLayer(el('span',values[0])):values[readingLayer]);paragraph.append(span);}
+ else{const section=el('section');section.id='note-source-'+n.id;section.append(el('h3',n.native_reference||name+' '+ch+':'+vlabel));const grid=el('div');grid.className='layers'+(preset.value==='parallel'?' parallel':'');values.forEach((value,i)=>{if(!layers[i])return;const p=el('p'),span=el('span',value);p.append(el('small',['Original language','Transliteration','AIDBT Literal English','AIDBT Direct English'][i]),span);if(ed==='mt'&&i===0)otOriginalLayer(p,span,verse,value);else if(ed==='lxx'&&i===0)greekOriginalLayer(span);grid.append(p)});section.append(grid);content.append(section)}
  total++;
  }
  }
@@ -2395,7 +2426,7 @@ function installConnections(){
  if(((!nt||combined)&&selected.some(x=>x[0]==='lxx'))||(nt&&relatedIncluded))credit('Greek OT: H. B. Swete, The Old Testament in Greek; First1KGreek digital source adaptation, CC BY-SA 4.0, with OpenLXX Ecclesiastes source (CC0 1.0). Native references preserved; Daniel uses Old Greek.',[['First1KGreek','https://github.com/OpenGreekAndLatin/First1KGreek/tree/eb81494731fd632f582c4b94634127bdbd596b43'],['CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/'],['Source inventory','https://github.com/darethehair/DGTBible-OT/blob/baf09f220da4b60f8fcd652b19c38b492c95e91b/docs/SOURCE-PINS.md']]);
  if(scrollSelected)credit('Great Isaiah Scroll (1QIsaᵃ): ETCBC/dss Text-Fabric 2.0, Martin G. Abegg Jr., James E. Bowley and Edward M. Cook; ETCBC conversion by Jarod Jacobs, Martijn Naaijer and Dirk Roorda. CC BY-NC 4.0, noncommercial use only. DirectBible extracts and orders the independent source rows, adds consonantal transliteration and original Literal and Direct English translations and notes; no manuscript images are included. Pinned revision f051578775b77b36164cfa16c402563d7d211a55.',[['Pinned transcription','https://github.com/ETCBC/dss/tree/f051578775b77b36164cfa16c402563d7d211a55/tf/2.0'],['CC BY-NC 4.0','https://creativecommons.org/licenses/by-nc/4.0/']]);
  try{const provenance=await comparisonResource('report-provenance',()=>comparisonJSON('reader-provenance.json'));const pins=[];for(const key of ['nt','ot'])if(provenance[key]?.revision)pins.push(key.toUpperCase()+' '+provenance[key].revision);if(pins.length)attribution.append(el('p','Scripture snapshot: '+pins.join(' · ')));else attribution.append(el('p','Scripture snapshot revision unavailable.'))}catch{attribution.append(el('p','Scripture snapshot revision unavailable in this installation.'))}
- let fontPackage;
+ let fontPackage,greekFontPackage;
  if(usedPaleo){
    const fontBytes=await comparisonResource('paleo-export-font',async()=>{
      const r=await fetch(new URL(paleoPath,location.href));if(!r.ok)throw Error('Paleo-Hebrew font unavailable');return new Uint8Array(await r.arrayBuffer());
@@ -2412,8 +2443,24 @@ function installConnections(){
    }
    credit('Paleo-Hebrew is a letter-shape projection of the Hebrew MT, not a facsimile or different textual witness. Biblical Aramaic is unchanged. Font: Noto Sans Phoenician, © The Noto Project Authors, SIL Open Font License 1.1.',[['Noto Sans Phoenician','https://github.com/notofonts/phoenician'],['OFL 1.1','https://openfontlicense.org/open-font-license-official-text/']]);
  }
+ if(usedGreekMajuscule){
+   const fontBytes=await comparisonResource('greek-majuscule-export-font',async()=>{
+     const r=await fetch(new URL(greekFontPath,location.href));if(!r.ok)throw Error('Greek majuscule font unavailable');return new Uint8Array(await r.arrayBuffer());
+   });
+   const license=await comparisonResource('greek-majuscule-export-ofl',async()=>{
+     const r=await fetch(new URL('fonts/OpenGreek-LICENSE.txt',location.href));if(!r.ok)throw Error('Greek majuscule font license unavailable');return r.text();
+   });
+   if(fontBytes.byteLength!==13664||!license.includes('SIL OPEN FONT LICENSE'))throw Error('Greek majuscule font package could not be verified');
+   greekFontPackage={font:fontBytes,license};
+   if(!asEpub){
+     const font64=btoa(Array.from(fontBytes,b=>String.fromCharCode(b)).join(''));
+     d.head.append(el('style','@font-face{font-family:DBManuscriptGreek;src:url(data:font/ttf;base64,'+font64+') format("truetype")} .greek-majuscule-export{font-family:DBManuscriptGreek,Georgia,serif;font-size:1.12em}'));
+     if(!(await d.fonts.load('16px DBManuscriptGreek','Ἐν ἀρχῇ')).length)throw Error('Greek majuscule font could not load for PDF');
+   }
+   credit('Greek majuscule: modern papyrus-inspired display only, not an ancient autograph or alternate witness. Original Unicode Scripture retained. DirectBible Manuscript Greek derives from POxy2162 Theoroi, © 2026 the Greek Majuscule Fonts authors, SIL Open Font License 1.1. Visual accents/breathings omitted; subscript iota displayed beside its vowel.',[['Pinned original font','https://github.com/open-greek/greek-majuscule-fonts/tree/1ad25e30d5a5d646bc65574667130f65bbf90f50'],['OFL 1.1','https://openfontlicense.org/open-font-license-official-text/']]);
+ }
  credit('Project and further source details:',[['DirectBible','https://github.com/darethehair/DirectBible']]);d.body.append(attribution);
- d.body.append(el('footer','Experimental report · '+paperSize+' · '+direction+' · '+new Date().toISOString().slice(0,10)+' · '+document.title+' · Source and redistribution notices must be checked before sharing.'));if(asEpub){const {downloadPublication}=await import(new URL('epub.mjs',location.href).href);downloadPublication(d,scrollSelected&&!nativeSelected.length?target+' — Great Isaiah Scroll':target,{...(fontPackage?{paleo:fontPackage}:{}),...(scrollSelected?{scrollText:true}: {})});status.textContent='EPUB download prepared.';}else{if(d.fonts?.ready)await d.fonts.ready;print.disabled=false;status.textContent='Preview opened in a new tab. Page margin headers and numbering require browser support.';}
+ d.body.append(el('footer','Experimental report · '+paperSize+' · '+direction+' · '+new Date().toISOString().slice(0,10)+' · '+document.title+' · Source and redistribution notices must be checked before sharing.'));if(asEpub){const {downloadPublication}=await import(new URL('epub.mjs',location.href).href);downloadPublication(d,scrollSelected&&!nativeSelected.length?target+' — Great Isaiah Scroll':target,{...(fontPackage?{paleo:fontPackage}:{}),...(greekFontPackage?{greekMajuscule:greekFontPackage}:{}),...(scrollSelected?{scrollText:true}: {})});status.textContent='EPUB download prepared.';}else{if(d.fonts?.ready)await d.fonts.ready;print.disabled=false;status.textContent='Preview opened in a new tab. Page margin headers and numbering require browser support.';}
  }catch(error){status.textContent=error.message;if(popup&&!popup.closed){popup.document.body.replaceChildren();const message=popup.document.createElement('p');message.textContent='Report not generated: '+error.message;popup.document.body.append(message)}}finally{run.disabled=epub.disabled=false}
  }
  };
@@ -3834,7 +3881,7 @@ function dbInstallManuscriptDetails(){
  w.addEventListener('pagehide',()=>observer.disconnect(),{once:true});
 }
 reader.addEventListener('load',()=>{try{dbInstallManuscriptDetails()}catch(e){console.warn('Manuscript details layout unavailable',e)}});
-reader.addEventListener('load',()=>{installNTLiveVoice();enforceVisualStandard();installOverviews();installReadingControls();installConnections();restoreOTReadingPreference();persistManuscripts();improveOTStudy();installMTScript();addOTChapterGrid();consolidateBrand();unifyFooter();applyTheme();applyWidth();applyFonts();applyLayers()});
+reader.addEventListener('load',()=>{installNTLiveVoice();enforceVisualStandard();installOverviews();installReadingControls();installConnections();restoreOTReadingPreference();persistManuscripts();improveOTStudy();installMTScript();installGreekScript();addOTChapterGrid();consolidateBrand();unifyFooter();applyTheme();applyWidth();applyFonts();applyLayers()});
 applyTheme();applyWidth();applyFonts();applyLayers();
 function choose(key,pickerOnly=false){
  if(key===active)return;
@@ -4268,6 +4315,8 @@ function readRouteDisplay(q,key,view){
  if(!doc)return;
  const compact=doc.getElementById('db-compact-text');
  if(compact&&!compact.parentElement.hidden&&compact.value!=='direct')q.set('text',compact.value);
+ const greekScript=doc.getElementById('db-greek-script')?.value;
+ if(greekScriptModes.includes(greekScript))q.set('greekscript',greekScript);
  if(key==='ot'){
   const script=doc.getElementById('db-mt-script')?.value;
   if(routeScripts.includes(script))q.set('script',script);
@@ -4282,7 +4331,7 @@ function readRouteDisplay(q,key,view){
 }
 function parseRouteDisplay(q,key){
  const script=q.get('script');
- const selected={script:key==='ot'&&routeScripts.includes(script)?script:null,layers:{},manuscripts:parseRouteList(q.get('manuscripts'),Object.keys(routeManuscripts[key]))};
+ const selected={greekScript:greekScriptModes.includes(q.get('greekscript'))?q.get('greekscript'):null,script:key==='ot'&&routeScripts.includes(script)?script:null,layers:{},manuscripts:parseRouteList(q.get('manuscripts'),Object.keys(routeManuscripts[key]))};
  for(const edition of key==='nt'?['nt']:['mt','lxx']){
   selected.layers[edition]=parseRouteList(q.get(edition==='nt'?'layers':edition+'layers')??q.get('layers'),routeLayerNames);
  }
@@ -4292,12 +4341,18 @@ function parseRouteDisplay(q,key){
 function storeRouteDisplay(selected,key){
  try{
   if(selected.script)localStorage.setItem('directbible.mt.script',selected.script);
+  if(selected.greekScript)saveGreekScript(selected.greekScript);
   if(selected.manuscripts!==null)for(const [name,ids] of Object.entries(routeManuscripts[key]))for(const id of ids)localStorage.setItem('directbible.manuscript.'+id,String(selected.manuscripts.includes(name)));
  }catch{}
 }
 function applyRouteDisplay(doc,p){
  const selected=p.display;
  if(!selected)return;
+ if(selected.greekScript){
+  installGreekScript();
+  const script=doc.getElementById('db-greek-script');
+  if(script&&script.value!==selected.greekScript){script.value=selected.greekScript;script.dispatchEvent(new doc.defaultView.Event('change',{bubbles:true}))}
+ }
  if(selected.script){
   installMTScript();
   const script=doc.getElementById('db-mt-script');
@@ -5838,7 +5893,7 @@ const book=r=>r.replace(/\s+\d+:.*/,'');
 const color=r=>{let n=0;for(const c of book(r))n=(n*31+c.charCodeAt(0))>>>0;return colors[n%colors.length]};
 const order=(a,b,books)=>{let x=a.match(/^(.*?) (\d+):(\d+)/),y=b.match(/^(.*?) (\d+):(\d+)/);return books.indexOf(x[1])-books.indexOf(y[1])||+x[2]-+y[2]||+x[3]-+y[3]||a.localeCompare(b)};
 let edges=[],nodes={ot:new Map(),nt:new Map()},paths=new Map(),serial=0;
-function route(selection=''){let q=new URLSearchParams();if(groupedLookup){q.set('ref',groupedLookup.raw);q.set('reading',groupedLookup.reading)}else if($('evidence').value!=='All evidence')q.set('kind',$('evidence').value);if(!groupedLookup){if($('search').value)q.set('q',$('search').value);if($('qualified').checked)q.set('qualified','1');if(selection)q.set('selection',selection);}q.set('script',scriptSelect.value);for(const [k,{select,size}] of Object.entries(controls)){q.set(k+'font',select.value);q.set(k+'size',size.value)}if(scrollText.checked)q.set('scroll','on');else q.set('scroll','off');q.set('scrollphoto',scrollPhoto.checked?'on':'off');q.set('scrolllayers',Object.entries(scrollLayers).filter(([k,c])=>c.checked).map(([k])=>k).join(',')||'none');q.set('manuscripts',Object.keys(msPrefs).filter(k=>msPrefs[k].checked).join(',')||'none');for(const ed of ['mt','lxx','nt'])q.set(ed+'layers',layerNames.filter((n,i)=>prefs[ed][i].checked).join(',')||'none');return (groupedLookup?'#verses':'#charts/christ/state')+(q.size?'?'+q:'')}
+function route(selection=''){let q=new URLSearchParams();if(groupedLookup){q.set('ref',groupedLookup.raw);q.set('reading',groupedLookup.reading)}else if($('evidence').value!=='All evidence')q.set('kind',$('evidence').value);if(!groupedLookup){if($('search').value)q.set('q',$('search').value);if($('qualified').checked)q.set('qualified','1');if(selection)q.set('selection',selection);}q.set('script',scriptSelect.value);q.set('greekscript',greekScriptSelect.value);for(const [k,{select,size}] of Object.entries(controls)){q.set(k+'font',select.value);q.set(k+'size',size.value)}if(scrollText.checked)q.set('scroll','on');else q.set('scroll','off');q.set('scrollphoto',scrollPhoto.checked?'on':'off');q.set('scrolllayers',Object.entries(scrollLayers).filter(([k,c])=>c.checked).map(([k])=>k).join(',')||'none');q.set('manuscripts',Object.keys(msPrefs).filter(k=>msPrefs[k].checked).join(',')||'none');for(const ed of ['mt','lxx','nt'])q.set(ed+'layers',layerNames.filter((n,i)=>prefs[ed][i].checked).join(',')||'none');return (groupedLookup?'#verses':'#charts/christ/state')+(q.size?'?'+q:'')}
 const endpoint=(e,s)=>s==='ot'?e.mt:e.nt;
 function eligible(){return all.filter(e=>e.decision==='include'||$('qualified').checked)}
 function endpointLinks(side,ref){return eligible().filter(e=>endpoint(e,side)===ref)}
@@ -6236,16 +6291,20 @@ const familyNT={gentium:'"Gentium Plus","Gentium Book Plus","Noto Serif",Georgia
 const defaultFonts={otHebrew:'"Noto Serif Hebrew",Georgia,serif',otGreek:'"Noto Serif",Georgia,serif',otEnglish:'Georgia,serif',ntGreek:'"Gentium Plus","Noto Serif",serif',ntEnglish:'Georgia,"Noto Serif",serif'};
 const appearanceStyle=document.createElement('style');appearanceStyle.textContent='@font-face{font-family:DBPhoenician;src:url("fonts/NotoSansPhoenician-Regular.ttf") format("truetype");font-display:swap} #db-christ-chart .db-paleo-line,#db-christ-chart .db-paleo-line button{font-family:DBPhoenician,"Noto Sans Phoenician",sans-serif!important} #db-christ-chart .native-fragment .layer-original[dir=rtl]{font-family:var(--cc-otHebrew);font-size:calc(1.5rem * var(--cc-otHebrew-scale,1))} #db-christ-chart .native-fragment .layer-original[lang=grc]{font-family:var(--cc-otGreek);font-size:calc(1.5rem * var(--cc-otGreek-scale,1))} #db-christ-chart [data-native-kind=mt] .native-fragment :is(.layer-direct,.layer-literal,.layer-transliteration),#db-christ-chart [data-native-kind=lxx] .native-fragment :is(.layer-direct,.layer-literal,.layer-transliteration){font-family:var(--cc-otEnglish);font-size:calc(1.15rem * var(--cc-otEnglish-scale,1))} #db-christ-chart [data-native-kind=nt] [data-layer=original] p{font-family:var(--cc-ntGreek);font-size:calc(1.5rem * var(--cc-ntGreek-scale,1))} #db-christ-chart [data-native-kind=nt] [data-layer]:not([data-layer=original]) p{font-family:var(--cc-ntEnglish);font-size:calc(1.15rem * var(--cc-ntEnglish-scale,1))}';page.append(appearanceStyle);
 const controls={};const scriptSelect=document.createElement('select');scriptSelect.id='cc-mt-script';for(const [v,label] of [['pointed','Pointed Hebrew / Aramaic'],['plain','Unpointed Hebrew / Aramaic'],['paleo','Paleo-Hebrew letters']])scriptSelect.add(new Option(label,v));const scriptLabel=document.createElement('label');scriptLabel.append('MT script',scriptSelect);$('appearance').append(scriptLabel);
+const greekScriptSelect=document.createElement('select');greekScriptSelect.id='cc-greek-script';greekScriptSelect.setAttribute('aria-label','Greek script');for(const [value,label] of greekScriptChoices)greekScriptSelect.add(new Option(label,value));const greekScriptLabel=document.createElement('label');greekScriptLabel.append('Greek script',greekScriptSelect);$('appearance').append(greekScriptLabel);
+appearanceStyle.textContent+=greekScriptCSS(new URL(greekFontPath,location.href).href)+' #db-christ-chart[data-db-greek-script=majuscule] :is([data-native-kind=lxx] .layer-original,[data-native-kind=nt] [data-layer=original] p),#db-christ-chart[data-db-greek-script=majuscule] :is([data-native-kind=lxx] .layer-original,[data-native-kind=nt] [data-layer=original] p) :is(span,button){font-family:DBManuscriptGreek,Georgia,serif!important}';
 function readStored(key){try{return JSON.parse(localStorage.getItem(key)||'{}')}catch{return {}}}
 for(const [field,[lang,testament]] of Object.entries(typographyFields)){let label=document.createElement('label'),select=document.createElement('select'),size=document.createElement('input');select.add(new Option('Original','default'));const family=testament==='nt'?familyNT:familyOT;for(const key of Object.keys(family))if(!(['sblh'].includes(key)&&lang!=='hebrew')&&!(['sbl','sblg'].includes(key)&&lang!=='greek'))select.add(new Option(key,key));size.type='range';size.min=75;size.max=175;size.step=5;size.value=100;size.setAttribute('aria-label',field+' size');label.append(field.replace(/^(ot|nt)/,p=>p.toUpperCase()+' ')+' font',select,size);$('appearance').append(label);controls[field]={select,size};for(const c of [select,size])c.addEventListener('input',()=>{applyAppearance();updateAppearanceRoute()})}
 const scriptNodes=new WeakMap();
 function applyAppearance(){
+ page.dataset.dbGreekScript=greekScriptSelect.value;
  for(const [field,[lang,testament]] of Object.entries(typographyFields)){const {select,size}=controls[field],family=testament==='nt'?familyNT:familyOT;page.style.setProperty('--cc-'+field,family[select.value]||defaultFonts[field]);page.style.setProperty('--cc-'+field+'-scale',Number(size.value)/100)}
  const mode=scriptSelect.value;for(const line of $('cards').querySelectorAll('[data-native-kind=mt] .layer-original')){line.classList.toggle('db-paleo-line',mode==='paleo');const walker=document.createTreeWalker(line,NodeFilter.SHOW_TEXT);for(let n=walker.nextNode();n;n=walker.nextNode()){const saved=scriptNodes.get(n),source=saved&&n.data===saved.last?saved.source:n.data,next=displayMTScript(source,mode);scriptNodes.set(n,{source,last:next});if(n.data!==next)n.data=next}}
 }
 function updateAppearanceRoute(){if($('verses').hidden)return;const sel=new URLSearchParams(location.hash.split('?')[1]||'').get('selection')||'';writeRoute(route(sel))}
 scriptSelect.addEventListener('change',()=>{applyAppearance();updateAppearanceRoute()});
-function initAppearance(q){scriptSelect.value=['pointed','plain','paleo'].includes(q.get('script'))?q.get('script'):localStorage.getItem('directbible.mt.script')||'pointed';if(!scriptSelect.value)scriptSelect.value='pointed';for(const [field,[lang,testament]] of Object.entries(typographyFields)){const {select,size}=controls[field],native=readStored(testament==='nt'?'dgt-typography':'dgt-ot-fonts'),shared=lang==='hebrew'?null:localStorage.getItem('directbible.shared.'+lang);let f=q.get(field+'font')||shared||native[lang+'Font']||'default';if(testament==='ot'&&f==='sbl')f='sblg';select.value=f;if(!select.value)select.value='default';const n=Number(q.get(field+'size')||native[lang+'Size']||100);size.value=Number.isFinite(n)?Math.max(75,Math.min(175,n)):100}applyAppearance()}
+greekScriptSelect.addEventListener('change',()=>{saveGreekScript(greekScriptSelect.value);applyAppearance();updateAppearanceRoute()});
+function initAppearance(q){greekScriptSelect.value=greekScriptModes.includes(q.get('greekscript'))?q.get('greekscript'):savedGreekScript();scriptSelect.value=['pointed','plain','paleo'].includes(q.get('script'))?q.get('script'):localStorage.getItem('directbible.mt.script')||'pointed';if(!scriptSelect.value)scriptSelect.value='pointed';for(const [field,[lang,testament]] of Object.entries(typographyFields)){const {select,size}=controls[field],native=readStored(testament==='nt'?'dgt-typography':'dgt-ot-fonts'),shared=lang==='hebrew'?null:localStorage.getItem('directbible.shared.'+lang);let f=q.get(field+'font')||shared||native[lang+'Font']||'default';if(testament==='ot'&&f==='sbl')f='sblg';select.value=f;if(!select.value)select.value='default';const n=Number(q.get(field+'size')||native[lang+'Size']||100);size.value=Number.isFinite(n)?Math.max(75,Math.min(175,n)):100}applyAppearance()}
 const scrollControl=$('scroll-controls'),scrollText=document.createElement('input'),scrollPhoto=document.createElement('input'),scrollLayers={};scrollText.type=scrollPhoto.type='checkbox';
 function choice(parent,label,input){const l=document.createElement('label');l.append(input,' '+label);parent.append(l)}
 choice(scrollControl,'Great Isaiah Scroll text',scrollText);choice(scrollControl,'Great Isaiah Scroll photographs (existing approved source)',scrollPhoto);

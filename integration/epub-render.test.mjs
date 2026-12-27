@@ -15,7 +15,7 @@ if(level==="full"){
  // The workflow already downloads and verifies the pinned validator.
  const jars=d=>readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?jars(join(d,e.name)):e.name==="epubcheck.jar"?[join(d,e.name)]:[]);
  const installed=jars(join(root,"validator"));assert.equal(installed.length,1,"Pinned EPUBCheck jar not found");
- for(const sample of ["Isaiah-Scroll","Isaiah-Scroll-2-9-11"])execFileSync("java",["-Xmx2g","-jar",installed[0],"--failonwarnings","--quiet","--json",join("epub-render-audit",sample+"-epubcheck.json"),join(root,sample+".epub")],{stdio:"inherit"});
+ for(const sample of ["Isaiah-Scroll","Isaiah-Scroll-2-9-11","Greek-majuscule-nt","Greek-majuscule-lxx"])execFileSync("java",["-Xmx2g","-jar",installed[0],"--failonwarnings","--quiet","--json",join("epub-render-audit",sample+"-epubcheck.json"),join(root,sample+".epub")],{stdio:"inherit"});
 }
 const browser=await chromium.launch({headless:true});
 try {
@@ -26,8 +26,10 @@ try {
   ["Bible-mt","Genesis","Genesis 1",false],
   ["Bible-lxx","Genesis","Genesis 1",false],
   ["Isaiah-Scroll-2-9-11","Isaiah 2:9","Isaiah 2 · Great Isaiah Scroll",true],
-  ["Isaiah-Scroll","Isaiah 1","Isaiah 1 · Great Isaiah Scroll",false]
- ].filter(([name])=>level==="full"||(!name.startsWith("Bible-")&&!name.startsWith("Isaiah-Scroll")))){
+  ["Isaiah-Scroll","Isaiah 1","Isaiah 1 · Great Isaiah Scroll",false],
+  ["Greek-majuscule-nt","John 1","John 1",false],
+  ["Greek-majuscule-lxx","Genesis 1","Genesis 1",false]
+ ].filter(([name])=>level==="full"||(!name.startsWith("Bible-")&&!name.startsWith("Isaiah-Scroll")&&!name.startsWith("Greek-majuscule")))){
   const page=await browser.newPage({viewport:{width:800,height:1000}});
   try {
    await page.setContent('<html><body><div id="reader"></div></body></html>');
@@ -47,6 +49,13 @@ try {
     let rendered=contents();
     if(!rendered.some(x=>x.text.includes(needle)))throw Error("Missing rendered text "+needle);
     if(rtl&&!rendered.some(x=>x.rtl))throw Error("RTL not rendered");
+    if(name.startsWith("Greek-majuscule")){
+     const c=rendition.getContents().find(x=>x.document.querySelector('.greek-majuscule-export'));
+     if(!c)throw Error("Missing rendered Greek majuscule");
+     const span=c.document.querySelector('.greek-majuscule-export');
+     const fonts=await c.document.fonts.load('20px DBManuscriptGreek','Ἐν ἀρχῇ');
+     if(!fonts.some(x=>x.status==='loaded')||!c.window.getComputedStyle(span).fontFamily.startsWith('DBManuscriptGreek'))throw Error("Embedded Greek font did not render");
+    }
     let navigated=false;
     if(name==="John-1-2"||name.startsWith("Bible-")||name==="Isaiah-Scroll"){
      const destination=name==="John-1-2"?"John 2":name==="Isaiah-Scroll"?"Isaiah 66 · Great Isaiah Scroll":"Revelation 22";

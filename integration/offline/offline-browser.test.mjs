@@ -12,6 +12,7 @@ import {verifyFinalReaderParity} from './reader-parity-final.test.mjs';
 import {verifyCorrectedStreams} from '../official-stream.test.mjs';
 import {verifyOfflineWelcomeIntro} from '../welcome-intro.test.mjs';
 import {verifyOfflineScrollPublication} from '../scroll-publication-browser.test.mjs';
+import {verifyGreekReader} from '../greek-script-browser.test.mjs';
 // The browser's emulation alone can leak network access through service-worker
 // requests after opening/closing a PDF popup. Give the selective OT test its
 // own exact-byte gateway and actually close its listener after cache preparation.
@@ -57,8 +58,8 @@ assert.equal(await verifyGroupedOfflineIO(stagedHTML,stagedNT,stagedOT),true);
 const browser=await chromium.launch({headless:true});
 // The reader is the ordinary entry point; welcome/quick picker no longer
 // duplicate the full panel. Keep the independent warning recovery path.
-async function openReaderOffline(p){
- await p.goto(root+'#nt/jude/1?view=compact');
+async function openReaderOffline(p,base=root){
+ await p.goto(base+'#nt/jude/1?view=compact');
  const f=p.frameLocator('#reader');await f.getByText(/Jude, a servant of Jesus Christ/).filter({visible:true}).first().waitFor({timeout:30000});
  const settings=f.locator('#db-settings');await settings.waitFor({timeout:30000});
  if(!await settings.evaluate(x=>x.open))await settings.locator(':scope > summary').click();
@@ -69,12 +70,13 @@ async function openReaderOffline(p){
 
 try{
  await verifyCorrectedStreams(browser,sourceBase);
+ const ntBoundary=await createOfflineBoundary(root);const ntRoot=ntBoundary.url;
  const partial=await browser.newContext({viewport:{width:390,height:850},serviceWorkers:'allow'});
  try{
-  const p=await partial.newPage();p.on('dialog',d=>d.accept());await p.goto(root);await p.getByRole('button',{name:/Continue reading/}).waitFor();
+  const p=await partial.newPage();p.on('dialog',d=>d.accept());await p.goto(ntRoot);await p.getByRole('button',{name:/Continue reading/}).waitFor();
   assert.equal(await p.locator('#db-offline-availability').count(),0,'Welcome page should not contain a standalone panel');
-  await p.goto(root+'#picker');await p.locator('#picker:not([hidden])').waitFor();assert.equal(await p.locator('#db-offline-availability').count(),0,'Picker should not contain a standalone panel');
-  const box=await openReaderOffline(p);
+  await p.goto(ntRoot+'#picker');await p.locator('#picker:not([hidden])').waitFor();assert.equal(await p.locator('#db-offline-availability').count(),0,'Picker should not contain a standalone panel');
+  const box=await openReaderOffline(p,ntRoot);
   await box.getByRole('button',{name:'Prepare New Testament only',exact:true}).click();
   await box.getByText(/Verified New Testament offline package/).waitFor({timeout:120000});
   const proof=await p.evaluate(async()=>{
@@ -85,26 +87,27 @@ try{
    return {allPresent:selected.every(f=>stored.has(f.path)),unselected:inv.files.filter(f=>!f.optional&&!f.packages.includes('nt')&&stored.has(f.path)).length,optional:inv.files.filter(f=>f.optional&&stored.has(f.path)).length,selected:selected.length,whole:inv.packages.all.total};
   });
   assert.ok(proof.allPresent&&proof.selected<proof.whole);assert.equal(proof.unselected,0);assert.equal(proof.optional,0);
-  await partial.setOffline(true);await p.close();const q=await partial.newPage();await verifyOfflineWelcomeIntro(q,root);await q.goto(root+'#picker');
+  await ntBoundary.disconnect();await partial.setOffline(true);await p.close();const q=await partial.newPage();await verifyOfflineWelcomeIntro(q,ntRoot);await q.goto(ntRoot+'#picker');
   await q.locator('#picker:not([hidden])').waitFor();assert.equal(await q.locator('#db-offline-availability').count(),0);
-  const fresh=await openReaderOffline(q);await fresh.getByText(/Verified New Testament offline package/).waitFor({timeout:30000});
-  await q.goto(root+'#nt/jude/1?view=compact');await q.frameLocator('#reader').getByText(/Jude, a servant of Jesus Christ/).filter({visible:true}).first().waitFor({timeout:30000});
+  const fresh=await openReaderOffline(q,ntRoot);await fresh.getByText(/Verified New Testament offline package/).waitFor({timeout:30000});
+  await q.goto(ntRoot+'#nt/jude/1?view=compact');await q.frameLocator('#reader').getByText(/Jude, a servant of Jesus Christ/).filter({visible:true}).first().waitFor({timeout:30000});
   // Actual offline NT-only mixed lookup must keep available NT text and report OT unavailable.
   assert.equal(await q.evaluate(()=>navigator.onLine),false);
-  await q.goto(root+'#verses?'+new URLSearchParams({ref:'Jude 1:1, Genesis 1:1',reading:'mt'}));
+  await q.goto(ntRoot+'#verses?'+new URLSearchParams({ref:'Jude 1:1, Genesis 1:1',reading:'mt'}));
   await q.locator('#cc-selection').filter({hasText:/distinct native verse/}).waitFor({timeout:30000});
   assert.match(await q.locator('#cc-selection').innerText(),/^1 distinct native verse\b/,await q.locator('#cc-lookup-issues').innerText());
   await q.locator('#cc-cards article[data-native-kind="nt"] .native-fragment').waitFor({timeout:30000});
   assert.match(await q.locator('#cc-lookup-issues').innerText(),/Genesis 1:1.*(?:unavailable|not downloaded|fetch)/i);
   assert.equal(await q.locator('#cc-cards article[data-native-kind="mt"]').count(),0);
-  await q.goto(root+'#ot/genesis/1/1?reading=mt');await q.getByText(/not completely available offline/).first().waitFor({timeout:30000});
+  await q.goto(ntRoot+'#ot/genesis/1/1?reading=mt');await q.getByText(/not completely available offline/).first().waitFor({timeout:30000});
   await q.getByRole('button',{name:'Offline options',exact:true}).click();
   const recovery=q.getByRole('dialog',{name:'Offline options'});await recovery.getByText(/Verified New Testament offline package/).waitFor({timeout:30000});
   await recovery.getByRole('button',{name:'Close offline options'}).click();assert.equal(await recovery.isVisible(),false);
 
 
+  const greekNT=await partial.newPage();try{await verifyGreekReader(greekNT,ntRoot,'nt',{offline:true});await assertOfflineBoundary(greekNT)}finally{await greekNT.close()}
   console.log('Selective NT package exact dependency closure; no unselected or optional downloads; disconnected reader and unavailable OT warning verified');
- }finally{await partial.close()}
+ }finally{await partial.close();await ntBoundary.disconnect()}
  // Mirror the actual NT-only flow with a fresh OT-only context. A separate
  // package must not acquire unrelated NT chapters or optional images/models.
  const otBoundary=await createOfflineBoundary(root);const otRoot=otBoundary.url;
@@ -148,6 +151,7 @@ try{
   // Keep the original mixed-lookup test state independent of export popups.
   const scrollPage=await otPartial.newPage();
   try{await verifyOfflineScrollPublication(scrollPage,otRoot);await assertOfflineBoundary(scrollPage)}finally{await scrollPage.close()}
+  const greekOT=await otPartial.newPage();try{await verifyGreekReader(greekOT,otRoot,'lxx',{offline:true});await assertOfflineBoundary(greekOT)}finally{await greekOT.close()}
  }finally{await otPartial.close();await otBoundary.disconnect()}
  const granular=await browser.newContext({viewport:{width:390,height:850},serviceWorkers:'allow'});
  try{
