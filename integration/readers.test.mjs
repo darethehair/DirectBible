@@ -174,7 +174,7 @@ try {
   p.on('dialog',d=>d.accept());
   await p.route('**/assets/worker-CQgztgCF.js',r=>r.fulfill({contentType:'text/javascript',body:`
 self.onmessage=({data:d})=>{
- if(d.kind==='load') return postMessage({id:d.id,kind:'ready',manifest:{voices:['default'],sampleRate:24000},defaultVoice:'default',defaults:{}});
+ if(d.kind==='load') return postMessage({id:d.id,kind:'ready',manifest:{voices:['alba','anna','liat','michael','omer'],sampleRate:24000},defaultVoice:d.options?.language==='hebrew'?'omer':'alba',defaults:{}});
  if(d.kind==='speak'){postMessage({id:d.id,kind:'frame',frame:new Float32Array(12000)});postMessage({id:d.id,kind:'done'});}
 };
 `}));
@@ -1861,7 +1861,7 @@ with zipfile.ZipFile(sys.argv[1]) as z:
  await otTools.getByRole("button",{name:"Listen",exact:true}).click();
  const otListen=frame.locator("#db-ot-listen[open]");
  assert.deepEqual(await otListen.getByRole("combobox",{name:"Read aloud"}).locator("option").evaluateAll(nodes=>nodes.map(n=>n.value)),["english-mt","english-lxx","greek","hebrew"]);
- await otListen.getByRole("combobox",{name:"Narrator",exact:true}).getByRole("option",{name:"Built-in English"}).waitFor({state:"attached"});
+ await otListen.getByRole("combobox",{name:"Narrator",exact:true}).getByRole("option",{name:"Built-in English · Alba",exact:true}).waitFor({state:"attached"});
  await otListen.getByRole("button",{name:"Manage voices"}).click();
  const otRecord=frame.getByRole("dialog",{name:"Manage voices"});
  assert.equal(await otRecord.getByRole("button",{name:"Start recording"}).isEnabled(),false,"Recorder must require explicit microphone/voice consent");

@@ -22,7 +22,7 @@ export async function verifyPlanAudioScroll(browser,root){
    p.on('dialog',d=>d.accept());
    await p.route('**/assets/worker-CQgztgCF.js',r=>r.fulfill({contentType:'text/javascript',body:`
 self.onmessage=({data:d})=>{
- if(d.kind==='load')return postMessage({id:d.id,kind:'ready',manifest:{voices:['default'],sampleRate:24000},defaultVoice:'default',defaults:{}});
+ if(d.kind==='load')return postMessage({id:d.id,kind:'ready',manifest:{voices:['alba','anna','liat','michael','omer'],sampleRate:24000},defaultVoice:d.options?.language==='hebrew'?'omer':'alba',defaults:{}});
  if(d.kind==='speak'){postMessage({id:d.id,kind:'frame',frame:new Float32Array(240000)});postMessage({id:d.id,kind:'done'});}
 };
 `}));

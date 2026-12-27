@@ -72,3 +72,6 @@ The [successful bounded run 52035525356](https://github.com/darethehair/DirectBi
 
 
 **December 27, v0.3.82:** [successful bounded gate 52108090866](https://github.com/darethehair/DirectBible/actions/runs/52108090866) took ~17m07s including native 541.977s, compressed 411.545s, combined concurrent wall 542s (both exits zero); cached exact editorial evidence and complete remaining checks. Earlier keyboard-focus assertion stopped run 52106348567 after 9m08s; test-only repaired real keyboard focus and scoped input, no cold run or workflow change. All five deployed files verified.
+
+
+**Measured v0.3.83 (December 27):** [Bounded gate 52115211666](https://github.com/darethehair/DirectBible/actions/runs/52115211666) 17m01s; native 516.545s, compressed 376.410s, concurrent wall 516s, both exit zero; approximately 376s of overlapping reader phase work. Added reader/font/EPUB assertions and real selective NT and OT network boundaries, including local and hosted final offline exports. Exact native editorial evidence reused; no cold run or safeguard changes.

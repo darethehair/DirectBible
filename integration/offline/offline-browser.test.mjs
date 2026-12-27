@@ -13,6 +13,7 @@ import {verifyCorrectedStreams} from '../official-stream.test.mjs';
 import {verifyOfflineWelcomeIntro} from '../welcome-intro.test.mjs';
 import {verifyOfflineScrollPublication} from '../scroll-publication-browser.test.mjs';
 import {verifyGreekReader} from '../greek-script-browser.test.mjs';
+import {verifyBuiltinEnglish} from '../builtin-english-browser.test.mjs';
 // The browser's emulation alone can leak network access through service-worker
 // requests after opening/closing a PDF popup. Give the selective OT test its
 // own exact-byte gateway and actually close its listener after cache preparation.
@@ -278,5 +279,6 @@ try{
  await verifyPronunciationFinal(browser,root);
  await verifyUnifiedSearch(browser,root);
  await verifyFinalReaderParity(browser,root);
+ await verifyBuiltinEnglish(browser,root,{width:390});
 }finally{await browser.close();await removeRecordedFixtures()}
 

@@ -31,6 +31,7 @@ def main():
     chapters = sorted(p for p in (nt / "data").glob("*/*.json") if re.fullmatch(r"\d+", p.stem))
     assert len(chapters) == 260, f"Expected 260 chapters, got {len(chapters)}"
     app = nt / "app.js"
+    lab = nt / "streaming-lab/assets/index-DLKONtPI.js"
     shell = root / "index.html"
     sw = nt / "sw.js"
     def replace_once(text, old, new):
@@ -46,6 +47,11 @@ def main():
     a = replace_once(a, "async function loadChapter(", decoder+"async function loadChapter(")
     a = replace_once(a, """ const r=await fetch(`data/${slug}/${String(ch).padStart(2,'0')}.json`);if(!r.ok)throw new Error(`${books.find(book=>book.slug===slug)?.name||slug} ${ch} is not loaded yet.`);
  const data=await r.json();""", """ const data=await dbCompressedChapter(`data/${slug}/${String(ch).padStart(2,'0')}.json`);""")
+    # Standalone speech lab must follow the same compressed passage format.
+    # Raw source-stage lab keeps its unmodified JSON lookup.
+    lab_text = replace_once(lab.read_text(),
+        'let n=await fetch(`../data/`+e+`.json`);if(!n.ok)throw Error(`Passage unavailable: `+e);let r=await n.json();',
+        'let n=await fetch(`../data/`+e+`.json.gz`);if(!n.ok||!n.body)throw Error(`Passage unavailable: `+e);let r=await new Response(n.body.pipeThrough(new DecompressionStream(`gzip`))).json();')
     h = shell.read_text()
     h = replace_once(h, "async function comparisonJSON(path){", decoder+"async function comparisonJSON(path){if(/^nt\\/data\\/[^/]+\\/\\d+\\.json$/.test(path))return dbCompressedChapter(path);")
     s = sw.read_text()
@@ -66,7 +72,7 @@ def main():
         packed += len(data)
         receipt[p.relative_to(root).as_posix()] = hashlib.sha256(raw).hexdigest()
     # Replace files atomically so hardlinked verification snapshots stay intact.
-    for p, value in [(app,a),(shell,h),(sw,s)]:
+    for p, value in [(app,a),(shell,h),(sw,s),(lab,lab_text)]:
         temp = p.with_suffix(p.suffix+".compression-tmp")
         temp.write_text(value)
         temp.replace(p)
