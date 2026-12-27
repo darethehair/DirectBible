@@ -2,6 +2,11 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.88] — 2026-12-27
+
+- Add Joshua tribal allotment overlays over the existing relief atlas, with approximate dashed boundaries, independent display layers, 48 Levitical city assignments, six refuge cities, later Dan settlement, native Scripture links and shareable context. Clear allocation/occupation and uncertain-site distinctions; existing journeys preserved.
+- Apply consistent quotation treatment to all eleven divine utterances in each Genesis 1 witness, without changing global quotation policy or text/audio.
+
 ## [0.3.87] — 2026-12-27
 
 - Keep narrative quotation lead-ins, verse numbers and connection markers at the normal margin in both Testaments, with actual quotation text indented. Preserve closing narrative, paragraphing, exact Scripture text, optional red letters and narration.
