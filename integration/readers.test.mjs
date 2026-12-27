@@ -961,8 +961,16 @@ self.onmessage=({data:d})=>{
    const laterUrl=dp.url();await swipe(box.x+box.width-190,150);await dp.waitForFunction(url=>location.href!==url,laterUrl);
    const earlier=readRange(dp.url());assert.ok(earlier[0]<laterRange[0],'right drag moves earlier');
    const url=dp.url();await dp.reload();await chart.locator('#wh-detail h2').waitFor();assert.equal(dp.url(),url);
-   await frame.evaluate(e=>e.scrollLeft=e.scrollWidth);await frame.focus();
-   const keyBefore=readRange(dp.url());await dp.keyboard.press('ArrowRight');assert.ok(readRange(dp.url())[0]>keyBefore[0]);
+   // Re-establish the keyboard target after reload and font/layout settling.
+   // Focus can scroll the frame, so set and verify the right edge AFTER focus.
+   await dp.evaluate(()=>document.fonts.ready);
+   await frame.focus();
+   await frame.evaluate(e=>{e.scrollLeft=e.scrollWidth});
+   await dp.waitForFunction(()=>{const e=document.querySelector('#db-world-history .wh-scroll');return e&&document.activeElement===e&&e.scrollLeft>=e.scrollWidth-e.clientWidth-1});
+   const keyUrl=dp.url(),keyBefore=readRange(keyUrl);
+   await dp.keyboard.press('ArrowRight');
+   await dp.waitForFunction(url=>location.href!==url,keyUrl,{timeout:10000});
+   assert.ok(readRange(dp.url())[0]>keyBefore[0]);
    console.log(width+'px date panning both directions at edge, sticky lane, selected event, shared range, arrow key passed');
    await dc.close();
  }
