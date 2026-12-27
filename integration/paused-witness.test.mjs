@@ -43,7 +43,7 @@ self.onmessage=({data:d})=>{
    await p.waitForFunction(()=>window.__spoken.length>=2,{},{timeout:20000});
    const speech=await p.evaluate(()=>window.__spoken);
    assert.match(speech[0],/unseen and unprepared/,'switch resumes mapped Gen 1:2 from LXX text');
-   await d.getByText(/Playing Gen 1:2 · LXX English/).waitFor({timeout:20000});
+   await d.getByText(/Playing Gen 1:2 · Alba · LXX English/).waitFor({timeout:20000});
    await playback(f,'Pause').click();
    assert.equal(await read.isEnabled(),true);
    await read.selectOption('english-mt');
