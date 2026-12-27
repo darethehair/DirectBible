@@ -353,3 +353,60 @@ function mount(){
     update();
 }
 if(typeof document!=='undefined') mount();
+
+// Publisher uses the same marked consonants and literal/direct span text as
+// the interactive witness. The labels are transcription navigation, not
+// ancient verse numbers; 2:10 is absent in this pinned edition.
+const publicationVerseMax=Object.freeze([31,22,26,6,30,13,25,23,20,34,16,6,22,32,9,14,14,7,25,6,17,25,18,23,12,21,13,29,24,33,9,20,24,17,10,22,38,22,8,31,29,25,28,28,25,13,15,22,26,11,23,15,12,17,13,12,21,14,21,22,11,12,19,11,25,24]);
+const absentPublicationVerse=(chapter,verse)=>chapter===2&&verse===10;
+export function isaiahPublicationScope(reference) {
+    const target=String(reference).trim().replace(/[–—]/g,'-');
+    if(/^Isaiah$/i.test(target))return {first:1,last:66,from:1,to:publicationVerseMax[65]};
+    const m=target.match(/^Isaiah\s+(\d+)(?::(\d+))?(?:\s*-\s*(\d+)(?::(\d+))?)?$/i);
+    if(!m)throw Error('Great Isaiah Scroll export requires an Isaiah passage, chapter, range or the book of Isaiah.');
+    const [,c,v,end,ev]=m,first=Number(c),last=end?(v&&!ev?first:Number(end)):first;
+    if(first<1||first>66||last<first||last>66)throw Error('Invalid Isaiah Scroll chapter range (1–66).');
+    const from=v?Number(v):1,to=end?(v&&!ev?Number(end):ev?Number(ev):publicationVerseMax[last-1]):v?Number(v):publicationVerseMax[last-1];
+    if(from<1||from>publicationVerseMax[first-1]||to<1||to>publicationVerseMax[last-1]||(first===last&&to<from))throw Error('Invalid Isaiah Scroll verse range.');
+    return {first,last,from,to};
+}
+export function isaiahPublicationRecord(record,chapter,verse) {
+    const ref='Isaiah '+chapter+':'+verse,id='1QIsa-a/Isa/'+chapter+'/'+verse;
+    if(absentPublicationVerse(chapter,verse)){
+        if(record!==undefined)throw Error('Unexpected content at the documented Isaiah Scroll transcription gap: '+ref);
+        return {chapter,verse,ref,missing:true};
+    }
+    const row=record?.witness;
+    if(row?.id!==id||row.canonicalLabel!=='Isa.'+chapter+'.'+verse||!Array.isArray(row.tokens)||!row.tokens.length||!row.alignment?.source)throw Error('Missing or invalid Great Isaiah Scroll record: '+ref);
+    const meta=row.alignment.source;
+    let original='',separator='',previous=false;
+    const locations=new Map();
+    for(const token of row.tokens){
+        if(typeof token.marked!=='string'||typeof token.after!=='string'||!meta[token.id]||!Number.isInteger(token.column)||!Number.isInteger(token.line))throw Error('Invalid Scroll source position: '+ref);
+        // Exactly the interactive reader's punctuation-joining rule.
+        const joins=previous&&(separator===''||(meta[token.id].status==='transcription-punctuation'&&token.marked==='׃'));
+        if(!joins)original+=separator;
+        original+=token.marked;separator=token.after;previous=true;
+        if(!locations.has(token.column))locations.set(token.column,new Set());
+        locations.get(token.column).add(token.line);
+    }
+    original+=separator;
+    const join=spans=>Array.isArray(spans)&&spans.length&&spans.every(s=>typeof s.text==='string')?spans.map(s=>s.text).join(''):null;
+    const literal=join(record.literalSpans),direct=join(row.alignment.spans);
+    if(!original.trim()||!literal?.trim()||!direct?.trim()||direct!==row.directDraft)throw Error('Incomplete independent Great Isaiah Scroll layers: '+ref);
+    if(typeof row.reviewNote!=='string'||(record.literalNotes!==undefined&&(!Array.isArray(record.literalNotes)||!record.literalNotes.every(n=>typeof n==='string'))))throw Error('Invalid Scroll editorial notes: '+ref);
+    return {chapter,verse,ref,id,missing:false,
+        values:[original,transliterateIsaiah(original),literal,direct],
+        location:[...locations].map(([column,lines])=>'Column '+column+', line'+(lines.size===1?' ':'s ')+[...lines].sort((a,b)=>a-b).join(', ')).join('; '),
+        notes:[row.reviewNote,...(record.literalNotes||[])].filter(n=>n.trim())};
+}
+export async function loadIsaiahPublication(reference,loadChapter=loadIsaiahChapter) {
+    const {first,last,from,to}=isaiahPublicationScope(reference),result=[];
+    for(let chapter=first;chapter<=last;chapter++){
+        const data=await loadChapter(chapter),expected=Array.from({length:publicationVerseMax[chapter-1]},(_,i)=>i+1).filter(v=>!absentPublicationVerse(chapter,v)).map(String);
+        if(!data||Array.isArray(data)||Object.keys(data).sort((a,b)=>Number(a)-Number(b)).join(',')!==expected.join(','))throw Error('Incomplete or unexpected Scroll transcription for Isaiah '+chapter+'. No other witness was substituted.');
+        const lower=chapter===first?from:1,upper=chapter===last?to:publicationVerseMax[chapter-1];
+        for(let verse=lower;verse<=upper;verse++)result.push(isaiahPublicationRecord(data[String(verse)],chapter,verse));
+    }
+    return result;
+}
