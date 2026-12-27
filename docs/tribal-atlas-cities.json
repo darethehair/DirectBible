@@ -1,0 +1,2618 @@
+{
+  "schema": 1,
+  "scope": "MT 48 allocation entries; LXX parallel references with differences explicitly noted",
+  "sourcePin": "7eb18a5ee62f27b9b93bd6689ea272d76dd23b8f",
+  "license": "OpenBible.info data CC BY 4.0; original editorial selection",
+  "witnessNotes": [
+    "LXX Joshua 21:22 does not explicitly name Kibzaim. LXX 21:34–35 gives three differently named Zebulun cities, while MT lists four; LXX 21:36 adds Meiso and Iazer; LXX 21:25 uses Iebatha rather than MT second Gath-Rimmon. Compare exact text, never silently equate different names.",
+    "All six refuge sites are explicitly listed in both Joshua 20:7–8; uncertain locations remain proposed or unmapped."
+  ],
+  "cities": [
+    {
+      "id": "lev-a85151a",
+      "ancientId": "a85151a",
+      "name": "Hebron",
+      "clan": "Aaron",
+      "hostTribe": "Judah/Simeon",
+      "refuge": true,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/20/7",
+          "mt/wlc/Josh/21/13"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/20/7",
+          "lxx/swete/Josh/21/13"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": "hebron",
+      "point": [
+        35.1022,
+        31.5251
+      ],
+      "confidence": "established",
+      "proposals": [
+        {
+          "name": "Tel Rumeida",
+          "modernId": "m86f941",
+          "lon": 35.10222,
+          "lat": 31.525087,
+          "score": 1000,
+          "source": "https://www.openbible.info/geo/modern/m86f941/tel-rumeida",
+          "coordinateSource": {
+            "id": "Q13577875",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a85151a/hebron"
+    },
+    {
+      "id": "lev-a97b595",
+      "ancientId": "a97b595",
+      "name": "Libnah",
+      "clan": "Aaron",
+      "hostTribe": "Judah/Simeon",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/13"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/13"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": "libnah-judah",
+      "point": null,
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Tell Bornat",
+          "modernId": "ma54af7",
+          "lon": 34.873472,
+          "lat": 31.629897,
+          "score": 381,
+          "source": "https://www.openbible.info/geo/modern/ma54af7/tell-bornat",
+          "coordinateSource": {
+            "id": "Q7695565",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "Tel Goded",
+          "modernId": "m2b72a1",
+          "lon": 34.916611,
+          "lat": 31.633361,
+          "score": 94,
+          "source": "https://www.openbible.info/geo/modern/m2b72a1/tel-goded",
+          "coordinateSource": {
+            "id": "Q7056545",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "Tel el Beida",
+          "modernId": "m7d8664",
+          "lon": 34.953019,
+          "lat": 31.642074,
+          "score": 92,
+          "source": "https://www.openbible.info/geo/modern/m7d8664/tel-el-beida",
+          "coordinateSource": {
+            "id": "Q47466665",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a97b595/libnah-1"
+    },
+    {
+      "id": "lev-ad6eb0b",
+      "ancientId": "ad6eb0b",
+      "name": "Jattir",
+      "clan": "Aaron",
+      "hostTribe": "Judah/Simeon",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/14"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/14"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": [
+        35.016111,
+        31.3525
+      ],
+      "confidence": "probable",
+      "proposals": [
+        {
+          "name": "Khirbet Attir",
+          "modernId": "m8a3087",
+          "lon": 35.016111,
+          "lat": 31.3525,
+          "score": 1000,
+          "source": "https://www.openbible.info/geo/modern/m8a3087/khirbet-attir",
+          "coordinateSource": {
+            "id": "Q11978271",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/ad6eb0b/jattir"
+    },
+    {
+      "id": "lev-ad68510",
+      "ancientId": "ad68510",
+      "name": "Eshtemoa",
+      "clan": "Aaron",
+      "hostTribe": "Judah/Simeon",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/14"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/14"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": [
+        35.067075,
+        31.400792
+      ],
+      "confidence": "probable",
+      "proposals": [
+        {
+          "name": "As Samu",
+          "modernId": "m322922",
+          "lon": 35.067075,
+          "lat": 31.400792,
+          "score": 722,
+          "source": "https://www.openbible.info/geo/modern/m322922/as-samu",
+          "coordinateSource": {
+            "id": "Q15216819",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/ad68510/eshtemoa"
+    },
+    {
+      "id": "lev-a8819e0",
+      "ancientId": "a8819e0",
+      "name": "Holon",
+      "clan": "Aaron",
+      "hostTribe": "Judah/Simeon",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/15"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/15"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": null,
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Khirbet Alin",
+          "modernId": "m6df964",
+          "lon": 35.030496,
+          "lat": 31.662152,
+          "score": 153,
+          "source": "https://www.openbible.info/geo/modern/m6df964/khirbet-alin",
+          "coordinateSource": {
+            "source_id": "s8b7b31",
+            "type": "palopenmaps",
+            "url": "https://palopenmaps.org/view/-/@31.662152,35.030496"
+          }
+        },
+        {
+          "name": "Khirbet Bism",
+          "modernId": "mabdf1d",
+          "lon": 35.03348,
+          "lat": 31.46269,
+          "score": 45,
+          "source": "https://www.openbible.info/geo/modern/mabdf1d/khirbet-bism",
+          "coordinateSource": {
+            "data_url": "https://www.geonames.org/getJSON?id=284235",
+            "id": "284235",
+            "source_id": "sd62f5f",
+            "type": "geonames",
+            "url": "https://www.geonames.org/284235"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a8819e0/holon-1"
+    },
+    {
+      "id": "lev-ad2048e",
+      "ancientId": "ad2048e",
+      "name": "Debir",
+      "clan": "Aaron",
+      "hostTribe": "Judah/Simeon",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/15"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/15"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": "debir-judah",
+      "point": null,
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Khirbet Rabud",
+          "modernId": "ma06d55",
+          "lon": 35.01485,
+          "lat": 31.43209,
+          "score": 775,
+          "source": "https://www.openbible.info/geo/modern/ma06d55/khirbet-rabud",
+          "coordinateSource": {
+            "id": "353107382",
+            "source_id": "s2fa715",
+            "type": "daahl",
+            "url": "https://daahl.ucsd.edu/DAAHL/SitesDataView.php?SiteNo=353107382"
+          }
+        },
+        {
+          "name": "Khirbet Tarrama",
+          "modernId": "md6ea3b",
+          "lon": 35.03264,
+          "lat": 31.47857,
+          "score": 15,
+          "source": "https://www.openbible.info/geo/modern/md6ea3b/khirbet-tarrama",
+          "coordinateSource": {
+            "id": "353106489",
+            "source_id": "s2fa715",
+            "type": "daahl",
+            "url": "https://daahl.ucsd.edu/DAAHL/SitesDataView.php?SiteNo=353106489"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/ad2048e/debir-1"
+    },
+    {
+      "id": "lev-adbc931",
+      "ancientId": "adbc931",
+      "name": "Ain",
+      "clan": "Aaron",
+      "hostTribe": "Judah/Simeon",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/16"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/16"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": null,
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Khirbet Asan",
+          "modernId": "mcfd3eb",
+          "lon": 34.797404,
+          "lat": 31.281372,
+          "score": 99,
+          "source": "https://www.openbible.info/geo/modern/mcfd3eb/khirbet-asan",
+          "coordinateSource": {
+            "data_url": "http://survey.antiquities.org.il/aspxService/Service.aspx/GetSiteDesc2?Id=25511",
+            "id": "25511",
+            "source_id": "s52abca",
+            "type": "iaa",
+            "url": "http://survey.antiquities.org.il/#/MapSurvey/2189/site/25511"
+          }
+        },
+        {
+          "name": "Tel Halif",
+          "modernId": "mfa3426",
+          "lon": 34.86564,
+          "lat": 31.38333,
+          "score": 46,
+          "source": "https://www.openbible.info/geo/modern/mfa3426/tel-halif",
+          "coordinateSource": {
+            "id": "Q49004180",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "Tell Beit Mirsim",
+          "modernId": "m6cb30d",
+          "lon": 34.9098,
+          "lat": 31.4558,
+          "score": 34,
+          "source": "https://www.openbible.info/geo/modern/m6cb30d/tell-beit-mirsim",
+          "coordinateSource": {
+            "id": "Q2402197",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/adbc931/ain-3"
+    },
+    {
+      "id": "lev-acc7184",
+      "ancientId": "acc7184",
+      "name": "Juttah",
+      "clan": "Aaron",
+      "hostTribe": "Judah/Simeon",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/16"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/16"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": [
+        35.09,
+        31.447778
+      ],
+      "confidence": "probable",
+      "proposals": [
+        {
+          "name": "Yatta",
+          "modernId": "m161c59",
+          "lon": 35.09,
+          "lat": 31.447778,
+          "score": 771,
+          "source": "https://www.openbible.info/geo/modern/m161c59/yatta",
+          "coordinateSource": {
+            "id": "Q2282208",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/acc7184/juttah"
+    },
+    {
+      "id": "lev-a3b5b53",
+      "ancientId": "a3b5b53",
+      "name": "Beth-Shemesh",
+      "clan": "Aaron",
+      "hostTribe": "Judah/Simeon",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/16"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/16"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": [
+        34.974744,
+        31.750621
+      ],
+      "confidence": "probable",
+      "proposals": [
+        {
+          "name": "Tel Bet Shemesh",
+          "modernId": "m7c5f02",
+          "lon": 34.974744,
+          "lat": 31.750621,
+          "score": 864,
+          "source": "https://www.openbible.info/geo/modern/m7c5f02/tel-bet-shemesh",
+          "coordinateSource": {
+            "id": "Q12412084",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a3b5b53/beth-shemesh-1"
+    },
+    {
+      "id": "lev-aede336",
+      "ancientId": "aede336",
+      "name": "Gibeon",
+      "clan": "Aaron",
+      "hostTribe": "Benjamin",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/17"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/17"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": "gibeon",
+      "point": [
+        35.1834,
+        31.8475
+      ],
+      "confidence": "established",
+      "proposals": [
+        {
+          "name": "El Jib",
+          "modernId": "mf55105",
+          "lon": 35.183351,
+          "lat": 31.847451,
+          "score": 912,
+          "source": "https://www.openbible.info/geo/modern/mf55105/el-jib",
+          "coordinateSource": {
+            "id": "Q889398",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/aede336/gibeon"
+    },
+    {
+      "id": "lev-a264254",
+      "ancientId": "a264254",
+      "name": "Geba",
+      "clan": "Aaron",
+      "hostTribe": "Benjamin",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/17"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/17"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": [
+        35.261111,
+        31.8575
+      ],
+      "confidence": "probable",
+      "proposals": [
+        {
+          "name": "Jaba",
+          "modernId": "mb1da27",
+          "lon": 35.261111,
+          "lat": 31.8575,
+          "score": 740,
+          "source": "https://www.openbible.info/geo/modern/mb1da27/jaba",
+          "coordinateSource": {
+            "id": "Q6109776",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "Tel el Ful",
+          "modernId": "m88819c",
+          "lon": 35.230718,
+          "lat": 31.823113,
+          "score": 48,
+          "source": "https://www.openbible.info/geo/modern/m88819c/tel-el-ful",
+          "coordinateSource": {
+            "data_url": "http://survey.antiquities.org.il/aspxService/Service_Eng.aspx/GetSiteDesc2?Id=9658",
+            "id": "9658",
+            "source_id": "s52abca",
+            "type": "iaa",
+            "url": "http://survey.antiquities.org.il/index_Eng.html#/MapSurvey/63/site/9658"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a264254/geba-1"
+    },
+    {
+      "id": "lev-ab34789",
+      "ancientId": "ab34789",
+      "name": "Anathoth",
+      "clan": "Aaron",
+      "hostTribe": "Benjamin",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/18"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/18"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": null,
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Ras el Kharruba",
+          "modernId": "m780cf1",
+          "lon": 35.25758,
+          "lat": 31.80752,
+          "score": 420,
+          "source": "https://www.openbible.info/geo/modern/m780cf1/ras-el-kharruba",
+          "coordinateSource": {
+            "id": "353104389",
+            "source_id": "s2fa715",
+            "type": "daahl",
+            "url": "https://daahl.ucsd.edu/DAAHL/SitesDataView.php?SiteNo=353104389"
+          }
+        },
+        {
+          "name": "Anata",
+          "modernId": "ma76eac",
+          "lon": 35.261872,
+          "lat": 31.813185,
+          "score": 216,
+          "source": "https://www.openbible.info/geo/modern/ma76eac/anata",
+          "coordinateSource": {
+            "data_url": "http://survey.antiquities.org.il/aspxService/Service_Eng.aspx/GetSiteDesc2?Id=12456",
+            "id": "12456",
+            "source_id": "s52abca",
+            "type": "iaa",
+            "url": "http://survey.antiquities.org.il/index_Eng.html#/MapSurvey/63/site/12456"
+          }
+        },
+        {
+          "name": "Khirbet Deir es Sidd",
+          "modernId": "mc33ba8",
+          "lon": 35.2756,
+          "lat": 31.81092,
+          "score": 105,
+          "source": "https://www.openbible.info/geo/modern/mc33ba8/khirbet-deir-es-sidd",
+          "coordinateSource": {
+            "id": "353109685",
+            "source_id": "s2fa715",
+            "type": "daahl",
+            "url": "https://daahl.ucsd.edu/DAAHL/SitesDataView.php?SiteNo=353109685"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/ab34789/anathoth"
+    },
+    {
+      "id": "lev-ada3369",
+      "ancientId": "ada3369",
+      "name": "Almon",
+      "clan": "Aaron",
+      "hostTribe": "Benjamin",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/18"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/18"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": [
+        35.273498,
+        31.824903
+      ],
+      "confidence": "probable",
+      "proposals": [
+        {
+          "name": "Khirbet Almit",
+          "modernId": "m71a823",
+          "lon": 35.273498,
+          "lat": 31.824903,
+          "score": 657,
+          "source": "https://www.openbible.info/geo/modern/m71a823/khirbet-almit",
+          "coordinateSource": {
+            "data_url": "http://survey.antiquities.org.il/aspxService/Service_Eng.aspx/GetSiteDesc2?Id=12652",
+            "id": "12652",
+            "source_id": "s52abca",
+            "type": "iaa",
+            "url": "http://survey.antiquities.org.il/index_Eng.html#/MapSurvey/63/site/12652"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/ada3369/almon"
+    },
+    {
+      "id": "lev-adf74d4",
+      "ancientId": "adf74d4",
+      "name": "Shechem",
+      "clan": "Kohath (remaining)",
+      "hostTribe": "Ephraim",
+      "refuge": true,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/20/7",
+          "mt/wlc/Josh/21/21"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/20/7",
+          "lxx/swete/Josh/21/21"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": "shechem",
+      "point": [
+        35.2819,
+        32.2136
+      ],
+      "confidence": "established",
+      "proposals": [
+        {
+          "name": "Tell Balatah",
+          "modernId": "m657590",
+          "lon": 35.281944,
+          "lat": 32.213611,
+          "score": 1000,
+          "source": "https://www.openbible.info/geo/modern/m657590/tell-balatah",
+          "coordinateSource": {
+            "id": "Q7951237",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/adf74d4/shechem"
+    },
+    {
+      "id": "lev-aed6538",
+      "ancientId": "aed6538",
+      "name": "Gezer",
+      "clan": "Kohath (remaining)",
+      "hostTribe": "Ephraim",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/21"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/21"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": "gezer",
+      "point": [
+        34.9192,
+        31.8592
+      ],
+      "confidence": "established",
+      "proposals": [
+        {
+          "name": "Tel Gezer",
+          "modernId": "mcd1a5c",
+          "lon": 34.919167,
+          "lat": 31.859167,
+          "score": 942,
+          "source": "https://www.openbible.info/geo/modern/mcd1a5c/tel-gezer",
+          "coordinateSource": {
+            "id": "Q1466687",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/aed6538/gezer"
+    },
+    {
+      "id": "lev-a5187a4",
+      "ancientId": "a5187a4",
+      "name": "Kibzaim",
+      "clan": "Kohath (remaining)",
+      "hostTribe": "Ephraim",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/22"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/22"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": null,
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Tel al Mazar",
+          "modernId": "med2628",
+          "lon": 35.48497,
+          "lat": 32.13993,
+          "score": 123,
+          "source": "https://www.openbible.info/geo/modern/med2628/tel-al-mazar",
+          "coordinateSource": {
+            "id": "353204462",
+            "source_id": "s2fa715",
+            "type": "daahl",
+            "url": "https://daahl.ucsd.edu/DAAHL/SitesDataView.php?SiteNo=353204462"
+          }
+        },
+        {
+          "name": "Tell Simadi",
+          "modernId": "m51d3ee",
+          "lon": 35.4878,
+          "lat": 32.1321,
+          "score": 114,
+          "source": "https://www.openbible.info/geo/modern/m51d3ee/tell-simadi",
+          "coordinateSource": {
+            "id": "353202138",
+            "source_id": "s2fa715",
+            "type": "daahl",
+            "url": "https://daahl.ucsd.edu/DAAHL/SitesDataView.php?SiteNo=353202138"
+          }
+        },
+        {
+          "name": "Tel Yokneam",
+          "modernId": "m5fdc60",
+          "lon": 35.108266,
+          "lat": 32.664099,
+          "score": 26,
+          "source": "https://www.openbible.info/geo/modern/m5fdc60/tel-yokneam",
+          "coordinateSource": {
+            "id": "Q4026101",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a5187a4/kibzaim"
+    },
+    {
+      "id": "lev-a75b45e",
+      "ancientId": "a75b45e",
+      "name": "Beth-Horon",
+      "clan": "Kohath (remaining)",
+      "hostTribe": "Ephraim",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/22"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/22"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": "beth-horon-lower",
+      "point": [
+        35.0836,
+        31.895
+      ],
+      "confidence": "probable",
+      "proposals": [
+        {
+          "name": "Beit Ur al Tahta",
+          "modernId": "m1de942",
+          "lon": 35.083611,
+          "lat": 31.895,
+          "score": 1000,
+          "source": "https://www.openbible.info/geo/modern/m1de942/beit-ur-al-tahta",
+          "coordinateSource": {
+            "id": "Q2905332",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a75b45e/beth-horon"
+    },
+    {
+      "id": "lev-a3c4559",
+      "ancientId": "a3c4559",
+      "name": "Eltekeh",
+      "clan": "Kohath (remaining)",
+      "hostTribe": "Dan",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/23"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/23"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": null,
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Tel Shalaf",
+          "modernId": "md543e2",
+          "lon": 34.767778,
+          "lat": 31.8925,
+          "score": 414,
+          "source": "https://www.openbible.info/geo/modern/md543e2/tel-shalaf",
+          "coordinateSource": {
+            "id": "Q26768806",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "Tell Melat",
+          "modernId": "m40394a",
+          "lon": 34.865556,
+          "lat": 31.856389,
+          "score": 76,
+          "source": "https://www.openbible.info/geo/modern/m40394a/tell-melat",
+          "coordinateSource": {
+            "id": "Q49004188",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a3c4559/eltekeh"
+    },
+    {
+      "id": "lev-a6f048c",
+      "ancientId": "a6f048c",
+      "name": "Gibbethon",
+      "clan": "Kohath (remaining)",
+      "hostTribe": "Dan",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/23"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/23"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": null,
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Tell Melat",
+          "modernId": "m40394a",
+          "lon": 34.865556,
+          "lat": 31.856389,
+          "score": 530,
+          "source": "https://www.openbible.info/geo/modern/m40394a/tell-melat",
+          "coordinateSource": {
+            "id": "Q49004188",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "Ras Abu Hamid",
+          "modernId": "m666a45",
+          "lon": 34.88994,
+          "lat": 31.90302,
+          "score": 179,
+          "source": "https://www.openbible.info/geo/modern/m666a45/ras-abu-hamid",
+          "coordinateSource": {
+            "id": "343105618",
+            "source_id": "s2fa715",
+            "type": "daahl",
+            "url": "https://daahl.ucsd.edu/DAAHL/SitesDataView.php?SiteNo=343105618"
+          }
+        },
+        {
+          "name": "Aqir",
+          "modernId": "m6efad3",
+          "lon": 34.8193,
+          "lat": 31.85773,
+          "score": 14,
+          "source": "https://www.openbible.info/geo/modern/m6efad3/aqir",
+          "coordinateSource": {
+            "id": "343105646",
+            "source_id": "s2fa715",
+            "type": "daahl",
+            "url": "https://daahl.ucsd.edu/DAAHL/SitesDataView.php?SiteNo=343105646"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a6f048c/gibbethon"
+    },
+    {
+      "id": "lev-a1c600b",
+      "ancientId": "a1c600b",
+      "name": "Aijalon",
+      "clan": "Kohath (remaining)",
+      "hostTribe": "Dan",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/24"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/24"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": [
+        35.023611,
+        31.841111
+      ],
+      "confidence": "probable",
+      "proposals": [
+        {
+          "name": "Yalo",
+          "modernId": "m574ccc",
+          "lon": 35.023611,
+          "lat": 31.841111,
+          "score": 665,
+          "source": "https://www.openbible.info/geo/modern/m574ccc/yalo",
+          "coordinateSource": {
+            "id": "Q6986308",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "Tell el Kokah",
+          "modernId": "m64cdb6",
+          "lon": 35.0263,
+          "lat": 31.8401,
+          "score": 170,
+          "source": "https://www.openbible.info/geo/modern/m64cdb6/tell-el-kokah",
+          "coordinateSource": {
+            "id": "353102586",
+            "source_id": "s2fa715",
+            "type": "daahl",
+            "url": "https://daahl.ucsd.edu/DAAHL/SitesDataView.php?SiteNo=353102586"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a1c600b/aijalon-1"
+    },
+    {
+      "id": "lev-a046c70",
+      "ancientId": "a046c70",
+      "name": "Gath-Rimmon (Dan)",
+      "clan": "Kohath (remaining)",
+      "hostTribe": "Dan",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/24"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/24"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": null,
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Tel Gerisa",
+          "modernId": "m0feee2",
+          "lon": 34.8075,
+          "lat": 32.0917,
+          "score": 338,
+          "source": "https://www.openbible.info/geo/modern/m0feee2/tel-gerisa",
+          "coordinateSource": {
+            "id": "Q7695568",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "Tel Zeton",
+          "modernId": "mcd7d18",
+          "lon": 34.836944,
+          "lat": 32.099444,
+          "score": 180,
+          "source": "https://www.openbible.info/geo/modern/mcd7d18/tel-zeton",
+          "coordinateSource": {
+            "id": "Q26764277",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "Ras Abu Hamid",
+          "modernId": "m666a45",
+          "lon": 34.88994,
+          "lat": 31.90302,
+          "score": 49,
+          "source": "https://www.openbible.info/geo/modern/m666a45/ras-abu-hamid",
+          "coordinateSource": {
+            "id": "343105618",
+            "source_id": "s2fa715",
+            "type": "daahl",
+            "url": "https://daahl.ucsd.edu/DAAHL/SitesDataView.php?SiteNo=343105618"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a046c70/gath-rimmon-1"
+    },
+    {
+      "id": "lev-a6f05f6",
+      "ancientId": "a6f05f6",
+      "name": "Taanach",
+      "clan": "Kohath (remaining)",
+      "hostTribe": "Manasseh west",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/25"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/25"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": [
+        35.219122,
+        32.521526
+      ],
+      "confidence": "probable",
+      "proposals": [
+        {
+          "name": "Tell Ta’anakh",
+          "modernId": "m8e8c6d",
+          "lon": 35.219122,
+          "lat": 32.521526,
+          "score": 1000,
+          "source": "https://www.openbible.info/geo/modern/m8e8c6d/tell-taanakh",
+          "coordinateSource": {
+            "id": "Q2920206",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a6f05f6/taanach"
+    },
+    {
+      "id": "lev-ab33b54",
+      "ancientId": "ab33b54",
+      "name": "Gath-Rimmon (Manasseh)",
+      "clan": "Kohath (remaining)",
+      "hostTribe": "Manasseh west",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/25"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/25"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": null,
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Khirbet Belameh",
+          "modernId": "mfe8eb2",
+          "lon": 35.292,
+          "lat": 32.4462,
+          "score": 365,
+          "source": "https://www.openbible.info/geo/modern/mfe8eb2/khirbet-belameh",
+          "coordinateSource": {
+            "id": "353201974",
+            "source_id": "s2fa715",
+            "type": "daahl",
+            "url": "https://daahl.ucsd.edu/DAAHL/SitesDataView.php?SiteNo=353201974"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/ab33b54/gath-rimmon-2"
+    },
+    {
+      "id": "lev-abb5c1e",
+      "ancientId": "abb5c1e",
+      "name": "Golan",
+      "clan": "Gershon",
+      "hostTribe": "Manasseh east",
+      "refuge": true,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/20/8",
+          "mt/wlc/Josh/21/27"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/20/8",
+          "lxx/swete/Josh/21/27"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": [
+        35.934722,
+        32.781111
+      ],
+      "confidence": "probable",
+      "proposals": [
+        {
+          "name": "Saham al Jawlan",
+          "modernId": "m641784",
+          "lon": 35.934722,
+          "lat": 32.781111,
+          "score": 680,
+          "source": "https://www.openbible.info/geo/modern/m641784/saham-al-jawlan",
+          "coordinateSource": {
+            "id": "Q4118554",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/abb5c1e/golan"
+    },
+    {
+      "id": "lev-a293fbf",
+      "ancientId": "a293fbf",
+      "name": "Beeshterah",
+      "clan": "Gershon",
+      "hostTribe": "Manasseh east",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/27"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/27"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": null,
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Tell Ashtara",
+          "modernId": "mdbdac8",
+          "lon": 36.015833,
+          "lat": 32.804167,
+          "score": 602,
+          "source": "https://www.openbible.info/geo/modern/mdbdac8/tell-ashtara",
+          "coordinateSource": {
+            "id": "Q21582562",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a293fbf/beeshterah"
+    },
+    {
+      "id": "lev-a20364a",
+      "ancientId": "a20364a",
+      "name": "Kishion",
+      "clan": "Gershon",
+      "hostTribe": "Issachar",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/28"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/28"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": null,
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Tell Qisyon",
+          "modernId": "m81b743",
+          "lon": 35.393056,
+          "lat": 32.661389,
+          "score": 447,
+          "source": "https://www.openbible.info/geo/modern/m81b743/tell-qisyon",
+          "coordinateSource": {
+            "id": "Q26764078",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "Tell Rekhesh",
+          "modernId": "md54909",
+          "lon": 35.46614,
+          "lat": 32.653446,
+          "score": 232,
+          "source": "https://www.openbible.info/geo/modern/md54909/tell-rekhesh",
+          "coordinateSource": {
+            "id": "Q7223664",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "Tell el Ajjul",
+          "modernId": "m662b52",
+          "lon": 35.371944,
+          "lat": 32.631389,
+          "score": 80,
+          "source": "https://www.openbible.info/geo/modern/m662b52/tell-el-ajjul",
+          "coordinateSource": {
+            "id": "Q26762508",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a20364a/kishion"
+    },
+    {
+      "id": "lev-a6a5e97",
+      "ancientId": "a6a5e97",
+      "name": "Daberath",
+      "clan": "Gershon",
+      "hostTribe": "Issachar",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/28"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/28"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": [
+        35.377531,
+        32.697284
+      ],
+      "confidence": "probable",
+      "proposals": [
+        {
+          "name": "Horvat Devora",
+          "modernId": "ma0ce5d",
+          "lon": 35.377531,
+          "lat": 32.697284,
+          "score": 673,
+          "source": "https://www.openbible.info/geo/modern/ma0ce5d/horvat-devora",
+          "coordinateSource": {
+            "data_url": "http://survey.antiquities.org.il/aspxService/Service_Eng.aspx/GetSiteDesc2?Id=7023",
+            "id": "7023",
+            "source_id": "s52abca",
+            "type": "iaa",
+            "url": "http://survey.antiquities.org.il/index_Eng.html#/MapSurvey/45/site/7023"
+          }
+        },
+        {
+          "name": "Raba",
+          "modernId": "m6f51f7",
+          "lon": 35.384722,
+          "lat": 32.388889,
+          "score": 5,
+          "source": "https://www.openbible.info/geo/modern/m6f51f7/raba",
+          "coordinateSource": {
+            "id": "Q55381571",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "Arabbuna",
+          "modernId": "m136387",
+          "lon": 35.3633,
+          "lat": 32.5125,
+          "score": 2,
+          "source": "https://www.openbible.info/geo/modern/m136387/arabbuna",
+          "coordinateSource": {
+            "id": "Q9158781",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a6a5e97/daberath"
+    },
+    {
+      "id": "lev-a1eb300",
+      "ancientId": "a1eb300",
+      "name": "Jarmuth (Issachar)",
+      "clan": "Gershon",
+      "hostTribe": "Issachar",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/29"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/29"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": null,
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Kokab el Hawa",
+          "modernId": "mea83bf",
+          "lon": 35.521389,
+          "lat": 32.595556,
+          "score": 285,
+          "source": "https://www.openbible.info/geo/modern/mea83bf/kokab-el-hawa",
+          "coordinateSource": {
+            "id": "Q1010980",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "En haYadid",
+          "modernId": "m467962",
+          "lon": 35.525556,
+          "lat": 32.590278,
+          "score": 6,
+          "source": "https://www.openbible.info/geo/modern/m467962/en-hayadid",
+          "coordinateSource": {
+            "id": "Q26769808",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "Khirbet ed Dir",
+          "modernId": "m0da21a",
+          "lon": 35.537236,
+          "lat": 32.659741,
+          "score": 5,
+          "source": "https://www.openbible.info/geo/modern/m0da21a/khirbet-ed-dir",
+          "coordinateSource": {
+            "id": "P674663",
+            "source_id": "s0aee44",
+            "type": "amudanan",
+            "url": "https://amudanan.co.il/?wiki=P674663",
+            "wiki_url": "https://amudanan.co.il/w/P674663"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a1eb300/jarmuth-2"
+    },
+    {
+      "id": "lev-a8eae19",
+      "ancientId": "a8eae19",
+      "name": "En-Gannim",
+      "clan": "Gershon",
+      "hostTribe": "Issachar",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/29"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/29"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": null,
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Khirbet Beit Jann",
+          "modernId": "mecc3c0",
+          "lon": 35.495439,
+          "lat": 32.713549,
+          "score": 167,
+          "source": "https://www.openbible.info/geo/modern/mecc3c0/khirbet-beit-jann",
+          "coordinateSource": {
+            "source_id": "safa400",
+            "type": "hadashot_arkheologiyot",
+            "url": "https://www.hadashot-esi.org.il/report_detail_eng.aspx?id=1904&mag_id=118"
+          }
+        },
+        {
+          "name": "Khirbet ed Dir",
+          "modernId": "m0da21a",
+          "lon": 35.537236,
+          "lat": 32.659741,
+          "score": 127,
+          "source": "https://www.openbible.info/geo/modern/m0da21a/khirbet-ed-dir",
+          "coordinateSource": {
+            "id": "P674663",
+            "source_id": "s0aee44",
+            "type": "amudanan",
+            "url": "https://amudanan.co.il/?wiki=P674663",
+            "wiki_url": "https://amudanan.co.il/w/P674663"
+          }
+        },
+        {
+          "name": "Tell Jenin",
+          "modernId": "m39f75d",
+          "lon": 35.29875,
+          "lat": 32.46079,
+          "score": 61,
+          "source": "https://www.openbible.info/geo/modern/m39f75d/tell-jenin",
+          "coordinateSource": {
+            "id": "353204961",
+            "source_id": "s2fa715",
+            "type": "daahl",
+            "url": "https://daahl.ucsd.edu/DAAHL/SitesDataView.php?SiteNo=353204961"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a8eae19/en-gannim-2"
+    },
+    {
+      "id": "lev-a93f8b6",
+      "ancientId": "a93f8b6",
+      "name": "Mishal",
+      "clan": "Gershon",
+      "hostTribe": "Asher",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/30"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/30"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": null,
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Tell Keisan",
+          "modernId": "m46be7f",
+          "lon": 35.15133,
+          "lat": 32.872761,
+          "score": 466,
+          "source": "https://www.openbible.info/geo/modern/m46be7f/tell-keisan",
+          "coordinateSource": {
+            "id": "Q55634890",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "Tell Bir el Gharbi",
+          "modernId": "m0cfe50",
+          "lon": 35.169444,
+          "lat": 32.901389,
+          "score": 97,
+          "source": "https://www.openbible.info/geo/modern/m0cfe50/tell-bir-el-gharbi",
+          "coordinateSource": {
+            "id": "Q49004169",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "Tel Nahal",
+          "modernId": "m52f985",
+          "lon": 35.07006,
+          "lat": 32.7988,
+          "score": 25,
+          "source": "https://www.openbible.info/geo/modern/m52f985/tel-nahal",
+          "coordinateSource": {
+            "id": "Q26763467",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a93f8b6/mishal"
+    },
+    {
+      "id": "lev-a72a1ff",
+      "ancientId": "a72a1ff",
+      "name": "Abdon",
+      "clan": "Gershon",
+      "hostTribe": "Asher",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/30"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/30"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": [
+        35.161916,
+        33.047692
+      ],
+      "confidence": "probable",
+      "proposals": [
+        {
+          "name": "Tel Avdon",
+          "modernId": "m2bcf45",
+          "lon": 35.161916,
+          "lat": 33.047692,
+          "score": 826,
+          "source": "https://www.openbible.info/geo/modern/m2bcf45/tel-avdon",
+          "coordinateSource": {
+            "data_url": "http://survey.antiquities.org.il/aspxService/Service_Eng.aspx/GetSiteDesc2?Id=13964",
+            "id": "13964",
+            "source_id": "s52abca",
+            "type": "iaa",
+            "url": "http://survey.antiquities.org.il/index_Eng.html#/MapSurvey/86/site/13964"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a72a1ff/abdon"
+    },
+    {
+      "id": "lev-a1d1918",
+      "ancientId": "a1d1918",
+      "name": "Helkath",
+      "clan": "Gershon",
+      "hostTribe": "Asher",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/31"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/31"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": null,
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Tel Qashish",
+          "modernId": "m14fc12",
+          "lon": 35.109722,
+          "lat": 32.685278,
+          "score": 377,
+          "source": "https://www.openbible.info/geo/modern/m14fc12/tel-qashish",
+          "coordinateSource": {
+            "id": "Q4220548",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "Tel Regev",
+          "modernId": "md7c132",
+          "lon": 35.09027,
+          "lat": 32.75885,
+          "score": 58,
+          "source": "https://www.openbible.info/geo/modern/md7c132/tel-regev",
+          "coordinateSource": {
+            "id": "Q6960431",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "Tell Amr",
+          "modernId": "m7ff2c3",
+          "lon": 35.096667,
+          "lat": 32.728056,
+          "score": 43,
+          "source": "https://www.openbible.info/geo/modern/m7ff2c3/tell-amr",
+          "coordinateSource": {
+            "id": "Q6882905",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a1d1918/helkath"
+    },
+    {
+      "id": "lev-ab71288",
+      "ancientId": "ab71288",
+      "name": "Rehob",
+      "clan": "Gershon",
+      "hostTribe": "Asher",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/31"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/31"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": null,
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Tell Bir el Gharbi",
+          "modernId": "m0cfe50",
+          "lon": 35.169444,
+          "lat": 32.901389,
+          "score": 428,
+          "source": "https://www.openbible.info/geo/modern/m0cfe50/tell-bir-el-gharbi",
+          "coordinateSource": {
+            "id": "Q49004169",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "Khirbet Da‘uk",
+          "modernId": "mb02dce",
+          "lon": 35.122,
+          "lat": 32.8718,
+          "score": 56,
+          "source": "https://www.openbible.info/geo/modern/mb02dce/khirbet-dauk",
+          "coordinateSource": {
+            "id": "353202654",
+            "source_id": "s2fa715",
+            "type": "daahl",
+            "url": "https://daahl.ucsd.edu/DAAHL/SitesDataView.php?SiteNo=353202654"
+          }
+        },
+        {
+          "name": "Tell el Balat",
+          "modernId": "m925533",
+          "lon": 35.290833,
+          "lat": 33.114444,
+          "score": 8,
+          "source": "https://www.openbible.info/geo/modern/m925533/tell-el-balat",
+          "coordinateSource": {
+            "id": "Q21574917",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/ab71288/rehob-3"
+    },
+    {
+      "id": "lev-a321cb8",
+      "ancientId": "a321cb8",
+      "name": "Kedesh in Galilee",
+      "clan": "Gershon",
+      "hostTribe": "Naphtali",
+      "refuge": true,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/20/7",
+          "mt/wlc/Josh/21/32"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/20/7",
+          "lxx/swete/Josh/21/32"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": "kedesh-galilee",
+      "point": [
+        35.5295,
+        33.1116
+      ],
+      "confidence": "probable",
+      "proposals": [
+        {
+          "name": "Tel Kedesh",
+          "modernId": "m48684e",
+          "lon": 35.529517,
+          "lat": 33.111638,
+          "score": 599,
+          "source": "https://www.openbible.info/geo/modern/m48684e/tel-kedesh",
+          "coordinateSource": {
+            "id": "Q2585161",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "Khirbet Qedish",
+          "modernId": "m946fef",
+          "lon": 35.55555,
+          "lat": 32.735,
+          "score": 58,
+          "source": "https://www.openbible.info/geo/modern/m946fef/khirbet-qedish",
+          "coordinateSource": {
+            "data_url": "https://www.geonames.org/getJSON?id=293872",
+            "id": "293872",
+            "source_id": "sd62f5f",
+            "type": "geonames",
+            "url": "https://www.geonames.org/293872"
+          }
+        },
+        {
+          "name": "Tell Abu Qedeis",
+          "modernId": "m12c649",
+          "lon": 35.216031,
+          "lat": 32.55949,
+          "score": 14,
+          "source": "https://www.openbible.info/geo/modern/m12c649/tell-abu-qedeis",
+          "coordinateSource": {
+            "id": "Q6601333",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a321cb8/kedesh-1"
+    },
+    {
+      "id": "lev-a7d3e84",
+      "ancientId": "a7d3e84",
+      "name": "Hammoth-dor",
+      "clan": "Gershon",
+      "hostTribe": "Naphtali",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/32"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/32"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": null,
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Hamat Tiberias",
+          "modernId": "m5b2a6f",
+          "lon": 35.550553,
+          "lat": 32.766368,
+          "score": 483,
+          "source": "https://www.openbible.info/geo/modern/m5b2a6f/hamat-tiberias",
+          "coordinateSource": {
+            "data_url": "http://survey.antiquities.org.il/aspxService/Service_Eng.aspx/GetSiteDesc2?Id=23277",
+            "id": "23277",
+            "source_id": "s52abca",
+            "type": "iaa",
+            "url": "http://survey.antiquities.org.il/index_Eng.html#/MapSurvey/2163/site/23277"
+          }
+        },
+        {
+          "name": "Tel Raqqat",
+          "modernId": "mfe591e",
+          "lon": 35.525833,
+          "lat": 32.806389,
+          "score": 31,
+          "source": "https://www.openbible.info/geo/modern/mfe591e/tel-raqqat",
+          "coordinateSource": {
+            "id": "Q49004203",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a7d3e84/hammoth-dor"
+    },
+    {
+      "id": "lev-a4959d5",
+      "ancientId": "a4959d5",
+      "name": "Kartan",
+      "clan": "Gershon",
+      "hostTribe": "Naphtali",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/32"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/32"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": null,
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Khirbet el Qureiyeh",
+          "modernId": "mcbfe77",
+          "lon": 35.4625,
+          "lat": 33.111944,
+          "score": 397,
+          "source": "https://www.openbible.info/geo/modern/mcbfe77/khirbet-el-qureiyeh",
+          "coordinateSource": {
+            "id": "Q21568620",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "Tel Raqqat",
+          "modernId": "mfe591e",
+          "lon": 35.525833,
+          "lat": 32.806389,
+          "score": 275,
+          "source": "https://www.openbible.info/geo/modern/mfe591e/tel-raqqat",
+          "coordinateSource": {
+            "id": "Q49004203",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a4959d5/kartan"
+    },
+    {
+      "id": "lev-a5c92e1",
+      "ancientId": "a5c92e1",
+      "name": "Jokneam",
+      "clan": "Merari",
+      "hostTribe": "Zebulun",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/34"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/34"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": [
+        35.108266,
+        32.664099
+      ],
+      "confidence": "probable",
+      "proposals": [
+        {
+          "name": "Tel Yokneam",
+          "modernId": "m5fdc60",
+          "lon": 35.108266,
+          "lat": 32.664099,
+          "score": 1000,
+          "source": "https://www.openbible.info/geo/modern/m5fdc60/tel-yokneam",
+          "coordinateSource": {
+            "id": "Q4026101",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a5c92e1/jokneam"
+    },
+    {
+      "id": "lev-ac0f6e7",
+      "ancientId": "ac0f6e7",
+      "name": "Kartah",
+      "clan": "Merari",
+      "hostTribe": "Zebulun",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/34"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/34"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": null,
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Khirbet el Qureiyeh",
+          "modernId": "mcbfe77",
+          "lon": 35.4625,
+          "lat": 33.111944,
+          "score": 104,
+          "source": "https://www.openbible.info/geo/modern/mcbfe77/khirbet-el-qureiyeh",
+          "coordinateSource": {
+            "id": "Q21568620",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "Iksal",
+          "modernId": "m642313",
+          "lon": 35.324193,
+          "lat": 32.683367,
+          "score": 99,
+          "source": "https://www.openbible.info/geo/modern/m642313/iksal",
+          "coordinateSource": {
+            "data_url": "http://survey.antiquities.org.il/aspxService/Service_Eng.aspx/GetSiteDesc2?Id=7026",
+            "id": "7026",
+            "source_id": "s52abca",
+            "type": "iaa",
+            "url": "http://survey.antiquities.org.il/index_Eng.html#/MapSurvey/45/site/7026"
+          }
+        },
+        {
+          "name": "Athlit",
+          "modernId": "m9c2d3a",
+          "lon": 34.938333,
+          "lat": 32.687222,
+          "score": 88,
+          "source": "https://www.openbible.info/geo/modern/m9c2d3a/athlit",
+          "coordinateSource": {
+            "id": "Q757398",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/ac0f6e7/kartah"
+    },
+    {
+      "id": "lev-a971a54",
+      "ancientId": "a971a54",
+      "name": "Dimnah",
+      "clan": "Merari",
+      "hostTribe": "Zebulun",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/35"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/35"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": null,
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Rumana",
+          "modernId": "m97c628",
+          "lon": 35.310556,
+          "lat": 32.788056,
+          "score": 442,
+          "source": "https://www.openbible.info/geo/modern/m97c628/rumana",
+          "coordinateSource": {
+            "id": "Q2547954",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "Horbat Rumah",
+          "modernId": "mdb97ba",
+          "lon": 35.29321,
+          "lat": 32.78892,
+          "score": 48,
+          "source": "https://www.openbible.info/geo/modern/mdb97ba/horbat-rumah",
+          "coordinateSource": {
+            "id": "Q12407395",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "Qarn Hattin",
+          "modernId": "m3d8db3",
+          "lon": 35.459722,
+          "lat": 32.799722,
+          "score": 29,
+          "source": "https://www.openbible.info/geo/modern/m3d8db3/qarn-hattin",
+          "coordinateSource": {
+            "id": "Q1411801",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a971a54/dimnah"
+    },
+    {
+      "id": "lev-ac69561",
+      "ancientId": "ac69561",
+      "name": "Nahalal",
+      "clan": "Merari",
+      "hostTribe": "Zebulun",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/35"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/35"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": null,
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Horbat Sefan",
+          "modernId": "m601c7a",
+          "lon": 35.19695,
+          "lat": 32.67914,
+          "score": 226,
+          "source": "https://www.openbible.info/geo/modern/m601c7a/horbat-sefan",
+          "coordinateSource": {
+            "data_url": "https://www.geonames.org/getJSON?id=9888056",
+            "id": "9888056",
+            "source_id": "sd62f5f",
+            "type": "geonames",
+            "url": "https://www.geonames.org/9888056"
+          }
+        },
+        {
+          "name": "Tel Nahal",
+          "modernId": "m52f985",
+          "lon": 35.07006,
+          "lat": 32.7988,
+          "score": 193,
+          "source": "https://www.openbible.info/geo/modern/m52f985/tel-nahal",
+          "coordinateSource": {
+            "id": "Q26763467",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "Ma’alul",
+          "modernId": "mc76c1b",
+          "lon": 35.2414,
+          "lat": 32.6967,
+          "score": 122,
+          "source": "https://www.openbible.info/geo/modern/mc76c1b/maalul",
+          "coordinateSource": {
+            "id": "353202917",
+            "source_id": "s2fa715",
+            "type": "daahl",
+            "url": "https://daahl.ucsd.edu/DAAHL/SitesDataView.php?SiteNo=353202917"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/ac69561/nahalal"
+    },
+    {
+      "id": "lev-a0cd098",
+      "ancientId": "a0cd098",
+      "name": "Bezer",
+      "clan": "Merari",
+      "hostTribe": "Reuben",
+      "refuge": true,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/20/8",
+          "mt/wlc/Josh/21/36"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/20/8",
+          "lxx/swete/Josh/21/36"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": [
+        35.90168,
+        31.78603
+      ],
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Umm el Amad",
+          "modernId": "m7e1954",
+          "lon": 35.90168,
+          "lat": 31.78603,
+          "score": 442,
+          "source": "https://www.openbible.info/geo/modern/m7e1954/umm-el-amad",
+          "coordinateSource": {
+            "data_url": "http://www.megajordan.org/Site/Data/10363",
+            "id": "12393",
+            "source_id": "se6fe1e",
+            "type": "megajordan",
+            "url": "http://www.megajordan.org/Reports/SitePrint?maptype=Google%20Satellite&gid=10363&lang=en",
+            "url_id": "10363"
+          }
+        },
+        {
+          "name": "Tall Jalul",
+          "modernId": "ma96621",
+          "lon": 35.856843,
+          "lat": 31.71663,
+          "score": 62,
+          "source": "https://www.openbible.info/geo/modern/ma96621/tall-jalul",
+          "coordinateSource": {
+            "data_url": "http://www.megajordan.org/Site/Data/143",
+            "id": "2692",
+            "source_id": "se6fe1e",
+            "type": "megajordan",
+            "url": "http://www.megajordan.org/Reports/SitePrint?maptype=Google%20Satellite&gid=143&lang=en",
+            "url_id": "143"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a0cd098/bezer"
+    },
+    {
+      "id": "lev-ad9b1cd",
+      "ancientId": "ad9b1cd",
+      "name": "Jahaz",
+      "clan": "Merari",
+      "hostTribe": "Reuben",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/36"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/36"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": null,
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Khirbet el Medeiyineh",
+          "modernId": "mb2b340",
+          "lon": 35.907928,
+          "lat": 31.588347,
+          "score": 444,
+          "source": "https://www.openbible.info/geo/modern/mb2b340/khirbet-el-medeiyineh",
+          "coordinateSource": {
+            "data_url": "http://www.megajordan.org/Site/Data/145",
+            "id": "2694",
+            "source_id": "se6fe1e",
+            "type": "megajordan",
+            "url": "http://www.megajordan.org/Reports/SitePrint?maptype=Google%20Satellite&gid=145&lang=en",
+            "url_id": "145"
+          }
+        },
+        {
+          "name": "Khirbet Libb",
+          "modernId": "ma11565",
+          "lon": 35.761261,
+          "lat": 31.60634,
+          "score": 99,
+          "source": "https://www.openbible.info/geo/modern/ma11565/khirbet-libb",
+          "coordinateSource": {
+            "data_url": "http://www.megajordan.org/Site/Data/3541",
+            "id": "5690",
+            "source_id": "se6fe1e",
+            "type": "megajordan",
+            "url": "http://www.megajordan.org/Reports/SitePrint?maptype=Google%20Satellite&gid=3541&lang=en",
+            "url_id": "3541"
+          }
+        },
+        {
+          "name": "Er Remeil",
+          "modernId": "m31d269",
+          "lon": 35.874434,
+          "lat": 31.575694,
+          "score": 60,
+          "source": "https://www.openbible.info/geo/modern/m31d269/er-remeil",
+          "coordinateSource": {
+            "data_url": "http://www.megajordan.org/Site/Data/135",
+            "id": "2684",
+            "source_id": "se6fe1e",
+            "type": "megajordan",
+            "url": "http://www.megajordan.org/Reports/SitePrint?maptype=Google%20Satellite&gid=135&lang=en",
+            "url_id": "135"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/ad9b1cd/jahaz"
+    },
+    {
+      "id": "lev-a416b43",
+      "ancientId": "a416b43",
+      "name": "Kedemoth",
+      "clan": "Merari",
+      "hostTribe": "Reuben",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/37"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/37"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": null,
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Aleiyan",
+          "modernId": "mbf99a2",
+          "lon": 35.880262,
+          "lat": 31.531844,
+          "score": 251,
+          "source": "https://www.openbible.info/geo/modern/mbf99a2/aleiyan",
+          "coordinateSource": {
+            "data_url": "http://www.megajordan.org/Site/Data/10310",
+            "id": "12344",
+            "source_id": "se6fe1e",
+            "type": "megajordan",
+            "url": "http://www.megajordan.org/Reports/SitePrint?maptype=Google%20Satellite&gid=10310&lang=en",
+            "url_id": "10310"
+          }
+        },
+        {
+          "name": "Er Remeil",
+          "modernId": "m31d269",
+          "lon": 35.874434,
+          "lat": 31.575694,
+          "score": 174,
+          "source": "https://www.openbible.info/geo/modern/m31d269/er-remeil",
+          "coordinateSource": {
+            "data_url": "http://www.megajordan.org/Site/Data/135",
+            "id": "2684",
+            "source_id": "se6fe1e",
+            "type": "megajordan",
+            "url": "http://www.megajordan.org/Reports/SitePrint?maptype=Google%20Satellite&gid=135&lang=en",
+            "url_id": "135"
+          }
+        },
+        {
+          "name": "Es Saliyeh",
+          "modernId": "mf838ec",
+          "lon": 35.920349,
+          "lat": 31.455339,
+          "score": 166,
+          "source": "https://www.openbible.info/geo/modern/mf838ec/es-saliyeh",
+          "coordinateSource": {
+            "data_url": "http://www.megajordan.org/Site/Data/4399",
+            "id": "6536",
+            "source_id": "se6fe1e",
+            "type": "megajordan",
+            "url": "http://www.megajordan.org/Reports/SitePrint?maptype=Google%20Satellite&gid=4399&lang=en",
+            "url_id": "4399"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a416b43/kedemoth"
+    },
+    {
+      "id": "lev-a97cb23",
+      "ancientId": "a97cb23",
+      "name": "Mephaath",
+      "clan": "Merari",
+      "hostTribe": "Reuben",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/37"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/37"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": null,
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Umm ar Rasas",
+          "modernId": "m7d00ce",
+          "lon": 35.919722,
+          "lat": 31.499722,
+          "score": 465,
+          "source": "https://www.openbible.info/geo/modern/m7d00ce/umm-ar-rasas",
+          "coordinateSource": {
+            "id": "Q822842",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "Tell Jawah",
+          "modernId": "m09cf7c",
+          "lon": 35.931608,
+          "lat": 31.85747,
+          "score": 97,
+          "source": "https://www.openbible.info/geo/modern/m09cf7c/tell-jawah",
+          "coordinateSource": {
+            "id": "Q17070801",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "Khirbet Nefaah",
+          "modernId": "ma6ae0f",
+          "lon": 35.93041,
+          "lat": 31.86655,
+          "score": 45,
+          "source": "https://www.openbible.info/geo/modern/ma6ae0f/khirbet-nefaah",
+          "coordinateSource": {
+            "data_url": "https://www.geonames.org/getJSON?id=246104",
+            "id": "246104",
+            "source_id": "sd62f5f",
+            "type": "geonames",
+            "url": "https://www.geonames.org/246104"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a97cb23/mephaath"
+    },
+    {
+      "id": "lev-a95147f",
+      "ancientId": "a95147f",
+      "name": "Ramoth in Gilead",
+      "clan": "Merari",
+      "hostTribe": "Gad",
+      "refuge": true,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/20/8",
+          "mt/wlc/Josh/21/38"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/20/8",
+          "lxx/swete/Josh/21/38"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": [
+        36.014988,
+        32.499852
+      ],
+      "confidence": "probable",
+      "proposals": [
+        {
+          "name": "Tall er Rumeith",
+          "modernId": "mba2ff1",
+          "lon": 36.014988,
+          "lat": 32.499852,
+          "score": 808,
+          "source": "https://www.openbible.info/geo/modern/mba2ff1/tall-er-rumeith",
+          "coordinateSource": {
+            "data_url": "http://www.megajordan.org/Site/Data/233",
+            "id": "2785",
+            "source_id": "se6fe1e",
+            "type": "megajordan",
+            "url": "http://www.megajordan.org/Reports/SitePrint?maptype=Google%20Satellite&gid=233&lang=en",
+            "url_id": "233"
+          }
+        },
+        {
+          "name": "Ar Ramtha",
+          "modernId": "m1fb191",
+          "lon": 36.006944,
+          "lat": 32.559167,
+          "score": 13,
+          "source": "https://www.openbible.info/geo/modern/m1fb191/ar-ramtha",
+          "coordinateSource": {
+            "id": "Q31594",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a95147f/ramoth-3"
+    },
+    {
+      "id": "lev-ae5bfe9",
+      "ancientId": "ae5bfe9",
+      "name": "Mahanaim",
+      "clan": "Merari",
+      "hostTribe": "Gad",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/38"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/38"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": "mahanaim",
+      "point": [
+        35.6867,
+        32.1857
+      ],
+      "confidence": "probable",
+      "proposals": [
+        {
+          "name": "Tell edh Dhahab el Gharbi",
+          "modernId": "m185801",
+          "lon": 35.68667,
+          "lat": 32.18575,
+          "score": 654,
+          "source": "https://www.openbible.info/geo/modern/m185801/tell-edh-dhahab-el-gharbi",
+          "coordinateSource": {
+            "id": "Q27124634",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        },
+        {
+          "name": "Tell Hejaj",
+          "modernId": "mf8bf50",
+          "lon": 35.69241,
+          "lat": 32.149521,
+          "score": 63,
+          "source": "https://www.openbible.info/geo/modern/mf8bf50/tell-hejaj",
+          "coordinateSource": {
+            "data_url": "http://www.megajordan.org/Site/Data/8300",
+            "id": "10374",
+            "source_id": "se6fe1e",
+            "type": "megajordan",
+            "url": "http://www.megajordan.org/Reports/SitePrint?maptype=Google%20Satellite&gid=8300&lang=en",
+            "url_id": "8300"
+          }
+        },
+        {
+          "name": "Tell edh Dhahab esh Sherqiyeh",
+          "modernId": "m222ca7",
+          "lon": 35.69211,
+          "lat": 32.187016,
+          "score": 29,
+          "source": "https://www.openbible.info/geo/modern/m222ca7/tell-edh-dhahab-esh-sherqiyeh",
+          "coordinateSource": {
+            "data_url": "http://www.megajordan.org/Site/Data/199",
+            "id": "2751",
+            "source_id": "se6fe1e",
+            "type": "megajordan",
+            "url": "http://www.megajordan.org/Reports/SitePrint?maptype=Google%20Satellite&gid=199&lang=en",
+            "url_id": "199"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/ae5bfe9/mahanaim"
+    },
+    {
+      "id": "lev-abf2fc1",
+      "ancientId": "abf2fc1",
+      "name": "Heshbon",
+      "clan": "Merari",
+      "hostTribe": "Gad",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/39"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/39"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": "heshbon",
+      "point": null,
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Tell Hesban",
+          "modernId": "m12c75e",
+          "lon": 35.809062,
+          "lat": 31.800811,
+          "score": 433,
+          "source": "https://www.openbible.info/geo/modern/m12c75e/tell-hesban",
+          "coordinateSource": {
+            "data_url": "http://www.megajordan.org/Site/Data/184",
+            "id": "2735",
+            "source_id": "se6fe1e",
+            "type": "megajordan",
+            "url": "http://www.megajordan.org/Reports/SitePrint?maptype=Google%20Satellite&gid=184&lang=en",
+            "url_id": "184"
+          }
+        },
+        {
+          "name": "Tall Jalul",
+          "modernId": "ma96621",
+          "lon": 35.856843,
+          "lat": 31.71663,
+          "score": 134,
+          "source": "https://www.openbible.info/geo/modern/ma96621/tall-jalul",
+          "coordinateSource": {
+            "data_url": "http://www.megajordan.org/Site/Data/143",
+            "id": "2692",
+            "source_id": "se6fe1e",
+            "type": "megajordan",
+            "url": "http://www.megajordan.org/Reports/SitePrint?maptype=Google%20Satellite&gid=143&lang=en",
+            "url_id": "143"
+          }
+        },
+        {
+          "name": "Tall al Umayri",
+          "modernId": "m432f6a",
+          "lon": 35.8881,
+          "lat": 31.8686,
+          "score": 41,
+          "source": "https://www.openbible.info/geo/modern/m432f6a/tall-al-umayri",
+          "coordinateSource": {
+            "id": "Q12203045",
+            "source_id": "s7cc8b2",
+            "type": "wikidata"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/abf2fc1/heshbon"
+    },
+    {
+      "id": "lev-a095b6e",
+      "ancientId": "a095b6e",
+      "name": "Jazer",
+      "clan": "Merari",
+      "hostTribe": "Gad",
+      "refuge": false,
+      "refs": {
+        "mt": [
+          "mt/wlc/Josh/21/39"
+        ],
+        "lxx": [
+          "lxx/swete/Josh/21/39"
+        ]
+      },
+      "lxxComparison": "Parallel native LXX passage, not automatic identification of differently named settlements. See witness note.",
+      "siteId": null,
+      "point": null,
+      "confidence": "disputed",
+      "proposals": [
+        {
+          "name": "Khirbet Sara",
+          "modernId": "mf176a6",
+          "lon": 35.830077,
+          "lat": 31.944471,
+          "score": 281,
+          "source": "https://www.openbible.info/geo/modern/mf176a6/khirbet-sara",
+          "coordinateSource": {
+            "data_url": "http://www.megajordan.org/Site/Data/449",
+            "id": "3007",
+            "source_id": "se6fe1e",
+            "type": "megajordan",
+            "url": "http://www.megajordan.org/Reports/SitePrint?maptype=Google%20Satellite&gid=449&lang=en",
+            "url_id": "449"
+          }
+        },
+        {
+          "name": "Khirbet Jazzir",
+          "modernId": "mefdada",
+          "lon": 35.734976,
+          "lat": 32.006398,
+          "score": 248,
+          "source": "https://www.openbible.info/geo/modern/mefdada/khirbet-jazzir",
+          "coordinateSource": {
+            "data_url": "http://www.megajordan.org/Site/Data/8269",
+            "id": "10344",
+            "source_id": "se6fe1e",
+            "type": "megajordan",
+            "url": "http://www.megajordan.org/Reports/SitePrint?maptype=Google%20Satellite&gid=8269&lang=en",
+            "url_id": "8269"
+          }
+        },
+        {
+          "name": "Khirbet es Sireh",
+          "modernId": "m5e9487",
+          "lon": 35.814722,
+          "lat": 31.956944,
+          "score": 16,
+          "source": "https://www.openbible.info/geo/modern/m5e9487/khirbet-es-sireh",
+          "coordinateSource": {
+            "modifier": "nonunique_url",
+            "source_id": "sf42caf",
+            "type": "wikipedia_article",
+            "url": "https://en.wikipedia.org/wiki/Cities_in_the_Book_of_Joshua"
+          }
+        }
+      ],
+      "source": "https://www.openbible.info/geo/ancient/a095b6e/jazer"
+    }
+  ]
+}
