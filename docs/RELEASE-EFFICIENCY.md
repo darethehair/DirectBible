@@ -1,5 +1,7 @@
 # DirectBible release verification efficiency study
 
+**December 27 v0.3.85:** exact owner-approved [bounded run 52157373779](https://github.com/darethehair/DirectBible/actions/runs/52157373779) passed in 791 seconds (13m11s; reader pair step 416s; final offline browser step 120s). Both reader suites, exact editorial evidence, real export checks, final offline checks and artifact upload retained; no workflow changes, timeout extension or cold audit. Earlier failures were not repeated. Verified public commit `0c5100c05a840c5412d9d1e68c30417e60a54c7d`; all four changed files authenticated after Pages. Timing variation is runner-dependent, not a new algorithmic speedup.
+
 Owner-approved follow-up on December 26, 2026, after v0.3.79 was verified live. **Research/prototype only; the current admission, workflow and publication requirements remain unchanged.** No new cold audit or workflow edit is authorized by this document.
 
 ## Measured baseline
