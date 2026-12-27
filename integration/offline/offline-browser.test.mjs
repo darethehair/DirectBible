@@ -1,4 +1,5 @@
 import {execFileSync} from 'node:child_process';
+import {createServer,request as httpRequest} from 'node:http';
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -11,6 +12,32 @@ import {verifyFinalReaderParity} from './reader-parity-final.test.mjs';
 import {verifyCorrectedStreams} from '../official-stream.test.mjs';
 import {verifyOfflineWelcomeIntro} from '../welcome-intro.test.mjs';
 import {verifyOfflineScrollPublication} from '../scroll-publication-browser.test.mjs';
+// The browser's emulation alone can leak network access through service-worker
+// requests after opening/closing a PDF popup. Give the selective OT test its
+// own exact-byte gateway and actually close its listener after cache preparation.
+async function createOfflineBoundary(sourceRoot){
+ const source=new URL(sourceRoot);assert.equal(source.protocol,'http:');
+ const server=createServer((req,res)=>{
+  try{
+   const target=new URL(req.url,source);assert.equal(target.origin,source.origin);
+   const upstream=httpRequest(target,{method:req.method,headers:{...req.headers,host:source.host}},r=>{
+    res.writeHead(r.statusCode,r.headers);r.pipe(res);
+   });
+   upstream.on('error',()=>res.destroy());res.on('close',()=>upstream.destroy());req.pipe(upstream);
+  }catch{res.destroy()}
+ });
+ await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve)});
+ const url='http://127.0.0.1:'+server.address().port+'/';
+ let disconnected=false;
+ return {url,disconnect:async()=>{
+  if(disconnected)return;disconnected=true;
+  await new Promise(resolve=>{server.close(resolve);server.closeAllConnections()});
+ }};
+}
+async function assertOfflineBoundary(page){
+ const reachable=await page.evaluate(async()=>{try{await fetch('uncached-offline-test-probe-'+Date.now(),{cache:'no-store'});return true}catch{return false}});
+ assert.equal(reachable,false,'Disconnected test unexpectedly reached an uncached network resource');
+}
 // Runs on the exact final staged app after the existing native/editorial and
 // live narration tests. Does not modify or replace any of those checks.
 console.log(execFileSync(process.execPath,['integration/offline/model-files.test.mjs'],{encoding:'utf8'}).trim());
@@ -80,10 +107,11 @@ try{
  }finally{await partial.close()}
  // Mirror the actual NT-only flow with a fresh OT-only context. A separate
  // package must not acquire unrelated NT chapters or optional images/models.
+ const otBoundary=await createOfflineBoundary(root);const otRoot=otBoundary.url;
  const otPartial=await browser.newContext({viewport:{width:390,height:850},serviceWorkers:'allow'});
  try{
   const p=await otPartial.newPage();p.on('dialog',d=>d.accept());
-  await p.goto(root+'#ot/genesis/1/2?reading=parallel');
+  await p.goto(otRoot+'#ot/genesis/1/2?reading=parallel');
   const f=p.frameLocator('#reader');await f.getByText(/the earth was formless and empty/i).filter({visible:true}).first().waitFor({timeout:30000});
   const settings=f.locator('#db-settings');await settings.waitFor({timeout:30000});if(!await settings.evaluate(e=>e.open))await settings.locator(':scope > summary').click();
   const box=settings.locator('#db-offline-availability');await box.waitFor({timeout:30000});if(!await box.evaluate(e=>e.open))await box.locator(':scope > summary').click();
@@ -97,8 +125,8 @@ try{
    return {allPresent:selected.every(f=>stored.has(f.path)),unselected:inv.files.filter(f=>!f.optional&&!f.packages.includes('ot')&&stored.has(f.path)).length,optional:inv.files.filter(f=>f.optional&&stored.has(f.path)).length,selected:selected.length,whole:inv.files.filter(f=>!f.optional).length};
   });
   assert.ok(proof.allPresent&&proof.selected<proof.whole);assert.equal(proof.unselected,0);assert.equal(proof.optional,0);
-  await otPartial.setOffline(true);await p.close();const q=await otPartial.newPage();
-  await q.goto(root+'#ot/genesis/1/2?reading=parallel');const ff=q.frameLocator('#reader');
+  await otBoundary.disconnect();await otPartial.setOffline(true);await p.close();const q=await otPartial.newPage();
+  await q.goto(otRoot+'#ot/genesis/1/2?reading=parallel');const ff=q.frameLocator('#reader');
   await ff.getByText(/the earth was formless and empty/i).filter({visible:true}).first().waitFor({timeout:30000});
   await ff.getByText(/the earth was unseen and unprepared/i).filter({visible:true}).first().waitFor({timeout:30000});
   assert.equal(await q.evaluate(()=>navigator.onLine),false);
@@ -106,18 +134,21 @@ try{
   const about=qs.getByRole('link',{name:'About DirectBible',exact:true});
   const popPromise=q.waitForEvent('popup');await about.click();const pop=await popPromise;
   try{await pop.getByRole('heading',{name:'Dedication',exact:true}).waitFor({timeout:30000});assert.match(await pop.locator('#dedication').innerText(),/Soli Deo Gloria/)}finally{await pop.close()}
-  await verifyOfflineScrollPublication(q,root);
-  await q.goto(root+'#verses?'+new URLSearchParams({ref:'Genesis 1:1, Jude 1:1',reading:'parallel',scroll:'off'}));
+  await assertOfflineBoundary(q);
+  await q.goto(otRoot+'#verses?'+new URLSearchParams({ref:'Genesis 1:1, Jude 1:1',reading:'parallel',scroll:'off'}));
   await q.locator('#cc-selection').filter({hasText:/^2 distinct native verses/}).waitFor({timeout:30000});
   await q.waitForFunction(()=>document.querySelectorAll('#cc-cards article .native-fragment').length===2,null,{timeout:30000});
   assert.deepEqual(await q.locator('#cc-cards article[data-native-id]').evaluateAll(xs=>xs.map(x=>x.dataset.nativeId)),['mt/wlc/Gen/1/1','lxx/swete/Gen/1/1']);
   assert.match(await q.locator('#cc-lookup-issues').innerText(),/Jude 1:1.*(?:unavailable|not downloaded|fetch)/i);
-  await q.goto(root+'#nt/jude/1/1');await q.getByText(/not completely available offline/).first().waitFor({timeout:30000});
+  await q.goto(otRoot+'#nt/jude/1/1');await q.getByText(/not completely available offline/).first().waitFor({timeout:30000});
   await q.getByRole('button',{name:'Offline options',exact:true}).click();
   const recovery=q.getByRole('dialog',{name:'Offline options'});await recovery.getByText(/Verified Old Testament \+ Scroll offline package/).waitFor({timeout:30000});
   await recovery.getByRole('button',{name:'Close offline options'}).click();assert.equal(await recovery.isVisible(),false);
   console.log('Selective OT package exact closure, offline About and two-witness text, mixed lookup and unavailable NT warning verified');
- }finally{await otPartial.close()}
+  // Keep the original mixed-lookup test state independent of export popups.
+  const scrollPage=await otPartial.newPage();
+  try{await verifyOfflineScrollPublication(scrollPage,otRoot);await assertOfflineBoundary(scrollPage)}finally{await scrollPage.close()}
+ }finally{await otPartial.close();await otBoundary.disconnect()}
  const granular=await browser.newContext({viewport:{width:390,height:850},serviceWorkers:'allow'});
  try{
   let p=await granular.newPage();p.on('dialog',d=>d.accept());
