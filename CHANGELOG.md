@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.82] — 2026-12-27
+
+- Clear Great Isaiah Scroll linked-word highlighting and gloss on mouse exit, keyboard dismissal or touch deselection. Label consonantal transliteration explicitly and display supralinear correction marks compactly without altering manuscript consonants, English, word IDs, or recordings.
+
 ## [0.3.81] — 2026-12-26
 
 - Add independent Great Isaiah Scroll PDF and EPUB text export (Isaiah passage, chapter, range or complete book; four source layers, source positions, optional notes, RTL Hebrew, explicit Isaiah 2:10 transcription gap, noncommercial transcription attribution, offline text package). Existing NT and MT/LXX exports remain unchanged; no manuscript images, Scripture, recordings or workflow changes.

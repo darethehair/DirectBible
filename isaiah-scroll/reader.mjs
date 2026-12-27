@@ -29,20 +29,33 @@ const consonants={
     א:'ʾ',ב:'b',ג:'g',ד:'d',ה:'h',ו:'w',ז:'z',ח:'ḥ',ט:'ṭ',י:'y',כ:'k',ך:'k',
     ל:'l',מ:'m',ם:'m',נ:'n',ן:'n',ס:'s',ע:'ʿ',פ:'p',ף:'p',צ:'ṣ',ץ:'ṣ',ק:'q',ר:'r',ש:'š',ת:'t',
 };
-export const transliterateIsaiah=surface=>surface.replace(/[א-ת]/gu,c=>consonants[c]??c);
+// Keep the manuscript's consonants and uncertainty. The source edition uses
+// caret-parenthesis pairs for supralinear letters (sometimes across tokens).
+// Compact brackets are a display convention, not a change to the witness.
+export const transliterateIsaiah=surface=>surface
+    .replace(/[א-ת]/gu,c=>consonants[c]??c)
+    .replace(/\(\^\s*/gu,'⟨').replace(/\s*\^\)/gu,'⟩');
+let touchSelection;
+function clearTouchSelection(){
+    const selection=touchSelection;touchSelection=null;selection?.clear();
+}
+if(typeof document!=='undefined') document.addEventListener('pointerdown',event=>{
+    if(touchSelection&&event.target.closest?.('.db-isaiah-word')!==touchSelection.button)clearTouchSelection();
+},true);
 const layerLabels={original:'Original',transliteration:'Transliteration',literal:'Literal English',direct:'Direct English'};
 function addWitness(root, row, literal, layers, literalNotes=[]) {
     const box=el('div');box.className='db-isaiah-witness';
     const english=el('p'), hebrew=el('p'), transliteration=el('p'), literalEnglish=el('p'), gloss=el('p'), meta=row.alignment.source;
     const addLayer=(type,node)=>{
         node.classList.add('layer-'+type);
-        const label=el('span',layerLabels[type]);label.className='layer-label';
+        const label=el('span',type==='transliteration'?'Consonantal transliteration (unpointed)':layerLabels[type]);label.className='layer-label';
         const block=el('div');block.dataset.isaiahLayer=type;block.hidden=!layers[type];
         block.append(label,node);box.append(block);
     };
     const nativeNodes=new Map(), englishNodes=new Map();
     hebrew.dir='rtl';hebrew.lang='he';hebrew.className='db-isaiah-hebrew';
     gloss.className='db-isaiah-gloss';gloss.setAttribute('role','status');
+    let activeButton=null, activeMode=null;
     function activate(ids) {
         for (const e of box.querySelectorAll('.db-isaiah-active')) e.classList.remove('db-isaiah-active');
         const entries=[];
@@ -55,10 +68,33 @@ function addWitness(root, row, literal, layers, literalNotes=[]) {
         }
         gloss.textContent=entries.join(' | ');
     }
+    function clearActive(button){
+        if(button&&activeButton!==button)return;
+        activeButton=null;activeMode=null;activate([]);
+    }
     const link=(button,ids)=>{
         button.type='button';button.className='db-isaiah-word';
-        button.onpointerenter=button.onfocus=button.onclick=()=>activate(ids);
+        const show=mode=>{activeButton=button;activeMode=mode;activate(ids);};
+        let pointerType='';
+        button.onpointerenter=e=>{if(e.pointerType!=='touch')show('hover');};
+        button.onpointerleave=e=>{if(e.pointerType!=='touch'&&activeMode==='hover')clearActive(button);};
+        button.onpointerdown=e=>{pointerType=e.pointerType;};
+        button.onfocus=()=>{if(button.matches(':focus-visible'))show('keyboard');};
+        button.onblur=()=>{if(activeButton===button){
+            if(touchSelection?.button===button)clearTouchSelection();else clearActive(button);
+        }};
+        button.onclick=e=>{
+            if(e.detail===0){show('keyboard');return;}
+            if(pointerType==='touch'){
+                if(touchSelection?.button===button){clearTouchSelection();return;}
+                clearTouchSelection();show('touch');touchSelection={button,clear:()=>clearActive(button)};
+            }
+        };
+        button.onkeydown=e=>{if(e.key==='Escape'){
+            if(touchSelection?.button===button)clearTouchSelection();else clearActive(button);
+        }};
     };
+    box.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'&&activeMode==='hover')clearActive();});
     function addSpans(container,spans) {
         let previousWord=null;
         for (const span of spans) {
@@ -84,7 +120,7 @@ function addWitness(root, row, literal, layers, literalNotes=[]) {
     if(literal) addSpans(literalEnglish,literal);
     else literalEnglish.textContent='Literal English for the Great Isaiah Scroll is in preparation.';
     transliteration.lang='hbo-Latn';
-    transliteration.title='Consonantal transcription; vowels are not reconstructed and unpointed shin/sin is not distinguished.';
+    transliteration.title='Consonantal transcription; vowels are not reconstructed and unpointed shin/sin is not distinguished. Angle brackets show supralinear insertions.';
     let nativeGroup=null, romanGroup=null, separator='';
     for (const token of row.tokens) {
         const item=meta[token.id];
@@ -111,7 +147,7 @@ function addWitness(root, row, literal, layers, literalNotes=[]) {
         romanGroup.append(roman);separator=token.after;
     }
     if(separator){hebrew.append(document.createTextNode(separator));transliteration.append(document.createTextNode(separator));}
-    const notes=el('details');notes.append(el('summary','Translation notes and manuscript marks'),el('p',row.reviewNote),el('p','Square brackets mark restored text; # and ? mark uncertainty. Insertions, deletions and corrections retain the pinned transcription marks.'));
+    const notes=el('details');notes.append(el('summary','Translation notes and manuscript marks'),el('p',row.reviewNote),el('p','Square brackets mark restored text; # and ? mark uncertainty. The Hebrew retains all pinned transcription marks. In consonantal transliteration, ⟨…⟩ denotes supralinear insertions; vowels and shin/sin distinction are not reconstructed.'));
     if(layers.literal&&literalNotes.length){notes.append(el('h4','Literal English notes'),...literalNotes.map(note=>el('p',note)));}
     addLayer('original',hebrew);addLayer('transliteration',transliteration);
     addLayer('literal',literalEnglish);addLayer('direct',english);
@@ -163,6 +199,7 @@ export async function renderIsaiah(root,id,options) {
     }
 }
 function clear(key,item){
+    if(touchSelection&&item.root.contains(touchSelection.button))clearTouchSelection();
     observer?.unobserve(item.root);item.root.remove();mounted.delete(key);
     if(!item.column.childElementCount)item.column.remove();
 }
@@ -410,3 +447,4 @@ export async function loadIsaiahPublication(reference,loadChapter=loadIsaiahChap
     }
     return result;
 }
+
