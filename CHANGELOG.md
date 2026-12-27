@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.84] — 2026-12-27
+
+- Offer four built-in English Pocket TTS narrator choices (Alba, Anna, Michael, Liat) consistently for NT and OT, retaining personal voices and repairing the compressed speech lab passage lookup.
+
 ## [0.3.83] — 2026-12-27
 
 - Add optional manuscript-style Greek script for NT and LXX readers, mixed Verses, PDF and EPUB; preserve underlying Greek Unicode and embed a rights-cleared font.
