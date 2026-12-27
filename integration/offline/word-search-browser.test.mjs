@@ -85,10 +85,19 @@ export async function verifyUnifiedSearch(b,root){
   // A newly opened modal can be cancelled without leaving a misleading Back step.
   await f.locator('#verseCard').getByText('Matthew 1:23',{exact:true}).first().waitFor({timeout:30000});
   const ntSettings=f.locator('#db-settings');if(!await ntSettings.evaluate(x=>x.open))await ntSettings.locator(':scope > summary').click();
-  await f.locator('#db-unified-word-search').click();await d.waitFor();
+  // Wait for the ordinary reader's full shareable route to settle before
+  // opening the modal. A rendered verse alone can precede the asynchronous
+  // normalization of script, layers and manuscript choices.
+  await p.waitForFunction(()=>{
+   const [passage,display]=location.hash.split('?'),q=new URLSearchParams(display);
+   return !routePending&&routeCandidate===location.hash&&passage==='#nt/matthew/1/23'&&q.has('greekscript')&&q.has('layers')&&q.has('manuscripts');
+  },null,{timeout:30000});
   const beforeDismiss=await p.evaluate(()=>location.hash);
+  await f.locator('#db-unified-word-search').click();await d.waitFor();
+  assert.equal(await p.evaluate(()=>location.hash),beforeDismiss,'Opening search preserves the full original passage URL');
   await dismissed(p,d,'Escape');
-  assert.equal(await p.evaluate(()=>location.hash),beforeDismiss,'Escape returns to its original passage URL');
+  await p.waitForFunction(()=>!routePending&&routeCandidate===location.hash,null,{timeout:30000});
+  assert.equal(await p.evaluate(()=>location.hash),beforeDismiss,'Escape returns to its original passage URL including all display settings');
   d=await entry(p,'#ot/isaiah/8/10?view=range&reading=mt',root);
   ids=await query(d,'immanu el','transliteration',3);
   assert.deepEqual(ids.sort(),['mt/wlc/Isa/7/14','mt/wlc/Isa/8/8','mt/wlc/Isa/8/10'].sort());
