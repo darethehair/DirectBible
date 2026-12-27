@@ -1,0 +1,73 @@
+# DirectBible compact typography — source and editorial attribution
+
+These are presentation-only annotations. DirectBible’s existing Scripture source text,
+Direct English, transliteration, literal English, word identities and narration recordings
+are not altered. Existing NT editorial paragraphing is retained. Paragraph breaks are
+editorial reading aids, not assertions about the manuscript's physical paragraph layout.
+
+## Paragraphs (OT)
+- Open Scriptures Hebrew Bible (OSHB), underlying Westminster Leningrad Codex,
+  [Open Scriptures Hebrew Bible](https://hb.openscriptures.org/), CC BY 4.0.
+  Extracted explicit open/closed parashah markers from the project-pinned native OSIS;
+  retained the within-verse and book-end markers separately rather than rounding them.
+- American Standard Version, 1901, public-domain
+  [USFM edition](https://ebible.org/details.php?id=eng-asv), downloaded archive
+  SHA-256 63ca0576725ac651e2d5cb0d3d048e9cabb82864d539e79540fbbbcb85d293de.
+  Only paragraph/space-marker references were used, no ASV translation wording.
+- Copenhagen Alliance [versification specification](https://github.com/Copenhagen-Alliance/versification-specification/tree/519af776ab65d89a51e37f750779250f940459ef),
+  pinned commit 519af776ab65d89a51e37f750779250f940459ef. Their data is licensed
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+  Adapted numeric-reference layout metadata is distributed under CC BY-SA 4.0;
+  independently authored code remains under DirectBible's existing license.
+- LXX: Swete as supplied in DirectBible's pinned source; Swete XML paragraphs
+  do not reliably encode printed paragraph structure. The displayed segmentation is
+  editorially derived from native correspondence plus independent contextual checks.
+- Great Isaiah Scroll: existing 1QIsaᵃ native transcription and Direct English,
+  with separately checked editorial boundaries. No MT text substituted for lacunae.
+
+## Substantial quotations and words of Christ
+Quotations are identified locally from balanced authored curly-double quotation
+marks, ≥30 words spanning ≥2 native verses within a chapter; ambiguous/nested,
+short and uncertain boundaries remain inline. No external translation wording imported.
+
+MACULA Quotation and Speaker Data, © 2023 by Clear Bible, Inc, available at
+https://github.com/Clear-Bible/speaker-quotations/ (pinned b09e308a3a1aafdb7d6c75baf0fe2a31d61601da),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Includes Glyssen data, Copyright © 2014–2020 SIL LSDev and Faith Comes By Hearing,
+[MIT license](https://github.com/sillsdev/Glyssen/blob/f6c5c8920079000fecdb281536e6e084bc96c481/LICENSE).
+Compared independently with public-domain World English Bible red-letter USFM
+metadata (https://ebible.org/details.php?id=engwebp). No WEB wording imported.
+Adapted speaker metadata by matching native SBLGNT identities and exact DirectBible
+English speech spans, checking context and withholding uncertain/misattributed spans.
+This optional editorial layer does not imply exhaustive/certified speaker attribution.
+
+## Coverage and reproducibility
+
+The per-native-ID evidence and held cases are in [paragraph-evidence.json](paragraph-evidence.json);
+source XML hashes in [typography-source-manifest.json](typography-source-manifest.json).
+Of 46,171 native MT/LXX records across 929 MT-anchored chapters, 4,279 MT additional
+breaks and 3,676 LXX additional breaks were selected; 262 additional Great Isaiah
+Scroll narration-projection cues were selected. 90 within-verse MT markers were not
+arbitrarily rounded to verse boundaries. This was a full native-ID scan and targeted
+contextual review, not a claim that each editorial paragraph is uniquely correct.
+737 LXX candidate mappings held rather than asserted. Existing NT editorial layout is unchanged.
+
+The [quotation punctuation audit](typography-quote-audit.json) covers 54,110 NT/MT/LXX
+Direct English verses; 1,375 substantial candidate blocks matched the conservative policy.
+Separately screened 1,290 Scroll Direct English verses; 22 matched. The Scroll
+projection only uses the actual extant Scroll data and does not fill Isaiah 2:10.
+
+[Red-letter evidence](red-letter-evidence.json) covers all 7,939 native NT verses screened,
+2,069 candidate union records, 2,024 included and 45 explicitly withheld (with reasons).
+425 individual English speech-boundary reviews, 1,172 independently corroborated
+whole-verse assignments, 427 independently corroborated partial spans. Exact Direct
+English UTF-8 SHA-256, native identity and Unicode codepoint start/end checks guard each
+display span; no fallback to a different verse or translation. This metadata is not
+an exhaustive or infallible catalogue of Christ’s words. Ambiguous John 3/Revelation
+speaker boundaries are intentionally not automatically asserted.
+
+Local compact-root browser verification at 1280/390 CSS pixels: Acts 1 red speech off/on/off,
+Greek→English restoration, native Genesis 1, Psalms 78, Exodus 38, 1 Kings 12, Daniel 3 MT
+and LXX exact-text roundtrips. Existing controlled narration-follow fixture passed:
+NT Greek, OT Hebrew→Greek, paused repaint without scroll, manual literal override
+and independent Scroll English speech with exact native highlighting. No recording changes.
