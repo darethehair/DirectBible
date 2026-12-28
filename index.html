@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.91">
+<meta name="directbible-version" content="0.3.92">
 <title>DirectBible</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>window.directBibleUnifiedOffline=true;</script>
@@ -2842,6 +2842,24 @@ function installReaderGestures(doc,nt,prev,next,settings,bar){
  doc.addEventListener('click',e=>{if(e.isTrusted&&e.detail>0&&win.performance.now()<suppressClickUntil){suppressClickUntil=0;e.preventDefault();e.stopImmediatePropagation()}},true);
 }
 
+function installCompactReaderTools(doc,settings){
+ const win=doc.defaultView,small=win.matchMedia('(max-width:560px)');
+ const marker=doc.createComment('reader settings position'),box=doc.createElement('div');
+ box.id='db-mobile-reader-tools';
+ const label=doc.createElement('span');label.className='db-summary-label';label.textContent='Summary:';box.append(label);
+ settings.before(marker);
+ function sync(){
+  if(small.matches){
+   if(!box.isConnected)marker.after(box);
+   if(settings.parentElement!==box)box.append(settings);
+   const overview=doc.getElementById('db-overviews');if(overview&&overview.parentElement!==box)box.append(overview);
+  }else{
+   if(settings.parentElement===box){box.before(settings);const overview=box.querySelector('#db-overviews');if(overview)box.after(overview);box.remove()}
+  }
+ }
+ small.addEventListener('change',sync);sync();
+}
+
 function installReadingControls(){
  const doc=reader.contentDocument,nt=active==='nt',win=doc?.defaultView;
  const controls=doc?.querySelector(nt?'.lookup':'#reader-controls'),header=doc?.querySelector('body > header');
@@ -2875,6 +2893,33 @@ function installReadingControls(){
  #db-settings > .db-inline-audio :is(#audioPlay,.db-audio-play){display:none!important}
  @media(max-width:400px){#db-reading-bar{grid-template-columns:48px minmax(0,1fr) 48px;gap:.25rem}#db-reading-actions{gap:.3rem}#db-reading-actions button{padding-inline:.42rem;min-width:0}#db-settings-tools button{min-height:44px}}
  html[data-theme="dark"] #db-reading-bar{background:var(--paper,var(--card,#202124))}
+ .db-phone-summary,.db-mobile-overview-heading{display:none}
+ @media(max-width:560px){
+  body>header{padding-block:.45rem!important}
+  #db-reading-bar{padding-block:.18rem}
+  body>main:has(#db-mobile-reader-tools){padding-top:.2rem}
+  #db-mobile-reader-tools{position:relative;box-sizing:border-box;padding-top:44px;margin:.18rem 0 .2rem;min-width:0}
+  body>#db-mobile-reader-tools{width:calc(100% - 2 * var(--db-gutter));max-width:calc(var(--db-width) - 2 * var(--db-gutter));margin-inline:auto}
+  #db-mobile-reader-tools>#db-settings,#db-mobile-reader-tools>#db-overviews,#db-mobile-reader-tools>#db-overviews>details{position:static;width:100%;max-width:none!important;box-sizing:border-box;padding:0;margin:0;border:0;box-shadow:none;min-height:1px}
+  #db-mobile-reader-tools>#db-overviews[hidden]{display:none!important}
+  #db-mobile-reader-tools .db-wide-summary{display:none}
+  #db-mobile-reader-tools .db-phone-summary{display:inline;white-space:nowrap}
+  #db-mobile-reader-tools .db-summary-label{position:absolute;top:0;left:31%;width:23%;height:44px;display:none;align-items:center;justify-content:center;font:600 .82rem system-ui;color:var(--muted);white-space:nowrap}
+  #db-mobile-reader-tools:has(>#db-overviews:not([hidden])) .db-summary-label{display:flex}
+  #db-mobile-reader-tools>#db-settings>summary,#db-mobile-reader-tools>#db-overviews>details>summary{position:absolute;top:0;height:44px;min-height:44px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:1px solid var(--line);border-radius:7px;background:var(--paper,var(--card));color:var(--accent);padding:0 .15rem;font:650 .85rem system-ui;line-height:1;white-space:nowrap;cursor:pointer;list-style:none}
+  #db-mobile-reader-tools>#db-settings>summary::-webkit-details-marker,#db-mobile-reader-tools>#db-overviews>details>summary::-webkit-details-marker{display:none}
+  #db-mobile-reader-tools>#db-settings>summary{left:0;width:30%}
+  #db-mobile-reader-tools>#db-overviews>details[data-db-overview=book]>summary{left:55%;width:19%}
+  #db-mobile-reader-tools>#db-overviews>details[data-db-overview=chapter]>summary{left:75%;width:25%}
+  #db-mobile-reader-tools>#db-settings[open]>summary,#db-mobile-reader-tools>#db-overviews>details[open]>summary{border-color:var(--accent)!important;background:var(--accent);color:var(--paper,var(--card))}
+  #db-mobile-reader-tools>#db-settings>summary:focus-visible,#db-mobile-reader-tools>#db-overviews>details>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  #db-mobile-reader-tools>#db-settings[open],#db-mobile-reader-tools>#db-overviews>details[open]{border:1px solid var(--line);border-radius:8px;margin-top:.25rem;background:var(--paper,var(--card));overflow:visible}
+  #db-mobile-reader-tools>#db-overviews>details[open]{padding:.5rem .65rem}
+  #db-mobile-reader-tools .db-mobile-overview-heading{display:block;font:650 .85rem system-ui;color:var(--muted);margin:0 0 .25rem}
+  #compactView .compact-toolbar,#chronologicalView .compact-toolbar{padding:.2rem 0 .25rem;margin-bottom:.2rem;gap:.08rem}
+  #chapter-heading{margin:.2rem auto .3rem}
+ }
+
  `;
  doc.head.append(style);
  const bar=doc.createElement('nav');bar.id='db-reading-bar';bar.setAttribute('aria-label','Quick reading navigation');
@@ -2884,7 +2929,7 @@ function installReadingControls(){
  const center=doc.createElement('div');center.id='db-reading-actions';
  const home=button('Home',dbGoHome);home.id='db-home-top';const picker=button('Picker',returnToPicker);picker.id='db-picker-top';center.append(home,picker);
  const feedback=doc.createElement('span');feedback.id='db-reading-feedback';feedback.setAttribute('role','status');bar.append(prev,center,next,feedback);header.after(bar);
- const settings=doc.createElement('details');settings.id='db-settings';const summary=doc.createElement('summary');summary.textContent='Settings & tools';
+ const settings=doc.createElement('details');settings.id='db-settings';const summary=doc.createElement('summary');summary.innerHTML='<span class="db-wide-summary">Settings &amp; tools</span><span class="db-phone-summary">Settings</span>';summary.setAttribute('aria-label','Settings & tools');
  if(!controls.id)controls.id='db-native-controls';controls.before(settings);settings.append(summary,controls);
  // One common share action in Settings. Preserve the native buttons and their
  // internal handlers for standalone readers; suppress duplicate embedded affordances.
@@ -2933,6 +2978,7 @@ function installReadingControls(){
  // otherwise read the old preference before it fires. Handle the summary's
  // accessible click activation synchronously (including keyboard clicks).
  summary.addEventListener('click',event=>{event.preventDefault();settings.open=!settings.open;syncSettings()});
+ installCompactReaderTools(doc,settings);
  // Opening the section is explicit; never scroll on settings toggle or narration control.
   const visible=e=>!!e&&e.getClientRects().length>0;
  function nativeNav(direction){
@@ -3097,10 +3143,11 @@ function installOverviews(){
  const entry=(nt?passageOverviews:otPassageOverviews)[book],rows=entry?.chapters[ch];
  const range=nt?win.location.hash.startsWith('#range='):doc.body.classList.contains('range-mode');
  if(!target||!rows||range){panel.hidden=true;previous='';return}
- if(panel.nextElementSibling!==target)target.before(panel);
+ const compact=doc.getElementById('db-mobile-reader-tools');
+ if(compact){if(panel.parentElement!==compact)compact.append(panel)}else if(panel.nextElementSibling!==target)target.before(panel);
  panel.hidden=false;
  const key=book+' '+ch;if(key===previous)return;previous=key;panel.replaceChildren();
- const add=(kind,label,build)=>{const d=doc.createElement('details'),s=doc.createElement('summary');s.textContent=label;d.append(s);try{d.open=localStorage.getItem('directbible.overview.'+kind)==='true'}catch{}d.addEventListener('toggle',()=>{try{localStorage.setItem('directbible.overview.'+kind,String(d.open))}catch{}});build(d);panel.append(d)};
+ const add=(kind,label,build)=>{const d=doc.createElement('details'),s=doc.createElement('summary');d.dataset.dbOverview=kind;const wide=doc.createElement('span'),phone=doc.createElement('span'),heading=doc.createElement('div');wide.className='db-wide-summary';wide.textContent=label;phone.className='db-phone-summary';phone.textContent=kind==='book'?'Book':'Chapter';s.setAttribute('aria-label',label);s.append(wide,phone);heading.className='db-mobile-overview-heading';heading.textContent=label;d.append(s,heading);try{d.open=localStorage.getItem('directbible.overview.'+kind)==='true'}catch{}d.addEventListener('toggle',()=>{try{localStorage.setItem('directbible.overview.'+kind,String(d.open))}catch{}});build(d);panel.append(d)};
  if(entry.book)add('book','Book overview — '+book,d=>{const p=doc.createElement('p');p.textContent=entry.book;d.append(p)});
  const otLink=(kind,c,a,b)=>{
    const btn=doc.createElement('button');
