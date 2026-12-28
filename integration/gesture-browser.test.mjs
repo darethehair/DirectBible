@@ -12,7 +12,33 @@ export async function verifyReaderGestures(browser,root){
   await surface.evaluate(n=>n.scrollIntoView({block:'start'}));
   await p.waitForTimeout(350);return {p,f,settings,surface};
  }
- async function expectRoute(p,re){await p.waitForURL(re,{timeout:20000});}
+ // Route state alone can precede the asynchronous native reader paint.
+ async function expectRoute(p,re){
+  await p.waitForURL(re,{timeout:20000});
+  await p.waitForFunction(()=>{
+   const m=location.hash.match(/^#(nt|ot)\/(john|genesis)\/(\d+)(?:\/(\d+))?/),d=document.querySelector('#reader')?.contentDocument;
+   if(!m||!d)return false;const nt=m[1]==='nt',name=nt?'John':'Genesis',chapter=m[3],verse=m[4];
+   const visible=n=>!!n?.getClientRects().length;
+   if(verse){
+    if(nt){const r=d.querySelector('#reference');return visible(r)&&r.textContent.trim()===name+' '+chapter+':'+verse&&!!d.querySelector('#studyView .align-token')}
+    return [...d.querySelectorAll('.study-card:not([hidden]) section[data-verse-id]')].some(n=>visible(n)&&n.dataset.verseId==='mt/wlc/Gen/'+chapter+'/'+verse);
+   }
+   const h=d.querySelector(nt?'#compactHeading':'#chapter-heading'),reading=d.querySelector(nt?'#compactReading':'#compact-prose');
+   return visible(h)&&h.textContent.trim()===name+' '+chapter&&visible(reading)&&reading.textContent.trim().length>20;
+  },null,{timeout:20000});
+ }
+ // A real vertical swipe may have momentum after touchend. Let the reader
+ // settle, then align the actual visible card without starting another
+ // gesture during native scrolling (which correctly cancels navigation).
+ async function align(surface){
+  await surface.evaluate(async n=>{
+   const w=n.ownerDocument.defaultView;let last=w.scrollY,stable=0;
+   for(let i=0;i<80&&stable<5;i++){await new Promise(r=>w.setTimeout(r,50));const now=w.scrollY;stable=Math.abs(now-last)<1?stable+1:0;last=now}
+   if(stable<5)throw Error('Reading scroll did not settle');
+   n.scrollIntoView({block:'start',behavior:'instant'});
+   await new Promise(r=>w.requestAnimationFrame(()=>w.requestAnimationFrame(r)));
+  });
+ }
  async function pos(surface,which='center'){
   const r=await surface.boundingBox();assert.ok(r&&r.width>180&&r.height>100);
   const vy=Math.max(85,Math.min(360,r.y+130));
@@ -31,17 +57,24 @@ export async function verifyReaderGestures(browser,root){
    const a=await open(touch,'#'+ed+'/'+book+'/2/3'+(ed==='ot'?'?reading=mt':''),ed);
    const {p,f,settings,surface}=a;let t=await pos(surface,'center');
    await swipe(p,t.x+67,t.y,-140,2);await expectRoute(p,new RegExp('#'+ed+'/'+book+'/2/4(?:[?]|$)'));
-   await surface.evaluate(n=>n.scrollIntoView({block:'start'}));t=await pos(surface);
+   await align(surface);t=await pos(surface);
    await swipe(p,t.x-67,t.y,140,2);await expectRoute(p,new RegExp('#'+ed+'/'+book+'/2/3(?:[?]|$)'));
-   await surface.evaluate(n=>n.scrollIntoView({block:'start'}));t=await pos(surface);const old=p.url();
+   await align(surface);t=await pos(surface);const old=p.url();
    await swipe(p,t.x,t.y,25,2);await p.waitForTimeout(220);assert.equal(p.url(),old,'short movement should not navigate');
-   await swipe(p,t.x,t.y,3,-140);await p.waitForTimeout(220);assert.equal(p.url(),old,'vertical scroll must not navigate');
-   await surface.evaluate(n=>n.scrollIntoView({block:'start'}));t=await pos(surface);await swipe(p,t.x+70,t.y,-120,125);await p.waitForTimeout(220);assert.equal(p.url(),old,'diagonal/vertical-dominant movement must not navigate');
-   assert.ok(await f.locator('body').evaluate(n=>n.ownerDocument.defaultView.scrollY)>0);
+   // Measure the actual vertical swipe before the following diagonal gesture.
+   // Keep both touch endpoints inside the viewport: a swipe starting near the
+   // previous top-aligned card could otherwise leave the screen at y < 0.
+   await align(surface);
+   const vertical=await surface.evaluate(n=>{const d=n.ownerDocument,w=d.defaultView,r=n.getBoundingClientRect(),top=Math.max(r.top,65),bottom=Math.min(r.bottom,w.innerHeight-12);return {x:r.left+r.width/2,y:Math.min(bottom-12,Math.max(top+160,190)),before:w.scrollY,remaining:d.documentElement.scrollHeight-w.innerHeight-w.scrollY}});
+   assert.ok(vertical.remaining>30&&vertical.y>155,'Study viewport must have room for a real vertical scroll');
+   await swipe(p,vertical.x,vertical.y,3,-120);
+   await p.waitForFunction(before=>document.querySelector('#reader')?.contentWindow?.scrollY>before+8,vertical.before,{timeout:10000});
+   assert.equal(p.url(),old,'vertical scroll must not navigate');
+   await align(surface);t=await pos(surface);await swipe(p,t.x+70,t.y,-120,125);await p.waitForTimeout(220);assert.equal(p.url(),old,'diagonal/vertical-dominant movement must not navigate');
    // Settings switches remain clickable, disabling gestures in both readers.
    if(!await settings.evaluate(n=>n.open))await settings.locator(':scope > summary').click();
    await f.locator('#db-gesture-navigation').uncheck();assert.equal(await f.locator('#db-gesture-navigation').isChecked(),false);
-   await settings.locator(':scope > summary').click();await surface.evaluate(n=>n.scrollIntoView({block:'start'}));t=await pos(surface);
+   await settings.locator(':scope > summary').click();await align(surface);t=await pos(surface);
    await swipe(p,t.x+60,t.y,-132,0);await p.waitForTimeout(220);assert.equal(p.url(),old,'disabled touch gesture');
    // Explicit arrows remain active when gesture navigation is disabled.
    await f.locator('#db-next').click();await expectRoute(p,new RegExp('#'+ed+'/'+book+'/2/4(?:[?]|$)'));
@@ -51,7 +84,7 @@ export async function verifyReaderGestures(browser,root){
    const rect=await d.surface.boundingBox();const mouse={x:rect.x-24,y:Math.max(100,Math.min(350,rect.y+100))};
    assert.ok(mouse.x>30);
    await drag(d.p,mouse,-125,0);await expectRoute(d.p,new RegExp('#'+ed+'/'+book+'/2/4(?:[?]|$)'));
-   await d.surface.evaluate(n=>n.scrollIntoView({block:'start'}));const r2=await d.surface.boundingBox();
+   await align(d.surface);const r2=await d.surface.boundingBox();
    await drag(d.p,{x:r2.x+r2.width+24,y:mouse.y},125,0);await expectRoute(d.p,new RegExp('#'+ed+'/'+book+'/2/3(?:[?]|$)'));
    const textNode=d.surface.locator(ed==='nt'?'.align-token':'.study-card [data-occurrence-id],.study-card .word-token,.study-card .token,.study-card p,.study-card h1').first();
    await textNode.scrollIntoViewIfNeeded();const b=await textNode.boundingBox();assert.ok(b);
@@ -61,16 +94,19 @@ export async function verifyReaderGestures(browser,root){
   }
   for(const [ed,book] of [['nt','john'],['ot','genesis']]){
    const a=await open(touch,'#'+ed+'/'+book+'/2?view=compact'+(ed==='ot'?'&reading=mt':''),ed),t=await pos(a.surface);
-   const before=await a.f.locator('body').evaluate(n=>n.ownerDocument.defaultView.scrollY);
-   await swipe(a.p,t.x,t.y,0,-150);await a.p.waitForTimeout(250);
-   assert.ok(await a.f.locator('body').evaluate(n=>n.ownerDocument.defaultView.scrollY)>before+20,'vertical chapter scrolling remains available');
-   await a.surface.evaluate(n=>n.scrollIntoView({block:'start'}));const fresh=await pos(a.surface);
+   await align(a.surface);
+   const vertical=await a.surface.evaluate(n=>{const w=n.ownerDocument.defaultView,r=n.getBoundingClientRect();return {x:r.left+r.width/2,y:Math.min(r.bottom-12,w.innerHeight-12,Math.max(r.top+170,200)),before:w.scrollY}});
+   assert.ok(vertical.y>170,'Chapter swipe endpoints must stay on screen');
+   const initial=a.p.url();await swipe(a.p,vertical.x,vertical.y,0,-150);
+   await a.p.waitForFunction(before=>document.querySelector('#reader')?.contentWindow?.scrollY>before+20,vertical.before,{timeout:10000});
+   assert.equal(a.p.url(),initial,'vertical chapter scrolling must not navigate');
+   await align(a.surface);const fresh=await pos(a.surface);
    await swipe(a.p,fresh.x+67,fresh.y,-140,2);await expectRoute(a.p,new RegExp('#'+ed+'/'+book+'/3(?:[?]|$)'));
    await a.p.close();console.log(ed,'PASS swipe follows chapter navigation in compact mode');
   }
   const a=await open(touch,'#ot/isaiah/1/2?witnesses=mt,lxx,scroll&scrollphoto=on','ot');
   const scroll=a.f.locator('[data-isaiah-id="mt/wlc/Isa/1/2"]');await scroll.waitFor({timeout:30000});await scroll.scrollIntoViewIfNeeded();const photo=scroll.locator("img").first();await photo.waitFor({timeout:30000});await photo.scrollIntoViewIfNeeded();
-  const r=await photo.boundingBox(),old=a.p.url();assert.ok(r.width>150);const x=Math.min(345,r.x+r.width*.8),y=Math.max(80,Math.min(740,r.y+r.height/2));
+  const r=await photo.boundingBox(),old=a.p.url();assert.ok(r.width>150);const x=Math.min(345,r.x+r.width*.8),y=Math.max(80,Math.min(a.p.viewportSize().height-20,r.y+r.height/2));
   await swipe(a.p,x,y,-125,0);await a.p.waitForTimeout(250);assert.equal(a.p.url(),old,'manuscript swipe must not navigate');
   await a.p.close();console.log('PASS Great Isaiah Scroll photograph retains its touch interaction');
  }finally{await touch.close();await desktop.close()}
