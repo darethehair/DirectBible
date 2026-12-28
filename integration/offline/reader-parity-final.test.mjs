@@ -117,9 +117,15 @@ export async function verifyFinalReaderParity(browser,root){
     // NT-only parallel plan or an invented approximate order.
     await frame.locator('#db-home-top').click();await page.locator('#open-resources').click();await page.locator('#resources-chronological').click();
     const plan=page.frameLocator('#db-plan-frame');
-    await plan.locator('#mode').waitFor({timeout:30000});await plan.locator('#scope').selectOption(name.toLowerCase());
-    await page.waitForFunction(scope=>{const d=document.querySelector('#db-plan-frame')?.contentDocument;return d?.getElementById('mode')?.value==='sequence'&&d?.getElementById('scope')?.value===scope},name.toLowerCase(),{timeout:30000});
-    assert.equal(await plan.locator('#scope').inputValue(),name.toLowerCase());
+    // The scope select changes synchronously, but the parent route and
+    // iframe's asynchronously rendered sequence can lag that initial value.
+    // Wait for the actual initial sequence, then the requested route AND
+    // completed reading content. A transient select value is not acceptance.
+    await page.waitForFunction(()=>{const d=document.querySelector('#db-plan-frame')?.contentDocument;return location.hash.startsWith('#plans/sequence?')&&d?.getElementById('mode')?.value==='sequence'&&/^Section \d+ of \d+$/.test(d.getElementById('status')?.textContent||'')&&!!d.querySelector('#pages .prose')},null,{timeout:30000});
+    const scope=name.toLowerCase();
+    await plan.locator('#scope').selectOption(scope);
+    await page.waitForFunction(scope=>{const d=document.querySelector('#db-plan-frame')?.contentDocument;const [path,query='']=location.hash.split('?');return path==='#plans/sequence'&&new URLSearchParams(query).get('scope')===scope&&d?.getElementById('mode')?.value==='sequence'&&d.getElementById('scope')?.value===scope&&/^Section \d+ of \d+$/.test(d.getElementById('status')?.textContent||'')&&!!d.querySelector('#pages .prose')},scope,{timeout:30000});
+    assert.equal(await plan.locator('#scope').inputValue(),scope);
     await plan.locator('#leave').click();await page.locator('#db-resources').waitFor();await page.locator('#db-home').click();await page.locator('#resume').click();await frame.locator('#db-settings').waitFor({timeout:30000});
     console.log(width,name,'FINAL parity common tools, root reference, toolbar, terminology, chronology and copy affordance');
    }
