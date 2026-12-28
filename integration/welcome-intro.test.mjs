@@ -75,7 +75,12 @@ export async function verifyWelcomeIntro(browser,root){
    assert.equal(await p.locator('#reader').getAttribute('src'),null,id+' must not require a loaded Bible reader');
    await p.locator('#db-resources-back').click();await p.locator('#db-resources').waitFor();
   }
-  await p.locator('#resources-search').click();await p.locator('#db-word-search').waitFor();await p.keyboard.press('Escape');await p.locator('#db-word-search').waitFor({state:'hidden'});
+  // Native staging deliberately has no published word-search module yet. Verify
+  // the fallback there; the final disconnected package below must open it.
+  const searchModule=await p.evaluate(()=>!!document.querySelector('script[type=module][src$="word-search-ui.mjs"]'));
+  await p.locator('#resources-search').click();
+  if(searchModule){await p.locator('#db-word-search').waitFor();await p.keyboard.press('Escape');await p.locator('#db-word-search').waitFor({state:'hidden'});}
+  else{await p.getByText('Word Study unavailable. Prepare the offline app resources or reconnect and retry.',{exact:true}).waitFor();assert.equal(await p.locator('#reader').getAttribute('src'),null);}
   await p.locator('#resources-chart-nt-atlas').click();
   const atlas=p.frameLocator('#db-resource-frame');await atlas.locator('#atlasTitle').waitFor();await atlas.locator('#places button').first().waitFor({timeout:30000});await atlas.locator('#places button').first().click();
   const verse=atlas.locator('#detail a.ref[href*="#"]').first();await verse.waitFor({timeout:30000});await verse.click();await p.waitForURL(/#nt\//);
@@ -99,6 +104,6 @@ export async function verifyOfflineWelcomeIntro(p,root){
   return {offline:!navigator.onLine,paths:paths.every(Boolean),loaded,fetched};
  });
  assert.deepEqual(proof,{offline:true,paths:true,loaded:2,fetched:[true,true,true]});
- await p.locator('#open-resources').click();await p.locator('#db-resources').waitFor();await intro.waitFor({state:'hidden'});await p.locator('#db-home').click();await p.locator('#startup').waitFor();assert.equal(await intro.isVisible(),false);
+ await p.locator('#open-resources').click();await p.locator('#db-resources').waitFor();await intro.waitFor({state:'hidden'});await p.locator('#resources-search').click();await p.locator('#db-word-search').waitFor();await p.keyboard.press('Escape');await p.locator('#db-word-search').waitFor({state:'hidden'});assert.equal(await p.locator('#reader').getAttribute('src'),null);await p.locator('#db-home').click();await p.locator('#startup').waitFor();assert.equal(await intro.isVisible(),false);
  console.log('Disconnected welcome startup and both bundled fonts/Greek licence verified.');
 }
