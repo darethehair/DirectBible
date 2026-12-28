@@ -105,3 +105,56 @@ also passed after the Genesis contextual quotation change.
 ## Published evidence
 
 Owner-approved [bounded verification 52189063818](https://github.com/darethehair/DirectBible/actions/runs/52189063818) passed in 17m35s (parallel reader step 569s; final offline browser step 152s); [Pages deployment 52191162097](https://github.com/darethehair/DirectBible/actions/runs/52191162097) succeeded. Exact source `052e8f473932e4b744341404bcd44e7fa513e20a`, tree `8a6ceb33944b37dd4337bf5d3d0260c7ca8b1c66`, public commit `7db429a4453d4d904b3a1a6360dc62ebcc77c072`, tree `31730d45c1c695e858790a23cb7266581fde29cd`. Artifact 18006924143 SHA-256 `06a668a3b84585f94941fd37ef73198be337b9caf8c1de0e445824b486a3a018`; 130 receipt files, 2,158 inventory records, 589 native dependency/worker hashes, all 260 NT pins and 3,392 public blobs reconciled; all five changed public files matched live. The initial gate 52176681354 failed on a genuine Genesis 1:26 connection-button pointer interception; stacking order fixed and real clicks tested across both witnesses and viewport widths. Run 52187491938 skipped before a runner started because the tag was missing; run 52187605866 passed compressed tests but failed the native timeline keyboard-pan assertion. Timeline production code was unchanged from v0.3.87; original isolated test passed 24/24 locally, and the focus/right-edge readiness and actual URL-change assertion passed 12/12 further 3x CPU-throttled tests. Final successor changes only that test relative to the previously approved repaired app. No cold audit or workflow change.
+
+
+## v0.3.89 verified live: adjoining schematic allotments (owner approved December 27)
+
+The earlier buffered footprints were deliberately illustrative but excessive in
+overlap (about 89.8% of the Benjamin footprint overlapped Judah; summing
+pairwise overlaps excluding nested Simeon yielded approximately 5,408 km² in
+a local equirectangular projection). This is a property of the map geometry,
+not ancient territory area. Joshua 18:11 places Benjamin between Judah and
+Joseph. Joshua 19:9 places Simeon within Judah; Joshua 16:9 and 17:8–11
+distinguish separately assigned towns from surrounding tribal lands.
+
+The refinement retains all 114 original named anchors, all 13 old envelopes
+as evidenceEnvelope, all native witness references, 48 Levitical assignments,
+21 mapped positions, six refuge marks, later Dan, the existing terrain,
+and the OT atlas context. The display has 12 adjoining main polygons
+without positive-area pairwise intersection and a distinct hatched Simeon
+inside Judah. It does not claim all territory was simultaneously occupied or
+that outer boundaries are established. Previous unnamed gaps remain blank.
+
+- Original overlap partition of existing evidence footprints only:
+  source-informed shared lines for Judah/Benjamin (Josh 15:5–11; 18:15–19),
+  Benjamin/Ephraim (16:1–3; 18:12–14), Ephraim/Manasseh (16:8–9; 17:8–10),
+  using named border landmarks. Other overlap cells resolve by nearest
+  nonshared source anchor among eligible original regions; no claim of exact
+  historical borders. Manasseh's special town assignments are excluded from
+  interior-owner anchor votes. Where no unique point remains, a derived
+  representative interior point is used only as geometric support, never
+  shown as an archaeological site. Keep 17 approximate shared interfaces
+  dashed and visibly separate the nested Simeon town group.
+- Seven separate city diamonds: the six Manasseh towns in Joshua 17:11 and
+  Tappuah (17:8, with 16:9 context). The host description for the six towns
+  stays collective Issachar/Asher; point positions remain approximate and
+  no invented enclave radius is drawn. LXX links are contextual comparisons.
+- Original reproducible generator: [tribal-atlas-partition.py](tribal-atlas-partition.py),
+  Shapely 2.2.0, no app runtime dependency. Use exact [v0.3.88 evidence
+  file](https://github.com/darethehair/DirectBible/blob/fa40a85c951557676b8cf60571348cc5b7ab850f/docs/tribal-atlas-territories.json)
+  as territories-old.json input, then run python docs/tribal-atlas-partition.py --input territories-old.json
+  --output docs/tribal-atlas-territories.json. All geometries valid, zero
+  overlap among main polygons, Simeon fully contained, one connected polygon
+  per region. Original footprint union differs by ~0.29 km² only due to
+  numerical precision in partition; not a historical measurement.
+- Local actual Chromium 1280/390 tests passed the full prior OT atlas helper,
+  10 shared terrain-engine tests, new seven town points, selected native
+  Scripture links and return state, shared boundary and city toggles, and
+  Simeon hatch. Actual disconnected new page from verified OT + Scroll
+  package showed 13 areas, 7 town diamonds, 48 Levitical assignments, relief,
+  exact Joshua 17:11 and disputed Bezer 20:8 links. A dependency-free
+  deterministic geometry regression checks embedded JSON, no proper edge
+  crossings or interior vertices between main areas, and Simeon containment.
+  Final bounded release verification passed.
+
+Owner-approved [bounded verification 52194095930](https://github.com/darethehair/DirectBible/actions/runs/52194095930) passed in 18m09s (parallel reader step 581s; final offline browser step 155s); [Pages deployment 52196482728](https://github.com/darethehair/DirectBible/actions/runs/52196482728) succeeded. Exact source 1157ec8c88351a9d69a3a39936426a13aa2b523e, tree 6b829437ddbde4717aa33b8c065679ebf2b8581e, public commit 13a415c139a537b9564193fe52d10d57a7c3bc37, tree 6d783d4a27d63c5cf4d23bba7e98d64f205c3141. Artifact 18009748471 SHA-256 685e1b98604ebf0b7081922d54ba463972d6be4fec6326f1cab8e6e934a5988b; 130 receipt files, 2,158 inventory records, 589 native dependency/worker hashes, all 260 NT pins and 3,392 public blobs reconciled; all five changed public files matched live. No cold audit or workflow change.

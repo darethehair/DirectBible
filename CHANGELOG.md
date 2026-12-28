@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.89] — 2026-12-27
+
+- Refine Joshua allotments into adjoining approximate areas rather than excessive overlapping envelopes. Preserve underlying relief, hatched Simeon inside Judah, separately assigned town markers, shared dashed uncertain boundaries, native verse links and offline navigation. No Scripture or audio changes.
+
 ## [0.3.88] — 2026-12-27
 
 - Add Joshua tribal allotment overlays over the existing relief atlas, with approximate dashed boundaries, independent display layers, 48 Levitical city assignments, six refuge cities, later Dan settlement, native Scripture links and shareable context. Clear allocation/occupation and uncertain-site distinctions; existing journeys preserved.
