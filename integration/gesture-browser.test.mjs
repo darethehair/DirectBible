@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 export async function verifyReaderGestures(browser,root){
- const touch=await browser.newContext({viewport:{width:390,height:820},hasTouch:true,isMobile:true,serviceWorkers:'block'});
+ // A short phone viewport keeps the study scroll test meaningful after the compact toolbar releases vertical space.
+ const touch=await browser.newContext({viewport:{width:390,height:650},hasTouch:true,isMobile:true,serviceWorkers:'block'});
  const desktop=await browser.newContext({viewport:{width:1280,height:850},serviceWorkers:'block'});
  async function open(ctx,hash,ed){
   const p=await ctx.newPage();await p.goto(root+hash);

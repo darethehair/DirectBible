@@ -16,6 +16,7 @@ import {verifyBiblicalManuscripts} from './biblical-manuscripts.test.mjs';
 import {verifyIsaiahScroll} from './isaiah-scroll-browser.test.mjs';
 import {verifyWelcomeIntro} from './welcome-intro.test.mjs';
 import {verifyReaderGestures} from './gesture-browser.test.mjs';
+import {verifyMobileReaderTools} from './reader-mobile.test.mjs';
 import {verifyScrollPublication} from './scroll-publication-browser.test.mjs';
 import {verifyGreekScripts} from './greek-script-browser.test.mjs';
 import {chromium} from "playwright";
@@ -34,6 +35,7 @@ try {
  const root=process.env.DIRECTBIBLE_URL||"http://127.0.0.1:8000/";
  if(level==='full')await verifyWelcomeIntro(browser,root);
  if(level==='full')await verifyReaderGestures(browser,root);
+ if(level==='full')await verifyMobileReaderTools(browser,root);
  if(level==='full')await verifyScrollPublication(browser,root);
  if(level==='full')await verifyGreekScripts(browser,root);
  if(level!=='feature')await verifyOfficialStreams(browser,root);

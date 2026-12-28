@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.92] — 2026-12-28
+
+- Compact the shared reader header at phone widths: Settings, then non-interactive Summary: plus Book and Chapter controls on one line. Expand the existing sections at full width beneath it; retain their independent preferences, desktop labels, Scripture, navigation, gesture handling and narration. Tighten vertical padding without reducing reading text or 44px touch targets.
+
 ## [0.3.91] — 2026-12-28
 
 - Add optional left/right swipe and mouse-margin drag navigation using the existing previous/next passage buttons in both Testaments. Preserve vertical scrolling, selectable text, word taps, manuscript/chart gestures, settings and boundary behavior; one shared persistent preference disables the gesture without disabling arrows. No Scripture, audio or native reader file changes.
