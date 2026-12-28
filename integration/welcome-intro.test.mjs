@@ -10,7 +10,7 @@ export async function verifyWelcomeIntro(browser,root){
   const c=await browser.newContext({viewport:{width,height:width===390?740:900},serviceWorkers:'block',reducedMotion:'no-preference'});
   try{
    const p=await c.newPage();await p.goto(root);const panel=p.locator('#db-intro-panel');
-   await panel.waitFor({state:'visible'});assert.equal(await panel.locator('.db-intro-caption').count(),0);assert.ok(await p.locator('#resume').isEnabled());assert.ok(await p.locator('#quick-picker').isEnabled());
+   await panel.waitFor({state:'visible'});assert.equal(await panel.locator('.db-intro-caption').count(),0);assert.ok(await p.locator('#resume').isEnabled());assert.ok(await p.locator('#quick-picker').isEnabled());assert.ok(await p.locator('#open-resources').isEnabled());assert.equal(await p.locator('#db-intro-skip').count(),0);
    // Check real computed CSS timings and both crossfade layers in one stable grid,
    // seeking via the browser animation timeline without spending 7s per context.
    const proof=await panel.evaluate(async d=>{
@@ -37,33 +37,51 @@ export async function verifyWelcomeIntro(browser,root){
    assert.ok(proof.scrollWidth<=proof.clientWidth+1,'intro must not overflow horizontally');
    const excerpt=await panel.locator('.db-intro-english').allTextContents();assert.deepEqual(excerpt,['In the beginning God created.','In the beginning was the Word.']);
    assert.equal(await panel.locator('audio,video').count(),0,'silent intro');
-   await p.locator('#db-intro-skip').click();await panel.waitFor({state:'hidden'});
+   await p.locator('#open-resources').click();await p.locator('#db-resources').waitFor();await panel.waitFor({state:'hidden'});assert.equal(await p.locator('#reader').getAttribute('src'),null,'no reader is loaded for resource access');await p.locator('#db-home').click();await p.locator('#startup').waitFor();
    assert.equal(await p.evaluate(()=>location.hash),'');assert.ok(await p.locator('#resume').isVisible());
    assert.equal(await p.locator('#db-intro-replay').count(),0,'no replay button');
    await p.reload();await panel.waitFor({state:'visible'});
    await p.locator('#quick-picker').click();await p.locator('#picker:not([hidden])').waitFor();assert.equal(await panel.isVisible(),false,'picker navigation is never blocked');
-   await p.locator('#picker-back').click();await p.locator('#db-intro-disabled').waitFor({state:'visible'});
+   await p.locator('#picker-back').click();await p.locator('#open-resources').waitFor({state:'visible'});assert.equal(await p.locator('#db-intro-disabled').isVisible(),false);
    assert.equal(await p.evaluate(()=>location.hash),'','picker Back restores the actual welcome URL');
    assert.equal(await panel.isVisible(),false,'returning to welcome in same document does not replay');
    await p.reload();await panel.waitFor({state:'visible'});
-   await p.locator('#db-intro-disabled').check();await panel.waitFor({state:'hidden'});
-   await p.reload();await p.locator('#db-intro-disabled').waitFor({state:'visible'});
-   assert.ok(await p.locator('#db-intro-disabled').isChecked());assert.equal(await panel.isVisible(),false);
+   await p.locator('#open-resources').click();await p.locator('#db-intro-options > summary').click();await p.locator('#db-intro-disabled').check();await panel.waitFor({state:'hidden'});await p.locator('#db-home').click();
+   await p.reload();await p.locator('#open-resources').waitFor({state:'visible'});assert.equal(await panel.isVisible(),false);assert.equal(await p.locator('#db-intro-disabled').isVisible(),false);
+   await p.locator('#open-resources').click();await p.locator('#db-intro-options > summary').click();assert.ok(await p.locator('#db-intro-disabled').isChecked());
    // The disable setting remains reversible; re-enable affects next fresh launch.
-   await p.locator('#db-intro-disabled').uncheck();assert.equal(await panel.isVisible(),false);
-   await p.reload();await panel.waitFor({state:'visible'});await p.locator('#db-intro-skip').press('Escape');await panel.waitFor({state:'hidden'});
+   await p.locator('#db-intro-disabled').uncheck();await p.locator('#db-home').click();assert.equal(await panel.isVisible(),false);
+   await p.reload();await panel.waitFor({state:'visible'});await p.locator('#resume').press('Escape');await panel.waitFor({state:'hidden'});
   }finally{await c.close()}
  }
  const c=await browser.newContext({viewport:{width:390,height:740},reducedMotion:'reduce',serviceWorkers:'block'});
  try{
   const p=await c.newPage();await p.goto(root+'#ot/genesis/1/1');assert.equal(await p.locator('#db-intro-panel').isVisible(),false,'deep link bypasses introduction');
   await p.goto(root+'#picker');await p.locator('#picker:not([hidden])').waitFor();
-  await p.locator('#picker-back').click();await p.locator('#db-intro-disabled').waitFor({state:'visible'});
+  await p.locator('#picker-back').click();await p.locator('#open-resources').waitFor({state:'visible'});assert.equal(await p.locator('#db-intro-disabled').isVisible(),false);
   assert.equal(await p.evaluate(()=>location.hash),'','direct picker route also returns to welcome');
-  await p.reload();await p.locator('#db-intro-disabled').waitFor({state:'visible'});
+  await p.reload();await p.locator('#open-resources').waitFor({state:'visible'});
   const panel=p.locator('#db-intro-panel');await panel.waitFor({state:'visible'});const staticProof=await panel.evaluate(d=>({running:d.getAnimations({subtree:true}).some(a=>a.playState==='running'),visible:[...d.querySelectorAll('.db-intro-script>span')].every(e=>Number(getComputedStyle(e).opacity)===1)}));
-  assert.ok(!staticProof.running&&staticProof.visible,'reduced motion stays static and shows both scripts');await p.locator('#db-intro-skip').click();await panel.waitFor({state:'hidden'});
+  assert.ok(!staticProof.running&&staticProof.visible,'reduced motion stays static and shows both scripts');await p.locator('#open-resources').click();await p.locator('#db-resources').waitFor();await panel.waitFor({state:'hidden'});
  }finally{await c.close()}
+ // Every global chart is reachable from a fresh Home without loading the reader.
+ const hub=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block',reducedMotion:'reduce'});
+ try{
+  const p=await hub.newPage();await p.route('https://s3.amazonaws.com/elevation-tiles-prod/terrarium/**',r=>r.abort());
+  await p.goto(root);await p.locator('#open-resources').click();
+  const cards=[['dn','divine-names-page'],['jerusalem','db-jerusalem'],['oa','db-ot-atlas'],['g','db-genealogies'],['hc','db-calendar'],['gf','db-genesis-family'],['fp','db-family-profiles'],['hs','db-historical-scripts'],['cc','db-christ-chart'],['qc','db-quotations'],['kp','db-kings-prophets'],['wh','db-world-history'],['bm','db-biblical-manuscripts']];
+  for(const [id,view] of cards){
+   await p.locator('#resources-chart-'+id).click();await p.locator('#'+view).waitFor({timeout:30000});
+   assert.equal(await p.locator('#reader').getAttribute('src'),null,id+' must not require a loaded Bible reader');
+   await p.locator('#db-resources-back').click();await p.locator('#db-resources').waitFor();
+  }
+  await p.locator('#resources-search').click();await p.locator('#db-word-search').waitFor();await p.keyboard.press('Escape');await p.locator('#db-word-search').waitFor({state:'hidden'});
+  await p.locator('#resources-chart-nt-atlas').click();
+  const atlas=p.frameLocator('#db-resource-frame');await atlas.locator('#atlasTitle').waitFor();await atlas.locator('#places button').first().waitFor({timeout:30000});await atlas.locator('#places button').first().click();
+  const verse=atlas.locator('#detail a.ref[href*="#"]').first();await verse.waitFor({timeout:30000});await verse.click();await p.waitForURL(/#nt\//);
+  const reader=p.frameLocator('#reader');await reader.locator('#db-home-top').waitFor({timeout:60000});await reader.locator('#db-home-top').click();await p.locator('#open-resources').click();
+  await p.locator('#resources-chart-nt-timeline').click();await atlas.getByRole('heading',{name:'Historical timeline',exact:true}).waitFor();await atlas.locator('#passage option').first().waitFor({state:'attached'});await p.locator('#db-resources-back').click();await p.locator('#db-resources').waitFor();
+ }finally{await hub.close()}
  console.log('Welcome introduction desktop/mobile, exact script crossfade, immediate dismissal, fresh launches, persisted disable and deep-link/reduced-motion safety passed.');
 }
 export async function verifyOfflineWelcomeIntro(p,root){
@@ -81,6 +99,6 @@ export async function verifyOfflineWelcomeIntro(p,root){
   return {offline:!navigator.onLine,paths:paths.every(Boolean),loaded,fetched};
  });
  assert.deepEqual(proof,{offline:true,paths:true,loaded:2,fetched:[true,true,true]});
- await p.locator('#db-intro-skip').click();await intro.waitFor({state:'hidden'});
+ await p.locator('#open-resources').click();await p.locator('#db-resources').waitFor();await intro.waitFor({state:'hidden'});await p.locator('#db-home').click();await p.locator('#startup').waitFor();assert.equal(await intro.isVisible(),false);
  console.log('Disconnected welcome startup and both bundled fonts/Greek licence verified.');
 }

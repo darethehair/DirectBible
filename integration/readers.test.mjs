@@ -1146,8 +1146,7 @@ self.onmessage=({data:d})=>{
    const loc=(selector)=>p.frameLocator('#db-plan-frame').locator(selector);
    await p.goto(root+'#ot/genesis/1?view=compact&reading=mt');
    const reader=p.frameLocator('#reader');
-   await reader.getByRole('button',{name:'Reading plans'}).click();
-   await p.waitForURL('**/#plans?scope=ot');
+   await reader.locator('#db-home-top').click();await p.locator('#open-resources').click();await p.locator('#resources-plans').click();await loc('#scope').selectOption('ot');await p.waitForFunction(()=>location.hash.startsWith('#plans?')&&new URLSearchParams(location.hash.split('?')[1]).get('scope')==='ot');
    await loc('#pages .prose').first().waitFor({timeout:25000});
    assert.match(await loc('#pages').innerText(),/In the beginning/);
    await loc('#read').click();
@@ -1176,17 +1175,19 @@ self.onmessage=({data:d})=>{
    await loc('#pages .prose h3 a').first().waitFor({timeout:25000});
    await loc('#pages .prose h3 a').last().click();
    await p.waitForURL(/#ot\//);
-   await reader.getByRole('button',{name:'Reading plans'}).waitFor();
+   await reader.locator('#db-home-top').waitFor();
    await p.goto(root+'#nt/john/1?view=compact');
-   await reader.locator('#db-reading-plans-link').waitFor();
+   // A hash-only switch can leave the previous iframe DOM visible briefly.
+   // Wait for the requested NT passage to become the verified last selection.
+   await p.waitForFunction(()=>{const r=JSON.parse(localStorage.getItem('directbible.last')||'null');return r?.key==='nt'&&r?.label==='John 1'},{},{timeout:60000});
+   await reader.locator('#db-home-top').waitFor();assert.equal(await reader.locator('#db-reading-plans-link').count(),0);
    assert.equal(await reader.locator('#db-earlier-nt-tools').count(),0,'No redundant legacy NT plans section');
    assert.ok(!await reader.locator('.mode-switch [data-mode="chronological"]').isVisible(),'Native superseded chronology is hidden in unified reader');
-   assert.ok(await reader.locator('#db-chronological-link').isVisible(),'Unified chronology remains available');
-   await reader.getByRole('button',{name:'Reading plans'}).click();
+   assert.equal(await reader.locator('#db-chronological-link').count(),0,'Chronology has independent Home entry');
+   await reader.locator('#db-home-top').click();await p.locator('#open-resources').click();await p.locator('#resources-plans').click();await loc('#scope').selectOption('nt');
    await loc('#pages .prose').first().waitFor({timeout:25000});
    assert.ok(await loc('#witness').isDisabled());
-   await loc('#leave').click();
-   await p.waitForURL(/#nt\/john/);
+   await loc('#leave').click();await p.locator('#db-resources').waitFor();await p.locator('#db-home').click();await p.locator('#resume').click();await p.waitForURL(/#nt\/john/);
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await p.goto(root+'#plans?scope=nt&order=canonical&days=365&day=1&start=2027-01-01');
    const plan=p.frameLocator('#db-plan-frame');
@@ -1463,7 +1464,7 @@ self.onmessage=({data:d})=>{
    assert.ok(layout.overflow<=1,JSON.stringify(layout));
    assert.equal(layout.previous,"←");assert.equal(layout.next,"→");
    assert.ok(layout.previousHeight>=44&&layout.nextHeight>=44);
-   assert.deepEqual(layout.buttons,['Previous passage','Picker','Play narration','Next passage']);
+   assert.deepEqual(layout.buttons,['Previous passage','Home','Picker','Play narration','Next passage']);
    assert.equal(layout.repeated,false);
    const box=linkPage.frameLocator("#reader").locator("#db-settings");
    if(await box.evaluate(n=>n.open))await box.locator(':scope > summary').click();
@@ -1501,8 +1502,8 @@ self.onmessage=({data:d})=>{
  assert.equal(await page.locator("#reader").isVisible(),false);
  assert.equal(await page.locator("#picker").isVisible(),false);
  assert.equal(await page.locator("#dn-start,#j-home").count(),0,"Study references must not clutter welcome screen");
- const a=await page.locator("#resume").boundingBox(),b=await page.locator("#quick-picker").boundingBox();
- assert.ok(Math.abs(a.width-b.width)<1&&Math.abs(a.height-b.height)<1,"Startup tiles must be equal");
+ const a=await page.locator("#resume").boundingBox(),b=await page.locator("#quick-picker").boundingBox(),r=await page.locator("#open-resources").boundingBox();
+ assert.ok(Math.abs(a.width-b.width)<1&&Math.abs(a.width-r.width)<1&&Math.abs(a.height-b.height)<1&&Math.abs(a.height-r.height)<1,"All three startup tiles must be equal");
  await page.locator("#quick-picker").click();
  await page.locator("#picker-grid").getByRole("button",{name:"New Testament",exact:true}).click();
  await page.locator("#picker-grid").getByRole("button",{name:"John",exact:true}).click();
