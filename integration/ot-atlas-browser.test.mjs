@@ -105,6 +105,21 @@ export async function verifyOTAtlas(browser,root){
  assert.equal(await chart.locator('#oa-place-list [data-region]').count(),14);
  assert.equal(await chart.locator('#oa-place-list [data-city]').count(),48);
  assert.equal(await chart.locator('#oa-map [data-city]').count(),21);
+ assert.equal(await chart.locator('#oa-place-list [data-enclave]').count(),7);
+ assert.equal(await chart.locator('#oa-map [data-enclave]').count(),7);
+ assert.equal(await chart.locator('.oa-territory-hit[data-region="simeon"]').getAttribute('fill'),'url(#oa-simeon-hatch)');
+ assert.ok(await chart.locator('.oa-shared-approximate-boundary').count()>10);
+ const enclave=chart.locator('#oa-place-list [data-enclave]').first();
+ await enclave.click();assert.match(await chart.locator('#oa-detail').innerText(),/Separately assigned town/);
+ assert.match(p.url(),/enclave=/);
+ await p.reload();await chart.locator('#oa-map .oa-territory-hit').first().waitFor({timeout:60000});
+ assert.match(await chart.locator('#oa-detail').innerText(),/Separately assigned town/);
+ await chart.locator('#oa-detail a[data-native-id="mt/wlc/Josh/17/11"]').first().click();
+ await p.waitForURL(/#ot\/joshua\/17\/11/);
+ await p.goBack();await chart.locator('#oa-detail h2').first().waitFor();
+ assert.match(await chart.locator('#oa-detail').innerText(),/Separately assigned town/);
+ await chart.locator('#oa-fit').click();
+
  assert.match(await chart.locator('#oa-place-list [data-city="lev-a0cd098"]').innerText(),/Bezer.*passage match/);
  await chart.locator('#oa-place-list [data-region="benjamin"]').click();
  assert.match(await chart.locator('#oa-detail h2').innerText(),/Benjamin/);
@@ -113,9 +128,9 @@ export async function verifyOTAtlas(browser,root){
  assert.match(await chart.locator('#oa-detail h2').innerText(),/Benjamin/);
  assert.ok((await chart.locator('#oa-map').getAttribute('viewBox')).split(' ').every((x,i)=>Math.abs(Number(x)-viewport[i])<.02));
  await chart.locator('#oa-fill').uncheck();assert.equal(await chart.locator('path[data-region="benjamin"]').getAttribute('fill'),'none');
- await chart.locator('#oa-boundary').uncheck();assert.equal(await chart.locator('.oa-territory-hit').count(),0);
+ await chart.locator('#oa-boundary').uncheck();assert.equal(await chart.locator('.oa-territory-hit').count(),0);assert.equal(await chart.locator('.oa-shared-approximate-boundary').count(),0);
  await chart.locator('#oa-boundary').check();await chart.locator('#oa-fill').check();
- await chart.locator('#oa-cities').uncheck();assert.equal(await chart.locator('g[data-city]:visible').count(),0);
+ await chart.locator('#oa-cities').uncheck();assert.equal(await chart.locator('g[data-city]:visible').count(),0);assert.equal(await chart.locator('g[data-enclave]:visible').count(),0);
  await chart.locator('#oa-cities').check();await chart.locator('#oa-water').uncheck();assert.equal(await chart.locator('#oa-water-overlay').evaluate(e=>e.style.display),'none');await chart.locator('#oa-water').check();
  await chart.locator('#oa-place-list [data-city="lev-a0cd098"]').click();assert.match(await chart.locator('#oa-detail').innerText(),/Disputed proposal/);
  const bezer=chart.locator('a[data-native-id="mt/wlc/Josh/20/8"]').first();await bezer.click();

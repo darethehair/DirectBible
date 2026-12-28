@@ -232,6 +232,16 @@ try{
  await q.locator('#oa-map .oa-territory-hit').first().waitFor({timeout:30000});
  assert.equal(await q.locator('.oa-territory-hit').count(),13);
  assert.equal(await q.locator('#oa-place-list [data-city]').count(),48);
+ assert.equal(await q.locator('#oa-map [data-enclave]').count(),7);
+ assert.ok(await q.locator('.oa-shared-approximate-boundary').count()>10);
+ await q.locator('#oa-place-list [data-enclave]').first().click();
+ assert.match(await q.locator('#oa-detail').innerText(),/Separately assigned town/);
+ await q.locator('#oa-detail a[data-native-id="mt/wlc/Josh/17/11"]').first().click();
+ await q.waitForURL(/#ot\/joshua\/17\/11/);
+ await ff.locator('#db-settings').waitFor({timeout:30000});
+ await q.goBack();await q.locator('#oa-detail h2').first().waitFor({timeout:30000});
+ assert.match(await q.locator('#oa-detail').innerText(),/Separately assigned town/);
+
  await q.waitForFunction(()=>document.querySelector('#oa-map image')?.dataset.loaded==='true',{},{timeout:30000});
  await q.locator('#oa-place-list [data-city="lev-a0cd098"]').click();
  assert.match(await q.locator('#oa-detail').innerText(),/Disputed proposal/);
