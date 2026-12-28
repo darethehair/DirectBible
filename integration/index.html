@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.90">
+<meta name="directbible-version" content="0.3.91">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -2682,6 +2682,135 @@ function installConnections(){
  doc.addEventListener('click',e=>{if(e.target.closest(nt?'#refForm button[type=submit],#refForm button:not([type])':'#find-passage'))whole(e)},true);
  doc.addEventListener('keydown',e=>{if(e.target===lookupInput&&e.key==='Enter')whole(e)},true);
 }
+// Shared navigation gestures operate only inside the embedded reading surface.
+// Preserve native arrow behavior, including verse, chapter, range and plan boundaries.
+function installReaderGestures(doc,nt,prev,next,settings,bar){
+ const win=doc.defaultView,key='directbible.navigation.gestures';
+ const preference=doc.createElement('label'),checkbox=doc.createElement('input');
+ checkbox.type='checkbox';checkbox.id='db-gesture-navigation';
+ function enabled(){try{return win.localStorage.getItem(key)!=='false'}catch{return true}}
+ checkbox.checked=enabled();preference.className='db-gesture-preference';
+ preference.append(checkbox,' Swipe / drag navigation');checkbox.addEventListener('change',()=>{try{win.localStorage.setItem(key,String(checkbox.checked))}catch{}});
+ const hint=doc.createElement('small');hint.textContent='Swipe left for next, right for previous. With a mouse, drag in a blank reading margin. Vertical scrolling and text selection still work.';
+ preference.append(hint);settings.append(preference);
+ const surface=nt?'#studyView,#chapterView,#compactView,#rangeView,#chronologicalView':'#passages';
+ const blocked='a,button:not([data-token]),input,select,textarea,label,summary,details,dialog,[role=dialog],[role=button],[role=slider],[contenteditable=true],img,svg,canvas,video,audio,iframe,figure,#manuscriptContent,.db-inline-manuscript,.ms-crop,.ms-dialog,.ms-viewport,.ms-stage,.ms-panel,.ms-picture,.ms-range-card,.study-tools,.variant-marker,.db-settings,#db-settings,#db-reading-bar';
+ let touch=null,mouse=null,suppressClickUntil=0;
+ const selection=()=>!!win.getSelection()?.toString();
+ const rootVisible=()=>reader.contentDocument===doc&&!reader.hidden&&!doc.hidden;
+ const visibleSurface=(x,y)=>[...doc.querySelectorAll(surface)].find(n=>{
+  if(!n.getClientRects().length)return false;
+  const r=n.getBoundingClientRect();return y>=Math.max(r.top,bar.getBoundingClientRect().bottom)&&y<=r.bottom;
+ });
+ function textAt(x,y,target){
+  if(target.closest('p,span,li,h1,h2,h3,h4,h5,h6,td,th,pre,code,.align-token,.word-token'))return true;
+  // A plain div can contain selectable text directly. Test the actual glyph box,
+  // not just the nearest caret, so empty gutters remain usable.
+  try{
+   const pos=doc.caretPositionFromPoint?.(x,y),range=pos?null:doc.caretRangeFromPoint?.(x,y);
+   const node=pos?.offsetNode??range?.startContainer,offset=pos?.offset??range?.startOffset;
+   if(node?.nodeType===3&&node.length){
+    for(const i of [offset-1,offset])if(i>=0&&i<node.length){
+     const r=doc.createRange();r.setStart(node,i);r.setEnd(node,i+1);
+     if([...r.getClientRects()].some(q=>x>=q.left-1&&x<=q.right+1&&y>=q.top&&y<=q.bottom))return true;
+    }
+   }
+  }catch{return true}
+  return false;
+ }
+ function eligible(event,x,y,type){
+  if(!enabled()||!checkbox.checked||!rootVisible()||selection()||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return false;
+  const target=event.target?.nodeType===1?event.target:event.target?.parentElement;
+  if(!target||target.closest(blocked)||doc.querySelector('dialog[open],[role=dialog][aria-modal=true]:not([hidden])'))return false;
+  const area=visibleSurface(x,y);if(!area)return false;
+  // Only actual Scripture content or an empty body margin beside it.
+  if(!area.contains(target)&&!(type==='mouse'&&(target===doc.body||target===doc.documentElement||target.contains(area))))return false;
+  for(let n=target;n&&n!==doc.body;n=n.parentElement){
+   const cs=win.getComputedStyle(n);
+   if(n.scrollWidth>n.clientWidth+4&&/auto|scroll/.test(cs.overflowX))return false;
+  }
+  if(type==='touch'&&(x<20||x>win.innerWidth-20))return false; // OS/browser edge gestures
+  if(type==='mouse'&&(target.closest('button,[data-token]')||textAt(x,y,target)))return false;
+  return true;
+ }
+ function begin(x,y,id){return {x,y,id,time:win.performance.now(),hash:location.hash,scroll:win.scrollY,axis:'pending'};}
+ function axis(g,x,y){
+  const dx=Math.abs(x-g.x),dy=Math.abs(y-g.y);
+  if(g.axis==='pending'&&Math.max(dx,dy)>=16)g.axis=dx>=dy*1.5?'horizontal':'vertical';
+  if(g.axis==='horizontal'&&dy>Math.max(30,dx*.75))g.axis='vertical';
+  return g.axis;
+ }
+ function finish(g,x,y){
+  if(!g||g.axis!=='horizontal'||!rootVisible()||!enabled()||!checkbox.checked||selection()||g.hash!==location.hash||Math.abs(win.scrollY-g.scroll)>8||win.performance.now()-g.time>900)return false;
+  const dx=x-g.x,dy=y-g.y,threshold=Math.max(64,Math.min(104,win.innerWidth*.16));
+  if(Math.abs(dx)<threshold||Math.abs(dx)<1.5*Math.abs(dy))return false;
+  const b=dx<0?next:prev;if(b.disabled||b.hidden||!b.getClientRects().length)return false;
+  b.click();return true;
+ }
+ function clearTouch(){touch=null;doc.removeEventListener('touchmove',touchMove,true)}
+ function touchMove(e){
+  if(!touch||e.touches.length!==1){clearTouch();return}
+  const t=e.touches[0];if(t.identifier!==touch.id){clearTouch();return}
+  const direction=axis(touch,t.clientX,t.clientY);
+  if(direction==='vertical'){clearTouch();return}
+  if(direction==='horizontal'){
+   if(!e.cancelable){clearTouch();return} // browser already owns the gesture
+   e.preventDefault();
+  }
+ }
+ // The preserved standalone NT study view has its own old touchend
+ // listener (horizontal displacement only). Fence that listener at the
+ // direct child boundary, after inner image/word handlers have run. No
+ // native file or standalone behavior is changed.
+ doc.addEventListener('touchstart',e=>{
+  clearTouch();if(e.touches.length!==1)return;
+  suppressClickUntil=0;
+  const t=e.touches[0];if(!eligible(e,t.clientX,t.clientY,'touch'))return;
+  touch=begin(t.clientX,t.clientY,t.identifier);
+  doc.addEventListener('touchmove',touchMove,{capture:true,passive:false});
+ },{capture:true,passive:true});
+ doc.addEventListener('touchend',e=>{
+  const g=touch,t=[...e.changedTouches].find(t=>t.identifier===g?.id);clearTouch();
+  if(t&&e.touches.length===0&&finish(g,t.clientX,t.clientY)){if(e.cancelable)e.preventDefault();suppressClickUntil=win.performance.now()+350}
+ },{capture:true,passive:false});
+ doc.addEventListener('touchcancel',clearTouch,{capture:true,passive:true});
+ if(nt){
+  const fenceLegacy=e=>{
+   const study=doc.getElementById('studyView'),target=e.target;
+   if(!study||!study.contains(target))return;
+   if(target===study){e.stopPropagation();return}
+   let child=target;while(child.parentElement&&child.parentElement!==study)child=child.parentElement;
+   if(child.parentElement!==study)return;
+   const fence=event=>{if(event===e)event.stopPropagation()};
+   child.addEventListener(e.type,fence,{once:true,passive:true});
+   win.setTimeout(()=>child.removeEventListener(e.type,fence),0);
+  };
+  // Register after our capture handlers so a touch on the bare study
+  // surface is also processed exactly once.
+  for(const type of ['touchstart','touchend'])doc.addEventListener(type,fenceLegacy,{capture:true,passive:true});
+ }
+
+ doc.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='mouse')return;
+  mouse=null;suppressClickUntil=0;
+  if(!e.isPrimary||e.button!==0||!eligible(e,e.clientX,e.clientY,'mouse'))return;
+  mouse=begin(e.clientX,e.clientY,e.pointerId);e.preventDefault(); // start only on genuinely blank space
+ },true);
+ doc.addEventListener('pointermove',e=>{if(mouse&&e.pointerType==='mouse'&&e.pointerId===mouse.id){
+  if(!(e.buttons&1)||axis(mouse,e.clientX,e.clientY)==='vertical')mouse=null;
+ }},true);
+ doc.addEventListener('pointerup',e=>{
+  if(!mouse||e.pointerType!=='mouse'||e.pointerId!==mouse.id)return;
+  const g=mouse;mouse=null;
+  if(finish(g,e.clientX,e.clientY)){suppressClickUntil=win.performance.now()+350;e.preventDefault()}
+ },true);
+ doc.addEventListener('pointercancel',e=>{if(mouse?.id===e.pointerId)mouse=null},true);
+ doc.addEventListener('dragstart',()=>{mouse=null},true);
+ doc.addEventListener('contextmenu',()=>{mouse=null;clearTouch()},true);
+ win.addEventListener('blur',()=>{mouse=null;clearTouch()});
+ doc.addEventListener('click',e=>{if(e.isTrusted&&e.detail>0&&win.performance.now()<suppressClickUntil){suppressClickUntil=0;e.preventDefault();e.stopImmediatePropagation()}},true);
+}
+
 function installReadingControls(){
  const doc=reader.contentDocument,nt=active==='nt',win=doc?.defaultView;
  const controls=doc?.querySelector(nt?'.lookup':'#reader-controls'),header=doc?.querySelector('body > header');
@@ -2707,6 +2836,7 @@ function installReadingControls(){
  #db-settings-tools{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;padding:.65rem .8rem .8rem;border-top:1px solid var(--line);font:600 .85rem system-ui;background:var(--paper,var(--card))}
  #db-settings-tools>.db-settings-label{flex:0 0 100%;color:var(--muted);font:700 .75rem system-ui;letter-spacing:.045em;text-transform:uppercase}
  #db-settings-tools [hidden]{display:none!important}
+ #db-settings .db-gesture-preference{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;padding:.6rem .8rem;color:var(--ink);font:.85rem system-ui;border-top:1px solid var(--line)}#db-settings .db-gesture-preference small{flex-basis:100%;color:var(--muted);font-size:.78rem}
  #db-settings .db-inline-audio{width:100%;max-width:none;padding:.5rem .8rem}
  #db-settings #directbible-quick-picker{display:none!important}
  #db-settings :is(#reader-controls,.lookup,.db-ms-controls){color:var(--ink)}
@@ -2760,6 +2890,7 @@ function installReadingControls(){
  }
  const tools=doc.createElement('div');tools.id='db-settings-tools';tools.setAttribute('role','group');tools.setAttribute('aria-label','Passage tools');
  const label=doc.createElement('div');label.className='db-settings-label';label.textContent='Passage tools';tools.append(label);settings.append(tools);
+ installReaderGestures(doc,nt,prev,next,settings,bar);
  // About and global reading-plan entry points live in the Home resource hub.
  style.textContent+='\n#db-settings-tools .db-about-link{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;color:var(--accent);border:1px solid var(--line,currentColor);border-radius:7px;padding:.45rem .65rem;font:inherit;text-decoration:none}#db-settings-tools .db-about-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}#db-nt-source-notes{width:calc(100% - 2 * var(--db-gutter));max-width:calc(var(--db-width) - 2 * var(--db-gutter));margin:1rem auto;color:var(--ink)}#db-nt-source-notes>summary{cursor:pointer}';
  const mini=doc.getElementById('db-ot-audio-dock'),otAudio=doc.getElementById('db-ot-listen-dock');if(mini)center.append(mini);if(otAudio)settings.append(otAudio);

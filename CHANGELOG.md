@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.91] — 2026-12-28
+
+- Add optional left/right swipe and mouse-margin drag navigation using the existing previous/next passage buttons in both Testaments. Preserve vertical scrolling, selectable text, word taps, manuscript/chart gestures, settings and boundary behavior; one shared persistent preference disables the gesture without disabling arrows. No Scripture, audio or native reader file changes.
+
 ## [0.3.90] — 2026-12-27
 
 - Add an independent Tools & Resources entry on Home with concordance, reading plans, chronological reading, About, 15 chart destinations and Preferences. Open resources before any passage loads; retain contextual maps, word study, statistics, connections and exports inside the reader.
