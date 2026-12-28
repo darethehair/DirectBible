@@ -1468,7 +1468,7 @@ self.onmessage=({data:d})=>{
    assert.ok(layout.overflow<=1,JSON.stringify(layout));
    assert.equal(layout.previous,"←");assert.equal(layout.next,"→");
    assert.ok(layout.previousHeight>=44&&layout.nextHeight>=44);
-   assert.deepEqual(layout.buttons,['Previous passage','Home','Picker','Play narration','Next passage']);
+   assert.deepEqual(layout.buttons,['Previous passage','Home','Picker','Play narration','Switch to Study reading mode','Focus reading','Next passage']);
    assert.equal(layout.repeated,false);
    const box=linkPage.frameLocator("#reader").locator("#db-settings");
    if(await box.evaluate(n=>n.open))await box.locator(':scope > summary').click();

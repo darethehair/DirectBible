@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.92">
+<meta name="directbible-version" content="0.3.93">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -1055,6 +1055,7 @@ async function dbHasSavedNTBook(doc,id,slug){
 // A Play request that cannot use the chosen narrator should expose the remedy,
  // without substituting a voice or opening settings during ordinary playback.
 function dbRevealNarration(doc,panel,narrator){
+ doc.dispatchEvent(new doc.defaultView.Event('db-reveal-narration'));
  const settings=doc.getElementById('db-settings');
  if(settings&&!settings.open)settings.querySelector(':scope > summary')?.click();
  if(panel)panel.open=true;
@@ -1755,7 +1756,8 @@ function buildOTListen(doc,panel){
   const passage=doc.getElementById('passages');
   if(passage){
     const selection=()=>doc.documentElement.dataset.dbPlanAudio?'plan|'+doc.documentElement.dataset.dbPlanAudio:[chapterLabel().join('/'),doc.getElementById('passage-query')?.value].join('|');
-    const committed=selection();
+    let committed=selection();
+    doc.addEventListener('db-quick-view-changed',()=>{committed=selection();refreshCompactMark()},{signal});
     navObserver=new win.MutationObserver(records=>{if(records.some(r=>(r.target===passage||r.target===compact)&&r.type==='childList')&&selection()!==committed)cancel('Playback stopped when the passage changed.');});
     navObserver.observe(passage,{childList:true});if(compactShowing())navObserver.observe(compact,{childList:true})
    }
@@ -2812,21 +2814,67 @@ function installReaderGestures(doc,nt,prev,next,settings,bar){
 }
 
 function installCompactReaderTools(doc,settings){
- const win=doc.defaultView,small=win.matchMedia('(max-width:560px)');
- const marker=doc.createComment('reader settings position'),box=doc.createElement('div');
- box.id='db-mobile-reader-tools';
+ const box=doc.createElement('div');box.id='db-mobile-reader-tools';
  const label=doc.createElement('span');label.className='db-summary-label';label.textContent='Summary:';box.append(label);
- settings.before(marker);
- function sync(){
-  if(small.matches){
-   if(!box.isConnected)marker.after(box);
-   if(settings.parentElement!==box)box.append(settings);
-   const overview=doc.getElementById('db-overviews');if(overview&&overview.parentElement!==box)box.append(overview);
-  }else{
-   if(settings.parentElement===box){box.before(settings);const overview=box.querySelector('#db-overviews');if(overview)box.after(overview);box.remove()}
+ settings.before(box);box.append(settings);
+ const overview=doc.getElementById('db-overviews');if(overview)box.append(overview);
+}
+
+// Reuse the native reader mode buttons, not a new navigation route or player.
+// Range and chronological assignments remain intact.
+function installQuickReaderControls(doc,nt,bar,center,button,home,picker){
+ const win=doc.defaultView,modeSelector=nt?'[data-mode]':'[data-view]';
+ const nativeMode=()=>nt?doc.querySelector(modeSelector+'.active')?.dataset.mode:doc.querySelector(modeSelector+'[aria-pressed="true"]')?.dataset.view;
+ const mode=button('Study',()=>{
+  const current=nativeMode();
+  if(!['study','chapter','compact'].includes(current))return;
+  const target=current==='compact'?'study':'compact';
+  const book=doc.getElementById(nt?'book':'book-select')?.value,chapter=doc.getElementById(nt?'chapter':'chapter-select')?.value;
+  doc.querySelector(modeSelector.slice(0,-1)+'="'+target+'"]')?.click();
+  if(!nt&&nativeMode()===target&&book===doc.getElementById('book-select')?.value&&chapter===doc.getElementById('chapter-select')?.value)doc.dispatchEvent(new win.Event('db-quick-view-changed'));
+  sync();
+ });
+ mode.id='db-quick-view';
+ const focus=button('',()=>setFocus(!doc.body.classList.contains('db-focus-reading')));
+ focus.id='db-focus-reading';
+ const icon=(b,kind,label)=>{
+  const ns='http://www.w3.org/2000/svg',svg=doc.createElementNS(ns,'svg'),path=doc.createElementNS(ns,'path'),span=doc.createElement('span');
+  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+  path.setAttribute('d',({home:'M3 11 12 3 21 11 M5 10V21H10V15H14V21H19V10',picker:'M4 4H10V10H4Z M14 4H20V10H14Z M4 14H10V20H4Z M14 14H20V20H14Z',focus:'M9 3H3V9 M15 3H21V9 M21 15V21H15 M9 21H3V15',exit:'M3 9H9V3 M21 9H15V3 M15 21V15H21 M3 15H9V21'})[kind]);
+  path.setAttribute('fill','none');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','2');path.setAttribute('stroke-linecap','round');path.setAttribute('stroke-linejoin','round');svg.append(path);
+  span.className='db-quick-button-label';span.textContent=label;b.replaceChildren(svg,span);b.setAttribute('aria-label',label);b.title=label;
+ };
+ icon(home,'home','Home');icon(picker,'picker','Picker');icon(focus,'focus','Focus reading');
+ focus.setAttribute('aria-pressed','false');
+ center.append(mode,focus);
+ function setFocus(on){
+  if(on===doc.body.classList.contains('db-focus-reading'))return;
+  // Keep a visible reading anchor when a reader is already scrolled.
+  const top=bar.getBoundingClientRect().bottom+10;
+  const surface=[...doc.querySelectorAll(nt?'#studyView,#chapterView,#compactView,#rangeView,#chronologicalView':'#passages')].find(n=>n.getClientRects().length);
+  let anchor=null,offset=0;
+  if(surface&&win.scrollY>0){
+   const hit=doc.elementFromPoint(Math.max(1,Math.min(win.innerWidth-1,surface.getBoundingClientRect().left+surface.clientWidth/2)),top);
+   if(hit&&surface.contains(hit)){anchor=hit;offset=hit.getBoundingClientRect().top-top}
   }
+  doc.body.classList.toggle('db-focus-reading',on);
+  focus.setAttribute('aria-pressed',String(on));icon(focus,on?'exit':'focus',on?'Exit focus reading':'Focus reading');
+  if(anchor?.isConnected)win.scrollTo({top:Math.max(0,win.scrollY+anchor.getBoundingClientRect().top-bar.getBoundingClientRect().bottom-10-offset),behavior:'instant'});
+  focus.focus({preventScroll:true});
  }
- small.addEventListener('change',sync);sync();
+ function sync(){
+  const current=nativeMode(),allowed=['study','chapter','compact'].includes(current);
+  mode.hidden=!allowed;
+  if(allowed){const next=current==='compact'?'Study':'Compact';mode.textContent=next;mode.setAttribute('aria-label','Switch to '+next+' reading mode');mode.title='Switch to '+next+' reading mode'}
+ }
+ doc.addEventListener('click',e=>{if(e.target.closest?.(modeSelector))win.requestAnimationFrame(sync)},true);
+ doc.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&doc.body.classList.contains('db-focus-reading')&&!doc.querySelector('dialog[open]')&&!e.defaultPrevented){e.preventDefault();setFocus(false)}
+ });
+ doc.addEventListener('db-reveal-narration',()=>setFocus(false));
+ const observer=new win.MutationObserver(sync);
+ for(const b of doc.querySelectorAll(modeSelector))observer.observe(b,{attributes:true,attributeFilter:['class','aria-pressed']});
+ sync();
 }
 
 function installReadingControls(){
@@ -2863,7 +2911,7 @@ function installReadingControls(){
  @media(max-width:400px){#db-reading-bar{grid-template-columns:48px minmax(0,1fr) 48px;gap:.25rem}#db-reading-actions{gap:.3rem}#db-reading-actions button{padding-inline:.42rem;min-width:0}#db-settings-tools button{min-height:44px}}
  html[data-theme="dark"] #db-reading-bar{background:var(--paper,var(--card,#202124))}
  .db-phone-summary,.db-mobile-overview-heading{display:none}
- @media(max-width:560px){
+
   body>header{padding-block:.45rem!important}
   #db-reading-bar{padding-block:.18rem}
   body>main:has(#db-mobile-reader-tools){padding-top:.2rem}
@@ -2887,6 +2935,39 @@ function installReadingControls(){
   #db-mobile-reader-tools .db-mobile-overview-heading{display:block;font:650 .85rem system-ui;color:var(--muted);margin:0 0 .25rem}
   #compactView .compact-toolbar,#chronologicalView .compact-toolbar{padding:.2rem 0 .25rem;margin-bottom:.2rem;gap:.08rem}
   #chapter-heading{margin:.2rem auto .3rem}
+  /* Common compact toolbar at every width; keep the expanded panels full width. */
+ @media(min-width:561px){
+  #db-mobile-reader-tools .db-summary-label{left:102px;width:86px}
+  #db-mobile-reader-tools>#db-settings>summary{width:96px;left:0}
+  #db-mobile-reader-tools>#db-overviews>details[data-db-overview=book]>summary{width:82px;left:194px}
+  #db-mobile-reader-tools>#db-overviews>details[data-db-overview=chapter]>summary{width:90px;left:282px}
+ }
+ #db-reading-actions button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ #db-reading-actions :is(#db-home-top,#db-picker-top,#db-focus-reading){display:inline-flex;align-items:center;justify-content:center;gap:.3rem}
+ #db-reading-actions :is(#db-home-top,#db-picker-top,#db-focus-reading) svg{width:18px;height:18px;margin:0;fill:none;flex:none}
+ #db-reading-actions #db-focus-reading{padding-inline:.55rem;min-width:44px}
+ #db-reading-actions #db-focus-reading .db-quick-button-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ #db-reading-actions #db-quick-view{white-space:nowrap}
+ #db-reading-actions [hidden]{display:none!important}
+ body.db-focus-reading>header,body.db-focus-reading #db-mobile-reader-tools,
+ body.db-focus-reading :is(#chapterVerseSelector,#directbible-verses,#directbible-chapters,#db-nt-source-notes,#source-credits,.project-footer,.lab-tools),
+ body.db-focus-reading #db-reading-actions :is(#db-home-top,#db-picker-top){display:none!important}
+ body.db-focus-reading #db-focus-reading{border-color:var(--accent);background:var(--accent);color:var(--paper,var(--card))}
+ body.db-focus-reading>main{padding-top:.2rem}
+ @media(max-width:560px){
+  #db-reading-bar{grid-template-columns:44px minmax(0,1fr) 44px;gap:0;padding-inline:2px!important}
+  #db-reading-bar :is(#db-previous,#db-next){min-width:44px;width:44px}
+  #db-reading-actions{gap:0}
+  #db-reading-actions button{min-width:44px;padding-inline:.2rem}
+  #db-reading-actions #db-focus-reading{padding-inline:.2rem}
+  #db-reading-actions :is(#db-home-top,#db-picker-top) .db-quick-button-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  #db-reading-actions #db-quick-view{font:650 .72rem system-ui;min-width:52px}
+  #db-reading-actions :is(#db-audio-quick,#db-ot-quick-play){font-size:0;width:44px;padding-inline:0}
+  #db-reading-actions :is(#db-audio-quick,#db-ot-quick-play) svg{font-size:1rem;width:16px;height:16px;margin:0}
+ }
+ @media(min-width:391px) and (max-width:560px){
+  #db-reading-actions{gap:.25rem}
+  #db-reading-actions #db-quick-view{font-size:.85rem;padding-inline:.45rem}
  }
 
  `;
@@ -2948,6 +3029,7 @@ function installReadingControls(){
  // accessible click activation synchronously (including keyboard clicks).
  summary.addEventListener('click',event=>{event.preventDefault();settings.open=!settings.open;syncSettings()});
  installCompactReaderTools(doc,settings);
+ installQuickReaderControls(doc,nt,bar,center,button,home,picker);
  // Opening the section is explicit; never scroll on settings toggle or narration control.
   const visible=e=>!!e&&e.getClientRects().length>0;
  function nativeNav(direction){
@@ -4005,7 +4087,7 @@ function installNTLiveVoice(){
     reflectListen();panel.addEventListener('toggle',reflectListen);
 
    }
-   const place=()=>{wireListen();const toolbar=doc.getElementById('db-reading-actions'),settings=doc.getElementById('db-settings');if(toolbar&&settings&&!quick.isConnected){toolbar.append(quick);settings.append(dock);dock.classList.add('db-inline-audio');sync()}};
+   const place=()=>{wireListen();const toolbar=doc.getElementById('db-reading-actions'),settings=doc.getElementById('db-settings');if(toolbar&&settings&&!quick.isConnected){toolbar.insertBefore(quick,toolbar.querySelector('#db-quick-view'));settings.append(dock);dock.classList.add('db-inline-audio');sync()}};
    const observer=new win.MutationObserver(()=>{place();sync()});
    observer.observe(play,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['disabled']});observer.observe(ao,{childList:true,characterData:true,subtree:true});
    observer.observe(launch,{attributes:true,attributeFilter:['disabled']});

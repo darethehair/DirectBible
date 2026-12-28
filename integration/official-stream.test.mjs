@@ -20,6 +20,17 @@ const official='https://darethehair.github.io/DirectBible-Audio/',prefix='record
 const catalogPin='1c16ffb2091e0730c5df88ff7b8cc60977b12eb859c280e9f78a9494cbb65582';
 const fetchBytes=async(path,expected,size)=>{const r=await fetch(official+path,{signal:AbortSignal.timeout(15000)});assert.ok(r.ok,path);const b=Buffer.from(await r.arrayBuffer());assert.equal(sha(b),expected,path);if(size!==undefined)assert.equal(b.length,size);return b};
 const zip=(manifest,entry,clip)=>execFileSync('python3',['-c','import sys,json,zipfile,io,base64; a=json.load(sys.stdin); b=io.BytesIO(); z=zipfile.ZipFile(b,"w",compression=zipfile.ZIP_STORED); z.writestr("manifest.json",json.dumps(a["manifest"])); z.writestr(a["path"],base64.b64decode(a["clip"])); z.close(); sys.stdout.buffer.write(b.getvalue())'],{input:JSON.stringify({manifest:{...manifest,recordings:[entry]},path:entry.path,clip:clip.toString('base64')})});
+async function verifyPausedQuickViews(frame,audio){
+ const state=()=>audio.evaluate(e=>({paused:e.paused,src:e.src,time:e.currentTime}));
+ const prior=await state(),mode=frame.locator('#db-quick-view'),focus=frame.locator('#db-focus-reading'),initial=(await mode.innerText()).trim();
+ assert.ok(prior.paused&&prior.src.startsWith('blob:'));
+ await focus.click();await frame.locator('body.db-focus-reading').waitFor();
+ await mode.click();await mode.filter({hasText:initial==='Study'?'Compact':'Study'}).waitFor();
+ const changed=await state();assert.equal(changed.src,prior.src);assert.ok(changed.paused&&Math.abs(changed.time-prior.time)<.15,'View switch moved paused audio');
+ await mode.click();await mode.filter({hasText:initial}).waitFor();
+ await focus.click();await frame.locator('body:not(.db-focus-reading)').waitFor();
+ const restored=await state();assert.equal(restored.src,prior.src);assert.ok(restored.paused&&Math.abs(restored.time-prior.time)<.15,'Focus/view round trip moved paused audio');
+}
 export async function verifyOfficialStreams(browser,root) {
  // Raw editorial reader pass intentionally has no stage adapter. Gzip public
  // pass MUST include it; never skip the regression if staging omitted a file.
@@ -61,7 +72,7 @@ export async function verifyOfficialStreams(browser,root) {
    const enhancement=panel.getByRole('checkbox',{name:'Voice enhancement'});assert.ok(await enhancement.isChecked(),'Default recorded enhancement must be on');
    await checkEnhancedPCM(panel.locator('audio'));
 
-   await playback(f,'Pause').click();assert.ok(await panel.locator('audio').evaluate(e=>e.paused));await playback(f,'Resume').click();await panel.getByText(/Playing Ps 1:1/).waitFor();await panel.getByRole('button',{name:'Stop'}).click();
+   await playback(f,'Pause').click();assert.ok(await panel.locator('audio').evaluate(e=>e.paused));await verifyPausedQuickViews(f,panel.locator('audio'));await playback(f,'Resume').click();await panel.getByText(/Playing Ps 1:1/).waitFor();await panel.getByRole('button',{name:'Stop'}).click();
    await enhancement.uncheck();
    network='offline';await playback(f,'Play').click();await panel.getByText(/Playing Ps 1:1/).waitFor();
    const originalBytes=await panel.locator('audio').evaluate(async e=>Array.from(new Uint8Array(await (await fetch(e.src)).arrayBuffer())));assert.equal(sha(Buffer.from(originalBytes)),first.audioSha256,'Turning enhancement off must play byte-exact original');
@@ -87,7 +98,7 @@ export async function verifyOfficialStreams(browser,root) {
    assert.ok(!hits.includes(jude.path+j1.path),'Matching NT local clip was downloaded again');
    await checkEnhancedPCM(f.locator('#recordedAudio'));
 
-   await f.locator('#db-audio-quick').click();assert.ok(await f.locator('#recordedAudio').evaluate(e=>e.paused));await f.locator('#db-audio-quick').click();await f.locator('#audioStop').click();
+   await f.locator('#db-audio-quick').click();assert.ok(await f.locator('#recordedAudio').evaluate(e=>e.paused));await verifyPausedQuickViews(f,f.locator('#recordedAudio'));await f.locator('#db-audio-quick').click();await f.locator('#audioStop').click();
    // A wrong current Scripture shard must fail before audio (adapter text cache is new after reload).
    const ch=await fetch(root+'nt/data/jude/01.json.gz');const payload=JSON.parse(gunzipSync(Buffer.from(await ch.arrayBuffer())));payload.verses.find(v=>v.v===1).dgt='Deliberately wrong Scripture text';
    await p.route(root+'nt/data/jude/01.json.gz',r=>r.fulfill({body:gzipSync(JSON.stringify(payload)),contentType:'application/gzip'}));

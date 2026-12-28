@@ -31,7 +31,7 @@ export async function verifyFinalReaderParity(browser,root){
     }
     const toolbar=frame.locator('#db-reading-bar');
     const labels=await toolbar.locator('button:visible').evaluateAll(buttons=>buttons.map(b=>b.getAttribute('aria-label')||b.textContent.trim()));
-    assert.deepEqual(labels,['Previous passage','Home','Picker','Play narration','Next passage'],name);
+    assert.deepEqual(labels,['Previous passage','Home','Picker','Play narration','Switch to Compact reading mode','Focus reading','Next passage'],name);
     // User-visible branding and labels only, never native identifiers or witness data.
     const lookup=frame.getByRole('textbox',{name:'Passage lookup',exact:true}).or(frame.getByRole('searchbox',{name:'Passage lookup',exact:true}));
     assert.equal(await lookup.count(),1,name+' shared accessible lookup label');

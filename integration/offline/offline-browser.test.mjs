@@ -17,6 +17,12 @@ import {verifyBuiltinEnglish} from '../builtin-english-browser.test.mjs';
 // The browser's emulation alone can leak network access through service-worker
 // requests after opening/closing a PDF popup. Give the selective OT test its
 // own exact-byte gateway and actually close its listener after cache preparation.
+async function verifyOfflineQuickViews(frame,initial){
+ const mode=frame.locator('#db-quick-view'),focus=frame.locator('#db-focus-reading');
+ await mode.filter({hasText:initial}).waitFor();await focus.click();await frame.locator('body.db-focus-reading').waitFor();
+ await mode.click();await mode.filter({hasText:initial==='Study'?'Compact':'Study'}).waitFor();
+ await mode.click();await mode.filter({hasText:initial}).waitFor();await focus.click();await frame.locator('body:not(.db-focus-reading)').waitFor();
+}
 async function createOfflineBoundary(sourceRoot){
  const source=new URL(sourceRoot);assert.equal(source.protocol,'http:');
  const server=createServer((req,res)=>{
@@ -92,6 +98,7 @@ try{
   await q.locator('#picker:not([hidden])').waitFor();assert.equal(await q.locator('#db-offline-availability').count(),0);
   const fresh=await openReaderOffline(q,ntRoot);await fresh.getByText(/Verified New Testament offline package/).waitFor({timeout:30000});
   await q.goto(ntRoot+'#nt/jude/1?view=compact');await q.frameLocator('#reader').getByText(/Jude, a servant of Jesus Christ/).filter({visible:true}).first().waitFor({timeout:30000});
+  await verifyOfflineQuickViews(q.frameLocator('#reader'),'Study');
   // Actual offline NT-only mixed lookup must keep available NT text and report OT unavailable.
   assert.equal(await q.evaluate(()=>navigator.onLine),false);
   await q.goto(ntRoot+'#verses?'+new URLSearchParams({ref:'Jude 1:1, Genesis 1:1',reading:'mt'}));
@@ -134,6 +141,7 @@ try{
   await ff.getByText(/the earth was formless and empty/i).filter({visible:true}).first().waitFor({timeout:30000});
   await ff.getByText(/the earth was unseen and unprepared/i).filter({visible:true}).first().waitFor({timeout:30000});
   assert.equal(await q.evaluate(()=>navigator.onLine),false);
+  await verifyOfflineQuickViews(ff,'Compact');
   const qs=ff.locator('#db-settings');if(!await qs.evaluate(x=>x.open))await qs.locator(':scope > summary').click();
   await ff.locator('#db-home-top').click();await q.getByRole('link',{name:'About DirectBible',exact:true}).click();
   const about=q.frameLocator('#db-resource-frame');

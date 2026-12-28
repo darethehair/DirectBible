@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.93] — 2026-12-28
+
+- Extend the compact Settings and Summary header to every screen size. Add optional distraction-free Focus reading with an accessible exit control, and one-tap Study/Compact switching through the existing native modes. Maintain current passage, witness, expanded section state and the running or paused narration queue. Other modes remain accessible in Settings; preserve ranges and chronological assignments. No Scripture, recordings or rights changes.
+
 ## [0.3.92] — 2026-12-28
 
 - Compact the shared reader header at phone widths: Settings, then non-interactive Summary: plus Book and Chapter controls on one line. Expand the existing sections at full width beneath it; retain their independent preferences, desktop labels, Scripture, navigation, gesture handling and narration. Tighten vertical padding without reducing reading text or 44px touch targets.
