@@ -47,7 +47,7 @@ async function verifyNarrationEmphasis(frame,active=true,requireSurroundings=fal
   });
   const isMuted=!!candidate&&normal(color(candidate))===normal(muted);
   const disjoint=!raw||!mutedRaw||[...raw].every(a=>[...mutedRaw].every(m=>a.startContainer!==m.startContainer));
-  return {hasActive,marks:marks.length,raw:raw?.size||0,mutedRaw:mutedRaw?.size||0,hasCandidate:!!candidate,isMuted,tinted,disjoint,contrast:contrast(muted,paper),mutedIsDistinct:normal(muted)!==normal(norm),otState:b.classList.contains('db-ot-narration-emphasis')};
+  return {hasActive,marks:marks.length,raw:raw?.size||0,mutedRaw:mutedRaw?.size||0,hasCandidate:!!candidate,isMuted,tinted,disjoint,contrast:contrast(muted,paper),activeContrast:contrast(norm,paper),mutedIsDistinct:normal(muted)!==normal(norm),otState:b.classList.contains('db-ot-narration-emphasis')};
  });
  let result;
  for(let i=0;i<30;i++){
@@ -58,7 +58,7 @@ async function verifyNarrationEmphasis(frame,active=true,requireSurroundings=fal
  assert.equal(result.hasActive,active,JSON.stringify(result));
  assert.ok(!result.tinted,'Spoken verse retained a colored background: '+JSON.stringify(result));
  if(active){
-  assert.ok(result.mutedIsDistinct&&result.contrast>=4.5&&result.disjoint,JSON.stringify(result));
+  assert.ok(result.mutedIsDistinct&&result.contrast>=4.5&&result.contrast<=5.8&&result.activeContrast>=result.contrast+2&&result.disjoint,JSON.stringify(result));
   if(requireSurroundings)assert.ok(result.isMuted||result.mutedRaw>0,'Surrounding verses not dimmed '+JSON.stringify(result));
  }else assert.ok(!result.otState&&!result.mutedRaw&&!result.isMuted,'Narration emphasis survived Stop '+JSON.stringify(result));
 }

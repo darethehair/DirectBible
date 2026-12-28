@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.95] — 2026-12-28
+
+- Strengthen contrast between the narrated verse and surrounding text across both readers and themes. Dark-mode inactive verses are noticeably dimmer; light-mode inactive verses are softer gray, maintaining readable contrast. Preserve spoken verse color, red-letter distinctions, word hover, pause/resume, focus and scrolling; no audio or Scripture changes.
+
 ## [0.3.94] — 2026-12-28
 
 - Improve reading comfort in both Testaments: optional bundled Literata, EB Garamond and Atkinson Hyperlegible English fonts with preview and independent PDF/EPUB embedding; Comfortable/Compact vertical line spacing; 1–4 optional responsive Compact reading columns (single-column default); text-size controls through 400% for projection; subtle contrast-based narration emphasis; a full-chapter range Study/Compact switch that keeps the complete passage; and a minimal DirectBible wordmark in Focus mode. Native Scripture, recorded audio, manuscript rights and release safeguards unchanged.

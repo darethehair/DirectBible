@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.94">
+<meta name="directbible-version" content="0.3.95">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -730,7 +730,12 @@ function dbNarrationStyle(doc){
  #db-ot-audio-dock button,#db-audio-quick,#db-nt-quick-launch{min-height:42px;white-space:nowrap}
  /* Narration emphasizes the spoken verse by contrast, not a colored box.
     Keep the normal text/color semantics and hover/focus controls intact. */
- body{--db-narration-muted:color-mix(in srgb,var(--ink) 74%,var(--paper,var(--card)))}
+ /* Stronger contrast: the bright spoken verse remains at its natural
+    color. Use different mixes because light and dark contrast curves differ;
+    both retain the inactive words at readable contrast with the paper/card. */
+ body{--db-narration-ink-share:66%;--db-narration-muted:color-mix(in srgb,var(--ink) var(--db-narration-ink-share),var(--paper,var(--card)))}
+ html[data-theme=dark] body,body[data-theme=dark],body.dark{--db-narration-ink-share:53%}
+ @media(prefers-color-scheme:dark){html:not([data-theme=light]) body:not([data-theme=light]){--db-narration-ink-share:53%}}
  .verse-card.audio-current{background:var(--paper);border-radius:16px}
  :is(.chapter-verse,.compact-verse,.chronology-verse,.range-verse).audio-current,.db-audio-current{background:transparent}
  .chapter-verse.audio-current{border-radius:0}
@@ -743,11 +748,11 @@ function dbNarrationStyle(doc){
  body.db-ot-narration-emphasis #passages .study-card:not(:has(.db-audio-current)) :is(.layer-transliteration,.layer-literal){color:var(--db-narration-muted)}
  /* Preserve the red-letter distinction in surrounding text. The spoken
     passage retains its original red-letter style, with no forced recolor. */
- body:has(.audio-current) .compact-verse:not(.audio-current) .db-christ-words{color:color-mix(in srgb,#a31b2d 86%,var(--paper))}
+ body:has(.audio-current) .compact-verse:not(.audio-current) .db-christ-words{color:color-mix(in srgb,#a31b2d 80%,var(--paper))}
  html[data-theme=dark] body:has(.audio-current) .compact-verse:not(.audio-current) .db-christ-words,
  body[data-theme=dark]:has(.audio-current) .compact-verse:not(.audio-current) .db-christ-words,
- body.dark:has(.audio-current) .compact-verse:not(.audio-current) .db-christ-words{color:color-mix(in srgb,#ff9da7 74%,var(--paper))}
- @media(prefers-color-scheme:dark){html:not([data-theme=light]) body:not([data-theme=light]):has(.audio-current) .compact-verse:not(.audio-current) .db-christ-words{color:color-mix(in srgb,#ff9da7 74%,var(--paper))}}
+ body.dark:has(.audio-current) .compact-verse:not(.audio-current) .db-christ-words{color:color-mix(in srgb,#ff9da7 71%,var(--paper))}
+ @media(prefers-color-scheme:dark){html:not([data-theme=light]) body:not([data-theme=light]):has(.audio-current) .compact-verse:not(.audio-current) .db-christ-words{color:color-mix(in srgb,#ff9da7 71%,var(--paper))}}
  ::highlight(db-narrated){background-color:transparent}
  ::highlight(db-narration-muted){color:var(--db-narration-muted)}
  @media(forced-colors:active){
