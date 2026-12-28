@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.93">
+<meta name="directbible-version" content="0.3.94">
 <title>DirectBible</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>window.directBibleUnifiedOffline=true;</script>
@@ -126,7 +126,7 @@ body:has(#startup:not([hidden])){overflow-x:hidden}
  <p class="db-intro-dedication db-intro-reveal" style="--intro-delay:6.3s" lang="la">SOLI DEO GLORIA</p>
 </section>
 <div class="choices" id="startup-choices"><button id="resume" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v15M12 5C9 2 4 3 2 4v15c4-2 8-1 10 1 2-2 6-3 10-1V4c-2-1-7-2-10 1Z"/></svg><strong>Continue reading</strong><span id="last-passage">John 1:1</span><small>Last selection</small></button><button id="quick-picker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg><strong>Quick picker</strong><span>Choose passage</span><small>Entire Bible</small></button><button id="open-resources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><strong>Tools &amp; Resources</strong><span>Explore Scripture</span><small>Charts, plans &amp; more</small></button></div><div class="welcome-languages"><span lang="he" dir="rtl">עברית</span><span aria-hidden="true">·</span><span lang="arc" dir="rtl">ארמית</span><span aria-hidden="true">·</span><span lang="grc">Ἑλληνική</span><span aria-hidden="true">·</span><span>English</span></div>
-<small class="welcome-version">Study edition</small><a class="welcome-about" href="#resources/about">About DirectBible</a><section id="picker" hidden><button id="picker-back">← Back</button><h2 id="picker-title"></h2><form id="picker-lookup"><label for="picker-reference">Scripture lookup</label><input id="picker-reference" maxlength="2000" placeholder="Isaiah 7:14, Matthew 1:23" required><button>Go</button></form><p id="picker-lookup-status" role="status"></p><div id="picker-grid"></div></section></main><nav id="db-resource-nav" aria-label="App navigation" hidden><button id="db-home" type="button">Home</button><button id="db-resources-back" type="button">Tools &amp; Resources</button></nav><main id="db-resources" hidden aria-labelledby="db-resources-title"><div class="db-resources-heading"><h1 id="db-resources-title" tabindex="-1">Tools &amp; Resources</h1><p>Explore Scripture without opening a reading passage.</p></div><div class="db-resource-grid"><button type="button" id="resources-search" data-resource="search"><strong>Word Study / Concordance</strong><small>Whole-Bible search across the Greek NT, MT, LXX and Isaiah Scroll</small></button><button type="button" id="resources-plans" data-resource="#plans?scope=bible"><strong>Reading plans</strong><small>Plan your daily reading, at your own pace</small></button><button type="button" id="resources-chronological" data-resource="#plans/sequence?scope=bible"><strong>Chronological reading</strong><small>Follow the biblical sequence</small></button><button type="button" id="resources-about" data-resource="#resources/about"><strong>About DirectBible</strong><small>Dedication, project information and sources</small></button></div><details id="db-intro-options" class="db-resource-preferences"><summary>Preferences</summary><label><input id="db-intro-disabled" type="checkbox"> Disable startup introduction</label><small>Applies to future fresh launches. Navigation is always available while the introduction plays.</small></details><h2>Charts</h2><div class="db-resource-grid"><button type="button" id="resources-chart-dn" data-resource="#charts/divine-names"><strong>Divine Names &amp; Titles</strong><small>Names and titles in the original languages</small></button><button type="button" id="resources-chart-jerusalem" data-resource="#charts/jerusalem"><strong>Historical Jerusalem</strong><small>Places and periods in the city’s history</small></button><button type="button" id="resources-chart-oa" data-resource="#charts/ot-atlas"><strong>Old Testament Atlas</strong><small>Places, journeys and historical tribal overlays</small></button><button type="button" id="resources-chart-nt-atlas" data-resource="#resources/nt-atlas"><strong>New Testament Atlas</strong><small>Regional maps and journeys</small></button><button type="button" id="resources-chart-nt-timeline" data-resource="#resources/nt-timeline"><strong>New Testament Timeline</strong><small>Native historical chronology</small></button><button type="button" id="resources-chart-g" data-resource="#charts/genealogies"><strong>Genealogies of Jesus</strong><small>Matthew and Luke’s family lines</small></button><button type="button" id="resources-chart-hc" data-resource="#charts/hebrew-calendar"><strong>Hebrew Calendar &amp; Festivals</strong><small>Months, seasons and festivals</small></button><button type="button" id="resources-chart-gf" data-resource="#charts/genesis-genealogies"><strong>Genesis Genealogies</strong><small>Hebrew and Greek lifespan timelines</small></button><button type="button" id="resources-chart-fp" data-resource="#charts/family-profiles"><strong>Biblical Families &amp; People</strong><small>Named families and witness-specific relationships</small></button><button type="button" id="resources-chart-hs" data-resource="#charts/historical-scripts"><strong>Historical Scripts &amp; Manuscripts</strong><small>Historic writing systems</small></button><button type="button" id="resources-chart-cc" data-resource="#charts/christ"><strong>Christ in the Scriptures</strong><small>Prophecies and fulfillment connections</small></button><button type="button" id="resources-chart-qc" data-resource="#charts/ot-quotations"><strong>OT Quotations in the NT</strong><small>Quoted passages and their sources</small></button><button type="button" id="resources-chart-kp" data-resource="#charts/kings-prophets"><strong>Kings &amp; Prophets</strong><small>Reigns and prophetic transitions</small></button><button type="button" id="resources-chart-wh" data-resource="#charts/world-history"><strong>Biblical History in World Context</strong><small>Scripture alongside dated events and rulers</small></button><button type="button" id="resources-chart-bm" data-resource="#charts/manuscripts"><strong>Biblical Manuscripts</strong><small>Compare the manuscript witnesses through time</small></button></div><p id="db-resource-status" role="status"></p></main><iframe id="db-resource-frame" hidden title="DirectBible resource"></iframe><header hidden><div class="brand"><span class="mark">DB</span><div><strong>DirectBible</strong><small id="db-shell-version">AI Direct Bible Translation</small></div><nav aria-label="Testament"><button id="ot" aria-pressed="false">Old Testament</button><button id="nt" aria-pressed="true">New Testament</button></nav></div><div class="toolbar"><label>Theme <select id="shared-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Width <select id="shared-width"><option value="standard">Standard</option><option value="wide">Wide</option><option value="full">Full</option></select></label><details id="shared-fonts"><summary>Fonts</summary><label>Greek <select id="shared-greek"><option value="default">Original</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option><option value="gentium">Gentium</option><option value="sbl">SBL Greek</option></select></label> <label>English <select id="shared-english"><option value="default">Original</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option></select></label></details><details id="shared-layers"><summary>Text layers</summary><label><input type="checkbox" id="shared-original" checked> Original</label> <label><input type="checkbox" id="shared-transliteration" checked> Transliteration</label> <label><input type="checkbox" id="shared-literal" checked> Literal English</label> <label><input type="checkbox" id="shared-direct" checked> Direct English</label></details><form id="lookup"><input id="reference" aria-label="Bible reference" placeholder="Genesis 1:1, John 3:16" required><button>Go</button></form><span id="lookup-status" role="status"></span></div></header>
+<small class="welcome-version">Study edition</small><a class="welcome-about" href="#resources/about">About DirectBible</a><section id="picker" hidden><button id="picker-back">← Back</button><h2 id="picker-title"></h2><form id="picker-lookup"><label for="picker-reference">Scripture lookup</label><input id="picker-reference" maxlength="2000" placeholder="Isaiah 7:14, Matthew 1:23" required><button>Go</button></form><p id="picker-lookup-status" role="status"></p><div id="picker-grid"></div></section></main><nav id="db-resource-nav" aria-label="App navigation" hidden><button id="db-home" type="button">Home</button><button id="db-resources-back" type="button">Tools &amp; Resources</button></nav><main id="db-resources" hidden aria-labelledby="db-resources-title"><div class="db-resources-heading"><h1 id="db-resources-title" tabindex="-1">Tools &amp; Resources</h1><p>Explore Scripture without opening a reading passage.</p></div><div class="db-resource-grid"><button type="button" id="resources-search" data-resource="search"><strong>Word Study / Concordance</strong><small>Whole-Bible search across the Greek NT, MT, LXX and Isaiah Scroll</small></button><button type="button" id="resources-plans" data-resource="#plans?scope=bible"><strong>Reading plans</strong><small>Plan your daily reading, at your own pace</small></button><button type="button" id="resources-chronological" data-resource="#plans/sequence?scope=bible"><strong>Chronological reading</strong><small>Follow the biblical sequence</small></button><button type="button" id="resources-about" data-resource="#resources/about"><strong>About DirectBible</strong><small>Dedication, project information and sources</small></button></div><details id="db-intro-options" class="db-resource-preferences"><summary>Preferences</summary><label><input id="db-intro-disabled" type="checkbox"> Disable startup introduction</label><small>Applies to future fresh launches. Navigation is always available while the introduction plays.</small></details><h2>Charts</h2><div class="db-resource-grid"><button type="button" id="resources-chart-dn" data-resource="#charts/divine-names"><strong>Divine Names &amp; Titles</strong><small>Names and titles in the original languages</small></button><button type="button" id="resources-chart-jerusalem" data-resource="#charts/jerusalem"><strong>Historical Jerusalem</strong><small>Places and periods in the city’s history</small></button><button type="button" id="resources-chart-oa" data-resource="#charts/ot-atlas"><strong>Old Testament Atlas</strong><small>Places, journeys and historical tribal overlays</small></button><button type="button" id="resources-chart-nt-atlas" data-resource="#resources/nt-atlas"><strong>New Testament Atlas</strong><small>Regional maps and journeys</small></button><button type="button" id="resources-chart-nt-timeline" data-resource="#resources/nt-timeline"><strong>New Testament Timeline</strong><small>Native historical chronology</small></button><button type="button" id="resources-chart-g" data-resource="#charts/genealogies"><strong>Genealogies of Jesus</strong><small>Matthew and Luke’s family lines</small></button><button type="button" id="resources-chart-hc" data-resource="#charts/hebrew-calendar"><strong>Hebrew Calendar &amp; Festivals</strong><small>Months, seasons and festivals</small></button><button type="button" id="resources-chart-gf" data-resource="#charts/genesis-genealogies"><strong>Genesis Genealogies</strong><small>Hebrew and Greek lifespan timelines</small></button><button type="button" id="resources-chart-fp" data-resource="#charts/family-profiles"><strong>Biblical Families &amp; People</strong><small>Named families and witness-specific relationships</small></button><button type="button" id="resources-chart-hs" data-resource="#charts/historical-scripts"><strong>Historical Scripts &amp; Manuscripts</strong><small>Historic writing systems</small></button><button type="button" id="resources-chart-cc" data-resource="#charts/christ"><strong>Christ in the Scriptures</strong><small>Prophecies and fulfillment connections</small></button><button type="button" id="resources-chart-qc" data-resource="#charts/ot-quotations"><strong>OT Quotations in the NT</strong><small>Quoted passages and their sources</small></button><button type="button" id="resources-chart-kp" data-resource="#charts/kings-prophets"><strong>Kings &amp; Prophets</strong><small>Reigns and prophetic transitions</small></button><button type="button" id="resources-chart-wh" data-resource="#charts/world-history"><strong>Biblical History in World Context</strong><small>Scripture alongside dated events and rulers</small></button><button type="button" id="resources-chart-bm" data-resource="#charts/manuscripts"><strong>Biblical Manuscripts</strong><small>Compare the manuscript witnesses through time</small></button></div><p id="db-resource-status" role="status"></p></main><iframe id="db-resource-frame" hidden title="DirectBible resource"></iframe><header hidden><div class="brand"><span class="mark">DB</span><div><strong>DirectBible</strong><small id="db-shell-version">AI Direct Bible Translation</small></div><nav aria-label="Testament"><button id="ot" aria-pressed="false">Old Testament</button><button id="nt" aria-pressed="true">New Testament</button></nav></div><div class="toolbar"><label>Theme <select id="shared-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Width <select id="shared-width"><option value="standard">Standard</option><option value="wide">Wide</option><option value="full">Full</option></select></label><details id="shared-fonts"><summary>Fonts</summary><label>Greek <select id="shared-greek"><option value="default">Original</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option><option value="gentium">Gentium</option><option value="sbl">SBL Greek</option></select></label> <label>English <select id="shared-english"><option value="default">Original</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option><option value="literata">Literata</option><option value="ebgaramond">EB Garamond</option><option value="atkinson-bundled">Atkinson Hyperlegible (bundled)</option></select></label></details><details id="shared-layers"><summary>Text layers</summary><label><input type="checkbox" id="shared-original" checked> Original</label> <label><input type="checkbox" id="shared-transliteration" checked> Transliteration</label> <label><input type="checkbox" id="shared-literal" checked> Literal English</label> <label><input type="checkbox" id="shared-direct" checked> Direct English</label></details><form id="lookup"><input id="reference" aria-label="Bible reference" placeholder="Genesis 1:1, John 3:16" required><button>Go</button></form><span id="lookup-status" role="status"></span></div></header>
 <iframe hidden id="reader" title="Original Bible reader"></iframe>
 <script>
 // One authoritative application version, independent of the pinned reader versions.
@@ -155,6 +155,63 @@ function applyWidth(){
  try{const control=reader.contentDocument.querySelector(active==='nt'?'#widthSelect':'#width-select');if(control&&control.value!==width.value){control.value=width.value;control.dispatchEvent(new Event('change',{bubbles:true}))}}catch{}
 }
 width.addEventListener('change',()=>{try{localStorage.setItem('directbible.shared.width',width.value)}catch{}applyWidth()});
+
+// Shared optional English fonts. The immutable native typography controls
+// retain their exact legacy values and sizes; only custom font presentation
+// is overridden. Never put a novel family key into a native preference map.
+const bundledEnglishFonts={"literata":{"label":"Literata","family":"DirectBible Literata","stem":"DirectBible-Literata","bytes":145480,"pinPath":"ofl/literata/Literata[opsz,wght].ttf"},"ebgaramond":{"label":"EB Garamond","family":"DirectBible EB Garamond","stem":"DirectBible-EBGaramond","bytes":255832,"pinPath":"ofl/ebgaramond/EBGaramond[wght].ttf"},"atkinson-bundled":{"label":"Atkinson Hyperlegible (bundled)","family":"DirectBible Atkinson Hyperlegible","stem":"DirectBible-AtkinsonHyperlegible","bytes":48920,"pinPath":"ofl/atkinsonhyperlegible/AtkinsonHyperlegible-Regular.ttf"}};
+const bundledEnglishChoices=Object.entries(bundledEnglishFonts).map(([value,f])=>[value,f.label]);
+const englishFontKey='directbible.shared.english';
+const englishFontFaceCSS=()=>Object.values(bundledEnglishFonts).map(f=>'@font-face{font-family:'+JSON.stringify(f.family)+';src:url('+JSON.stringify(new URL('fonts/'+f.stem+'.woff2',location.href).href)+') format("woff2");font-display:swap}').join('\n');
+const englishFontFamily=f=>JSON.stringify(f.family)+',Georgia,serif';
+function installEnglishFonts(doc){
+ const nt=active==='nt',control=doc?.querySelector(nt?'#englishFont':'#english-font');
+ if(!control)return;
+ if(doc.getElementById('db-english-font-style'))return;
+ const style=doc.createElement('style');style.id='db-english-font-style';
+ style.textContent=englishFontFaceCSS()+Object.entries(bundledEnglishFonts).map(([key,f])=>'html[data-db-english-font="'+key+'"]{--reader-english-font:'+englishFontFamily(f)+'!important;--english-font:'+englishFontFamily(f)+'!important}').join('\n')
+  +' #db-english-font-preview{font-family:var(--reader-english-font,var(--english-font,Georgia,serif));overflow-wrap:anywhere}';
+ doc.head.append(style);
+ for(const [key,label] of bundledEnglishChoices)if(!control.querySelector('option[value="'+key+'"]'))control.add(new doc.defaultView.Option(label,key));
+ let preview=nt?doc.querySelector('.appearance-preview .english'):null;
+ if(!preview){
+   preview=doc.createElement('p');preview.className='layer-direct';preview.textContent='In the beginning God created the heavens and the earth.';
+   preview.style.cssText='border:1px solid var(--line);border-radius:8px;padding:.6rem .8rem;margin:.6rem 0';
+   control.closest('details')?.append(preview);
+ }
+ preview.id='db-english-font-preview';
+ preview.setAttribute('aria-label','English font preview');
+ const shared=document.getElementById('shared-english');
+ let selected=null;
+ const apply=value=>{
+   selected=bundledEnglishFonts[value]?value:null;
+   if(selected){doc.documentElement.dataset.dbEnglishFont=selected;control.value=selected;shared.value=selected;try{localStorage.setItem(englishFontKey,selected)}catch{}}
+   else delete doc.documentElement.dataset.dbEnglishFont;
+ };
+ const previous=shared.value;if(bundledEnglishFonts[previous])apply(previous);
+ function change(e){
+  if(e.target!==control)return;
+  if(bundledEnglishFonts[control.value]){
+   e.stopImmediatePropagation();apply(control.value);return;
+  }
+  if(selected){
+   // The native listener will save the newly chosen legacy font. Do not
+   // leave a stale shared bundled selection when returning to default.
+   apply(null);
+   shared.value=Array.from(shared.options).some(o=>o.value===control.value)?control.value:'default';
+   try{localStorage.setItem(englishFontKey,shared.value)}catch{}
+  }
+ }
+ control.addEventListener('input',change,true);control.addEventListener('change',change,true);
+ // Native size/Greek/Hebrew changes reapply their private legacy font
+ // preferences. Keep the visible English selector on its bundled choice.
+ doc.addEventListener('input',e=>{if(selected&&e.target!==control&&e.target.closest('.appearance-grid'))queueMicrotask(()=>{if(selected)control.value=selected})},true);
+ const reset=doc.getElementById(nt?'resetTypography':'reset-fonts');
+ reset?.addEventListener('click',()=>{
+   if(selected){apply(null);shared.value='default';try{localStorage.setItem(englishFontKey,'default')}catch{}}
+ },true);
+}
+
 const fonts=[
  {key:'greek',nt:'#greekFont',ot:'#greek-font'},
  {key:'english',nt:'#englishFont',ot:'#english-font'}
@@ -168,6 +225,7 @@ for(const f of fonts){
 function applyFonts(){
  try{
  const doc=reader.contentDocument;
+ installEnglishFonts(doc);
  for(const f of fonts){
    const control=doc.querySelector(f[active]);
    const value=active==='ot'&&f.key==='greek'&&f.control.value==='sbl'?'sblg':f.control.value;
@@ -674,8 +732,33 @@ function dbNarrationStyle(doc){
  #db-ot-audio-dock[hidden],#db-ot-audio-dock span:empty{display:none!important}
  #db-ot-audio-dock span{max-width:min(24vw,12rem);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  #db-ot-audio-dock button,#db-audio-quick,#db-nt-quick-launch{min-height:42px;white-space:nowrap}
- .db-audio-current{background:color-mix(in srgb,var(--accent) 22%,var(--paper));color:var(--ink)}
- ::highlight(db-narrated){background:color-mix(in srgb,var(--accent) 22%,var(--paper));color:var(--ink)}
+ /* Narration emphasizes the spoken verse by contrast, not a colored box.
+    Keep the normal text/color semantics and hover/focus controls intact. */
+ body{--db-narration-muted:color-mix(in srgb,var(--ink) 74%,var(--paper,var(--card)))}
+ .verse-card.audio-current{background:var(--paper);border-radius:16px}
+ :is(.chapter-verse,.compact-verse,.chronology-verse,.range-verse).audio-current,.db-audio-current{background:transparent}
+ .chapter-verse.audio-current{border-radius:0}
+ body:has(.audio-current) :is(.verse-card,.chapter-verse,.compact-verse,.chronology-verse,.range-verse):not(.audio-current):not(:has(.audio-current)),
+ body.db-ot-narration-emphasis #passages .study-card:not(:has(.db-audio-current)),
+ body.db-ot-narration-emphasis :is(#compact-prose,#db-compact-narration-projection,#db-plan-compact) :is([data-db-compact-verse-id],.db-plan-verse):not(.db-audio-current){
+  color:var(--db-narration-muted);--ink:var(--db-narration-muted);
+ }
+ body:has(.audio-current) :is(.verse-card,.chapter-verse,.range-verse):not(.audio-current):not(:has(.audio-current)) :is(.literal,.translit,.cv-literal,.cv-translit),
+ body.db-ot-narration-emphasis #passages .study-card:not(:has(.db-audio-current)) :is(.layer-transliteration,.layer-literal){color:var(--db-narration-muted)}
+ /* Preserve the red-letter distinction in surrounding text. The spoken
+    passage retains its original red-letter style, with no forced recolor. */
+ body:has(.audio-current) .compact-verse:not(.audio-current) .db-christ-words{color:color-mix(in srgb,#a31b2d 86%,var(--paper))}
+ html[data-theme=dark] body:has(.audio-current) .compact-verse:not(.audio-current) .db-christ-words,
+ body[data-theme=dark]:has(.audio-current) .compact-verse:not(.audio-current) .db-christ-words,
+ body.dark:has(.audio-current) .compact-verse:not(.audio-current) .db-christ-words{color:color-mix(in srgb,#ff9da7 74%,var(--paper))}
+ @media(prefers-color-scheme:dark){html:not([data-theme=light]) body:not([data-theme=light]):has(.audio-current) .compact-verse:not(.audio-current) .db-christ-words{color:color-mix(in srgb,#ff9da7 74%,var(--paper))}}
+ ::highlight(db-narrated){background-color:transparent}
+ ::highlight(db-narration-muted){color:var(--db-narration-muted)}
+ @media(forced-colors:active){
+  body{--db-narration-muted:CanvasText}
+  ::highlight(db-narration-muted){color:CanvasText}
+  :is(.db-audio-current,.audio-current){outline:1px solid Highlight}
+ }
  @media(max-width:560px){.db-inline-audio select{font-size:1rem}.db-inline-audio :is(select,button){min-height:42px}}
  `;doc.head.append(s);
 }
@@ -1392,7 +1475,6 @@ function buildOTListen(doc,panel){
  #db-compact-narration-projection [lang=he]{font-family:var(--original-font,serif);font-size:calc(1.18em * var(--original-scale,1))}
  #db-compact-narration-projection [lang=grc]{font-family:var(--original-font,serif)}
  #db-compact-narration-projection p{margin:.6rem 0;overflow-wrap:break-word}
- #db-compact-narration-projection .db-audio-current{background:color-mix(in srgb,var(--accent) 22%,var(--paper));color:var(--ink)}
  #db-compact-narration-projection .db-paleo-line{font-family:DBPhoenician,serif}
  `;
  doc.head.append(followStyle);
@@ -1516,7 +1598,9 @@ function buildOTListen(doc,panel){
  rate.onchange=()=>{audio.playbackRate=Number(rate.value);localStorage.setItem(speedKey(),rate.value)};
  autoScroll.onchange=()=>localStorage.setItem('dgt-audio-scroll',autoScroll.checked?'on':'off');
  function clearMark(){
-  marked?.classList.remove('db-audio-current');for(const x of markedExtras)x.classList.remove('db-audio-current');markedExtras=[];marked=null;win.CSS?.highlights?.delete('db-narrated');
+  marked?.classList.remove('db-audio-current');for(const x of markedExtras)x.classList.remove('db-audio-current');markedExtras=[];marked=null;
+  doc.body.classList.remove('db-ot-narration-emphasis');
+  win.CSS?.highlights?.delete('db-narrated');win.CSS?.highlights?.delete('db-narration-muted');
  }
  // Highlight refreshes may occur while paused or while the reader is changing settings.
   // Scroll only for a playback transition, never for a repaint.
@@ -1526,10 +1610,10 @@ function buildOTListen(doc,panel){
   const scrollId=verse.id.startsWith('1QIsa-a/')?verse.id.replace('1QIsa-a/','mt/wlc/'):null;
   const selector=scrollId?'[data-isaiah-id="'+win.CSS.escape(scrollId)+'"]':'[data-verse-id="'+win.CSS.escape(verse.id)+'"]';
   marked=[...doc.querySelectorAll(selector)].find(e=>e.getClientRects().length)||null;
-  if(marked){marked.classList.add('db-audio-current');if(scroll)dbKeepNarratedVisible(doc,marked.getBoundingClientRect());return}
+  if(marked){marked.classList.add('db-audio-current');doc.body.classList.add('db-ot-narration-emphasis');if(scroll)dbKeepNarratedVisible(doc,marked.getBoundingClientRect());return}
   if(!compactShowing())return;
   const target=compactProjection?.querySelector('[data-db-compact-verse-id="'+win.CSS.escape(verse.id)+'"]');
-  if(target&&target.getClientRects().length){marked=target;marked.classList.add('db-audio-current');if(scroll)dbKeepNarratedVisible(doc,marked.getBoundingClientRect());return}
+  if(target&&target.getClientRects().length){marked=target;marked.classList.add('db-audio-current');doc.body.classList.add('db-ot-narration-emphasis');if(scroll)dbKeepNarratedVisible(doc,marked.getBoundingClientRect());return}
   function locate(id){
    const wrap=compact.querySelector('[data-db-compact-verse-id="'+win.CSS.escape(id)+'"]');
    if(wrap&&wrap.getClientRects().length)return {wrap};
@@ -1540,7 +1624,7 @@ function buildOTListen(doc,panel){
    const order=compactOrders[edition]||[],nodes=[...column.querySelectorAll('p')].flatMap(p=>[...p.childNodes].filter(n=>n.nodeType===3&&n.data!==' '));
    const at=order.indexOf(id);if(at<0||nodes.length!==order.length)return null;
    if(id===verse.id&&nodes[at].data!==verse.display)return null;
-   const range=doc.createRange();range.selectNode(nodes[at]);return {range};
+   const range=doc.createRange();range.selectNodeContents(nodes[at]);return {range,node:nodes[at]};
   }
   const anchor=verse.id.startsWith('1QIsa-a/')?verse.id.replace('1QIsa-a/','mt/wlc/'):verse.id;
   const targets=[...new Set([verse.id,anchor,...(compactCorrespondence.get(anchor)||[])])].map(locate).filter(Boolean);
@@ -1549,7 +1633,23 @@ function buildOTListen(doc,panel){
    if(t.wrap){t.wrap.classList.add('db-audio-current');if(!marked)marked=t.wrap;else markedExtras.push(t.wrap);firstRect??=t.wrap.getBoundingClientRect()}
    else{ranges.push(t.range);firstRect??=t.range.getBoundingClientRect()}
   }
-  if(ranges.length&&win.Highlight)win.CSS.highlights?.set('db-narrated',new win.Highlight(...ranges));
+  if(marked||ranges.length){doc.body.classList.add('db-ot-narration-emphasis')}
+  if((marked||ranges.length)&&win.Highlight&&win.CSS?.highlights){
+   if(ranges.length)win.CSS.highlights.set('db-narrated',new win.Highlight(...ranges));
+   // Direct English OT compact may use authentic raw Text nodes instead of
+   // verse wrappers. CSS Highlights dim those nodes without wrapping/moving
+   // them (which would break the native correspondence and layer renderer).
+   const activeNodes=new Set(targets.map(t=>t.node).filter(Boolean));
+   const muted=[];
+   for(const section of compact.querySelectorAll(':scope>section')){
+    if(!section.getClientRects().length)continue;
+    for(const p of section.querySelectorAll('p'))for(const node of p.childNodes){
+     if(node.nodeType!==3||!node.data.trim()||activeNodes.has(node))continue;
+     const r=doc.createRange();r.selectNodeContents(node);muted.push(r);
+    }
+   }
+   if(muted.length)win.CSS.highlights.set('db-narration-muted',new win.Highlight(...muted));
+  }
   if(scroll&&firstRect)dbKeepNarratedVisible(doc,firstRect);
  }
  doc.addEventListener('db-plan-presentation',()=>{if(controller&&activeVerses[position])win.requestAnimationFrame(()=>{if(!controller||!activeVerses[position])return;if(compactShowing())showCompactProjection(activeSource,activeVerses);mark(activeVerses[position])})});
@@ -2044,6 +2144,7 @@ function installConnections(){
  const anchorEdition=nt?null:choice('OT selection numbering',[['mt','Hebrew MT'],['lxx','Greek LXX']]);
  const printMTScript=nt?null:choice('Hebrew MT script in export',[['pointed','Pointed Hebrew'],['paleo','Paleo-Hebrew letters (Biblical Hebrew only)']]);
  const printGreekScript=choice('Greek script in export',greekScriptChoices);
+ const printEnglishFont=choice('English font in export',[['default','Original'],...bundledEnglishChoices]);
  const otLayout=nt?null:choice('OT edition layout',[['separate','Separate sections (MT, then LXX)'],['paired','Side by side (mapped verses)']]);
  const editionHint=make('p');editionHint.style.cssText='font-size:.9em;margin:.4rem 0 .65rem';editionHint.setAttribute('aria-live','polite');
  if(otLayout)report.insertBefore(otLayout.parentElement,l);report.insertBefore(editionHint,l);
@@ -2064,6 +2165,7 @@ function installConnections(){
  columnsHint.textContent=paired?'Mapped MT/LXX already use aligned side-by-side columns. Choose separate sections for classic double-column text.':layerComparison?'The Parallel preset already displays layers side by side. Choose Study, Bible Reading or a single layer for classic double-column text.':'Applies to PDF reading and Study text. EPUB reflows to the reader’s display.';
  showControl(printMTScript,!whole&&!nt&&checks[0].checked&&editionChecks.some(([key,check])=>key==='mt'&&check.checked));
  showControl(printGreekScript,!whole&&checks[0].checked&&(nt||editionChecks.some(([key,check])=>key==='lxx'&&check.checked)));
+ showControl(printEnglishFont,checks.slice(1).some(c=>c.checked));
  editionHint.textContent=whole?'Whole Bible: choose one OT source. Use Bible Reading with Direct English only.':nt?'Greek New Testament is included automatically; choose the text layers above.':scroll?'Great Isaiah Scroll is an independent witness. Selected editions are exported as separate sections; Scroll labels are transcription reference keys, not manuscript verse numbers. Text only, with noncommercial source terms.':both?(otLayout.value==='paired'?'MT and LXX are shown side by side using mapped correspondences. Choose the native numbering under Publication layout.':'Both editions included: the complete MT selection appears first, followed by the complete LXX selection.'):editionChecks.some(([,c])=>c.checked&&!c.disabled)?'Only the checked OT edition is included, using its own native reference labels.':'Select at least one available Scripture source.';
  }
  input.addEventListener('input',syncPublicationScope);for(const [,checkbox] of editionChecks)checkbox.addEventListener('change',syncPublicationScope);if(otLayout)otLayout.onchange=syncPublicationScope;for(const check of checks)check.addEventListener('change',syncPublicationScope);
@@ -2090,7 +2192,7 @@ function installConnections(){
  function group(title,controls,open=false){const details=make('details'),grid=make('div');details.open=open;details.append(make('summary',title));grid.className='publish-options';for(const control of controls.filter(Boolean))grid.append(control.parentElement);details.append(grid);report.append(details)}
  group('Publication layout',[contentsOption,columns,disclaimer,verseNumbers,printMTScript,printGreekScript],true);
  group('Study material and notes',[notesOption,bookSummary,chapterSummary,statistics,relatedText,timelineOption,mapOption,manuscriptOption,otManuscriptOption]);
- group('Paper and typography',[orientation,paper,font,ink,spacing,runningHeaders,pageNumbers]);
+ group('Paper and typography',[orientation,paper,font,printEnglishFont,ink,spacing,runningHeaders,pageNumbers]);
  const run=make('button','Preview / print'),close=make('button',statsOnly?'Close':'Cancel'),status=make('p','');const actions=make('div');actions.className='publish-actions';const epub=make('button','Download EPUB');run.className='db-primary';
  report.classList.add('db-publication');
  const heading=report.querySelector('h2'),header=make('div'),dismiss=make('button','×');
@@ -2472,6 +2574,25 @@ function installConnections(){
  if(scrollSelected)credit('Great Isaiah Scroll (1QIsaᵃ): ETCBC/dss Text-Fabric 2.0, Martin G. Abegg Jr., James E. Bowley and Edward M. Cook; ETCBC conversion by Jarod Jacobs, Martijn Naaijer and Dirk Roorda. CC BY-NC 4.0, noncommercial use only. DirectBible extracts and orders the independent source rows, adds consonantal transliteration and original Literal and Direct English translations and notes; no manuscript images are included. Pinned revision f051578775b77b36164cfa16c402563d7d211a55.',[['Pinned transcription','https://github.com/ETCBC/dss/tree/f051578775b77b36164cfa16c402563d7d211a55/tf/2.0'],['CC BY-NC 4.0','https://creativecommons.org/licenses/by-nc/4.0/']]);
  try{const provenance=await comparisonResource('report-provenance',()=>comparisonJSON('reader-provenance.json'));const pins=[];for(const key of ['nt','ot'])if(provenance[key]?.revision)pins.push(key.toUpperCase()+' '+provenance[key].revision);if(pins.length)attribution.append(el('p','Scripture snapshot: '+pins.join(' · ')));else attribution.append(el('p','Scripture snapshot revision unavailable.'))}catch{attribution.append(el('p','Scripture snapshot revision unavailable in this installation.'))}
  let fontPackage,greekFontPackage;
+ let englishFontPackage;
+ const printFace=!statsOnly&&layers.slice(1).some(Boolean)?bundledEnglishFonts[printEnglishFont.value]:null;
+ if(printFace){
+   const fontBytes=await comparisonResource('english-export-font/'+printFace.stem,async()=>{
+     const r=await fetch(new URL('fonts/'+printFace.stem+'.ttf',location.href));if(!r.ok)throw Error('English export font unavailable');return new Uint8Array(await r.arrayBuffer());
+   });
+   const license=await comparisonResource('english-export-license/'+printFace.stem,async()=>{
+     const r=await fetch(new URL('fonts/'+printFace.stem+'-OFL.txt',location.href));if(!r.ok)throw Error('English export font license unavailable');return r.text();
+   });
+   if(fontBytes.byteLength!==printFace.bytes||!license.includes('SIL OPEN FONT LICENSE'))throw Error('English font package could not be verified');
+   englishFontPackage={font:fontBytes,license,label:printFace.label,stem:printFace.stem,family:printFace.family};
+   if(!asEpub){
+     const font64=btoa(Array.from(fontBytes,b=>String.fromCharCode(b)).join(''));
+     d.head.append(el('style','@font-face{font-family:DBReadingEnglish;src:url(data:font/ttf;base64,'+font64+') format("truetype")} body{font-family:DBReadingEnglish,Georgia,"Noto Serif",serif} [lang=grc]:not(.greek-majuscule-export){font-family:Georgia,"Noto Serif",serif}'));
+     if(!(await d.fonts.load('16px DBReadingEnglish','In the beginning')).some(f=>f.status==='loaded'))throw Error('English font could not load for PDF');
+   }
+   credit('English typography: '+printFace.label+' — separately named DirectBible OFL 1.1 regular Latin font derivative (see source font copyright and license).',[['Pinned upstream','https://github.com/google/fonts/tree/d50d12f162efc7bde4ce60f64b03949c56c9f317/'+printFace.pinPath.slice(0,printFace.pinPath.lastIndexOf('/'))],['Font license',new URL('fonts/'+printFace.stem+'-OFL.txt',location.href).href]]);
+ }
+
  if(usedPaleo){
    const fontBytes=await comparisonResource('paleo-export-font',async()=>{
      const r=await fetch(new URL(paleoPath,location.href));if(!r.ok)throw Error('Paleo-Hebrew font unavailable');return new Uint8Array(await r.arrayBuffer());
@@ -2505,7 +2626,7 @@ function installConnections(){
    credit('Greek majuscule: modern papyrus-inspired display only, not an ancient autograph or alternate witness. Original Unicode Scripture retained. DirectBible Manuscript Greek derives from POxy2162 Theoroi, © 2026 the Greek Majuscule Fonts authors, SIL Open Font License 1.1. Visual accents/breathings omitted; subscript iota displayed beside its vowel.',[['Pinned original font','https://github.com/open-greek/greek-majuscule-fonts/tree/1ad25e30d5a5d646bc65574667130f65bbf90f50'],['OFL 1.1','https://openfontlicense.org/open-font-license-official-text/']]);
  }
  credit('Project and further source details:',[['DirectBible','https://github.com/darethehair/DirectBible']]);d.body.append(attribution);
- d.body.append(el('footer','Experimental report · '+paperSize+' · '+direction+' · '+new Date().toISOString().slice(0,10)+' · '+document.title+' · Source and redistribution notices must be checked before sharing.'));if(asEpub){const {downloadPublication}=await import(new URL('epub.mjs',location.href).href);downloadPublication(d,scrollSelected&&!nativeSelected.length?target+' — Great Isaiah Scroll':target,{...(fontPackage?{paleo:fontPackage}:{}),...(greekFontPackage?{greekMajuscule:greekFontPackage}:{}),...(scrollSelected?{scrollText:true}: {})});status.textContent='EPUB download prepared.';}else{if(d.fonts?.ready)await d.fonts.ready;print.disabled=false;status.textContent='Preview opened in a new tab. Page margin headers and numbering require browser support.';}
+ d.body.append(el('footer','Experimental report · '+paperSize+' · '+direction+' · '+new Date().toISOString().slice(0,10)+' · '+document.title+' · Source and redistribution notices must be checked before sharing.'));if(asEpub){const {downloadPublication}=await import(new URL('epub.mjs',location.href).href);downloadPublication(d,scrollSelected&&!nativeSelected.length?target+' — Great Isaiah Scroll':target,{...(fontPackage?{paleo:fontPackage}:{}),...(greekFontPackage?{greekMajuscule:greekFontPackage}:{}),...(englishFontPackage?{englishFont:englishFontPackage}:{}),...(scrollSelected?{scrollText:true}: {})});status.textContent='EPUB download prepared.';}else{if(d.fonts?.ready)await d.fonts.ready;print.disabled=false;status.textContent='Preview opened in a new tab. Page margin headers and numbering require browser support.';}
  }catch(error){status.textContent=error.message;if(popup&&!popup.closed){popup.document.body.replaceChildren();const message=popup.document.createElement('p');message.textContent='Report not generated: '+error.message;popup.document.body.append(message)}}finally{run.disabled=epub.disabled=false}
  }
  };
@@ -2852,17 +2973,64 @@ function installCompactReaderTools(doc,settings){
 }
 
 // Reuse the native reader mode buttons, not a new navigation route or player.
-// Range and chronological assignments remain intact.
+// Full single-chapter ranges can switch without changing their selection;
+// partial, cross-chapter and scheduled ranges remain intact.
 function installQuickReaderControls(doc,nt,bar,center,button,home,picker){
  const win=doc.defaultView,modeSelector=nt?'[data-mode]':'[data-view]';
- const nativeMode=()=>nt?doc.querySelector(modeSelector+'.active')?.dataset.mode:doc.querySelector(modeSelector+'[aria-pressed="true"]')?.dataset.view;
+ const bookControl=()=>doc.getElementById(nt?'book':'book-select');
+ const chapterControl=()=>doc.getElementById(nt?'chapter':'chapter-select');
+ const verseNumbers=()=>[...(doc.getElementById(nt?'verse':'verse-select')?.options||[])].map(o=>o.value);
+ const chapterKey=()=>[bookControl()?.value,chapterControl()?.value].join('/');
+ const nativeMode=()=>nt?(!doc.getElementById('rangeView')?.hidden?'range':doc.querySelector(modeSelector+'.active')?.dataset.mode):doc.body.classList.contains('range-mode')?'range':doc.querySelector(modeSelector+'[aria-pressed="true"]')?.dataset.view;
+ const sameValues=(a,b)=>a.length>0&&a.length===b.length&&a.every((x,i)=>x===b[i]);
+ function fullChapterRange(){
+  if(nativeMode()!=='range'||doc.documentElement.dataset.dbPlanAudio||doc.getElementById('db-plan-presentation-note'))return false;
+  const book=bookControl()?.value,ch=chapterControl()?.value,numbers=verseNumbers();
+  if(!book||!ch||!numbers.length)return false;
+  if(nt){
+   // The native range rows and native chapter selector are authoritative.
+   const actual=[...doc.querySelectorAll('#rangeReading .range-verse[data-range-key]')].map(r=>r.dataset.rangeKey);
+   return sameValues(actual,numbers.map(v=>book+'/'+ch+'/'+v));
+  }
+  if(doc.getElementById('scripture-loading'))return false;
+  const cards=[...doc.querySelectorAll('#passages .study-card:not([hidden])')];
+  if(!cards.length||cards.some(c=>c.dataset.book!==book||c.dataset.chapter!==ch))return false;
+  if(!sameValues(cards.flatMap(c=>c.dataset.verses.split(',')),numbers))return false;
+  // The selected tradition may have only some of the native verses inside
+  // an otherwise complete set of parallel cards. Do not broaden that range,
+  // even when the other witness is the one currently displayed.
+  let saved;try{saved=JSON.parse(win.localStorage.getItem('dgt-ot-location')||'[]')}catch{return false}
+  const tr=saved[6],ref=saved[4];
+  if(saved[3]!=='range'||!['mt','lxx'].includes(tr)||typeof ref!=='string')return false;
+  const actual=[...doc.querySelectorAll('#passages .study-card section[data-tradition="'+tr+'"][data-verse-id]')];
+  if(!actual.length)return false;
+  const reading=doc.getElementById('reading-mode')?.value;
+  if((reading==='parallel'||reading===tr)&&actual.some(section=>section.hidden))return false;
+  // Cross-check the committed native reference too, including when the
+  // selected tradition is hidden by a different display preference.
+  const m=ref.trim().replace(/[–—]/g,'-').match(/^(.*?)\s+(\d+)(?::(\d+))?(?:\s*-\s*(\d+)(?::(\d+))?)?$/);
+  if(!m)return false;
+  const positions=actual.map(section=>section.dataset.verseId.split('/'));
+  const first=positions[0],last=positions.at(-1);
+  if(positions.some(p=>p[2]!==first[2]||p[3]!==m[2]))return false;
+  const expectedBook=dbOTBookCodes()[book];
+  if(first[2]!==expectedBook)return false;
+  const aliases=[book,expectedBook,bookSlug(book)];
+  if(!aliases.some(a=>a?.toLowerCase()===m[1].toLowerCase()))return false;
+  if(!m[3])return !m[4]||(m[4]===m[2]&&!m[5]);
+  return m[3]===first[4]&&(!m[4]?m[3]===last[4]:m[5]?m[4]===m[2]&&m[5]===last[4]:m[4]===last[4]);
+ }
+ let chapterStudyKey=null;
  const mode=button('Study',()=>{
-  const current=nativeMode();
-  if(!['study','chapter','compact'].includes(current))return;
-  const target=current==='compact'?'study':'compact';
-  const book=doc.getElementById(nt?'book':'book-select')?.value,chapter=doc.getElementById(nt?'chapter':'chapter-select')?.value;
+  const current=nativeMode(),wholeRange=current==='range'&&fullChapterRange();
+  if(!wholeRange&&!['study','chapter','compact'].includes(current))return;
+  const key=chapterKey();
+  if(wholeRange)chapterStudyKey=key;
+  else if(current==='study')chapterStudyKey=null;
+  const target=current==='compact'?(chapterStudyKey===key?'chapter':'study'):'compact';
+  const book=bookControl()?.value,chapter=chapterControl()?.value;
   doc.querySelector(modeSelector.slice(0,-1)+'="'+target+'"]')?.click();
-  if(!nt&&nativeMode()===target&&book===doc.getElementById('book-select')?.value&&chapter===doc.getElementById('chapter-select')?.value)doc.dispatchEvent(new win.Event('db-quick-view-changed'));
+  if(!nt&&nativeMode()===target&&book===bookControl()?.value&&chapter===chapterControl()?.value)doc.dispatchEvent(new win.Event('db-quick-view-changed'));
   sync();
  });
  mode.id='db-quick-view';
@@ -2877,7 +3045,12 @@ function installQuickReaderControls(doc,nt,bar,center,button,home,picker){
  };
  icon(home,'home','Home');icon(picker,'picker','Picker');icon(focus,'focus','Focus reading');
  focus.setAttribute('aria-pressed','false');
- center.append(mode,focus);
+ const brand=doc.createElement('span');brand.id='db-focus-brand';brand.setAttribute('role','img');brand.setAttribute('aria-label','DirectBible');
+ const fullBrand=doc.createElement('span'),shortBrand=doc.createElement('span');
+ fullBrand.className='db-focus-brand-full';fullBrand.textContent='DirectBible';fullBrand.setAttribute('aria-hidden','true');
+ shortBrand.className='db-focus-brand-short';shortBrand.textContent='DB';shortBrand.setAttribute('aria-hidden','true');
+ brand.append(fullBrand,shortBrand);
+ center.prepend(brand);center.append(mode,focus);
  function setFocus(on){
   if(on===doc.body.classList.contains('db-focus-reading'))return;
   // Keep a visible reading anchor when a reader is already scrolled.
@@ -2894,9 +3067,15 @@ function installQuickReaderControls(doc,nt,bar,center,button,home,picker){
   focus.focus({preventScroll:true});
  }
  function sync(){
-  const current=nativeMode(),allowed=['study','chapter','compact'].includes(current);
+  const current=nativeMode();
+  if(chapterStudyKey&&chapterStudyKey!==chapterKey())chapterStudyKey=null;
+  const allowed=['study','chapter','compact'].includes(current)||(current==='range'&&fullChapterRange());
   mode.hidden=!allowed;
-  if(allowed){const next=current==='compact'?'Study':'Compact';mode.textContent=next;mode.setAttribute('aria-label','Switch to '+next+' reading mode');mode.title='Switch to '+next+' reading mode'}
+  if(allowed){
+   const next=current==='compact'?'Study':'Compact';
+   mode.textContent=next;mode.setAttribute('aria-label','Switch to '+next+' reading mode');
+   mode.title=current==='compact'&&chapterStudyKey===chapterKey()?'Switch to full chapter study reading mode':'Switch to '+next+' reading mode';
+  }
  }
  doc.addEventListener('click',e=>{if(e.target.closest?.(modeSelector))win.requestAnimationFrame(sync)},true);
  doc.addEventListener('keydown',e=>{
@@ -2905,8 +3084,173 @@ function installQuickReaderControls(doc,nt,bar,center,button,home,picker){
  doc.addEventListener('db-reveal-narration',()=>setFocus(false));
  const observer=new win.MutationObserver(sync);
  for(const b of doc.querySelectorAll(modeSelector))observer.observe(b,{attributes:true,attributeFilter:['class','aria-pressed']});
+ const rangeSurface=doc.getElementById(nt?'rangeReading':'passages');
+ if(rangeSurface)observer.observe(rangeSurface,{childList:true});
+ if(nt){const view=doc.getElementById('rangeView');if(view)observer.observe(view,{attributes:true,attributeFilter:['hidden']})}
  sync();
 }
+
+// Reader appearance enhancements are shell-owned, leaving the pinned native
+// releases and Scripture DOM alone. Native controls keep their ordinary range;
+// values above the native 175% ceiling are stored as reversible projections.
+function dbInstallReadingLayout(){
+ const d=reader.contentDocument,nt=active==='nt',win=d?.defaultView;
+ const appearance=d?.getElementById(nt?'appearancePanel':'appearance');
+ if(!appearance||d.getElementById('db-reading-layout'))return;
+ const html=d.documentElement;
+ const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}};
+ const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}};
+ const columnKey='directbible.reading.columns',spacingKey='directbible.reading.spacing',sizeKey='directbible.reading.projection.'+(nt?'nt':'ot');
+ let requested=Number(read(columnKey,1));if(![1,2,3,4].includes(requested))requested=1;
+ let spacing=read(spacingKey,'default');if(!['default','comfortable','compact'].includes(spacing))spacing='default';
+ let sizes=read(sizeKey,{});if(!sizes||typeof sizes!=='object'||Array.isArray(sizes))sizes={};
+ const fields=(nt?['greek','english']:['hebrew','greek','english']).map(lang=>({
+  lang,input:d.getElementById(nt?lang+'Size':lang+'-size'),output:d.getElementById(nt?lang+'SizeValue':lang+'-size-value'),
+  nativeVar:nt?'--reader-'+lang+'-scale':'--'+lang+'-scale'
+ })).filter(f=>f.input&&f.output);
+ for(const f of fields){f.input.max='400';const n=Number(sizes[f.lang]);if(!(n>175&&n<=400))delete sizes[f.lang]}
+ const layout=d.createElement('fieldset');layout.id='db-reading-layout';
+ const legend=d.createElement('legend');legend.textContent='Reading layout';layout.append(legend);
+ const spacingLabel=d.createElement('label'),spacingPick=d.createElement('select');spacingPick.id='db-line-spacing';
+ for(const [value,label] of [['default','Original'],['comfortable','Comfortable'],['compact','Compact']])spacingPick.add(new win.Option(label,value));
+ spacingPick.value=spacing;spacingLabel.append('Line spacing ',spacingPick);layout.append(spacingLabel);
+ const line=d.createElement('div'),label=d.createElement('span'),group=d.createElement('div'),status=d.createElement('small');
+ label.textContent='Compact reading columns';label.id='db-reading-column-label';group.id='db-reading-columns';group.setAttribute('role','group');group.setAttribute('aria-labelledby',label.id);
+ status.id='db-reading-column-status';status.setAttribute('role','status');
+ const buttons=[];
+ for(const n of [1,2,3,4]){
+  const b=d.createElement('button');b.type='button';b.textContent=n;b.dataset.columns=String(n);b.setAttribute('aria-label',n===1?'One reading column':n+' reading columns');group.append(b);buttons.push(b);
+  b.addEventListener('click',()=>{requested=n;save(columnKey,requested);sync()});
+ }
+ line.append(label,group,status);layout.append(line);appearance.append(layout);
+ spacingPick.addEventListener('change',()=>{spacing=spacingPick.value;save(spacingKey,spacing);sync()});
+ const style=d.createElement('style');style.id='db-reading-layout-style';
+ style.textContent=`
+ #db-reading-layout{margin:.75rem 0;padding:.65rem;border:1px solid var(--line);border-radius:8px;display:flex;align-items:flex-start;gap:.6rem 1rem;flex-wrap:wrap;min-width:0}
+ #db-reading-layout>legend{font:650 .85rem system-ui}
+ #db-reading-layout label,#db-reading-column-label{display:block;font:600 .82rem system-ui;color:var(--muted,var(--ink));margin-bottom:.3rem}
+ #db-line-spacing{display:block;margin-top:.3rem;font:inherit;min-height:40px;max-width:100%;padding:.25rem .45rem;background:var(--paper,var(--card));color:var(--ink);border:1px solid var(--line);border-radius:.45rem}
+ #db-reading-columns{display:flex;gap:.25rem;flex-wrap:wrap}
+ #db-reading-columns button{border:1px solid var(--line);background:var(--paper,var(--card));color:var(--ink);border-radius:.4rem;min-width:44px;min-height:44px;font:650 .9rem system-ui}
+ #db-reading-columns button[aria-pressed=true]{background:var(--accent);color:var(--paper,var(--card));border-color:var(--accent)}
+ #db-reading-columns button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ #db-reading-column-status{display:block;margin-top:.3rem;max-width:32ch;color:var(--muted,var(--ink));font:.75rem/1.35 system-ui}
+ html[data-db-reading-wide=true]{--db-width:100%!important}
+ html[data-db-reading-wide=true] body>main{max-width:100%!important}
+ html[data-db-reading-wide=true] #passages,#db-compact-narration-projection[data-db-flow-columns]{max-width:calc(100% - 2 * var(--db-gutter,.8rem))!important}
+ [data-db-flow-columns]{column-count:var(--db-flow-count,1);column-gap:1.45rem;column-rule:1px solid var(--line);column-fill:balance}
+ #compact-prose section[data-db-flow-columns]>h3,#db-compact-narration-projection[data-db-flow-columns]>h3,#db-compact-narration-projection[data-db-flow-columns]>small{column-span:all;display:block}
+ [data-db-flow-columns] p{overflow-wrap:anywhere;widows:2;orphans:2}
+ /* A viewport-sized group is separated at an existing paragraph boundary,
+    not by slicing text, inserting nodes or copying verse controls. */
+ [data-db-flow-columns] p[data-db-column-page-start]::before{content:"";display:block;column-span:all;border-top:1px solid var(--line);margin:.65rem 0 .8rem}
+ /* Never change the native parallel-witness layout or use a fixed height that
+    creates unseen horizontal columns. Long prose balances naturally. */
+ html[data-db-spacing=comfortable] :is(.compact-reading,#compact-prose,#db-compact-narration-projection,.greek,.english,.literal,.translit,.cv-greek,.cv-dgt,.cv-literal,.cv-translit,.layer-original,.layer-direct,.layer-literal,.layer-transliteration){line-height:1.92!important}
+ html[data-db-spacing=compact] :is(.compact-reading,#compact-prose,#db-compact-narration-projection,.greek,.english,.literal,.translit,.cv-greek,.cv-dgt,.cv-literal,.cv-translit,.layer-original,.layer-direct,.layer-literal,.layer-transliteration){line-height:1.48!important}
+ html[data-db-spacing=compact] :is(.layer-original,.greek,.cv-greek,#compactReading:has(.compact-text[lang=grc]),#compact-prose section:has(.db-compact-source[lang]),#db-compact-narration-projection[data-layer=original]){line-height:1.62!important}
+ /* Original-language Compact text uses its own scale, including Hebrew,
+    Aramaic, Greek and following narration; not the English slider. */
+ #compactReading:has(.compact-text[lang=grc]){font-size:calc(1.13rem * var(--reader-greek-scale,1))!important}
+ #compact-prose section:has(.db-compact-source[lang=he],.db-compact-source[lang=arc],.db-compact-source[lang=phn]){font-size:calc(1.13rem * var(--hebrew-scale,1))!important}
+ #compact-prose section:has(.db-compact-source[lang=grc]){font-size:calc(1.13rem * var(--greek-scale,1))!important}
+ #db-compact-narration-projection[data-layer=original][data-witness=mt],#db-compact-narration-projection[data-layer=original][data-witness=scroll]{font-size:calc(1.13rem * var(--hebrew-scale,1))!important}
+ #db-compact-narration-projection[data-layer=original][data-witness=lxx]{font-size:calc(1.13rem * var(--greek-scale,1))!important}
+ #db-compact-narration-projection[data-layer=original] bdi[lang]{font-size:inherit!important}
+ html[data-db-large-text=true] :is(.greek,.english,.literal,.translit,.cv-greek,.cv-dgt,.cv-literal,.cv-translit,.layer-original,.layer-direct,.layer-literal,.layer-transliteration,.compact-reading,#compact-prose,#db-compact-narration-projection){overflow-wrap:anywhere;min-width:0}
+ html[data-db-large-text=true] .db-isaiah-token-group{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+ `+fields.map(f=>'html[data-db-projection-'+f.lang+']{'+f.nativeVar+':var(--db-projection-'+f.lang+')!important}').join('\n');
+ d.head.append(style);
+ function applySizes(){
+  for(const f of fields){
+   const n=Number(sizes[f.lang]),key='data-db-projection-'+f.lang,prop='--db-projection-'+f.lang;
+   if(n>175&&n<=400){
+    if(html.getAttribute(key)!==String(n))html.setAttribute(key,String(n));
+    if(html.style.getPropertyValue(prop)!==String(n/100))html.style.setProperty(prop,String(n/100));
+    if(f.input.value!==String(n))f.input.value=String(n);
+    if(f.output.textContent!==n+'%')f.output.textContent=n+'%';
+   }else{html.removeAttribute(key);html.style.removeProperty(prop)}
+  }
+  const large=fields.some(f=>Number(f.input.value)>175);
+  if(html.dataset.dbLargeText!==String(large))html.dataset.dbLargeText=String(large);
+ }
+ // Capture the chosen size before the native input handler clamps it,
+ // then restore projected controls after all handlers. Do not replace fonts,
+ // native handlers or preference records. The normal native range remains intact.
+ d.addEventListener('input',event=>{
+  const f=fields.find(f=>event.target===f.input);
+  if(f){const n=Number(f.input.value);if(n>175&&n<=400)sizes[f.lang]=n;else delete sizes[f.lang];save(sizeKey,sizes)}
+  win.queueMicrotask(sync);
+ },true);
+ const reset=d.getElementById(nt?'resetTypography':'reset-fonts');
+ reset?.addEventListener('click',()=>{sizes={};save(sizeKey,sizes);win.queueMicrotask(sync)},true);
+ const sizeObserver=new win.MutationObserver(()=>{schedule()});
+ for(const f of fields)sizeObserver.observe(f.output,{childList:true,characterData:true,subtree:true});
+ const surfaces=()=>[...d.querySelectorAll('#compactReading,#compact-prose > section,#db-compact-narration-projection')];
+ let pageBreakCache=null;
+ function groupColumns(target,count){
+  const paragraphs=count>1&&target?[...target.querySelectorAll(':scope > p')]:[];
+  const style=target&&win.getComputedStyle(target);
+  const key=count+'|'+win.innerWidth+'|'+win.innerHeight+'|'+(style?.fontSize||'')+'|'+(style?.fontFamily||'')+'|'+spacing;
+  if(pageBreakCache?.target===target&&pageBreakCache.key===key&&pageBreakCache.paragraphs.length===paragraphs.length&&paragraphs.every((p,i)=>p===pageBreakCache.paragraphs[i]&&p.textContent.length===pageBreakCache.lengths[i]))return;
+  for(const p of pageBreakCache?.paragraphs||[])p.removeAttribute('data-db-column-page-start');
+  pageBreakCache={target,key,paragraphs,lengths:paragraphs.map(p=>p.textContent.length)};
+  if(!paragraphs.length)return;
+  // All geometry reads precede writes so long chapters require one layout
+  // measurement, not one layout per paragraph. Conservatively budget for
+  // gutters, dividers and wrapping. A single very long paragraph stays intact.
+  const capacity=Math.max(230,win.innerHeight-190)*count*.9;
+  const heights=paragraphs.map(p=>{
+   const computed=win.getComputedStyle(p);
+   return [...p.getClientRects()].reduce((height,rect)=>height+rect.height,0)+(parseFloat(computed.marginTop)||0)+(parseFloat(computed.marginBottom)||0);
+  });
+  let used=0;
+  const marks=[];
+  for(let i=0;i<paragraphs.length;i++){
+   if(i>0&&used>0&&used+heights[i]>capacity){marks.push(paragraphs[i]);used=0}
+   used+=heights[i];
+  }
+  for(const p of marks)p.setAttribute('data-db-column-page-start','');
+ }
+ function sync(){
+  applySizes();
+  if(html.dataset.dbSpacing!==spacing)html.dataset.dbSpacing=spacing;
+  const compact=d.getElementById(nt?'compactView':'compact-prose'),projection=!nt&&d.getElementById('db-compact-narration-projection');
+  const nativeShowing=!!compact&&!compact.hidden&&!compact.classList.contains('db-follow-hidden');
+  const parallel=!nt&&nativeShowing&&(compact.classList.contains('parallel-prose')||compact.querySelectorAll(':scope > section').length!==1);
+  const target=projection&&!projection.hidden?projection:nativeShowing&&!parallel?(nt?d.getElementById('compactReading'):compact.querySelector(':scope > section')):null;
+  let count=1;
+  if(target&&requested>1&&target.textContent.trim()){
+   const sample=target.querySelector('.compact-text,.db-compact-source,bdi[lang],p')||target;
+   const fontSize=parseFloat(win.getComputedStyle(sample).fontSize)||18;
+   const base=16, gap=1.45*base, available=win.innerWidth-2*base-2*20;
+   // 18 em / 285px minimum balances readable lines and a predictable
+   // automatic one-column fallback at projection sizes and phone widths.
+   const min=Math.max(285,fontSize*18);
+   count=Math.max(1,Math.min(requested,Math.floor((available+gap)/(min+gap))));
+  }
+  if(html.dataset.dbReadingWide!==String(count>1))html.dataset.dbReadingWide=String(count>1);
+  for(const element of surfaces()){
+   const use=element===target&&count>1;
+   if(use){if(element.getAttribute('data-db-flow-columns')!==String(count))element.setAttribute('data-db-flow-columns',String(count));if(element.style.getPropertyValue('--db-flow-count')!==String(count))element.style.setProperty('--db-flow-count',String(count))}
+   else if(element.hasAttribute('data-db-flow-columns')){element.removeAttribute('data-db-flow-columns');element.style.removeProperty('--db-flow-count')}
+  }
+  groupColumns(target,count);
+  for(const b of buttons)b.setAttribute('aria-pressed',String(Number(b.dataset.columns)===requested));
+  const message=parallel?'Parallel witnesses retain their comparison layout.':!target?'Applies to Compact reading.':count===1&&requested>1?'One column at current screen width and text size.':count<requested?'Showing '+count+' of '+requested+' columns at this width.':count===1?'One continuous reading column.':'Read down each column, then across each group.';
+  if(status.textContent!==message)status.textContent=message;
+ }
+ let frame=0;function schedule(){if(!frame)frame=win.requestAnimationFrame(()=>{frame=0;sync()})}
+ d.addEventListener('db-compact-text-painted',()=>{if(pageBreakCache)pageBreakCache.key='';schedule()});d.addEventListener('change',schedule);win.addEventListener('resize',schedule);d.fonts?.addEventListener('loadingdone',()=>{if(pageBreakCache)pageBreakCache.key='';schedule()});
+ const native=d.getElementById(nt?'compactReading':'compact-prose'),view=d.getElementById(nt?'compactView':'compact-prose');
+ const layoutObserver=new win.MutationObserver(schedule);
+ if(native)layoutObserver.observe(native,{childList:true,attributes:true,attributeFilter:['class','hidden']});
+ if(view&&view!==native)layoutObserver.observe(view,{attributes:true,attributeFilter:['hidden']});
+ if(!nt&&d.getElementById('passages')?.parentElement)layoutObserver.observe(d.getElementById('passages').parentElement,{childList:true});
+ win.addEventListener('pagehide',()=>{sizeObserver.disconnect();layoutObserver.disconnect();if(frame)win.cancelAnimationFrame(frame)},{once:true});
+ sync();
+}
+reader.addEventListener('load',()=>{try{dbInstallReadingLayout()}catch(e){console.warn('Reading layout unavailable',e)}});
 
 function installReadingControls(){
  const doc=reader.contentDocument,nt=active==='nt',win=doc?.defaultView;
@@ -2979,6 +3323,10 @@ function installReadingControls(){
  #db-reading-actions #db-focus-reading{padding-inline:.55rem;min-width:44px}
  #db-reading-actions #db-focus-reading .db-quick-button-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  #db-reading-actions #db-quick-view{white-space:nowrap}
+ #db-focus-brand{display:none;white-space:nowrap;color:var(--ink);font:650 .82rem system-ui;flex:none;padding-inline:.35rem}
+ #db-focus-brand .db-focus-brand-short{display:none}
+ body.db-focus-reading #db-focus-brand{display:inline-block}
+ @media(max-width:390px){#db-focus-brand{padding-inline:.25rem}#db-focus-brand .db-focus-brand-full{display:none}#db-focus-brand .db-focus-brand-short{display:inline}}
  #db-reading-actions [hidden]{display:none!important}
  body.db-focus-reading>header,body.db-focus-reading #db-mobile-reader-tools,
  body.db-focus-reading :is(#chapterVerseSelector,#directbible-verses,#directbible-chapters,#db-nt-source-notes,#source-credits,.project-footer,.lab-tools),
@@ -5212,7 +5560,7 @@ async function dbPlanRangePresentation(doc,item,session){
  .db-plan-compact #rangeReading .range-verse > :not(.db-plan-verse){display:none!important}
  #rangeReading .db-plan-verse{display:none}
  .db-plan-compact #rangeReading .db-plan-verse{display:inline!important}
- .db-plan-compact #rangeReading .audio-current .db-plan-verse{background:color-mix(in srgb,var(--accent) 26%,var(--paper));color:var(--ink)}
+ .db-plan-compact #rangeReading .audio-current .db-plan-verse{background:transparent}
  .db-plan-compact .layer-toggles,.db-plan-compact .db-ot-layer-grid fieldset[data-db-layers],.db-plan-compact #rangeManuscript,.db-plan-compact .db-inline-manuscript{display:none!important}
  `;
  doc.head.append(style);
@@ -6975,19 +7323,20 @@ function renderVerse(verse, index) {
 }
 
 const typographyFields={otHebrew:['hebrew','ot'],otGreek:['greek','ot'],otEnglish:['english','ot'],ntGreek:['greek','nt'],ntEnglish:['english','nt']};
+const chartEnglishFamilies=Object.fromEntries(Object.entries(bundledEnglishFonts).map(([k,f])=>[k,englishFontFamily(f)]));
 const familyOT={noto:'"Noto Serif",Georgia,serif',georgia:'Georgia,serif',sans:'"Noto Sans",system-ui,sans-serif',mono:'"DejaVu Sans Mono",monospace',sblh:'"SBL Hebrew","Noto Serif Hebrew",serif',gentium:'"Gentium Plus","Noto Serif",serif',sblg:'"SBL Greek","Noto Serif",serif'};
 const familyNT={gentium:'"Gentium Plus","Gentium Book Plus","Noto Serif",Georgia,serif',sbl:'"SBL Greek","Noto Serif",Georgia,serif',noto:'"Noto Serif",Georgia,serif',georgia:'Georgia,"Noto Serif",serif',times:'"Times New Roman","Liberation Serif","Noto Serif",serif',sans:'"Noto Sans",Arial,system-ui,sans-serif',mono:'"DejaVu Sans Mono",monospace',atkinson:'"Atkinson Hyperlegible",system-ui,sans-serif'};
 const defaultFonts={otHebrew:'"Noto Serif Hebrew",Georgia,serif',otGreek:'"Noto Serif",Georgia,serif',otEnglish:'Georgia,serif',ntGreek:'"Gentium Plus","Noto Serif",serif',ntEnglish:'Georgia,"Noto Serif",serif'};
-const appearanceStyle=document.createElement('style');appearanceStyle.textContent='@font-face{font-family:DBPhoenician;src:url("fonts/NotoSansPhoenician-Regular.ttf") format("truetype");font-display:swap} #db-christ-chart .db-paleo-line,#db-christ-chart .db-paleo-line button{font-family:DBPhoenician,"Noto Sans Phoenician",sans-serif!important} #db-christ-chart .native-fragment .layer-original[dir=rtl]{font-family:var(--cc-otHebrew);font-size:calc(1.5rem * var(--cc-otHebrew-scale,1))} #db-christ-chart .native-fragment .layer-original[lang=grc]{font-family:var(--cc-otGreek);font-size:calc(1.5rem * var(--cc-otGreek-scale,1))} #db-christ-chart [data-native-kind=mt] .native-fragment :is(.layer-direct,.layer-literal,.layer-transliteration),#db-christ-chart [data-native-kind=lxx] .native-fragment :is(.layer-direct,.layer-literal,.layer-transliteration){font-family:var(--cc-otEnglish);font-size:calc(1.15rem * var(--cc-otEnglish-scale,1))} #db-christ-chart [data-native-kind=nt] [data-layer=original] p{font-family:var(--cc-ntGreek);font-size:calc(1.5rem * var(--cc-ntGreek-scale,1))} #db-christ-chart [data-native-kind=nt] [data-layer]:not([data-layer=original]) p{font-family:var(--cc-ntEnglish);font-size:calc(1.15rem * var(--cc-ntEnglish-scale,1))}';page.append(appearanceStyle);
+const appearanceStyle=document.createElement('style');appearanceStyle.textContent=englishFontFaceCSS()+'@font-face{font-family:DBPhoenician;src:url("fonts/NotoSansPhoenician-Regular.ttf") format("truetype");font-display:swap} #db-christ-chart .db-paleo-line,#db-christ-chart .db-paleo-line button{font-family:DBPhoenician,"Noto Sans Phoenician",sans-serif!important} #db-christ-chart .native-fragment .layer-original[dir=rtl]{font-family:var(--cc-otHebrew);font-size:calc(1.5rem * var(--cc-otHebrew-scale,1))} #db-christ-chart .native-fragment .layer-original[lang=grc]{font-family:var(--cc-otGreek);font-size:calc(1.5rem * var(--cc-otGreek-scale,1))} #db-christ-chart [data-native-kind=mt] .native-fragment :is(.layer-direct,.layer-literal,.layer-transliteration),#db-christ-chart [data-native-kind=lxx] .native-fragment :is(.layer-direct,.layer-literal,.layer-transliteration){font-family:var(--cc-otEnglish);font-size:calc(1.15rem * var(--cc-otEnglish-scale,1))} #db-christ-chart [data-native-kind=nt] [data-layer=original] p{font-family:var(--cc-ntGreek);font-size:calc(1.5rem * var(--cc-ntGreek-scale,1))} #db-christ-chart [data-native-kind=nt] [data-layer]:not([data-layer=original]) p{font-family:var(--cc-ntEnglish);font-size:calc(1.15rem * var(--cc-ntEnglish-scale,1))}';page.append(appearanceStyle);
 const controls={};const scriptSelect=document.createElement('select');scriptSelect.id='cc-mt-script';for(const [v,label] of [['pointed','Pointed Hebrew / Aramaic'],['plain','Unpointed Hebrew / Aramaic'],['paleo','Paleo-Hebrew letters']])scriptSelect.add(new Option(label,v));const scriptLabel=document.createElement('label');scriptLabel.append('MT script',scriptSelect);$('appearance').append(scriptLabel);
 const greekScriptSelect=document.createElement('select');greekScriptSelect.id='cc-greek-script';greekScriptSelect.setAttribute('aria-label','Greek script');for(const [value,label] of greekScriptChoices)greekScriptSelect.add(new Option(label,value));const greekScriptLabel=document.createElement('label');greekScriptLabel.append('Greek script',greekScriptSelect);$('appearance').append(greekScriptLabel);
 appearanceStyle.textContent+=greekScriptCSS(new URL(greekFontPath,location.href).href)+' #db-christ-chart[data-db-greek-script=majuscule] :is([data-native-kind=lxx] .layer-original,[data-native-kind=nt] [data-layer=original] p),#db-christ-chart[data-db-greek-script=majuscule] :is([data-native-kind=lxx] .layer-original,[data-native-kind=nt] [data-layer=original] p) :is(span,button){font-family:DBManuscriptGreek,Georgia,serif!important}';
 function readStored(key){try{return JSON.parse(localStorage.getItem(key)||'{}')}catch{return {}}}
-for(const [field,[lang,testament]] of Object.entries(typographyFields)){let label=document.createElement('label'),select=document.createElement('select'),size=document.createElement('input');select.add(new Option('Original','default'));const family=testament==='nt'?familyNT:familyOT;for(const key of Object.keys(family))if(!(['sblh'].includes(key)&&lang!=='hebrew')&&!(['sbl','sblg'].includes(key)&&lang!=='greek'))select.add(new Option(key,key));size.type='range';size.min=75;size.max=175;size.step=5;size.value=100;size.setAttribute('aria-label',field+' size');label.append(field.replace(/^(ot|nt)/,p=>p.toUpperCase()+' ')+' font',select,size);$('appearance').append(label);controls[field]={select,size};for(const c of [select,size])c.addEventListener('input',()=>{applyAppearance();updateAppearanceRoute()})}
+for(const [field,[lang,testament]] of Object.entries(typographyFields)){let label=document.createElement('label'),select=document.createElement('select'),size=document.createElement('input');select.add(new Option('Original','default'));const family=testament==='nt'?familyNT:familyOT;for(const key of Object.keys(family))if(!(['sblh'].includes(key)&&lang!=='hebrew')&&!(['sbl','sblg'].includes(key)&&lang!=='greek'))select.add(new Option(key,key));if(lang==='english')for(const [key,label] of bundledEnglishChoices)select.add(new Option(label,key));size.type='range';size.min=75;size.max=175;size.step=5;size.value=100;size.setAttribute('aria-label',field+' size');label.append(field.replace(/^(ot|nt)/,p=>p.toUpperCase()+' ')+' font',select,size);$('appearance').append(label);controls[field]={select,size};for(const c of [select,size])c.addEventListener('input',()=>{applyAppearance();updateAppearanceRoute()})}
 const scriptNodes=new WeakMap();
 function applyAppearance(){
  page.dataset.dbGreekScript=greekScriptSelect.value;
- for(const [field,[lang,testament]] of Object.entries(typographyFields)){const {select,size}=controls[field],family=testament==='nt'?familyNT:familyOT;page.style.setProperty('--cc-'+field,family[select.value]||defaultFonts[field]);page.style.setProperty('--cc-'+field+'-scale',Number(size.value)/100)}
+ for(const [field,[lang,testament]] of Object.entries(typographyFields)){const {select,size}=controls[field],family=testament==='nt'?familyNT:familyOT;page.style.setProperty('--cc-'+field,(lang==='english'?chartEnglishFamilies[select.value]:null)||family[select.value]||defaultFonts[field]);page.style.setProperty('--cc-'+field+'-scale',Number(size.value)/100)}
  const mode=scriptSelect.value;for(const line of $('cards').querySelectorAll('[data-native-kind=mt] .layer-original')){line.classList.toggle('db-paleo-line',mode==='paleo');const walker=document.createTreeWalker(line,NodeFilter.SHOW_TEXT);for(let n=walker.nextNode();n;n=walker.nextNode()){const saved=scriptNodes.get(n),source=saved&&n.data===saved.last?saved.source:n.data,next=displayMTScript(source,mode);scriptNodes.set(n,{source,last:next});if(n.data!==next)n.data=next}}
 }
 function updateAppearanceRoute(){if($('verses').hidden)return;const sel=new URLSearchParams(location.hash.split('?')[1]||'').get('selection')||'';writeRoute(route(sel))}

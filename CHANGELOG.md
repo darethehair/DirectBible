@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.94] — 2026-12-28
+
+- Improve reading comfort in both Testaments: optional bundled Literata, EB Garamond and Atkinson Hyperlegible English fonts with preview and independent PDF/EPUB embedding; Comfortable/Compact vertical line spacing; 1–4 optional responsive Compact reading columns (single-column default); text-size controls through 400% for projection; subtle contrast-based narration emphasis; a full-chapter range Study/Compact switch that keeps the complete passage; and a minimal DirectBible wordmark in Focus mode. Native Scripture, recorded audio, manuscript rights and release safeguards unchanged.
+
 ## [0.3.93] — 2026-12-28
 
 - Extend the compact Settings and Summary header to every screen size. Add optional distraction-free Focus reading with an accessible exit control, and one-tap Study/Compact switching through the existing native modes. Maintain current passage, witness, expanded section state and the running or paused narration queue. Other modes remain accessible in Settings; preserve ranges and chronological assignments. No Scripture, recordings or rights changes.
