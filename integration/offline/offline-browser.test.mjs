@@ -135,9 +135,13 @@ try{
   await ff.getByText(/the earth was unseen and unprepared/i).filter({visible:true}).first().waitFor({timeout:30000});
   assert.equal(await q.evaluate(()=>navigator.onLine),false);
   const qs=ff.locator('#db-settings');if(!await qs.evaluate(x=>x.open))await qs.locator(':scope > summary').click();
-  const about=qs.getByRole('link',{name:'About DirectBible',exact:true});
-  const popPromise=q.waitForEvent('popup');await about.click();const pop=await popPromise;
-  try{await pop.getByRole('heading',{name:'Dedication',exact:true}).waitFor({timeout:30000});assert.match(await pop.locator('#dedication').innerText(),/Soli Deo Gloria/)}finally{await pop.close()}
+  await ff.locator('#db-home-top').click();await q.getByRole('link',{name:'About DirectBible',exact:true}).click();
+  const about=q.frameLocator('#db-resource-frame');
+  await about.getByRole('heading',{name:'Dedication',exact:true}).waitFor({timeout:30000});assert.match(await about.locator('#dedication').innerText(),/Soli Deo Gloria/);
+  await q.locator('#db-home').click();await q.locator('#open-resources').click();await q.locator('#db-resources').waitFor();
+  await q.locator('#resources-chart-oa').click();await q.locator('#oa-map .oa-stop').first().waitFor({timeout:30000});
+  await q.locator('#db-home').click();await q.locator('#resume').click();await ff.getByText(/the earth was formless and empty/i).filter({visible:true}).first().waitFor({timeout:30000});
+
   await assertOfflineBoundary(q);
   await q.goto(otRoot+'#verses?'+new URLSearchParams({ref:'Genesis 1:1, Jude 1:1',reading:'parallel',scroll:'off'}));
   await q.locator('#cc-selection').filter({hasText:/^2 distinct native verses/}).waitFor({timeout:30000});

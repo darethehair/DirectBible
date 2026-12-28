@@ -9,7 +9,7 @@ const roots=[
  {name:'NT',route:'#nt/john/3/16',settled:'John 3:16'},
  {name:'OT',route:'#ot/genesis/1/1?reading=mt',settled:'Genesis 1:1'}
 ];
-const common=['PDF / print','Bible statistics','Book connections','Reading plans','Chronological reading','Charts','Word Study / Concordance'];
+const common=['PDF / print','Bible statistics','Book connections','Charts','Word Study / Concordance'];
 export async function verifyFinalReaderParity(browser,root){
  for(const width of [1280,390]){
   const c=await browser.newContext({viewport:{width,height:850},hasTouch:width===390,colorScheme:width===390?'dark':'light',serviceWorkers:'block'});
@@ -31,31 +31,33 @@ export async function verifyFinalReaderParity(browser,root){
     }
     const toolbar=frame.locator('#db-reading-bar');
     const labels=await toolbar.locator('button:visible').evaluateAll(buttons=>buttons.map(b=>b.getAttribute('aria-label')||b.textContent.trim()));
-    assert.deepEqual(labels,['Previous passage','Picker','Play narration','Next passage'],name);
+    assert.deepEqual(labels,['Previous passage','Home','Picker','Play narration','Next passage'],name);
     // User-visible branding and labels only, never native identifiers or witness data.
     const lookup=frame.getByRole('textbox',{name:'Passage lookup',exact:true}).or(frame.getByRole('searchbox',{name:'Passage lookup',exact:true}));
     assert.equal(await lookup.count(),1,name+' shared accessible lookup label');
     assert.equal(await page.locator('#reader').evaluate(el=>el.contentDocument.title),(await page.title())+' · '+(name==='NT'?'New Testament':'Old Testament'));
-    const about=tools.getByRole('link',{name:'About DirectBible',exact:true});await about.waitFor();
-    assert.equal(await about.count(),1);assert.match(await about.getAttribute('href'),/credits\.html#dedication$/);
+    assert.equal(await tools.getByRole('link',{name:'About DirectBible',exact:true}).count(),0);
+    assert.equal(await tools.getByRole('button',{name:'Reading plans',exact:true}).count(),0);
     if(name==='NT')await frame.locator('#verseCard').getByText(settled,{exact:true}).first().waitFor();
     else await frame.getByRole('heading',{name:settled,exact:true}).first().waitFor();
     const savedRoute=await page.evaluate(()=>location.hash);
-    const popPromise=page.waitForEvent('popup');await about.click();const pop=await popPromise;
-    try{
-     await pop.getByRole('heading',{name:'Dedication',exact:true}).waitFor({timeout:30000});
-     assert.deepEqual(await pop.locator('#dedication p').allTextContents(),[
+    await frame.locator('#db-home-top').click();
+    await page.getByRole('link',{name:'About DirectBible',exact:true}).click();
+    const about=page.frameLocator('#db-resource-frame');
+    await about.getByRole('heading',{name:'Dedication',exact:true}).waitFor({timeout:30000});
+    assert.deepEqual(await about.locator('#dedication p').allTextContents(),[
       'Soli Deo Gloria — To God alone be the glory.',
       'To the glory of the Most High, and in gratitude for His Word.',
       'With appreciation for the generations of scribes, scholars, translators and faithful believers who have preserved and transmitted the Scriptures across the centuries.',
       'Dedicated to all who seek to understand the Scriptures faithfully, who treasure truth above tradition, and who approach the Word of God with humility, curiosity and reverence.',
       'DirectBible is offered freely in the hope of making the original languages of Scripture more accessible to everyone.',
       'May it serve as a window into His Word, never as a substitute for it, and may it draw its readers closer to Him.'
-     ]);
-     assert.equal(await pop.locator('#dedication').evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);
-     assert.equal(await pop.evaluate(()=>matchMedia('(prefers-color-scheme: dark)').matches),width===390);
-    }finally{await pop.close()}
-    assert.equal(await page.evaluate(()=>location.hash),savedRoute,name+' About must not interrupt reading');
+    ]);
+    assert.equal(await about.locator('#dedication').evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);
+    assert.equal(await about.locator('html').evaluate(el=>el.ownerDocument.defaultView.matchMedia('(prefers-color-scheme: dark)').matches),width===390);
+    await page.locator('#db-home').click();assert.equal(await page.locator('#last-passage').textContent(),settled);
+    await page.locator('#resume').click();await frame.locator('#db-settings').waitFor({timeout:60000});
+    await page.waitForFunction(route=>location.hash===route,savedRoute,{timeout:30000});
     if(name==='NT'){
      for(const id of ['#chapterView','#rangeView']){
       const labels=frame.locator(id+' .layer-toggles label');
@@ -113,13 +115,12 @@ export async function verifyFinalReaderParity(browser,root){
     }
     // The new shared chronological entry uses the existing sequence, not an
     // NT-only parallel plan or an invented approximate order.
-    await frame.locator('#db-chronological-link').click();
-    await page.waitForFunction(scope=>location.hash.startsWith('#plans/sequence?')&&new URLSearchParams(location.hash.split('?')[1]).get('scope')===scope,name.toLowerCase(),{timeout:30000});
+    await frame.locator('#db-home-top').click();await page.locator('#open-resources').click();await page.locator('#resources-chronological').click();
     const plan=page.frameLocator('#db-plan-frame');
-    await plan.locator('#mode').waitFor({timeout:30000});
+    await plan.locator('#mode').waitFor({timeout:30000});await plan.locator('#scope').selectOption(name.toLowerCase());
     await page.waitForFunction(scope=>{const d=document.querySelector('#db-plan-frame')?.contentDocument;return d?.getElementById('mode')?.value==='sequence'&&d?.getElementById('scope')?.value===scope},name.toLowerCase(),{timeout:30000});
     assert.equal(await plan.locator('#scope').inputValue(),name.toLowerCase());
-    await plan.locator('#leave').click();await frame.locator('#db-settings').waitFor({timeout:30000});
+    await plan.locator('#leave').click();await page.locator('#db-resources').waitFor();await page.locator('#db-home').click();await page.locator('#resume').click();await frame.locator('#db-settings').waitFor({timeout:30000});
     console.log(width,name,'FINAL parity common tools, root reference, toolbar, terminology, chronology and copy affordance');
    }
    // Regression: an auxiliary textual variant must not bleed into SBLGNT

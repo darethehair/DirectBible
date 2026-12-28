@@ -2,6 +2,11 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.90] — 2026-12-27
+
+- Add an independent Tools & Resources entry on Home with concordance, reading plans, chronological reading, About, 15 chart destinations and Preferences. Open resources before any passage loads; retain contextual maps, word study, statistics, connections and exports inside the reader.
+- Add Home navigation in both Testaments and resource screens, preserving the actual last reading selection and direct links. Keep Quick picker. Remove the redundant intro skip control; retain the persistent setting under collapsible Preferences and immediate navigation/reduced-motion behavior.
+
 ## [0.3.89] — 2026-12-27
 
 - Refine Joshua allotments into adjoining approximate areas rather than excessive overlapping envelopes. Preserve underlying relief, hatched Simeon inside Judah, separately assigned town markers, shared dashed uncertain boundaries, native verse links and offline navigation. No Scripture or audio changes.

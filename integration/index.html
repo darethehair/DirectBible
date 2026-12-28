@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.89">
+<meta name="directbible-version" content="0.3.90">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -68,8 +68,6 @@ body:has(#startup:not([hidden])){overflow-x:hidden}
 #startup .db-intro-panel.db-intro-playing .db-intro-modern{animation:db-intro-modern-in 1.5s 4.1s ease-in-out both}
 #startup .db-intro-panel.db-intro-playing .db-intro-word{animation:db-intro-word .8s 3.45s ease-out both}
 #startup .db-intro-panel.db-intro-ending{animation:db-intro-end .45s ease-out both}
-#startup .db-intro-panel .db-intro-skip{margin:.8rem auto 0;min-height:44px;border-color:#d9bf86;color:#f7eddb;background:#26374c;font-size:.78rem;padding:.35rem .7rem}
-#startup .db-intro-panel .db-intro-skip:focus-visible{outline:2px solid #f7eddb;outline-offset:3px}
 #startup .db-intro-options{display:flex;align-items:center;justify-content:center;gap:.45rem .8rem;flex-wrap:wrap;font-size:.76rem;color:var(--ink);margin:.25rem 0 .3rem}
 #startup .db-intro-options label{display:flex;align-items:center;min-height:44px;gap:.3rem}
 #startup:has(#db-intro-panel:not([hidden]))>.welcome-emblem,#startup:has(#db-intro-panel:not([hidden]))>h1,#startup:has(#db-intro-panel:not([hidden]))>.welcome-subtitle,#startup:has(#db-intro-panel:not([hidden]))>.welcome-line,#startup:has(#db-intro-panel:not([hidden]))>.welcome-divider,#startup:has(#db-intro-panel:not([hidden]))>.welcome-languages{display:none}
@@ -82,9 +80,25 @@ body:has(#startup:not([hidden])){overflow-x:hidden}
 @keyframes db-intro-word{from{text-shadow:none}to{text-shadow:0 0 9px #d9bf8680;color:#fff2c9}}
 @keyframes db-intro-end{from{opacity:1}to{opacity:0}}
 @media(max-width:480px){#startup:has(#db-intro-panel:not([hidden])){padding:.75rem}#startup .db-intro-panel{padding:.8rem .5rem}#startup .db-intro-panel .db-intro-script{min-height:2.15rem}#startup .db-intro-panel .db-intro-passage{margin-block:.25rem}}
-@media(max-height:650px){#startup .db-intro-panel{padding:.6rem .5rem}#startup .db-intro-panel .db-intro-passage{gap:.15rem;margin-block:.18rem}#startup .db-intro-panel .db-intro-script{min-height:1.95rem;font-size:clamp(1rem,3vw,1.45rem)}#startup .db-intro-panel .db-intro-brand{margin:.4rem 0 .1rem}#startup .db-intro-panel .db-intro-rule{margin:.22rem auto}#startup .db-intro-panel .db-intro-skip{margin:.5rem auto 0}}
+@media(max-height:650px){#startup .db-intro-panel{padding:.6rem .5rem}#startup .db-intro-panel .db-intro-passage{gap:.15rem;margin-block:.18rem}#startup .db-intro-panel .db-intro-script{min-height:1.95rem;font-size:clamp(1rem,3vw,1.45rem)}#startup .db-intro-panel .db-intro-brand{margin:.4rem 0 .1rem}#startup .db-intro-panel .db-intro-rule{margin:.22rem auto}}
 @media(prefers-reduced-motion:reduce){#startup .db-intro-panel * ,#startup .db-intro-panel{animation:none!important;transform:none!important}#startup .db-intro-panel .db-intro-ancient,#startup .db-intro-panel .db-intro-modern{opacity:1!important;grid-area:auto}}
 
+
+#startup .choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+#startup .choices button{height:10.8rem}
+#db-resource-nav{width:100%;margin:0;flex:0 0 auto;display:flex;justify-content:center;gap:.5rem;align-items:center;padding:.35rem .7rem;border-bottom:1px solid var(--line);background:var(--paper)}
+#db-resource-nav button{min-height:44px}
+#db-resources{flex:1;min-height:0;overflow:auto;padding:clamp(.7rem,3vw,1.5rem);width:min(100%,65rem);margin:auto}
+#db-resources h1{font:600 clamp(1.5rem,4vw,2.3rem) Georgia,serif;margin:.35rem 0}
+#db-resources h2{font:650 1.15rem system-ui;margin:1.1rem 0 .5rem}
+#db-resources .db-resources-heading p{margin:.4rem 0 1rem;opacity:.85}
+#db-resources .db-resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+#db-resources .db-resource-grid button{display:flex;flex-direction:column;align-items:flex-start;text-align:start;gap:.35rem;padding:.8rem;min-height:4.5rem;border-radius:10px;line-height:1.3}
+#db-resources .db-resource-grid button strong{font-size:.98rem}
+#db-resources .db-resource-grid button small{color:var(--ink);font-size:.79rem}
+#db-resources .db-resource-preferences{margin:.65rem 0;padding:.55rem .75rem;border:1px solid var(--line);border-radius:10px;background:var(--paper)}#db-resources .db-resource-preferences label{display:flex;align-items:center;gap:.5rem;min-height:44px}#db-resources .db-resource-preferences small{font-weight:400}#db-resources button:focus-visible,#db-resource-nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#db-resource-frame{flex:1;min-height:0;width:100%;border:0}
+@media(max-width:520px){#startup .choices{grid-template-columns:1fr;gap:.4rem;margin:.65rem 0}#startup .choices button,#startup:has(#db-intro-panel:not([hidden])) .choices button{height:auto;min-height:55px;display:grid;grid-template-columns:34px 1fr;column-gap:.65rem;row-gap:0;text-align:left;align-items:center;padding:.4rem .7rem}#startup .choices svg{grid-column:1;grid-row:1/3;width:1.65rem;height:1.65rem;margin:0}#startup .choices strong{grid-column:2;grid-row:1;font-size:.93rem}#startup .choices span{grid-column:2;grid-row:2;font-size:.8rem}#startup .choices small{display:none}#db-resources .db-resource-grid{grid-template-columns:1fr}}
 </style>
 <main id="startup"><div class="welcome-emblem" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 14C18 9 10 9 5 11v25c7-2 13-1 19 3 6-4 12-5 19-3V11c-5-2-13-2-19 3Zm0 0v25M10 17c4-.5 7 .3 10 2M10 22c4-.5 7 .3 10 2M10 27c4-.5 7 .3 10 2M28 19c3-1.7 6-2.5 10-2M28 24c3-1.7 6-2.5 10-2M28 29c3-1.7 6-2.5 10-2M24 4v5M17 6l3 4M31 6l-3 4"/></svg></div><h1>DirectBible</h1><small class="welcome-subtitle">AI Direct Bible Translation</small><p class="welcome-line">Explore Scripture through its original languages.</p><div class="welcome-divider" aria-hidden="true">◆</div><section id="db-intro-panel" class="db-intro-panel" aria-label="Scripture introduction" hidden>
  <div class="db-intro-passage">
@@ -106,12 +120,9 @@ body:has(#startup:not([hidden])){overflow-x:hidden}
  </div>
  <p class="db-intro-brand db-intro-reveal" style="--intro-delay:5.8s">DirectBible</p>
  <p class="db-intro-dedication db-intro-reveal" style="--intro-delay:6.3s" lang="la">SOLI DEO GLORIA</p>
- <button class="db-intro-skip" id="db-intro-skip" type="button">Skip introduction</button>
 </section>
-<div class="choices" id="startup-choices"><button id="resume" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v15M12 5C9 2 4 3 2 4v15c4-2 8-1 10 1 2-2 6-3 10-1V4c-2-1-7-2-10 1Z"/></svg><strong>Continue reading</strong><span id="last-passage">John 1:1</span><small>Last selection</small></button><button id="quick-picker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg><strong>Quick picker</strong><span>Choose passage</span><small>Entire Bible</small></button></div><div class="welcome-languages"><span lang="he" dir="rtl">עברית</span><span aria-hidden="true">·</span><span lang="arc" dir="rtl">ארמית</span><span aria-hidden="true">·</span><span lang="grc">Ἑλληνική</span><span aria-hidden="true">·</span><span>English</span></div><div class="db-intro-options" id="db-intro-options">
- <label><input id="db-intro-disabled" type="checkbox">Disable startup introduction</label>
-</div>
-<small class="welcome-version">Study edition</small><a class="welcome-about" href="credits.html#dedication" target="_blank" rel="noopener noreferrer">About DirectBible</a><section id="picker" hidden><button id="picker-back">← Back</button><h2 id="picker-title"></h2><form id="picker-lookup"><label for="picker-reference">Scripture lookup</label><input id="picker-reference" maxlength="2000" placeholder="Isaiah 7:14, Matthew 1:23" required><button>Go</button></form><p id="picker-lookup-status" role="status"></p><div id="picker-grid"></div></section></main><header hidden><div class="brand"><span class="mark">DB</span><div><strong>DirectBible</strong><small id="db-shell-version">AI Direct Bible Translation</small></div><nav aria-label="Testament"><button id="ot" aria-pressed="false">Old Testament</button><button id="nt" aria-pressed="true">New Testament</button></nav></div><div class="toolbar"><label>Theme <select id="shared-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Width <select id="shared-width"><option value="standard">Standard</option><option value="wide">Wide</option><option value="full">Full</option></select></label><details id="shared-fonts"><summary>Fonts</summary><label>Greek <select id="shared-greek"><option value="default">Original</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option><option value="gentium">Gentium</option><option value="sbl">SBL Greek</option></select></label> <label>English <select id="shared-english"><option value="default">Original</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option></select></label></details><details id="shared-layers"><summary>Text layers</summary><label><input type="checkbox" id="shared-original" checked> Original</label> <label><input type="checkbox" id="shared-transliteration" checked> Transliteration</label> <label><input type="checkbox" id="shared-literal" checked> Literal English</label> <label><input type="checkbox" id="shared-direct" checked> Direct English</label></details><form id="lookup"><input id="reference" aria-label="Bible reference" placeholder="Genesis 1:1, John 3:16" required><button>Go</button></form><span id="lookup-status" role="status"></span></div></header>
+<div class="choices" id="startup-choices"><button id="resume" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v15M12 5C9 2 4 3 2 4v15c4-2 8-1 10 1 2-2 6-3 10-1V4c-2-1-7-2-10 1Z"/></svg><strong>Continue reading</strong><span id="last-passage">John 1:1</span><small>Last selection</small></button><button id="quick-picker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg><strong>Quick picker</strong><span>Choose passage</span><small>Entire Bible</small></button><button id="open-resources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><strong>Tools &amp; Resources</strong><span>Explore Scripture</span><small>Charts, plans &amp; more</small></button></div><div class="welcome-languages"><span lang="he" dir="rtl">עברית</span><span aria-hidden="true">·</span><span lang="arc" dir="rtl">ארמית</span><span aria-hidden="true">·</span><span lang="grc">Ἑλληνική</span><span aria-hidden="true">·</span><span>English</span></div>
+<small class="welcome-version">Study edition</small><a class="welcome-about" href="#resources/about">About DirectBible</a><section id="picker" hidden><button id="picker-back">← Back</button><h2 id="picker-title"></h2><form id="picker-lookup"><label for="picker-reference">Scripture lookup</label><input id="picker-reference" maxlength="2000" placeholder="Isaiah 7:14, Matthew 1:23" required><button>Go</button></form><p id="picker-lookup-status" role="status"></p><div id="picker-grid"></div></section></main><nav id="db-resource-nav" aria-label="App navigation" hidden><button id="db-home" type="button">Home</button><button id="db-resources-back" type="button">Tools &amp; Resources</button></nav><main id="db-resources" hidden aria-labelledby="db-resources-title"><div class="db-resources-heading"><h1 id="db-resources-title" tabindex="-1">Tools &amp; Resources</h1><p>Explore Scripture without opening a reading passage.</p></div><div class="db-resource-grid"><button type="button" id="resources-search" data-resource="search"><strong>Word Study / Concordance</strong><small>Whole-Bible search across the Greek NT, MT, LXX and Isaiah Scroll</small></button><button type="button" id="resources-plans" data-resource="#plans?scope=bible"><strong>Reading plans</strong><small>Plan your daily reading, at your own pace</small></button><button type="button" id="resources-chronological" data-resource="#plans/sequence?scope=bible"><strong>Chronological reading</strong><small>Follow the biblical sequence</small></button><button type="button" id="resources-about" data-resource="#resources/about"><strong>About DirectBible</strong><small>Dedication, project information and sources</small></button></div><details id="db-intro-options" class="db-resource-preferences"><summary>Preferences</summary><label><input id="db-intro-disabled" type="checkbox"> Disable startup introduction</label><small>Applies to future fresh launches. Navigation is always available while the introduction plays.</small></details><h2>Charts</h2><div class="db-resource-grid"><button type="button" id="resources-chart-dn" data-resource="#charts/divine-names"><strong>Divine Names &amp; Titles</strong><small>Names and titles in the original languages</small></button><button type="button" id="resources-chart-jerusalem" data-resource="#charts/jerusalem"><strong>Historical Jerusalem</strong><small>Places and periods in the city’s history</small></button><button type="button" id="resources-chart-oa" data-resource="#charts/ot-atlas"><strong>Old Testament Atlas</strong><small>Places, journeys and historical tribal overlays</small></button><button type="button" id="resources-chart-nt-atlas" data-resource="#resources/nt-atlas"><strong>New Testament Atlas</strong><small>Regional maps and journeys</small></button><button type="button" id="resources-chart-nt-timeline" data-resource="#resources/nt-timeline"><strong>New Testament Timeline</strong><small>Native historical chronology</small></button><button type="button" id="resources-chart-g" data-resource="#charts/genealogies"><strong>Genealogies of Jesus</strong><small>Matthew and Luke’s family lines</small></button><button type="button" id="resources-chart-hc" data-resource="#charts/hebrew-calendar"><strong>Hebrew Calendar &amp; Festivals</strong><small>Months, seasons and festivals</small></button><button type="button" id="resources-chart-gf" data-resource="#charts/genesis-genealogies"><strong>Genesis Genealogies</strong><small>Hebrew and Greek lifespan timelines</small></button><button type="button" id="resources-chart-fp" data-resource="#charts/family-profiles"><strong>Biblical Families &amp; People</strong><small>Named families and witness-specific relationships</small></button><button type="button" id="resources-chart-hs" data-resource="#charts/historical-scripts"><strong>Historical Scripts &amp; Manuscripts</strong><small>Historic writing systems</small></button><button type="button" id="resources-chart-cc" data-resource="#charts/christ"><strong>Christ in the Scriptures</strong><small>Prophecies and fulfillment connections</small></button><button type="button" id="resources-chart-qc" data-resource="#charts/ot-quotations"><strong>OT Quotations in the NT</strong><small>Quoted passages and their sources</small></button><button type="button" id="resources-chart-kp" data-resource="#charts/kings-prophets"><strong>Kings &amp; Prophets</strong><small>Reigns and prophetic transitions</small></button><button type="button" id="resources-chart-wh" data-resource="#charts/world-history"><strong>Biblical History in World Context</strong><small>Scripture alongside dated events and rulers</small></button><button type="button" id="resources-chart-bm" data-resource="#charts/manuscripts"><strong>Biblical Manuscripts</strong><small>Compare the manuscript witnesses through time</small></button></div><p id="db-resource-status" role="status"></p></main><iframe id="db-resource-frame" hidden title="DirectBible resource"></iframe><header hidden><div class="brand"><span class="mark">DB</span><div><strong>DirectBible</strong><small id="db-shell-version">AI Direct Bible Translation</small></div><nav aria-label="Testament"><button id="ot" aria-pressed="false">Old Testament</button><button id="nt" aria-pressed="true">New Testament</button></nav></div><div class="toolbar"><label>Theme <select id="shared-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Width <select id="shared-width"><option value="standard">Standard</option><option value="wide">Wide</option><option value="full">Full</option></select></label><details id="shared-fonts"><summary>Fonts</summary><label>Greek <select id="shared-greek"><option value="default">Original</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option><option value="gentium">Gentium</option><option value="sbl">SBL Greek</option></select></label> <label>English <select id="shared-english"><option value="default">Original</option><option value="noto">Noto Serif</option><option value="georgia">Georgia / serif</option><option value="sans">Sans-serif</option><option value="mono">Monospace</option></select></label></details><details id="shared-layers"><summary>Text layers</summary><label><input type="checkbox" id="shared-original" checked> Original</label> <label><input type="checkbox" id="shared-transliteration" checked> Transliteration</label> <label><input type="checkbox" id="shared-literal" checked> Literal English</label> <label><input type="checkbox" id="shared-direct" checked> Direct English</label></details><form id="lookup"><input id="reference" aria-label="Bible reference" placeholder="Genesis 1:1, John 3:16" required><button>Go</button></form><span id="lookup-status" role="status"></span></div></header>
 <iframe hidden id="reader" title="Original Bible reader"></iframe>
 <script>
 // One authoritative application version, independent of the pinned reader versions.
@@ -2710,7 +2721,7 @@ function installReadingControls(){
  const prev=button('←',()=>step(-1));prev.id='db-previous';prev.setAttribute('aria-label','Previous passage');prev.title='Previous passage';
  const next=button('→',()=>step(1));next.id='db-next';next.setAttribute('aria-label','Next passage');next.title='Next passage';
  const center=doc.createElement('div');center.id='db-reading-actions';
- const picker=button('Picker',returnToPicker);picker.id='db-picker-top';center.append(picker);
+ const home=button('Home',dbGoHome);home.id='db-home-top';const picker=button('Picker',returnToPicker);picker.id='db-picker-top';center.append(home,picker);
  const feedback=doc.createElement('span');feedback.id='db-reading-feedback';feedback.setAttribute('role','status');bar.append(prev,center,next,feedback);header.after(bar);
  const settings=doc.createElement('details');settings.id='db-settings';const summary=doc.createElement('summary');summary.textContent='Settings & tools';
  if(!controls.id)controls.id='db-native-controls';controls.before(settings);settings.append(summary,controls);
@@ -2747,11 +2758,9 @@ function installReadingControls(){
    lookupInput.addEventListener('keydown',e=>{if(e.key==='Enter')grouped(e)},true);
   }
  }
- const tools=doc.createElement('div');tools.id='db-settings-tools';tools.setAttribute('role','group');tools.setAttribute('aria-label','Tools and resources');
- const label=doc.createElement('div');label.className='db-settings-label';label.textContent='Tools & resources';tools.append(label);settings.append(tools);
- const about=doc.createElement('a');about.id='db-about';about.href=new URL('credits.html#dedication',location.href).href;
- about.target='_blank';about.rel='noopener noreferrer';about.textContent='About DirectBible';
- about.className='db-about-link';tools.append(about);
+ const tools=doc.createElement('div');tools.id='db-settings-tools';tools.setAttribute('role','group');tools.setAttribute('aria-label','Passage tools');
+ const label=doc.createElement('div');label.className='db-settings-label';label.textContent='Passage tools';tools.append(label);settings.append(tools);
+ // About and global reading-plan entry points live in the Home resource hub.
  style.textContent+='\n#db-settings-tools .db-about-link{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;color:var(--accent);border:1px solid var(--line,currentColor);border-radius:7px;padding:.45rem .65rem;font:inherit;text-decoration:none}#db-settings-tools .db-about-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}#db-nt-source-notes{width:calc(100% - 2 * var(--db-gutter));max-width:calc(var(--db-width) - 2 * var(--db-gutter));margin:1rem auto;color:var(--ink)}#db-nt-source-notes>summary{cursor:pointer}';
  const mini=doc.getElementById('db-ot-audio-dock'),otAudio=doc.getElementById('db-ot-listen-dock');if(mini)center.append(mini);if(otAudio)settings.append(otAudio);
  const duplicates=doc.createElement('style');duplicates.id='db-hide-duplicate-navigation';duplicates.textContent='.verse-nav,.chapter-nav,.passage-nav{display:none!important}';doc.head.append(duplicates);
@@ -4034,7 +4043,7 @@ function dbBeginGroupedLookup(ref,readingOverride=null){
  const q=new URLSearchParams({ref:ref.trim(),reading:['mt','lxx','parallel'].includes(reading)?reading:'parallel'});
  writeRoute('#verses?'+q);applyRoute();return true;
 }
-function openReader(key){startup.hidden=true;reader.hidden=false;choose(key)}
+function openReader(key){dbResourceMode=false;hideChartPages();startup.hidden=true;reader.hidden=false;choose(key)}
 document.getElementById('resume').onclick=()=>{
  if(last.hash){
    if(last.key==='ot')resumePending={hash:last.hash,reading:new URLSearchParams(last.hash.slice(1)).get('reading')||'parallel'};
@@ -4110,7 +4119,7 @@ async function renderNativeChoices(){
  }
  if(pickerStage===stage)document.getElementById('picker-title').textContent='Reader not ready. Go back and retry.';
 }
-function returnToPicker(){remember();routePending=null;writeRoute('#picker');document.getElementById('last-passage').textContent=last.label;reader.hidden=true;startup.hidden=false;pickerStage=0;renderPicker()}
+function returnToPicker(){remember();dbResourceMode=false;hideChartPages();routePending=null;writeRoute('#picker');document.getElementById('last-passage').textContent=last.label;reader.hidden=true;startup.hidden=false;pickerStage=0;renderPicker()}
 document.getElementById('quick-picker').onclick=()=>{writeRoute('#picker');pickerStage=0;renderPicker()};
 document.getElementById('picker-back').onclick=()=>{if(pickerStage===0){picker.hidden=true;document.getElementById('startup-choices').hidden=false;pickerStage=-1;writeRoute('',true)}else if(pickerStage===3){pickerStage=2;renderNativeChoices()}else{pickerStage--;renderPicker()}};
 
@@ -4153,13 +4162,15 @@ document.getElementById('lookup').addEventListener('submit',async e=>{
 // Top-level shareable navigation. The embedded reader remains the source of passage state.
 let routeApplying=false,routePending=null,routeSerial=0,routeCandidate='',routeCandidateAt=0,routeObservedHash=location.hash;
 const chartRoutes=new Map();
+let dbResourceMode=false;
 const bookSlug=name=>name.toLowerCase().replace(/\s+/g,'-');
 function writeRoute(hash,replace=false){
  if(routeApplying||location.hash===hash)return;
  // Concordance is a modal history entry on the current reader/picker URL.
  // Reader route normalization must not create an extra Back step or erase it.
  const wordSearch=history.state?.dbWordSearch===true&&document.getElementById('db-word-search')?.open;
- history[replace||wordSearch?'replaceState':'pushState'](wordSearch?history.state:null,'',location.pathname+hash);routeObservedHash=hash;
+ const fromHub=dbResourceMode&&/^#(?:resources|charts|plans|verses)(?:[/?]|$)/.test(hash);
+ history[replace||wordSearch?'replaceState':'pushState'](wordSearch?history.state:fromHub?{dbResource:true}:null,'',location.pathname+hash);routeObservedHash=hash;
 }
 // Explicit display parameters make shared passages reproducible. Missing or
 // invalid parameters preserve the reader's existing preferences.
@@ -4739,7 +4750,60 @@ function nativeReplace(url){
   if(same){w.history.replaceState(null,'',target.href);w.location.reload()}else w.location.replace(target.href);
  }catch{reader.src=target.href}
 }
-function hideChartPages(){for(const id of ['db-plan-frame','divine-names-page','db-jerusalem','db-genealogies','db-calendar','db-genesis-family','db-family-profiles','db-historical-scripts','db-quotations','db-kings-prophets','db-world-history','db-biblical-manuscripts','db-christ-chart','db-ot-atlas']){const el=document.getElementById(id);if(el)el.hidden=true}}
+function hideChartPages(){for(const id of ['db-resources','db-resource-frame','db-plan-frame','divine-names-page','db-jerusalem','db-genealogies','db-calendar','db-genesis-family','db-family-profiles','db-historical-scripts','db-quotations','db-kings-prophets','db-world-history','db-biblical-manuscripts','db-christ-chart','db-ot-atlas']){const el=document.getElementById(id);if(el)el.hidden=true}}
+const dbResources=document.getElementById('db-resources'),dbResourceFrame=document.getElementById('db-resource-frame'),dbResourceNav=document.getElementById('db-resource-nav');
+function dbSyncHomeNav(){dbResourceNav.hidden=!reader.hidden||!startup.hidden;document.getElementById('db-resources-back').hidden=!dbResources.hidden}
+function dbGoHome(){if(!reader.hidden)remember();dbResourceMode=false;writeRoute('');applyRoute();document.getElementById('resume').focus({preventScroll:true})}
+function dbGoResources(){if(!reader.hidden)remember();dbResourceMode=true;writeRoute('#resources');applyRoute();document.getElementById('db-resources-title').focus({preventScroll:true})}
+function dbReturnToResources(){if(dbResourceMode||!active){dbGoResources();return true}return false}
+function dbOpenResourcePath(parts){
+ hideChartPages();reader.hidden=true;startup.hidden=true;picker.hidden=true;pickerStage=-1;
+ if(['about','nt-atlas','nt-timeline'].includes(parts[1])){
+  const destinations={about:['credits.html#dedication','About DirectBible'],'nt-atlas':['nt/geography/nt.html?embed=1','New Testament Atlas'],'nt-timeline':['nt/timeline/index.html','New Testament Timeline']};
+  const [target,title]=destinations[parts[1]];dbResourceFrame.title=title;
+  if(dbResourceFrame.getAttribute('src')!==target)dbResourceFrame.setAttribute('src',target);
+  dbResourceFrame.hidden=false;
+ }else{dbResources.hidden=false;dbResources.scrollTop=0}
+}
+// Native NT geography/timeline links stay in the unified reader when they
+// identify an exact verse; the actual native atlas itself is unchanged.
+dbResourceFrame.addEventListener('load',()=>{
+ try{const d=dbResourceFrame.contentDocument;const url=new URL(dbResourceFrame.contentWindow.location.href);
+ if(!url.pathname.includes('/nt/'))return;
+ d.addEventListener('click',event=>{
+  if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  const a=event.target.closest?.('a[href]');if(!a)return;
+  const target=new URL(a.href,url);if(target.origin!==location.origin)return;
+  const ntBase=new URL('nt/',location.href).pathname;
+  if(target.pathname===ntBase||target.pathname===ntBase+'index.html'){
+   const m=/^#([a-z0-9]+)\.(\d+)\.(\d+)$/.exec(target.hash),book=m&&ntBooks.find(n=>n.toLowerCase().replace(/\s/g,'')===m[1]);
+   event.preventDefault();if(book){writeRoute('#nt/'+bookSlug(book)+'/'+m[2]+'/'+m[3]);applyRoute()}else dbGoHome();
+  }else if(target.pathname===ntBase+'timeline/index.html'){
+   event.preventDefault();dbResourceMode=true;writeRoute('#resources/nt-timeline');applyRoute();
+  }
+ },true);
+ }catch{}
+});
+document.getElementById('db-home').onclick=dbGoHome;
+document.getElementById('db-resources-back').onclick=dbGoResources;
+document.getElementById('open-resources').onclick=dbGoResources;
+document.querySelector('.welcome-about').addEventListener('click',e=>{e.preventDefault();dbResourceMode=true;writeRoute('#resources/about');applyRoute()});
+dbResources.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-resource]');if(!b)return;
+ const target=b.dataset.resource;
+ if(target==='search'){
+  const status=document.getElementById('db-resource-status');status.textContent='';
+  const deadline=Date.now()+4000;while(!window.dbOpenWordSearch&&Date.now()<deadline)await new Promise(r=>setTimeout(r,75));
+  if(window.dbOpenWordSearch){window.dbOpenWordSearch();return}
+  status.textContent='Word Study unavailable. Prepare the offline app resources or reconnect and retry.';return
+ }
+ dbResourceMode=true;
+ if(target.startsWith('#plans'))dbPlanReturn='#resources';
+ writeRoute(target);applyRoute();
+});
+const navObserver=new MutationObserver(dbSyncHomeNav);
+for(const el of [reader,startup,dbResources])navObserver.observe(el,{attributes:true,attributeFilter:['hidden']});
+dbSyncHomeNav();
 const dbPlanFrame=document.createElement('iframe');
 dbPlanFrame.id='db-plan-frame';dbPlanFrame.title='Bible reading plans';dbPlanFrame.hidden=true;
 dbPlanFrame.style.cssText='width:100%;flex:1;min-height:0;border:0';
@@ -4990,20 +5054,13 @@ window.addEventListener('message',e=>{
  }
  if(e.data?.kind==='db-plan-play'){dbBeginPlanPlayback(e.data.queue,e.data.plan);return}
  if(e.data?.kind==='db-plan-leave'){
-  writeRoute(dbPlanReturn||'#picker');applyRoute();
+  writeRoute(dbPlanReturn||(dbResourceMode?'#resources':'#picker'));applyRoute();
  }
 });
 reader.addEventListener('load',()=>{try{
  const d=reader.contentDocument,bar=d.getElementById('db-settings-tools');
- if(!bar||d.getElementById('db-reading-plans-link'))return;
- const button=d.createElement('button');button.id='db-reading-plans-link';button.type='button';button.textContent='Reading plans';
- button.onclick=()=>{
-  remember();dbPlanReturn=routeCandidate||location.hash;const hash='#plans?scope='+active;
-  writeRoute(hash);dbOpenPlans(hash);
- };bar.append(button);
- const chronological=d.createElement('button');chronological.id='db-chronological-link';chronological.type='button';chronological.textContent='Chronological reading';
- chronological.onclick=()=>{remember();dbPlanReturn=routeCandidate||location.hash;const hash='#plans/sequence?scope='+active;writeRoute(hash);dbOpenPlans(hash)};
- bar.append(chronological);
+ if(!bar)return;
+ // The global plans and chronological reader are launched from Home.
  if(active==='nt'){
   // The unified reading tools supersede the preserved NT-only controls.
   // Keep the original DOM nodes/data intact for the native reader internals.
@@ -5020,13 +5077,15 @@ function applyRoute(){
  const hash=location.hash.slice(1);const [path,query='']=hash.split('?');const parts=path.split('/');const q=new URLSearchParams(query);
  routeApplying=true;
  try{
-  if(!path||path==='picker'){
-   hideChartPages();reader.hidden=true;startup.hidden=false;pickerStage=path==='picker'?0:-1;
+  dbResourceMode=path.startsWith('resources')||(history.state?.dbResource===true&&/^(?:charts|plans|verses)(?:[/?]|$)/.test(path));
+  if(!path||path==='home'||path==='picker'){
+   hideChartPages();reader.hidden=true;startup.hidden=false;document.getElementById('last-passage').textContent=last.label;pickerStage=path==='picker'?0:-1;
    if(path==='picker')renderPicker();else{picker.hidden=true;document.getElementById('startup-choices').hidden=false}
    return;
   }
+  if(parts[0]==='resources'){dbOpenResourcePath(parts);return}
   if(path==='verses'&&q.has('ref')){pickerStage=-1;chartRoutes.get('verses')?.();return}
-  if(parts[0]==='plans'&&(!parts[1]||parts[1]==='sequence')){pickerStage=-1;dbOpenPlans(location.hash);return}
+  if(parts[0]==='plans'&&(!parts[1]||parts[1]==='sequence')){pickerStage=-1;if(dbResourceMode||!active)dbPlanReturn='#resources';dbOpenPlans(location.hash);return}
   if(parts[0]==='charts'&&chartRoutes.has(parts[1])){
    hideChartPages();pickerStage=-1;picker.hidden=true;
    chartRoutes.get(parts[1])(parts[2]||'');return;
@@ -5177,7 +5236,7 @@ page.innerHTML=`<style>
 @media(max-width:600px){#divine-names-page .dn-person-catalogue{padding:.6rem}#divine-names-page .dn-name-links button,#divine-names-page .dn-name-chips button{min-height:44px}}
 
 </style><div class="dn-wrap">
-<div class="dn-top"><span class="dn-kicker">DirectBible · Study reference</span><button id="dn-close" type="button">← Return to Bible</button></div>
+<div class="dn-top"><span class="dn-kicker">DirectBible · Study reference</span><button id="dn-close" type="button">← Back</button></div>
 <h1 id="divine-title">Divine Names &amp; Titles</h1><p>Explore how the names, titles and designations of God travel through Hebrew, Aramaic, Septuagint Greek, New Testament Greek and English. Select a term in the map to read its explanation and search Scripture.</p>
 <section class="dn-map" aria-label="Overview relationship map"><h2 style="margin-top:0">The relationships at a glance</h2><div class="dn-map-scroll"><svg class="dn-diagram" id="dn-map" viewBox="0 0 900 520" aria-label="Hebrew, Aramaic, Greek and English divine designation relationships" role="group"></svg></div><p class="dn-meta">Solid line: common translation equivalent (not exclusive). Dashed: related forms or name elements. Dotted: traditional reading substitution. Select a node for details. On narrow screens the map scrolls horizontally.</p><div id="dn-extra-map" class="dn-links"></div></section>
 <h2>Why LORD, Lord and GOD?</h2><p>The written name <bdi lang="he">יהוה</bdi> is distinct from the spoken substitute Adonai. Masoretic vowel marks signal what to read aloud. When Adonai already precedes the name, the substitute Elohim avoids repeating Adonai. Later European readers combined the consonants and the reading cues, producing Jehovah. This is not the origin of Adonai.</p>
@@ -5210,10 +5269,10 @@ const records=new Map();
 const showEntry=id=>{const e=records.get(id);if(!e)return;writeRoute('#charts/divine-names/'+id);$dn('dn-filter').value='';$dn('dn-type').value='';filter();e.open=true;e.scrollIntoView({block:'start'});e.querySelector('summary').focus({preventScroll:true})};
 let searchToken=0,wasReader=false;
 function open(){searchToken++;remember();if(!reader.hidden&&routeCandidate)writeRoute(routeCandidate);wasReader=!reader.hidden;reader.hidden=true;startup.hidden=true;page.hidden=false;page.scrollTop=0;writeRoute('#charts/divine-names');$dn('dn-close').focus()}
-function close(){searchToken++;page.hidden=true;if(active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus();remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
+function close(){searchToken++;page.hidden=true;if(dbReturnToResources())return;if(active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus();remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
 $dn('dn-close').onclick=close;
 page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-// Shared reader study menu: no auxiliary pages on the welcome screen.
+// Contextual chart shortcut; global chart entry points are in the resource hub.
 reader.addEventListener('load',()=>{try{
  const d=reader.contentDocument,bar=d.getElementById('db-settings-tools');
  if(!bar||d.getElementById('db-study-tools'))return;
@@ -5489,7 +5548,7 @@ section.innerHTML=`<style>
 #db-jerusalem svg[data-period]:not([data-period=ad30]) .j-marker text{font-size:14px}
 #db-jerusalem .j-small{font-size:.82rem;opacity:.85}
 @media(max-width:760px){#db-jerusalem .j-grid{grid-template-columns:1fr}}
-</style><div class="j-wrap"><div class="j-top"><span class="j-small">DirectBible · Historical geography</span><button type="button" id="j-close">← Return to Bible</button></div><h1 id="db-jerusalem-title">Jerusalem · c. AD 30</h1><div class="j-period"><label for="j-period">Historical period</label><select id="j-period"><option value="david">David · c. 1000 BC</option><option value="solomon">Solomon · c. 950 BC</option><option value="hezekiah">Hezekiah · c. 700 BC</option><option value="nehemiah">Nehemiah · c. 445 BC</option><option value="ad30" selected>Time of Jesus · c. AD 30</option><option value="pre70">Before the destruction · c. AD 66–70</option></select></div><p id="j-intro">Explore Jerusalem in the time of Jesus. North is up. The background is an original interpretive schematic of the city’s principal districts, valleys and proposed early wall routes, not a surveyed reconstruction. Click a location for biblical references. Markers use approximate modern coordinates.</p><div class="j-grid"><div class="j-panel"><div class="j-tools"><button type="button" id="j-zoom-in" aria-label="Zoom in">+</button><button type="button" id="j-zoom-out" aria-label="Zoom out">−</button><button type="button" id="j-reset">Reset / all sites</button><label><input type="checkbox" id="j-names" checked> Place names</label></div><svg id="j-map" viewBox="0 0 700 660" role="group" aria-label="Interactive location map of Jerusalem"></svg><p id="j-legend" class="j-small">Gold ring: selected location · ● Established site or geographic feature · ○ Traditional or uncertain candidate · dashed brown lines: approximate proposed wall routes · blue-green bands: valleys. Map geometry is schematic; coordinates locate a vicinity, not necessarily a specific biblical event.</p></div><aside class="j-panel"><h2>Explore a place</h2><div id="j-sites" class="j-sites"></div><div id="j-detail" aria-live="polite"></div></aside></div><div id="j-ad30-history"><h2>Historical reconstruction</h2><p>This schematic separates the broad topographic setting from conjectural wall routes. Agrippa I began the Third Wall after AD 30 (Josephus, Jewish War 5.4.2); it is omitted here. The detailed First and Second Wall routes and sanctuary position remain uncertain; the shapes do not assert excavated wall alignments, street plans or an exact Passion route.</p><p>Topographic references: <a href="https://image-database.nes.lsa.umich.edu/items/show/182" target="_blank" rel="noopener">University of Michigan, Jerusalem in the Second Temple period</a> · <a href="https://jewishvirtuallibrary.org/jsource/judaica/ejud_0002_0011_0_10087.html" target="_blank" rel="noopener">Encyclopaedia Judaica, Jerusalem</a>.</p><p><a href="https://commons.wikimedia.org/wiki/File:Jerusalem_in_the_First_Century_CE.svg" target="_blank" rel="noopener">First-century Jerusalem vector reference (Mariamnei, CC0; later Third Wall included)</a> · <a href="https://penelope.uchicago.edu/Josephus/war-5.html" target="_blank" rel="noopener">Josephus, Jewish War V</a> · <a href="https://library.biblicalarchaeology.org/book/the-new-encyclopedia-of-archaeological-excavations-in-the-holy-land/jerusalem/" target="_blank" rel="noopener">Archaeological reference</a></p><p class="j-small">Use Historical period to compare the city across time.</p></div><div id="j-period-history" hidden></div></div>`;
+</style><div class="j-wrap"><div class="j-top"><span class="j-small">DirectBible · Historical geography</span><button type="button" id="j-close">← Back</button></div><h1 id="db-jerusalem-title">Jerusalem · c. AD 30</h1><div class="j-period"><label for="j-period">Historical period</label><select id="j-period"><option value="david">David · c. 1000 BC</option><option value="solomon">Solomon · c. 950 BC</option><option value="hezekiah">Hezekiah · c. 700 BC</option><option value="nehemiah">Nehemiah · c. 445 BC</option><option value="ad30" selected>Time of Jesus · c. AD 30</option><option value="pre70">Before the destruction · c. AD 66–70</option></select></div><p id="j-intro">Explore Jerusalem in the time of Jesus. North is up. The background is an original interpretive schematic of the city’s principal districts, valleys and proposed early wall routes, not a surveyed reconstruction. Click a location for biblical references. Markers use approximate modern coordinates.</p><div class="j-grid"><div class="j-panel"><div class="j-tools"><button type="button" id="j-zoom-in" aria-label="Zoom in">+</button><button type="button" id="j-zoom-out" aria-label="Zoom out">−</button><button type="button" id="j-reset">Reset / all sites</button><label><input type="checkbox" id="j-names" checked> Place names</label></div><svg id="j-map" viewBox="0 0 700 660" role="group" aria-label="Interactive location map of Jerusalem"></svg><p id="j-legend" class="j-small">Gold ring: selected location · ● Established site or geographic feature · ○ Traditional or uncertain candidate · dashed brown lines: approximate proposed wall routes · blue-green bands: valleys. Map geometry is schematic; coordinates locate a vicinity, not necessarily a specific biblical event.</p></div><aside class="j-panel"><h2>Explore a place</h2><div id="j-sites" class="j-sites"></div><div id="j-detail" aria-live="polite"></div></aside></div><div id="j-ad30-history"><h2>Historical reconstruction</h2><p>This schematic separates the broad topographic setting from conjectural wall routes. Agrippa I began the Third Wall after AD 30 (Josephus, Jewish War 5.4.2); it is omitted here. The detailed First and Second Wall routes and sanctuary position remain uncertain; the shapes do not assert excavated wall alignments, street plans or an exact Passion route.</p><p>Topographic references: <a href="https://image-database.nes.lsa.umich.edu/items/show/182" target="_blank" rel="noopener">University of Michigan, Jerusalem in the Second Temple period</a> · <a href="https://jewishvirtuallibrary.org/jsource/judaica/ejud_0002_0011_0_10087.html" target="_blank" rel="noopener">Encyclopaedia Judaica, Jerusalem</a>.</p><p><a href="https://commons.wikimedia.org/wiki/File:Jerusalem_in_the_First_Century_CE.svg" target="_blank" rel="noopener">First-century Jerusalem vector reference (Mariamnei, CC0; later Third Wall included)</a> · <a href="https://penelope.uchicago.edu/Josephus/war-5.html" target="_blank" rel="noopener">Josephus, Jewish War V</a> · <a href="https://library.biblicalarchaeology.org/book/the-new-encyclopedia-of-archaeological-excavations-in-the-holy-land/jerusalem/" target="_blank" rel="noopener">Archaeological reference</a></p><p class="j-small">Use Historical period to compare the city across time.</p></div><div id="j-period-history" hidden></div></div>`;
 document.body.append(section);
 const $j=id=>section.querySelector('#'+id), svg=$j('j-map'), ns='http://www.w3.org/2000/svg';
 const node=(tag,attrs,text)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text)e.textContent=text;return e};
@@ -5636,7 +5695,7 @@ $j('j-zoom-in').onclick=()=>{zoom=Math.min(4,zoom*1.4);center=point(selected);vi
 $j('j-zoom-out').onclick=()=>{zoom=Math.max(1,zoom/1.4);if(zoom===1)center=[350,330];view()};
 $j('j-reset').onclick=()=>{zoom=1;center=[350,330];view()};
 function open(){remember();if(!reader.hidden&&routeCandidate)writeRoute(routeCandidate);wasReader=!reader.hidden;reader.hidden=true;startup.hidden=true;section.hidden=false;draw();select(selected);$j('j-close').focus()}
-function close(){section.hidden=true;if(active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus();remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()};try{if(oldDialog&&!oldDialog.open)oldDialog.showModal()}catch{}oldDialog=null}
+function close(){section.hidden=true;if(dbReturnToResources()){oldDialog=null;return}if(active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus();remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()};try{if(oldDialog&&!oldDialog.open)oldDialog.showModal()}catch{}oldDialog=null}
 $j('j-close').onclick=close;section.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 document.addEventListener('directbible-open-jerusalem',open);
 chartRoutes.set('jerusalem',token=>{
@@ -5686,7 +5745,7 @@ page.innerHTML=`<style>
 #db-genealogies .g-split:before,#db-genealogies .g-split:after{border-style:solid;border-bottom:0}#db-genealogies .g-join:after{content:"";display:block;height:.75rem;border-left:2px dotted var(--accent);width:0;margin:.25rem auto 0}
 #db-genealogies details{margin:.7rem 0}#db-genealogies summary{cursor:pointer;font-weight:600}
 @media(max-width:420px){#db-genealogies .g-person{font-size:.88rem;padding:.25rem .2rem}#db-genealogies .g-person small{font-size:.68rem}}
-</style><div class="g-wrap"><div class="g-top"><span>Charts</span><button id="g-close" type="button">← Return to Bible</button></div>
+</style><div class="g-wrap"><div class="g-top"><span>Charts</span><button id="g-close" type="button">← Back</button></div>
 <h1 id="g-title">Genealogies of Jesus</h1><p>Compare Matthew 1 and Luke 3, or explore two proposed ways of reconciling their different lines from David.</p>
 <div class="g-tabs" role="group" aria-label="Genealogy view"><button type="button" data-g-view="biblical">Biblical genealogies</button><button type="button" data-g-view="maternal">Maternal hypothesis</button><button type="button" data-g-view="africanus">Africanus harmony</button></div>
 <div class="g-legend"><span class="g-chip g-shared">Shared ancestry</span><span class="g-chip g-matt">Matthew · Solomon</span><span class="g-chip g-luke">Luke · Nathan</span><span class="g-chip g-family">Additional family</span></div>
@@ -5728,7 +5787,7 @@ function open(id='biblical'){
  for(const b of page.querySelectorAll('[data-g-view]'))b.setAttribute('aria-pressed',String(b.dataset.gView===id));
  writeRoute('#charts/genealogies'+(id==='biblical'?'':'/'+id));page.scrollTop=0;
 }
-function close(){page.hidden=true;if(active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus();remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
+function close(){page.hidden=true;if(dbReturnToResources())return;if(active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus();remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
 $g('g-close').onclick=close;
 for(const b of page.querySelectorAll('[data-g-view]'))b.onclick=()=>open(b.dataset.gView);
 page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
@@ -5873,7 +5932,7 @@ function changePattern(){
  select(festival===null?(calendar.some(m=>m.id===id)?id:id==='adar'||id.startsWith('adar-')?(year.value==='leap'?'adar-ii':'adar'):'all'):fMonth(festival),festival);
 }
 year.onchange=changePattern;lengths.onchange=changePattern;
-function close(){page.hidden=true;if(active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus();remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
+function close(){page.hidden=true;if(dbReturnToResources())return;if(active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus();remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
 page.querySelector('#hc-close').onclick=close;page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('directbible-open-calendar',()=>open());chartRoutes.set('hebrew-calendar',open);
 })();
 
@@ -5926,7 +5985,7 @@ const labels={adam:'Adam to Noah',nations:'Table of nations',abraham:'Shem to Ab
 const tabs=page.querySelector('#gf-tabs'),content=page.querySelector('#gf-content');
 for(const [id,label] of Object.entries(labels)){const b=document.createElement('button');b.type='button';b.dataset.view=id;b.textContent=label;b.onclick=()=>open(id);tabs.append(b)}
 function open(id='adam'){if(!Object.hasOwn(views,id))id='adam';if(!reader.hidden){remember();if(routeCandidate)writeRoute(routeCandidate)}hideChartPages();reader.hidden=true;startup.hidden=true;picker.hidden=true;pickerStage=-1;page.hidden=false;content.innerHTML=views[id]();if(id==='lifespan')for(const b of content.querySelectorAll('[data-age-edition]'))b.onclick=()=>{lifespanEdition=b.dataset.ageEdition;open(id);content.querySelector('[data-age-edition='+lifespanEdition+']')?.focus()};for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.view===id));writeRoute('#charts/genesis-genealogies'+(id==='adam'?'':'/'+id));page.scrollTop=0}
-function close(){page.hidden=true;if(active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus();remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
+function close(){page.hidden=true;if(dbReturnToResources())return;if(active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus();remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
 page.querySelector('#gf-close').onclick=close;page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('directbible-open-genesis-family',()=>open());chartRoutes.set('genesis-genealogies',open);
 })();
 
@@ -6160,6 +6219,7 @@ function open(idParam){
 }
 function close(){
  page.hidden=true;
+ if(dbReturnToResources()){fromReader='';return}
  if(fromReader){writeRoute(fromReader);applyRoute();return}
  if(active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus();remember();if(routeCandidate)writeRoute(routeCandidate)}
  else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}
@@ -6178,7 +6238,7 @@ const page=document.createElement('section');page.id='db-historical-scripts';pag
 page.innerHTML='<style>@font-face{font-family:DBHistoricalPhoenician;src:url("fonts/NotoSansPhoenician-Regular.ttf") format("truetype");font-display:swap}#db-historical-scripts{flex:1;min-height:0;overflow:auto;padding:clamp(1rem,3vw,2rem);background:var(--bg)}#db-historical-scripts .hs-wrap{max-width:68rem;margin:auto;line-height:1.55}#db-historical-scripts .hs-top{display:flex;justify-content:space-between;align-items:center;gap:1rem}#db-historical-scripts article{padding:1rem;border:1px solid var(--line);border-radius:.7rem;margin:.8rem 0;background:var(--paper)}#db-historical-scripts .hs-sample{font:1.8rem Georgia,serif;overflow-wrap:anywhere}#db-historical-scripts .hs-paleo{font-family:DBHistoricalPhoenician,sans-serif}#db-historical-scripts a{color:var(--accent)}</style><div class="hs-wrap"><div class="hs-top"><h1 id="hs-title">Historical Scripts &amp; Manuscripts</h1><button id="hs-close">Back</button></div><p>Compare writing traditions used for biblical texts. Dates refer to surviving witnesses or broad script periods, not necessarily the composition of the biblical books. These are modern Unicode display samples, not facsimiles.</p><article><h2>Paleo-Hebrew / Old Hebrew</h2><p>Iron Age inscriptions and some later Jewish manuscripts preserve forms of the older Hebrew alphabet. Letter shapes varied by period and region.</p><p class="hs-sample hs-paleo" lang="phn" dir="rtl">𐤒𐤃𐤔 𐤋𐤉𐤄𐤅𐤄</p><p>Modern representation of the inscription in <a href="#ot/exodus/28/36">Exodus 28:36</a>. Display: bundled Noto Sans Phoenician (SIL Open Font License); not an exact historical hand.</p></article><article><h2>Jewish square Hebrew</h2><p>Developed from Aramaic writing; forms are represented among the Dead Sea Scrolls (approximately third century BCE to first century CE). The later Tiberian Masoretic tradition adds vowel and accent signs. The Leningrad Codex dates to approximately 1008–1009 CE.</p><p class="hs-sample" lang="he" dir="rtl">קדש ליהוה</p><p class="hs-sample" lang="he" dir="rtl">קֹדֶשׁ לַיהוָה</p><p>Unpointed and pointed forms of the same phrase. The modern display font does not reproduce a particular scroll or codex.</p></article><article><h2>Greek biblical majuscule</h2><p>Codex Sinaiticus (fourth century CE) and Codex Alexandrinus (fifth century CE) use Greek majuscule bookhands. Continuous writing and sacred-name abbreviations are common, with scribal variation.</p><p class="hs-sample" lang="grc">ΕΝΑΡΧΗΗΝΟΛΟΓΟΣ</p><p>Illustrative uppercase, unspaced rendering of <a href="#nt/john/1/1">John 1:1</a>; not a diplomatic transcription of either codex. See <a href="https://www.codexsinaiticus.org/" target="_blank" rel="noopener">Codex Sinaiticus project</a>.</p></article><article><h2>Greek minuscule and modern polytonic Greek</h2><p>Minuscule bookhands became prominent from the ninth century CE onward. Modern printed Greek uses standardized letterforms, spacing, punctuation and accents for reading.</p><p class="hs-sample" lang="grc">Ἐν ἀρχῇ ἦν ὁ λόγος</p><p>Modern reading representation. It is not a claim about the punctuation or accent marks in a specific early witness.</p></article><h2>Choosing a display</h2><p>Use pointed Hebrew for pronunciation and grammatical study, plain Hebrew for consonantal comparison, and Paleo-Hebrew for exploring older letterforms. For a particular manuscript, prefer its actual manuscript image when available. Historical font approximations must be identified separately from original witness images.</p></div>';
 document.body.append(page);
 function open(){if(!reader.hidden){remember();if(routeCandidate)writeRoute(routeCandidate)}hideChartPages();reader.hidden=true;startup.hidden=true;picker.hidden=true;pickerStage=-1;page.hidden=false;writeRoute('#charts/historical-scripts');page.scrollTop=0}
-function close(){page.hidden=true;if(active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus();remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
+function close(){page.hidden=true;if(dbReturnToResources())return;if(active){reader.hidden=false;reader.contentDocument?.getElementById('db-study-tools')?.focus();remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
 page.querySelector('#hs-close').onclick=close;page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('directbible-open-scripts',open);chartRoutes.set('historical-scripts',open);
 })();
 
@@ -6191,7 +6251,7 @@ for(const type of ['Quotation','All types',...new Set(rows.map(kind).filter(x=>x
 function filter(){const term=q('search').value.toLowerCase();filtered=rows.map((r,i)=>[r,i]).filter(([r])=>(q('type').value==='All types'||kind(r)===q('type').value)&&r.join(' ').toLowerCase().includes(term));q('choice').replaceChildren();for(const [r,i] of filtered){const o=document.createElement('option');o.value=i;o.textContent=r[0]+' ↔ '+r[1];q('choice').append(o)}q('count').textContent=filtered.length+' indexed connections';}
 async function show(){const t=++token,r=rows[Number(q('choice').value)];q('grid').replaceChildren();if(!filtered.length||!r){q('note').textContent='No matching connections.';return}q('note').textContent=kind(r)+' · '+r[3];writeRoute('#charts/ot-quotations/'+q('choice').value);for(const [ed,ref,label] of [['mt',r[1],'Hebrew MT'],['lxx',r[2],'Greek LXX'],['nt',r[0],'Greek NT']]){const card=document.createElement('article'),h=document.createElement('h2'),status=document.createElement('p');h.textContent=label+' · '+ref;status.textContent='Loading…';card.append(h,status);q('grid').append(card);comparisonLayers(ref,ed).then(layers=>{if(t!==token)return;status.remove();for(const [i,label] of ['Original','Transliteration','Literal translation','Direct translation'].entries()){const caption=document.createElement('small'),p=document.createElement('p');caption.textContent=label;p.textContent=layers[i];if(i===0){p.className='qc-original';if(ed==='mt')p.dir='rtl'}card.append(caption,p)}}).catch(e=>{if(t===token)status.textContent=e.message})}}
 function open(id){if(!reader.hidden){remember();if(routeCandidate)writeRoute(routeCandidate)}hideChartPages();reader.hidden=true;startup.hidden=true;picker.hidden=true;pickerStage=-1;page.hidden=false;q('search').value='';q('type').value='Quotation';if(id!==undefined&&id!==''&&rows[Number(id)])q('type').value=kind(rows[Number(id)]);filter();if(id!==undefined&&filtered.some(x=>String(x[1])===String(id)))q('choice').value=id;show()}
-function close(){++token;page.hidden=true;if(active){reader.hidden=false;remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
+function close(){++token;page.hidden=true;if(dbReturnToResources())return;if(active){reader.hidden=false;remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
 q('type').onchange=q('search').oninput=()=>{filter();show()};q('choice').onchange=show;q('close').onclick=close;page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('directbible-open-quotations',()=>open());chartRoutes.set('ot-quotations',open);
 })();
 // Private prototype only. Patch generated unified shell, not standalone NT/OT.
@@ -6969,7 +7029,7 @@ async function openLookup(){
 }
 function chart(){if(groupedLookup){close();return}viewLabels(false);closeChartVariant();closeQuickWord();clearScroll();clearManuscripts();serial++;$('chart').hidden=false;$('verses').hidden=true;writeRoute(route());render();page.scrollTop=0}
 function open(){groupedLookup=null;viewLabels(false);closeChartVariant();closeQuickWord();clearScroll();clearManuscripts();const activeBefore=!reader.hidden?active:null;if(!reader.hidden){remember();if(routeCandidate)writeRoute(routeCandidate)}hideChartPages();reader.hidden=true;startup.hidden=true;picker.hidden=true;pickerStage=-1;page.hidden=false;$('chart').hidden=false;$('verses').hidden=true;const q=new URLSearchParams(location.hash.split('?')[1]||'');initLayerPrefs(q,activeBefore);initManuscripts(q);initAppearance(q);initScroll(q);$('evidence').value=kinds.includes(q.get('kind'))?q.get('kind'):'All evidence';$('search').value=q.get('q')||'';$('qualified').checked=q.get('qualified')==='1';render();let sel=q.get('selection');if(sel){let ix=sel.indexOf(':'),side=sel.slice(0,ix),ref=sel.slice(ix+1),linked=['ot','nt'].includes(side)?endpointLinks(side,ref):edges.filter(e=>e.id===sel);if(linked.length){verses(sel,linked);return}}writeRoute(route())}
-function close(){const wasGrouped=!!groupedLookup;groupedLookup=null;viewLabels(false);closeChartVariant();closeQuickWord();clearScroll();clearManuscripts();serial++;page.hidden=true;if(wasGrouped){writeRoute(dbGroupedReturn||'#picker');applyRoute();return}if(active){reader.hidden=false;remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
+function close(){const wasGrouped=!!groupedLookup;groupedLookup=null;viewLabels(false);closeChartVariant();closeQuickWord();clearScroll();clearManuscripts();serial++;page.hidden=true;if(wasGrouped){writeRoute(dbGroupedReturn||'#picker');applyRoute();return}if(dbReturnToResources())return;if(active){reader.hidden=false;remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
 $('close').onclick=close;$('back').onclick=chart;for(const id of ['search','evidence','qualified'])$(id).addEventListener(id==='search'?'input':'change',()=>{render();writeRoute(route())});document.addEventListener('directbible-open-christ',()=>{writeRoute('#charts/christ');open()});chartRoutes.set('christ',open);chartRoutes.set('verses',openLookup);
 $('copy').onclick=async()=>{try{writeRoute(route(),true);await navigator.clipboard.writeText(location.href);$('copy-status').textContent='Copied'}catch{$('copy-status').textContent='Could not copy; use the address bar.'}};
 $('lookup-form').onsubmit=e=>{e.preventDefault();const q=new URLSearchParams(location.hash.split('?')[1]||'');q.set('ref',$('lookup-query').value.trim());q.set('reading',$('lookup-reading').value);writeRoute('#verses?'+q);openLookup()};
@@ -7551,7 +7611,7 @@ new ResizeObserver(([entry])=>{
  render();
  if(selector)page.querySelector(selector)?.focus({preventScroll:true});
 }).observe($('plot').parentElement);
-function close(){page.hidden=true;if(active){reader.hidden=false;remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
+function close(){page.hidden=true;if(dbReturnToResources())return;if(active){reader.hidden=false;remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
 $('close').onclick=close;page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
  document.addEventListener('directbible-open-world-history',()=>open());chartRoutes.set('world-history',open);
 })();
@@ -7588,7 +7648,7 @@ for(const [i,caption] of ['Israel / north','Judah / south','Prophets & events'].
 scroll.append(line);lanes.append(scroll);page.querySelector('table').before(lanes);
 page.querySelector('#kp-rows').innerHTML=periods.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
 function open(){if(!reader.hidden){remember();if(routeCandidate)writeRoute(routeCandidate)}hideChartPages();reader.hidden=true;startup.hidden=true;picker.hidden=true;pickerStage=-1;page.hidden=false;writeRoute('#charts/kings-prophets');page.scrollTop=0}
-function close(){page.hidden=true;if(active){reader.hidden=false;remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
+function close(){page.hidden=true;if(dbReturnToResources())return;if(active){reader.hidden=false;remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
 page.querySelector('#kp-close').onclick=close;page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('directbible-open-kings',open);chartRoutes.set('kings-prophets',open);
 })();
 
@@ -7700,7 +7760,7 @@ $('tradition').onchange=onFilter;$('availability').onchange=onFilter;$('search')
 function dismissProfile(){ $('profile').dataset.open='false';const anchor=profileAnchor?.isConnected?profileAnchor:$('plot').querySelector('.bm-row[data-selected=true] .bm-name');(anchor||$('tradition')).focus({preventScroll:true});profileAnchor=null; }
  $('back-top').onclick=dismissProfile;
 function open(id=''){if(!reader.hidden){remember();if(routeCandidate)writeRoute(routeCandidate)}hideChartPages();reader.hidden=true;startup.hidden=true;picker.hidden=true;pickerStage=-1;page.hidden=false;page.scrollTop=0;selected=null;$('tradition').value='all';$('availability').value='all';$('search').value='';render();const m=entries.find(x=>x.id===id);if(m)choose(m,true);else{showProfile(null);writeRoute('#charts/manuscripts')}}
-function close(){page.hidden=true;if(active){reader.hidden=false;remember();if(routeCandidate)writeRoute(routeCandidate);reader.contentDocument?.getElementById('db-study-tools')?.focus({preventScroll:true})}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
+function close(){page.hidden=true;if(dbReturnToResources())return;if(active){reader.hidden=false;remember();if(routeCandidate)writeRoute(routeCandidate);reader.contentDocument?.getElementById('db-study-tools')?.focus({preventScroll:true})}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
 $('close').onclick=close;page.addEventListener('keydown',e=>{if(e.key==='Escape'){if(narrow.matches&&$('profile').dataset.open==='true'){e.preventDefault();dismissProfile()}else close()}});document.addEventListener('directbible-open-manuscripts',()=>open());chartRoutes.set('manuscripts',open);
 })();
 
@@ -7971,7 +8031,7 @@ function open(){const requestedHash=location.hash;const before=!reader.hidden;if
  choice.value=selectedJourney;selectedSite=territoryActive()?(sites.has(q.get('place'))?q.get('place'):''):j?j.stops[step]?.siteId:sites.has(q.get('place'))?q.get('place'):[...sites.keys()][0]||'';selectedCandidate=Number.parseInt(q.get('candidate')||'-1',10);if(!coordinates(currentSite()?.candidates?.[selectedCandidate]))selectedCandidate=-1;
  renderList();if(ready){fit();finishView()}else initMap().then(ok=>{if(ok)finishView()});page.scrollTop=0;
 }
-function close(){page.hidden=true;terrainTiles?.clear();if(active&&returnRoute){writeRoute(returnRoute);applyRoute()}else if(active){reader.hidden=false;remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
+function close(){page.hidden=true;terrainTiles?.clear();if(dbReturnToResources())return;if(active&&returnRoute){writeRoute(returnRoute);applyRoute()}else if(active){reader.hidden=false;remember();if(routeCandidate)writeRoute(routeCandidate)}else{writeRoute('#picker');startup.hidden=false;pickerStage=0;renderPicker()}}
 $('close').onclick=close;page.addEventListener('keydown',e=>{if(e.key==='Escape')close()});chartRoutes.set('ot-atlas',open);document.addEventListener('directbible-open-ot-atlas',()=>{let route='#charts/ot-atlas';if(active==='ot'&&!reader.hidden){const d=reader.contentDocument;const b=d?.getElementById('book-select')?.selectedOptions[0]?.textContent.trim(),c=Number(d?.getElementById('chapter-select')?.value),v=d?.getElementById('verse-select')?.value;let mode='';try{mode=JSON.parse(localStorage.getItem('dgt-ot-location')||'[]')[3]}catch{}if(b==='Joshua'&&c>=13&&c<=21){const ref='Josh/'+c+(!['chapter','compact','range'].includes(mode)&&/^\d+$/.test(v||'')?'/'+v:'');const rw=d?.getElementById('reading-mode')?.value;const params=new URLSearchParams({period:'joshua',ref,witness:rw==='mt'||rw==='lxx'?rw:'both'});route='#charts/ot-atlas/state?'+params}}writeRoute(route);open()});window.addEventListener('resize',()=>{draw();terrainTiles?.schedule()});window.addEventListener('online',()=>terrainTiles?.schedule());
 })();
 
@@ -7982,7 +8042,7 @@ if(location.hash)applyRoute();
 (()=>{
  const panel=document.getElementById('db-intro-panel'),startup=document.getElementById('startup');
  const picker=document.getElementById('picker'),choices=document.getElementById('startup-choices');
- const resume=document.getElementById('resume'),skip=document.getElementById('db-intro-skip'),disable=document.getElementById('db-intro-disabled');
+ const resume=document.getElementById('resume'),disable=document.getElementById('db-intro-disabled');
  const disableKey='directbible.intro.disabled';
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
  let timer=0,epoch=0;
@@ -7991,13 +8051,13 @@ if(location.hash)applyRoute();
  function available(){return !startup.hidden&&picker.hidden&&!choices.hidden}
  function close(restoreFocus=false){
   epoch++;clearTimeout(timer);const held=panel.contains(document.activeElement);
-  panel.hidden=true;panel.classList.remove('db-intro-playing','db-intro-ending');skip.textContent='Skip introduction';
+  panel.hidden=true;panel.classList.remove('db-intro-playing','db-intro-ending');
   if(restoreFocus&&held&&available())resume.focus({preventScroll:true});
  }
  function play(){
   if(!available()||!panel.hidden||disable.checked)return;
   const token=++epoch;panel.hidden=false;
-  if(reduce.matches){skip.textContent='Close introduction';return} // static, no forced delay
+  if(reduce.matches)return; // static, no forced delay
   panel.classList.add('db-intro-playing');
   // 6.3s dedication + .8s fade + brief settling; no gate on the reading controls.
   timer=window.setTimeout(()=>{
@@ -8011,8 +8071,7 @@ if(location.hash)applyRoute();
   save(disableKey,disable.checked?'yes':'no');
   if(disable.checked)close(true);
  });
- skip.addEventListener('click',()=>close(true));
- panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close(true)}});
+ startup.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();close(true)}});
  choices.addEventListener('click',()=>close(),true);
  const observer=new MutationObserver(()=>{if(!available()&&!panel.hidden)close()});
  for(const node of [startup,picker,choices])observer.observe(node,{attributes:true,attributeFilter:['hidden']});
