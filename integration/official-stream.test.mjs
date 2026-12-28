@@ -20,16 +20,61 @@ const official='https://darethehair.github.io/DirectBible-Audio/',prefix='record
 const catalogPin='1c16ffb2091e0730c5df88ff7b8cc60977b12eb859c280e9f78a9494cbb65582';
 const fetchBytes=async(path,expected,size)=>{const r=await fetch(official+path,{signal:AbortSignal.timeout(15000)});assert.ok(r.ok,path);const b=Buffer.from(await r.arrayBuffer());assert.equal(sha(b),expected,path);if(size!==undefined)assert.equal(b.length,size);return b};
 const zip=(manifest,entry,clip)=>execFileSync('python3',['-c','import sys,json,zipfile,io,base64; a=json.load(sys.stdin); b=io.BytesIO(); z=zipfile.ZipFile(b,"w",compression=zipfile.ZIP_STORED); z.writestr("manifest.json",json.dumps(a["manifest"])); z.writestr(a["path"],base64.b64decode(a["clip"])); z.close(); sys.stdout.buffer.write(b.getvalue())'],{input:JSON.stringify({manifest:{...manifest,recordings:[entry]},path:entry.path,clip:clip.toString('base64')})});
+// Both actual recorded players must retain current-verse contrast through
+// pause, view changes and focus, and restore the normal text on stop.
+async function verifyNarrationEmphasis(frame,active=true,requireSurroundings=false){
+ const body=frame.locator('body');
+ const snapshot=()=>body.evaluate((b)=>{
+  const d=b.ownerDocument,w=d.defaultView,visible=n=>!!n?.getClientRects().length;
+  const marks=[...d.querySelectorAll('.audio-current,.db-audio-current')].filter(visible);
+  const raw=w.CSS?.highlights?.get('db-narrated'),mutedRaw=w.CSS?.highlights?.get('db-narration-muted');
+  const compact=[...d.querySelectorAll('#compactReading,#compact-prose,#db-compact-narration-projection,#db-plan-compact')].find(visible);
+  const candidate=compact&&[...compact.querySelectorAll('.compact-verse,[data-db-compact-verse-id],.db-plan-verse')].find(n=>visible(n)&&!n.closest('.audio-current,.db-audio-current'));
+  const color=n=>n?w.getComputedStyle(n).color:null;
+  const muted=w.getComputedStyle(b).getPropertyValue('--db-narration-muted').trim();
+  const norm=w.getComputedStyle(b).getPropertyValue('--ink').trim();
+  const hasActive=marks.length>0||!!raw?.size;
+  const colors=[];
+  const c=d.createElement('canvas');c.width=c.height=1;const ctx=c.getContext('2d');
+  function rgba(value){ctx.clearRect(0,0,1,1);ctx.fillStyle=value;ctx.fillRect(0,0,1,1);return [...ctx.getImageData(0,0,1,1).data]}
+  function normal(c){return rgba(c).slice(0,3).join(',')}
+  function luminosity(rgb){return rgb.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)).reduce((sum,v,i)=>sum+[.2126,.7152,.0722][i]*v,0)}
+  const paper=w.getComputedStyle(b).getPropertyValue('--paper').trim()||w.getComputedStyle(b).getPropertyValue('--card').trim();
+  const contrast=(x,y)=>{const a=luminosity(rgba(x)),z=luminosity(rgba(y));return (Math.max(a,z)+.05)/(Math.min(a,z)+.05)}
+  const tinted=marks.some(n=>{
+   const bg=w.getComputedStyle(n).backgroundColor;
+   return rgba(bg)[3]>0&&normal(bg)!==normal(paper);
+  });
+  const isMuted=!!candidate&&normal(color(candidate))===normal(muted);
+  const disjoint=!raw||!mutedRaw||[...raw].every(a=>[...mutedRaw].every(m=>a.startContainer!==m.startContainer));
+  return {hasActive,marks:marks.length,raw:raw?.size||0,mutedRaw:mutedRaw?.size||0,hasCandidate:!!candidate,isMuted,tinted,disjoint,contrast:contrast(muted,paper),mutedIsDistinct:normal(muted)!==normal(norm),otState:b.classList.contains('db-ot-narration-emphasis')};
+ });
+ let result;
+ for(let i=0;i<30;i++){
+  result=await snapshot();
+  if(result.hasActive===active&&(!active||!requireSurroundings||result.isMuted||result.mutedRaw))break;
+  await new Promise(resolve=>setTimeout(resolve,40));
+ }
+ assert.equal(result.hasActive,active,JSON.stringify(result));
+ assert.ok(!result.tinted,'Spoken verse retained a colored background: '+JSON.stringify(result));
+ if(active){
+  assert.ok(result.mutedIsDistinct&&result.contrast>=4.5&&result.disjoint,JSON.stringify(result));
+  if(requireSurroundings)assert.ok(result.isMuted||result.mutedRaw>0,'Surrounding verses not dimmed '+JSON.stringify(result));
+ }else assert.ok(!result.otState&&!result.mutedRaw&&!result.isMuted,'Narration emphasis survived Stop '+JSON.stringify(result));
+}
 async function verifyPausedQuickViews(frame,audio){
  const state=()=>audio.evaluate(e=>({paused:e.paused,src:e.src,time:e.currentTime}));
  const prior=await state(),mode=frame.locator('#db-quick-view'),focus=frame.locator('#db-focus-reading'),initial=(await mode.innerText()).trim();
  assert.ok(prior.paused&&prior.src.startsWith('blob:'));
+ await verifyNarrationEmphasis(frame,true,initial==='Study');
  await focus.click();await frame.locator('body.db-focus-reading').waitFor();
  await mode.click();await mode.filter({hasText:initial==='Study'?'Compact':'Study'}).waitFor();
  const changed=await state();assert.equal(changed.src,prior.src);assert.ok(changed.paused&&Math.abs(changed.time-prior.time)<.15,'View switch moved paused audio');
+ await verifyNarrationEmphasis(frame,true,initial==='Compact');
  await mode.click();await mode.filter({hasText:initial}).waitFor();
  await focus.click();await frame.locator('body:not(.db-focus-reading)').waitFor();
  const restored=await state();assert.equal(restored.src,prior.src);assert.ok(restored.paused&&Math.abs(restored.time-prior.time)<.15,'Focus/view round trip moved paused audio');
+ await verifyNarrationEmphasis(frame,true,initial==='Study');
 }
 export async function verifyOfficialStreams(browser,root) {
  // Raw editorial reader pass intentionally has no stage adapter. Gzip public
@@ -52,7 +97,7 @@ export async function verifyOfficialStreams(browser,root) {
  }
  const localBase=new URL('/DirectBible-Audio/',root).href;
  for(const width of [390,1280]){
-  const ctx=await browser.newContext({viewport:{width,height:850},serviceWorkers:'block'});
+  const ctx=await browser.newContext({viewport:{width,height:850},serviceWorkers:'block',colorScheme:width===390?'dark':'light'});
   try{
    await ctx.addInitScript(()=>{localStorage.setItem('directbible.controls.collapsed','true');if(!localStorage.getItem('db-test-prior-recorded-preferences')){localStorage.setItem('db-test-prior-recorded-preferences','yes');localStorage.setItem('directbible:recorded-book-voice','db-bookpack:personal-db-darethehair-mt');localStorage.setItem('directbible:nt-recorded-book-choice','yes')}});
    const p=await ctx.newPage();p.on('dialog',d=>d.accept());const f=p.frameLocator('#reader');let network='normal',hits=[];
@@ -72,7 +117,7 @@ export async function verifyOfficialStreams(browser,root) {
    const enhancement=panel.getByRole('checkbox',{name:'Voice enhancement'});assert.ok(await enhancement.isChecked(),'Default recorded enhancement must be on');
    await checkEnhancedPCM(panel.locator('audio'));
 
-   await playback(f,'Pause').click();assert.ok(await panel.locator('audio').evaluate(e=>e.paused));await verifyPausedQuickViews(f,panel.locator('audio'));await playback(f,'Resume').click();await panel.getByText(/Playing Ps 1:1/).waitFor();await panel.getByRole('button',{name:'Stop'}).click();
+   await playback(f,'Pause').click();assert.ok(await panel.locator('audio').evaluate(e=>e.paused));await verifyPausedQuickViews(f,panel.locator('audio'));await playback(f,'Resume').click();await panel.getByText(/Playing Ps 1:1/).waitFor();await panel.getByRole('button',{name:'Stop'}).click();await verifyNarrationEmphasis(f,false);
    await enhancement.uncheck();
    network='offline';await playback(f,'Play').click();await panel.getByText(/Playing Ps 1:1/).waitFor();
    const originalBytes=await panel.locator('audio').evaluate(async e=>Array.from(new Uint8Array(await (await fetch(e.src)).arrayBuffer())));assert.equal(sha(Buffer.from(originalBytes)),first.audioSha256,'Turning enhancement off must play byte-exact original');
@@ -98,7 +143,7 @@ export async function verifyOfficialStreams(browser,root) {
    assert.ok(!hits.includes(jude.path+j1.path),'Matching NT local clip was downloaded again');
    await checkEnhancedPCM(f.locator('#recordedAudio'));
 
-   await f.locator('#db-audio-quick').click();assert.ok(await f.locator('#recordedAudio').evaluate(e=>e.paused));await verifyPausedQuickViews(f,f.locator('#recordedAudio'));await f.locator('#db-audio-quick').click();await f.locator('#audioStop').click();
+   await f.locator('#db-audio-quick').click();assert.ok(await f.locator('#recordedAudio').evaluate(e=>e.paused));await verifyPausedQuickViews(f,f.locator('#recordedAudio'));await f.locator('#db-audio-quick').click();await f.locator('#audioStop').click();await verifyNarrationEmphasis(f,false);
    // A wrong current Scripture shard must fail before audio (adapter text cache is new after reload).
    const ch=await fetch(root+'nt/data/jude/01.json.gz');const payload=JSON.parse(gunzipSync(Buffer.from(await ch.arrayBuffer())));payload.verses.find(v=>v.v===1).dgt='Deliberately wrong Scripture text';
    await p.route(root+'nt/data/jude/01.json.gz',r=>r.fulfill({body:gzipSync(JSON.stringify(payload)),contentType:'application/gzip'}));

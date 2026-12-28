@@ -28,13 +28,40 @@ export async function verifyMobileReaderTools(browser,root){
    await focus.click();await f.locator('body.db-focus-reading').waitFor();assert.equal(await f.locator('#db-mobile-reader-tools').isVisible(),false);
    assert.equal(await f.locator('body>header').isVisible(),false);
    assert.ok(await bar.isVisible()&&await focus.isVisible()&&await mode.isVisible());
+   const brand=f.locator('#db-focus-brand');
+   assert.equal(await brand.getAttribute('aria-label'),'DirectBible');
+   assert.ok(await brand.isVisible(),'Focus reading must retain unobtrusive branding');
+   const focusBounds=await bar.evaluate(n=>({width:n.clientWidth,sw:n.scrollWidth,center:n.querySelector('#db-reading-actions').getBoundingClientRect().toJSON(),brand:n.querySelector('#db-focus-brand').getBoundingClientRect().toJSON(),buttons:[...n.querySelectorAll('button')].filter(b=>b.getClientRects().length).map(b=>b.getBoundingClientRect().toJSON())}));
+   assert.ok(focusBounds.sw<=focusBounds.width+1&&focusBounds.brand.left>=focusBounds.center.left-1&&focusBounds.brand.right<=focusBounds.center.right+1&&focusBounds.buttons.every(b=>b.width>=43&&b.height>=43&&b.left>=-1&&b.right<=width+1),JSON.stringify(focusBounds));
    assert.ok(await f.locator(nt?'#db-audio-quick':'#db-ot-quick-play').isVisible());
    await mode.click();await mode.filter({hasText:'Compact'}).waitFor();assert.ok(await f.locator('body.db-focus-reading').count());
    assert.equal(await f.locator(nt?'#book':'#book-select').inputValue(),initial);assert.equal(await f.locator(nt?'#chapter':'#chapter-select').inputValue(),chapter);
    await focus.click();await f.locator('body:not(.db-focus-reading)').waitFor();assert.ok(await s.isVisible()&&await f.locator('body>header').isVisible());
+   assert.equal(await brand.isVisible(),false);
    await mode.click();await mode.filter({hasText:'Study'}).waitFor();
    const nav=await bar.evaluate(n=>({width:n.clientWidth,sw:n.scrollWidth,children:[...n.querySelectorAll('button')].filter(b=>b.getClientRects().length).map(b=>{const r=b.getBoundingClientRect();return [b.id,r.x,r.right,r.width,r.height]})}));
    assert.ok(nav.sw<=nav.width+1,JSON.stringify(nav));assert.ok(nav.children.every(([id,x,r,w,h])=>x>=-1&&r<=width+1&&w>=43&&h>=43),JSON.stringify(nav)); 
+   if([390,1280].includes(width)){
+    const key=nt?'nt':'ot',slug=nt?'revelation':'genesis',chapter=nt?19:1,count=nt?21:31;
+    const base=root+'#'+key+'/'+slug+'/'+chapter;
+    const route=base+(width===1280?'/1-'+count:'')+'?view=range'+(nt?'&greekscript=majuscule':'&reading=mt');
+    await p.goto(route);
+    const rangeVerses=nt?'#rangeView:not([hidden]) .range-verse':'body.range-mode #passages section[data-tradition=mt]:not([hidden])';
+    await p.waitForFunction(([selector,count])=>document.querySelector('#reader')?.contentDocument?.querySelectorAll(selector)?.length===count,[rangeVerses,count]);
+    const quick=f.locator('#db-quick-view');await quick.filter({hasText:'Compact'}).waitFor();await quick.click();
+    await f.locator(nt?'#compactView:not([hidden]) #compactHeading':'body.compact #compact-prose section').first().waitFor();
+    await p.waitForFunction(([key,slug,chapter])=>location.hash.startsWith('#'+key+'/'+slug+'/'+chapter+'?')&&new URLSearchParams(location.hash.split('?')[1]).get('view')==='compact',[key,slug,chapter]);
+    await quick.filter({hasText:'Study'}).waitFor();await quick.click();
+    const layered=nt?'#chapterView:not([hidden]) .chapter-verse':'body.chapter-mode #passages section[data-tradition=mt]:not([hidden])';
+    await p.waitForFunction(([selector,count])=>document.querySelector('#reader')?.contentDocument?.querySelectorAll(selector)?.length===count,[layered,count]);
+    await p.waitForFunction(([key,slug,chapter])=>location.hash.startsWith('#'+key+'/'+slug+'/'+chapter+'?')&&new URLSearchParams(location.hash.split('?')[1]).get('view')!=='compact',[key,slug,chapter]);
+    await quick.filter({hasText:'Compact'}).waitFor();
+    // Never widen a real partial selection with the same native chapter anchor.
+    await p.goto(base+'/2-3?view=range'+(nt?'':'&reading=mt'));
+    await p.waitForFunction(selector=>document.querySelector('#reader')?.contentDocument?.querySelectorAll(selector)?.length===2,rangeVerses);
+    await quick.waitFor({state:'hidden'});
+    console.log('Full-chapter range round trip, preserved partial range',nt?'NT':'OT',width,'passed');
+   }
    console.log('Compact reader toolbar',nt?'NT':'OT',width,'passed');
   }finally{await c.close()}
  }

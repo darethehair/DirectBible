@@ -19,6 +19,8 @@ import {verifyReaderGestures} from './gesture-browser.test.mjs';
 import {verifyMobileReaderTools} from './reader-mobile.test.mjs';
 import {verifyScrollPublication} from './scroll-publication-browser.test.mjs';
 import {verifyGreekScripts} from './greek-script-browser.test.mjs';
+import {verifyEnglishFonts} from './english-font-browser.test.mjs';
+import {verifyReaderLayout} from './reader-layout.test.mjs';
 import {chromium} from "playwright";
 import assert from "node:assert/strict";
 import {readFileSync,copyFileSync,mkdirSync} from "node:fs";
@@ -38,6 +40,8 @@ try {
  if(level==='full')await verifyMobileReaderTools(browser,root);
  if(level==='full')await verifyScrollPublication(browser,root);
  if(level==='full')await verifyGreekScripts(browser,root);
+ if(level==='full')await verifyEnglishFonts(browser,root);
+ if(level==='full')await verifyReaderLayout(browser,root);
  if(level!=='feature')await verifyOfficialStreams(browser,root);
  if(level!=='feature')await verifyRecordedMTPilot(browser,root);
  if(level!=='feature')await verifyPausedWitness(browser,root);

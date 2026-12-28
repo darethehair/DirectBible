@@ -13,6 +13,7 @@ import {verifyCorrectedStreams} from '../official-stream.test.mjs';
 import {verifyOfflineWelcomeIntro} from '../welcome-intro.test.mjs';
 import {verifyOfflineScrollPublication} from '../scroll-publication-browser.test.mjs';
 import {verifyGreekReader} from '../greek-script-browser.test.mjs';
+import {verifyEnglishReader} from '../english-font-browser.test.mjs';
 import {verifyBuiltinEnglish} from '../builtin-english-browser.test.mjs';
 // The browser's emulation alone can leak network access through service-worker
 // requests after opening/closing a PDF popup. Give the selective OT test its
@@ -114,6 +115,7 @@ try{
 
 
   const greekNT=await partial.newPage();try{await verifyGreekReader(greekNT,ntRoot,'nt',{offline:true});await assertOfflineBoundary(greekNT)}finally{await greekNT.close()}
+  const englishNT=await partial.newPage();try{await verifyEnglishReader(englishNT,ntRoot,'nt',{offline:true,allFaces:false});await assertOfflineBoundary(englishNT)}finally{await englishNT.close()}
   console.log('Selective NT package exact dependency closure; no unselected or optional downloads; disconnected reader and unavailable OT warning verified');
  }finally{await partial.close();await ntBoundary.disconnect()}
  // Mirror the actual NT-only flow with a fresh OT-only context. A separate
@@ -165,6 +167,7 @@ try{
   const scrollPage=await otPartial.newPage();
   try{await verifyOfflineScrollPublication(scrollPage,otRoot);await assertOfflineBoundary(scrollPage)}finally{await scrollPage.close()}
   const greekOT=await otPartial.newPage();try{await verifyGreekReader(greekOT,otRoot,'lxx',{offline:true});await assertOfflineBoundary(greekOT)}finally{await greekOT.close()}
+  const englishOT=await otPartial.newPage();try{await verifyEnglishReader(englishOT,otRoot,'ot',{offline:true,allFaces:false});await assertOfflineBoundary(englishOT)}finally{await englishOT.close()}
  }finally{await otPartial.close();await otBoundary.disconnect()}
  const granular=await browser.newContext({viewport:{width:390,height:850},serviceWorkers:'allow'});
  try{
