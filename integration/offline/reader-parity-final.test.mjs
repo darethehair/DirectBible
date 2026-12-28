@@ -6,8 +6,8 @@
 import assert from 'node:assert/strict';
 
 const roots=[
- {name:'NT',route:'#nt/john/3/16',settled:'John 3:16'},
- {name:'OT',route:'#ot/genesis/1/1?reading=mt',settled:'Genesis 1:1'}
+ {name:'NT',route:'#nt/john/3/16?view=study',settled:'John 3:16'},
+ {name:'OT',route:'#ot/genesis/1/1?reading=mt&view=study',settled:'Genesis 1:1'}
 ];
 const common=['PDF / print','Bible statistics','Book connections','Charts','Word Study / Concordance'];
 export async function verifyFinalReaderParity(browser,root){
@@ -30,6 +30,10 @@ export async function verifyFinalReaderParity(browser,root){
      assert.equal(await button.count(),1,name+' duplicate common tool '+label);
     }
     const toolbar=frame.locator('#db-reading-bar');
+    if(name==='NT')await frame.locator('#studyView:not([hidden]) #verseCard').getByText(settled,{exact:true}).first().waitFor();
+    else await frame.locator('body:not(.compact):not(.chapter-mode):not(.range-mode) #passages').getByRole('heading',{name:settled,exact:true}).first().waitFor();
+    await toolbar.getByRole('button',{name:'Switch to Compact reading mode',exact:true}).waitFor();
+    await toolbar.getByRole('button',{name:'Play narration',exact:true}).waitFor();
     const labels=await toolbar.locator('button:visible').evaluateAll(buttons=>buttons.map(b=>b.getAttribute('aria-label')||b.textContent.trim()));
     assert.deepEqual(labels,['Previous passage','Home','Picker','Play narration','Switch to Compact reading mode','Focus reading','Next passage'],name);
     // User-visible branding and labels only, never native identifiers or witness data.

@@ -1461,7 +1461,12 @@ self.onmessage=({data:d})=>{
  const quickBar=linkPage.frameLocator("#reader").locator("#db-reading-bar");
  async function checkChapterBar(reference,width){
    await linkPage.setViewportSize({width,height:844});
-   await linkPage.waitForFunction(ref=>{const d=document.querySelector("#reader").contentDocument;return ['#compactHeading','#chapter-heading'].some(sel=>d.querySelector(sel)?.textContent.trim()===ref)},reference,{timeout:60000});
+   await linkPage.waitForFunction(ref=>{
+    const d=document.querySelector("#reader").contentDocument;
+    const heading=d.querySelector('#compactView:not([hidden]) #compactHeading')||d.querySelector('body.compact #chapter-heading');
+    return heading?.textContent.trim()===ref&&heading.getClientRects().length>0&&d.querySelector('#db-quick-view')?.getAttribute('aria-label')==='Switch to Study reading mode';
+   },reference,{timeout:60000});
+   await quickBar.getByRole("button",{name:"Play narration",exact:true}).waitFor({timeout:60000});
    const layout=await quickBar.evaluate(bar=>{
     const previous=bar.querySelector("#db-previous"),next=bar.querySelector("#db-next");return {overflow:bar.scrollWidth-bar.clientWidth,previous:previous.innerText.trim(),next:next.innerText.trim(),previousHeight:previous.getBoundingClientRect().height,nextHeight:next.getBoundingClientRect().height,buttons:[...bar.querySelectorAll('button')].map(b=>b.getAttribute('aria-label')||b.textContent.trim()),repeated:!!bar.querySelector('.db-position')};
    });
