@@ -1,3 +1,4 @@
+import {verifyDssOffline} from './dss-offline-browser.test.mjs';
 import {execFileSync} from 'node:child_process';
 import {createServer,request as httpRequest} from 'node:http';
 import {chromium} from 'playwright';
@@ -167,6 +168,7 @@ try{
   // Keep the original mixed-lookup test state independent of export popups.
   const scrollPage=await otPartial.newPage();
   try{await verifyOfflineScrollPublication(scrollPage,otRoot);await assertOfflineBoundary(scrollPage)}finally{await scrollPage.close()}
+  const dssPage=await otPartial.newPage();try{await verifyDssOffline(dssPage,otRoot);await assertOfflineBoundary(dssPage)}finally{await dssPage.close()}
   const greekOT=await otPartial.newPage();try{await verifyGreekReader(greekOT,otRoot,'lxx',{offline:true});await assertOfflineBoundary(greekOT)}finally{await greekOT.close()}
   const englishOT=await otPartial.newPage();try{await verifyEnglishReader(englishOT,otRoot,'ot',{offline:true,allFaces:false});await assertOfflineBoundary(englishOT)}finally{await englishOT.close()}
  }finally{await otPartial.close();await otBoundary.disconnect()}

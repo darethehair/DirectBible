@@ -18,6 +18,8 @@ import {verifyWelcomeIntro} from './welcome-intro.test.mjs';
 import {verifyReaderGestures} from './gesture-browser.test.mjs';
 import {verifyMobileReaderTools} from './reader-mobile.test.mjs';
 import {verifyScrollPublication} from './scroll-publication-browser.test.mjs';
+import {verifyDssPublication} from './dss-publication-browser.test.mjs';
+import {verifyDssReader} from './dss-reader-browser.test.mjs';
 import {verifyGreekScripts} from './greek-script-browser.test.mjs';
 import {verifyEnglishFonts} from './english-font-browser.test.mjs';
 import {verifyReaderLayout} from './reader-layout.test.mjs';
@@ -39,6 +41,8 @@ try {
  if(level==='full')await verifyReaderGestures(browser,root);
  if(level==='full')await verifyMobileReaderTools(browser,root);
  if(level==='full')await verifyScrollPublication(browser,root);
+ if(level==='full')await verifyDssPublication(browser,root);
+ if(level==='full')await verifyDssReader(browser,root);
  if(level==='full')await verifyGreekScripts(browser,root);
  if(level==='full')await verifyEnglishFonts(browser,root);
  if(level==='full')await verifyReaderLayout(browser,root);

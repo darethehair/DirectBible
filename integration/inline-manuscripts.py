@@ -109,6 +109,12 @@ spec=spec_from_file_location('stage_isaiah_scroll',Path(__file__).with_name('sta
 isaiah=module_from_spec(spec)
 spec.loader.exec_module(isaiah)
 isaiah.stage(root,Path(__file__).resolve().parent)
+# Source-pinned, separately reviewed, text-only Genesis/Psalms DSS supplement.
+spec=spec_from_file_location('stage_dss',Path(__file__).with_name('stage-dss.py'))
+dss=module_from_spec(spec)
+spec.loader.exec_module(dss)
+dss.stage(root,Path(__file__).resolve().parent)
+
 
 # Stage the separately approved shell-only prerecorded MT companion.
 from stage_recorded_mt_pilot import stage as stage_recorded_mt_pilot
