@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.96] — 2026-12-29
+
+- Add the public, evidence-based Translation Methodology and Principles resource, linked from About and rendered offline from its canonical repository document. Refine the welcome animation for the selected light/dark theme and strengthen light-theme narrated verse contrast, without changing Scripture, recorded audio, witness rights or release safeguards.
+
 ## [0.3.95] — 2026-12-28
 
 - Strengthen contrast between the narrated verse and surrounding text across both readers and themes. Dark-mode inactive verses are noticeably dimmer; light-mode inactive verses are softer gray, maintaining readable contrast. Preserve spoken verse color, red-letter distinctions, word hover, pause/resume, focus and scrolling; no audio or Scripture changes.
