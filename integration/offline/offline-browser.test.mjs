@@ -95,7 +95,7 @@ try{
    return {allPresent:selected.every(f=>stored.has(f.path)),unselected:inv.files.filter(f=>!f.optional&&!f.packages.includes('nt')&&stored.has(f.path)).length,optional:inv.files.filter(f=>f.optional&&stored.has(f.path)).length,selected:selected.length,whole:inv.packages.all.total};
   });
   assert.ok(proof.allPresent&&proof.selected<proof.whole);assert.equal(proof.unselected,0);assert.equal(proof.optional,0);
-  await ntBoundary.disconnect();await partial.setOffline(true);await p.close();const q=await partial.newPage();await verifyOfflineWelcomeIntro(q,ntRoot);await q.goto(ntRoot+'#picker');
+  await ntBoundary.disconnect();await partial.setOffline(true);await p.close();const q=await partial.newPage();await verifyOfflineWelcomeIntro(q,ntRoot);await q.goto(ntRoot+'#resources/methodology');await q.locator('#db-methodology-title').waitFor();assert.equal(await q.locator('#db-methodology h2').count(),11);await q.goto(ntRoot+'#picker');
   await q.locator('#picker:not([hidden])').waitFor();assert.equal(await q.locator('#db-offline-availability').count(),0);
   const fresh=await openReaderOffline(q,ntRoot);await fresh.getByText(/Verified New Testament offline package/).waitFor({timeout:30000});
   await q.goto(ntRoot+'#nt/jude/1?view=compact');await q.frameLocator('#reader').getByText(/Jude, a servant of Jesus Christ/).filter({visible:true}).first().waitFor({timeout:30000});
@@ -148,6 +148,7 @@ try{
   await ff.locator('#db-home-top').click();await q.getByRole('link',{name:'About DirectBible',exact:true}).click();
   const about=q.frameLocator('#db-resource-frame');
   await about.getByRole('heading',{name:'Dedication',exact:true}).waitFor({timeout:30000});assert.match(await about.locator('#dedication').innerText(),/Soli Deo Gloria/);
+  await about.getByRole('link',{name:'Read our Translation Methodology and Principles'}).click();await q.locator('#db-methodology-title').waitFor();assert.equal(await q.locator('#db-methodology h2').count(),11);
   await q.locator('#db-home').click();await q.locator('#open-resources').click();await q.locator('#db-resources').waitFor();
   await q.locator('#resources-chart-oa').click();await q.locator('#oa-map .oa-stop').first().waitFor({timeout:30000});
   await q.locator('#db-home').click();await q.locator('#resume').click();await ff.getByText(/the earth was formless and empty/i).filter({visible:true}).first().waitFor({timeout:30000});

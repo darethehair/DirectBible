@@ -1517,6 +1517,14 @@ self.onmessage=({data:d})=>{
  assert.equal(await page.locator("#dn-start,#j-home").count(),0,"Study references must not clutter welcome screen");
  const a=await page.locator("#resume").boundingBox(),b=await page.locator("#quick-picker").boundingBox(),r=await page.locator("#open-resources").boundingBox();
  assert.ok(Math.abs(a.width-b.width)<1&&Math.abs(a.width-r.width)<1&&Math.abs(a.height-b.height)<1&&Math.abs(a.height-r.height)<1,"All three startup tiles must be equal");
+ await page.locator("#open-resources").click();
+ await page.locator("#resources-methodology").click();
+ await page.locator("#db-methodology-title").waitFor();
+ assert.equal(await page.locator("#db-methodology h2").count(),11);
+ assert.match(await page.locator("#db-methodology article").getAttribute("data-methodology-sha256"),/^[a-f0-9]{64}$/);
+ assert.match(await page.locator("#db-methodology").innerText(),/does not claim that AI-generated translations/);
+ await page.locator("#db-resources-back").click();
+ await page.locator("#db-home").click();
  await page.locator("#quick-picker").click();
  await page.locator("#picker-grid").getByRole("button",{name:"New Testament",exact:true}).click();
  await page.locator("#picker-grid").getByRole("button",{name:"John",exact:true}).click();
