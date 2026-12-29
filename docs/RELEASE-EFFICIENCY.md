@@ -104,3 +104,8 @@ The [successful bounded run 52035525356](https://github.com/darethehair/DirectBi
 ## v0.3.94 timing (December 28)
 
 The [owner-approved bounded release](https://github.com/darethehair/DirectBible/actions/runs/52404416339) passed in 19m52s (job 19m47s), just under 20 minutes. Checkout 9s, parallel reader step 656s (native 640.856s, compressed 415.499s), final offline stage 172s, package verification 6s. Compare v0.3.93: parallel step 511s and final offline 119s. This batch added actual font/PDF/EPUB, layout, full-chapter range, brand and emphasis regressions, and disconnected font checks. Both reader phases were slower; timings alone do not isolate new checks from hosted runner variance. No cold audit; native editorial evidence reused. Do not weaken gate or remove existing tests. Review exact phase evidence and separately propose improvements if needed before another unusually large batch. No extra run just to measure.
+
+
+## v0.3.95 timing (December 28 Manitoba / December 29 UTC)
+
+[Bounded run 52411233693](https://github.com/darethehair/DirectBible/actions/runs/52411233693) passed in 15m39s; job 15m34s, checkout13s, parallel reader step 528s (native 515.666s, compressed 329.856s), final offline 120s. Same workflow and existing checks as v0.3.94 plus stronger contrast assertion. v0.3.94 took 19m52s; this gate is 4m13s shorter with no removed tests. Hosted phase variation is substantial, so no inference that simplification of the CSS alone explains the difference. Native editorial evidence reused again; do not change safeguards merely on one timing result.
