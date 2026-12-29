@@ -1,5 +1,8 @@
 # DirectBible development roadmap and permanent principles
 
+**v0.3.96 first gate (December 29):** [run 52519682847](https://github.com/darethehair/DirectBible/actions/runs/52519682847) completed the native/EPUB and other reader checks but failed the final six-paragraph dedication exactness assertion because a new methodology link was placed within the dedication section. Its six approved paragraphs were unchanged. The repair moves the link after the section, preserving the full original assertion, and clarifies the documented OpenLXX Ecclesiastes source exception. No publication from failed candidate, no change to source text, and no cold audit. Repaired candidate requires a new bounded gate.
+
+
 ## Translation methodology and reader refinement (approved December 29)
 
 Candidate v0.3.96: canonical [Translation Methodology and Principles](TRANSLATION-METHODOLOGY.md) built from pinned source, authoring and editorial evidence; link prominently from README and AGENTS, offline resource in Tools & Resources and About. Keep Markdown canonical with deterministic embedded-view generation/check. Distinguish established practice, governing principles, open work, AI review from external scholarly review and source verification from semantic correctness. Verify desktop/mobile, both themes, direct route, About, source examples, Home and offline. Batch with light-theme welcome palette and stronger light-theme narrated-verse contrast; preserve dark theme/timing, original text colors, accessible surrounding text, links, narration/pause and source/audio bytes. Candidate only until bounded release and live verification; no separate build or cold audit.

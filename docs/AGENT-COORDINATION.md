@@ -1,5 +1,8 @@
 # DirectBible — shared agent coordination
 
+**v0.3.96 first gate (December 29):** [run 52519682847](https://github.com/darethehair/DirectBible/actions/runs/52519682847) completed the native/EPUB and other reader checks but failed the final six-paragraph dedication exactness assertion because a new methodology link was placed within the dedication section. Its six approved paragraphs were unchanged. The repair moves the link after the section, preserving the full original assertion, and clarifies the documented OpenLXX Ecclesiastes source exception. No publication from failed candidate, no change to source text, and no cold audit. Repaired candidate requires a new bounded gate.
+
+
 Candidate v0.3.96 (December 29): consolidate approved [Translation Methodology and Principles](TRANSLATION-METHODOLOGY.md), generated offline resource and About link, governance/readme/roadmap references; batch light-theme intro and narration emphasis. Audit 27 preserved documentation inputs, authoring and certification samples against verified v0.3.95 Git blobs; source-linked app examples checked against packaged data. Local preflight verified actual compact playback in both readers, measured inactive 4.56:1 light (prior 5.04), 5.09:1 dark unchanged; active 15.26/14.85, paused state and Stop restore. Desktop/320/390 mobile explicit-theme resource and About navigation plus disconnected selective NT/OT package tests passed. Bounded exact owner approval and public verification still required. No source/translation/audio/model/rights/workflow changes.
 
 
