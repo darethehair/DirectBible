@@ -2231,7 +2231,12 @@ with zipfile.ZipFile(sys.argv[1]) as z:
  assert.equal(await nativeReading.getByRole("checkbox").count(),2);
  assert.equal(await frame.locator(".db-ot-layer-grid > fieldset:has(input[data-toggle^='mt.'])").count(),1);
  assert.equal(await frame.locator(".db-ot-layer-grid > fieldset:has(input[data-toggle^='lxx.'])").count(),1);
- assert.equal(await frame.locator(".db-ot-layer-grid > fieldset:visible").count(),3);
+ // Genesis now has a fourth independent DSS witness control, without replacing the native fields.
+ const dssReading=frame.locator(".db-ot-layer-grid > #db-dss-controls");
+ await dssReading.waitFor({state:"visible"});
+ assert.equal(await dssReading.count(),1);
+ assert.equal(await dssReading.getByRole("checkbox").count(),5);
+ assert.equal(await frame.locator(".db-ot-layer-grid > fieldset:visible").count(),4);
  assert.equal(await frame.locator(".db-ot-lookup-meta #copy-passage-link").count(),1);
  const originalViewport=page.viewportSize();
  for(const width of [1280,390,320]){
@@ -2239,7 +2244,7 @@ with zipfile.ZipFile(sys.argv[1]) as z:
    const geometry=await frame.locator("#reader-controls").evaluate(form=>{
      const doc=form.ownerDocument,win=doc.defaultView;
      const bounds=selector=>{const r=doc.querySelector(selector).getBoundingClientRect();return {x:r.x,width:r.width}};
-     return {form:bounds("#reader-controls"),overview:bounds("#db-overviews"),card:bounds(".study-card"),overflow:form.scrollWidth-form.clientWidth,viewport:win.innerWidth,groups:[...form.querySelectorAll(".db-ot-layer-grid > fieldset:has(input[data-toggle])")].map(e=>e.getBoundingClientRect().width),reading:bounds("#db-native-reading-witnesses")};
+     return {form:bounds("#reader-controls"),overview:bounds("#db-overviews"),card:bounds(".study-card"),overflow:form.scrollWidth-form.clientWidth,viewport:win.innerWidth,groups:[...form.querySelectorAll(".db-ot-layer-grid > fieldset:has(input[data-toggle])")].map(e=>e.getBoundingClientRect().width),reading:bounds("#db-native-reading-witnesses"),dss:bounds("#db-dss-controls")};
    });
    assert.ok(geometry.overflow<=1,"OT controls overflow at "+width+"px: "+JSON.stringify(geometry));
    assert.ok(Math.abs(geometry.card.x-geometry.overview.x)<=2&&Math.abs(geometry.card.width-geometry.overview.width)<=2,"OT overview alignment at "+width+"px: "+JSON.stringify(geometry));
@@ -2247,6 +2252,7 @@ with zipfile.ZipFile(sys.argv[1]) as z:
    assert.equal(geometry.groups.length,2);
    assert.ok(geometry.groups.every(w=>w>0),"Both scripture layer groups remain visible");
    assert.ok(geometry.reading.width>0&&geometry.reading.x>=0&&geometry.reading.x+geometry.reading.width<=geometry.viewport+1,"Reading view group outside viewport");
+   assert.ok(geometry.dss.width>0&&geometry.dss.x>=0&&geometry.dss.x+geometry.dss.width<=geometry.viewport+1,"DSS witness group outside viewport");
  }
  await page.setViewportSize(originalViewport);
 
