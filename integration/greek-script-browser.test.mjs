@@ -6,12 +6,25 @@ import {openSettings} from './reader-settings.test-utils.mjs';
 
 const routes={nt:'#nt/john/1/1?layers=original,transliteration,direct&manuscripts=none',lxx:'#ot/genesis/1/1?reading=parallel&mtlayers=original,direct&lxxlayers=original,transliteration,direct&manuscripts=none'};
 const selectors={nt:'#greek',lxx:'[data-tradition=lxx] .layer-original'};
-async function checkFont(locator){
+async function checkFont(locator,{timeout=10000}={}){
  await locator.waitFor({state:'visible',timeout:30000});
- assert.ok(await locator.evaluate(async el=>{
-  const doc=el.ownerDocument,loaded=await doc.fonts.load('20px DBManuscriptGreek','Ἐν ἀρχῇ');
-  return loaded.some(f=>f.status==='loaded')&&getComputedStyle(el).fontFamily.startsWith('DBManuscriptGreek');
- }),'actual majuscule font loaded and applied');
+ // The selection and route restoration may precede final style application.
+ // Require the same real loaded face AND computed family; never accept a fallback.
+ const deadline=Date.now()+timeout;
+ let observed;
+ do{
+  observed=await locator.evaluate(async el=>{
+   const doc=el.ownerDocument,loaded=await doc.fonts.load('20px DBManuscriptGreek','Ἐν ἀρχῇ');
+   return {loaded:loaded.some(f=>f.status==='loaded'),family:getComputedStyle(el).fontFamily,
+    faces:loaded.map(f=>({family:f.family,status:f.status})),
+    script:doc.documentElement.dataset.dbGreekScript||null,
+    choice:doc.getElementById('db-greek-script')?.value||null,url:doc.URL};
+  });
+  if(observed.loaded&&observed.family.startsWith('DBManuscriptGreek'))return;
+  if(Date.now()>=deadline)break;
+  await new Promise(resolve=>setTimeout(resolve,100));
+ }while(true);
+ assert.fail('actual majuscule font loaded and applied: '+JSON.stringify(observed));
 }
 async function openPublication(page,ref,edition,mode='study'){
  const f=page.frameLocator('#reader');await openSettings(f);

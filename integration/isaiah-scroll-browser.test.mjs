@@ -259,7 +259,12 @@ export async function verifyIsaiahScroll(browser,root){
    }
    await tapOrHover(iniquities);
    await native('mt').first().locator('.layer-original .active').first().waitFor();
-   await go('isaiah/2/10','?witnesses=scroll');await check(['scroll']);
+   // The four-witness alignment case explicitly enabled 1Q8. Omitting dss
+   // preserves that setting; establish genuine Scroll-only before fallback.
+   await go('isaiah/2/10','?witnesses=scroll&dss=off');await check(['scroll']);
+   await frame.locator('html[data-db-dss-ready=true]').waitFor({state:'attached'});
+   await frame.locator('#db-dss-reading-dss:not(:checked)').waitFor({state:'attached'});
+   await page.waitForFunction(()=>new URLSearchParams(location.hash.split('?')[1]).get('dss')==='off');
    const book=frame.locator('#book-select');
    await book.selectOption({label:'Exodus'});await witness('scroll').waitFor({state:'hidden'});
    // Exodus now has an independent DSS choice; fallback still must be MT,
