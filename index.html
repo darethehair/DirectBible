@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.97">
+<meta name="directbible-version" content="0.3.98">
 <title>DirectBible</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>window.directBibleUnifiedOffline=true;</script>
@@ -137,7 +137,7 @@ body:has(#startup:not([hidden])){overflow-x:hidden}
 <div class="choices" id="startup-choices"><button id="resume" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v15M12 5C9 2 4 3 2 4v15c4-2 8-1 10 1 2-2 6-3 10-1V4c-2-1-7-2-10 1Z"/></svg><strong>Continue reading</strong><span id="last-passage">John 1:1</span><small>Last selection</small></button><button id="quick-picker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg><strong>Quick picker</strong><span>Choose passage</span><small>Entire Bible</small></button><button id="open-resources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><strong>Tools &amp; Resources</strong><span>Explore Scripture</span><small>Charts, plans &amp; more</small></button></div><div class="welcome-languages"><span lang="he" dir="rtl">עברית</span><span aria-hidden="true">·</span><span lang="arc" dir="rtl">ארמית</span><span aria-hidden="true">·</span><span lang="grc">Ἑλληνική</span><span aria-hidden="true">·</span><span>English</span></div>
 <small class="welcome-version">Study edition</small><a class="welcome-about" href="#resources/about">About DirectBible</a><section id="picker" hidden><button id="picker-back">← Back</button><h2 id="picker-title"></h2><form id="picker-lookup"><label for="picker-reference">Scripture lookup</label><input id="picker-reference" maxlength="2000" placeholder="Isaiah 7:14, Matthew 1:23" required><button>Go</button></form><p id="picker-lookup-status" role="status"></p><div id="picker-grid"></div></section></main><nav id="db-resource-nav" aria-label="App navigation" hidden><button id="db-home" type="button">Home</button><button id="db-resources-back" type="button">Tools &amp; Resources</button></nav><main id="db-resources" hidden aria-labelledby="db-resources-title"><div class="db-resources-heading"><h1 id="db-resources-title" tabindex="-1">Tools &amp; Resources</h1><p>Explore Scripture without opening a reading passage.</p></div><div class="db-resource-grid"><button type="button" id="resources-search" data-resource="search"><strong>Word Study / Concordance</strong><small>Whole-Bible search across the Greek NT, MT, LXX and Isaiah Scroll</small></button><button type="button" id="resources-plans" data-resource="#plans?scope=bible"><strong>Reading plans</strong><small>Plan your daily reading, at your own pace</small></button><button type="button" id="resources-chronological" data-resource="#plans/sequence?scope=bible"><strong>Chronological reading</strong><small>Follow the biblical sequence</small></button><button type="button" id="resources-methodology" data-resource="#resources/methodology"><strong>Translation Methodology and Principles</strong><small>Source editions, translation decisions, AI review and correction policy</small></button><button type="button" id="resources-dss" data-resource="#resources/dss"><strong>Dead Sea Scrolls: surviving passages</strong><small>Genesis, Psalms and individual manuscript order</small></button><button type="button" id="resources-about" data-resource="#resources/about"><strong>About DirectBible</strong><small>Dedication, project information and sources</small></button></div><details id="db-intro-options" class="db-resource-preferences"><summary>Preferences</summary><label><input id="db-intro-disabled" type="checkbox"> Disable startup introduction</label><small>Applies to future fresh launches. Navigation is always available while the introduction plays.</small></details><h2>Charts</h2><div class="db-resource-grid"><button type="button" id="resources-chart-dn" data-resource="#charts/divine-names"><strong>Divine Names &amp; Titles</strong><small>Names and titles in the original languages</small></button><button type="button" id="resources-chart-jerusalem" data-resource="#charts/jerusalem"><strong>Historical Jerusalem</strong><small>Places and periods in the city’s history</small></button><button type="button" id="resources-chart-oa" data-resource="#charts/ot-atlas"><strong>Old Testament Atlas</strong><small>Places, journeys and historical tribal overlays</small></button><button type="button" id="resources-chart-nt-atlas" data-resource="#resources/nt-atlas"><strong>New Testament Atlas</strong><small>Regional maps and journeys</small></button><button type="button" id="resources-chart-nt-timeline" data-resource="#resources/nt-timeline"><strong>New Testament Timeline</strong><small>Native historical chronology</small></button><button type="button" id="resources-chart-g" data-resource="#charts/genealogies"><strong>Genealogies of Jesus</strong><small>Matthew and Luke’s family lines</small></button><button type="button" id="resources-chart-hc" data-resource="#charts/hebrew-calendar"><strong>Hebrew Calendar &amp; Festivals</strong><small>Months, seasons and festivals</small></button><button type="button" id="resources-chart-gf" data-resource="#charts/genesis-genealogies"><strong>Genesis Genealogies</strong><small>Hebrew and Greek lifespan timelines</small></button><button type="button" id="resources-chart-fp" data-resource="#charts/family-profiles"><strong>Biblical Families &amp; People</strong><small>Named families and witness-specific relationships</small></button><button type="button" id="resources-chart-hs" data-resource="#charts/historical-scripts"><strong>Historical Scripts &amp; Manuscripts</strong><small>Historic writing systems</small></button><button type="button" id="resources-chart-cc" data-resource="#charts/christ"><strong>Christ in the Scriptures</strong><small>Prophecies and fulfillment connections</small></button><button type="button" id="resources-chart-qc" data-resource="#charts/ot-quotations"><strong>OT Quotations in the NT</strong><small>Quoted passages and their sources</small></button><button type="button" id="resources-chart-kp" data-resource="#charts/kings-prophets"><strong>Kings &amp; Prophets</strong><small>Reigns and prophetic transitions</small></button><button type="button" id="resources-chart-wh" data-resource="#charts/world-history"><strong>Biblical History in World Context</strong><small>Scripture alongside dated events and rulers</small></button><button type="button" id="resources-chart-bm" data-resource="#charts/manuscripts"><strong>Biblical Manuscripts</strong><small>Compare the manuscript witnesses through time</small></button></div><p id="db-resource-status" role="status"></p></main><main id="db-dss-browser" hidden aria-label="Dead Sea Scrolls manuscript browser"></main><main id="db-methodology" hidden aria-labelledby="db-methodology-title">
 <!-- BEGIN GENERATED TRANSLATION METHODOLOGY -->
-<article data-methodology-sha256="b43dc44ee6a9df220e4c99680c51e3f8180e379423073185d1012ed1afe6500e">
+<article data-methodology-sha256="4b1906be137edfb782269ba135c846ad8450191d8d602193c5e8a540b0d4ac92">
 <h1 id="db-methodology-title" tabindex="-1">Translation Methodology and Principles</h1>
 <p>DirectBible does not claim that AI-generated translations are inherently authoritative, infallible or superior to established human translations. Its purpose is to make the original languages of Scripture accessible through transparent, traceable and continually reviewable translation.</p>
 <p>DirectBible is an independent, AI-assisted study project. The original-language editions, their transliterations, Literal English, Direct English and occurrence-level links allow readers to explore how a rendering relates to the source. The translation is experimental study material, not an official edition of any source provider. It is offered freely in the spirit of the project&#x27;s dedication.</p>
@@ -158,7 +158,7 @@ body:has(#startup:not([hidden])){overflow-x:hidden}
 <li><strong>Great Isaiah Scroll (1QIsaᵃ):</strong> <a href="https://github.com/ETCBC/dss/tree/f051578775b77b36164cfa16c402563d7d211a55/tf/2.0" target="_blank" rel="noopener noreferrer">ETCBC DSS Text-Fabric 2.0</a>, revision <code>f051578775b77b36164cfa16c402563d7d211a55</code>, CC BY-NC 4.0. Credit: Martin G. Abegg Jr., James E. Bowley and Edward M. Cook; ETCBC conversion by Jarod Jacobs, Martijn Naaijer and Dirk Roorda. Extraction adds column/line associations, independently authored English, notes and links. The pinned transcription has 1,290 indexed verse labels and 24,078 token slots; Isaiah 2:10 has no separate entry. The unpointed source is transliterated consonantally, not silently supplied with MT vowels. Distinguish reconstructions, uncertain letters and ancient scribal edits. See <a href="https://github.com/darethehair/DirectBible/blob/main/docs/ISAIAH-INTEGRATION.md" target="_blank" rel="noopener noreferrer">integration evidence</a>.</li>
 </ul>
 <ul>
-<li><strong>Genesis and Psalms Judaean Desert witnesses:</strong> Same <a href="https://github.com/ETCBC/dss/tree/f051578775b77b36164cfa16c402563d7d211a55/tf/2.0" target="_blank" rel="noopener noreferrer">pinned ETCBC DSS TF 2.0</a>, CC BY-NC 4.0 source attribution; ETCBC lexical annotations are not added source vowels. 26,108 exact nodes across 65 witness labels, including additional physical 11Q5 material. Distinguish surviving writing, ancient deletions, uncertainty, reconstruction and missing words. Independent AI-review and source-evidenced reconciliation of each physical group with exact prior/final SHA and node links, not human scholarly certification. See <a href="https://github.com/darethehair/DirectBible/blob/main/docs/DSS-GENESIS-PSALMS.md" target="_blank" rel="noopener noreferrer">coverage, sources and limitations</a>.</li>
+<li><strong>Genesis and Psalms Judaean Desert witnesses:</strong> Same <a href="https://github.com/ETCBC/dss/tree/f051578775b77b36164cfa16c402563d7d211a55/tf/2.0" target="_blank" rel="noopener noreferrer">pinned ETCBC DSS TF 2.0</a>, CC BY-NC 4.0 source attribution; ETCBC lexical annotations are not added source vowels. 26,108 exact nodes across 65 witness labels, including additional physical 11Q5 material. Distinguish surviving writing, ancient deletions, uncertainty, reconstruction and missing words. Independent AI-review and source-evidenced reconciliation of each physical group with exact prior/final SHA and node links, not human scholarly certification. See <a href="https://github.com/darethehair/DirectBible/blob/main/docs/DSS-GENESIS-PSALMS.md" target="_blank" rel="noopener noreferrer">original coverage, sources and limitations</a>. The expanded source inventory records 163,435 additional independently AI-reviewed and reconciled source nodes; 1,199 are withheld on provenance or attribution grounds, and 144 previously included suspect nodes have been quarantined in the corrected corpus. Report the corrected scope explicitly; the pinned source is not itself authentication. <a href="https://github.com/darethehair/DirectBible/blob/main/docs/DSS-EXPANSION.md" target="_blank" rel="noopener noreferrer">Expanded scope</a> and <a href="https://github.com/darethehair/DirectBible/blob/main/docs/DSS-PROVENANCE-AUDIT.md" target="_blank" rel="noopener noreferrer">provenance audit</a>.</li>
 </ul>
 <p>Source pinning does not establish worldwide image rights. Photo attribution, licensing and availability are independent of the textual source; the absence of bundled Leningrad Codex photos does not change the MT text. The <a href="https://github.com/darethehair/DirectBible/blob/main/docs/PUBLIC-RELEASE-RIGHTS.md" target="_blank" rel="noopener noreferrer">public rights record</a> and <a href="https://darethehair.github.io/DirectBible/credits.html" target="_blank" rel="noopener noreferrer">credits</a> give further details.</p>
 <h2>3. Literal English and Direct English</h2>
@@ -602,7 +602,7 @@ function enforceVisualStandard(){
   #reader-controls .db-ot-layer-grid[data-db-layer-count="3"] > fieldset[data-db-layers]{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
  }
  @media(max-width:999px){
-  .db-ot-layer-grid[data-db-layer-count="3"] > #db-isaiah-layers{grid-column:1/-1}
+  .db-ot-layer-grid:is([data-db-layer-count="3"],[data-db-layer-count="4"]) > :is(#db-isaiah-layers,#db-dss-controls){grid-column:1/-1}
  }
  #reader-controls .lab-tools{display:flex;gap:.4rem;margin-top:.65rem;padding-top:.65rem;justify-content:flex-start}
  #reader-controls .lab-tools button{flex:0 1 auto;border:1px solid var(--line);text-decoration:none;min-height:36px;padding:.35rem .7rem}
@@ -675,9 +675,9 @@ function enforceVisualStandard(){
   if(group)group.dataset.dbLayers=key;
  }
  function syncLayerGroups(){
-  const isaiah=layers.querySelector('#db-reading-witnesses:not([hidden])');
+  const independent=layers.querySelector('#db-reading-witnesses:not([hidden]),#db-dss-reading-witnesses:not([hidden])');
   const nativeMode=readingSelect?.value;
-  const selected=isaiah?[...isaiah.querySelectorAll('input:checked')].map(input=>input.id.replace('db-reading-','')):
+  const selected=independent?[...independent.querySelectorAll('input:checked')].map(input=>input.id.replace(/^db-(?:dss-)?reading-/,'')):
    ['mt','lxx'].filter(key=>key==='mt'?nativeMode!=='lxx':nativeMode!=='mt');
   layers.dataset.dbLayerCount=String(selected.length);
   for(const group of layers.querySelectorAll(':scope > fieldset[data-db-layers]')){
@@ -687,7 +687,7 @@ function enforceVisualStandard(){
  }
  layers.addEventListener('change',syncLayerGroups);
  new doc.defaultView.MutationObserver(records=>{
-  if(records.some(record=>record.target.id==='db-reading-witnesses'||record.target===layers))syncLayerGroups();
+  if(records.some(record=>['db-reading-witnesses','db-dss-reading-witnesses'].includes(record.target.id)||record.target===layers))syncLayerGroups();
  }).observe(layers,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
  if(readingSelect){
   // Keep the native select as the routing/storage API; only replace its presentation.
@@ -1793,8 +1793,19 @@ function buildOTListen(doc,panel){
   else if(audio.hasAttribute('src')){if(activeVerses[position])mark(activeVerses[position],true);audio.play().catch(()=>{paused=true;reflect()})}
   reflect();
  }
- start.onclick=quick.onclick=togglePlayback;
- retry.onclick=()=>{void playPassage(retryAt??0)};
+ start.onclick=quick.onclick=()=>{
+  if(doc.documentElement.classList.contains('db-dss-only')&&(!controller||paused)){
+   status.textContent='DSS narration unavailable; select MT or LXX to listen.';reflect();return;
+  }
+  togglePlayback();
+ };
+ retry.onclick=()=>{if(doc.documentElement.classList.contains('db-dss-only')){status.textContent='DSS narration unavailable; select MT or LXX to listen.';reflect();return}void playPassage(retryAt??0)};
+ function pauseForDssOnly(){
+  if(!doc.documentElement.classList.contains('db-dss-only')||!controller||paused)return;
+  paused=true;audio.pause();status.textContent='DSS narration unavailable; select MT or LXX to resume.';reflect();
+ }
+ doc.addEventListener('change',e=>{if(/^db-dss-reading-/.test(e.target.id))pauseForDssOnly()});
+ doc.addEventListener('directbible-dss-selection',pauseForDssOnly);
  reflect();
  function revoke(){if(clipURL){URL.revokeObjectURL(clipURL);clipURL=null}}
  function dispose(){worker?.terminate();worker=null;loadedPocket=null}
@@ -2205,7 +2216,7 @@ function installConnections(){
  function openPublication(statsOnly){
  const ref=selection(),report=doc.createElement('dialog');report.style.cssText='width:min(680px,94vw);max-height:85vh;overflow:auto;padding:1rem';
  const make=(tag,text)=>{const e=doc.createElement(tag);if(text!==undefined)e.textContent=text;return e};
- report.append(make('h2',statsOnly?'Bible statistics':'DirectBible PDF publishing'),make('p','Enter a verse, chapter, same-book passage range, whole book, NT (New Testament), OT (Old Testament), or Bible (both Testaments). Choose the text layers to include. For OT passages, select the Scripture sources and choose separate sections or mapped side-by-side comparison. Whole Bible export uses Bible Reading mode and one OT tradition. The independent Great Isaiah Scroll can be exported for Isaiah selections only. Genesis and Psalms DSS exports preserve one chosen witness in physical order.'));
+ report.append(make('h2',statsOnly?'Bible statistics':'DirectBible PDF publishing'),make('p','Enter a verse, chapter, same-book passage range, whole book, NT (New Testament), OT (Old Testament), or Bible (both Testaments). Choose the text layers to include. For OT passages, select the Scripture sources and choose separate sections or mapped side-by-side comparison. Whole Bible export uses Bible Reading mode and one OT tradition. The independent Great Isaiah Scroll can be exported for Isaiah selections only. Dead Sea Scrolls exports preserve one chosen witness in physical order, with composition and provenance information.'));
  const input=make('input');input.value=ref;input.setAttribute('aria-label','Verse reference');report.append(input);
  const options=make('fieldset'),checks=[];options.id='db-publication-layers';options.className='publish-choice-group';options.append(make('legend','Text layers to print'));for(const [key,label] of [['0','Original language'],['1','Transliteration'],['2','Literal English'],['3','Direct English']]){const l=make('label'),c=make('input');c.type='checkbox';c.checked=true;checks.push(c);l.append(c,label+' ');options.append(l)}report.append(options);
  const editions=make('div'),editionChecks=[];for(const [key,label] of (nt?[['nt','Greek NT']]:[['mt','Hebrew/Aramaic MT'],['lxx','Greek LXX'],['scroll','Great Isaiah Scroll (1QIsaᵃ)'],['dss','Dead Sea Scrolls — one selected witness']])){const l=make('label'),c=make('input');c.type='checkbox';c.checked=!['scroll','dss'].includes(key);c.disabled=nt;editionChecks.push([key,c,label]);l.append(c,label+' ');editions.append(l)}report.append(editions);
@@ -2217,17 +2228,19 @@ function installConnections(){
  const dssAnchor=nt?null:choice('DSS passage numbering',[['mt','MT navigation labels'],['lxx','Swete LXX native labels']]);
  const dssCheck=editionChecks.find(([key])=>key==='dss')?.[1];
  const dssInfo=make('p');dssInfo.setAttribute('aria-live','polite');
+ const dssProvenance=make('p');dssProvenance.id='db-publication-dss-provenance';dssProvenance.hidden=true;
  let dssTicket=0,dssApiPromise;
  const dssApi=()=>dssApiPromise??=(import(new URL('dss/reader.mjs',location.href).href).then(module=>({module,corpus:module.createDssReader()})).catch(err=>{dssApiPromise=null;throw err}));
- const dssBook=target=>/^Genesis(?:\s|$)/i.test(target)?'Gen':/^Psalms(?:\s|$)/i.test(target)?'Ps':null;
+ let dssCatalog=null,dssCatalogLookup=null;
+ const dssBook=target=>dssCatalogLookup?.(target,dssCatalog)??null;
  async function dssNativeIds(target,anchor){
-   const code=dssBook(target);if(!code)throw Error('Choose Genesis or Psalms.');
+   const parsedBook=dssBook(target);if(!parsedBook)throw Error('Choose an available DSS book.');const code=parsedBook.code;
    const match=target.replace(/[–—]/g,'-').match(/^(.+?)\s+(\d+)(?::(\d+))?(?:\s*-\s*(\d+)(?::(\d+))?)?$/);
-   if(!match&&!/^(Genesis|Psalms)$/i.test(target))throw Error('Invalid DSS selection.');
+   if(!match&&target.trim().toLowerCase()!==parsedBook.name.toLowerCase())throw Error('Invalid DSS selection.');
    const [,book,c,v,end,ev]=match||[];const first=match?+c:0,last=match?(end?(v&&!ev?first:+end):first):Infinity,from=v?+v:0,to=end?(v&&!ev?+end:ev?+ev:Infinity):v?+v:Infinity;
    if(last<first||(last===first&&to<from))throw Error('Invalid DSS range.');
    const idx=await comparisonResource('ot-index',()=>comparisonJSON('ot/corpus/index.json'));
-   const prefix=anchor==='mt'?'mt/wlc/':'lxx/swete/';
+   const prefix=anchor==='mt'?'mt/wlc/':code==='Dan'?'lxx/swete-old-greek/':'lxx/swete/';
    const all=idx.navigation.filter(x=>x.id.startsWith(prefix+code+'/')).map(x=>x.id);
    const ids=all.filter(id=>{const [, , ,ch,vv]=id.split('/');return +ch>=first&&+ch<=last&&(+ch!==first||+vv>=from)&&(+ch!==last||+vv<=to)});
    if(!ids.length||match&&(!all.some(id=>+id.split('/')[3]===first&&(!v||+id.split('/')[4]===from))||!all.some(id=>+id.split('/')[3]===last&&(!Number.isFinite(to)||+id.split('/')[4]===to))))throw Error('Invalid DSS native passage range.');
@@ -2236,21 +2249,21 @@ function installConnections(){
  async function updateDssChoices(){
    if(!dssCheck||!dssCheck.checked||dssCheck.disabled)return;
    const ticket=++dssTicket,target=input.value.trim(),prior=dssWitness.value;dssWitness.disabled=true;
-   dssInfo.textContent='Loading witness choices…';
+   dssInfo.textContent='Loading witness choices…';dssProvenance.hidden=true;
    try{
-     const {corpus}=await dssApi(),idx=await corpus.index();
+     const {module,corpus}=await dssApi(),idx=await corpus.index();
      if(idx.sourceCommit!=='f051578775b77b36164cfa16c402563d7d211a55')throw Error('DSS source pin mismatch.');
      if(idx.draft!==false)throw Error('DSS publication unavailable until all source groups have independent review receipts.');
-     const ids=await dssNativeIds(dssScope.value==='physical'?(dssBook(target)==='Gen'?'Genesis':'Psalms'):target,dssScope.value==='physical'?'mt':dssAnchor.value);
-     const choices=new Set(ids.flatMap(id=>(idx.verses[id]??idx.lxxVerses[id]??[]).map(x=>x.witness)));
+     const book=dssBook(target);if(!book)throw Error('Choose an available DSS book.');
+     const choices=dssScope.value==='physical'?new Set(book.witnesses):new Set((await dssNativeIds(target,dssAnchor.value)).flatMap(id=>(idx.verses[id]??idx.lxxVerses[id]??[]).map(x=>x.witness)));
      if(ticket!==dssTicket)return;
      dssWitness.replaceChildren(make('option','Choose a witness'));dssWitness.firstChild.value='';
-     for(const witness of [...choices].sort()){const option=make('option',witness);option.value=witness;dssWitness.append(option)}
+     for(const witness of [...choices].sort()){const option=make('option',module.witnessOptionLabel(witness));option.value=witness;dssWitness.append(option)}
      if(choices.has(prior))dssWitness.value=prior;
-     dssWitness.disabled=false;dssInfo.textContent=choices.size?'Choose one independent physical witness. No absent text will be supplied from MT or LXX.':'No indexed DSS witness for this selection.';
+     dssWitness.disabled=false;module.renderWitnessProvenance(dssProvenance,dssWitness.value);dssInfo.textContent=choices.size?'Choose one independent physical witness. No absent text will be supplied from MT or LXX.':'No indexed DSS witness for this selection.';
    }catch(error){if(ticket===dssTicket)dssInfo.textContent=error.message;}
  }
- if(dssScope){dssScope.onchange=()=>{dssAnchor.parentElement.hidden=dssScope.value==='physical';dssAnchor.disabled=dssScope.value==='physical';void updateDssChoices()};dssAnchor.onchange=()=>void updateDssChoices()}
+ if(dssScope){dssWitness.onchange=()=>{void dssApi().then(({module})=>{if(dssCheck.checked&&!dssCheck.disabled)module.renderWitnessProvenance(dssProvenance,dssWitness.value)})};dssScope.onchange=()=>{dssAnchor.parentElement.hidden=dssScope.value==='physical';dssAnchor.disabled=dssScope.value==='physical';void updateDssChoices()};dssAnchor.onchange=()=>void updateDssChoices()}
  const preset=choice('Preset',[['study','Study'],['reading','Bible Reading'],['parallel','Parallel']]);
  const bibleEdition=choice('Whole Bible OT source',[['mt','Hebrew / Aramaic MT'],['lxx','Greek LXX']]);
  const contentsOption=choice('Table of contents',[['auto','Automatic for books and Testaments'],['yes','Include'],['no','Omit']]);
@@ -2278,7 +2291,7 @@ function installConnections(){
  const dssAvailable=!nt&&!whole&&Boolean(dssBook(input.value.trim()));
  if(dssCheck){dssCheck.closest('label').hidden=!dssAvailable;dssCheck.disabled=!dssAvailable;if(!dssAvailable)dssCheck.checked=false;}
  const dss=Boolean(dssCheck?.checked&&!dssCheck.disabled);
- if(dssWitness){dssWitness.parentElement.hidden=!dss;dssScope.parentElement.hidden=!dss;dssAnchor.parentElement.hidden=!dss||dssScope.value==='physical';dssInfo.hidden=!dss;dssScope.disabled=!dss;dssAnchor.disabled=!dss||dssScope.value==='physical';if(!dss){dssWitness.disabled=true;dssTicket++}else void updateDssChoices()}
+ if(dssWitness){dssWitness.parentElement.hidden=!dss;dssScope.parentElement.hidden=!dss;dssAnchor.parentElement.hidden=!dss||dssScope.value==='physical';dssInfo.hidden=!dss;dssProvenance.hidden=!dss||!dssWitness.value;dssScope.disabled=!dss;dssAnchor.disabled=!dss||dssScope.value==='physical';if(!dss){dssWitness.disabled=true;dssTicket++}else void updateDssChoices()}
  
  const both=!nt&&!whole&&['mt','lxx'].every(key=>editionChecks.find(x=>x[0]===key)?.[1].checked);
  const mappedPair=both&&!scroll&&!dss;
@@ -2310,7 +2323,7 @@ function installConnections(){
  preset.onchange=()=>{checks.forEach((c,i)=>c.checked=preset.value==='study'||i===3||(preset.value==='parallel'&&i===0));connections.checked=preset.value==='study';notesOption.value=preset.value==='study'?'yes':'no';columns.value=preset.value==='reading'?'2':'1';ink.value=preset.value==='reading'?'mono':'color';syncPublicationScope();if(otLayout)otLayout.value=preset.value==='parallel'?'paired':'separate';syncPublicationScope()};
  const presetLabel=preset.parentElement;options.insertBefore(presetLabel,options.children[1]);
  const sourceGroup=make('fieldset');sourceGroup.id='db-publication-sources';sourceGroup.className='publish-choice-group';sourceGroup.append(make('legend','Scripture sources'),editions,bibleEdition.parentElement);
- if(otLayout)sourceGroup.append(otLayout.parentElement);if(anchorEdition)sourceGroup.append(anchorEdition.parentElement);if(dssWitness)sourceGroup.append(dssWitness.parentElement,dssScope.parentElement,dssAnchor.parentElement,dssInfo);sourceGroup.append(editionHint);report.insertBefore(sourceGroup,options);
+ if(otLayout)sourceGroup.append(otLayout.parentElement);if(anchorEdition)sourceGroup.append(anchorEdition.parentElement);if(dssWitness)sourceGroup.append(dssWitness.parentElement,dssScope.parentElement,dssAnchor.parentElement,dssInfo,dssProvenance);sourceGroup.append(editionHint);report.insertBefore(sourceGroup,options);
  report.style.cssText+=';background:var(--paper,var(--card,#fff));color:var(--ink,inherit);border:1px solid var(--line,#888);border-radius:12px;box-sizing:border-box';
  const formStyle=make('style','#db-publish-dialog [hidden]{display:none!important}#db-publish-dialog .publish-choice-group{border:1px solid var(--line,#777);border-radius:.65rem;padding:.65rem .85rem;margin:.65rem 0;min-width:0}#db-publish-dialog .publish-choice-group legend{font-weight:650;padding:0 .3rem}#db-publish-dialog .publish-choice-group label{padding:.2rem 0}#db-publish-dialog label{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}#db-publish-dialog select,#db-publish-dialog input:not([type=checkbox]){max-width:100%;min-width:0;box-sizing:border-box}#db-publish-dialog input[aria-label="Verse reference"]{width:100%;margin:.5rem 0}#db-publish-dialog details{margin:.6rem 0;border-top:1px solid var(--line,#aaa);padding:.65rem 0}#db-publish-dialog summary{cursor:pointer;font-weight:600}#db-publish-dialog .publish-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:.65rem;padding:.7rem 0}#db-publish-dialog .publish-options label{justify-content:space-between}#db-publish-dialog .publish-options select{font-size:.9em}#db-publish-dialog .publish-actions{display:flex;gap:.6rem;position:sticky;bottom:0;background:var(--paper,var(--card,#fff));padding:.65rem 0}');report.id='db-publish-dialog';report.append(formStyle);
  function group(title,controls,open=false){const details=make('details'),grid=make('div');details.open=open;details.append(make('summary',title));grid.className='publish-options';for(const control of controls.filter(Boolean))grid.append(control.parentElement);details.append(grid);report.append(details)}
@@ -2327,6 +2340,7 @@ function installConnections(){
  report.addEventListener('close',()=>report.remove(),{once:true});
  close.onclick=dismiss.onclick=()=>report.close();report.showModal();
  syncPublicationScope();
+ if(dssCheck&&!statsOnly)void dssApi().then(async({module,corpus})=>{dssCatalogLookup=module.catalogBookForReference;dssCatalog=await corpus.catalog();if(report.isConnected)syncPublicationScope()}).catch(()=>{});
  if(statsOnly){
  report.id='db-statistics-dialog';
  report.querySelector('p').textContent='Count words in the installed Scripture corpus. Select a verse, chapter, range, book, NT, OT or Bible. MT and LXX retain their own numbering.';
@@ -2585,7 +2599,7 @@ function installConnections(){
  const nativeIds=physical?[]:await dssNativeIds(target,dssAnchor.value);
  const rows=await module.loadDssPublication(corpus,{witness,nativeIds,physical});
  const wrapper=el('div');wrapper.className='scroll-publication dss-publication';d.body.append(wrapper);
- wrapper.append(el('h2','Dead Sea Scrolls — '+witness),el('p','Independent witness · noncommercial text export. '+(physical?'Entire selected physical witness, including unassigned groups and other compositions:':'Mapped '+dssAnchor.value.toUpperCase()+' passage; groups retain physical order, not assumed canonical verse order:')+' Native identifiers and locations are retained. No MT or LXX text is substituted. Source brackets mark edition reconstruction; # and ? mark uncertainty; original ancient correction and deletion marks (including double braces) remain visible. Consonantal transliteration does not reconstruct vowels. English [ ] may mark restored or supplied words; ⟦ ⟧ marks mixed surviving/restored evidence. Explicit ancient deletion annotations are not current reading text. No photographs are included.'));
+ wrapper.append(el('h2','Dead Sea Scrolls — '+witness),module.renderWitnessProvenance(el('p'),witness),el('p','Independent witness · noncommercial text export. '+(physical?'Entire selected physical witness, including unassigned groups and other compositions:':'Mapped '+dssAnchor.value.toUpperCase()+' passage; groups retain physical order, not assumed canonical verse order:')+' Native identifiers and locations are retained. No MT or LXX text is substituted. Source brackets mark edition reconstruction; # and ? mark uncertainty; original ancient correction and deletion marks (including double braces) remain visible. Consonantal transliteration does not reconstruct vowels. English [ ] may mark restored or supplied words; ⟦ ⟧ marks mixed surviving/restored evidence. Explicit ancient deletion annotations are not current reading text. No photographs are included.'));
  if(nativeSelected.length)wrapper.append(el('p','Other selected Scripture editions cover the typed passage independently in each edition’s own numbering; DSS groups follow the selected DSS passage numbering or physical witness scope. These separate sections are not verse-by-verse aligned.'));
  if(!physical){const records=await corpus.witness(witness),present=new Set(records.groups.flatMap(g=>[g.mt,...g.lxx].filter(Boolean)));const absent=nativeIds.filter(id=>!present.has(id));wrapper.append(el('p',nativeIds.length+' selected native labels; '+absent.length+' with no indexed group in this witness. No missing labels have been filled.'));if(absent.length)wrapper.append(el('p','Unrepresented native labels: '+absent.join(', '))); }
  if(!rows.length){wrapper.append(el('p','No indexed source groups for this selected witness.'));return}
@@ -2598,7 +2612,7 @@ function installConnections(){
    section.append(el('small',r.mt?'MT comparator: '+r.mt:'No assigned MT reference'),el('small',r.lxx.length?'LXX comparator(s): '+r.lxx.join(', '):'No assigned LXX reference'));
    if(!r.surviving)section.append(el('p',r.missing?'No surviving identifiable source text in this group. Source notation is retained.':'No surviving identifiable letters; text is edition reconstruction.'));
    const grid=el('div');grid.className='layers'+(preset.value==='parallel'&&layers.filter(Boolean).length>1?' parallel':'');
-   r.values.forEach((value,i)=>{if(!layers[i])return;const p=el('p'),span=el('span',value);p.append(el('small',['Original Hebrew (marked transcription)','Consonantal transliteration','AIDBT Literal English','AIDBT Direct English'][i]),span);if(i===0){p.classList.add('original-scroll');span.dir='rtl';span.lang='hbo'}else if(i===1)span.lang='hbo-Latn';grid.append(p)});
+   r.values.forEach((value,i)=>{if(!layers[i])return;const p=el('p'),span=el('span',value);p.append(el('small',['Original Hebrew / Aramaic (marked transcription)','Consonantal transliteration','AIDBT Literal English','AIDBT Direct English'][i]),span);if(i===0){p.classList.add('original-scroll');span.dir='rtl';if(r.language)span.lang=r.language==='arc'?'arc':'hbo'}else if(i===1&&r.language)span.lang=r.language==='arc'?'arc-Latn':'hbo-Latn';grid.append(p)});
    section.append(grid);for(const note of r.notes)if(note) section.append(el('small','Editorial note: '+note));content.append(section);
  }
  };
@@ -2724,6 +2738,7 @@ function installConnections(){
  if(((!nt||combined)&&selected.some(x=>x[0]==='mt'))||(nt&&relatedIncluded))credit('Hebrew/Aramaic MT: Westminster Leningrad Codex (WLC), public-domain text; Open Scriptures Hebrew Bible annotations, CC BY 4.0. Original work of the Open Scriptures Hebrew Bible.',[['OSHB','https://github.com/openscriptures/morphhb/tree/db6c5c9b46b8f39346f10915ddb1a70dcd429901'],['CC BY 4.0','https://creativecommons.org/licenses/by/4.0/']]);
  if(((!nt||combined)&&selected.some(x=>x[0]==='lxx'))||(nt&&relatedIncluded))credit('Greek OT: H. B. Swete, The Old Testament in Greek; First1KGreek digital source adaptation, CC BY-SA 4.0, with OpenLXX Ecclesiastes source (CC0 1.0). Native references preserved; Daniel uses Old Greek.',[['First1KGreek','https://github.com/OpenGreekAndLatin/First1KGreek/tree/eb81494731fd632f582c4b94634127bdbd596b43'],['CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/'],['Source inventory','https://github.com/darethehair/DGTBible-OT/blob/baf09f220da4b60f8fcd652b19c38b492c95e91b/docs/SOURCE-PINS.md']]);
  if(dssSelected)credit('Dead Sea Scrolls ('+dssWitness.value+'): ETCBC/dss Text-Fabric 2.0, Martin G. Abegg Jr., James E. Bowley and Edward M. Cook; ETCBC conversion by Jarod Jacobs, Martijn Naaijer and Dirk Roorda. CC BY-NC 4.0, noncommercial use only; lexical metadata additions from the pinned ETCBC dataset, corrected by Thijs Amersfoort. DirectBible extracts the independent source rows, adds consonantal transliteration, original Literal and Direct English and editorial notes; no manuscript photographs are included. Pinned revision f051578775b77b36164cfa16c402563d7d211a55.',[['Pinned transcription','https://github.com/ETCBC/dss/tree/f051578775b77b36164cfa16c402563d7d211a55/tf/2.0'],['CC BY-NC 4.0','https://creativecommons.org/licenses/by-nc/4.0/']]);
+ if(dssSelected){const {module}=await dssApi(),profile=module.witnessProfile(dssWitness.value);credit('Manuscript type and provenance ('+dssWitness.value+'): '+profile.short+'. '+profile.description,profile.sources.map(s=>[s.title,s.url]));}
  if(scrollSelected)credit('Great Isaiah Scroll (1QIsaᵃ): ETCBC/dss Text-Fabric 2.0, Martin G. Abegg Jr., James E. Bowley and Edward M. Cook; ETCBC conversion by Jarod Jacobs, Martijn Naaijer and Dirk Roorda. CC BY-NC 4.0, noncommercial use only. DirectBible extracts and orders the independent source rows, adds consonantal transliteration and original Literal and Direct English translations and notes; no manuscript images are included. Pinned revision f051578775b77b36164cfa16c402563d7d211a55.',[['Pinned transcription','https://github.com/ETCBC/dss/tree/f051578775b77b36164cfa16c402563d7d211a55/tf/2.0'],['CC BY-NC 4.0','https://creativecommons.org/licenses/by-nc/4.0/']]);
  try{const provenance=await comparisonResource('report-provenance',()=>comparisonJSON('reader-provenance.json'));const pins=[];for(const key of ['nt','ot'])if(provenance[key]?.revision)pins.push(key.toUpperCase()+' '+provenance[key].revision);if(pins.length)attribution.append(el('p','Scripture snapshot: '+pins.join(' · ')));else attribution.append(el('p','Scripture snapshot revision unavailable.'))}catch{attribution.append(el('p','Scripture snapshot revision unavailable in this installation.'))}
  let fontPackage,greekFontPackage;
@@ -4837,6 +4852,11 @@ function dbBeginGroupedLookup(ref,readingOverride=null){
 }
 function openReader(key){dbResourceMode=false;hideChartPages();startup.hidden=true;reader.hidden=false;choose(key)}
 document.getElementById('resume').onclick=()=>{
+ // Keep the canonical rooted witness URL for DSS reading, including explicit
+ // off and DSS-only. Native hash alone cannot encode these independent layers.
+ if(last.key==='ot'&&typeof last.rootRoute==='string'&&/^#ot\//.test(last.rootRoute)&&last.rootRoute.length<=4000&&new URLSearchParams(last.rootRoute.split('?')[1]||'').has('dss')){
+   dbResourceMode=false;writeRoute(last.rootRoute);applyRoute();return;
+ }
  if(last.hash){
    if(last.key==='ot')resumePending={hash:last.hash,reading:new URLSearchParams(last.hash.slice(1)).get('reading')||'parallel'};
    locations[last.key]=urls[last.key]+last.hash;
@@ -4866,8 +4886,9 @@ function remember(){
    const tr=view==='range'&&['mt','lxx'].includes(saved[6])?saved[6]:reading==='lxx'?'lxx':'mt';
    hash='#'+new URLSearchParams({ref:label,view,reading,anchor:b.value,rangeTradition:tr}).toString();
  }
- last={key:active,label,hash};localStorage.setItem('directbible.last',JSON.stringify(last));
- const current=readerRoute(active,label,hash,ntView);syncReaderRoute(current);return current;
+ const current=readerRoute(active,label,hash,ntView);
+ last={key:active,label,hash,rootRoute:current};localStorage.setItem('directbible.last',JSON.stringify(last));
+ syncReaderRoute(current);return current;
  }catch{}
 }
 setInterval(remember,750);
@@ -4973,22 +4994,24 @@ const isIsaiahReference=ref=>/^Isaiah\s+\d/i.test(ref);
 function isaiahRouteState(q,reading){
  const list=parseRouteList(q.get('witnesses'),routeWitnessNames);
  const fallback=reading==='mt'?['mt']:reading==='lxx'?['lxx']:['mt','lxx'];
- return {witnesses:list?.length?list:fallback,layers:parseRouteList(q.get('scrolllayers'),routeLayerNames),photo:q.get('scrollphoto')==='on'?true:q.get('scrollphoto')==='off'?false:null};
+ const dssOnly=q.get('dssonly')==='on'&&q.has('dss')&&q.get('dss')!=='off';
+ return {witnesses:dssOnly?[]:list?.length?list:fallback,dssOnly,layers:parseRouteList(q.get('scrolllayers'),routeLayerNames),photo:q.get('scrollphoto')==='on'?true:q.get('scrollphoto')==='off'?false:null};
 }
 function readIsaiahRouteState(q,doc,label){
  const set=doc.getElementById('db-reading-witnesses');
  if(!isIsaiahReference(label)||!set||set.hidden)return;
  const chosen=routeWitnessNames.filter(k=>doc.getElementById('db-reading-'+k)?.checked);
- if(chosen.length)q.set('witnesses',chosen.join(','));
+ if(chosen.length)q.set('witnesses',chosen.join(','));else if(set.querySelector('#db-dss-reading-dss')?.checked)q.set('witnesses','none');
  const layers=routeLayerNames.filter(k=>doc.getElementById('show-great-isaiah-'+k)?.checked);
  q.set('scrolllayers',layers.join(',')||'none');
  q.set('scrollphoto',doc.getElementById('show-great-isaiah-scroll')?.checked?'on':'off');
 }
 function readDssRouteState(q,doc,label){
- if(!/^(Genesis|Psalms)\s/i.test(label))return;
+ if(!otBooks.some(book=>label.startsWith(book+' ')))return;
  const controls=doc.getElementById('db-dss-controls');
- if(!controls||controls.hidden){const prior=new URLSearchParams(location.hash.split('?')[1]||'');if(prior.has('dss'))q.set('dss',prior.get('dss'));if(prior.has('dsslayers'))q.set('dsslayers',prior.get('dsslayers'));return}
- try{const state=JSON.parse(controls.dataset.dbDssState),prior=new URLSearchParams(location.hash.split('?')[1]||'');if(state.enabled||prior.has('dss')){q.set('dss',state.enabled?(state.name||'on'):'off');q.set('dsslayers',state.layers.join(',')||'none')}}catch{}
+ if(doc.documentElement.dataset.dbDssSupported==='false')return;
+ if(!controls||doc.documentElement.dataset.dbDssSupported!=='true'){const prior=new URLSearchParams(location.hash.split('?')[1]||'');for(const k of ['dss','dsslayers','dssonly'])if(prior.has(k))q.set(k,prior.get(k));return}
+ try{const state=JSON.parse(controls.dataset.dbDssState),prior=new URLSearchParams(location.hash.split('?')[1]||'');if(state.enabled||prior.has('dss')){q.set('dss',state.enabled?(state.name||'on'):'off');q.set('dsslayers',state.layers.join(',')||'none');if(state.only&&state.enabled)q.set('dssonly','on')}}catch{}
 }
 const routeManuscripts={nt:{sinaiticus:['showManuscript','showRangeManuscript']},ot:{leningrad:['show-leningrad'],alexandrinus:['show-alexandrinus']}};
 function parseRouteList(value,allowed){
@@ -5921,6 +5944,7 @@ function applyRoute(){
     scroll=isaiahRouteState(q,reading);
     reading=scroll.witnesses.includes('lxx')?(scroll.witnesses.includes('mt')?'parallel':'lxx'):'mt';
    }
+   // DSS-only selection is applied after release-catalog verification in the native adapter.
    const anchor=q.get('anchor')||books.find(b=>ref.startsWith(b+' '));
    const tradition=q.get('tradition')==='lxx'?'lxx':'mt';
    nativeHash='#'+new URLSearchParams({ref,view,reading,anchor,rangeTradition:tradition});
@@ -5932,7 +5956,7 @@ function applyRoute(){
   active=key;locations[key]=urls[key]+nativeHash;applyTheme();
   for(const id of ['nt','ot'])document.getElementById(id).setAttribute('aria-pressed',String(id===key));
   const display=parseRouteDisplay(q,key);storeRouteDisplay(display,key);
-  routePending={serial,key,view,ref,display,scroll,dss:key==='ot'&&/^(Genesis|Psalms)\s/i.test(ref)&&(q.has('dss')||q.has('dsslayers'))?q.toString():null,oldDoc:reader.contentDocument,deadline:Date.now()+60000};
+  routePending={serial,key,view,ref,display,scroll,dss:key==='ot'&&(q.has('dss')||q.has('dsslayers')||q.has('reading')||q.has('dssonly'))?q.toString():null,oldDoc:reader.contentDocument,deadline:Date.now()+60000};
   nativeReplace(locations[key]);
  }finally{routeApplying=false}
 }
@@ -5944,7 +5968,7 @@ function finishRoutedReader(){
  const ready=p.key==='nt'?d.querySelector('#openTodayReading')?.disabled===false:d.querySelector('#reader-controls')?.hidden===false;
  if(!ready)return;
  if(p.scroll&&d.getElementById('db-reading-witnesses')?.hidden!==false)return;
- if(p.dss&&p.view!=='compact'&&d.getElementById('db-dss-controls')?.dataset.dbDssReady!=='true')return;
+ if(p.dss&&p.view!=='compact'&&d.documentElement.dataset.dbDssReady!=='true')return;
  if(p.key==='nt'&&p.view!=='range'){
   const mode=d.querySelector('[data-mode="'+p.view+'"]');
   if(mode&&mode.getAttribute('aria-pressed')!=='true')mode.click();
@@ -5992,7 +6016,7 @@ reader.addEventListener('load',()=>{
  const d=reader.contentDocument;
  if(active!=='ot'||!d?.body)return;
  if(routePending?.dss)d.documentElement.dataset.dbDssRoute=routePending.dss;
- const selector='.study-card:not([hidden]) section[data-verse-id*="/Gen/"],.study-card:not([hidden]) section[data-verse-id*="/Ps/"],#compact-prose:not([hidden]) [data-db-compact-verse-id*="/Gen/"],#compact-prose:not([hidden]) [data-db-compact-verse-id*="/Ps/"]';
+ const selector='.study-card:not([hidden]) section[data-verse-id^="mt/wlc/"],.study-card:not([hidden]) section[data-verse-id^="lxx/swete/"],.study-card:not([hidden]) section[data-verse-id^="lxx/swete-old-greek/"],#compact-prose:not([hidden]) [data-db-compact-verse-id^="mt/wlc/"],#compact-prose:not([hidden]) [data-db-compact-verse-id^="lxx/swete/"],#compact-prose:not([hidden]) [data-db-compact-verse-id^="lxx/swete-old-greek/"]';
  const attachDss=()=>{
    if(!d.querySelector(selector))return;
    watcher.disconnect();
@@ -7756,7 +7780,7 @@ function viewLabels(grouped){
 }
 let groupedDssModule=null;
 function updateGroupedDss(cards,token){
- const refs=cards.map(item=>item.id).filter(id=>/^(mt\/wlc|lxx\/swete)\/(Gen|Ps)\//.test(id));if(!refs.length)return;
+ const refs=cards.map(item=>item.id).filter(id=>/^(mt\/wlc|lxx\/swete(?:-old-greek)?)\//.test(id));if(!refs.length)return;
  import('./dss/grouped-adapter.mjs').then(mod=>{
    if(token!==serial||page.hidden)return;groupedDssModule=mod;
    return mod.mountGroupedDss({anchor:$('scroll-controls'),cards:$('cards'),refs,query:new URLSearchParams(location.hash.split('?')[1]||''),onChange:()=>updateAppearanceRoute()});

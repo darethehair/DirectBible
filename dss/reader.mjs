@@ -1,11 +1,13 @@
-// Private DSS reader prototype. Publication requires reviewed whole corpus.
+// Individual, pinned DSS witnesses. Publication requires reconciled source groups.
+import {checkedCatalog,sourcePin,catalogBookForReference,witnessProfile,witnessOptionLabel,witnessTypeCounts} from './book-catalog.mjs';
+export {catalogBookForReference,witnessProfile,witnessOptionLabel,witnessTypeCounts};
 const translit={א:'ʾ',ב:'b',ג:'g',ד:'d',ה:'h',ו:'w',ז:'z',ח:'ḥ',ט:'ṭ',י:'y',כ:'k',ך:'k',ל:'l',מ:'m',ם:'m',נ:'n',ן:'n',ס:'s',ע:'ʿ',פ:'p',ף:'p',צ:'ṣ',ץ:'ṣ',ק:'q',ר:'r',ש:'š',ת:'t'};
 export const consonantal=s=>s.replace(/[א-ת]/gu,c=>translit[c]??c).replace(/\(\^\s*/gu,'⟨').replace(/\s*\^\)/gu,'⟩');
 const e=(doc,tag,text)=>{const n=doc.createElement(tag);if(text!==undefined)n.textContent=text;return n};
 const allLayers=['original','transliteration','literal','direct'];
-const title={original:'Original Hebrew',transliteration:'Consonantal transliteration',literal:'Literal English',direct:'Direct English'};
+const title={original:'Original Hebrew / Aramaic',transliteration:'Consonantal transliteration',literal:'Literal English',direct:'Direct English'};
 export function createDssReader({base=new URL('./data/',import.meta.url),fetcher=fetch}={}){
- let indexPromise;const cache=new Map();
+ let indexPromise,catalogPromise;const cache=new Map();
  const load=async (path,expected=null)=>{
    const response=await fetcher(new URL(path,base));if(!response.ok)throw Error('DSS local data unavailable: '+response.status);
    if(!expected)return response.json();
@@ -18,7 +20,8 @@ export function createDssReader({base=new URL('./data/',import.meta.url),fetcher
    }
    return JSON.parse(new TextDecoder().decode(bytes));
  };
- const index=()=>indexPromise??=(load('index.json').catch(err=>{indexPromise=null;throw err}));
+ const catalog=()=>catalogPromise??=(load('../catalog.json').then(checkedCatalog).catch(err=>{catalogPromise=null;throw err}));
+ const index=()=>indexPromise??=(load('index.json').then(i=>{if(i?.schema!==1||i.sourceCommit!==sourcePin||!i.verses||!i.lxxVerses||!i.witnesses)throw Error('Invalid DSS witness index');return i}).catch(err=>{indexPromise=null;throw err}));
  async function witness(name) {
    const i=await index();const record=i.witnesses[name];if(!record)throw Error('Unknown DSS witness');
    if(!cache.has(name))cache.set(name,load(record.file,record.sha256).catch(err=>{cache.delete(name);throw err}));
@@ -27,7 +30,7 @@ export function createDssReader({base=new URL('./data/',import.meta.url),fetcher
  async function choices(nativeId){
    const i=await index();return i.verses[nativeId]??i.lxxVerses[nativeId]??[];
  }
- return {index,witness,choices,async groups(nativeId,name){
+ return {index,catalog,witness,choices,async groups(nativeId,name){
     const found=(await choices(nativeId)).filter(x=>x.witness===name);
     const ids=new Set(found.map(x=>x.id));
     if(!ids.size)return [];
@@ -65,10 +68,25 @@ function markEnglish(text,status){
  if(status==='uncertain'&&!text.endsWith('?'))return text+' ⟨?⟩';
  return text;
 }
+// This works in the reader, grouped/physical views, and in a separate print
+// document. Bibliographic links remain ordinary links, with no image request.
+export function renderWitnessProvenance(root,id,{links=true}={}){
+ root.replaceChildren();root.classList.add('db-dss-provenance');
+ if(!id){root.hidden=true;return root}
+ const profile=witnessProfile(id),doc=root.ownerDocument;
+ root.hidden=false;root.dataset.witness=id;root.dataset.witnessType=profile.type;
+ root.append(e(doc,'strong',profile.short+': '),doc.createTextNode(profile.description));
+ if(links&&profile.sources.length){
+   root.append(doc.createTextNode(' Sources (online): '));
+   profile.sources.forEach((s,i)=>{if(i)root.append(doc.createTextNode(' · '));const a=e(doc,'a',s.title);a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';root.append(a)});
+ }
+ return root;
+}
 export function renderGroup(root,g,{layers=allLayers,showDraft=true}={}){
  const doc=root.ownerDocument;installOutside(doc);root.replaceChildren();root.classList.add('db-dss-group');
  const h=e(doc,'h3',g.witness+' · '+g.fragment+' · '+(g.ref.startsWith('line:')?'unassigned physical '+g.ref:g.book+' '+g.ref));root.append(h);
- root.append(e(doc,'p','Physical lines '+g.lines.join(', ')+' · '+(g.mt?'Native MT comparator: '+g.mt.replace('mt/wlc/',''):g.extraComparator?'Additional source-tagged comparison: '+g.extraComparator.mt.replace('mt/wlc/',''):'No canonical MT assignment')+(g.lxx.length?' · Swete comparator: '+g.lxx.map(x=>x.replace('lxx/swete/','')).join(', '):g.extraComparator?.lxx.length?' · Swete comparator: '+g.extraComparator.lxx.map(x=>x.replace('lxx/swete/','')).join(', '):' · No mapped Swete passage')));
+ const profile=witnessProfile(g.witness);if(profile.description!==witnessProfile('').description){root.append(renderWitnessProvenance(e(doc,'p'),g.witness,{links:false}))}else root.append(e(doc,'small',profile.short));
+ root.append(e(doc,'p','Physical lines '+g.lines.join(', ')+' · '+(g.mt?'Native MT comparator: '+g.mt.replace('mt/wlc/',''):g.extraComparator?'Additional source-tagged comparison: '+g.extraComparator.mt.replace('mt/wlc/',''):'No canonical MT assignment')+(g.lxx.length?' · Swete comparator: '+g.lxx.map(x=>x.replace(/^lxx\/swete(?:-old-greek)?\//,'')).join(', '):g.extraComparator?.lxx.length?' · Swete comparator: '+g.extraComparator.lxx.map(x=>x.replace(/^lxx\/swete(?:-old-greek)?\//,'')).join(', '):' · No mapped Swete passage')));
  if(g.reviewReceipt)root.append(e(doc,'p','Source-based AI review and correction reconciliation complete; not a human scholarly certification.'));else if(showDraft)root.append(e(doc,'p',g.draftComplete?'Draft translation — independent review pending.':'Translation incomplete — source text shown without filling omissions.'));
  const metadata=e(doc,'p','');metadata.className='db-dss-meta';metadata.setAttribute('role','status');metadata.setAttribute('aria-live','polite');
  const registry=new Map(),words=new Map(g.words.map(w=>[w.node,w])), notes=new Map();
@@ -100,12 +118,14 @@ export function renderGroup(root,g,{layers=allLayers,showDraft=true}={}){
    return b;
  }
  const layer=(type,p)=>{const section=e(doc,'section');section.dataset.dssLayer=type;section.hidden=!layers.includes(type);section.append(e(doc,'small',title[type]),p);root.append(section)};
- const original=e(doc,'p'),roman=e(doc,'p');original.dir='rtl';original.lang='he';roman.lang='hbo-Latn';
+ const original=e(doc,'p'),roman=e(doc,'p');original.dir='rtl';
+ const lang=sourceLanguage(g.words);if(lang){original.lang=lang;roman.lang=(lang==='arc'?'arc':'hbo')+'-Latn'}
  for(const w of g.words){
    const status=wordStatus(w);
    const surface=w.marked||'…';
-   original.append(linked(surface,[w.node],status,editorialNote([w])),doc.createTextNode(w.metadata.after??''));
-   roman.append(linked(consonantal(surface),[w.node],status,editorialNote([w])),doc.createTextNode(w.metadata.after??''));
+   const head=linked(surface,[w.node],status,editorialNote([w])),latin=linked(consonantal(surface),[w.node],status,editorialNote([w]));
+   if(/[א-ת]/u.test(surface)){head.lang=w.metadata.lang==='a'?'arc':'he';latin.lang=w.metadata.lang==='a'?'arc-Latn':'hbo-Latn'}
+   original.append(head,doc.createTextNode(w.metadata.after??''));roman.append(latin,doc.createTextNode(w.metadata.after??''));
  }
  layer('original',original);layer('transliteration',roman);
  for(const k of ['literal','direct']){
@@ -133,6 +153,11 @@ export function renderGroup(root,g,{layers=allLayers,showDraft=true}={}){
 // Text export adapter: a physical record has independent source and English
 // rows, rather than inventing missing verse content. A future production
 // caller must require a source-based editorial receipt for each group.
+function sourceLanguage(words){
+ const lexical=words.filter(w=>/[א-ת]/u.test(w.marked||''));
+ if(!lexical.length)return null;
+ const tags=new Set(lexical.map(w=>w.metadata?.lang==='a'?'arc':'he'));return tags.size===1?[...tags][0]:null;
+}
 export function dssPublicationRecord(g,{allowPrivateDraft=false}={}){
  if(!g.draftComplete)throw Error('Incomplete DSS translation: '+g.id);
  if(!allowPrivateDraft&&!g.reviewReceipt)throw Error('DSS publication blocked: independent editorial review missing: '+g.id);
@@ -145,9 +170,9 @@ export function dssPublicationRecord(g,{allowPrivateDraft=false}={}){
  const missing=!g.words.some(w=>/[CRU]/.test(w.classes));
  return {id:g.id,ref:g.mt?g.mt.replace('mt/wlc/','').replace(/\/(\d+)\/(\d+)$/,' $1:$2'):g.witness+' '+g.fragment+' '+g.ref,
    location:'Witness '+g.witness+' · physical fragment/column '+g.fragment+' · line(s) '+g.lines.join(', ')+(g.extraComparator?' · Additional source-tagged comparator '+g.extraComparator.mt+' / '+g.extraComparator.lxx.join(', '):''),
-   missing,surviving,values:[original,consonantal(original),literal||'[No renderable text]',direct||'[No renderable text]'],
+   missing,surviving,language:sourceLanguage(g.words),values:[original,consonantal(original),literal||'[No renderable text]',direct||'[No renderable text]'],
    notes:[editorialNote(g.words),...g.translation.map(d=>d.note).filter(Boolean),...new Set(g.translation.flatMap(d=>['literal','direct'].flatMap(k=>d[k].filter(s=>s.note).map(s=>s.note))))].filter(Boolean),
-   witness:g.witness,mt:g.mt,lxx:g.lxx,extraComparator:g.extraComparator};
+   witness:g.witness,witnessProfile:witnessProfile(g.witness),mt:g.mt,lxx:g.lxx,extraComparator:g.extraComparator};
 }
 export async function loadDssPublication(corpus,{witness,nativeIds,physical=false,allowPrivateDraft=false}){
  if(typeof witness!=='string'||!witness)throw Error('Choose one actual manuscript witness; composites are not allowed.');

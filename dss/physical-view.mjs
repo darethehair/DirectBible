@@ -1,10 +1,9 @@
 // The browser derives all passage and witness options from the verified index.
 // It never infers a canonical reference for an unlabelled physical fragment.
-import {createDssReader,renderGroup} from './reader.mjs';
+import {createDssReader,renderGroup,witnessOptionLabel,witnessTypeCounts,renderWitnessProvenance} from './reader.mjs';
 const corpus=createDssReader();
 let serial=0;
-const nativeName=id=>id.replace(/^mt\/wlc\/Gen\//,'Genesis ').replace(/^mt\/wlc\/Ps\//,'Psalms ').replace(/(\d+)\//,'$1:');
-const rootHref=(id,w)=>{const m=id?.match(/^mt\/wlc\/(Gen|Ps)\/(\d+)\/(\d+)$/);return m?'#ot/'+(m[1]==='Gen'?'genesis':'psalms')+'/'+m[2]+'/'+m[3]+'?dss='+encodeURIComponent(w):null};
+import {nativeBooks,nativeName,rootHref,parseNativeId} from './book-catalog.mjs';
 function style(host){
  if(host.ownerDocument.getElementById('db-dss-browser-style'))return;
  const n=host.ownerDocument.createElement('style');n.id='db-dss-browser-style';n.textContent=`
@@ -25,24 +24,28 @@ function style(host){
 export async function mountPhysicalDss(host,{query=new URLSearchParams(),onRoute=()=>{}}={}){
  const tick=++serial,doc=host.ownerDocument,m=(tag,text)=>{const n=doc.createElement(tag);if(text!==undefined)n.textContent=text;return n};
  style(host);host.replaceChildren(m('h1','Dead Sea Scrolls: surviving passages'),m('p','Loading witness inventory…'));
- const i=await corpus.index();if(tick!==serial||host.hidden)return;
+ const [i,catalog]=await Promise.all([corpus.index(),corpus.catalog()]);if(tick!==serial||host.hidden)return;
  host.replaceChildren();host.append(m('h1','Dead Sea Scrolls: surviving passages'),m('p','Only identifiable surviving letters count toward passage coverage; these are not counts of complete verses. Select an individual witness to explore its physical order. No photos are bundled.'));
  const bar=m('div');bar.className='db-dss-toolbar';host.append(bar);
- const book=m('select');book.id='db-dss-browser-book';for(const [k,n] of [['Gen','Genesis'],['Ps','Psalms']]){const o=m('option',n);o.value=k;book.append(o)}
- book.value=query.get('book')==='Ps'?'Ps':'Gen';
+ const book=m('select');book.id='db-dss-browser-book';
+ const codes=Object.keys(nativeBooks).filter(k=>Object.hasOwn(catalog.books,k));
+ for(const k of codes){const o=m('option',catalog.books[k].name);o.value=k;book.append(o)}
+ if(!codes.length){host.append(m('p','No reviewed DSS book catalog is available.'));return}
+ book.value=codes.includes(query.get('book'))?query.get('book'):codes[0];
  const bookLabel=m('label','Book: ');bookLabel.append(book);bar.append(bookLabel);
- const ids=Object.keys(i.verses).filter(id=>id.startsWith('mt/wlc/'+book.value+'/'));
+ const ids=Object.keys(i.verses).filter(id=>id.startsWith('mt/wlc/'+book.value+'/')).sort((a,b)=>{const x=parseNativeId(a),y=parseNativeId(b);return +x.chapter- +y.chapter||+x.verse- +y.verse});
  const surviving=ids.filter(id=>i.verses[id].some(g=>g.surviving));
- const witnesses=[...new Set(ids.flatMap(id=>i.verses[id].map(g=>g.witness)))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+ const witnesses=[...catalog.books[book.value].witnesses].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
  const witness=m('select');witness.id='db-dss-browser-witness';let empty=m('option','All witness evidence');empty.value='';witness.append(empty);
- for(const w of witnesses){let o=m('option',w);o.value=w;witness.append(o)}
+ for(const w of witnesses){let o=m('option',witnessOptionLabel(w));o.value=w;witness.append(o)}
  witness.value=witnesses.includes(query.get('witness'))?query.get('witness'):'';
  const witnessLabel=m('label','Manuscript: ');witnessLabel.append(witness);bar.append(witnessLabel);
  const route=(state)=>{const q=new URLSearchParams(query);for(const [k,v] of Object.entries(state)){if(v)q.set(k,v);else q.delete(k)}onRoute(q)};
  book.onchange=()=>route({book:book.value,witness:'',group:'',ref:''});
  witness.onchange=()=>route({book:book.value,witness:witness.value,group:'',ref:''});
- const stats=m('p',book.options[book.selectedIndex].text+': '+surviving.length+' of '+(book.value==='Gen'?'1,533':'2,527')+' MT verse labels have some surviving identifiable evidence across '+witnesses.length+' witness labels.');
- host.append(stats);
+ const stats=m('p',book.options[book.selectedIndex].text+': '+surviving.length+' of '+catalog.books[book.value].totalMtVerses.toLocaleString('en-US')+' MT verse labels have some surviving identifiable evidence across '+witnesses.length+' witness labels.');
+ host.append(stats,m('p','Composition types in this inventory: '+witnessTypeCounts(witnesses)+'. Selected biblical passages in ritual texts are distinguished from continuous scrolls. Classification does not authenticate every fragment.'));
+ if(witness.value)host.append(renderWitnessProvenance(m('p'),witness.value));
  const archive=m('p');const link=m('a','Explore the Israel Antiquities Authority archive');link.href='https://www.deadseascrolls.org.il/explore-the-archive/';link.target='_blank';link.rel='noopener noreferrer';archive.append(link,' · Use the displayed witness and physical fragment/column identifiers to find the original catalogue entries.');host.append(archive);
  const refs=m('details');refs.append(m('summary','Find surviving passages ('+(witness.value?surviving.filter(id=>i.verses[id].some(g=>g.surviving&&g.witness===witness.value)).length:surviving.length)+')'));refs.open=!witness.value;
  const grid=m('div');grid.className='db-dss-passage-grid';const selectable=surviving.filter(id=>!witness.value||i.verses[id].some(g=>g.witness===witness.value&&g.surviving));
@@ -52,7 +55,7 @@ export async function mountPhysicalDss(host,{query=new URLSearchParams(),onRoute
  refs.append(grid);host.append(refs);
  const selectedRef=query.get('ref'),matches=selectedRef&&i.verses[selectedRef]||[];
  if(!witness.value){
-  if(matches.length){host.append(m('h2',nativeName(selectedRef)));for(const g of matches){const b=m('button',g.witness+' · '+(g.surviving?'surviving evidence':'no identifiable surviving letters'));b.type='button';b.onclick=()=>route({book:book.value,witness:g.witness,group:g.id});host.append(b)}}
+  if(matches.length){host.append(m('h2',nativeName(selectedRef)));for(const g of matches){const b=m('button',witnessOptionLabel(g.witness)+' · '+(g.surviving?'surviving evidence':'no identifiable surviving letters'));b.type='button';b.onclick=()=>route({book:book.value,witness:g.witness,group:g.id});host.append(b)}}
  }else{
   const data=await corpus.witness(witness.value);if(tick!==serial||host.hidden)return;
   const groups=data.groups;const selectedGroups=selectedRef?groups.filter(g=>g.mt===selectedRef):groups;

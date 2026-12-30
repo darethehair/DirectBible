@@ -257,6 +257,7 @@ function mount(){
     const read=key=>{try{return localStorage.getItem('directbible.isaiah.'+key)}catch{return null}};
     const save=(key,value)=>{try{localStorage.setItem('directbible.isaiah.'+key,value)}catch{}};
     const valid=value=>Array.isArray(value)&&value.length&&value.every(k=>names.includes(k));
+    const otherDss=()=>witnessSet.querySelector('#db-dss-reading-dss')?.checked===true;
     const fromNative=()=>native.value==='mt'?['mt']:native.value==='lxx'?['lxx']:['mt','lxx'];
     const chosen=()=>names.filter(k=>witnesses[k].checked);
     function reflectWitnesses(selected){
@@ -274,12 +275,13 @@ function mount(){
         save('witnesses',selected.join(','));
     }
     for(const option of Object.values(witnesses))option.addEventListener('change',()=>{
-        if(!chosen().length){
+        if(!chosen().length&&!otherDss()){
             option.checked=true;witnessStatus.textContent='Keep at least one witness selected.';return;
         }
         witnessStatus.textContent='';
         applyWitnesses();queue();
     });
+    witnessSet.addEventListener('change',ev=>{if(ev.target.id==='db-dss-reading-dss'){applyWitnesses();queue()}});
     native.addEventListener('change',()=>{
         if(!active||applying)return;
         const selected=fromNative();
@@ -364,7 +366,7 @@ function mount(){
                 let incoming;try{incoming=JSON.parse(document.documentElement.dataset.dbIsaiahRoute||'null')}catch{}
                 delete document.documentElement.dataset.dbIsaiahRoute;
                 const saved=read('witnesses')?.split(',');
-                reflectWitnesses(valid(incoming?.witnesses)?incoming.witnesses:valid(saved)?saved:fromNative());
+                reflectWitnesses(incoming?.dssOnly&&Array.isArray(incoming?.witnesses)&&!incoming.witnesses.length?[]:valid(incoming?.witnesses)?incoming.witnesses:valid(saved)?saved:fromNative());
                 if(incoming?.layers)for(const [k,option] of Object.entries(layers)){
                     option.checked=incoming.layers.includes(k);save('layer-'+k,option.checked?'1':'0');
                 }
