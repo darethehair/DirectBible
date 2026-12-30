@@ -34,6 +34,10 @@ on:
         description: 'Reserved; this verification workflow never writes deployment branches'
         type: boolean
         default: false
+concurrency:
+  group: directbible-authorized-full
+  cancel-in-progress: false
+  queue: max
 jobs:
   stage:
     # Non-matching pushes may be listed as skipped; they get no runner.
@@ -43,10 +47,13 @@ jobs:
            github.actor == github.repository_owner && github.run_attempt == '1' &&
            github.ref == format('refs/heads/release/full/{0}', github.sha) &&
            contains(github.event.head_commit.message || '', '[verify:full]')) }}
-    concurrency:
-      group: directbible-authorized-full
-      cancel-in-progress: false
-      queue: max
+    outputs:
+      checkpoint_sha256: ${{ steps.reader-checkpoint.outputs.sha256 }}
+      checkpoint_source: ${{ steps.reader-checkpoint.outputs.source }}
+      checkpoint_attempt: ${{ steps.reader-checkpoint.outputs.attempt }}
+      checkpoint_artifact: ${{ steps.reader-checkpoint-upload.outputs.artifact-id }}
+      mode: ${{ steps.scope.outputs.mode }}
+      visual: ${{ steps.scope.outputs.visual }}
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && inputs.expected_run == 'cold' && 90 || 25 }}
     env:
@@ -127,40 +134,14 @@ jobs:
           python3 -m unittest discover -s tests -v
           node --test tests/*.test.mjs
       - name: Verify and stage permanent DirectBible reader inputs
-        run: |
-          python3 preservation/verify-inputs.py
-          mkdir -p integrated
-          cp -a preservation/reader-baseline/nt integrated/nt
-          cp -a preservation/reader-baseline/ot integrated/ot
+        run: bash integration/reconstruct-release-stage.sh permanent
+
       - name: Verify existing reader assets and record provenance
-        run: |
-          test -f integrated/nt/reader-lab.html
-          test -f integrated/nt/gui-lab/reader.js
-          test -f integrated/nt/data/books.json
-          test -f integrated/ot/index.html
-          test -f integrated/ot/reader.mjs
-          test -f integrated/ot/highlight.mjs
-          test -f integrated/ot/corpus/index.json
-          python3 - <<'PY'
-          import hashlib,json
-          from pathlib import Path
-          result={}
-          for edition,revision in [('nt','6c388d2280b9b4bb6b65ea8704588d548cedbdea'),('ot','edc45dcd9c9eaa1b73f3e35df63eae6a16837652')]:
-              root=Path('integrated')/edition
-              files={}
-              for p in sorted(root.rglob('*')):
-                  if p.is_file():
-                      with p.open('rb') as f: files[str(p.relative_to(root))]=hashlib.file_digest(f,'sha256').hexdigest()
-              result[edition]={'revision':revision,'fileCount':len(files),'files':files}
-              print(edition,len(files),'original files staged')
-          Path('reader-provenance.json').write_text(json.dumps(result,indent=2)+'\n')
-          PY
+        run: bash integration/reconstruct-release-stage.sh provenance
+
       - name: Stage shared navigation shell
-        run: |
-          cp integration/index.html integrated/index.html
-          cp integration/epub.mjs integrated/epub.mjs
-          cp -a integration/fonts integrated/fonts
-          test -f integrated/index.html
+        run: bash integration/reconstruct-release-stage.sh shell
+
       - name: Audit Scripture Connections against native data
         run: python3 integration/audit-connections.py
       - uses: actions/upload-artifact@v4
@@ -178,10 +159,7 @@ jobs:
           path: divine-name-audit.json
           retention-days: 30
       - name: Apply approved DirectBible editorial corrections
-        run: |
-          cp -al integrated pinned-original
-          python3 integration/apply-editorial.py pinned-original integrated
-          python3 integration/verify-source-identity.py pinned-original integrated
+        run: bash integration/reconstruct-release-stage.sh editorial
 
       - uses: actions/upload-artifact@v4
         with:
@@ -189,10 +167,8 @@ jobs:
           path: integrated/editorial-provenance.json
           retention-days: 30
       - name: Apply DirectBible manuscript presentation adapter
-        run: |
-          python3 integration/inline-manuscripts.py integrated
-          node --check integrated/nt/app.js
-          node --check integrated/ot/reader.mjs
+        run: bash integration/reconstruct-release-stage.sh manuscripts
+
       - name: Check inline JavaScript syntax
         run: |
           python3 - <<'PY'
@@ -431,20 +407,113 @@ jobs:
           retention-days: 14
       - name: Install source-pinned streaming phonemizer and credits
         if: steps.scope.outputs.level == 'full'
-        run: |
-          python3 integration/install-source-pinned-phonemizer.py integrated
-          cp integration/public-credits.html integrated/credits.html
-          python3 integration/pin-streaming-model.py integrated
-          node --check integrated/nt/sw.js
-          node --check integrated/nt/streaming-lab/assets/worker-CQgztgCF.js
-          node --check integrated/nt/streaming-lab/assets/index-DLKONtPI.js
+        run: bash integration/reconstruct-release-stage.sh streaming
+
       - name: Verify actual streaming narration in browser
         if: steps.scope.outputs.level == 'full'
         run: |
           source integration/ci-http.sh integrated
           node integration/streaming-replacement.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.scope.outputs.visual == 'true'
+        with:
+          name: visual-audit
+          path: visual-audit/
+          retention-days: 14
+      - name: Record exact successful reader phase checkpoint
+        id: reader-checkpoint
+        env:
+          DB_MODE: ${{ steps.scope.outputs.mode }}
+          DB_VISUAL: ${{ steps.scope.outputs.visual }}
+        run: |
+          set -euo pipefail
+          receipt="$RUNNER_TEMP/directbible-reader-checkpoint/receipt.json"
+          digest="$(python3 integration/resume-checkpoint.py write --receipt "$receipt" --producer-attempt "$GITHUB_RUN_ATTEMPT" --mode "$DB_MODE" --visual "$DB_VISUAL")"
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          printf '%s\n' "sha256=$digest" "source=$GITHUB_SHA" "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        id: reader-checkpoint-upload
+        with:
+          name: directbible-reader-checkpoint-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/directbible-reader-checkpoint/receipt.json
+          if-no-files-found: error
+          retention-days: 14
+  finalize:
+    name: Resume from verified reader phase; offline and package
+    needs: stage
+    if: needs.stage.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Require same-run owner-authorized checkpoint
+        env:
+          DB_OWNER: ${{ github.repository_owner }}
+          DB_TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+          DB_SOURCE: ${{ needs.stage.outputs.checkpoint_source }}
+          DB_ATTEMPT: ${{ needs.stage.outputs.checkpoint_attempt }}
+          DB_ARTIFACT: ${{ needs.stage.outputs.checkpoint_artifact }}
+          DB_DIGEST: ${{ needs.stage.outputs.checkpoint_sha256 }}
+          DB_MODE: ${{ needs.stage.outputs.mode }}
+          DB_VISUAL: ${{ needs.stage.outputs.visual }}
+          DB_EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          set -euo pipefail
+          test "${GITHUB_ACTOR,,}" = "${DB_OWNER,,}"
+          test "${DB_TRIGGERING_ACTOR,,}" = "${DB_OWNER,,}"
+          test "$DB_SOURCE" = "$GITHUB_SHA"
+          test "$DB_ATTEMPT" = 1
+          [[ "$GITHUB_RUN_ATTEMPT" =~ ^[1-9][0-9]*$ ]]
+          [[ "$DB_ARTIFACT" =~ ^[1-9][0-9]*$ && "$DB_DIGEST" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$DB_MODE" == full || "$DB_MODE" == cold ]]
+          [[ "$DB_VISUAL" == true || "$DB_VISUAL" == false ]]
+          case "$GITHUB_EVENT_NAME" in
+            workflow_dispatch) test "$DB_EXPECTED_SHA" = "$GITHUB_SHA";;
+            push) test "$GITHUB_REF" = "refs/heads/release/full/$GITHUB_SHA"; test "$DB_MODE" = full;;
+            *) exit 1;;
+          esac
+      - name: Check hosted runner resources
+        shell: bash
+        run: |
+          test "$(id -u)" != 0
+          test "$(df --output=avail -k "$RUNNER_TEMP" | tail -1)" -gt 10485760
+          python3 --version
+          node --version
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4, verified artifact-ids support
+        id: checkpoint-download
+        with:
+          artifact-ids: ${{ needs.stage.outputs.checkpoint_artifact }}
+          merge-multiple: true # exact single numeric ID; extract into specified directory
+          path: ${{ runner.temp }}/directbible-reader-checkpoint
+      - name: Report unavailable checkpoint without fallback
+        if: failure() && steps.checkpoint-download.outcome == 'failure'
+        run: |
+          echo "::error::Exact same-run checkpoint is unavailable, expired or unreadable. No passed gate can be reused; stop and obtain a fresh owner-authorized run if necessary."
+          exit 1
+      - name: Reconstruct exact stage without repeating passed reader tests
+        run: bash integration/reconstruct-release-stage.sh reconstruct
+      - name: Authenticate exact successful stage before offline tests
+        env:
+          DB_DIGEST: ${{ needs.stage.outputs.checkpoint_sha256 }}
+          DB_ATTEMPT: ${{ needs.stage.outputs.checkpoint_attempt }}
+          DB_MODE: ${{ needs.stage.outputs.mode }}
+          DB_VISUAL: ${{ needs.stage.outputs.visual }}
+        run: |
+          set -euo pipefail
+          python3 integration/resume-checkpoint.py verify --receipt "$RUNNER_TEMP/directbible-reader-checkpoint/receipt.json" --expected-sha256 "$DB_DIGEST" --producer-attempt "$DB_ATTEMPT" --mode "$DB_MODE" --visual "$DB_VISUAL"
+      - name: Install exact offline browser test runtime
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1 epubjs@0.3.93 jszip@3.10.1
+          npx playwright install chromium
       - name: Stage explicit unified offline adapter and run offline browser checks
-        if: steps.scope.outputs.level == 'full'
         run: |
           python3 integration/offline/stage-offline.py integrated offline-update
           node --check integrated/sw.js
@@ -454,7 +523,6 @@ jobs:
           source integration/ci-http.sh integrated
           node integration/offline/offline-browser.test.mjs
       - name: Prepare complete verified release
-        if: steps.scope.outputs.level == 'full'
         run: |
           cp reader-provenance.json integrated/
           cp integration/release.py integration/update.sh integrated/
@@ -476,7 +544,7 @@ jobs:
           rm -rf -- "$RUNNER_TEMP/directbible-install-test-$GITHUB_RUN_ID" "$RUNNER_TEMP/directbible-install-test-$GITHUB_RUN_ID.zip"
       - name: Inventory private public-release candidate
         if: >-
-          ${{ github.event.repository.private == true && steps.scope.outputs.level == 'full' && inputs.inventory_public_candidate == true }}
+          ${{ github.event.repository.private == true && inputs.inventory_public_candidate == true }}
         run: |
           cp -a integrated public-candidate
           node --check public-candidate/nt/sw.js
@@ -486,13 +554,12 @@ jobs:
           python3 integration/inventory-public-candidate.py public-candidate public-candidate-inventory.json
       - uses: actions/upload-artifact@v4
         if: >-
-          ${{ github.event.repository.private == true && steps.scope.outputs.level == 'full' && inputs.inventory_public_candidate == true }}
+          ${{ github.event.repository.private == true && inputs.inventory_public_candidate == true }}
         with:
-          name: unapproved-public-candidate-inventory
+          name: ${{ github.run_attempt == '1' && 'unapproved-public-candidate-inventory' || format('unapproved-public-candidate-inventory-attempt-{0}', github.run_attempt) }}
           path: public-candidate-inventory.json
           retention-days: 14
       - name: Package verified interface-only update
-        if: steps.scope.outputs.level == 'full'
         run: |
           mkdir -p interface-update
           cp integration/index.html integration/epub.mjs integration/update.sh integration/release.py interface-update/
@@ -501,24 +568,17 @@ jobs:
           sha256sum interface-update/index.html > interface-update/checksums.txt
           printf '%s\n' "$GITHUB_SHA" > interface-update/revision.txt
       - uses: actions/upload-artifact@v4
-        if: steps.scope.outputs.level == 'full'
         with:
-          name: directbible-interface-update
+          name: ${{ github.run_attempt == '1' && 'directbible-interface-update' || format('directbible-interface-update-attempt-{0}', github.run_attempt) }}
           path: interface-update/
           retention-days: 14
       - uses: actions/upload-artifact@v4
-        if: always() && steps.scope.outputs.visual == 'true'
         with:
-          name: visual-audit
-          path: visual-audit/
-          retention-days: 14
-      - uses: actions/upload-artifact@v4
-        with:
-          name: reader-provenance
+          name: ${{ github.run_attempt == '1' && 'reader-provenance' || format('reader-provenance-attempt-{0}', github.run_attempt) }}
           path: reader-provenance.json
           retention-days: 14
       - name: Package verified private preview
-        if: github.event.repository.private == true && steps.scope.outputs.level == 'full' && github.event_name == 'workflow_dispatch' && inputs.full_preview
+        if: github.event.repository.private == true && github.event_name == 'workflow_dispatch' && inputs.full_preview
         run: |
           cat > integrated/README.txt <<'EOF'
           DirectBible private integration preview — AIDBT
@@ -538,9 +598,9 @@ jobs:
           python3 integration/release.py manifest integrated --revision "$GITHUB_SHA"
           python3 integration/release.py verify integrated --revision "$GITHUB_SHA"
       - uses: actions/upload-artifact@v4
-        if: github.event.repository.private == true && steps.scope.outputs.level == 'full' && github.event_name == 'workflow_dispatch' && inputs.full_preview
+        if: github.event.repository.private == true && github.event_name == 'workflow_dispatch' && inputs.full_preview
         with:
-          name: directbible-private-preview
+          name: ${{ github.run_attempt == '1' && 'directbible-private-preview' || format('directbible-private-preview-attempt-{0}', github.run_attempt) }}
           path: integrated/
           retention-days: 14
           compression-level: 3
