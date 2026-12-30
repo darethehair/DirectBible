@@ -9,6 +9,9 @@ export async function verifyPapyrusPublication(browser,root){
   const page=await context.newPage();
   await page.goto(root+'#nt/john/18/31?papyrus=P52&papyrusmode=only');
   const frame=page.frameLocator('#reader');await frame.locator('.db-papyrus-group').first().waitFor({timeout:45000});
+  const photo=frame.locator('[data-papyrus-group="papyrus/cntr/P52/43018031/1"] .db-papyrus-photo');
+  await photo.locator('svg image').first().waitFor({timeout:45000});
+  assert.equal(await photo.locator('.db-photo-word').count(),4);
   await openSettings(frame);await frame.getByRole('button',{name:'PDF / print',exact:true}).click();
   const report=frame.locator('#db-publish-dialog');await report.waitFor();
   const options=report.locator('#db-papyrus-publication-controls');await options.waitFor({timeout:30000});
@@ -21,6 +24,7 @@ export async function verifyPapyrusPublication(browser,root){
   await popup.locator('.papyrus-publication').waitFor({timeout:30000});
   assert.match(await popup.locator('.papyrus-publication').innerText(),/CC BY-SA 4.0/);
   assert.equal(await popup.locator('.papyrus-publication-group').count(),5);
+  assert.equal(await popup.locator('.papyrus-publication img,.papyrus-publication svg image,.db-papyrus-photo').count(),0,'papyrus exports remain text-only');
   assert.match(await popup.locator('.papyrus-publication').innerText(),/John 18:34.*John 18:35.*John 18:36/s);
   await popup.close();
   const [dl]=await Promise.all([page.waitForEvent('download'),report.getByRole('button',{name:'Download EPUB'}).click()]);
@@ -28,6 +32,7 @@ export async function verifyPapyrusPublication(browser,root){
   execFileSync('python3',['-c',`import zipfile,sys,xml.etree.ElementTree as ET
 z=zipfile.ZipFile(sys.argv[1]); p=z.read('EPUB/package.opf').decode()
 assert 'CC BY-SA 4.0' in p
+assert not any(n.lower().endswith(('.jpg','.jpeg','.webp','.png')) for n in z.namelist()), 'papyrus-only EPUB must not contain photographs'
 sections=[ET.fromstring(z.read(n)) for n in z.namelist() if n.endswith('.xhtml')]
 text=' '.join(' '.join(x.itertext()) for x in sections)
 groups=[el for x in sections for el in x.iter() if 'papyrus-publication-group' in el.get('class','').split()]
@@ -56,5 +61,55 @@ assert all(v in text for v in ('John 18:34','John 18:35','John 18:36','P52','Cen
   await page.waitForFunction(id=>new URLSearchParams(location.hash.split('?')[1]).get('group')===id,first,{timeout:30000});
   assert.equal(await groups.inputValue(),first);
   console.log('Large P46 physical Next/Previous, exact witness URL and reload verified');
+  await verifyPapyrusPhotoViews(browser,root,page);
  }finally{await context.close()}
+}
+
+// Focused photo regression on the actual final root. The publication test above
+// exercises the selected-witness source-only route; this checks marker selection,
+// a contextual-only photograph, an uncovered verso and one phone gallery control.
+export async function verifyPapyrusPhotoViews(browser,root,page){
+ const frame=page.frameLocator('#reader'),media=[];const track=r=>{if(r.url().includes('/papyrus/photos/media/'))media.push(r.url())};page.on('request',track);
+ try{
+  await page.goto(root+'#nt/john/18/31?papyrus=off');
+  const marker=frame.locator('.db-ancient-marker[data-ancient-reference~="nt/john/18/31"]').first();
+  await marker.waitFor({timeout:45000});
+  assert.equal(await frame.locator('.db-papyrus-photo').count(),0);
+  assert.equal(media.length,0,'base NT reading must not eagerly fetch papyrus photos');
+  await marker.click();
+  await frame.locator('#db-ancient-witness-dialog button[data-ancient-witness="P52"][data-ancient-reference="nt/john/18/31"]').click();
+  const group=frame.locator('[data-papyrus-group="papyrus/cntr/P52/43018031/1"]'),photo=group.locator('.db-papyrus-photo');
+  await photo.locator('svg image').first().waitFor({timeout:45000});await page.waitForURL(/papyrus=P52/);
+  assert.equal(await group.locator('[data-papyrus-layer]').count(),4);
+  assert.ok(await frame.locator('.db-papyrus-native:visible').count());
+  const id='papyrus/cntr/P52/43018031/1/w1';await group.locator('[data-papyrus-layer=original] button[data-source-nodes="'+id+'"]').hover();
+  await photo.locator('.db-photo-word.active[data-photo-node="'+id+'"]').waitFor({state:'attached'});
+  assert.equal(await photo.locator('.db-photo-word').count(),4);
+  await page.goto(root+'#nt/hebrews/1/7?papyrus=P46&papyrusmode=only');
+  const p46=frame.locator('[data-papyrus-group="papyrus/cntr/P46/58001007/1"] .db-papyrus-photo');
+  await p46.locator('svg image').first().waitFor({timeout:45000});assert.equal(await p46.locator('.db-photo-word').count(),0);
+  assert.match(await p46.innerText(),/ΠΥΡΟΣ ΦΛΟΓΑ/);
+  const box=(await p46.locator('svg').first().getAttribute('viewBox')).split(' ').map(Number);
+  assert.ok(box.every((v,i)=>Math.abs(v-[520,280,255,65][i])<.01),'Hebrews 1:7 page-42 terminal contextual crop only');
+  await page.goto(root+'#nt/matthew/26/37?papyrus=P37&papyrusmode=only');
+  const p37=frame.locator('[data-papyrus-group="papyrus/cntr/P37/40026037/1"]');
+  await p37.locator('.db-papyrus-photo-availability').waitFor({timeout:45000});assert.equal(await p37.locator('.db-papyrus-photo svg').count(),0);assert.equal(await p37.locator('[data-papyrus-layer]').count(),4);
+ }finally{page.off('request',track)}
+ const phone=await browser.newContext({viewport:{width:390,height:850},hasTouch:true,isMobile:true});
+ try{
+  const p=await phone.newPage(),req=[];p.on('request',r=>{if(r.url().includes('/papyrus/photos/media/'))req.push(r.url())});
+  await p.goto(root+'#charts/manuscripts/p52');
+  const gallery=p.locator('#db-biblical-manuscripts .db-papyrus-photo:visible');
+  await gallery.locator('figure svg image').nth(1).waitFor({timeout:45000});
+  assert.equal(await gallery.locator('figure').count(),2);
+  assert.ok(req.every(u=>u.endsWith('-thumb.webp')),'catalogue initially fetches thumbnails only');
+  const fig=gallery.locator('figure').first();
+  await fig.getByRole('button',{name:'Show full leaf',exact:true}).tap();
+  await fig.locator('.db-papyrus-photo-full:visible svg image').waitFor();
+  assert.equal(await fig.locator(':scope > svg:visible').count(),0);
+  await fig.getByRole('button',{name:'Hide full leaf',exact:true}).tap();
+  assert.equal(await fig.locator(':scope > svg:visible').count(),1);
+  assert.equal(await fig.locator('.db-papyrus-photo-full:visible').count(),0);
+ }finally{await phone.close()}
+ console.log('Papyrus photograph regression: contextual marker, verified P52 box, partial P46, P37 uncovered verso, mobile lazy full-leaf replacement pass');
 }

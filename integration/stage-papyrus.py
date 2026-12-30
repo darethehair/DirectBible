@@ -118,15 +118,31 @@ def check(source,root=None):
   counts['groups']+=row['groups'];counts['nodes']+=localnodes;counts['survivingIdentifiable']+=localletters
  assert dict(refs)==index['verses']
  return dict(counts,witnesses=len(index['witnesses']),nativeVerseLabels=len(refs))
+def photo_validation(source):
+ from importlib.util import spec_from_file_location,module_from_spec
+ path=source/'papyrus-photo-validation.py'
+ spec=spec_from_file_location('papyrus_photo_validation',path);mod=module_from_spec(spec);spec.loader.exec_module(mod)
+ return mod.validate(source/'papyrus-assets/photos',source/'papyrus-photo-admission.json',source/'papyrus-assets/data')
 def stage(root,source):
  root,source=Path(root),Path(source)
  counts=check(source,root)
+ admitted_photos=photo_validation(source)
+ # Protect admission with the real approved source and deliberate corruptions.
+ if admitted_photos:
+  subprocess.run([sys.executable,str(source/'papyrus-photo-validation.test.py'),str(source/'papyrus-assets/photos'),str(source/'papyrus-photo-admission.json'),str(source/'papyrus-assets/data')],check=True)
  for name,src in [('papyrus','papyrus-assets'),('ancient-witness','ancient-witness')]:
   out=root/name;assert not out.exists();shutil.copytree(source/src,out)
-  assert not any(p.suffix.lower() in ('.jpg','.webp','.jpeg','.png','.tiff') for p in out.rglob('*') if p.is_file())
+  actual={p.relative_to(out).as_posix() for p in out.rglob('*') if p.is_file()}
+  allowed={'markers.mjs'}
+  if name=='papyrus':
+   allowed={'controls.mjs','grouped-adapter.mjs','native-adapter.mjs','physical-view.mjs','presentation.mjs','publication.mjs','reader.mjs','source.json','state.mjs'}
+   index=load(source/src/'data/index.json')
+   allowed|={'data/index.json'}|{'data/'+v['file'] for v in index['witnesses'].values()}
+   if (source/src/'photos').exists():allowed|={'photos/index.json','photos.mjs'}|{'photos/'+p for p in admitted_photos}
+  if actual!=allowed:raise ValueError('Unadmitted or missing papyrus/marker assets: '+str(actual^allowed))
  for name,flags in [('ot-availability.json',[]),('nt-availability.json',['--nt'])]:
   path=root/'ancient-witness'/name;subprocess.run([sys.executable,str(source/'build-ancient-ot-availability.py'),str(root),str(path),*flags],check=True)
  print('Verified source-aligned NT papyri:',counts)
 if __name__=='__main__':
  import sys
- print(check(sys.argv[1],sys.argv[2] if len(sys.argv)>2 else None))
+ print(check(sys.argv[1],sys.argv[2] if len(sys.argv)>2 else None));print('Admitted photo assets:',len(photo_validation(Path(sys.argv[1]))))

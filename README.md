@@ -6,9 +6,11 @@
 
 **66 books · 1,189 chapters · Hebrew, Aramaic and Greek**
 
-**Current verified live version: v0.3.99** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/2acb33ebb27b582449b81c9171a8698bcc6891fe)
+**Current verified live version: v0.3.100** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/edfe39e4639382a547008f5a15f3d7a72fd84596)
 
-**Prepared v0.3.100 candidate (not yet live):** All 88 eligible pinned CNTR papyri independently source-reviewed and reconciled, 6,452 groups, 104,673 primary source slots, 370,197 identifiable letter/sign slots and 4,658 distinct native verse labels with surviving evidence (not complete verses). The two provenance exclusions remain blocked; 90 source files audited, not the entire INTF registry. No new images or changes to the base Scripture, pronunciation or audio.
+**Prepared v0.3.101 candidate (not yet live):** Nine rights-cleared photo sides across P20, P37, P46 and P52 (79 contextual groups, 41 independently reviewed word areas), optional dynamic verse context and independently verified word highlighting where available, accessible full-photo catalogue profiles, visible P-number/name identifiers, and a separate offline photograph package. [Photograph rights and coverage](docs/PAPYRUS-PHOTO-RIGHTS.md). No base Scripture, audio, or original source changes.
+
+**Shipped and verified v0.3.100:** All 88 eligible pinned CNTR papyri independently source-reviewed and reconciled, 6,452 groups, 104,673 primary source slots, 370,197 identifiable letter/sign slots and 4,658 distinct native verse labels with surviving evidence (not complete verses). The two provenance exclusions remain blocked; 90 source files audited, not the entire INTF registry. No new images or changes to the base Scripture, pronunciation or audio.
 
 **[Translation Methodology and Principles](docs/TRANSLATION-METHODOLOGY.md)** — learn exactly which source editions DirectBible uses, how Literal and Direct English are authored and reviewed, where evidence is limited, and how to report corrections. [Read in DirectBible](https://darethehair.github.io/DirectBible/#resources/methodology) from Tools & Resources or About; available offline.
 
@@ -277,3 +279,6 @@ Created by Darethehair with assistance from ChatGPT.
 [**Open DirectBible →**](https://darethehair.github.io/DirectBible/)
 
 </div>
+
+
+**v0.3.100 verified release evidence:** [Exact bounded run 52782789777](https://github.com/darethehair/DirectBible/actions/runs/52782789777) passed for source `edfe39e4639382a547008f5a15f3d7a72fd84596` tree `49e06177f6cf45a23732993f3debab85a39d3983`; interface artifact SHA-256 `f7ac75deaebead68b551a377a514a8e94a5b771caab07872246994072d2ad21c`, public commit `4fb7ad417929a29b882e6aea079f94496c5396fb` tree `d09766b106899d5a709031f6eda126746bda8c7d`; [Pages 52786694769](https://github.com/darethehair/DirectBible/actions/runs/52786694769) passed and 78 changed ordinary HTTPS paths verified. No cold fallback, base Scripture, audio or photo changes.

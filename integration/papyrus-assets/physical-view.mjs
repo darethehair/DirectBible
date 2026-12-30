@@ -1,3 +1,4 @@
+import {mountPapyrusPhoto} from './photos.mjs';
 // Browse reviewed individual source witnesses in their actual source order.
 import {createPapyrusReader,renderPapyrusGroup,resolveWitnessSource,sourceNotice,hasSurvivingLetters} from './reader.mjs';
 import {papyrusHref,papyrusLayers,nativeLabel} from './state.mjs';
@@ -14,7 +15,7 @@ export async function mountPhysicalPapyrus(host,{query='',onRoute=()=>{},corpus=
  function show(n,notify=true){
   if(!data||n<0||n>=data.groups.length)return;at=n;jump.selectedIndex=n;prev.disabled=n===0;next.disabled=n===data.groups.length-1;
   const g=data.groups[n],source=resolveWitnessSource(index,data);body.replaceChildren();
-  const view=el(doc,'article');body.append(view);renderPapyrusGroup(view,g,{source,layers:papyrusLayers});
+  const view=el(doc,'article');body.append(view);renderPapyrusGroup(view,g,{source,layers:papyrusLayers});void mountPapyrusPhoto(view,g,{autoOpen:true});
   if(g.nativeId&&hasSurvivingLetters(g)){const a=el(doc,'a','Compare '+nativeLabel(g.nativeId)+' in the Bible reader');a.href=papyrusHref(g.nativeId,{name:data.witness,mode:'parallel',layers:papyrusLayers});body.append(a);}
   body.append(sourceNotice(doc,source,data.witness));status.textContent='Source group '+(n+1)+' of '+data.groups.length;
   if(notify)onRoute({witness:data.witness,group:g.id});

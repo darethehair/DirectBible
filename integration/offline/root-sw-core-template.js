@@ -30,13 +30,13 @@ async function reused(url,file,old){
  for(const key of old){const c=await caches.open(key),r=await c.match(url,{ignoreSearch:true}),ok=await validate(r,file);if(ok)return ok}
  return null;
 }
-const choices=new Set(['app','nt-reading','nt-search','nt-charts','whole-search','ot-reading','scroll','dss','papyri','nt','ot','all']);
+const choices=new Set(['app','nt-reading','nt-search','nt-charts','whole-search','ot-reading','scroll','dss','papyri','papyrus-photos','nt','ot','all']);
 function members(inv,choice){
  if(!choices.has(choice))throw Error('Unknown Scripture package');
- return inv.files.filter(f=>!f.optional&&(choice==='all'||f.packages?.includes(choice)));
+ return inv.files.filter(f=>!f.optional&&(choice==='all'||f.packages?.includes(choice)) || choice==='papyrus-photos'&&f.optional&&f.packages?.includes(choice)&&f.category==='Cleared NT papyri photographs');
 }
 function selectedMembers(inv,selection){const selected=new Set(selection.flatMap(choice=>members(inv,choice).map(f=>f.path)));return inv.files.filter(f=>selected.has(f.path))}
-function union(a,b){return [...new Set([...a,...b])].includes('all')?['all']:[...new Set([...a,...b])]}
+function union(a,b){const keys=[...new Set([...a,...b])];return keys.includes('all')?['all',...keys.filter(k=>k==='papyrus-photos')]:keys}
 async function preferred(){
  const c=await caches.open(PREF);
  const r=await c.match(SELECTION);

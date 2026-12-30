@@ -29,10 +29,19 @@ The repaired run [52763036862](https://github.com/darethehair/DirectBible/action
 The live release includes exactly the first 20 source-reviewed witnesses; the remaining corpus is a separately reviewed and tested follow-up, not a live coverage claim.
 
 
-## Prepared v0.3.100 full eligible pinned-source installment
+## Verified v0.3.100 full eligible pinned-source installment
 
-**Prepared v0.3.100 candidate (not yet live):** All 88 eligible pinned CNTR papyri independently source-reviewed and reconciled, 6,452 groups, 104,673 primary source slots, 370,197 identifiable letter/sign slots and 4,658 distinct native verse labels with surviving evidence (not complete verses). The two provenance exclusions remain blocked; 90 source files audited, not the entire INTF registry. No new images or changes to the base Scripture, pronunciation or audio.
+**Shipped and verified v0.3.100:** All 88 eligible pinned CNTR papyri independently source-reviewed and reconciled, 6,452 groups, 104,673 primary source slots, 370,197 identifiable letter/sign slots and 4,658 distinct native verse labels with surviving evidence (not complete verses). The two provenance exclusions remain blocked; 90 source files audited, not the entire INTF registry. No new images or changes to the base Scripture, pronunciation or audio.
 
 The 90-file source inventory has 6,479 groups, 104,979 source slots and 370,834 identifiable signs. P130/P135 account for 27 groups, 306 slots and 637 identifiable signs; excluded from ordinary reader and chart, no assertion of authenticity. P28 and P139 text-only provenance corroborated with scholarly/institutional references; no permission implied for photographs. All accepted 88 witnesses have durable original source, first draft, distinct AI review, per-group adjudication and exact receipt records. The 6,452 physical groups include 6,392 surviving mapped group/witness-reference pairs, 51 mapped absence-only groups, and nine unmapped groups. There are 4,680 mapped labels, of which 4,658 have surviving evidence. The distinction matters; no claim of complete verses or human scholarly certification.
 
 P46 and P75 contain sizeable documents; retain only current witness per corpus instance and preserve exact source-specific reading order. Explicit absence or unresolved wholly supplied readings are not offered as selectable extant markers. The physical browser encodes witness and group correctly and changes source group without wholesale remount. The source/reader/physical/export checks are separate from the hosted bounded release gate.
+
+
+**v0.3.100 verified release evidence:** [Exact bounded run 52782789777](https://github.com/darethehair/DirectBible/actions/runs/52782789777) passed for source `edfe39e4639382a547008f5a15f3d7a72fd84596` tree `49e06177f6cf45a23732993f3debab85a39d3983`; interface artifact SHA-256 `f7ac75deaebead68b551a377a514a8e94a5b771caab07872246994072d2ad21c`, public commit `4fb7ad417929a29b882e6aea079f94496c5396fb` tree `d09766b106899d5a709031f6eda126746bda8c7d`; [Pages 52786694769](https://github.com/darethehair/DirectBible/actions/runs/52786694769) passed and 78 changed ordinary HTTPS paths verified. No cold fallback, base Scripture, audio or photo changes.
+
+
+### Individual papyrus photographs (v0.3.101 candidate)
+See [photograph rights and coverage](PAPYRUS-PHOTO-RIGHTS.md). Verify exact locally admitted image bytes, artifact/holding, rights, normalized review geometry and exact source group IDs in addition to native reader parity. Text-only remains available when photos are not downloaded or are rights-restricted. Do not make image presence a prerequisite for scripture readiness. Preserve uncertainty and withhold unverifiable word regions; no image export without distinct permissions.
+
+Prepared v0.3.101 photograph scope: 9 photos and 9 thumbnails across P20, P37, P46 and P52; 79 contextual source groups and 41 reviewed word areas; 27,577,572 media bytes in separate optional package. All 88 source text witnesses retained; rights or acquisition blockers remain for the other 84. No image export; normal text packages omit media.

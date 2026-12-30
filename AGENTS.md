@@ -53,3 +53,7 @@ Use **Darethehair** or **DirectBible project** for discretionary project attribu
 - When removing, renaming or consolidating a UI control, search the full release test inventory (including final offline/reader parity tests) for the old selector, title and route. Verify intended absence and retained replacement behavior through both staged root readers. Correct stale expectations rather than bypass tests. Reuse prior exact native evidence only with existing owner-approved admission.
 
 - For each acceptance test that imports a staged module, trace the workflow phase at which the module is first installed. Tests that require the explicit final offline adapter must run after that stage and verify the actual deployed source bytes, not a test substitute.
+
+
+### Individual papyrus photographs (v0.3.101 candidate)
+See [photograph rights and coverage](docs/PAPYRUS-PHOTO-RIGHTS.md). Verify exact locally admitted image bytes, artifact/holding, rights, normalized review geometry and exact source group IDs in addition to native reader parity. Text-only remains available when photos are not downloaded or are rights-restricted. Do not make image presence a prerequisite for scripture readiness. Preserve uncertainty and withhold unverifiable word regions; no image export without distinct permissions.

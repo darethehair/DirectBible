@@ -2,6 +2,8 @@
 import sys,pathlib,json,re,hashlib,subprocess,shutil
 src=pathlib.Path(sys.argv[1]).resolve();out=pathlib.Path(sys.argv[2]).resolve();work=pathlib.Path(__file__).resolve().parent
 if out.exists():raise SystemExit("Choose new isolated directory")
+# Keep optional-photo selection fail-closed in the existing bounded staging path.
+subprocess.run(['node',str(work/'papyrus-photos-worker.test.mjs')],check=True)
 out.mkdir()
 for child in src.iterdir():
  if child.name in ('index.html','nt','ot'):continue
@@ -126,6 +128,17 @@ add('papyrus/data/index.json','NT papyri text')
 for row in sorted(papyrus_index['witnesses'].values(),key=lambda x:x['file']):
  path=row['file'];assert re.fullmatch(r'P[0-9]+\.json(?:\.gz)?',path) and hashlib.sha256((papyrus/'data'/path).read_bytes()).hexdigest()==row['sha256']
  add('papyrus/data/'+path,'NT papyri text')
+# Photos are optional media only. The small validated manifest and viewer module
+# travel with the shared app; no Scripture package pulls media implicitly.
+from importlib.util import spec_from_file_location,module_from_spec
+spec=spec_from_file_location('papyrus_photo_validation',work.parent/'papyrus-photo-validation.py')
+photo_validator=module_from_spec(spec);spec.loader.exec_module(photo_validator)
+photo_assets=photo_validator.validate(papyrus/'photos',work.parent/'papyrus-photo-admission.json',papyrus/'data')
+if (papyrus/'photos/index.json').is_file():add('papyrus/photos/index.json','App & fonts')
+for path,pin in sorted(photo_assets.items()):
+ key='papyrus/photos/'+path;add(key,'Cleared NT papyri photographs')
+ assert files[key]['sha256']==pin,key
+ files[key]['optional']=True;files[key]['packages']=['papyrus-photos']
 # Optional local runtime, separate from large externally licensed model files.
 for p in ('root-model-files.mjs','root-model-ui.mjs'):add(p,'App & fonts')
 runtime_groups={
@@ -169,9 +182,10 @@ definitions={
  'scroll':('Great Isaiah Scroll text',scroll),
  'dss':('Dead Sea Scrolls text',dss),
  'papyri':('New Testament papyri text',papyri),
+ 'papyrus-photos':('Cleared NT papyri photographs (with app)',boot),
  'nt':('Complete New Testament package',lambda f:concordance(f) or charts(f) or ntpart(f) or papyri(f)),
  'ot':('Old Testament + Dead Sea Scrolls',lambda f:scroll(f) or dss(f) or (searchpart(f) and not ntpart(f))),
- 'all':('Complete Bible',lambda f:True)
+ 'all':('Complete Bible text & study tools (photographs separate)',lambda f:True)
 }
 for f in files.values():
  if f.get('optional'):continue
@@ -179,7 +193,7 @@ for f in files.values():
  assert 'nt' in f['packages'] or 'ot' in f['packages'], f['path']
 packages={}
 for key,(title,include) in definitions.items():
- members=[f for f in files.values() if not f.get('optional') and (key=='all' or key in f['packages'])]
+ members=[f for f in files.values() if (not f.get('optional') and (key=='all' or key in f['packages'])) or (key=='papyrus-photos' and f.get('optional') and key in f.get('packages',()))]
  packages[key]={'label':title,'total':len(members),'bytes':sum(f['bytes'] for f in members)}
 inventory={'version':version,'bytes':packages['all']['bytes'],'packages':packages,'files':sorted(files.values(),key=lambda f:f['path'])}
 b=(json.dumps(inventory,separators=(',',':'),ensure_ascii=False)+'\n').encode();(out/'offline-inventory.json').write_bytes(b)
