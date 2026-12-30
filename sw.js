@@ -1,5 +1,5 @@
 /* Generated inventory digest is substituted by prepare-core.py; not a wildcard cache. */
-const PIN='b28bd4adf500aadd3e04f113b2cde2e2a33b2f19d8ea6b03964cf1e3681884e3', VERSION='0.3.100';
+const PIN='6298e3c56d737e4cf12ec909d7e7ac3723dcab69cca81b4eabcb037847578bf9', VERSION='0.3.101';
 const BASE=self.registration.scope,PREF='directbible-offline-selection-v1',SELECTION=new URL('offline-selection.json',BASE).href,CACHE='directbible-root-'+VERSION+'-'+PIN.slice(0,16),INV=new URL('offline-inventory.json',BASE).href;
 const SCOPE=new URL(BASE);
 function inScope(value){try{const u=new URL(value);return u.origin===SCOPE.origin&&u.pathname.startsWith(SCOPE.pathname)}catch{return false}}
@@ -30,13 +30,13 @@ async function reused(url,file,old){
  for(const key of old){const c=await caches.open(key),r=await c.match(url,{ignoreSearch:true}),ok=await validate(r,file);if(ok)return ok}
  return null;
 }
-const choices=new Set(['app','nt-reading','nt-search','nt-charts','whole-search','ot-reading','scroll','dss','papyri','nt','ot','all']);
+const choices=new Set(['app','nt-reading','nt-search','nt-charts','whole-search','ot-reading','scroll','dss','papyri','papyrus-photos','nt','ot','all']);
 function members(inv,choice){
  if(!choices.has(choice))throw Error('Unknown Scripture package');
- return inv.files.filter(f=>!f.optional&&(choice==='all'||f.packages?.includes(choice)));
+ return inv.files.filter(f=>!f.optional&&(choice==='all'||f.packages?.includes(choice)) || choice==='papyrus-photos'&&f.optional&&f.packages?.includes(choice)&&f.category==='Cleared NT papyri photographs');
 }
 function selectedMembers(inv,selection){const selected=new Set(selection.flatMap(choice=>members(inv,choice).map(f=>f.path)));return inv.files.filter(f=>selected.has(f.path))}
-function union(a,b){return [...new Set([...a,...b])].includes('all')?['all']:[...new Set([...a,...b])]}
+function union(a,b){const keys=[...new Set([...a,...b])];return keys.includes('all')?['all',...keys.filter(k=>k==='papyrus-photos')]:keys}
 async function preferred(){
  const c=await caches.open(PREF);
  const r=await c.match(SELECTION);

@@ -1,5 +1,16 @@
 # DirectBible changelog
 
+## [0.3.101] — 2026-12-30
+
+Rights-cleared NT papyrus photo viewer and catalogue improvements.
+
+Prepared v0.3.101 photograph scope: 9 photos and 9 thumbnails across P20, P37, P46 and P52; 79 contextual source groups and 41 reviewed word areas; 27,577,572 media bytes in separate optional package. All 88 source text witnesses retained; rights or acquisition blockers remain for the other 84. No image export; normal text packages omit media.
+
+- Optional manuscript photos, dynamic verified context crops and word highlighting where visible source-word geometry is independently verified. Individual source receipts and holding/side-specific rights; no images for disputed or unlicensed sources.
+- Lazy catalogue thumbnails and full leaf views, no automatic photo downloads for ordinary Greek NT, OT or text-only papyrus reading. Separate optional papyrus-photos offline package; existing Scripture packages and text-only PDF/EPUB preserved.
+- P-number and familiar manuscript name displayed together in the chronological chart; P39 present custody corrected using official institutional record.
+- Strict positive exact photo manifest admission, rejection tests and targeted reader/offline regressions. No base Scripture, audio or workflow changes.
+
 ## [0.3.100] — 2026-12-30
 
 Complete eligible early Greek papyri and physical navigation.
@@ -450,4 +461,5 @@ First numbered public feature release after v0.2.106.
 ## [0.2.106] — previous public baseline
 
 - Unified NT/OT reader, publishing and manuscript features.
+
 

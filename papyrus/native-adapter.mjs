@@ -1,3 +1,4 @@
+import {mountPapyrusPhoto} from './photos.mjs';
 /* Presentation adapter for the unified, immutable NT reader. Inject from root
    after native reader load. No Scripture, audio, or native token edits. */
 import {createPapyrusReader,renderPapyrusGroup,resolveWitnessSource} from './reader.mjs';
@@ -114,7 +115,7 @@ export function mountNativePapyrus({document:doc=globalThis.document,query=null,
      if(absent){const p=el(doc,'p',absent+' of '+target.refs.length+' selected canonical verse labels have no identifiable surviving letters in '+state.name+'. No filler text is supplied.');p.className='db-papyrus-empty';panel.append(p);}
     }
     for(const g of groups){
-     const group=el(doc,'article');panel.append(group);renderPapyrusGroup(group,g,{layers:state.layers,source});
+     const group=el(doc,'article');panel.append(group);renderPapyrusGroup(group,g,{layers:state.layers,source});void mountPapyrusPhoto(group,g,{autoOpen:refs.length===1&&groups.length===1||focusRef===g.nativeId});
      if(focusRef===g.nativeId){group.dataset.papyrusFocus='yes';}
     }
    }

@@ -1,3 +1,4 @@
+import {mountPapyrusPhoto} from './photos.mjs';
 import {createPapyrusReader,renderPapyrusGroup,resolveWitnessSource} from './reader.mjs';
 import {papyrusState,papyrusLayers,normalizeNativeId,nativeLabel,isPapyrusWitness} from './state.mjs';
 import {createPapyrusControls} from './controls.mjs';
@@ -41,7 +42,7 @@ export async function mountGroupedPapyrus({anchor,cards,refs=[],query='',onChang
     if(!matches.length&&state.mode==='parallel'&&!error)continue;
     const panel=mountParallel(card,[fragment],{only:state.mode==='only'});if(!panel)continue;activeGrid.add(panel.parentElement);
     if(!matches.length){const p=el(doc,'p',error?'Selected papyrus unavailable: '+error:'No surviving identifiable text from '+state.name+' at '+nativeLabel(id)+'.');p.className='db-papyrus-empty';panel.append(p);}
-    for(const g of matches){const article=el(doc,'article');panel.append(article);renderPapyrusGroup(article,g,{layers:state.layers,source});if(focusRef===id){article.scrollIntoView({block:'nearest'});focusRef=null;}}
+    for(const g of matches){const article=el(doc,'article');panel.append(article);renderPapyrusGroup(article,g,{layers:state.layers,source});void mountPapyrusPhoto(article,g,{autoOpen:ids.size===1&&matches.length===1||focusRef===id});if(focusRef===id){article.scrollIntoView({block:'nearest'});focusRef=null;}}
    }
   }finally{lastPaint={selected,error,rows:paintSnapshot()};observe();}
  }
