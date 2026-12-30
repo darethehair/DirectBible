@@ -2,6 +2,9 @@
 
 Before starting or resuming development, read the [developer handoff](docs/DEVELOPER-HANDOFF.md), [current coordination and CI policy](docs/AGENT-COORDINATION.md), and [roadmap](docs/DEVELOPMENT-ROADMAP.md). Identify the actual verified release source and latest shared main before editing; a checkout of the older main shell alone is not the live application.
 
+## Supplementary DSS Genesis/Psalms source integrity
+Follow [DSS source and review rules](docs/DSS-GENESIS-PSALMS.md). Require exact source/metadata and original-review-final hashes and all 26,108 source node IDs before publication. Preserve individual physical repetitions and unassigned composition IDs, no MT substitution or artificial composite. Actual native/grouped/physical and disconnected reader and text-only PDF/EPUB regressions required; no disputed photos, cold fallback or weakened native gates.
+
 ## Mandatory translation workflow
 Before changing Scripture, links or source metadata, read the canonical [Translation Methodology and Principles](docs/TRANSLATION-METHODOLOGY.md). Record the witness, actual source/context, prior and proposed text or metadata, reviewer type and scope, unresolved alternatives, exact receipts and audio impact. Preserve historical evidence; never imply a full semantic or independent human audit where only structural tests or AI review occurred. For changes to methodology, update the canonical Markdown and regenerate the embedded offline resource in the verified release source checkout (not the older default-branch shell) with `python3 integration/render-methodology.py`, then run `python3 integration/render-methodology.py --check` in release preflight. Document changes and open review findings in the roadmap; verify actual Tools & Resources and About routes in both themes and offline.
 
