@@ -37,3 +37,14 @@ with tempfile.TemporaryDirectory() as td:
         ]:
         doc=copy.deepcopy(base);mutate(doc['witnesses']['P52']);write(doc,label!='changed manifest with old pin');fail(label,lambda:v.validate(p,l,data))
     write(base);assert v.validate(p,l,data)==baseline
+    # Historical plates must not admit unclear neighboring or other-side verse evidence.
+    assert set(base['witnesses']['P1']['groups'])=={f'papyrus/cntr/P1/4000100{i}/1' for i in range(1,10)}
+    assert set(base['witnesses']['P29']['groups'])=={'papyrus/cntr/P29/44026007/1'}
+    assert all(not r['words'] for g in base['witnesses']['P29']['groups'].values() for r in g['regions'])
+    assert 'P27' not in base['witnesses'], 'rights-held P27 remains excluded'
+    doc=copy.deepcopy(base)
+    doc['witnesses']['P29']['groups']['papyrus/cntr/P29/44026020/1']=copy.deepcopy(doc['witnesses']['P29']['groups']['papyrus/cntr/P29/44026007/1'])
+    write(doc,True);fail('wrong-side historical P29 verse 20 with recomputed pin',lambda:v.validate(p,l,data))
+    doc=copy.deepcopy(base);doc['witnesses']['P1']['leaves'][0]['rights']['export']=True
+    write(doc,True);fail('historical P1 export not authorized',lambda:v.validate(p,l,data))
+    write(base);assert v.validate(p,l,data)==baseline

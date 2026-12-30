@@ -94,6 +94,24 @@ export async function verifyPapyrusPhotoViews(browser,root,page){
   await page.goto(root+'#nt/matthew/26/37?papyrus=P37&papyrusmode=only');
   const p37=frame.locator('[data-papyrus-group="papyrus/cntr/P37/40026037/1"]');
   await p37.locator('.db-papyrus-photo-availability').waitFor({timeout:45000});assert.equal(await p37.locator('.db-papyrus-photo svg').count(),0);assert.equal(await p37.locator('[data-papyrus-layer]').count(),4);
+  await page.goto(root+'#nt/matthew/1/1?papyrus=P1&papyrusmode=only');
+  const p1=frame.locator('[data-papyrus-group="papyrus/cntr/P1/40001001/1"]'), p1photo=p1.locator('.db-papyrus-photo');
+  await p1photo.locator('svg image').first().waitFor({timeout:45000});
+  const p1ids=['w1','w2','w3','w4','w8'].map(n=>'papyrus/cntr/P1/40001001/1/'+n);
+  assert.deepEqual((await p1photo.locator('.db-photo-word').evaluateAll(ns=>ns.map(n=>n.dataset.photoNode))).sort(),p1ids.sort(),'only independently reviewed P1 source words');
+  await p1.locator('[data-papyrus-layer=original] button[data-source-nodes="'+p1ids[0]+'"]').hover();
+  await p1photo.locator('.db-photo-word.active[data-photo-node="'+p1ids[0]+'"]').waitFor({state:'attached'});
+  await page.goto(root+'#nt/acts/26/7?papyrus=P29&papyrusmode=only');
+  const p29=frame.locator('[data-papyrus-group="papyrus/cntr/P29/44026007/1"] .db-papyrus-photo');
+  await p29.locator('svg image').first().waitFor({timeout:45000});
+  assert.equal(await p29.locator('.db-photo-word').count(),0,'P29 context only: no independently verified word boxes');
+  for(const v of [8,20]){
+   await page.goto(root+'#nt/acts/26/'+v+'?papyrus=P29&papyrusmode=only');
+   const uncovered=frame.locator('[data-papyrus-group="papyrus/cntr/P29/440260'+String(v).padStart(2,'0')+'/1"]');
+   await uncovered.locator('.db-papyrus-photo-availability').waitFor({timeout:45000});
+   assert.equal(await uncovered.locator('.db-papyrus-photo svg').count(),0);
+  }
+  console.log('Historical P1 exact admitted source words and P29 verse 7 context-only/held 8 and 20 passed');
  }finally{page.off('request',track)}
  const phone=await browser.newContext({viewport:{width:390,height:850},hasTouch:true,isMobile:true});
  try{

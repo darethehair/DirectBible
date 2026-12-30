@@ -1,10 +1,19 @@
 # DirectBible changelog
 
+## [0.3.102] — 2026-12-30
+
+Historical papyrus plates and Scripture English alignment.
+
+- Two authentic historical printed collotype photographs: P1 (1898), Matthew 1:1–9, seven independently reviewed word anchors; P29 (1919), Acts 26:7 contextual only, no uncertain word geometry. P27 and modern photographs with unresolved rights remain excluded.
+- 11 photographs and 11 thumbnails across six witnesses, 89 contextual groups, 48 verified word regions; separate optional photo package, text-only PDF/EPUB.
+- Great Isaiah Scroll Literal and Direct English word buttons left aligned when wrapping. Native MT/LXX English closing punctuation stays attached to the preceding word without altering text or source alignment.
+- No source Scripture, audio or workflow changes.
+
 ## [0.3.101] — 2026-12-30
 
 Rights-cleared NT papyrus photo viewer and catalogue improvements.
 
-Prepared v0.3.101 photograph scope: 9 photos and 9 thumbnails across P20, P37, P46 and P52; 79 contextual source groups and 41 reviewed word areas; 27,577,572 media bytes in separate optional package. All 88 source text witnesses retained; rights or acquisition blockers remain for the other 84. No image export; normal text packages omit media.
+Verified v0.3.101 photograph scope: 9 photos and 9 thumbnails across P20, P37, P46 and P52; 79 contextual source groups and 41 reviewed word areas; 27,577,572 media bytes in separate optional package. All 88 source text witnesses retained; rights or acquisition blockers remain for the other 84. No image export; normal text packages omit media.
 
 - Optional manuscript photos, dynamic verified context crops and word highlighting where visible source-word geometry is independently verified. Individual source receipts and holding/side-specific rights; no images for disputed or unlicensed sources.
 - Lazy catalogue thumbnails and full leaf views, no automatic photo downloads for ordinary Greek NT, OT or text-only papyrus reading. Separate optional papyrus-photos offline package; existing Scripture packages and text-only PDF/EPUB preserved.

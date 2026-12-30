@@ -105,5 +105,8 @@ These principles govern new translation and corrections. Existing issues must be
 The [roadmap](DEVELOPMENT-ROADMAP.md) records evidence, scope, status and next steps. Future revisions to this document should identify the evidence behind policy changes, retain intentional witness-specific distinctions, and update both the repository and the in-app view from the same canonical content. The translation must remain open to correction. The reader is a window into Scripture, not a substitute for it.
 
 
-### Individual papyrus photographs (v0.3.101 candidate)
+### Individual papyrus photographs (v0.3.101 verified)
 See [photograph rights and coverage](PAPYRUS-PHOTO-RIGHTS.md). Verify exact locally admitted image bytes, artifact/holding, rights, normalized review geometry and exact source group IDs in addition to native reader parity. Text-only remains available when photos are not downloaded or are rights-restricted. Do not make image presence a prerequisite for scripture readiness. Preserve uncertainty and withhold unverifiable word regions; no image export without distinct permissions.
+
+
+Prepared v0.3.102 (not yet live): 11 individually admitted historical/current photographs and 11 thumbnails across P1, P20, P29, P37, P46 and P52; 89 contextual groups and 48 independently reviewed source-word areas, 29,402,360 media bytes in the separate optional photo package. All 88 eligible textual witnesses preserved; the remaining 82 have no locally admitted photographs, not a claim that none can be obtained. P27 and disputed or inaccessible modern photographs remain held. Text-only exports.

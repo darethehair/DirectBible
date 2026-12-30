@@ -6277,6 +6277,846 @@
         }
       ],
       "officialUrl": "https://www.digitalcollections.manchester.ac.uk/view/MS-GREEK-P-00457/1"
+    },
+    "P1": {
+      "officialUrl": "https://archive.org/details/oxyrhynchuspapyr01grenuoft/page/n7/mode/1up",
+      "leaves": [
+        {
+          "id": "p1-historical-oxy-1898-plateI",
+          "side": "page α / modern recto",
+          "shelfmark": "Penn Museum E2746; P.Oxy. I 2",
+          "passageLabel": "Matthew 1 opening genealogy (surviving 1:1–9, isolated fragment; no whole-verse claim)",
+          "officialUrl": "https://archive.org/details/oxyrhynchuspapyr01grenuoft/page/n7/mode/1up",
+          "asset": "media/P1-historical-collotype.webp",
+          "width": 1577,
+          "height": 1978,
+          "sha256": "41bc9b27bfdec89423d325f0aeeee3a00bb863eb2058d2cca6a1fd2222090af2",
+          "bytes": 1738676,
+          "mediaType": "image/webp",
+          "thumbnail": {
+            "asset": "media/P1-historical-collotype-thumb.webp",
+            "width": 360,
+            "height": 452,
+            "sha256": "9c23ae5c86a6c604c509e2b6553bd66ab03db69f88f41cb389c4b518ed43b443",
+            "bytes": 25220,
+            "mediaType": "image/webp"
+          },
+          "source": {
+            "type": "historical printed collotype plate",
+            "publicationYear": 1898,
+            "editionPart": "I",
+            "plateLabel": "Plate I (Frontispiece), No. II; list calls verso, visible page α and opening Matthew genealogy identify modern recto",
+            "pdfPageOneBased": 8,
+            "pdfPageCount": 330,
+            "titlePageOneBased": 11,
+            "pdfDownloadUrl": "https://archive.org/download/oxyrhynchuspapyr01grenuoft/oxyrhynchuspapyr01grenuoft.pdf",
+            "pdfSHA256": "75aa6137b5ba4d7f35b58200ef9c9eb327a5855edaf1740a80cf3e99beb4eeef",
+            "archiveMetadataSHA256": "cef24a195059a9a5bc3795ec5e5b9eaad8710314c685fd6c8076800c0b21c60a",
+            "fullPlateEvidence": "P1-full-plate.png",
+            "fullPlateSHA256": "cdeaf82404264bc0f68383382bd4b7f9ca850650ca36d91d81957dbf8ca5d1cc",
+            "fullPlateWidth": 1719,
+            "fullPlateHeight": 2760,
+            "cropPixelBoundsLTRB": [
+              40,
+              452,
+              1617,
+              2430
+            ],
+            "sourceRotationDegreesClockwise": 0,
+            "cropRotationDegreesCounterclockwise": 0,
+            "transform": "Original scanned PDF page rendered at 4 pixels per PDF point; lossless pixel crop, integer quarter-turn only; no contrast/color adjustment, inpainting or alteration of ink. Separate thumbnail resized.",
+            "rightsRecord": "https://commons.wikimedia.org/wiki/File:The_Oxyrhynchus_papyri,_part_1._Bernard_Pyne_Grenfell,_Arthur_Surridge_Hunt._1898_(IA_oxyrhynchuspapyr01grenuoft).pdf",
+            "scanProvenance": "Robarts - University of Toronto",
+            "rightsCaveat": "Exact IA item listed as public-domain mechanical scan on Commons; no archive access restriction or item rights caveat.",
+            "independentReview": "Independent source PDF SHA256 and SHA1 verified; full rendered plate and lossless crop pixel-identical to candidate; identity and rights reviewed; no word geometry.",
+            "editionTextPagesOneBased": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "rights": {
+            "status": "cleared",
+            "display": true,
+            "offline": true,
+            "export": false,
+            "license": "Historical public-domain photographic plate and mechanical book scan (US/Canada rationale documented; no claim worldwide or modern photo license)",
+            "credit": "Historical printed collotype: B. P. Grenfell and A. S. Hunt, The Oxyrhynchus Papyri, part I (1898), Plate I (Frontispiece), No. II; list calls verso, visible page α and opening Matthew genealogy identify modern recto; Robarts - University of Toronto / Internet Archive scan. Cropped and losslessly oriented; not a modern holding-institution photograph. Exact Internet Archive scan also recorded as PD mechanical scan on Wikimedia Commons.",
+            "evidenceUrl": "https://commons.wikimedia.org/wiki/File:The_Oxyrhynchus_papyri,_part_1._Bernard_Pyne_Grenfell,_Arthur_Surridge_Hunt._1898_(IA_oxyrhynchuspapyr01grenuoft).pdf"
+          }
+        }
+      ],
+      "groups": {
+        "papyrus/cntr/P1/40001001/1": {
+          "sourceGroupSha256": "a2aa33f192ac3df5e99cf83f24e897b4ffabb15bd9c2550092d752a2aec5161e",
+          "regions": [
+            {
+              "leafId": "p1-historical-oxy-1898-plateI",
+              "area": [
+                0.18545455,
+                0.06014493,
+                0.60181818,
+                0.0942029
+              ],
+              "status": "verified",
+              "review": {
+                "method": "Independent actual oriented historical collotype ink inspection against exact pinned source; contextual only, partial adjacent lines and damaged gaps possible, no whole-verse inference.",
+                "evidence": "https://archive.org/details/oxyrhynchuspapyr01grenuoft/page/n7/mode/1up",
+                "reviewer": "context_markers",
+                "sourcePageOrdinal": 3,
+                "sourceLineOrdinals": [
+                  1,
+                  2
+                ],
+                "visibleAnchors": [
+                  "ΒΙΒΛΟC ΓΕΝΕCΕΩC ... ΔΑΥΙΔ",
+                  "ΑΒΡΑΑΜ ΑΒΡΑΑΜ ... ΕΓΕΝΝΗCΕΝ"
+                ],
+                "sourceGroupSha256": "a2aa33f192ac3df5e99cf83f24e897b4ffabb15bd9c2550092d752a2aec5161e",
+                "imageSHA256": "41bc9b27bfdec89423d325f0aeeee3a00bb863eb2058d2cca6a1fd2222090af2",
+                "glyphRefsInBand": 31
+              },
+              "words": [
+                {
+                  "nodeId": "papyrus/cntr/P1/40001001/1/w1",
+                  "box": [
+                    0.19636364,
+                    0.08405797,
+                    0.12090909,
+                    0.03043478
+                  ],
+                  "glyphIndices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "sourceOffsets": [
+                    [
+                      2,
+                      3
+                    ],
+                    [
+                      3,
+                      4
+                    ],
+                    [
+                      4,
+                      5
+                    ],
+                    [
+                      5,
+                      6
+                    ],
+                    [
+                      6,
+                      7
+                    ],
+                    [
+                      7,
+                      8
+                    ]
+                  ],
+                  "status": "verified",
+                  "review": {
+                    "method": "Independent complete visible node verification on exact historical plate; sacred abbreviations not expanded.",
+                    "evidence": "ΒΙΒΛΟC, distinct first complete word on main page.",
+                    "reviewer": "context_markers",
+                    "sourceGroupSha256": "a2aa33f192ac3df5e99cf83f24e897b4ffabb15bd9c2550092d752a2aec5161e",
+                    "imageSHA256": "41bc9b27bfdec89423d325f0aeeee3a00bb863eb2058d2cca6a1fd2222090af2",
+                    "sourceLineOrdinal": 1,
+                    "visibleLetters": "βιβλοσ"
+                  }
+                },
+                {
+                  "nodeId": "papyrus/cntr/P1/40001001/1/w2",
+                  "box": [
+                    0.31909091,
+                    0.07463768,
+                    0.19636364,
+                    0.02608696
+                  ],
+                  "glyphIndices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                  ],
+                  "sourceOffsets": [
+                    [
+                      9,
+                      10
+                    ],
+                    [
+                      10,
+                      11
+                    ],
+                    [
+                      11,
+                      12
+                    ],
+                    [
+                      12,
+                      13
+                    ],
+                    [
+                      13,
+                      14
+                    ],
+                    [
+                      14,
+                      15
+                    ],
+                    [
+                      15,
+                      16
+                    ],
+                    [
+                      16,
+                      17
+                    ]
+                  ],
+                  "status": "verified",
+                  "review": {
+                    "method": "Independent complete visible node verification on exact historical plate; sacred abbreviations not expanded.",
+                    "evidence": "ΓΕΝΕCΕΩC, whole sequence discernible ahead of sacral contraction.",
+                    "reviewer": "context_markers",
+                    "sourceGroupSha256": "a2aa33f192ac3df5e99cf83f24e897b4ffabb15bd9c2550092d752a2aec5161e",
+                    "imageSHA256": "41bc9b27bfdec89423d325f0aeeee3a00bb863eb2058d2cca6a1fd2222090af2",
+                    "sourceLineOrdinal": 1,
+                    "visibleLetters": "γενεσεωσ"
+                  }
+                },
+                {
+                  "nodeId": "papyrus/cntr/P1/40001001/1/w3",
+                  "box": [
+                    0.52090909,
+                    0.06811594,
+                    0.03272727,
+                    0.02898551
+                  ],
+                  "glyphIndices": [
+                    0,
+                    1
+                  ],
+                  "sourceOffsets": [
+                    [
+                      19,
+                      20
+                    ],
+                    [
+                      20,
+                      21
+                    ]
+                  ],
+                  "status": "verified",
+                  "review": {
+                    "method": "Independent complete visible node verification on exact historical plate; sacred abbreviations not expanded.",
+                    "evidence": "Overlined ΙΥ, two separate contraction letters.",
+                    "reviewer": "context_markers",
+                    "sourceGroupSha256": "a2aa33f192ac3df5e99cf83f24e897b4ffabb15bd9c2550092d752a2aec5161e",
+                    "imageSHA256": "41bc9b27bfdec89423d325f0aeeee3a00bb863eb2058d2cca6a1fd2222090af2",
+                    "sourceLineOrdinal": 1,
+                    "visibleLetters": "ιυ"
+                  }
+                },
+                {
+                  "nodeId": "papyrus/cntr/P1/40001001/1/w4",
+                  "box": [
+                    0.56,
+                    0.0673913,
+                    0.04272727,
+                    0.02753623
+                  ],
+                  "glyphIndices": [
+                    0,
+                    1
+                  ],
+                  "sourceOffsets": [
+                    [
+                      23,
+                      24
+                    ],
+                    [
+                      24,
+                      25
+                    ]
+                  ],
+                  "status": "verified",
+                  "review": {
+                    "method": "Independent complete visible node verification on exact historical plate; sacred abbreviations not expanded.",
+                    "evidence": "Overlined ΧΥ, two contraction letters distinct.",
+                    "reviewer": "context_markers",
+                    "sourceGroupSha256": "a2aa33f192ac3df5e99cf83f24e897b4ffabb15bd9c2550092d752a2aec5161e",
+                    "imageSHA256": "41bc9b27bfdec89423d325f0aeeee3a00bb863eb2058d2cca6a1fd2222090af2",
+                    "sourceLineOrdinal": 1,
+                    "visibleLetters": "χυ"
+                  }
+                },
+                {
+                  "nodeId": "papyrus/cntr/P1/40001001/1/w8",
+                  "box": [
+                    0.19636364,
+                    0.12101449,
+                    0.13636364,
+                    0.02898551
+                  ],
+                  "glyphIndices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "sourceOffsets": [
+                    [
+                      43,
+                      44
+                    ],
+                    [
+                      44,
+                      45
+                    ],
+                    [
+                      45,
+                      46
+                    ],
+                    [
+                      46,
+                      47
+                    ],
+                    [
+                      47,
+                      48
+                    ],
+                    [
+                      48,
+                      49
+                    ]
+                  ],
+                  "status": "verified",
+                  "review": {
+                    "method": "Independent complete visible node verification on exact historical plate; sacred abbreviations not expanded.",
+                    "evidence": "First ΑΒΡΑΑΜ in row 2, entire name separated from repeat.",
+                    "reviewer": "context_markers",
+                    "sourceGroupSha256": "a2aa33f192ac3df5e99cf83f24e897b4ffabb15bd9c2550092d752a2aec5161e",
+                    "imageSHA256": "41bc9b27bfdec89423d325f0aeeee3a00bb863eb2058d2cca6a1fd2222090af2",
+                    "sourceLineOrdinal": 2,
+                    "visibleLetters": "αβρααμ"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "papyrus/cntr/P1/40001002/1": {
+          "sourceGroupSha256": "7f18e3f7233f483b9164b89c6ba3b96337168de770f9da0c4dd725a8c51bbe52",
+          "regions": [
+            {
+              "leafId": "p1-historical-oxy-1898-plateI",
+              "area": [
+                0.18272727,
+                0.10869565,
+                0.76272727,
+                0.13913043
+              ],
+              "status": "verified",
+              "review": {
+                "method": "Independent actual oriented historical collotype ink inspection against exact pinned source; contextual only, partial adjacent lines and damaged gaps possible, no whole-verse inference.",
+                "evidence": "https://archive.org/details/oxyrhynchuspapyr01grenuoft/page/n7/mode/1up",
+                "reviewer": "context_markers",
+                "sourcePageOrdinal": 3,
+                "sourceLineOrdinals": [
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "visibleAnchors": [
+                  "ΑΒΡΑΑΜ ΑΒΡΑΑΜ ... ΕΓΕΝΝΗCΕΝ",
+                  "ΙCΑΑΚ ... ΓΕΝ ... ΙΑΚΩ",
+                  "ΔΕ ΕΓ ... ΗCΕ ... ΙΟΥΔΑΝ",
+                  "ΕΛΦ ... C ΑΥΤΟΥ ΙΟΥΔ ..."
+                ],
+                "sourceGroupSha256": "7f18e3f7233f483b9164b89c6ba3b96337168de770f9da0c4dd725a8c51bbe52",
+                "imageSHA256": "41bc9b27bfdec89423d325f0aeeee3a00bb863eb2058d2cca6a1fd2222090af2",
+                "glyphRefsInBand": 73
+              },
+              "words": [
+                {
+                  "nodeId": "papyrus/cntr/P1/40001002/1/w1",
+                  "box": [
+                    0.34,
+                    0.11376812,
+                    0.12818182,
+                    0.02536232
+                  ],
+                  "glyphIndices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "sourceOffsets": [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      2,
+                      3
+                    ],
+                    [
+                      3,
+                      4
+                    ],
+                    [
+                      4,
+                      5
+                    ],
+                    [
+                      5,
+                      6
+                    ]
+                  ],
+                  "status": "verified",
+                  "review": {
+                    "method": "Independent complete visible node verification on exact historical plate; sacred abbreviations not expanded.",
+                    "evidence": "Second ΑΒΡΑΑΜ immediately following first, complete name separately delimited.",
+                    "reviewer": "context_markers",
+                    "sourceGroupSha256": "7f18e3f7233f483b9164b89c6ba3b96337168de770f9da0c4dd725a8c51bbe52",
+                    "imageSHA256": "41bc9b27bfdec89423d325f0aeeee3a00bb863eb2058d2cca6a1fd2222090af2",
+                    "sourceLineOrdinal": 2,
+                    "visibleLetters": "αβρααμ"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "papyrus/cntr/P1/40001003/1": {
+          "sourceGroupSha256": "3c3798ebeae34ad55bb117fc80e182e7d26d4192a18d07fe80fbd353a6c97b1f",
+          "regions": [
+            {
+              "leafId": "p1-historical-oxy-1898-plateI",
+              "area": [
+                0.18272727,
+                0.20144928,
+                0.76272727,
+                0.14782609
+              ],
+              "status": "verified",
+              "review": {
+                "method": "Independent actual oriented historical collotype ink inspection against exact pinned source; contextual only, partial adjacent lines and damaged gaps possible, no whole-verse inference.",
+                "evidence": "https://archive.org/details/oxyrhynchuspapyr01grenuoft/page/n7/mode/1up",
+                "reviewer": "context_markers",
+                "sourcePageOrdinal": 3,
+                "sourceLineOrdinals": [
+                  5,
+                  6,
+                  7,
+                  8
+                ],
+                "visibleAnchors": [
+                  "ΕΛΦ ... C ΑΥΤΟΥ ΙΟΥΔ ...",
+                  "ΤΟΝ ΦΑΡΕC ... ΖΑΡΕ",
+                  "ΦΑΡΕ ... ΔΕ ΕΓΕΝΝΗCΕΝ ...",
+                  "ΕC ... ΔΕ ... ΤΟΝ ..."
+                ],
+                "sourceGroupSha256": "3c3798ebeae34ad55bb117fc80e182e7d26d4192a18d07fe80fbd353a6c97b1f",
+                "imageSHA256": "41bc9b27bfdec89423d325f0aeeee3a00bb863eb2058d2cca6a1fd2222090af2",
+                "glyphRefsInBand": 90
+              },
+              "words": []
+            }
+          ]
+        },
+        "papyrus/cntr/P1/40001004/1": {
+          "sourceGroupSha256": "a42a1731bfa1a656c91bfd0f3f76af4ad405d4d838dd7ca10f4c10decb977a6e",
+          "regions": [
+            {
+              "leafId": "p1-historical-oxy-1898-plateI",
+              "area": [
+                0.18090909,
+                0.3057971,
+                0.76909091,
+                0.14057971
+              ],
+              "status": "verified",
+              "review": {
+                "method": "Independent actual oriented historical collotype ink inspection against exact pinned source; contextual only, partial adjacent lines and damaged gaps possible, no whole-verse inference.",
+                "evidence": "https://archive.org/details/oxyrhynchuspapyr01grenuoft/page/n7/mode/1up",
+                "reviewer": "context_markers",
+                "sourcePageOrdinal": 3,
+                "sourceLineOrdinals": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "visibleAnchors": [
+                  "ΕC ... ΔΕ ... ΤΟΝ ...",
+                  "... ΝΝΗCΕΝ ... ΜΜΙ ...",
+                  "... Β ΔΕ ΕΓΕΝΝΗCΕ ... ΤΟΝ ΝΑΑ ...",
+                  "... ΩΝ ΔΕ ΕΓΕΝΝΗ ... ΤΟΝ CΑ ..."
+                ],
+                "sourceGroupSha256": "a42a1731bfa1a656c91bfd0f3f76af4ad405d4d838dd7ca10f4c10decb977a6e",
+                "imageSHA256": "41bc9b27bfdec89423d325f0aeeee3a00bb863eb2058d2cca6a1fd2222090af2",
+                "glyphRefsInBand": 79
+              },
+              "words": []
+            }
+          ]
+        },
+        "papyrus/cntr/P1/40001005/1": {
+          "sourceGroupSha256": "9f221596c84f668eeaeb355abc2df3269046fbf5259f2528596f1a869bfd0e5c",
+          "regions": [
+            {
+              "leafId": "p1-historical-oxy-1898-plateI",
+              "area": [
+                0.18,
+                0.43478261,
+                0.75,
+                0.14565217
+              ],
+              "status": "verified",
+              "review": {
+                "method": "Independent actual oriented historical collotype ink inspection against exact pinned source; contextual only, partial adjacent lines and damaged gaps possible, no whole-verse inference.",
+                "evidence": "https://archive.org/details/oxyrhynchuspapyr01grenuoft/page/n7/mode/1up",
+                "reviewer": "context_markers",
+                "sourcePageOrdinal": 3,
+                "sourceLineOrdinals": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "visibleAnchors": [
+                  "CΑΛΜΩΝ ΔΕ ΕΓΕΝ ... ΤΟΝ ΒΟΕ ...",
+                  "ΤΗC ΡΑΧΑΒ ΒΟΕC ... ΝΗCΕΝ ΤΟΝ",
+                  "ΩΒΗΔ ΕΚ ΤΗC Ρ... ... ΕΓΕΝΝΗ",
+                  "CΕΝ ΤΟΝ ΙΕ... ... ΕΓΕΝΝΗCΕΝ"
+                ],
+                "sourceGroupSha256": "9f221596c84f668eeaeb355abc2df3269046fbf5259f2528596f1a869bfd0e5c",
+                "imageSHA256": "41bc9b27bfdec89423d325f0aeeee3a00bb863eb2058d2cca6a1fd2222090af2",
+                "glyphRefsInBand": 87
+              },
+              "words": [
+                {
+                  "nodeId": "papyrus/cntr/P1/40001005/1/w8",
+                  "box": [
+                    0.27363636,
+                    0.47826087,
+                    0.12727273,
+                    0.02681159
+                  ],
+                  "glyphIndices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "sourceOffsets": [
+                    [
+                      40,
+                      41
+                    ],
+                    [
+                      41,
+                      42
+                    ],
+                    [
+                      42,
+                      43
+                    ],
+                    [
+                      43,
+                      44
+                    ],
+                    [
+                      44,
+                      45
+                    ]
+                  ],
+                  "status": "verified",
+                  "review": {
+                    "method": "Independent complete visible node verification on exact historical plate; sacred abbreviations not expanded.",
+                    "evidence": "ΡΑΧΑΒ after ΤΗC, five distinctive letters and clear boundary before ΒΟΕC.",
+                    "reviewer": "context_markers",
+                    "sourceGroupSha256": "9f221596c84f668eeaeb355abc2df3269046fbf5259f2528596f1a869bfd0e5c",
+                    "imageSHA256": "41bc9b27bfdec89423d325f0aeeee3a00bb863eb2058d2cca6a1fd2222090af2",
+                    "sourceLineOrdinal": 13,
+                    "visibleLetters": "ραχαβ"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "papyrus/cntr/P1/40001006/1": {
+          "sourceGroupSha256": "5a810801929e4ca42713e526a42d30f46e13f3d2f4dee4e0f82c73c7efebb771",
+          "regions": [
+            {
+              "leafId": "p1-historical-oxy-1898-plateI",
+              "area": [
+                0.18090909,
+                0.5384058,
+                0.74545455,
+                0.11086957
+              ],
+              "status": "verified",
+              "review": {
+                "method": "Independent actual oriented historical collotype ink inspection against exact pinned source; contextual only, partial adjacent lines and damaged gaps possible, no whole-verse inference.",
+                "evidence": "https://archive.org/details/oxyrhynchuspapyr01grenuoft/page/n7/mode/1up",
+                "reviewer": "context_markers",
+                "sourcePageOrdinal": 3,
+                "sourceLineOrdinals": [
+                  15,
+                  16,
+                  17
+                ],
+                "visibleAnchors": [
+                  "CΕΝ ΤΟΝ ΙΕ... ... ΕΓΕΝΝΗCΕΝ",
+                  "ΤΟΝ ΔΑΥΙΔ ... ΒΑCΙ ...",
+                  "... ΗCΕΝ ΤΟΝ CΟΛΩΜΩΝ ... ΟΥΡΕΙΟΥ"
+                ],
+                "sourceGroupSha256": "5a810801929e4ca42713e526a42d30f46e13f3d2f4dee4e0f82c73c7efebb771",
+                "imageSHA256": "41bc9b27bfdec89423d325f0aeeee3a00bb863eb2058d2cca6a1fd2222090af2",
+                "glyphRefsInBand": 68
+              },
+              "words": []
+            }
+          ]
+        },
+        "papyrus/cntr/P1/40001007/1": {
+          "sourceGroupSha256": "a85fbccffc7ed3154f986f77ff7ecaa3fa1b681e717add2acb79f399c3cba5f6",
+          "regions": [
+            {
+              "leafId": "p1-historical-oxy-1898-plateI",
+              "area": [
+                0.17818182,
+                0.60724638,
+                0.74818182,
+                0.14710145
+              ],
+              "status": "verified",
+              "review": {
+                "method": "Independent actual oriented historical collotype ink inspection against exact pinned source; contextual only, partial adjacent lines and damaged gaps possible, no whole-verse inference.",
+                "evidence": "https://archive.org/details/oxyrhynchuspapyr01grenuoft/page/n7/mode/1up",
+                "reviewer": "context_markers",
+                "sourcePageOrdinal": 3,
+                "sourceLineOrdinals": [
+                  17,
+                  18,
+                  19,
+                  20
+                ],
+                "visibleAnchors": [
+                  "... ΗCΕΝ ΤΟΝ CΟΛΩΜΩΝ ... ΟΥΡΕΙΟΥ",
+                  "ΛΩΜΩΝ ΔΕ ΕΓΕΝ ... ΡΟΒΟΑΜ ΡΟΒΟ",
+                  "... Μ ΔΕ ... ΑΒ ... ΔΕ",
+                  "... ΝΗCΕΝ ... ΑCΑ ... ΔΕ ΕΓΕΝ"
+                ],
+                "sourceGroupSha256": "a85fbccffc7ed3154f986f77ff7ecaa3fa1b681e717add2acb79f399c3cba5f6",
+                "imageSHA256": "41bc9b27bfdec89423d325f0aeeee3a00bb863eb2058d2cca6a1fd2222090af2",
+                "glyphRefsInBand": 71
+              },
+              "words": []
+            }
+          ]
+        },
+        "papyrus/cntr/P1/40001008/1": {
+          "sourceGroupSha256": "87707f7725bdce5ae0f964ef588c0b26c05f5f4266eac762dcc41bc76ae85ede",
+          "regions": [
+            {
+              "leafId": "p1-historical-oxy-1898-plateI",
+              "area": [
+                0.17636364,
+                0.70942029,
+                0.74818182,
+                0.14492754
+              ],
+              "status": "verified",
+              "review": {
+                "method": "Independent actual oriented historical collotype ink inspection against exact pinned source; contextual only, partial adjacent lines and damaged gaps possible, no whole-verse inference.",
+                "evidence": "https://archive.org/details/oxyrhynchuspapyr01grenuoft/page/n7/mode/1up",
+                "reviewer": "context_markers",
+                "sourcePageOrdinal": 3,
+                "sourceLineOrdinals": [
+                  20,
+                  21,
+                  22,
+                  23
+                ],
+                "visibleAnchors": [
+                  "... ΝΗCΕΝ ... ΑCΑ ... ΔΕ ΕΓΕΝ",
+                  "... ΤΟΝ ΙΩCΑΦΑΤ ... ΙΩCΑΦΑΤ ΔΕ ...",
+                  "... ΤΟΝ ΙΩΡΑΜ ... ΔΕ ΕΓΕΝ",
+                  "... ΟΖΕΙΑC ΔΕ ΕΓΕΝΝΗC ..."
+                ],
+                "sourceGroupSha256": "87707f7725bdce5ae0f964ef588c0b26c05f5f4266eac762dcc41bc76ae85ede",
+                "imageSHA256": "41bc9b27bfdec89423d325f0aeeee3a00bb863eb2058d2cca6a1fd2222090af2",
+                "glyphRefsInBand": 66
+              },
+              "words": []
+            }
+          ]
+        },
+        "papyrus/cntr/P1/40001009/1": {
+          "sourceGroupSha256": "c0b251848739c3cb95e798bb0534efdef379597426e36ec642097b294b9e57ba",
+          "regions": [
+            {
+              "leafId": "p1-historical-oxy-1898-plateI",
+              "area": [
+                0.26363636,
+                0.8115942,
+                0.59454545,
+                0.04275362
+              ],
+              "status": "verified",
+              "review": {
+                "method": "Independent actual oriented historical collotype ink inspection against exact pinned source; contextual only, partial adjacent lines and damaged gaps possible, no whole-verse inference.",
+                "evidence": "https://archive.org/details/oxyrhynchuspapyr01grenuoft/page/n7/mode/1up",
+                "reviewer": "context_markers",
+                "sourcePageOrdinal": 3,
+                "sourceLineOrdinals": [
+                  23
+                ],
+                "visibleAnchors": [
+                  "... ΟΖΕΙΑC ΔΕ ΕΓΕΝΝΗC ..."
+                ],
+                "sourceGroupSha256": "c0b251848739c3cb95e798bb0534efdef379597426e36ec642097b294b9e57ba",
+                "imageSHA256": "41bc9b27bfdec89423d325f0aeeee3a00bb863eb2058d2cca6a1fd2222090af2",
+                "glyphRefsInBand": 15
+              },
+              "words": []
+            }
+          ]
+        }
+      }
+    },
+    "P29": {
+      "officialUrl": "https://archive.org/details/oxyrhynchusppt1300grenuoft/page/n248/mode/1up",
+      "leaves": [
+        {
+          "id": "p29-historical-oxy-1919-plateI",
+          "side": "verso",
+          "shelfmark": "Bodleian Gr. bib. g.4 (P); P.Oxy. XIII 1597",
+          "passageLabel": "Acts 26:7–8 (1919 edition expressly lists verso for these verses; 26:20 is recto, not shown)",
+          "officialUrl": "https://archive.org/details/oxyrhynchusppt1300grenuoft/page/n248/mode/1up",
+          "asset": "media/P29-historical-collotype.webp",
+          "width": 424,
+          "height": 708,
+          "sha256": "0eca5311bec8d51c62a9ca383f914b9175ed0eaef1c9d5c44a1dccd64ab96a0c",
+          "bytes": 54324,
+          "mediaType": "image/webp",
+          "thumbnail": {
+            "asset": "media/P29-historical-collotype-thumb.webp",
+            "width": 311,
+            "height": 520,
+            "sha256": "85b98cd66b3cf3c8693433ccafc1a45137fff6d3eb05267f23106e88c105583f",
+            "bytes": 6568,
+            "mediaType": "image/webp"
+          },
+          "source": {
+            "type": "historical printed collotype plate",
+            "publicationYear": 1919,
+            "editionPart": "XIII",
+            "plateLabel": "Plate I, No. 1597 verso",
+            "pdfPageOneBased": 249,
+            "pdfPageCount": 268,
+            "titlePageOneBased": 7,
+            "pdfDownloadUrl": "https://archive.org/download/oxyrhynchusppt1300grenuoft/oxyrhynchusppt1300grenuoft.pdf",
+            "pdfSHA256": "344d616995543cf4071e12383d238bf6531816fba180ca1718d04ddcff23fd8f",
+            "archiveMetadataSHA256": "9c2d04da0006ef92f6d29b08db5035fff8e2c6ce6f7640d227fc2ce451a98d1b",
+            "fullPlateEvidence": "P29-full-plate.png",
+            "fullPlateSHA256": "5ded6b9713238038f2eb9e0e2b577980cbd41519ffd8239105214affdb725b12",
+            "fullPlateWidth": 2806,
+            "fullPlateHeight": 2078,
+            "cropPixelBoundsLTRB": [
+              2300,
+              1210,
+              2724,
+              1918
+            ],
+            "sourceRotationDegreesClockwise": 90,
+            "cropRotationDegreesCounterclockwise": 0,
+            "transform": "Original scanned PDF page rendered at 4 pixels per PDF point; lossless pixel crop, integer quarter-turn only; no contrast/color adjustment, inpainting or alteration of ink. Separate thumbnail resized.",
+            "rightsRecord": "https://commons.wikimedia.org/wiki/File:The_Oxyrhynchus_papyri,_part_13._Bernard_Pyne_Grenfell,_Arthur_Surridge_Hunt._1919_(IA_oxyrhynchusppt1300grenuoft).pdf",
+            "scanProvenance": "Robarts - University of Toronto",
+            "rightsCaveat": "Exact IA item listed as public-domain mechanical scan on Commons; no archive access restriction or item rights caveat.",
+            "independentReview": "Independent source PDF SHA256 and SHA1 verified; full rendered plate and lossless crop pixel-identical to candidate; identity and rights reviewed; no word geometry.",
+            "editionTextPagesOneBased": [
+              22,
+              23,
+              24
+            ]
+          },
+          "rights": {
+            "status": "cleared",
+            "display": true,
+            "offline": true,
+            "export": false,
+            "license": "Historical public-domain photographic plate and mechanical book scan (US/Canada rationale documented; no claim worldwide or modern photo license)",
+            "credit": "Historical printed collotype: B. P. Grenfell and A. S. Hunt, The Oxyrhynchus Papyri, part XIII (1919), Plate I, No. 1597 verso; Robarts - University of Toronto / Internet Archive scan. Cropped and losslessly oriented; not a modern holding-institution photograph. Exact Internet Archive scan also recorded as PD mechanical scan on Wikimedia Commons.",
+            "evidenceUrl": "https://commons.wikimedia.org/wiki/File:The_Oxyrhynchus_papyri,_part_13._Bernard_Pyne_Grenfell,_Arthur_Surridge_Hunt._1919_(IA_oxyrhynchusppt1300grenuoft).pdf"
+          }
+        }
+      ],
+      "groups": {
+        "papyrus/cntr/P29/44026007/1": {
+          "sourceGroupSha256": "634dfeaf00be39d850bc89916356f0976717ecdc22b807c96621865fc20ab3d8",
+          "regions": [
+            {
+              "leafId": "p29-historical-oxy-1919-plateI",
+              "area": [
+                0.14386792,
+                0.06920904,
+                0.73349057,
+                0.41101695
+              ],
+              "status": "verified",
+              "review": {
+                "method": "Independent actual oriented historical collotype ink inspection against exact pinned source; contextual only, partial adjacent lines and damaged gaps possible, no whole-verse inference.",
+                "evidence": "https://archive.org/details/oxyrhynchusppt1300grenuoft/page/n248/mode/1up",
+                "reviewer": "context_markers",
+                "sourcePageOrdinal": 1,
+                "sourceLineOrdinals": [
+                  37,
+                  38,
+                  39,
+                  40
+                ],
+                "visibleAnchors": [
+                  "Faint ΔΕΚ traces, poor individually delimited ink",
+                  "ΝΙΑ apparent",
+                  "ΕΛ apparent",
+                  "ΕΝΚΑΛΟΥ discernible along line"
+                ],
+                "sourceGroupSha256": "634dfeaf00be39d850bc89916356f0976717ecdc22b807c96621865fc20ab3d8",
+                "imageSHA256": "0eca5311bec8d51c62a9ca383f914b9175ed0eaef1c9d5c44a1dccd64ab96a0c",
+                "glyphRefsInBand": 28
+              },
+              "words": []
+            }
+          ]
+        }
+      }
     }
   }
 }
