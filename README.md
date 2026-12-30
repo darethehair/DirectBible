@@ -6,9 +6,11 @@
 
 **66 books · 1,189 chapters · Hebrew, Aramaic and Greek**
 
-**Current verified live version: v0.3.97** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/80f06eb36f5845fdf4339a10d9aafd81fc409df9)
+**Current verified live version: v0.3.98** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/499e57407319a002d25a418147700f0df7fb7ae0)
 
 **[Translation Methodology and Principles](docs/TRANSLATION-METHODOLOGY.md)** — learn exactly which source editions DirectBible uses, how Literal and Direct English are authored and reviewed, where evidence is limited, and how to report corrections. [Read in DirectBible](https://darethehair.github.io/DirectBible/#resources/methodology) from Tools & Resources or About; available offline.
+
+**Shipped and verified v0.3.98:** First-class individual DSS Reading view choices across 36 book codes, alongside MT/LXX and the separate Great Isaiah Scroll; 162,236 additional eligible source nodes (all 163,435 drafted, independently AI-reviewed and adjudicated). Exact physical identity, four aligned layers, text-only PDF/EPUB and offline. A [source provenance audit](docs/DSS-PROVENANCE-AUDIT.md) withholds 1,199 expansion nodes and quarantines 144 suspect previously published Genesis/Psalms nodes without changing the accepted remainder. [Scope, methodology and limitations](docs/DSS-EXPANSION.md).
 
 **Shipped and verified v0.3.97 (December 29 Manitoba / December 30 UTC):** Genesis/Psalms independent DSS witness text: 65 dataset labels, all 26,108 source nodes, 2,166 physical groups incl extra 11Q5; reviewed/reconciled with exact evidence. 317/1,533 Genesis and 1,193/2,527 Psalms native labels with surviving identifiable text, not full surviving verses. Independent text layers, links, physical witness browser, grouped and compact, offline, PDF/EPUB. No new photos. [Sources and review evidence](docs/DSS-GENESIS-PSALMS.md). [Browse surviving Genesis and Psalms passages](https://darethehair.github.io/DirectBible/#resources/dss?book=Gen).
 
