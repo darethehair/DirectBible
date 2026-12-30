@@ -45,7 +45,8 @@ export async function verifyIsaiahScroll(browser,root){
    const nativeMT=nativeGroup.getByRole('checkbox',{name:'MT',exact:true});
    const nativeLXX=nativeGroup.getByRole('checkbox',{name:'LXX',exact:true});
    const nativeChoice=settings.getByRole('combobox',{name:'Reading view',exact:true});
-   await go('genesis/1/1');await native('mt').first().waitFor();
+   // Genesis/Psalms now have their own independent DSS selector; use an ordinary OT book to verify the native two-witness fallback.
+   await go('exodus/1/1');await native('mt').first().waitFor();
    await nativeGroup.waitFor();
    await nativeChoice.waitFor({state:'hidden'});
    await readingGroup.waitFor({state:'hidden'});
@@ -215,7 +216,7 @@ export async function verifyIsaiahScroll(browser,root){
    assert.deepEqual(new Set(requests.filter(u=>u.includes('/chapters/')).map(u=>u.split('/').pop())),new Set(['1.json','2.json','53.json']));
    await go('isaiah/2/10','?witnesses=scroll');await check(['scroll']);
    const book=frame.locator('#book-select');
-   await book.selectOption({label:'Genesis'});await witness('scroll').waitFor({state:'hidden'});
+   await book.selectOption({label:'Exodus'});await witness('scroll').waitFor({state:'hidden'});
    await nativeGroup.waitFor();await readingGroup.waitFor({state:'hidden'});
    assert.ok(await nativeMT.isChecked()&&!await nativeLXX.isChecked(),'Scroll-only falls back to MT outside Isaiah');
    assert.equal(await frame.locator('#reading-mode').inputValue(),'mt');
