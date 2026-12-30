@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.98] — 2026-12-29
+
+- Treat Dead Sea Scrolls in Genesis and Psalms as an equal independent Reading view choice alongside MT and LXX: individually selectable, DSS-only, side-by-side desktop and stacked phone presentation in Study, Chapter and Compact. Select the individual manuscript; four independent text layers, shareable state, explicit missing text and no silent native narration substitution. Existing reviewed Scripture, manuscript identities, photographs, other readers and exports unchanged.
+
 ## [0.3.97] — 2026-12-29
 
 - Add reviewed text-only Genesis/Psalms DSS witnesses: 65 labels, 26,108 exact nodes and 2,166 physical groups, independent four layers, linked words, native and physical order, surviving-passage browser, grouped/compact readers, offline and PDF/EPUB. Source and review transparency, no new manuscript images.

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.97">
+<meta name="directbible-version" content="0.3.98">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -598,7 +598,7 @@ function enforceVisualStandard(){
   #reader-controls .db-ot-layer-grid[data-db-layer-count="3"] > fieldset[data-db-layers]{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
  }
  @media(max-width:999px){
-  .db-ot-layer-grid[data-db-layer-count="3"] > #db-isaiah-layers{grid-column:1/-1}
+  .db-ot-layer-grid[data-db-layer-count="3"] > :is(#db-isaiah-layers,#db-dss-controls){grid-column:1/-1}
  }
  #reader-controls .lab-tools{display:flex;gap:.4rem;margin-top:.65rem;padding-top:.65rem;justify-content:flex-start}
  #reader-controls .lab-tools button{flex:0 1 auto;border:1px solid var(--line);text-decoration:none;min-height:36px;padding:.35rem .7rem}
@@ -671,9 +671,9 @@ function enforceVisualStandard(){
   if(group)group.dataset.dbLayers=key;
  }
  function syncLayerGroups(){
-  const isaiah=layers.querySelector('#db-reading-witnesses:not([hidden])');
+  const independent=layers.querySelector('#db-reading-witnesses:not([hidden]),#db-dss-reading-witnesses:not([hidden])');
   const nativeMode=readingSelect?.value;
-  const selected=isaiah?[...isaiah.querySelectorAll('input:checked')].map(input=>input.id.replace('db-reading-','')):
+  const selected=independent?[...independent.querySelectorAll('input:checked')].map(input=>input.id.replace(/^db-(?:dss-)?reading-/,'')):
    ['mt','lxx'].filter(key=>key==='mt'?nativeMode!=='lxx':nativeMode!=='mt');
   layers.dataset.dbLayerCount=String(selected.length);
   for(const group of layers.querySelectorAll(':scope > fieldset[data-db-layers]')){
@@ -683,7 +683,7 @@ function enforceVisualStandard(){
  }
  layers.addEventListener('change',syncLayerGroups);
  new doc.defaultView.MutationObserver(records=>{
-  if(records.some(record=>record.target.id==='db-reading-witnesses'||record.target===layers))syncLayerGroups();
+  if(records.some(record=>['db-reading-witnesses','db-dss-reading-witnesses'].includes(record.target.id)||record.target===layers))syncLayerGroups();
  }).observe(layers,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
  if(readingSelect){
   // Keep the native select as the routing/storage API; only replace its presentation.
@@ -1751,6 +1751,9 @@ function buildOTListen(doc,panel){
   });
  }
  function togglePlayback(){
+  if(doc.documentElement.classList.contains('db-dss-only')&&(!controller||paused)){
+   status.textContent='DSS narration unavailable; select MT or LXX to listen.';reflect();return;
+  }
   if(!controller){void playPassage();return}
   if(paused&&(voice.value!==activeVoice||choice.value!==activeSource)){
    // Match NT: resume the exact verse at the approximate same fraction.
@@ -1768,7 +1771,11 @@ function buildOTListen(doc,panel){
   reflect();
  }
  start.onclick=quick.onclick=togglePlayback;
- retry.onclick=()=>{void playPassage(retryAt??0)};
+ retry.onclick=()=>{if(doc.documentElement.classList.contains('db-dss-only')){status.textContent='DSS narration unavailable; select MT or LXX to listen.';reflect();return}void playPassage(retryAt??0)};
+ doc.addEventListener('change',e=>{
+  if(!/^db-dss-reading-/.test(e.target.id)||!doc.documentElement.classList.contains('db-dss-only')||!controller||paused)return;
+  paused=true;audio.pause();status.textContent='DSS narration unavailable; select MT or LXX to resume.';reflect();
+ });
  reflect();
  function revoke(){if(clipURL){URL.revokeObjectURL(clipURL);clipURL=null}}
  function dispose(){worker?.terminate();worker=null;loadedPocket=null}
@@ -4956,8 +4963,8 @@ function readIsaiahRouteState(q,doc,label){
 function readDssRouteState(q,doc,label){
  if(!/^(Genesis|Psalms)\s/i.test(label))return;
  const controls=doc.getElementById('db-dss-controls');
- if(!controls||controls.hidden){const prior=new URLSearchParams(location.hash.split('?')[1]||'');if(prior.has('dss'))q.set('dss',prior.get('dss'));if(prior.has('dsslayers'))q.set('dsslayers',prior.get('dsslayers'));return}
- try{const state=JSON.parse(controls.dataset.dbDssState),prior=new URLSearchParams(location.hash.split('?')[1]||'');if(state.enabled||prior.has('dss')){q.set('dss',state.enabled?(state.name||'on'):'off');q.set('dsslayers',state.layers.join(',')||'none')}}catch{}
+ if(!controls||doc.getElementById('db-dss-reading-witnesses')?.hidden!==false){const prior=new URLSearchParams(location.hash.split('?')[1]||'');for(const k of ['dss','dsslayers','dssonly'])if(prior.has(k))q.set(k,prior.get(k));return}
+ try{const state=JSON.parse(controls.dataset.dbDssState),prior=new URLSearchParams(location.hash.split('?')[1]||'');if(state.enabled||prior.has('dss')){q.set('dss',state.enabled?(state.name||'on'):'off');q.set('dsslayers',state.layers.join(',')||'none');if(state.only&&state.enabled)q.set('dssonly','on')}}catch{}
 }
 const routeManuscripts={nt:{sinaiticus:['showManuscript','showRangeManuscript']},ot:{leningrad:['show-leningrad'],alexandrinus:['show-alexandrinus']}};
 function parseRouteList(value,allowed){
@@ -5890,6 +5897,7 @@ function applyRoute(){
     scroll=isaiahRouteState(q,reading);
     reading=scroll.witnesses.includes('lxx')?(scroll.witnesses.includes('mt')?'parallel':'lxx'):'mt';
    }
+   if(/^(Genesis|Psalms)\s/i.test(ref)&&q.get('dssonly')==='on'&&q.get('dss')&&q.get('dss')!=='off')reading='mt';
    const anchor=q.get('anchor')||books.find(b=>ref.startsWith(b+' '));
    const tradition=q.get('tradition')==='lxx'?'lxx':'mt';
    nativeHash='#'+new URLSearchParams({ref,view,reading,anchor,rangeTradition:tradition});

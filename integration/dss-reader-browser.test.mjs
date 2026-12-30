@@ -13,10 +13,29 @@ export async function verifyDssReader(browser,root){
   await g.locator('h3').tap();assert.equal(await g.locator('.dss-active').count(),0);
   await p.waitForFunction(()=>{const q=new URLSearchParams(location.hash.split('?')[1]||'');return q.get('dss')==='4Q7'&&q.get('dsslayers')==='original,direct'});
   await p.reload();await g.locator('h3').filter({hasText:'4Q7'}).waitFor({timeout:30000});
+  const reading=f.locator('#db-dss-reading-witnesses'),settings=f.locator('#db-settings');if(!await settings.evaluate(x=>x.open))await settings.locator(':scope > summary').click();
+  await reading.waitFor({state:'visible'});assert.equal(await reading.getByRole('checkbox').count(),3);
+  const mt=reading.getByRole('checkbox',{name:'MT',exact:true}),lxx=reading.getByRole('checkbox',{name:'LXX',exact:true}),dss=reading.getByRole('checkbox',{name:'Dead Sea Scrolls',exact:true});
+  assert(await mt.isChecked()&&await lxx.isChecked()&&await dss.isChecked());await lxx.uncheck();await mt.uncheck();
+  await p.waitForFunction(()=>new URLSearchParams(location.hash.split('?')[1]||'').get('dssonly')==='on');
+  await g.locator('h3').filter({hasText:'4Q7'}).waitFor();assert.equal(await f.locator('.study-card section[data-tradition=mt]').first().isVisible(),false);
+  await p.reload();await g.locator('h3').filter({hasText:'4Q7'}).waitFor();if(!await settings.evaluate(x=>x.open))await settings.locator(':scope > summary').click();
+  assert.equal(await mt.isChecked(),false);assert.equal(await lxx.isChecked(),false);assert.equal(await dss.isChecked(),true);
+  await mt.check();await f.locator('.study-card section[data-tradition=mt]').first().waitFor({state:'visible'});
+  await p.waitForFunction(()=>!location.hash.includes('dssonly=on'));
+  await p.goto(url('#ot/genesis/1/30?reading=mt&dss=4Q7&dssonly=on'));await f.getByText(/has no indexed text here/).first().waitFor();
+  assert.equal(await f.locator('.study-card section[data-tradition=mt]').first().isVisible(),false);
+
   await p.goto(url('#ot/genesis/1?view=compact&reading=mt&dss=4Q7'));await f.locator('#compact-prose').waitFor({state:'visible',timeout:30000});
   const compact=f.locator('.db-dss-supplement article').first();await compact.waitFor({state:'attached',timeout:30000});await compact.scrollIntoViewIfNeeded();
   await f.locator('.db-dss-supplement h3').filter({hasText:'4Q7'}).first().waitFor({timeout:30000});
   assert((await f.locator('#compact-prose').innerText()).includes('In the beginning God created'));
+  await p.goto(url('#ot/genesis/1?view=compact&reading=mt&dss=4Q7&dssonly=on'));
+  await f.locator('#compact-prose .db-dss-supplement article').first().waitFor({state:'attached'});await f.locator('#compact-prose .db-dss-supplement article').first().scrollIntoViewIfNeeded();
+  await f.locator('#compact-prose .db-dss-group h3').filter({hasText:'4Q7'}).first().waitFor();
+  assert.equal(await f.locator('#compact-prose > section:visible').count(),0);
+  await f.locator('#db-ot-quick-play').click();await f.locator('#db-reading-feedback').getByText(/DSS narration unavailable/).waitFor();
+
   await p.goto(url('#verses?ref=Genesis+1%3A1%2C+Matthew+1%3A23&reading=parallel&dss=4Q7&dsslayers=original%2Cdirect'));
   await p.locator('#db-grouped-dss-output h3').filter({hasText:'4Q7'}).waitFor({timeout:30000});
   assert.equal(await p.locator('#db-grouped-dss-output h3').count(),1);assert.equal(await p.locator('article[data-native-kind=nt]').count(),1);
