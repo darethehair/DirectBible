@@ -210,7 +210,13 @@ try{
  if(!await settings.evaluate(n=>n.open))await settings.locator(':scope > summary').click();
  const sec=f.locator('#db-offline-availability');await sec.locator(':scope > summary').click();
  await sec.getByRole('button',{name:'Prepare offline'}).click();await sec.getByText(/Verified core offline ready/).waitFor({timeout:120000});
- assert.equal(await sec.getByText(/Ready ·/).count(),8);
+ // The DSS text is now a ninth core category; require its own exact coverage
+ // rather than merely increasing the number of Ready rows.
+ const readyCategories=async()=>await sec.locator('dl > div').evaluateAll(cards=>cards.filter(card=>card.querySelector('dd')?.textContent.startsWith('Ready ·')).map(card=>card.querySelector('dt').textContent).sort());
+ const coreCategories=['App & fonts','NT text','MT & LXX text','Scroll text','Genesis & Psalms DSS text','Study metadata','Search & concordance','Whole-Bible search index','Charts, maps & plans'].sort();
+ assert.deepEqual(await readyCategories(),coreCategories);
+ const dssStatus=await sec.locator('dl > div').evaluateAll(cards=>cards.find(card=>card.querySelector('dt')?.textContent==='Genesis & Psalms DSS text')?.querySelector('dd')?.textContent);
+ assert.match(dssStatus,/^Ready · 72\/72/);
  assert.ok(await sec.getByText(/Not downloaded · 0\/1335/).isVisible());
  const model=sec.locator('#db-offline-models');await model.locator(':scope > summary').click();
  await model.getByText(/^Not downloaded ·/).first().waitFor({timeout:30000});
@@ -221,7 +227,7 @@ try{
  console.log('Four optional model/encoder groups, honest missing-file statuses, no automatic model download.');
 
  await sec.getByRole('button',{name:'Download Scroll photographs'}).click();await sec.getByText(/Ready · 1335\/1335/).waitFor({timeout:120000});
- assert.equal(await sec.getByText(/Ready ·/).count(),9);
+ assert.deepEqual(await readyCategories(),[...coreCategories,'Cleared Scroll photographs'].sort());
  const scopes=await p.evaluate(async()=>({scopes:(await navigator.serviceWorker.getRegistrations()).map(r=>r.scope),control:navigator.serviceWorker.controller?.scriptURL}));
  assert.deepEqual(scopes.scopes,[root]);assert.equal(scopes.control,root+'sw.js');
  await verifyDownloadBooks(p,root);
