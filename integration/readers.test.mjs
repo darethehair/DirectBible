@@ -26,6 +26,7 @@ import {verifyDssProvenance} from './dss-provenance-browser.test.mjs';
 import {verifyGreekScripts} from './greek-script-browser.test.mjs';
 import {verifyEnglishFonts} from './english-font-browser.test.mjs';
 import {verifyReaderLayout} from './reader-layout.test.mjs';
+import {verifyVoiceCommands} from './voice-command-browser.test.mjs';
 import {chromium} from "playwright";
 import assert from "node:assert/strict";
 import {readFileSync,copyFileSync,mkdirSync} from "node:fs";
@@ -52,6 +53,7 @@ try {
  if(level==='full')await verifyGreekScripts(browser,root);
  if(level==='full')await verifyEnglishFonts(browser,root);
  if(level==='full')await verifyReaderLayout(browser,root);
+ if(level!=='feature')await verifyVoiceCommands(browser,root);
  if(level!=='feature')await verifyOfficialStreams(browser,root);
  if(level!=='feature')await verifyRecordedMTPilot(browser,root);
  if(level!=='feature')await verifyPausedWitness(browser,root);

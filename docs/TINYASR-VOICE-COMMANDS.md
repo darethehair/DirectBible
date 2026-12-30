@@ -1,0 +1,115 @@
+# DirectBible voice commands — private candidate, not yet released
+
+Base exact v0.3.102 source: `5c1e7e2eaa9492d7251d3a67f47b76b83ddec0e6`.
+The candidate changes the root shell `integration/index.html`, adds focused
+browser regression `integration/voice-command-browser.test.mjs`, and this
+documentation. No native Scripture, data, narration assets, source baselines,
+releases, version or workflow changed. Apply the append-only
+`voice-command.fragment.html` before the final `</html>` in a concurrent
+shell; **do not replace the whole shell if Isaiah or other changes are present**.
+See exact hashes in the private archive.
+
+## Behavior
+- Launch Voice commands from Tools & Resources or either reader's Settings &
+  tools. No microphone or recognizer network traffic at startup/opening.
+- First use: explicit 34.55 MiB optional download directly from pinned upstream
+  URLs, progress, cancellation, retry (reuses individually verified assets),
+  removal of the private cache. Exact sizes and SHA-256 checked before caching
+  and again before WASM initialization; network body memory is capped at
+  expected byte count. Cache is revision-specific; no app corpus or recorded
+  narration cache affected. No model, VAD or WASM included in this release.
+- One explicit Start microphone action, browser permission, MediaRecorder,
+  energy-based endpoint after speech plus 1.1s silence, 6s no-speech cancellation,
+  15s recording cap, 30s microphone permission UI timeout, 90s worker call bound.
+  Manual Stop & recognize and Cancel are available. Worker decodes locally with
+  pinned single-thread WASM and Silero VAD; the silence endpoint is a separate
+  browser RMS heuristic, not a claim of universal microphone accuracy.
+- Always-visible recognized transcript and default explicit review. The user
+  may opt in to automatic execution of unambiguous local navigation/display
+  speech commands; typed commands, narration, search and resource commands
+  always require review. Unsupported or invalid actions fail closed. Closing,
+  cancellation, backgrounding or changed route invalidates capture/late results.
+  No wake word, no continuous/background listening, no external audio or
+  transcript transmission by TinyASR. OS dictation remains a separate optional
+  typed-input facility governed by its operating system.
+- Active narration is rejected before microphone request; recording also checks
+  ongoing playback and aborts if it becomes active. Opening/closing the command
+  dialog does not change the native player. Only explicit valid narration
+  commands use its existing transport.
+- The exact native reference index is authoritative: prototype overview counts
+  are only syntax/disambiguation aids. No invented MT↔LXX or manuscript mapping.
+
+## Command coverage: 11 parsed action categories
+
+| Category | Real bridge | Proven in private tests / limits |
+|---|---|---|
+| Passage | Existing unified native lookup, actual native index validation | John 3:16, Genesis 1:2, cross-Testament, invalid bounds; natural numbers and aliases from prototype; MT-anchored OT only for this first installment. LXX-only native references require ordinary lookup. |
+| Next/previous | Existing native navigation buttons | Study verse and Compact chapter tested; wrong mode refused, no forced mode change; range/plan/physical witness excluded. |
+| Reading mode | Existing native mode buttons | Compact tested; Study and Chapter connected; preserved range/plan refused. |
+| Witness | Existing visible OT reading-view checkboxes | MT/LXX hide/show and final-witness refusal tested 1280/390; Great Isaiah Scroll checkbox connected when present, final staged Isaiah/DSS coexistence still requires browser test. No papyrus or individual DSS switch. |
+| Layers | Existing MT/LXX/NT layer checkbox + native change event | NT and MT tested; LXX uses same native control selection, final LXX test pending; Scroll/DSS/papyrus layer commands not wired. Cannot turn off the last layer. |
+| Font size | Existing per-language range input and native events | English 150% both readers tested; other language sliders use same path, subject to actual minimum/step/max; font family not implemented. |
+| Columns | Existing Compact one–four column control | One-column tested; requested count obeys actual responsive constraints; not outside Compact. |
+| Narration | Existing real transport | OT actual recording pause/resume/stop and exact paused stream/time verified; NT transport connected, final NT recorded/live acceptance pending. Auto-run never permitted; invalid state rejected. |
+| Search | Existing `window.dbOpenWordSearch(query,'all')` | Connected but needs final offline adapter / actual index results test. Explicit review only. |
+| Resources | Existing canonical root route writer + applyRoute | Connected to known resource routes; full chart/resource smoke pending. Explicit review only. |
+| Help | Dialog expands built-in supported examples | Local, no navigation. |
+
+All command categories have actual limited handlers, not prototype simulated
+state. Not every syntactically recognized command combination is supported:
+witness-specific reading, ranges/plans, unavailable native labels, wrong
+reader mode/language, native control increments and missing assets can be
+rejected deliberately. Unqualified spoken or typed searches use all searchable layers in the existing concordance, preserving the user's witness selections; individual search types remain available manually. Existing manual controls
+remain available. Additional witness-specific and export commands, browser-native
+speech fallback (which may send audio externally), and uncertainty-aware
+voice language beyond the English grammar are not offered.
+
+## Rights and bytes
+User-initiated direct upstream downloads only, not mirrored/distributed model
+binaries. Exact TinyASR pin `c2e03f26442ab2e4b9e14c3919a85eede2f86d84`
+declares Apache-2.0 for source and models; maintainer clarified the model license
+in [issue 80](https://github.com/dkaraush/tinyasr/issues/80).
+Official TelegramMessenger HF revision
+`0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239` has matching model/VAD LFS SHA.
+Full Apache source license and upstream-adaptation notice embedded in dialog,
+Silero MIT notice and training-data credit YODAS v3 (CC BY 3.0) also provided.
+No training data is distributed. Rust compiler runtime notices need separate
+verification before any future distribution of the WASM binary by DirectBible;
+this user-initiated download is not mirroring.
+
+| Pinned upstream path | Bytes | SHA256 |
+|---|---:|---|
+| web/tinyasr.wasm | 885977 | feaf674f85b66ff80243397f3c10f103d5eef92ffae277490601ea45af2eb0e7 |
+| models/silero_vad.onnx.gz | 1936861 | 4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13 |
+| models/en-ru-uk.tzf.gz | 33400935 | 5215d4e6c90b9c119f1267862d83833ba5b6ea9c28c5df4ebefe4265e26f2f53 |
+
+Total 36,223,773 bytes = 34.55 MiB. Direct raw path CORS confirmed; each byte
+hash independently verified in private fixture stored only for local tests.
+
+## Verification status
+Actual local isolated Chromium native root staging on 1280/390 passed the ordinary
+OT/NT navigation/mode/layer/column/witness checks, optional downloads not
+requested at startup, bad-size fixture fails closed before microphone enablement,
+invalid passage rejected. Exact final extended regression log is in archive.
+Actual pinned WASM inference using a synthetic sample via Chromium fake
+microphone (not a physical mic and not production hosting) recognized
+“Open John 3, verse 16.” with networking deliberately disconnected, automatically
+ended after silence without a Stop press, and followed real route after manual
+review. Separate opt-in auto mode actually opens the real route after a single
+Start click without Stop or Run click; cancellation prevents a late transcript
+and navigation, with cached assets reused after reload. Existing checksum-
+verified Genesis MT recorded transport checks verify exact paused stream and
+time preserved through command dialog open/close and resume/stop via command.
+Additional active-playback microphone guard check uses dummy cache presence
+only to isolate guard from separately tested real asset loading.
+
+No hosted run, build or publication. Physical Firefox and Pixel acceptance,
+final native/compressed/fully staged offline route coverage (including resource
+search and witness coexistence), actual NT transport and installed PWA cold
+restart remain pending. Batch with the next authorized compatible release;
+retain full release safeguards and update README, CHANGELOG, ROADMAP,
+developer handoff, parity matrix and credits. Import the focused regression into
+the existing native/compressed reader test harness, then run final offline search
+and witness tests; not a request to trigger a standalone job.
+
+Root additional preflight: clickable examples generated from supported grammar, review-only (no action until explicit run); search defaults to all searchable layers, preserving current witness filters, consistent with normal Concordance. Private actual final-adapter online browser smoke passed at 1280/390: help template, six Immanuel references, real methodology route, and enabling Scroll without dropping MT/LXX. Final disconnected typed command coverage added to existing offline test; actual installed app and physical device acceptance pending.

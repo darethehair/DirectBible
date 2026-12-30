@@ -311,6 +311,32 @@ try{
  await q.goBack();await wordAll.waitFor({state:'hidden'});
  await q.waitForFunction(path=>location.hash.split('?')[0]===path,beforeOfflinePicker.split('?')[0],{timeout:10000});
  await q.goForward();await q.waitForFunction(()=>location.hash==='#picker');await wordAll.waitFor({state:'hidden'});
+ // The voice-command bridge must use the real final-stage concordance, not a prototype simulation.
+ await q.goto(root+'#resources');
+ await q.locator('#db-resources #db-voice-command-launch').click();
+ const vc=q.locator('#db-voice-command');await vc.waitFor();
+ await q.waitForFunction(()=>typeof window.dbOpenWordSearch==='function');
+ await vc.locator('#db-vc-text').fill('Search for Immanuel');await vc.locator('#db-vc-review').click();
+ assert.ok(await vc.locator('#db-vc-run').isEnabled());await vc.locator('#db-vc-run').click();
+ await vc.waitFor({state:'hidden'});
+ await wordAll.getByText(/^6 matching native verses$/).waitFor({timeout:120000});
+ assert.equal(await wordAll.locator('#db-word-query').inputValue(),'immanuel');
+ await wordAll.getByRole('button',{name:'Done',exact:true}).click();await wordAll.waitFor({state:'hidden'});
+ // A typed command remains available without the optional recognizer and opens a real resource, offline.
+ await q.locator('#db-resources #db-voice-command-launch').click();await vc.waitFor();
+ await vc.locator('#db-vc-text').fill('Open Translation Methodology');await vc.locator('#db-vc-review').click();await vc.locator('#db-vc-run').click();
+ await q.locator('#db-methodology-title').waitFor({timeout:30000});
+ assert.equal(await q.locator('#db-methodology h2').count(),11);
+ await q.goto(root+'#ot/isaiah/53/11?witnesses=mt%2Clxx&dss=off');
+ await ff.locator('#db-reading-mt').waitFor({timeout:30000});
+ const vcSettings=ff.locator('#db-settings');
+ if(!await vcSettings.evaluate(n=>n.open))await vcSettings.locator(':scope>summary').click();
+ await ff.locator('#db-settings-tools #db-voice-command-launch').click();await vc.waitFor();
+ await vc.locator('#db-vc-text').fill('Show Great Isaiah Scroll');await vc.locator('#db-vc-review').click();
+ assert.ok(await vc.locator('#db-vc-run').isEnabled());await vc.locator('#db-vc-run').click();await vc.waitFor({state:'hidden'});
+ await ff.locator('[data-isaiah-id="mt/wlc/Isa/53/11"]').first().waitFor({timeout:45000});
+ for(const w of ['mt','lxx','scroll'])assert.equal(await ff.locator('#db-reading-'+w).isChecked(),true);
+ console.log('Final disconnected typed voice-command bridge actual Concordance, resource and parallel Scroll routes passed.');
  // Fully prepared, disconnected mixed passage range renders every native card.
  await q.goto(root+'#verses?'+new URLSearchParams({ref:'Isaiah 7:14, Matthew 1:23',reading:'parallel',scroll:'off',manuscripts:'none'}));
  await q.locator('#cc-selection').filter({hasText:/3 distinct native verses/}).waitFor({timeout:30000});

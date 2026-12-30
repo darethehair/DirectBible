@@ -215,13 +215,56 @@ export async function verifyIsaiahScroll(browser,root){
    await tapOrHover(nativeLight);
    await litLight.and(s.locator('.db-isaiah-active')).waitFor();
    assert.match(await s.locator('figcaption').textContent(),/Column 44 · lines 19–20 · Provisional/);
+   // Each English layer and every linked phrase must be left aligned,
+   // including multiword controls that wrap on narrow parallel columns.
+   for(const layer of ['literal','direct']){
+    const styles=await s.locator('[data-isaiah-layer='+layer+'] > p').evaluate(p=>({
+     paragraph:getComputedStyle(p).textAlign,direction:getComputedStyle(p).direction,
+     controls:[...p.querySelectorAll('button')].map(b=>getComputedStyle(b).textAlign)
+    }));
+    assert.equal(styles.paragraph,'left');assert.equal(styles.direction,'ltr');
+    assert.ok(styles.controls.length>0&&styles.controls.every(v=>v==='left'),'Linked English buttons must not center wrapped words');
+   }
+   const wrappedPhrase=s.locator('[data-isaiah-layer=direct]').getByRole('button',{name:'will establish right',exact:true});
+   await wrappedPhrase.waitFor();
+   await tapOrHover(wrappedPhrase);
+   await s.locator('.db-isaiah-hebrew .db-isaiah-active').first().waitFor();
+   await (mobile?s.locator('h2').tap():s.locator('h2').hover());
+   assert.equal(await s.locator('.db-isaiah-active').count(),0);
+   assert.equal(await s.locator('.db-isaiah-hebrew').evaluate(p=>getComputedStyle(p).direction+' '+getComputedStyle(p).textAlign),'rtl left');
    const layout=frame.locator('#db-ot-manuscript-layout');
    // This native setting is hidden until a native photo is enabled. Exercise its
    // saved value without requesting an unrelated external manuscript image.
    await layout.evaluate(el=>{el.value='combined';el.dispatchEvent(new Event('change',{bubbles:true}));});
    assert.equal(await s.locator('img').count(),1,'Scroll photo stays with its own column even when native photos are combined');
    assert.deepEqual(new Set(requests.filter(u=>u.includes('/chapters/')).map(u=>u.split('/').pop())),new Set(['1.json','2.json','53.json']));
-   await go('isaiah/2/10','?witnesses=scroll');await check(['scroll']);
+   // Native MT/LXX English punctuation and linked Scroll phrases share
+   // the left margin; a closing punctuation mark never wraps alone.
+   await go('isaiah/53/11','?witnesses=mt,lxx,scroll&dss=1Q8&scrollphoto=off&scrolllayers=original,transliteration,literal,direct');await check(modes);
+   const four=verse(53,11);await bring(four);
+   await frame.locator('#db-dss-reading-dss:checked').waitFor();
+   await frame.locator('.db-dss-supplement:visible').first().waitFor();
+   const nativeDirect=native('mt').first().locator('div.layer-direct');
+   const iniquities=nativeDirect.locator('button[data-token="mt/wlc/Isa/53/11/direct/31"]');
+   await iniquities.waitFor();
+   assert.equal(await iniquities.textContent(),'iniquities');
+   const joined=iniquities.locator('xpath=..');
+   assert.equal(await joined.textContent(),'iniquities.');
+   assert.ok(await joined.evaluate(el=>el.classList.contains('db-english-punctuation-join')&&getComputedStyle(el).whiteSpace==='nowrap'));
+   assert.equal(await nativeDirect.textContent(),'From the toil of his life he will see; he will be satisfied. By his knowledge my righteous servant will justify the many and he will bear their iniquities.');
+   for(const key of ['mt','lxx']){
+    const layers=native(key).first().locator('div.layer-literal,div.layer-direct');
+    assert.deepEqual(await layers.evaluateAll(ns=>ns.map(n=>getComputedStyle(n).textAlign)),['left','left']);
+    assert.ok(await layers.evaluateAll(ns=>ns.every(n=>[...n.querySelectorAll('button')].every(b=>getComputedStyle(b).textAlign==='left'))));
+   }
+   await tapOrHover(iniquities);
+   await native('mt').first().locator('.layer-original .active').first().waitFor();
+   // The four-witness alignment case explicitly enabled 1Q8. Omitting dss
+   // preserves that setting; establish genuine Scroll-only before fallback.
+   await go('isaiah/2/10','?witnesses=scroll&dss=off');await check(['scroll']);
+   await frame.locator('html[data-db-dss-ready=true]').waitFor({state:'attached'});
+   await frame.locator('#db-dss-reading-dss:not(:checked)').waitFor({state:'attached'});
+   await page.waitForFunction(()=>new URLSearchParams(location.hash.split('?')[1]).get('dss')==='off');
    const book=frame.locator('#book-select');
    await book.selectOption({label:'Exodus'});await witness('scroll').waitFor({state:'hidden'});
    // Exodus now has an independent DSS choice; fallback still must be MT,
