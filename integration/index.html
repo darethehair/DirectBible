@@ -1751,9 +1751,6 @@ function buildOTListen(doc,panel){
   });
  }
  function togglePlayback(){
-  if(doc.documentElement.classList.contains('db-dss-only')&&(!controller||paused)){
-   status.textContent='DSS narration unavailable; select MT or LXX to listen.';reflect();return;
-  }
   if(!controller){void playPassage();return}
   if(paused&&(voice.value!==activeVoice||choice.value!==activeSource)){
    // Match NT: resume the exact verse at the approximate same fraction.
@@ -1770,7 +1767,12 @@ function buildOTListen(doc,panel){
   else if(audio.hasAttribute('src')){if(activeVerses[position])mark(activeVerses[position],true);audio.play().catch(()=>{paused=true;reflect()})}
   reflect();
  }
- start.onclick=quick.onclick=togglePlayback;
+ start.onclick=quick.onclick=()=>{
+  if(doc.documentElement.classList.contains('db-dss-only')&&(!controller||paused)){
+   status.textContent='DSS narration unavailable; select MT or LXX to listen.';reflect();return;
+  }
+  togglePlayback();
+ };
  retry.onclick=()=>{if(doc.documentElement.classList.contains('db-dss-only')){status.textContent='DSS narration unavailable; select MT or LXX to listen.';reflect();return}void playPassage(retryAt??0)};
  doc.addEventListener('change',e=>{
   if(!/^db-dss-reading-/.test(e.target.id)||!doc.documentElement.classList.contains('db-dss-only')||!controller||paused)return;
