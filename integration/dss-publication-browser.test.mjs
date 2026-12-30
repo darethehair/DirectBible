@@ -97,7 +97,7 @@ async function corpusReview(p){
    const all=await module.loadDssPublication(corpus,{witness:'11Q5',physical:true});
    const gen=await module.loadDssPublication(corpus,{witness:'4Q7',nativeIds:['mt/wlc/Gen/1/1']});
    const ps=await module.loadDssPublication(corpus,{witness:'11Q5',nativeIds:Array.from({length:29},(_,i)=>'mt/wlc/Ps/118/'+(i+1))});
-   return {draft:index.draft,source:index.sourceCommit,draftNodes:index.draftNodes,reviewedNodes:index.reviewedNodes,allCount:all.length,physicalIds:all.map(x=>x.id),sourceIds:complete.groups.map(x=>x.id),
+   return {draft:index.draft,source:index.sourceCommit,draftNodes:index.draftNodes,reviewedNodes:index.reviewedNodes,scope:index.scope,allCount:all.length,physicalIds:all.map(x=>x.id),sourceIds:complete.groups.map(x=>x.id),
     extras:all.filter(x=>!x.mt).map(x=>x.id),deleted:all.filter(x=>x.values[0].includes('{{')).length,gen,ps};
  });
 }
@@ -111,7 +111,7 @@ export async function verifyDssPublication(browser,root){
    const d=await choose(p,root,isGen?'#ot/genesis/1/1?reading=mt':'#ot/psalms/118/1?reading=mt',isGen?'Genesis 1:1':'Psalms 118:1-29',isGen?'4Q7':'11Q5');
    const data=await corpusReview(p);
    assert.equal(data.draft,false,'Production source must not be a draft');
-   assert.equal(data.source,pin);assert.equal(data.draftNodes,26108);assert.equal(data.reviewedNodes,26108);
+   assert.equal(data.source,pin);assert.deepEqual([data.scope.Gen,data.scope.Ps,data.scope['11Q5-extra']],[7809,16890,1265]);assert.equal(data.draftNodes,Object.values(data.scope).reduce((a,b)=>a+b,0));assert.equal(data.reviewedNodes,data.draftNodes);
    assert.equal(data.allCount,526);assert.equal(data.extras.length,103);assert.ok(data.extras.includes('dss/etcbc/11Q5/1857557'));
    assert.equal(new Set(data.physicalIds).size,526);assert.deepEqual(data.physicalIds,data.sourceIds);
    assert.ok(data.deleted>0,'Ancient deletion notation must be preserved');
@@ -120,6 +120,15 @@ export async function verifyDssPublication(browser,root){
    assert.deepEqual(headers,isGen?['Gen 1:1 · 4Q7']:expectedPsRefs);
    if(!isGen)await epub(p,d,expectedPs,data.ps,'DSS-11Q5-Psalm118');
    await d.getByRole('button',{name:'Cancel',exact:true}).click();
+   if(!isGen&&data.scope.Ezra){
+    const extra=await choose(p,root,'#ot/ezra/4/9?reading=mt','Ezra 4:9','4Q117');
+    await extra.getByLabel('DSS passage numbering',{exact:true}).selectOption('lxx');
+    await extra.getByLabel('DSS witness',{exact:true}).locator('option[value="4Q117"]').waitFor({state:'attached'});
+    await extra.getByLabel('DSS witness',{exact:true}).selectOption('4Q117');
+    const rows=await p.evaluate(async()=>{const m=await import(new URL('dss/reader.mjs',location.href).href);return m.loadDssPublication(m.createDssReader(),{witness:'4Q117',nativeIds:['lxx/swete/Ezra/4/9']})});
+    const ids=['dss/etcbc/4Q117/2062348'];assert.deepEqual(rows.map(r=>r.id),ids);assert.equal(rows[0].language,'arc');
+    await preview(p,extra,ids,rows);await epub(p,extra,ids,rows,'DSS-4Q117-Ezra4-9');await extra.getByRole('button',{name:'Cancel',exact:true}).click();
+   }
    assert.deepEqual(photos,[]);
    console.log('DSS production PDF '+(isGen?'Genesis 4Q7':'Psalms 11Q5 plus EPUB')+' verified at '+width+'px');
   }finally{await context.close()}

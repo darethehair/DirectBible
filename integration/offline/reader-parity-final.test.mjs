@@ -44,6 +44,10 @@ export async function verifyFinalReaderParity(browser,root){
     assert.equal(await tools.getByRole('button',{name:'Reading plans',exact:true}).count(),0);
     if(name==='NT')await frame.locator('#verseCard').getByText(settled,{exact:true}).first().waitFor();
     else await frame.getByRole('heading',{name:settled,exact:true}).first().waitFor();
+    // A freshly rendered verse may precede shareable-route normalization by
+    // one remember() poll. Capture the fully normalized display state, not
+    // the transient user-entered hash; exact equality after Resume remains.
+    await page.waitForFunction(name=>{const q=new URLSearchParams(location.hash.split('?')[1]||'');return q.has('greekscript')&&q.has('manuscripts')&&(name==='NT'?q.has('layers'):q.has('mtlayers')&&q.has('lxxlayers')&&q.get('reading')==='mt')},name,{timeout:30000});
     const savedRoute=await page.evaluate(()=>location.hash);
     await frame.locator('#db-home-top').click();
     await page.getByRole('link',{name:'About DirectBible',exact:true}).click();

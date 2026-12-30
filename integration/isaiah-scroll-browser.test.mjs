@@ -45,7 +45,8 @@ export async function verifyIsaiahScroll(browser,root){
    const nativeMT=nativeGroup.getByRole('checkbox',{name:'MT',exact:true});
    const nativeLXX=nativeGroup.getByRole('checkbox',{name:'LXX',exact:true});
    const nativeChoice=settings.getByRole('combobox',{name:'Reading view',exact:true});
-   await go('genesis/1/1');await native('mt').first().waitFor();
+   // Esther has no indexed DSS text in the pinned corpus; use it to verify ordinary native two-witness fallback even after other books are integrated.
+   await go('esther/1/1');await native('mt').first().waitFor();
    await nativeGroup.waitFor();
    await nativeChoice.waitFor({state:'hidden'});
    await readingGroup.waitFor({state:'hidden'});
@@ -68,13 +69,20 @@ export async function verifyIsaiahScroll(browser,root){
    await nativeGroup.waitFor({state:'hidden'});
    await nativeChoice.waitFor({state:'hidden'});
    assert.equal(await settings.getByText('Reading view',{exact:true}).filter({visible:true}).count(),1);
-   assert.equal(await readingGroup.getByRole('checkbox').count(),3);
+   // Existing three witnesses remain independently available, with a fourth
+   // distinct individually selected DSS witness only if catalog contains Isaiah.
+   await frame.locator('html[data-db-dss-ready=true]').waitFor({state:'attached',timeout:30000});
+   const otherIsaiah=frame.locator('html[data-db-dss-supported=true]');
+   const additional=await otherIsaiah.count()>0;
+   assert.equal(await readingGroup.getByRole('checkbox').count(),additional?4:3);
+   if(additional){const dss=readingGroup.locator('#db-dss-reading-dss');await dss.waitFor({state:'attached'});assert.equal(await dss.isChecked(),false);}
+   for(const original of ['mt','lxx','scroll'])assert.equal(await witness(original).count(),1);
    assert.ok(await readingGroup.evaluate(group=>{
     const neighboringFieldset=group.nextElementSibling, rect=group.getBoundingClientRect();
     if(neighboringFieldset?.tagName!=='FIELDSET')return false;
     const style=getComputedStyle(group), nearby=getComputedStyle(neighboringFieldset);
     return style.borderRadius===nearby.borderRadius&&style.padding===nearby.padding&&
-      [...group.querySelectorAll('label')].every(label=>{
+      [...group.querySelectorAll('label')].filter(label=>label.getClientRects().length>0).every(label=>{
        const r=label.getBoundingClientRect();return r.left>=rect.left&&r.right<=rect.right;
       });
    }), 'Reading view uses the neighboring fieldset style and fits its labels');
@@ -215,10 +223,16 @@ export async function verifyIsaiahScroll(browser,root){
    assert.deepEqual(new Set(requests.filter(u=>u.includes('/chapters/')).map(u=>u.split('/').pop())),new Set(['1.json','2.json','53.json']));
    await go('isaiah/2/10','?witnesses=scroll');await check(['scroll']);
    const book=frame.locator('#book-select');
-   await book.selectOption({label:'Genesis'});await witness('scroll').waitFor({state:'hidden'});
-   await nativeGroup.waitFor();await readingGroup.waitFor({state:'hidden'});
-   assert.ok(await nativeMT.isChecked()&&!await nativeLXX.isChecked(),'Scroll-only falls back to MT outside Isaiah');
+   await book.selectOption({label:'Exodus'});await witness('scroll').waitFor({state:'hidden'});
+   // Exodus now has an independent DSS choice; fallback still must be MT,
+   // never a substituted DSS or Great Isaiah text. Esther exercises the
+   // original native-only fallback separately.
+   const expandedReading=frame.locator('#db-dss-reading-witnesses');
+   await expandedReading.waitFor();await nativeGroup.waitFor({state:'hidden'});await readingGroup.waitFor({state:'hidden'});
+   assert.ok(await expandedReading.getByRole('checkbox',{name:'MT',exact:true}).isChecked()&&!await expandedReading.getByRole('checkbox',{name:'LXX',exact:true}).isChecked()&&!await expandedReading.getByRole('checkbox',{name:'Dead Sea Scrolls',exact:true}).isChecked(),'Great Isaiah-only falls back to MT outside Isaiah');
    assert.equal(await frame.locator('#reading-mode').inputValue(),'mt');
+   await book.selectOption({label:'Esther'});await nativeGroup.waitFor();await expandedReading.waitFor({state:'hidden'});
+   assert.ok(await nativeMT.isChecked()&&!await nativeLXX.isChecked(),'Book without DSS coverage retains native MT fallback');
    await book.selectOption({label:'Isaiah'});await check(['scroll']);
    console.log(`Passed ${width}px: seven witness settings, URL and fallback, source links, and exact Scroll photos.`);
   }finally{await ctx.close()}

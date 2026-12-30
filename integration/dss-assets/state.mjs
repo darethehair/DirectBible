@@ -1,5 +1,6 @@
 export const dssLayers=['original','transliteration','literal','direct'];
-export const isDssNativeId=id=>/^(mt\/wlc|lxx\/swete)\/(Gen|Ps)\//.test(id||'');
+import {parseNativeId} from './book-catalog.mjs';
+export const isDssNativeId=id=>Boolean(parseNativeId(id));
 const keys={enabled:'directbible.dss.enabled',name:'directbible.dss.witness',layers:'directbible.dss.layers'};
 const safe=(storage,key,fallback)=>{try{return storage.getItem(key)??fallback}catch{return fallback}};
 export function dssState(query=new URLSearchParams(),storage=globalThis.localStorage){

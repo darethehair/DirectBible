@@ -129,8 +129,8 @@ try{
   const f=p.frameLocator('#reader');await f.getByText(/the earth was formless and empty/i).filter({visible:true}).first().waitFor({timeout:30000});
   const settings=f.locator('#db-settings');await settings.waitFor({timeout:30000});if(!await settings.evaluate(e=>e.open))await settings.locator(':scope > summary').click();
   const box=settings.locator('#db-offline-availability');await box.waitFor({timeout:30000});if(!await box.evaluate(e=>e.open))await box.locator(':scope > summary').click();
-  await box.getByRole('button',{name:'Prepare Old Testament + Scroll only',exact:true}).click();
-  await box.getByText(/Verified Old Testament \+ Scroll offline package/).waitFor({timeout:120000});
+  await box.getByRole('button',{name:'Prepare Old Testament + Dead Sea Scrolls only',exact:true}).click();
+  await box.getByText(/Verified Old Testament \+ Dead Sea Scrolls offline package/).waitFor({timeout:120000});
   const proof=await p.evaluate(async()=>{
    const inv=await(await fetch('offline-inventory.json')).json(),base=new URL('./',location.href);
    const key=(await caches.keys()).find(k=>k.startsWith('directbible-root-'+inv.version+'-'));const cache=await caches.open(key);
@@ -162,7 +162,7 @@ try{
   assert.match(await q.locator('#cc-lookup-issues').innerText(),/Jude 1:1.*(?:unavailable|not downloaded|fetch)/i);
   await q.goto(otRoot+'#nt/jude/1/1');await q.getByText(/not completely available offline/).first().waitFor({timeout:30000});
   await q.getByRole('button',{name:'Offline options',exact:true}).click();
-  const recovery=q.getByRole('dialog',{name:'Offline options'});await recovery.getByText(/Verified Old Testament \+ Scroll offline package/).waitFor({timeout:30000});
+  const recovery=q.getByRole('dialog',{name:'Offline options'});await recovery.getByText(/Verified Old Testament \+ Dead Sea Scrolls offline package/).waitFor({timeout:30000});
   await recovery.getByRole('button',{name:'Close offline options'}).click();assert.equal(await recovery.isVisible(),false);
   console.log('Selective OT package exact closure, offline About and two-witness text, mixed lookup and unavailable NT warning verified');
   // Keep the original mixed-lookup test state independent of export popups.
@@ -213,10 +213,11 @@ try{
  // The DSS text is now a ninth core category; require its own exact coverage
  // rather than merely increasing the number of Ready rows.
  const readyCategories=async()=>await sec.locator('dl > div').evaluateAll(cards=>cards.filter(card=>card.querySelector('dd')?.textContent.startsWith('Ready ·')).map(card=>card.querySelector('dt').textContent).sort());
- const coreCategories=['App & fonts','NT text','MT & LXX text','Scroll text','Genesis & Psalms DSS text','Study metadata','Search & concordance','Whole-Bible search index','Charts, maps & plans'].sort();
+ const coreCategories=['App & fonts','NT text','MT & LXX text','Scroll text','Dead Sea Scrolls text','Study metadata','Search & concordance','Whole-Bible search index','Charts, maps & plans'].sort();
  assert.deepEqual(await readyCategories(),coreCategories);
- const dssStatus=await sec.locator('dl > div').evaluateAll(cards=>cards.find(card=>card.querySelector('dt')?.textContent==='Genesis & Psalms DSS text')?.querySelector('dd')?.textContent);
- assert.match(dssStatus,/^Ready · 72\/72/);
+ const dssStatus=await sec.locator('dl > div').evaluateAll(cards=>cards.find(card=>card.querySelector('dt')?.textContent==='Dead Sea Scrolls text')?.querySelector('dd')?.textContent);
+ const expectedDssCount=await p.evaluate(async()=>Object.keys((await(await fetch('dss/data/index.json')).json()).witnesses).length+1);
+ assert.ok(dssStatus.startsWith('Ready · '+expectedDssCount+'/'+expectedDssCount+' ·'),'Exact DSS witness data package count: '+dssStatus);
  assert.ok(await sec.getByText(/Not downloaded · 0\/1335/).isVisible());
  const model=sec.locator('#db-offline-models');await model.locator(':scope > summary').click();
  await model.getByText(/^Not downloaded ·/).first().waitFor({timeout:30000});

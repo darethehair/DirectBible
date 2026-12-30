@@ -1,5 +1,6 @@
-import {createDssReader,renderGroup} from './reader.mjs';
+import {createDssReader,renderGroup,witnessOptionLabel,renderWitnessProvenance} from './reader.mjs';
 import {dssState,storeDssState,dssLayers,isDssNativeId,writeDssQuery} from './state.mjs';
+import {catalogNativeId} from './book-catalog.mjs';
 const corpus=createDssReader();
 let mounted=null,seq=0,observer=null;
 export function clearGroupedDss(){
@@ -7,7 +8,10 @@ export function clearGroupedDss(){
  if(mounted){mounted.panel.remove();mounted.output.remove();mounted=null;}
 }
 export async function mountGroupedDss({anchor,cards,refs,query=new URLSearchParams(),onChange=()=>{}}){
- clearGroupedDss();const ids=[...new Set(refs.filter(isDssNativeId))];if(!ids.length)return;
+ clearGroupedDss();const token=seq;
+ const candidates=[...new Set(refs.filter(isDssNativeId))];if(!candidates.length)return;
+ const catalog=await corpus.catalog();if(token!==seq||!anchor.isConnected)return;
+ const ids=candidates.filter(id=>catalogNativeId(id,catalog));if(!ids.length)return;
  const doc=anchor.ownerDocument,make=(tag,text)=>{let n=doc.createElement(tag);if(text!==undefined)n.textContent=text;return n};
  const state=dssState(query),panel=make('fieldset'),output=make('div');panel.id='db-grouped-dss';output.id='db-grouped-dss-output';
  if(!doc.getElementById('db-dss-grouped-css')){
@@ -28,7 +32,7 @@ export async function mountGroupedDss({anchor,cards,refs,query=new URLSearchPara
  const label=make('label'),enabled=make('input');enabled.type='checkbox';enabled.checked=state.enabled;label.append(enabled,' Supplementary witness');panel.append(label);
  const picker=make('select');picker.id='db-grouped-dss-witness';picker.setAttribute('aria-label','Individual DSS witness');panel.append(picker);
  const options=make('div');for(const l of dssLayers){let row=make('label'),c=make('input');c.type='checkbox';c.value=l;c.checked=state.layers.includes(l);row.append(c,l);options.append(row);c.onchange=()=>{state.layers=[...options.querySelectorAll(':checked')].map(x=>x.value);changed()}}
- panel.append(options);const status=make('p','');status.setAttribute('role','status');panel.append(status);
+ panel.append(options);const status=make('p','');status.setAttribute('role','status');const provenance=make('p');provenance.id='db-grouped-dss-provenance';provenance.hidden=true;panel.append(status,provenance);
  anchor.after(panel);cards.after(output);mounted={panel,output,state};
  picker.onchange=()=>{state.name=picker.value;changed()};enabled.onchange=()=>{state.enabled=enabled.checked;changed()};
  function reflect(){panel.dataset.dbDssState=JSON.stringify(state);storeDssState(state)}
@@ -36,21 +40,21 @@ export async function mountGroupedDss({anchor,cards,refs,query=new URLSearchPara
  async function update(){
   const ticket=++seq;
   observer?.disconnect();observer=null;output.replaceChildren();picker.disabled=true;reflect();options.hidden=!state.enabled;
-  if(!state.enabled){status.textContent='';return}
+  if(!state.enabled){status.textContent='';renderWitnessProvenance(provenance,'');return}
   status.textContent='Finding individual witnesses…';
   try{
    const choices=(await Promise.all(ids.map(id=>corpus.choices(id)))).flat();
    if(ticket!==seq||!panel.isConnected)return;
    const names=[...new Set(choices.map(x=>x.witness))];
    picker.replaceChildren();const prompt=make('option','Choose a witness');prompt.value='';picker.append(prompt);
-   for(const name of names){const opt=make('option',name);opt.value=name;picker.append(opt)}
-   if(state.name&&!names.includes(state.name)){const opt=make('option',state.name+' (not indexed here)');opt.value=state.name;picker.append(opt)}
-   picker.value=state.name||'';picker.disabled=names.length===0;status.textContent=names.length?names.length+' individual witness labels have indexed material for these passages.':'No DSS material indexed here.';
+   for(const name of names){const opt=make('option',witnessOptionLabel(name));opt.value=name;picker.append(opt)}
+   if(state.name&&!names.includes(state.name)){const opt=make('option',witnessOptionLabel(state.name)+' (not indexed here)');opt.value=state.name;picker.append(opt)}
+   picker.value=state.name||'';picker.disabled=names.length===0;renderWitnessProvenance(provenance,state.name);status.textContent=names.length?names.length+' individual witness labels have indexed material for these passages.':'No DSS material indexed here.';
    if(!state.name||!names.includes(state.name))return;
    const data=(await Promise.all(ids.map(id=>corpus.groups(id,state.name)))).flat();
    if(ticket!==seq||!panel.isConnected)return;
    const unique=[...new Map(data.map(g=>[g.id,g])).values()];
-   output.append(make('h2',state.name+' · supplementary DSS readings'));
+   output.append(make('h2',state.name+' · supplementary DSS readings'),renderWitnessProvenance(make('p'),state.name));
    for(const g of unique){
     const box=make('article');output.append(box);
     if(unique.length>12&&typeof IntersectionObserver==='function'){

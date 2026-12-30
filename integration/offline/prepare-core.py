@@ -104,16 +104,16 @@ for p in re.findall(r"'([^']+)'",''.join(static)):add('ot/'+p,'Study metadata' i
 for p in (src/'isaiah-scroll').glob('*.json'):add('isaiah-scroll/'+p.name,'Scroll text')
 add('isaiah-scroll/reader.mjs','Scroll text')
 for p in (src/'isaiah-scroll/chapters').glob('*.json'):add('isaiah-scroll/chapters/'+p.name,'Scroll text')
-# Independent Genesis/Psalms supplementary witness package, not native data.
+# Independent DSS witness packages; the small verified catalog and control modules are part of the shared app so a native-only offline reader can report unavailable witness text rather than silently substitute it.
 dss=src/'dss'
 dss_index=json.loads((dss/'data/index.json').read_text())
-assert dss_index['draft'] is False and dss_index['reviewedNodes']==dss_index['draftNodes']==26108
-for name in ('reader.mjs','state.mjs','native-adapter.mjs','grouped-adapter.mjs','physical-view.mjs','source.json'):
- add('dss/'+name,'Genesis & Psalms DSS text')
-add('dss/data/index.json','Genesis & Psalms DSS text')
+assert dss_index['draft'] is False and dss_index['reviewedNodes']==dss_index['draftNodes']>=26108
+for name in ('reader.mjs','state.mjs','native-adapter.mjs','grouped-adapter.mjs','physical-view.mjs','book-catalog.mjs','catalog.json','source.json'):
+ add('dss/'+name,'App & fonts')
+add('dss/data/index.json','Dead Sea Scrolls text')
 for row in sorted(dss_index['witnesses'].values(),key=lambda x:x['file']):
  path=row['file'];assert re.fullmatch('[0-9a-f]+\.json(?:\.gz)?',path) and hashlib.sha256((dss/'data'/path).read_bytes()).hexdigest()==row['sha256']
- add('dss/data/'+path,'Genesis & Psalms DSS text')
+ add('dss/data/'+path,'Dead Sea Scrolls text')
 # Optional local runtime, separate from large externally licensed model files.
 for p in ('root-model-files.mjs','root-model-ui.mjs'):add(p,'App & fonts')
 runtime_groups={
@@ -145,7 +145,7 @@ def ntpart(f):return searchpart(f) and f['path'].startswith('word-search/nt-')
 def concordance(f):return nt_read(f) or f['path']=='nt/concordance-index.json'
 def charts(f):return nt_read(f) or f['category']=='Charts, maps & plans'
 def scroll(f):return ot_read(f) or f['category']=='Scroll text'
-def dss(f):return ot_read(f) or f['category']=='Genesis & Psalms DSS text'
+def dss(f):return ot_read(f) or f['category']=='Dead Sea Scrolls text'
 definitions={
  'app':('App & fonts',boot),
  'nt-reading':('New Testament reading and study',nt_read),
@@ -154,9 +154,9 @@ definitions={
  'whole-search':('Whole-Bible search index',lambda f:boot(f) or searchpart(f)),
  'ot-reading':('MT & LXX reading and study',ot_read),
  'scroll':('Great Isaiah Scroll text',scroll),
- 'dss':('Genesis & Psalms DSS text',dss),
+ 'dss':('Dead Sea Scrolls text',dss),
  'nt':('Complete New Testament package',lambda f:concordance(f) or charts(f) or ntpart(f)),
- 'ot':('Old Testament + Isaiah Scroll',lambda f:scroll(f) or dss(f) or (searchpart(f) and not ntpart(f))),
+ 'ot':('Old Testament + Dead Sea Scrolls',lambda f:scroll(f) or dss(f) or (searchpart(f) and not ntpart(f))),
  'all':('Complete Bible',lambda f:True)
 }
 for f in files.values():

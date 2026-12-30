@@ -20,6 +20,7 @@ import {verifyMobileReaderTools} from './reader-mobile.test.mjs';
 import {verifyScrollPublication} from './scroll-publication-browser.test.mjs';
 import {verifyDssPublication} from './dss-publication-browser.test.mjs';
 import {verifyDssReader} from './dss-reader-browser.test.mjs';
+import {verifyDssProvenance} from './dss-provenance-browser.test.mjs';
 import {verifyGreekScripts} from './greek-script-browser.test.mjs';
 import {verifyEnglishFonts} from './english-font-browser.test.mjs';
 import {verifyReaderLayout} from './reader-layout.test.mjs';
@@ -43,6 +44,7 @@ try {
  if(level==='full')await verifyScrollPublication(browser,root);
  if(level==='full')await verifyDssPublication(browser,root);
  if(level==='full')await verifyDssReader(browser,root);
+ if(level==='full')await verifyDssProvenance(browser,root);
  if(level==='full')await verifyGreekScripts(browser,root);
  if(level==='full')await verifyEnglishFonts(browser,root);
  if(level==='full')await verifyReaderLayout(browser,root);
@@ -2226,17 +2228,22 @@ with zipfile.ZipFile(sys.argv[1]) as z:
  await frame.locator("#db-overviews").waitFor({state:"visible"});
  assert.equal(await frame.locator("#navigation .db-shared-mode").count(),1);
  const nativeReading=frame.locator(".db-ot-layer-grid #db-native-reading-witnesses");
- await nativeReading.waitFor({state:"visible"});
- assert.equal(await nativeReading.count(),1);
- assert.equal(await nativeReading.getByRole("checkbox").count(),2);
+ const reading=frame.locator(".db-ot-layer-grid > #db-dss-reading-witnesses");
+ await reading.waitFor({state:"visible"});
+ assert.equal(await nativeReading.count(),1);assert.equal(await nativeReading.isVisible(),false);
+ assert.equal(await reading.getByRole("checkbox").count(),3);
  assert.equal(await frame.locator(".db-ot-layer-grid > fieldset:has(input[data-toggle^='mt.'])").count(),1);
  assert.equal(await frame.locator(".db-ot-layer-grid > fieldset:has(input[data-toggle^='lxx.'])").count(),1);
- // Genesis now has a fourth independent DSS witness control, without replacing the native fields.
+ const dssToggle=reading.getByRole("checkbox",{name:"Dead Sea Scrolls",exact:true});
  const dssReading=frame.locator(".db-ot-layer-grid > #db-dss-controls");
- await dssReading.waitFor({state:"visible"});
- assert.equal(await dssReading.count(),1);
- assert.equal(await dssReading.getByRole("checkbox").count(),5);
+ if(await dssToggle.isChecked())await dssToggle.uncheck();
+ assert.equal(await dssReading.isVisible(),false);
+ assert.equal(await frame.locator(".db-ot-layer-grid > fieldset:visible").count(),3);
+ await dssToggle.check();await dssReading.waitFor({state:"visible"});
+ assert.equal(await dssReading.getByRole("checkbox").count(),4);
  assert.equal(await frame.locator(".db-ot-layer-grid > fieldset:visible").count(),4);
+ const dssPicker=reading.locator("#db-dss-witness");
+ await dssPicker.locator('option[value="4Q7"]').waitFor({state:"attached"});await dssPicker.selectOption("4Q7");
  assert.equal(await frame.locator(".db-ot-lookup-meta #copy-passage-link").count(),1);
  const originalViewport=page.viewportSize();
  for(const width of [1280,390,320]){
@@ -2244,7 +2251,7 @@ with zipfile.ZipFile(sys.argv[1]) as z:
    const geometry=await frame.locator("#reader-controls").evaluate(form=>{
      const doc=form.ownerDocument,win=doc.defaultView;
      const bounds=selector=>{const r=doc.querySelector(selector).getBoundingClientRect();return {x:r.x,width:r.width}};
-     return {form:bounds("#reader-controls"),overview:bounds("#db-overviews"),card:bounds(".study-card"),overflow:form.scrollWidth-form.clientWidth,viewport:win.innerWidth,groups:[...form.querySelectorAll(".db-ot-layer-grid > fieldset:has(input[data-toggle])")].map(e=>e.getBoundingClientRect().width),reading:bounds("#db-native-reading-witnesses"),dss:bounds("#db-dss-controls")};
+     return {form:bounds("#reader-controls"),overview:bounds("#db-overviews"),card:bounds(".study-card"),overflow:form.scrollWidth-form.clientWidth,viewport:win.innerWidth,groups:[...form.querySelectorAll(".db-ot-layer-grid > fieldset:has(input[data-toggle])")].map(e=>e.getBoundingClientRect().width),reading:bounds("#db-dss-reading-witnesses"),dss:bounds("#db-dss-controls")};
    });
    assert.ok(geometry.overflow<=1,"OT controls overflow at "+width+"px: "+JSON.stringify(geometry));
    assert.ok(Math.abs(geometry.card.x-geometry.overview.x)<=2&&Math.abs(geometry.card.width-geometry.overview.width)<=2,"OT overview alignment at "+width+"px: "+JSON.stringify(geometry));
@@ -2255,6 +2262,7 @@ with zipfile.ZipFile(sys.argv[1]) as z:
    assert.ok(geometry.dss.width>0&&geometry.dss.x>=0&&geometry.dss.x+geometry.dss.width<=geometry.viewport+1,"DSS witness group outside viewport");
  }
  await page.setViewportSize(originalViewport);
+ await dssToggle.uncheck();await dssReading.waitFor({state:"hidden"});
 
  await frame.locator(".lab-tools").getByRole("button",{name:"Word study",exact:true}).click();
  await frame.locator("#search-tradition").selectOption("mt");
@@ -2333,7 +2341,7 @@ with zipfile.ZipFile(sys.argv[1]) as z:
  },route=>{legacyRequests.push(route.request().url());return route.abort()});
  await lookup("Genesis 1:1");
  await frame.locator(".study-card [data-tradition=mt] .layer-original").first().waitFor({timeout:120000});
- await frame.locator("#db-native-reading-mt").uncheck();
+ await frame.locator("#db-dss-reading-mt").uncheck();
  await frame.locator('[data-view="chapter"]').click();
  await frame.locator("#chapter-heading").waitFor({state:"visible"});
  await page.waitForFunction(()=>{
@@ -2374,7 +2382,7 @@ with zipfile.ZipFile(sys.argv[1]) as z:
    const q=new URLSearchParams(x.hash.slice(1));
    return q.get("view")==="range"&&q.get("rangeTradition")==="lxx";
  });
- await frame.locator("#db-native-reading-mt").check();
+ await frame.locator("#db-dss-reading-mt").check();
  await page.waitForFunction(()=>{
    const x=JSON.parse(localStorage.getItem("directbible.last")||"null");
    if(x?.key!=="ot")return false;
