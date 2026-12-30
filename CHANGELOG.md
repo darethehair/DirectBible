@@ -2,6 +2,15 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.99] — 2026-12-30
+
+- Unify contextual manuscript discovery, simplify source-faithful DSS presentation, and add independently reviewed early Greek papyrus witnesses with a shared manuscript catalogue. Text-only; no restricted photographs or changes to existing canonical Scripture.
+
+## [0.3.98] — 2026-12-29
+
+- Extend first-class Dead Sea Scrolls Reading view choices across 36 book codes, with 162,236 additional eligible source nodes from 163,435 independently AI-reviewed and adjudicated drafts. Four aligned text layers, source identity, native MT/LXX correspondence, actual physical order, exports, selective offline and exact Home/Resume restoration; separate Great Isaiah Scroll preserved. No new photographs or recorded audio.
+- Correct source contamination: quarantine 144 nodes from 11 exact previously included suspect Genesis/Psalms physical groups; withhold 1,199 additional provenance/attribution nodes. Preserve unaffected original text/alignment and evidence. Distinguish ritual-scripture excerpts and uncertain provenance. [Coverage](docs/DSS-EXPANSION.md) and [provenance audit](docs/DSS-PROVENANCE-AUDIT.md).
+
 ## [0.3.97] — 2026-12-29
 
 - Add reviewed text-only Genesis/Psalms DSS witnesses: 65 labels, 26,108 exact nodes and 2,166 physical groups, independent four layers, linked words, native and physical order, surviving-passage browser, grouped/compact readers, offline and PDF/EPUB. Source and review transparency, no new manuscript images.
