@@ -1,6 +1,6 @@
 /* Independent DSS reading witness. Preserve the native reader's MT/LXX
    navigation API and physical source IDs, including passages with gaps. */
-import {createDssReader,renderGroup,witnessOptionLabel,renderWitnessProvenance} from './reader.mjs';
+import {createDssReader,renderGroup,witnessOptionLabel,renderWitnessDetails} from './reader.mjs';
 import {dssState,storeDssState,dssLayers,isDssNativeId} from './state.mjs';
 import {catalogNativeId} from './book-catalog.mjs';
 const corpus=createDssReader(),doc=document;
@@ -75,7 +75,7 @@ function mount(){
  choose=el('select');choose.id='db-dss-witness';choose.setAttribute('aria-label','Individual manuscript witness');choose.disabled=true;pickLabel.append(choose);reading.append(pickLabel);
  notice=el('span','');notice.setAttribute('role','status');reading.append(notice);
  status=el('span','');status.setAttribute('role','status');reading.append(status);
- provenance=el('p');provenance.id='db-dss-witness-provenance';provenance.hidden=true;reading.append(provenance);
+ provenance=el('details');provenance.id='db-dss-witness-provenance';provenance.hidden=true;reading.append(provenance);
  controls=el('fieldset');controls.id='db-dss-controls';controls.dataset.dbLayers='dss';controls.hidden=true;controls.append(el('legend','Dead Sea Scrolls layers'));
  layerSet=controls;for(const name of dssLayers){const l=el('label'),cb=el('input');cb.type='checkbox';cb.checked=state.layers.includes(name);cb.value=name;l.append(cb,({original:'Original Hebrew / Aramaic',transliteration:'Transliteration',literal:'Literal English',direct:'Direct English'})[name]);layerSet.append(l);cb.onchange=()=>{state.layers=[...layerSet.querySelectorAll(':checked')].map(x=>x.value);reflect();queue(true)}}
  choose.onchange=()=>{state.name=choose.value;reflect();queue(true)};
@@ -111,7 +111,7 @@ function mount(){
  #compact-prose[hidden]{display:none!important}
  @media(max-width:45rem){.study-card main:has(>.db-dss-supplement),.study-card main.single:has(>.db-dss-supplement),.study-card main:has(>.db-dss-supplement):has(>.db-isaiah-column),.study-card main.single:has(>.db-dss-supplement):has(>.db-isaiah-column),.db-isaiah-only .study-card main.single:has(>.db-dss-supplement):has(>.db-isaiah-column){grid-template-columns:minmax(0,1fr)}.db-dss-supplement{border-inline-start:0;padding-inline-start:0;border-top:1px solid var(--line);padding-top:1rem}}
  @media(max-width:540px){#reader-controls .db-ot-layer-grid #db-dss-reading-witnesses{grid-template-columns:repeat(2,minmax(0,max-content))}}
- .db-dss-group p{margin:.4rem 0;line-height:1.8;overflow-wrap:anywhere}.db-dss-word{font:inherit;background:transparent;color:inherit;border:0;padding:0 .08rem;cursor:pointer;display:inline;white-space:normal}.db-dss-word.dss-mixed,.db-dss-word.dss-reconstructed{font-style:italic;text-decoration:underline dotted}.dss-uncertain{text-decoration:underline dashed}.dss-active{background:#ffd268!important;color:#251900!important}.db-dss-word:focus-visible{outline:2px solid currentColor}.db-dss-meta{min-height:1.3rem;font-size:.8em}.db-dss-group [lang=he]{font-size:1.25em;text-align:left}
+
  `);css.id='db-dss-prototype-css';doc.head.append(css);
  return true;
 }
@@ -149,7 +149,7 @@ async function update(force=false){
  const signature=JSON.stringify([cards.map(([,ids])=>ids),state,only,!!isaiahSet]);
  if(!force&&signature===previous&&[...mounted.keys()].every(grid=>grid.isConnected&&mounted.get(grid)?.isConnected))return;
  previous=signature;const ticket=++generation;
- if(!visible||!state.enabled){clear();choose.disabled=true;status.textContent='';renderWitnessProvenance(provenance,'');ready();return}
+ if(!visible||!state.enabled){clear();choose.disabled=true;status.textContent='';renderWitnessDetails(provenance,'');ready();return}
  try{
   const list=await Promise.all([...new Set(cards.flatMap(([,ids])=>ids))].map(id=>corpus.choices(id)));
   if(ticket!==generation)return;
@@ -159,7 +159,7 @@ async function update(force=false){
   const initial=el('option','Choose a witness');initial.value='';choose.append(initial);
   for(const name of allChoices){const opt=el('option',witnessOptionLabel(name));opt.value=name;choose.append(opt)}
   if(old&&!allChoices.includes(old)){const unavailable=el('option',witnessOptionLabel(old)+' (not indexed here)');unavailable.value=old;choose.append(unavailable)}
-  choose.disabled=!allChoices.length;choose.value=old||'';renderWitnessProvenance(provenance,old);reflect();
+  choose.disabled=!allChoices.length;choose.value=old||'';renderWitnessDetails(provenance,old);reflect();
   previous=JSON.stringify([cards.map(([,ids])=>ids),state,only,!!isaiahSet]);
   status.textContent=allChoices.length?allChoices.length+' available manuscript witness labels in this passage.':'No DSS source is indexed for this passage.';
   clear();ready();
@@ -179,7 +179,7 @@ async function update(force=false){
     }else renderGroup(r,group,{layers:state.layers});
    }
   }
- }catch(err){if(ticket===generation){clear();status.textContent='DSS text not available. Original Bible text remains unchanged.';renderWitnessProvenance(provenance,state.name);for(const [grid] of cards)gap(sectionFor(grid),'DSS text not available; reconnect or prepare the offline DSS package.');ready()}}
+ }catch(err){if(ticket===generation){clear();status.textContent='DSS text not available. Original Bible text remains unchanged.';renderWitnessDetails(provenance,state.name);for(const [grid] of cards)gap(sectionFor(grid),'DSS text not available; reconnect or prepare the offline DSS package.');ready()}}
 }
 function queue(force=false){requested ||= force;if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{const work=requested;requested=false;void update(work)})}
 new MutationObserver(()=>queue()).observe(doc.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','data-verse-id','data-db-compact-verse-id']});

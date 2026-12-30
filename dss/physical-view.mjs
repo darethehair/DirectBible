@@ -1,29 +1,40 @@
 // The browser derives all passage and witness options from the verified index.
 // It never infers a canonical reference for an unlabelled physical fragment.
-import {createDssReader,renderGroup,witnessOptionLabel,witnessTypeCounts,renderWitnessProvenance} from './reader.mjs';
+import {createDssReader,renderGroup,witnessOptionLabel,witnessTypeCounts,renderWitnessDetails} from './reader.mjs';
 const corpus=createDssReader();
 let serial=0;
 import {nativeBooks,nativeName,rootHref,parseNativeId} from './book-catalog.mjs';
+// A physical manuscript has no dedicated appearance picker. Adopt the saved
+// OT reader preferences without writing or changing them. The grouped view
+// has its own --cc-* appearance controls; only the physical host is styled.
+function physicalAppearance(host){
+ let storage,prefs={},projection={},sharedEnglish;
+ try{storage=host.ownerDocument.defaultView?.localStorage;prefs=JSON.parse(storage?.getItem('dgt-ot-fonts')||'{}');projection=JSON.parse(storage?.getItem('directbible.reading.projection.ot')||'{}');sharedEnglish=storage?.getItem('directbible.shared.english')}catch{}
+ const fonts={noto:'"Noto Serif",Georgia,serif',georgia:'Georgia,serif',sans:'"Noto Sans",system-ui,sans-serif',mono:'"DejaVu Sans Mono",monospace',sblh:'"SBL Hebrew","Noto Serif Hebrew",serif',literata:'"DirectBible Literata",Georgia,serif',ebgaramond:'"DirectBible EB Garamond",Georgia,serif','atkinson-bundled':'"DirectBible Atkinson Hyperlegible",system-ui,sans-serif'};
+ let large=false;
+ for(const lang of ['hebrew','english']){
+  const key=(lang==='english'&&sharedEnglish)||prefs?.[lang+'Font'];
+  const family=Object.hasOwn(fonts,key)?fonts[key]:null;
+  if(family)host.style.setProperty('--'+lang+'-font',family+(lang==='hebrew'?', "Noto Serif Hebrew", serif':''));else host.style.removeProperty('--'+lang+'-font');
+  const projected=Number(projection?.[lang]),stored=Number(prefs?.[lang+'Size']);
+  const size=projected>175&&projected<=400?projected:Number.isFinite(stored)?Math.min(175,Math.max(75,stored)):100;
+  host.style.setProperty('--'+lang+'-scale',String(size/100));large||=size>175;
+ }
+ host.dataset.dssLarge=String(large);
+}
 function style(host){
  if(host.ownerDocument.getElementById('db-dss-browser-style'))return;
  const n=host.ownerDocument.createElement('style');n.id='db-dss-browser-style';n.textContent=`
  #db-dss-browser .db-dss-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
  #db-dss-browser label{display:flex;align-items:center;gap:.3rem;max-width:100%}#db-dss-browser select{max-width:100%;min-width:0}
  #db-dss-browser .db-dss-group{border:1px solid var(--line);padding:.75rem;border-radius:.6rem;overflow-wrap:anywhere}
- #db-dss-browser .db-dss-group [lang=he]{font-size:1.25em;text-align:left}
- #db-dss-browser .db-dss-word{background:transparent;color:inherit;border:0;padding:.1rem .08rem;cursor:pointer;font:inherit;display:inline;white-space:normal}
- #db-dss-browser .db-dss-group p{line-height:1.8}
- #db-dss-browser .dss-active{background:#ffd268!important;color:#251900!important}
- #db-dss-browser .db-dss-word:focus-visible{outline:2px solid currentColor}
- #db-dss-browser .dss-reconstructed,#db-dss-browser .dss-mixed{text-decoration:underline dotted}
- #db-dss-browser .dss-uncertain{text-decoration:underline dashed}
  #db-dss-browser .db-dss-passage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr));gap:.3rem}
  #db-dss-browser a{color:var(--accent)}#db-dss-browser .db-dss-meta{font-size:.85em}
  `;host.ownerDocument.head.append(n);
 }
 export async function mountPhysicalDss(host,{query=new URLSearchParams(),onRoute=()=>{}}={}){
  const tick=++serial,doc=host.ownerDocument,m=(tag,text)=>{const n=doc.createElement(tag);if(text!==undefined)n.textContent=text;return n};
- style(host);host.replaceChildren(m('h1','Dead Sea Scrolls: surviving passages'),m('p','Loading witness inventory…'));
+ style(host);physicalAppearance(host);host.replaceChildren(m('h1','Dead Sea Scrolls: surviving passages'),m('p','Loading witness inventory…'));
  const [i,catalog]=await Promise.all([corpus.index(),corpus.catalog()]);if(tick!==serial||host.hidden)return;
  host.replaceChildren();host.append(m('h1','Dead Sea Scrolls: surviving passages'),m('p','Only identifiable surviving letters count toward passage coverage; these are not counts of complete verses. Select an individual witness to explore its physical order. No photos are bundled.'));
  const bar=m('div');bar.className='db-dss-toolbar';host.append(bar);
@@ -45,7 +56,7 @@ export async function mountPhysicalDss(host,{query=new URLSearchParams(),onRoute
  witness.onchange=()=>route({book:book.value,witness:witness.value,group:'',ref:''});
  const stats=m('p',book.options[book.selectedIndex].text+': '+surviving.length+' of '+catalog.books[book.value].totalMtVerses.toLocaleString('en-US')+' MT verse labels have some surviving identifiable evidence across '+witnesses.length+' witness labels.');
  host.append(stats,m('p','Composition types in this inventory: '+witnessTypeCounts(witnesses)+'. Selected biblical passages in ritual texts are distinguished from continuous scrolls. Classification does not authenticate every fragment.'));
- if(witness.value)host.append(renderWitnessProvenance(m('p'),witness.value));
+ if(witness.value)host.append(renderWitnessDetails(m('details'),witness.value));
  const archive=m('p');const link=m('a','Explore the Israel Antiquities Authority archive');link.href='https://www.deadseascrolls.org.il/explore-the-archive/';link.target='_blank';link.rel='noopener noreferrer';archive.append(link,' · Use the displayed witness and physical fragment/column identifiers to find the original catalogue entries.');host.append(archive);
  const refs=m('details');refs.append(m('summary','Find surviving passages ('+(witness.value?surviving.filter(id=>i.verses[id].some(g=>g.surviving&&g.witness===witness.value)).length:surviving.length)+')'));refs.open=!witness.value;
  const grid=m('div');grid.className='db-dss-passage-grid';const selectable=surviving.filter(id=>!witness.value||i.verses[id].some(g=>g.witness===witness.value&&g.surviving));

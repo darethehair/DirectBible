@@ -1,0 +1,137 @@
+/* Presentation adapter for the unified, immutable NT reader. Inject from root
+   after native reader load. No Scripture, audio, or native token edits. */
+import {createPapyrusReader,renderPapyrusGroup,resolveWitnessSource} from './reader.mjs';
+import {papyrusState,papyrusLayers,normalizeNativeId,nativeLabel,isPapyrusWitness} from './state.mjs';
+import {createPapyrusControls} from './controls.mjs';
+import {installPapyrusStyle,mountParallel,clearParallel} from './presentation.mjs';
+const adapters=new WeakMap(),visible=n=>n&&!n.hidden&&!n.closest('[hidden]');
+const el=(d,t,text)=>{const n=d.createElement(t);if(text!==undefined)n.textContent=text;return n};
+const refsOf=rows=>[...new Set(rows.flatMap(x=>x.refs))];
+export function nativePapyrusTargets(doc){
+ const slug=doc.getElementById('book')?.value,ch=doc.getElementById('chapter')?.value,v=doc.getElementById('verse')?.value;
+ const native=verse=>normalizeNativeId((slug??'')+'/'+ch+'/'+verse);
+ const result=[];
+ const study=doc.getElementById('verseCard');
+ if(visible(study)&&native(v))result.push({host:study,refs:[native(v)],nodes:()=>[...study.children].filter(n=>n.matches('.language-label,#greek,#translit,#literal,#english,#notesWrap')),compact:false});
+ for(const sectionID of ['chapterReading','rangeReading']){
+  const section=doc.getElementById(sectionID);if(!visible(section))continue;
+  for(const article of section.querySelectorAll('.chapter-verse')){
+   const key=article.dataset.rangeKey,id=key?normalizeNativeId(key):native(article.querySelector('[data-study]')?.dataset.study);
+   if(!id)continue;
+   result.push({host:article,refs:[id],nodes:()=>[...article.children].filter(n=>n.matches('.cv-greek,.cv-translit,.cv-literal,.cv-dgt,.cv-notes')),compact:false});
+  }
+ }
+ for(const sectionID of ['compactReading','chronologyReading']){
+  const section=doc.getElementById(sectionID);if(!visible(section)&&!section?.closest('.db-papyrus-native[hidden]'))continue;
+  // A papyrus-only projection hides the native text, but not its route/verse
+  // identities. Keep deriving citations from the same existing DOM.
+  const view=doc.getElementById(sectionID==='compactReading'?'compactView':'chronologicalView');if(!visible(view))continue;
+  const refs=[...section.querySelectorAll('[data-compact-study],[data-chronology-study]')].map(n=>n.dataset.chronologyStudy?normalizeNativeId(n.dataset.chronologyStudy):native(n.dataset.compactStudy)).filter(Boolean);
+  if(!refs.length)continue;
+  const host=section.closest('.db-papyrus-grid')?.parentElement??section.parentElement;
+  result.push({host,refs:[...new Set(refs)],nodes:()=>[section],compact:true});
+ }
+ return result;
+}
+export function mountNativePapyrus({document:doc=globalThis.document,query=null,corpus=createPapyrusReader(),onChange=()=>{}}={}){
+ if(!doc?.body)throw Error('NT reader document not ready');
+ if(adapters.has(doc)){const old=adapters.get(doc);if(query!==null)old.setRoute(query);return old;}
+ installPapyrusStyle(doc);
+ const initial=query??doc.documentElement.dataset.dbPapyrusRoute??'';delete doc.documentElement.dataset.dbPapyrusRoute;doc.documentElement.dataset.dbPapyrusReady='false';
+ let state=papyrusState(initial),serial=0,scheduled=false,destroyed=false,observer,focusRef=null,activeGrid=new Set(),explicit=!!state.name;
+ let controls=null,lastPaint=null;const stable=()=>JSON.stringify(state);
+ function reflect(notify=false){
+  doc.documentElement.dataset.dbPapyrusState=stable();
+  if(notify){doc.dispatchEvent(new doc.defaultView.CustomEvent('directbible-papyrus-change',{detail:{...state,layers:[...state.layers]}}));onChange({...state,layers:[...state.layers]});}
+ }
+ function choose(name,mode){
+  state={...state,name:mode!=='base'&&isPapyrusWitness(name)?name:'',mode:mode!=='base'&&isPapyrusWitness(name)?(mode==='only'?'only':'parallel'):'base'};
+  explicit=!!state.name;reflect(true);queue();
+ }
+ function setLayers(layers){state={...state,layers:[...new Set(layers.filter(x=>papyrusLayers.includes(x)))]};reflect(true);queue();}
+ function mountControls(){
+  if(controls?.box.isConnected)return;
+  controls=createPapyrusControls(doc,{onSelect:choose,onLayers:setLayers});
+  // A narrow independent controls box near the passage selector, outside the
+  // native layer controls. No visibility if there is no manuscript evidence.
+  const lookup=doc.querySelector('main .lookup');if(lookup)lookup.append(controls.box);
+  else{const host=doc.querySelector('main')??doc.body;host.prepend(controls.box);}
+ }
+ function clear(){
+  for(const grid of activeGrid)if(grid.isConnected)clearParallel(grid);
+  activeGrid.clear();doc.documentElement.classList.remove('db-nt-papyrus-only');
+ }
+ function snapshot(rows){
+  return rows.map(r=>{const grid=r.host.querySelector(':scope > .db-papyrus-grid'),base=grid?.querySelector(':scope > .db-papyrus-native');
+   const nodes=base?[...base.children]:r.nodes();
+   return {host:r.host,refs:r.refs.join('|'),grid,nodes,text:nodes.map(n=>n.textContent).join('\n')};
+  });
+ }
+ function samePaint(now,selected,error){return lastPaint&&lastPaint.selected===selected&&lastPaint.error===error&&lastPaint.rows.length===now.length&&lastPaint.rows.every((a,i)=>{const b=now[i];return a.host===b.host&&a.refs===b.refs&&a.grid===b.grid&&a.text===b.text&&a.nodes.length===b.nodes.length&&a.nodes.every((n,j)=>n===b.nodes[j])});}
+ function observe(){if(destroyed)return;observer.observe(doc.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','data-range-key']});}
+ function owns(node){
+  const e=node.nodeType===1?node:node.parentElement;
+  return !!e?.closest('.db-papyrus-panel,.db-papyrus-controls');
+ }
+ observer=new doc.defaultView.MutationObserver(records=>{
+  if(records.some(r=>!owns(r.target)&&!(r.target.classList?.contains('db-papyrus-native')&&r.attributeName==='hidden')))queue();
+ });
+ function queue(){if(scheduled||destroyed)return;scheduled=true;doc.defaultView.requestAnimationFrame(()=>{scheduled=false;void refresh();});}
+ function visibleEmpty(panel,name,refs,message=null){
+  panel.append(el(doc,'p',message??(refs.length===1?'No surviving identifiable text from '+name+' at '+nativeLabel(refs[0])+'.':'No surviving identifiable text from '+name+' in this selection.')));panel.lastElementChild.className='db-papyrus-empty';
+ }
+ async function refresh(){
+  if(destroyed)return;mountControls();const token=++serial,targets=nativePapyrusTargets(doc),refs=refsOf(targets),selected=stable();
+  let index,choices=[],data=null,error='';
+  try{index=await corpus.index();choices=await corpus.choices(refs);if(state.mode!=='base'&&state.name)data=await corpus.witness(state.name);}
+  catch(e){error=e?.message??'Papyrus data unavailable';}
+  if(destroyed||token!==serial||selected!==stable())return;
+  // Confirm that the same native passage still occupies each target; a native
+  // async navigation can replace objects before its observer callback executes.
+  const now=nativePapyrusTargets(doc);
+  if(refsOf(now).join('|')!==refs.join('|')||now.length!==targets.length||now.some((r,i)=>r.host!==targets[i].host)){queue();return;}
+  if(samePaint(snapshot(now),selected,error)&&!focusRef)return;
+  observer.disconnect();
+  try{
+   clear();
+   controls.update(state,choices,(error&&explicit)?error:'');doc.documentElement.dataset.dbPapyrusReady='true';
+   if(state.mode==='base'||!state.name)return;
+   if(state.mode==='only')doc.documentElement.classList.add('db-nt-papyrus-only');
+   const selectedData=data?.groups??[],source=data&&resolveWitnessSource(index,data);
+   const byNative=new Map();for(const g of selectedData){if(!g.nativeId)continue;if(!byNative.has(g.nativeId))byNative.set(g.nativeId,[]);byNative.get(g.nativeId).push(g);}
+   for(const target of nativePapyrusTargets(doc)){
+    const wanted=new Set(target.refs.flatMap(ref=>byNative.get(ref)??[]).map(g=>g.id));
+    const groups=selectedData.filter(g=>wanted.has(g.id));
+    if(!groups.length&&state.mode==='parallel'&&target.refs.length>1&&!error)continue;
+    if(!groups.length&&state.mode==='parallel'&&!error&&targets.length>1)continue;
+    const panel=mountParallel(target.host,target.nodes(),{only:state.mode==='only',compact:target.compact});
+    if(!panel)continue;activeGrid.add(panel.parentElement);
+    if(error){visibleEmpty(panel,state.name,target.refs,'Selected papyrus is unavailable. '+error+' Other witness text is not substituted.');continue;}
+    if(!groups.length){visibleEmpty(panel,state.name,target.refs);continue;}
+    if(target.compact){
+     const supported=new Set(groups.filter(g=>g.counts?.survivingIdentifiable>0||g.surviving).map(g=>g.nativeId));
+     const absent=target.refs.length-supported.size;
+     if(absent){const p=el(doc,'p',absent+' of '+target.refs.length+' selected canonical verse labels have no identifiable surviving letters in '+state.name+'. No filler text is supplied.');p.className='db-papyrus-empty';panel.append(p);}
+    }
+    for(const g of groups){
+     const group=el(doc,'article');panel.append(group);renderPapyrusGroup(group,g,{layers:state.layers,source});
+     if(focusRef===g.nativeId){group.dataset.papyrusFocus='yes';}
+    }
+   }
+   if(focusRef){const focused=doc.querySelector('[data-papyrus-focus=yes]');if(focused){focused.scrollIntoView({block:'nearest'});delete focused.dataset.papyrusFocus;}focusRef=null;}
+  }finally{lastPaint={selected,error,rows:snapshot(nativePapyrusTargets(doc))};observe();}
+ }
+ function selectEvent(e){const {detail}=e;if(detail?.kind&&detail.kind!=='papyrus')return;if(!isPapyrusWitness(detail?.witness))return;const ref=normalizeNativeId(detail.reference);if(!ref||!refsOf(nativePapyrusTargets(doc)).includes(ref))return;e.preventDefault();focusRef=ref;choose(detail.witness,detail.mode==='only'?'only':'parallel');}
+ function routeEvent(e){if(e.detail?.query!==undefined){setRoute(e.detail.query);return;}if(doc.documentElement.dataset.dbPapyrusRoute!==undefined){setRoute(doc.documentElement.dataset.dbPapyrusRoute);delete doc.documentElement.dataset.dbPapyrusRoute;}}
+ function setRoute(raw){const next=papyrusState(raw);if(JSON.stringify(next)===stable())return;state=next;explicit=!!next.name;doc.documentElement.dataset.dbPapyrusReady='false';reflect();queue();}
+ doc.addEventListener('db-ancient-witness-select',selectEvent);doc.addEventListener('directbible-papyrus-route',routeEvent);
+ doc.addEventListener('directbible-route-settled',routeEvent);
+ // Native passage selector updates aren't always reflected by mutations to the
+ // current source card (chapter anchor changes), so observe direct changes too.
+ doc.addEventListener('change',queue);doc.addEventListener('db-compact-text-painted',queue);
+ const result={setRoute,state:()=>({...state,layers:[...state.layers]}),refresh:queue,select:choose,destroy(){destroyed=true;serial++;observer.disconnect();clear();controls?.box.remove();doc.removeEventListener('db-ancient-witness-select',selectEvent);doc.removeEventListener('directbible-papyrus-route',routeEvent);doc.removeEventListener('directbible-route-settled',routeEvent);doc.removeEventListener('change',queue);doc.removeEventListener('db-compact-text-painted',queue);adapters.delete(doc);}};
+ adapters.set(doc,result);reflect();observe();queue();return result;
+}
+// External module script injected into the native iframe. The root can also
+// import mountNativePapyrus explicitly, with or without a separate callback.
+if(typeof document!=='undefined'&&document.getElementById('studyView')&&document.getElementById('verseCard'))mountNativePapyrus();
