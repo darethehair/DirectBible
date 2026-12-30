@@ -2,11 +2,11 @@
 
 ## [0.3.102] — 2026-12-30
 
-Historical papyrus plates and Scripture English alignment.
+Historical papyrus plates (photograph-only release).
 
 - Two authentic historical printed collotype photographs: P1 (1898), Matthew 1:1–9, seven independently reviewed word anchors; P29 (1919), Acts 26:7 contextual only, no uncertain word geometry. P27 and modern photographs with unresolved rights remain excluded.
 - 11 photographs and 11 thumbnails across six witnesses, 89 contextual groups, 48 verified word regions; separate optional photo package, text-only PDF/EPUB.
-- Great Isaiah Scroll Literal and Direct English word buttons left aligned when wrapping. Native MT/LXX English closing punctuation stays attached to the preceding word without altering text or source alignment.
+- English alignment and punctuation changes are deferred to a separate candidate; this release preserves the existing native reader and Scroll presentation.
 - No source Scripture, audio or workflow changes.
 
 ## [0.3.101] — 2026-12-30

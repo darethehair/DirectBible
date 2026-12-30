@@ -86,34 +86,6 @@ function removeReadingCard(node) {
     cardOwner.get(node).node=null;
     node.remove();
 }''')
-    # Keep a contiguous closing English punctuation token together with its
-    # preceding linked word, without altering text, token IDs or event targets.
-    edit('''        let cursor = 0;
-        for (const item of items) {
-            line.append(codepoints.slice(cursor, item.start).join(""), token(item));
-            cursor = item.end;
-        }''','''        let cursor = 0, precedingEnglishWord = null, punctuationGroup = null;
-        const english = key === "literal" || key === "direct";
-        if (english) line.style.textAlign = "left";
-        for (const item of items) {
-            const gap = codepoints.slice(cursor, item.start).join(""), node = token(item);
-            if (english && node.nodeType === 1 && node.matches("button")) node.style.textAlign = "left";
-            if (english && !gap && precedingEnglishWord && item.kind === "punctuation" && /^[,.;:!?…)»”’]+$/u.test(item.surface)) {
-                if (!punctuationGroup) {
-                    punctuationGroup = document.createElement("span");
-                    punctuationGroup.className = "db-english-punctuation-join";
-                    punctuationGroup.style.cssText = "display:inline-block;white-space:nowrap;max-width:100%;text-align:left";
-                    line.insertBefore(punctuationGroup, precedingEnglishWord);
-                    punctuationGroup.append(precedingEnglishWord);
-                }
-                punctuationGroup.append(node);
-            } else {
-                line.append(gap, node);
-                precedingEnglishWord = english && item.kind !== "punctuation" && node.nodeType === 1 ? node : null;
-                punctuationGroup = null;
-            }
-            cursor = item.end;
-        }''')
     edit('    const emptyCard = template.cloneNode(true);','    emptyCard = template.cloneNode(true);')
     edit('''        const card = emptyCard.cloneNode(false);
         const header=emptyCard.querySelector(".verse-header").cloneNode(true);

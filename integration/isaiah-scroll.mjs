@@ -345,10 +345,6 @@ function mount(){
 .db-isaiah-scroll figcaption,.db-isaiah-credit,.db-isaiah-gloss{font-size:.82rem}
 .db-isaiah-hebrew[dir=rtl]{text-align:left}
 .db-isaiah-witness .db-isaiah-word{border:0;background:transparent;color:inherit;font:inherit;display:inline;padding:0 .025em;min-height:0;white-space:pre-wrap;cursor:pointer}
-/* Linked multiword English controls must retain the paragraph's left edge
-   when the browser wraps their internal text in narrow witness columns. */
-.db-isaiah-witness :is([data-isaiah-layer=literal],[data-isaiah-layer=direct]) > p{direction:ltr;text-align:left}
-.db-isaiah-witness :is([data-isaiah-layer=literal],[data-isaiah-layer=direct]) .db-isaiah-word{text-align:left}
 .db-isaiah-token-group{display:inline-block;white-space:nowrap;unicode-bidi:isolate}
 .db-isaiah-witness .db-isaiah-token-group .db-isaiah-word{padding-inline:0}
 .db-isaiah-witness .db-isaiah-word.db-isaiah-active{background:#ffd268;color:#251900;text-decoration:underline}

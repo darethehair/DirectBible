@@ -218,4 +218,6 @@ Verified v0.3.101 photograph scope: 9 photos and 9 thumbnails across P20, P37, P
 
 
 Prepared v0.3.102 (not yet live): 11 individually admitted historical/current photographs and 11 thumbnails across P1, P20, P29, P37, P46 and P52; 89 contextual groups and 48 independently reviewed source-word areas, 29,402,360 media bytes in the separate optional photo package. All 88 eligible textual witnesses preserved; the remaining 82 have no locally admitted photographs, not a claim that none can be obtained. P27 and disputed or inaccessible modern photographs remain held. Text-only exports.
-Great Isaiah Scroll English wrapping remains left-aligned, with native MT/LXX closing punctuation kept with its preceding linked English word. Exact original-language and English text, source-token IDs and RTL preserved; no audio changes.
+English formatting improvements (Great Isaiah Scroll linked-English left alignment and MT/LXX closing-punctuation grouping) are preserved in [the combined candidate](https://github.com/darethehair/DirectBible/commit/0ed2f8143515d5db129136ac9bc1e29f59b7a9b4) and deferred to a separate v0.3.103 candidate; they are not included in v0.3.102.
+
+Both combined-candidate browser suites passed; exact photo-only full verification remains required before release.
