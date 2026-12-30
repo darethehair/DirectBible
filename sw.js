@@ -1,5 +1,5 @@
 /* Generated inventory digest is substituted by prepare-core.py; not a wildcard cache. */
-const PIN='cd31c3782b1a620d2bbb6d7f4511d42514a0f0b3b7d9e79a08201e20ef50496e', VERSION='0.3.96';
+const PIN='93f2795b36b2a8e27985bfde720888a0ef4d783ac8853b25bb7d95432b668d98', VERSION='0.3.97';
 const BASE=self.registration.scope,PREF='directbible-offline-selection-v1',SELECTION=new URL('offline-selection.json',BASE).href,CACHE='directbible-root-'+VERSION+'-'+PIN.slice(0,16),INV=new URL('offline-inventory.json',BASE).href;
 const SCOPE=new URL(BASE);
 function inScope(value){try{const u=new URL(value);return u.origin===SCOPE.origin&&u.pathname.startsWith(SCOPE.pathname)}catch{return false}}
@@ -30,7 +30,7 @@ async function reused(url,file,old){
  for(const key of old){const c=await caches.open(key),r=await c.match(url,{ignoreSearch:true}),ok=await validate(r,file);if(ok)return ok}
  return null;
 }
-const choices=new Set(['app','nt-reading','nt-search','nt-charts','whole-search','ot-reading','scroll','nt','ot','all']);
+const choices=new Set(['app','nt-reading','nt-search','nt-charts','whole-search','ot-reading','scroll','dss','nt','ot','all']);
 function members(inv,choice){
  if(!choices.has(choice))throw Error('Unknown Scripture package');
  return inv.files.filter(f=>!f.optional&&(choice==='all'||f.packages?.includes(choice)));

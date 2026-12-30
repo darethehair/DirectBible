@@ -2,6 +2,10 @@
 
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
+## [0.3.97] — 2026-12-29
+
+- Add reviewed text-only Genesis/Psalms DSS witnesses: 65 labels, 26,108 exact nodes and 2,166 physical groups, independent four layers, linked words, native and physical order, surviving-passage browser, grouped/compact readers, offline and PDF/EPUB. Source and review transparency, no new manuscript images.
+
 ## [0.3.96] — 2026-12-29
 
 - Add the public, evidence-based Translation Methodology and Principles resource, linked from About and rendered offline from its canonical repository document. Refine the welcome animation for the selected light/dark theme and strengthen light-theme narrated verse contrast, without changing Scripture, recorded audio, witness rights or release safeguards.
