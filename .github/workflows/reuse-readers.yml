@@ -48,7 +48,7 @@ jobs:
       cancel-in-progress: false
       queue: max
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && inputs.expected_run == 'cold' && 90 || 20 }}
+    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && inputs.expected_run == 'cold' && 90 || 25 }}
     env:
       PYTHONDONTWRITEBYTECODE: '1'
     permissions:
