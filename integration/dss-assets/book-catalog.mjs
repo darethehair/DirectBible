@@ -2,12 +2,12 @@
 export const nativeBooks=Object.freeze(Object.fromEntries([["Gen","Genesis"],["Exod","Exodus"],["Lev","Leviticus"],["Num","Numbers"],["Deut","Deuteronomy"],["Josh","Joshua"],["Judg","Judges"],["Ruth","Ruth"],["1Sam","1 Samuel"],["2Sam","2 Samuel"],["1Kgs","1 Kings"],["2Kgs","2 Kings"],["1Chr","1 Chronicles"],["2Chr","2 Chronicles"],["Ezra","Ezra"],["Neh","Nehemiah"],["Esth","Esther"],["Job","Job"],["Ps","Psalms"],["Prov","Proverbs"],["Eccl","Ecclesiastes"],["Song","Song of Songs"],["Isa","Isaiah"],["Jer","Jeremiah"],["Lam","Lamentations"],["Ezek","Ezekiel"],["Dan","Daniel"],["Hos","Hosea"],["Joel","Joel"],["Amos","Amos"],["Obad","Obadiah"],["Jonah","Jonah"],["Mic","Micah"],["Nah","Nahum"],["Hab","Habakkuk"],["Zeph","Zephaniah"],["Hag","Haggai"],["Zech","Zechariah"],["Mal","Malachi"]].map(([code,name])=>[code,Object.freeze({name,slug:name.toLowerCase().replace(/\s+/g,'-')})])));
 export const sourcePin='f051578775b77b36164cfa16c402563d7d211a55';
 export function parseNativeId(id){
- const m=typeof id==='string'&&id.match(/^(mt\/wlc|lxx\/swete(?:-old-greek)?)\/([^/]+)\/([1-9]\d*)\/(0|[1-9]\d*)$/);
- if(!m||!Object.hasOwn(nativeBooks,m[2])||(m[1]==='lxx/swete-old-greek'&&m[2]!=='Dan')||(m[1]==='lxx/swete'&&m[2]==='Dan'))return null;
- return {edition:m[1],code:m[2],chapter:m[3],verse:m[4],...nativeBooks[m[2]]};
+ const m=typeof id==='string'&&id.match(/^(mt\/wlc|lxx\/swete(?:-old-greek)?)\/([^/]+)\/([1-9]\d*)\/((?:0|[1-9]\d*)[a-z]?)(?:\/(p[1-9]\d*))?$/);
+ if(!m||(m[1]==='mt/wlc'&&(!/^\d+$/.test(m[4])||m[5]))||!Object.hasOwn(nativeBooks,m[2])||(m[1]==='lxx/swete-old-greek'&&m[2]!=='Dan')||(m[1]==='lxx/swete'&&m[2]==='Dan'))return null;
+ return {edition:m[1],code:m[2],chapter:m[3],verse:m[4],part:m[5]||null,...nativeBooks[m[2]]};
 }
-export function nativeName(id){const b=parseNativeId(id);return b?b.name+' '+b.chapter+':'+b.verse:String(id??'')}
-export function rootHref(id,witness){const b=parseNativeId(id);if(!b)return null;return '#ot/'+b.slug+'/'+b.chapter+'/'+b.verse+'?'+new URLSearchParams({reading:b.edition==='mt/wlc'?'mt':'lxx',dss:witness})}
+export function nativeName(id){const b=parseNativeId(id);return b?b.name+' '+b.chapter+':'+b.verse+(b.part?' (paragraph '+b.part.slice(1)+')':''):String(id??'')}
+export function rootHref(id,witness){const b=parseNativeId(id);if(!b||b.part||!/^\d+$/.test(b.verse))return null;const mt=b.edition==='mt/wlc';return '#ot/'+b.slug+'/'+b.chapter+'/'+b.verse+'?'+new URLSearchParams({reading:mt?'mt':'lxx',...(mt?{}:{view:'range',tradition:'lxx'}),dss:witness})}
 export function checkedCatalog(raw){
  if(raw?.schema!==1||raw.sourceCommit!==sourcePin||!raw.books||Array.isArray(raw.books))throw Error('Invalid DSS release catalog');
  for(const [code,book] of Object.entries(raw.books)){

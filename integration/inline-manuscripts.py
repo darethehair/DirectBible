@@ -115,6 +115,12 @@ dss=module_from_spec(spec)
 spec.loader.exec_module(dss)
 dss.stage(root,Path(__file__).resolve().parent)
 
+# Independently reviewed Greek papyrus witnesses and common availability markers.
+spec=spec_from_file_location('stage_papyrus',Path(__file__).with_name('stage-papyrus.py'))
+papyrus=module_from_spec(spec);spec.loader.exec_module(papyrus)
+papyrus.stage(root,Path(__file__).resolve().parent)
+
+
 
 # Stage the separately approved shell-only prerecorded MT companion.
 from stage_recorded_mt_pilot import stage as stage_recorded_mt_pilot

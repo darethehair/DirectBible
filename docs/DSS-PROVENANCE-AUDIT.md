@@ -2,7 +2,7 @@
 
 The pinned ETCBC DSS TF 2.0 source is a textual edition, not proof that every included artifact is genuinely ancient or that its stated findspot is archaeologically established. Separate manuscript identity, provenance, composition, edition rights and photographs. No new photography is published. This audit concerns exact source labels and physical groups, not a claim of scientific authentication.
 
-## Candidate exclusions: exact physical scope
+## Published v0.3.98 exclusions: exact physical scope
 
 The prepared successor withholds 1,199 of 163,435 additional nodes (76 physical groups) and quarantines 144 of 26,108 previously published Genesis/Psalms nodes (11 physical groups); original historical data and valid intervening groups retained. The source node IDs and record hashes are retained in the source admission ledger. A merged group can contain both established and questioned material; withhold the inseparable group rather than claim that every mark is forged. Do not silently relabel, interpolate or substitute MT.
 

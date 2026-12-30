@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {verifyDssPresentation} from './dss-presentation-browser.test.mjs';
 export async function verifyDssReader(browser,root){
  const url=h=>new URL(h,root).href;
  const ctx=await browser.newContext({viewport:{width:390,height:850},hasTouch:true,isMobile:true,colorScheme:'dark'});
@@ -61,6 +62,8 @@ export async function verifyDssReader(browser,root){
    await p.goto(url('#ot/ezra/4/9?reading=parallel&dss=4Q117'));
    await g.locator('h3').filter({hasText:'4Q117'}).waitFor({timeout:30000});
    assert.equal(await g.locator('[data-dss-layer=original] p').getAttribute('lang'),'arc');
+   assert.equal(await g.locator('.db-dss-notes').evaluate(x=>x.open),false);
+   await g.locator('.db-dss-notes > summary').click();
    assert.match(await g.innerText(),/reconciliation complete/);
    // Home/About/Home/Continue reading must restore the canonical root URL,
    // not an MT/LXX-only native hash. Exercise both DSS-only and explicit off.
@@ -102,13 +105,17 @@ export async function verifyDssReader(browser,root){
   await f.getByText(/has no indexed text here/).first().waitFor({timeout:30000});
   await p.goto(url('#ot/genesis/48/1?reading=mt&dss=4Q6&dssonly=on'));
   await g.locator('h3').filter({hasText:'4Q6'}).waitFor({timeout:30000});
+  assert.match(await g.locator('.db-dss-profile-label').innerText(),/provenance exclusion/i);
+  await g.locator('.db-dss-notes > summary').click();
   assert.match(await g.innerText(),/suspect post-2002 fragment f1a is withheld/i);
   const provenance=await p.evaluate(async()=>{const m=await import(new URL('dss/reader.mjs',location.href)),c=m.createDssReader(),i=await c.index();const rules={'4Q6':['f1a'],'8Q1':['f1a'],'11Q7':['f3a+3b'],'4Q14':['f1a','f1b'],'4Q33':['f12a'],'4Q56':['f16a','f16ii+17_20+20a'],'4Q72':['f21a']};let groups=0;for(const [w,held] of Object.entries(rules)){if(!i.witnesses[w])continue;const r=await c.witness(w);if(r.groups.some(g=>held.includes(g.fragment)))throw Error('Held group exposed: '+w);groups+=r.groups.length}return {groups,held:['Xjoshua','Xjudges','4Q26c','4Q103a'].filter(w=>i.witnesses[w])};});
   assert.equal(provenance.held.length,0);assert(provenance.groups>0);
   if(has('mt/wlc/Deut/5/22','Xq2')){
    await p.goto(url('#ot/deuteronomy/5/22?reading=mt&dss=Xq2&dssonly=on'));
    await g.locator('h3').filter({hasText:'Xq2'}).waitFor({timeout:30000});
-   await g.getByText(/tefillin/i).first().waitFor({timeout:30000});
+   await g.locator('.db-dss-profile-label').waitFor({timeout:30000});
+   assert.match(await g.locator('.db-dss-profile-label').innerText(),/tefillin.*(?:cave|findspot)/i);
+   await g.locator('.db-dss-notes > summary').click();
    assert.match(await g.innerText(),/cave|findspot/i);
   }
   const isaiahHasOther=!!catalog.books.Isa?.mapped;
@@ -117,5 +124,6 @@ export async function verifyDssReader(browser,root){
   if(isaiahHasOther)await f.locator('#db-reading-witnesses #db-dss-reading-dss').waitFor({state:'attached'});
   else assert.equal(await f.locator('#db-dss-reading-witnesses').isVisible(),false);
   assert.equal(await f.locator('#db-dss-controls').isVisible(),false);console.log('DSS desktop LXX mapping, hover and independent Isaiah support pass');
+  await verifyDssPresentation(p,root);
  }finally{await desktop.close()}
 }

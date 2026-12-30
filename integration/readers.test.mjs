@@ -20,6 +20,8 @@ import {verifyMobileReaderTools} from './reader-mobile.test.mjs';
 import {verifyScrollPublication} from './scroll-publication-browser.test.mjs';
 import {verifyDssPublication} from './dss-publication-browser.test.mjs';
 import {verifyDssReader} from './dss-reader-browser.test.mjs';
+import {verifyAncientMarkers} from './ancient-witness-markers.test.mjs';
+import {verifyPapyrusPublication} from './papyrus-publication-browser.test.mjs';
 import {verifyDssProvenance} from './dss-provenance-browser.test.mjs';
 import {verifyGreekScripts} from './greek-script-browser.test.mjs';
 import {verifyEnglishFonts} from './english-font-browser.test.mjs';
@@ -44,6 +46,8 @@ try {
  if(level==='full')await verifyScrollPublication(browser,root);
  if(level==='full')await verifyDssPublication(browser,root);
  if(level==='full')await verifyDssReader(browser,root);
+ if(level==='full')await verifyAncientMarkers(browser,root);
+ if(level==='full')await verifyPapyrusPublication(browser,root);
  if(level==='full')await verifyDssProvenance(browser,root);
  if(level==='full')await verifyGreekScripts(browser,root);
  if(level==='full')await verifyEnglishFonts(browser,root);

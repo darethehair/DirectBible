@@ -30,18 +30,24 @@ export async function verifyDssProvenance(browser,root){
    await p.goto(url('#ot/'+route+'?reading=parallel&dss='+encodeURIComponent(witness)));
    const f=p.frameLocator('#reader'),g=f.locator('.db-dss-group').first();
    await g.locator('h3').filter({hasText:witness}).waitFor({timeout:30000});
+   const groupNotes=g.locator('.db-dss-notes');assert.equal(await groupNotes.evaluate(x=>x.open),false);
+   assert.equal(await g.locator('.db-dss-provenance').isVisible(),false);
+   await groupNotes.locator(':scope > summary').click();
    assert.match(await g.locator('.db-dss-provenance').innerText(),expected);
    const s=f.locator('#db-settings');if(!await s.evaluate(x=>x.open))await s.locator(':scope > summary').click();
    const detail=f.locator('#db-dss-witness-provenance');await detail.waitFor({state:'visible'});
    assert.equal(await detail.getAttribute('data-witness'),witness);assert.equal(await detail.getAttribute('data-witness-type'),type);
+   assert.equal(await detail.evaluate(x=>x.open),false);await detail.locator(':scope > summary').click();
    assert.match(await detail.innerText(),expected);assert.ok(await detail.locator('a[href^="https://"]').count());
    assert.equal(await f.locator('#db-dss-witness').inputValue(),witness);
   }
   await p.goto(url('#resources/dss?book=Deut&witness=Xq2'));
-  const physical=p.locator('#db-dss-browser .db-dss-provenance').first();await physical.waitFor({state:'visible',timeout:30000});
+  const physical=p.locator('#db-dss-browser > .db-dss-provenance-details').first();await physical.waitFor({state:'visible',timeout:30000});
+  assert.equal(await physical.evaluate(x=>x.open),false);await physical.locator(':scope > summary').click();
   assert.match(await physical.innerText(),/1968.*cave unknown/i);assert.match(await p.locator('#db-dss-browser').innerText(),/Composition types.*tefillin/i);
   await p.goto(url('#verses?ref=Deuteronomy+5%3A22%2C+Matthew+1%3A23&reading=parallel&dss=Xq2'));
-  const grouped=p.locator('#db-grouped-dss-output > .db-dss-provenance');await grouped.waitFor({state:'visible',timeout:30000});
+  const grouped=p.locator('#db-grouped-dss-provenance');await grouped.waitFor({state:'visible',timeout:30000});
+  assert.equal(await grouped.evaluate(x=>x.open),false);await grouped.locator(':scope > summary').click();
   assert.match(await grouped.innerText(),/1968.*cave unknown/i);assert.ok(await grouped.locator('a[href^="https://"]').count());
   assert.equal(await p.locator('article[data-native-kind=nt]').count(),1);
  }finally{await ctx.close()}

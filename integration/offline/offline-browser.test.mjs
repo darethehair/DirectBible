@@ -97,6 +97,12 @@ try{
   });
   assert.ok(proof.allPresent&&proof.selected<proof.whole);assert.equal(proof.unselected,0);assert.equal(proof.optional,0);
   await ntBoundary.disconnect();await partial.setOffline(true);await p.close();const q=await partial.newPage();await verifyOfflineWelcomeIntro(q,ntRoot);await q.goto(ntRoot+'#resources/methodology');await q.locator('#db-methodology-title').waitFor();assert.equal(await q.locator('#db-methodology h2').count(),11);await q.goto(ntRoot+'#picker');
+  await q.goto(ntRoot+'#nt/john/18/31?papyrus=P52&papyrusmode=only');
+  await q.frameLocator('#reader').locator('.db-papyrus-group').first().waitFor({timeout:45000});
+  await q.goto(ntRoot+'#resources/papyrus?witness=P52');
+  await q.locator('#db-papyrus-browser').getByText('Ancient papyrus text',{exact:true}).waitFor({timeout:30000});
+  await q.goto(ntRoot+'#picker');
+
   await q.locator('#picker:not([hidden])').waitFor();assert.equal(await q.locator('#db-offline-availability').count(),0);
   const fresh=await openReaderOffline(q,ntRoot);await fresh.getByText(/Verified New Testament offline package/).waitFor({timeout:30000});
   await q.goto(ntRoot+'#nt/jude/1?view=compact');await q.frameLocator('#reader').getByText(/Jude, a servant of Jesus Christ/).filter({visible:true}).first().waitFor({timeout:30000});
@@ -213,7 +219,7 @@ try{
  // The DSS text is now a ninth core category; require its own exact coverage
  // rather than merely increasing the number of Ready rows.
  const readyCategories=async()=>await sec.locator('dl > div').evaluateAll(cards=>cards.filter(card=>card.querySelector('dd')?.textContent.startsWith('Ready ·')).map(card=>card.querySelector('dt').textContent).sort());
- const coreCategories=['App & fonts','NT text','MT & LXX text','Scroll text','Dead Sea Scrolls text','Study metadata','Search & concordance','Whole-Bible search index','Charts, maps & plans'].sort();
+ const coreCategories=['App & fonts','NT text','MT & LXX text','Scroll text','Dead Sea Scrolls text','NT papyri text','Study metadata','Search & concordance','Whole-Bible search index','Charts, maps & plans'].sort();
  assert.deepEqual(await readyCategories(),coreCategories);
  const dssStatus=await sec.locator('dl > div').evaluateAll(cards=>cards.find(card=>card.querySelector('dt')?.textContent==='Dead Sea Scrolls text')?.querySelector('dd')?.textContent);
  const expectedDssCount=await p.evaluate(async()=>Object.keys((await(await fetch('dss/data/index.json')).json()).witnesses).length+1);

@@ -114,6 +114,18 @@ add('dss/data/index.json','Dead Sea Scrolls text')
 for row in sorted(dss_index['witnesses'].values(),key=lambda x:x['file']):
  path=row['file'];assert re.fullmatch('[0-9a-f]+\.json(?:\.gz)?',path) and hashlib.sha256((dss/'data'/path).read_bytes()).hexdigest()==row['sha256']
  add('dss/data/'+path,'Dead Sea Scrolls text')
+# Native-reference marker availability and catalogues are small shared app data.
+for path in sorted((src/'ancient-witness').rglob('*')):
+ if path.is_file():add(path.relative_to(src).as_posix(),'App & fonts')
+papyrus=src/'papyrus'
+papyrus_index=json.loads((papyrus/'data/index.json').read_text())
+assert papyrus_index['schema']==1 and papyrus_index['witnesses']
+for path in sorted(papyrus.iterdir()):
+ if path.is_file():add(path.relative_to(src).as_posix(),'App & fonts')
+add('papyrus/data/index.json','NT papyri text')
+for row in sorted(papyrus_index['witnesses'].values(),key=lambda x:x['file']):
+ path=row['file'];assert re.fullmatch(r'P[0-9]+\.json(?:\.gz)?',path) and hashlib.sha256((papyrus/'data'/path).read_bytes()).hexdigest()==row['sha256']
+ add('papyrus/data/'+path,'NT papyri text')
 # Optional local runtime, separate from large externally licensed model files.
 for p in ('root-model-files.mjs','root-model-ui.mjs'):add(p,'App & fonts')
 runtime_groups={
@@ -146,6 +158,7 @@ def concordance(f):return nt_read(f) or f['path']=='nt/concordance-index.json'
 def charts(f):return nt_read(f) or f['category']=='Charts, maps & plans'
 def scroll(f):return ot_read(f) or f['category']=='Scroll text'
 def dss(f):return ot_read(f) or f['category']=='Dead Sea Scrolls text'
+def papyri(f):return nt_read(f) or f['category']=='NT papyri text'
 definitions={
  'app':('App & fonts',boot),
  'nt-reading':('New Testament reading and study',nt_read),
@@ -155,7 +168,8 @@ definitions={
  'ot-reading':('MT & LXX reading and study',ot_read),
  'scroll':('Great Isaiah Scroll text',scroll),
  'dss':('Dead Sea Scrolls text',dss),
- 'nt':('Complete New Testament package',lambda f:concordance(f) or charts(f) or ntpart(f)),
+ 'papyri':('New Testament papyri text',papyri),
+ 'nt':('Complete New Testament package',lambda f:concordance(f) or charts(f) or ntpart(f) or papyri(f)),
  'ot':('Old Testament + Dead Sea Scrolls',lambda f:scroll(f) or dss(f) or (searchpart(f) and not ntpart(f))),
  'all':('Complete Bible',lambda f:True)
 }
