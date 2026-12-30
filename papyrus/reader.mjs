@@ -11,7 +11,9 @@ const safeName=/^[A-Za-z0-9._-]+\.json(?:\.gz)?$/;
 const isObject=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const sourceValid=s=>isObject(s)&&typeof s.name==='string'&&s.name.trim()&&typeof s.revision==='string'&&s.revision.trim()&&typeof s.license==='string'&&s.license.trim()&&typeof s.url==='string'&&/^https:\/\//i.test(s.url);
 const getSource=(idx,entry,doc)=>doc?.source??entry?.source??idx?.source;
-export const hasSurvivingLetters=g=>typeof g.surviving==='boolean'?g.surviving:Number.isFinite(g.counts?.survivingIdentifiable)?g.counts.survivingIdentifiable>0:(g.words??[]).some(w=>['clear','mixed','uncertain','variant'].includes(w.status)&&/[\u0370-\u03ff\u1f00-\u1fff]/u.test(w.original??''));
+export const isExplicitAbsence=g=>g.raw?.trim()==='-' && (g.words??[]).length>0 && g.words.every(w=>w.metadata?.negativeFlag===true && !(w.glyphs??[]).length);
+export const isMetadataOnly=g=>g.sourceDisplayPolicy==='metadata-only-primary-unadmitted'&&g.counts?.survivingIdentifiable===0;
+export const hasSurvivingLetters=g=>isExplicitAbsence(g)||isMetadataOnly(g)?false:typeof g.surviving==='boolean'?g.surviving:Number.isFinite(g.counts?.survivingIdentifiable)?g.counts.survivingIdentifiable>0:(g.words??[]).some(w=>['clear','mixed','uncertain','variant'].includes(w.status)&&/[\u0370-\u03ff\u1f00-\u1fff]/u.test(w.original??''));
 export function validatePapyrusIndex(x){
  if(x?.schema!==1||x.draft!==false||x.admitted!==true||!isObject(x.witnesses)||!isObject(x.verses))throw Error('Papyrus corpus is not a reviewed publication.');
  for(const [name,w] of Object.entries(x.witnesses)){
@@ -27,8 +29,9 @@ export function validatePapyrusWitness(x,name,entry,idx){
  if(Number.isInteger(entry.groups)&&entry.groups!==x.groups.length)throw Error('Witness group count mismatch: '+name);
  const groups=new Map();
  for(const g of x.groups){
-  if(typeof g.id!=='string'||groups.has(g.id)||!g.id.startsWith('papyrus/')||!Array.isArray(g.words)||!g.words.length||!isObject(g.reviewReceipt)||!hashPattern.test(g.reviewReceipt.finalSha256??'')||!hashPattern.test(g.reviewReceipt.reviewSHA256??'')||!g.reviewReceipt.reviewerProvenance||!g.reviewReceipt.adjudicatorProvenance||g.reviewReceipt.reviewerProvenance===g.reviewReceipt.adjudicatorProvenance||g.reviewReceipt.draft===true)throw Error('Unreviewed or duplicate source group: '+g.id);
+  if(typeof g.id!=='string'||groups.has(g.id)||!g.id.startsWith('papyrus/')||!Array.isArray(g.words)||(!g.words.length&&!isMetadataOnly(g))||!isObject(g.reviewReceipt)||!hashPattern.test(g.reviewReceipt.finalSha256??'')||!hashPattern.test(g.reviewReceipt.reviewSHA256??'')||!g.reviewReceipt.reviewerProvenance||!g.reviewReceipt.adjudicatorProvenance||g.reviewReceipt.reviewerProvenance===g.reviewReceipt.adjudicatorProvenance||g.reviewReceipt.draft===true)throw Error('Unreviewed or duplicate source group: '+g.id);
   if(g.nativeId!=null&&normalizeNativeId(g.nativeId)!==g.nativeId)throw Error('Invalid native reference: '+g.id);
+  if(g.sourceDisplayPolicy!=null&&(!isMetadataOnly(g)||!(g.corrections??[]).some(c=>c.variants?.some(v=>v.hand!==c.primaryHand&&v.words?.length))))throw Error('Invalid primary metadata hold: '+g.id);
   const ids=new Set();
   for(const w of g.words){
    if(typeof w.id!=='string'||ids.has(w.id)||!allowedStatus.has(w.status)||typeof w.original!=='string'||typeof w.transliteration!=='string')throw Error('Invalid/duplicate source word: '+g.id);
@@ -63,7 +66,7 @@ export function createPapyrusReader({base=new URL('./data/',import.meta.url),fet
  };
  const index=()=>idxPromise??=(load('index.json',expectedIndexSha256).then(validatePapyrusIndex).catch(err=>{idxPromise=null;throw err}));
  async function witness(name){const idx=await index(),entry=Object.hasOwn(idx.witnesses,name)&&idx.witnesses[name];if(!entry)throw Error('Unknown/unadmitted papyrus witness.');
-  if(!cache.has(name))cache.set(name,load(entry.file,entry.sha256,entry.bytes).then(x=>validatePapyrusWitness(x,name,entry,idx)).catch(err=>{cache.delete(name);throw err}));
+  if(!cache.has(name)){cache.clear();let pending;pending=load(entry.file,entry.sha256,entry.bytes).then(x=>validatePapyrusWitness(x,name,entry,idx)).catch(err=>{if(cache.get(name)===pending)cache.delete(name);throw err});cache.set(name,pending);}
   return cache.get(name);
  }
  async function matches(ref,{survivingOnly=true}={}){const i=await index();return (i.verses[normalizeNativeId(ref)]??[]).filter(x=>!survivingOnly||x.surviving);}
@@ -73,13 +76,15 @@ export function createPapyrusReader({base=new URL('./data/',import.meta.url),fet
 }
 const make=(d,t,text)=>{const n=d.createElement(t);if(text!==undefined)n.textContent=text;return n;};
 const wordDisplay=(w,layer)=>(layer==='original'?w.original:w.transliteration).replace(/\ufffd/g,'□');
-function mark(text,status){
+const unresolvedAbbreviation=text=>text==='[unresolved sacred abbreviation]';
+function mark(text,status,english=false){
+ if(english&&unresolvedAbbreviation(text))return '⟨unresolved sacred abbreviation⟩';
  if(!text)return status==='gap'?'[…]':'';
  // Source flags remain visible even when an editor's display omitted brackets.
  if(status==='gap')return /^\[.*\]$/u.test(text)||/[⋯…]/u.test(text)?text:'[…]' ;
  if(status==='reconstructed'&&!/^[\[⟦].*[\]⟧]$/u.test(text))return '['+text+']';
- if(status==='mixed'&&!/[\[\]⟦⟧?◌̣]/u.test(text))return '⟦'+text+'⟧';
- if(status==='uncertain'&&!/[?̣]/u.test(text))return text+' ⟨?⟩';
+ if(status==='mixed'&&(english?!/^⟦.*⟧$/u.test(text):!/[\[\]⟦⟧?◌̣]/u.test(text)))return '⟦'+text+'⟧';
+ if(status==='uncertain'&&(english?!/⟨\?⟩/u.test(text):!/[?̣]/u.test(text)))return text+' ⟨?⟩';
  return text;
 }
 function spanStatus(span,byId){
@@ -134,25 +139,45 @@ export function sourceNotice(doc,source,witness){
 }
 // The MES * and & events mark verse/line remnants in a lacuna. Do not
 // reconstruct unspecified boundary text or mistake source page breaks for words.
-export function papyrusLacunaPositions(g){
- const marks=new Set(),words=g.words;
+const isLacunaEvent=e=>(['*','&'].includes(e.marker)||['/','|','\\'].includes(e.marker)&&Number.isInteger(e.count)&&e.count>=0)&&Array.isArray(e.sourceOffset);
+// Bare line/column/page transitions have no lexical or lacuna meaning.
+// Keep their source IDs in evidence and correction notes, not as clickable text.
+const isPureLayout=w=>w.status==='gap'&&!(w.glyphs??[]).length&&(w.events??[]).length>0&&w.events.every(e=>['/','|','\\'].includes(e.marker)&&e.count==null)&&!(w.metadata?.negativeFlag);
+function lacunaLayout(g){
+ const marks=new Set(),inside=new Map(),words=g.words;
  for(const [i,w] of words.entries()){
   const glyphs=w.glyphs??[],first=glyphs[0]?.sourceOffset?.[0],last=glyphs.at(-1)?.sourceOffset?.[1];
   for(const e of w.events??[]){
-   if(!(['*','&'].includes(e.marker)||['/','|','\\'].includes(e.marker)&&Number.isInteger(e.count)&&e.count>=0)||!Array.isArray(e.sourceOffset))continue;
+   if(!isLacunaEvent(e))continue;
    const at=e.sourceOffset[0];
    if(first===undefined||at<first)marks.add(i);
    else if(last===undefined||at>=last)marks.add(i+1);
-   else throw Error('Lacuna inside a source glyph sequence requires explicit editorial segmentation: '+w.id);
+   else {if(!inside.has(i))inside.set(i,new Set());inside.get(i).add(at);}
   }
  }
- return [...marks].sort((a,b)=>a-b);
+ return {bounds:[...marks].sort((a,b)=>a-b),inside};
+}
+export function papyrusLacunaPositions(g){return lacunaLayout(g).bounds;}
+const romanGlyphs=Object.fromEntries([..."αβγδεζηθικλμνξοπρσςτυφχψω"].map((c,i)=>[c,"a b g d e z ē th i k l m n x o p r s s t u ph ch ps ō".split(' ')[i]]));
+Object.assign(romanGlyphs,{'ϛ':'stigma','ϟ':'koppa','⳨':'⳨','ϗ':'kai','\ue001':'mou','¯':'ⁿ','͵':'͵','�':'…'});
+function formatGlyphs(w,glyphs,layer){
+ let text='',previous='';
+ for(const g of glyphs){const condition=w.metadata?.allSupplied?'missing':g.condition;let t=layer==='transliteration'?(romanGlyphs[g.char]??g.char):g.char;if(layer==='original'&&(w.metadata?.nomenSacrum||w.metadata?.numericAbbreviation)&&g.char!=='¯')t+='\u0305';if(condition==='damaged')t=[...t].map(c=>/\p{L}/u.test(c)?c+'\u0323':c).join('');if(condition==='missing'&&previous!=='missing')text+='[';if(condition!=='missing'&&previous==='missing')text+=']';text+=t;previous=condition;}
+ if(previous==='missing')text+=']';return text.replace(/\ufffd/g,'□');
+}
+function glyphSegments(w,positions,layer){
+ const points=[...positions].sort((a,b)=>a-b),parts=Array.from({length:points.length+1},()=>[]);
+ for(const g of w.glyphs)parts[points.filter(x=>x<g.sourceOffset[0]).length].push(g);
+ if(parts.some(x=>x.length===0))throw Error('Ambiguous source gap segmentation: '+w.id);
+ // The same immutable glyph list must reproduce the previous display before we permit segmentation.
+ if(formatGlyphs(w,w.glyphs,layer)!==wordDisplay(w,layer))throw Error('Glyph rendering mismatch: '+w.id);
+ return parts.map(part=>{const c=part.map(x=>w.metadata?.allSupplied?'missing':x.condition);const status=c.every(x=>x==='missing')?'reconstructed':c.some(x=>x==='missing')?'mixed':c.some(x=>x!=='present')||w.metadata?.questionable?'uncertain':'clear';return {text:formatGlyphs(w,part,layer),status};});
 }
 // Each segment is ordered by physical source location. A translation may
 // reorder words inside a segment, but must never merge across a lacuna.
 // Distinct consecutive * and & flags at one boundary are one visual lacuna.
 export function papyrusLayerRows(g,layer){
- const words=g.words,byId=new Map(words.map((w,i)=>[w.id,{word:w,index:i}])),bounds=papyrusLacunaPositions(g),inner=bounds.filter(n=>n>0&&n<words.length),segment=i=>inner.filter(n=>n<=i).length;
+ const words=g.words,byId=new Map(words.map((w,i)=>[w.id,{word:w,index:i}])),{bounds,inside}=lacunaLayout(g),inner=bounds.filter(n=>n>0&&n<words.length),segment=i=>inner.filter(n=>n<=i).length;
  const corrections=correctionDescriptions(g);
  const correctionNote=ids=>corrections.filter(c=>c.ids.some(id=>ids.includes(id))).map(c=>c.text).join(' · ');
  const spans=layer==='original'||layer==='transliteration'
@@ -160,10 +185,19 @@ export function papyrusLayerRows(g,layer){
   :(g[layer]??[]).map(v=>({...v,status:spanStatus(v,new Map(words.map(w=>[w.id,w]))),note:[v.note,correctionNote(v.nodes)].filter(Boolean).join(' · '),after:spacing(v)}));
  const segments=Array.from({length:inner.length+1},()=>[]);
  for(const span of spans){
-  const slots=span.nodes.map(id=>byId.get(id)?.index);if(!slots.length||slots.some(n=>n===undefined))throw Error('Invalid lacuna-aligned source span: '+g.id);
+  const slots=span.nodes.map(id=>byId.get(id)?.index);if(slots.length&&slots.every(i=>i!==undefined&&isPureLayout(words[i]))){if(span.text)throw Error('Nonlexical layout token has a lexical rendering: '+g.id);continue;}if(!slots.length||slots.some(n=>n===undefined))throw Error('Invalid lacuna-aligned source span: '+g.id);
   const a=segment(Math.min(...slots)),b=segment(Math.max(...slots));
   if(a!==b)throw Error('Translation span crosses a source lacuna; split the source alignment before publication: '+g.id+' '+layer);
-  segments[a].push(span);
+  const intraword=slots.filter(n=>inside.has(n));
+  if(intraword.length){
+   if(slots.length!==1)throw Error('Translation span crosses an internal-word source lacuna: '+g.id+' '+layer);
+   const i=intraword[0],w=words[i];
+   const note='Source explicitly skips physical material within this word; the reconstructed lexical reading is provisional and does not assert continuous surviving text.';
+   if(layer==='original'||layer==='transliteration'){
+    const parts=glyphSegments(w,inside.get(i),layer);
+    parts.forEach((part,j)=>{if(j)segments[a].push({gap:true});segments[a].push({...span,...part,note:[span.note,note].filter(Boolean).join(' · ')});});
+   }else {segments[a].push({...span,note:[span.note,note].filter(Boolean).join(' · ')});segments[a].push({gap:true,intraword:true});}
+  } else segments[a].push(span);
  }
  const rows=[];if(bounds.includes(0))rows.push({gap:true});
  for(const [i,segmentRows] of segments.entries()){
@@ -187,7 +221,9 @@ export function renderPapyrusGroup(root,g,{layers=papyrusLayers,source,showRefer
  root.replaceChildren();root.classList.add('db-papyrus-group');root.dataset.papyrusGroup=g.id;
  const name=g.witness??g.id.split('/')[2],headingText=heading??(name+(showReference?' · '+(g.reference||nativeLabel(g.nativeId)||'Physical fragment'):''));
  if(headingText)root.append(make(doc,'h3',headingText));
- if(!hasSurvivingLetters(g))root.append(make(doc,'p','No surviving identifiable letters in this group. Any bracketed words are editorial restoration.'));
+ if(isExplicitAbsence(g))root.append(make(doc,'p','Source explicitly marks this passage absent. This is not a reconstruction or a claim about the base edition.'));
+ else if(isMetadataOnly(g))root.append(make(doc,'p','No surviving primary text admitted here. Later scribal evidence is recorded separately in the notes.')); 
+ else if(!hasSurvivingLetters(g))root.append(make(doc,'p','No surviving identifiable letters in this group. Any bracketed words are editorial restoration.'));
  const registry=new Map(),metadata=make(doc,'output');metadata.className='db-papyrus-word-note';metadata.hidden=true;metadata.setAttribute('aria-live','polite');
  let activeButton=null,kind=null;
  const clear=()=>{for(const e of root.querySelectorAll('.db-papyrus-active'))e.classList.remove('db-papyrus-active');activeButton=null;kind=null;metadata.textContent='';metadata.hidden=true;};
@@ -198,9 +234,9 @@ export function renderPapyrusGroup(root,g,{layers=papyrusLayers,source,showRefer
   if(b.dataset.sourceNote)notes.push(b.dataset.sourceNote);
   if(notes.length){metadata.textContent=notes.join(' | ');metadata.hidden=false;}
  }
- function word(text,ids,status,note=''){
-  const b=make(doc,'button',mark(text,status));b.type='button';b.className='db-papyrus-token papyrus-'+status;b.dataset.sourceNodes=ids.join(' ');b.dataset.sourceNote=note||'';
-  b.title=[statuses[status],note].filter(Boolean).join(' · ');b.setAttribute('aria-label',b.textContent+' — '+statuses[status]);
+ function word(text,ids,status,note='',english=false){
+  const b=make(doc,'button',mark(text,status,english));b.type='button';b.className='db-papyrus-token papyrus-'+status;b.dataset.sourceNodes=ids.join(' ');b.dataset.sourceNote=note||'';
+  const editorial=english&&unresolvedAbbreviation(text);if(editorial)b.classList.add('papyrus-editorial-label');b.title=[editorial?'Editorial non-translation label; source signs identifiable, expansion unresolved':statuses[status],note].filter(Boolean).join(' · ');b.setAttribute('aria-label',b.textContent+' — '+(editorial?'Editorial non-translation label':statuses[status]));
   for(const id of ids){if(!registry.has(id))registry.set(id,[]);registry.get(id).push(b);}
   let pointer='';
   b.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'&&e.pointerType!=='pen'&&kind!=='touch'){state.set({button:b,clear});highlight(ids,b,'hover')}});
@@ -216,14 +252,14 @@ export function renderPapyrusGroup(root,g,{layers=papyrusLayers,source,showRefer
   const s=make(doc,'section');s.dataset.papyrusLayer=layer;s.hidden=!layers.includes(layer);
   const label=make(doc,'small',layerLabels[layer]),p=make(doc,'p');label.className='db-papyrus-label';p.className='db-papyrus-line';
   if(layer==='original')p.lang='grc';else if(layer==='transliteration')p.lang='grc-Latn';
-  const gap=()=>{const n=make(doc,'span','[…]');n.className='db-papyrus-lacuna';n.title='Source marks missing material or skipped physical units at this boundary.';return n;};
-  const rows=papyrusLayerRows(g,layer);
+  const gap=row=>{const n=make(doc,'span',row.intraword?'[gap inside source word]':'[…]');n.className='db-papyrus-lacuna';n.title=row.intraword?'Physical gap inside the corresponding Greek word, not an inferred English word boundary.':'Source marks missing material or skipped physical units at this boundary.';return n;};
+  const rows=isExplicitAbsence(g)||isMetadataOnly(g)?[]:papyrusLayerRows(g,layer);
   for(const [i,row] of rows.entries()){
-   if(row.gap)p.append(gap());
-   else p.append(word(row.text,row.nodes,row.status,row.note??''));
+   if(row.gap)p.append(gap(row));
+   else p.append(word(row.text,row.nodes,row.status,row.note??'',layer==='literal'||layer==='direct'));
    if(i<rows.length-1)p.append(doc.createTextNode(row.gap||rows[i+1].gap?' ':row.after??' '));
   }
-  if(!rows.length)p.textContent='No translatable surviving words in this source group.';
+  if(!rows.length)p.textContent=isExplicitAbsence(g)?'— Source marks absent':isMetadataOnly(g)?'— Primary text not admitted':'No translatable surviving words in this source group.';
   s.append(label,p);root.append(s);
  }
  root.append(metadata);
@@ -232,10 +268,10 @@ export function renderPapyrusGroup(root,g,{layers=papyrusLayers,source,showRefer
   const loc=location(g);if(loc)notes.append(make(doc,'p',loc));
   notes.append(make(doc,'p','Source group: '+g.id),make(doc,'p','Native reference: '+(g.nativeId??'No native verse label')+'. Reference labels are navigation aids, not ancient verse numbering.'));
   const raw=make(doc,'details');raw.append(make(doc,'summary','Raw source notation'),make(doc,'pre',g.raw??g.words.map(w=>w.raw??w.original).join(' ')));notes.append(raw);
-  notes.append(make(doc,'p','[ ] = editorially reconstructed text; […] = lacuna without supplied words; ⟦ ⟧ = mixed surviving/restored material; ⟨?⟩ or under-dot = uncertain reading. □ = unreadable character in the source transcription. Source abbreviations and corrections are kept distinct (hover/focus/tap for details).'));
+  notes.append(make(doc,'p','[ ] = editorially reconstructed text; […] = lacuna without supplied words; ⟨unresolved sacred abbreviation⟩ = editorial non-translation label, no inferred expansion; ⟦ ⟧ = mixed surviving/restored material; ⟨?⟩ or under-dot = uncertain reading. □ = unreadable character in the source transcription. Source abbreviations and corrections are kept distinct (hover/focus/tap for details).'));
   if(g.physical?.notes)notes.append(make(doc,'p',Array.isArray(g.physical.notes)?g.physical.notes.join(' · '):String(g.physical.notes)));
   if(g.translationNote)notes.append(make(doc,'p',g.translationNote));
-  for(const c of correctionDescriptions(g))notes.append(make(doc,'p','Scribal variation: '+c.text));
+  for(const c of correctionDescriptions(g))notes.append(make(doc,'p',(isMetadataOnly(g)?'Raw later-state source notation (not separately translated or reviewed): ':'Scribal variation: ')+c.text));
   for(const n of g.notes??[])if(typeof n==='string')notes.append(make(doc,'p',n));
   notes.append(make(doc,'p','Source-based AI translation review and reconciliation; not human scholarly certification. The source witness is not filled with SBLGNT text.'));
   if(source)notes.append(sourceNotice(doc,source,name));
@@ -244,7 +280,9 @@ export function renderPapyrusGroup(root,g,{layers=papyrusLayers,source,showRefer
  return root;
 }
 export function resolveWitnessSource(index,witnessData){return getSource(index,index.witnesses[witnessData.witness],witnessData);}
-export function publicationCorrectionNotes(g){return correctionDescriptions(g).map(c=>'Scribal variation: '+c.text);}
+export function publicationCorrectionNotes(g){return correctionDescriptions(g).map(c=>(isMetadataOnly(g)?'Raw later-state source notation (not separately translated or reviewed): ':'Scribal variation: ')+c.text);}
 export function publicationValues(g){
- return papyrusLayers.map(layer=>{const rows=papyrusLayerRows(g,layer);return rows.map((r,i)=>(r.gap?'[…]':mark(r.text,r.status))+(i===rows.length-1?'':r.gap||rows[i+1].gap?' ':r.after??' ')).join('')});
+ if(isExplicitAbsence(g))return papyrusLayers.map(()=>'— Source marks absent');
+ if(isMetadataOnly(g))return papyrusLayers.map(()=>'— Primary text not admitted');
+ return papyrusLayers.map(layer=>{const rows=papyrusLayerRows(g,layer);return rows.map((r,i)=>(r.gap?(r.intraword?'[gap inside source word]':'[…]'):mark(r.text,r.status,layer==='literal'||layer==='direct'))+(i===rows.length-1?'':r.gap||rows[i+1].gap?' ':r.after??' ')).join('')});
 }

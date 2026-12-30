@@ -1,5 +1,5 @@
 /* Generated inventory digest is substituted by prepare-core.py; not a wildcard cache. */
-const PIN='8de87004e1196ad85c604694bccd2edef93866c0fcc623fb13ebdeea2c0f1744', VERSION='0.3.99';
+const PIN='b28bd4adf500aadd3e04f113b2cde2e2a33b2f19d8ea6b03964cf1e3681884e3', VERSION='0.3.100';
 const BASE=self.registration.scope,PREF='directbible-offline-selection-v1',SELECTION=new URL('offline-selection.json',BASE).href,CACHE='directbible-root-'+VERSION+'-'+PIN.slice(0,16),INV=new URL('offline-inventory.json',BASE).href;
 const SCOPE=new URL(BASE);
 function inScope(value){try{const u=new URL(value);return u.origin===SCOPE.origin&&u.pathname.startsWith(SCOPE.pathname)}catch{return false}}
