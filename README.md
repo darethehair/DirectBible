@@ -6,7 +6,9 @@
 
 **66 books · 1,189 chapters · Hebrew, Aramaic and Greek**
 
-**Current verified live version: v0.3.101** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/178fb397fc79869e37158c209b5289f2498b2b65)
+**Current verified live version: v0.3.102** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/5c1e7e2eaa9492d7251d3a67f47b76b83ddec0e6)
+
+**Shipped and verified v0.3.102:** 11 individually admitted historical/current photographs and 11 thumbnails across P1, P20, P29, P37, P46 and P52; 89 contextual groups and 48 independently reviewed source-word areas, 29,402,360 media bytes in the separate optional photo package. All 88 eligible textual witnesses preserved; the remaining 82 have no locally admitted photographs, not a claim that none can be obtained. P27 and disputed or inaccessible modern photographs remain held. Text-only exports. English formatting changes deferred to a separate release; existing native reader and Scroll presentation preserved.
 
 **Shipped and verified v0.3.101:** Nine rights-cleared photo sides across P20, P37, P46 and P52 (79 contextual groups, 41 independently reviewed word areas), optional dynamic verse context and independently verified word highlighting where available, accessible full-photo catalogue profiles, visible P-number/name identifiers, and a separate offline photograph package. [Photograph rights and coverage](docs/PAPYRUS-PHOTO-RIGHTS.md). No base Scripture, audio, or original source changes.
 
@@ -285,3 +287,6 @@ Created by Darethehair with assistance from ChatGPT.
 
 
 **v0.3.101 verified release evidence:** [Exact bounded run 52794936519](https://github.com/darethehair/DirectBible/actions/runs/52794936519) cancelled at its 20-minute cap after native and compressed readers, EPUB and streaming checks passed. The authenticated native (4,449) and compressed (4,452) stage files and all 2,554 offline inventory entries matched exact hosted evidence. Remaining unchanged browser assertions passed with a physically closed offline boundary, followed by manifest, ZIP installation and installed-release validation (4,578 files). Same Playwright 1.56.1 and Chromium 141.0.7390.37; local runtime Node 24.24.0/Python 3.12.16 versus hosted Node 22.23.5/Python 3.12.3. Owner explicitly approved this combined verification exception, not hosted success or standing evidence reuse. Local interface SHA-256 `4fe6575dc81bfa8c6c09afc5619036710ca3fcf239ec50c31ee8f6e89a5a4ea9`; source `178fb397fc79869e37158c209b5289f2498b2b65` tree `646822b7da2a6770b69ed0d92b9493b657f8767f`; public `9763dee9de80a3f13f39fc59939ac2044057ea16` tree `a0db96ef10f1306b7645218fdcd27cce9ec2c1fb`; [Pages 52809237317](https://github.com/darethehair/DirectBible/actions/runs/52809237317) passed and 29 ordinary HTTPS paths verified. No cold fallback, protected Scripture or audio changes.
+
+
+[Verified v0.3.102 release evidence](https://github.com/darethehair/DirectBible/blob/main/docs/DEVELOPER-HANDOFF.md) · [Bounded gate](https://github.com/darethehair/DirectBible/actions/runs/52828930235) · [Pages deployment](https://github.com/darethehair/DirectBible/actions/runs/52833439161).
