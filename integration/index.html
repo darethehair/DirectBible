@@ -5911,7 +5911,7 @@ function applyRoute(){
   active=key;locations[key]=urls[key]+nativeHash;applyTheme();
   for(const id of ['nt','ot'])document.getElementById(id).setAttribute('aria-pressed',String(id===key));
   const display=parseRouteDisplay(q,key);storeRouteDisplay(display,key);
-  routePending={serial,key,view,ref,display,scroll,dss:key==='ot'&&/^(Genesis|Psalms)\s/i.test(ref)&&(q.has('dss')||q.has('dsslayers'))?q.toString():null,oldDoc:reader.contentDocument,deadline:Date.now()+60000};
+  routePending={serial,key,view,ref,display,scroll,dss:key==='ot'&&/^(Genesis|Psalms)\s/i.test(ref)&&(q.has('dss')||q.has('dsslayers')||q.has('reading')||q.has('dssonly'))?q.toString():null,oldDoc:reader.contentDocument,deadline:Date.now()+60000};
   nativeReplace(locations[key]);
  }finally{routeApplying=false}
 }

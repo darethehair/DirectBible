@@ -8,7 +8,7 @@ let observer,mounted=new Map(),scheduled=false,generation=0,previous='',requeste
 let incoming=new URLSearchParams();try{incoming=new URLSearchParams(doc.documentElement.dataset.dbDssRoute||'')}catch{}
 const state=dssState(incoming);delete doc.documentElement.dataset.dbDssRoute;
 const native=doc.getElementById('reading-mode');
-let only=false;try{only=incoming.has('dss')?incoming.get('dssonly')==='on':localStorage.getItem('directbible.dss.only')==='1'}catch{}
+let only=false;try{only=incoming.has('dss')||incoming.has('reading')||incoming.has('dssonly')?incoming.get('dssonly')==='on':localStorage.getItem('directbible.dss.only')==='1'}catch{}
 only=state.enabled&&only;
 let controls,reading,choose,status,enabled,layerSet,notice,allChoices=[],active=false,applying=false;
 const picks={};
