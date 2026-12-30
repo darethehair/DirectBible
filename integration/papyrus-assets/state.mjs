@@ -28,6 +28,6 @@ export function appendPapyrusRoute(q,state){
 export function papyrusHref(id,state){
  const native=normalizeNativeId(id);if(!native)return null;
  const q=appendPapyrusRoute(new URLSearchParams(),state);
- return '#'+native+(q.size?'?'+q:'');
+ return '#'+native.replace(/^nt\/([123])(?=[a-z])/,'nt/$1-')+(q.size?'?'+q:'');
 }
 export function nativeLabel(id){let m=normalizeNativeId(id)?.split('/');if(!m)return '';const b=m[1].replace(/^(\d)([a-z])/,(_,n,c)=>n+' '+c.toUpperCase());return b[0].toUpperCase()+b.slice(1)+' '+m[2]+':'+m[3]}

@@ -77,10 +77,10 @@ export function renderPapyrusPublication(doc,parent,data,{layers=papyrusLayers,g
 }
 // Keeps manuscript choices independent of Greek NT selection and only exposes
 // them when the current native reference has surviving indexed evidence.
-export function mountPapyrusPublicationControls({anchor,input,corpus=createPapyrusReader(),selectedWitness='',selectedOnly=false,onChange=()=>{}}){
+export function mountPapyrusPublicationControls({anchor,input,corpus=createPapyrusReader(),selectedWitness='',selectedOnly=false,baseControl=null,onChange=()=>{}}){
  const doc=anchor.ownerDocument,box=el(doc,'div');box.id='db-papyrus-publication-controls';box.hidden=true;
- const base=el(doc,'input');base.type='checkbox';base.checked=!selectedOnly;base.id='db-papyrus-publication-base';
- const baseLabel=el(doc,'label','');baseLabel.append(base,' Greek NT');box.append(baseLabel);
+ const base=baseControl??el(doc,'input');base.type='checkbox';base.disabled=false;base.checked=!selectedOnly;base.id='db-papyrus-publication-base';
+ const baseLabel=baseControl?.closest('label')??el(doc,'label','');if(!baseControl)baseLabel.append(base,' Greek NT');box.append(baseLabel);
  const enabled=el(doc,'input');enabled.type='checkbox';enabled.id='db-papyrus-publication-enabled';enabled.checked=isPapyrusWitness(selectedWitness);
  const enLabel=el(doc,'label','');enLabel.append(enabled,' Ancient papyrus text — one witness');box.append(enLabel);
  const pick=el(doc,'select');pick.id='db-papyrus-publication-witness';pick.setAttribute('aria-label','Papyrus witness');
@@ -92,7 +92,7 @@ export function mountPapyrusPublicationControls({anchor,input,corpus=createPapyr
  let serial=0,available=[],ids=[],ready=false,desired=selectedWitness;
  function reflected(){pickLabel.hidden=scopeLabel.hidden=!enabled.checked;pick.disabled=scope.disabled=!enabled.checked||!ready;onChange();}
  async function refresh(){
-  const token=++serial;ready=false;pick.disabled=true;
+  const token=++serial;ready=false;pick.disabled=true;box.dataset.ready='false';box.dataset.target=input.value.trim();
   try{
    const nextIds=await publicationNativeIds(input.value);const nextAvailable=await corpus.choices(nextIds);if(token!==serial)return;ids=nextIds;available=nextAvailable;ready=true;
    box.hidden=!available.length&&!enabled.checked;pick.replaceChildren();
@@ -103,7 +103,7 @@ export function mountPapyrusPublicationControls({anchor,input,corpus=createPapyr
    else if(enabled.checked){enabled.checked=false;base.checked=true;desired='';}
    status.textContent=available.length?'Text only; no absent words are supplied.':'No surviving papyrus text available for this selection.';
   }catch(e){if(token!==serial)return;available=[];ids=[];enabled.checked=false;base.checked=true;box.hidden=true;status.textContent=e.message;}
-  reflected();
+  box.dataset.ready='true';reflected();
  }
  input.addEventListener('input',refresh);enabled.onchange=()=>{if(!enabled.checked)base.checked=true;else if(!pick.value&&available.length)pick.value=available[0];desired=pick.value;reflected();};
  base.onchange=()=>{if(!base.checked&&!enabled.checked){base.checked=true;}reflected();};

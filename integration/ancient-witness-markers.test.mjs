@@ -37,6 +37,12 @@ export async function verifyAncientMarkers(b,base){const contexts=[];try{
  await p.locator('#db-christ-chart article[data-native-id]').first().waitFor({timeout:30000});
  await p.locator('#db-christ-chart .db-ancient-marker').first().waitFor();
  assert.equal(await p.locator('#db-christ-chart .db-ancient-marker').count(),3);
+ // New catalogue profiles must open the unified root, not the compact native data ID slug.
+ await p.goto(base+'#charts/manuscripts/p117');
+ const catalogue=p.locator('#db-biblical-manuscripts:visible');await catalogue.waitFor();
+ const comparator=catalogue.locator('a[href="#nt/2-corinthians/7/6-11"]');await comparator.waitFor();await comparator.click();
+ await f.locator('#rangeView:visible').waitFor({timeout:30000});
+ await p.goto(base+'#nt/2corinthians/7/6');await f.locator('#reference').getByText('2 Corinthians 7:6',{exact:true}).waitFor({timeout:30000});
  await p.close();
  const mobileContext=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});contexts.push(mobileContext);const mobile=await mobileContext.newPage();
  await mobile.goto(base+'#ot/genesis/1/2?reading=parallel&dss=off');f=mobile.frameLocator('#reader');

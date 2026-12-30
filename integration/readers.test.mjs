@@ -1680,9 +1680,16 @@ self.onmessage=({data:d})=>{
    const sourcesGroup=dialog.locator("#db-publication-sources");
    const ntEdition=dialog.getByLabel("Greek NT",{exact:true});
    if(await ntEdition.count()){
-     assert.equal(await ntEdition.isChecked(),true,"The only NT edition must always be included");
-     assert.equal(await ntEdition.isVisible(),false,"Users should not need to select the sole NT edition");
-     assert.equal(await sourcesGroup.isVisible(),/^Bible$/i.test(reference),"NT source group is only needed for whole-Bible export");
+     assert.equal(await ntEdition.count(),1,"Greek NT must be represented by one checkbox");
+     const papyri=dialog.locator('#db-papyrus-publication-controls');
+     await papyri.waitFor({state:'attached'});
+     await papyri.evaluate(async (box,target)=>{const end=Date.now()+15000;while(box.dataset.ready!=='true'||box.dataset.target!==target){if(Date.now()>end)throw Error('Papyrus publication choices did not settle for '+target);await new Promise(r=>setTimeout(r,50));}},reference.trim());
+     assert.equal(await ntEdition.isChecked(),true,"Native NT is included by default");
+     const response=await fetch(root+'papyrus/data/index.json');assert.ok(response.ok,'verified papyri index');const corpus=await response.json();
+     const m=/^(.+?) (\d+)(?::(\d+))?(?:-(\d+))?$/.exec(reference);
+     const expectedWitness=!!m&&Object.entries(corpus.verses).some(([id,matches])=>{const [_,book,c,v]=id.split('/');if(book!==m[1].toLowerCase().replace(/\s/g,'')||!matches.some(x=>x.surviving))return false;return m[3]?(+c===+m[2]&&+v>=+m[3]&&+v<=+(m[4]||m[3])):(+c>=+m[2]&&+c<=+(m[4]||m[2]));});
+     if(expectedWitness){assert.equal(await papyri.isVisible(),true);assert.equal(await ntEdition.isVisible(),true);assert.equal(await sourcesGroup.isVisible(),true);assert.equal(await papyri.locator('#db-papyrus-publication-enabled').isChecked(),false,"No papyrus should be implicitly selected");}
+     else{assert.equal(await ntEdition.isVisible(),false);assert.equal(await sourcesGroup.isVisible(),/^Bible$/i.test(reference),"NT source group only appears for whole Bible or eligible papyrus");}
    }else{
      assert.equal(await sourcesGroup.isVisible(),true,"OT source options are independently grouped");
      assert.ok(await sourcesGroup.getByLabel("Hebrew/Aramaic MT",{exact:true}).count());
@@ -1732,9 +1739,16 @@ self.onmessage=({data:d})=>{
    const sourcesGroup=dialog.locator("#db-publication-sources");
    const ntEdition=dialog.getByLabel("Greek NT",{exact:true});
    if(await ntEdition.count()){
-     assert.equal(await ntEdition.isChecked(),true,"The only NT edition must always be included");
-     assert.equal(await ntEdition.isVisible(),false,"Users should not need to select the sole NT edition");
-     assert.equal(await sourcesGroup.isVisible(),/^Bible$/i.test(reference),"NT source group is only needed for whole-Bible export");
+     assert.equal(await ntEdition.count(),1,"Greek NT must be represented by one checkbox");
+     const papyri=dialog.locator('#db-papyrus-publication-controls');
+     await papyri.waitFor({state:'attached'});
+     await papyri.evaluate(async (box,target)=>{const end=Date.now()+15000;while(box.dataset.ready!=='true'||box.dataset.target!==target){if(Date.now()>end)throw Error('Papyrus publication choices did not settle for '+target);await new Promise(r=>setTimeout(r,50));}},reference.trim());
+     assert.equal(await ntEdition.isChecked(),true,"Native NT is included by default");
+     const response=await fetch(root+'papyrus/data/index.json');assert.ok(response.ok,'verified papyri index');const corpus=await response.json();
+     const m=/^(.+?) (\d+)(?::(\d+))?(?:-(\d+))?$/.exec(reference);
+     const expectedWitness=!!m&&Object.entries(corpus.verses).some(([id,matches])=>{const [_,book,c,v]=id.split('/');if(book!==m[1].toLowerCase().replace(/\s/g,'')||!matches.some(x=>x.surviving))return false;return m[3]?(+c===+m[2]&&+v>=+m[3]&&+v<=+(m[4]||m[3])):(+c>=+m[2]&&+c<=+(m[4]||m[2]));});
+     if(expectedWitness){assert.equal(await papyri.isVisible(),true);assert.equal(await ntEdition.isVisible(),true);assert.equal(await sourcesGroup.isVisible(),true);assert.equal(await papyri.locator('#db-papyrus-publication-enabled').isChecked(),false,"No papyrus should be implicitly selected");}
+     else{assert.equal(await ntEdition.isVisible(),false);assert.equal(await sourcesGroup.isVisible(),/^Bible$/i.test(reference),"NT source group only appears for whole Bible or eligible papyrus");}
    }else{
      assert.equal(await sourcesGroup.isVisible(),true,"OT source options are independently grouped");
      assert.ok(await sourcesGroup.getByLabel("Hebrew/Aramaic MT",{exact:true}).count());

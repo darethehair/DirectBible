@@ -101,7 +101,17 @@ export async function verifyReaderGestures(browser,root){
    await a.p.waitForFunction(before=>document.querySelector('#reader')?.contentWindow?.scrollY>before+20,vertical.before,{timeout:10000});
    assert.equal(a.p.url(),initial,'vertical chapter scrolling must not navigate');
    await align(a.surface);const fresh=await pos(a.surface);
-   await swipe(a.p,fresh.x+67,fresh.y,-140,2);await expectRoute(a.p,new RegExp('#'+ed+'/'+book+'/3(?:[?]|$)'));
+   // Source/connection markers extend the inline verse controls. A fixed
+   // coordinate can land on a button (which correctly blocks swipes).
+   // Choose real, visible compact prose and preserve the same gesture distance.
+   const start=await a.p.evaluate(({x,y})=>{const f=document.querySelector('#reader'),r=f.getBoundingClientRect(),d=f.contentDocument,selector='#compactReading,#compact-prose',area=d.querySelector(selector);if(!area?.getClientRects().length)return null;
+    const interactive='a,button,input,select,textarea,label,summary,details,dialog,[role=button],[role=dialog],img,svg,canvas';
+    const boxes=[...area.querySelectorAll(interactive)].filter(e=>e.getClientRects().length).map(e=>e.getBoundingClientRect());
+    // Chromium touch-target adjustment can retarget a tap to a nearby button
+    // even when elementFromPoint identifies prose. Keep a real clearance.
+    let best=null;for(let yy=Math.max(90,y-40);yy<Math.min(innerHeight-40,y+260);yy+=10)for(let xx=180;xx<innerWidth-35;xx+=12){const px=xx-r.x,py=yy-r.y,t=d.elementFromPoint(px,py);if(!t||!area.contains(t)||t.closest(interactive))continue;const clearance=Math.min(1000,...boxes.map(b=>Math.hypot(Math.max(b.left-px,0,px-b.right),Math.max(b.top-py,0,py-b.bottom))));if(clearance>=35&&(!best||clearance>best.clearance))best={x:xx,y:yy,clearance};}return best;},{x:fresh.x+67,y:fresh.y});
+   assert.ok(start,'A visible noninteractive compact Scripture point is required');
+   await swipe(a.p,start.x,start.y,-140,2);await expectRoute(a.p,new RegExp('#'+ed+'/'+book+'/3(?:[?]|$)'));
    await a.p.close();console.log(ed,'PASS swipe follows chapter navigation in compact mode');
   }
   const a=await open(touch,'#ot/isaiah/1/2?witnesses=mt,lxx,scroll&scrollphoto=on','ot');
