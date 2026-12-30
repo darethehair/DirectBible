@@ -43,6 +43,13 @@ async function assertResultsRestored(p,d,before){
  const {same,scroll,...actual}=after,{scroll:priorScroll,...expected}=before;
  assert.deepEqual(actual,expected);
 }
+// Test-only stabilization: check the exact native reference text node, not its appended connection buttons.
+async function waitNtReference(p,f,label){
+ const target=f.locator('#studyView:not([hidden]) #verseCard #reference');
+ await target.waitFor({state:'visible',timeout:30000});
+ await p.waitForFunction(expected=>document.querySelector('#reader')?.contentDocument?.querySelector('#studyView:not([hidden]) #verseCard #reference')?.firstChild?.textContent?.trim()===expected,label,{timeout:30000});
+ assert.equal(await target.evaluate(n=>n.firstChild?.textContent?.trim()),label);
+}
 async function backFromResult(p,d,before){
  await p.goBack();await assertResultsRestored(p,d,before);
 }
@@ -83,7 +90,7 @@ export async function verifyUnifiedSearch(b,root){
   await backFromResult(p,d,beforeLXX);
   await dismissed(p,d,'Done');
   // A newly opened modal can be cancelled without leaving a misleading Back step.
-  await f.locator('#verseCard').getByText('Matthew 1:23',{exact:true}).first().waitFor({timeout:30000});
+  await waitNtReference(p,f,'Matthew 1:23');
   const ntSettings=f.locator('#db-settings');if(!await ntSettings.evaluate(x=>x.open))await ntSettings.locator(':scope > summary').click();
   // Wait for the ordinary reader's full shareable route to settle before
   // opening the modal. A rendered verse alone can precede the asynchronous
@@ -111,8 +118,7 @@ export async function verifyUnifiedSearch(b,root){
   const ntLink=d.locator('.ws-card').nth(5).getByRole('link');
   const ntLabel=(await ntLink.innerText()).split(' · ')[0];
   const beforeNT=await savedResults(p,d,ntLink);
-  const ntVerse=f.locator('#verseCard').getByText(ntLabel,{exact:true}).first();
-  await ntVerse.waitFor({timeout:30000});
+  await waitNtReference(p,f,ntLabel);
   await p.waitForFunction(()=>!routePending,null,{timeout:30000});
   await backFromResult(p,d,beforeNT);
   assert.ok(await d.getByText('41–80 of 582',{exact:true}).isVisible(),'paged results retained');

@@ -1,0 +1,28 @@
+{
+  "status": "independent-ai-review-complete-awaiting-adjudication",
+  "groups": 114,
+  "nodes": 1756,
+  "outcomes": {
+    "proposed-change": 14,
+    "reviewed-no-change": 95,
+    "reviewed-uncertainty-hold": 5
+  },
+  "sourceSHA256": "647955cca3e8602d22785bfc6a1aed0ae3ca22eae459d7c5c115fe1425c1727b",
+  "draftSHA256": "97697a935a04898923c009ade54b73d0a7b2e5ea5b5b222c63612ced9ce690fc",
+  "humanCertification": false,
+  "admitted": false,
+  "files": {
+    "P13-review-001-060.jsonl": "316ba2cb3b47a1201a13fa7f541b85ed90d81f4021f93babc75d7f24947b5cba",
+    "P13-review-061-114.jsonl": "47d4da1afb12804397e739a4efb62fbb896462ee449be2803c0dbd1a06f13600"
+  },
+  "catalogueHoldingProposal": {
+    "holding": "London, British Library Papyrus 1532 (P.Oxy. IV 657); Cairo, Egyptian Museum, PSI XII 1292 (reported by 4CARE, SR 3796 25/1/55/2 (11) verso)",
+    "date": "INTF broad estimate 200\u2013399 CE; BL Hebrews verso mid-third to mid-fourth century; 4CARE 250\u2013350 CE (palaeographic estimates).",
+    "sources": [
+      "https://searcharchives.bl.uk/catalog/040-002105310",
+      "https://4care-skos.mf.no/4care-artefacts/386/",
+      "https://manuscripts.csntm.org/manuscript/Group/GA_P13"
+    ],
+    "note": "British Library institutional record confirms P.Oxy. IV 657, Hebrews on verso of reused Livy roll, Egypt Exploration Fund presentation in 1906 and additional published PSI XII 1292 fragments; 4CARE records Cairo accession. CSNTM holding line London but shelf note includes PSI 1292. Catalogue provenance for London portion documented; Cairo holding qualified as reported by scholarly catalogue, not independently verified by Egyptian Museum. Textual review not photograph-based."
+  }
+}

@@ -1,5 +1,17 @@
 # DirectBible changelog
 
+## [0.3.100] — 2026-12-30
+
+Complete eligible early Greek papyri and physical navigation.
+
+- Extends individual source-first reviewed papyri from 20 to 88 eligible witnesses, preserving the selected CNTR source revision and CC BY-SA 4.0, physical order, distinct correction states, four aligned layers, uncertain/supplied text and exact absent references. No canonical filling or new photos.
+- Contextual availability index covers 4,658 surviving native verse labels and 6,392 witness-reference pairs; excludes two provenance-held modern collection fragments.
+- Physical manuscript Next/Previous and jump now encode the selected witness and group in the root URL without unnecessarily remounting and fetching a large witness.
+- Reader retains at most one active witness document in each corpus instance, with exact metadata-only treatment for supplied/absent records and explicit unresolved sacred abbreviations.
+- Test-only catalogue and contextual availability expectations derive from independently audited pinned identities; Concordance exact native reference text-node assertion avoids appended Connections button text.
+- No base Scripture/audio/photographs or workflow changes.
+
+
 Versions describe the unified application, not the pinned NT/OT source-reader revisions.
 
 ## [0.3.99] — 2026-12-30

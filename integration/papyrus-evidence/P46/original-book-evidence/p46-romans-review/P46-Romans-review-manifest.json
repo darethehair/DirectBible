@@ -1,0 +1,37 @@
+{
+  "status": "independent-ai-review-complete-awaiting-adjudication",
+  "groups": 247,
+  "nodes": 3907,
+  "outcomes": {
+    "reviewed-no-change": 237,
+    "reviewed-uncertainty-hold": 7,
+    "proposed-change": 3
+  },
+  "sourceSHA256": "287a6b2186455dced77c530d728f31702d8bacf24be8687e69e86339bb6a5f57",
+  "draftBatchHashes": {
+    "../nt-source-audit/authoring/P46-Rom10b-11a.draft.jsonl": "6cb5ec322c9ac64d1825d25020db1c2650528b57c0512ab3d0046daf215e0bbc",
+    "../nt-source-audit/authoring/P46-Rom11b.draft.jsonl": "784c6c4a733408ec1f81300d95df385472553ae2089cef227ad2d5acd7966e46",
+    "../nt-source-audit/authoring/P46-Rom11c-13a.draft.jsonl": "1aefa4810bbb39767b0e03cb48ecfa743363479fbc3c0260ed7984169f072b6b",
+    "../nt-source-audit/authoring/P46-Rom13b-14a.draft.jsonl": "62c45c5a680b002e6af86226eab3a6ed35bbf9239245b7b506d58cf2cf5a6dea",
+    "../nt-source-audit/authoring/P46-Rom14b-15a.draft.jsonl": "56ecccae9a175083b3784fe5935207bb0cce29fbb8a9acfcd5318f9e9ffaa4ef",
+    "../nt-source-audit/authoring/P46-Rom15b-16a.draft.jsonl": "84a8cab96b9030d460eacac23949de1c1547defe2cec4b140b265e75cf855145",
+    "../nt-source-audit/authoring/P46-Rom16b.draft.jsonl": "c4dd18ee818a4d9261c35035dfc10344ec495d6555aa866a027a70f0ee8f0617",
+    "../nt-source-audit/authoring/P46-Rom5-6.draft.jsonl": "b757723449188d1ba033c867e1784f678d73ccf5b9f75caeb22a4ff5c5817cf1",
+    "../nt-source-audit/authoring/P46-Rom8a.draft.jsonl": "841aa38b6624f0e57fdd2a3919c7fbe0c555330bee2c7757a2256b4491966e14",
+    "../nt-source-audit/authoring/P46-Rom8b-9a.draft.jsonl": "7ba6c3dd443fa0d225f4956eda38a6a0a3d44be83782179795f8502091a39188",
+    "../nt-source-audit/authoring/P46-Rom9b-10a.draft.jsonl": "d22deca600b5603ae786cecb7e14f0781a96ba9310b2ebb5b976987ea1233029"
+  },
+  "humanCertification": false,
+  "admitted": false,
+  "files": {
+    "P46-Romans-review-001-100.jsonl": "6da2434743d8d478d33447fdce77c5591d3a471d1b9cc0413623dd768f47dea9",
+    "P46-Romans-review-101-200.jsonl": "57fcc84e6f7cc3a92cd440af7eda8594210992a51e64f7ff391be5563add1c2b",
+    "P46-Romans-review-201-247.jsonl": "45dfbc798f6fc09a0ab0a96ad9320af120433dc4d63b3d3ec0b40fe8f211d006"
+  },
+  "absenceRecords": [
+    "45016024",
+    "45016025",
+    "45016026",
+    "45016027"
+  ]
+}

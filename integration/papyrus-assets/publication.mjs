@@ -1,6 +1,6 @@
 /* Text-only static publication. All mapped and physical rows come from the
    independently reviewed witness corpus, never from the base NT. */
-import {createPapyrusReader,resolveWitnessSource,publicationValues,publicationCorrectionNotes,sourceNotice,hasSurvivingLetters} from './reader.mjs';
+import {createPapyrusReader,resolveWitnessSource,publicationValues,publicationCorrectionNotes,sourceNotice,hasSurvivingLetters,isExplicitAbsence,isMetadataOnly} from './reader.mjs';
 import {normalizeNativeId,nativeLabel,papyrusLayers,layerLabels,isPapyrusWitness} from './state.mjs';
 const el=(d,t,text)=>{const e=d.createElement(t);if(text!==undefined)e.textContent=text;return e;};
 const normalizedName=s=>String(s).toLowerCase().replace(/[\s_-]+/g,'');
@@ -33,7 +33,7 @@ export async function loadPapyrusPublication(corpus,{witness,nativeIds=[],physic
  const groups=data.groups.filter(g=>physical||wanted.has(g.nativeId));
  const surviving=new Set(groups.filter(hasSurvivingLetters).map(g=>g.nativeId).filter(Boolean));
  return {witness,source,physical,selectedIds:ids,missingIds:physical?[]:ids.filter(id=>!surviving.has(id)),groups:groups.map(g=>({
-  id:g.id,nativeId:g.nativeId,reference:g.reference??nativeLabel(g.nativeId),physical:g.physical,sourceRef:g.sourceRef,surviving:hasSurvivingLetters(g),values:publicationValues(g),notes:[g.translationNote,...publicationCorrectionNotes(g),...(g.notes??[]),...(g.physical?.notes?[g.physical.notes]:[])].filter(Boolean),raw:g.raw
+  id:g.id,nativeId:g.nativeId,reference:g.reference??nativeLabel(g.nativeId),physical:g.physical,sourceRef:g.sourceRef,surviving:hasSurvivingLetters(g),explicitlyAbsent:isExplicitAbsence(g),metadataOnly:isMetadataOnly(g),values:publicationValues(g),notes:[g.translationNote,...publicationCorrectionNotes(g),...(g.notes??[]),...(g.physical?.notes?[g.physical.notes]:[])].filter(Boolean),raw:g.raw
  }))};
 }
 function physicalDescription(p){
@@ -47,7 +47,7 @@ export function renderPapyrusPublication(doc,parent,data,{layers=papyrusLayers,g
  section.append(el(doc,'h2','Ancient witness — '+data.witness),sourceNotice(doc,data.source,data.witness));
  // These text and translation adaptations are separately licensed from the app.
  if(/CC BY-SA/i.test(data.source.license))section.append(el(doc,'p','Papyrus source-derived text, transformed encoding, transliteration and derived translation material in this section are redistributed under '+data.source.license+'. Other Scripture editions retain their own terms.'));
- section.append(el(doc,'p','Individual source witness; '+(data.physical?'physical source order, including unassigned source labels.':'mapped native NT selection in source physical order.')+' No SBLGNT words are substituted. [ ] restored text; […] lacuna; ⟦ ⟧ mixed surviving/restored; under-dot or ⟨?⟩ uncertain; □ unreadable source character. Source-based AI review and reconciliation is not human scholarly certification.'));
+ section.append(el(doc,'p','Individual source witness; '+(data.physical?'physical source order, including unassigned source labels.':'mapped native NT selection in source physical order.')+' No SBLGNT words are substituted. [ ] restored text; […] lacuna; ⟨unresolved sacred abbreviation⟩ editorial non-translation label; ⟦ ⟧ mixed surviving/restored; under-dot or ⟨?⟩ uncertain; □ unreadable source character. Source-based AI review and reconciliation is not human scholarly certification.'));
  if(!data.physical){const p=el(doc,'p',data.selectedIds.length+' selected verse labels; '+data.missingIds.length+' have no identifiable surviving text in '+data.witness+'.');section.append(p);
   if(data.missingIds.length)section.append(el(doc,'p','Labels without surviving evidence: '+data.missingIds.map(nativeLabel).join(', ')));
  }
@@ -57,7 +57,9 @@ export function renderPapyrusPublication(doc,parent,data,{layers=papyrusLayers,g
   article.append(el(doc,'h3',g.reference+' · '+data.witness));
   const loc=physicalDescription(g.physical);if(loc)article.append(el(doc,'small',loc));
   article.append(el(doc,'small','Source group: '+g.id+' · Native reference: '+(g.nativeId??'unassigned')));
-  if(!g.surviving)article.append(el(doc,'p','No surviving identifiable letters; any bracketed words are editorial restoration.'));
+  if(g.explicitlyAbsent)article.append(el(doc,'p','Source explicitly marks this passage absent.'));
+  else if(g.metadataOnly)article.append(el(doc,'p','No surviving primary text admitted. Later-state source evidence has not been separately translated or reviewed; raw evidence is available when notes are included.'));
+  else if(!g.surviving)article.append(el(doc,'p','No surviving identifiable letters; any bracketed words are editorial restoration.'));
   const layersHost=el(doc,'div');layersHost.className='layers'+(parallelLayers&&names.length>1?' parallel':'');
   for(const [i,k] of papyrusLayers.entries())if(names.includes(k)){
    const p=el(doc,'p'),value=el(doc,'span',g.values[i]);p.append(el(doc,'small',layerLabels[k]),value);

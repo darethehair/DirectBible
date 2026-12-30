@@ -1,0 +1,3704 @@
+{
+  "status": "Complete independent linguistic review, with additional exact-boundary corrections proposed; no production admission or human scholarly certification.",
+  "beforeReceiptSHA256": "de9fcd048a3e38ecfe0a4a4205280998383e0fb809401c9f64ce30c5b3bdddd9",
+  "afterReceiptSHA256": "f1a0fca3a35682da1af08eb8e40b2e64e8594c5f2e26d3e55e52126087770656",
+  "counts": {
+    "accept": 644,
+    "accept-with-changes": 196,
+    "correctionSets": 11,
+    "groups": 840,
+    "words": 13564
+  },
+  "runtime": {
+    "render": 3360,
+    "values": 840,
+    "failures": []
+  },
+  "proposedLacunaSplits": [
+    {
+      "index": 56,
+      "id": "papyrus/cntr/P45/40026035/1",
+      "sourceGroupSha256": "13fb96b7ade9ec9fb16ade7397c87e8bc96fd261fae624ab0d0fe671ffb40dbd",
+      "draftSha256": "9632c691c9e9f93b105697faa525d62dcc286b92580c46e3e36e1a1aa46f5496",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/40026035/1/w1",
+            "papyrus/cntr/P45/40026035/1/w2",
+            "papyrus/cntr/P45/40026035/1/w3",
+            "papyrus/cntr/P45/40026035/1/w4"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "Peter says to him"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/40026035/1/w5",
+            "papyrus/cntr/P45/40026035/1/w6",
+            "papyrus/cntr/P45/40026035/1/w7",
+            "papyrus/cntr/P45/40026035/1/w8",
+            "papyrus/cntr/P45/40026035/1/w9",
+            "papyrus/cntr/P45/40026035/1/w10",
+            "papyrus/cntr/P45/40026035/1/w11",
+            "papyrus/cntr/P45/40026035/1/w12",
+            "papyrus/cntr/P45/40026035/1/w13",
+            "papyrus/cntr/P45/40026035/1/w14"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "Even if I must die with you, I will certainly not deny you."
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/40026035/1/w15",
+            "papyrus/cntr/P45/40026035/1/w16",
+            "papyrus/cntr/P45/40026035/1/w17",
+            "papyrus/cntr/P45/40026035/1/w18",
+            "papyrus/cntr/P45/40026035/1/w19",
+            "papyrus/cntr/P45/40026035/1/w20"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "Likewise  all the disciples also said."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/40026035/1/w1",
+            "papyrus/cntr/P45/40026035/1/w2",
+            "papyrus/cntr/P45/40026035/1/w3",
+            "papyrus/cntr/P45/40026035/1/w4"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "Peter says to him"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/40026035/1/w5",
+            "papyrus/cntr/P45/40026035/1/w6",
+            "papyrus/cntr/P45/40026035/1/w7",
+            "papyrus/cntr/P45/40026035/1/w8",
+            "papyrus/cntr/P45/40026035/1/w9",
+            "papyrus/cntr/P45/40026035/1/w10",
+            "papyrus/cntr/P45/40026035/1/w11",
+            "papyrus/cntr/P45/40026035/1/w12",
+            "papyrus/cntr/P45/40026035/1/w13",
+            "papyrus/cntr/P45/40026035/1/w14"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "Even if I must die with you, I will certainly not deny you."
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/40026035/1/w15"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "Likewise"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/40026035/1/w16",
+            "papyrus/cntr/P45/40026035/1/w17",
+            "papyrus/cntr/P45/40026035/1/w18",
+            "papyrus/cntr/P45/40026035/1/w19",
+            "papyrus/cntr/P45/40026035/1/w20"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "all the disciples also said."
+        }
+      ],
+      "beforeFindings": [
+        "Even if necessary die together, emphatic never deny; gap after likewise."
+      ],
+      "afterFindings": [
+        "Even if necessary die together, emphatic never deny; gap after likewise. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 59,
+      "id": "papyrus/cntr/P45/40026038/1",
+      "sourceGroupSha256": "2b61f79441452c246f5554e41b4d871b4251d8dca8b6501b3cad0244aebe5180",
+      "draftSha256": "6bc3d065833515118ad6bbefaa9967ffcd2bc9181125d38103d7a142ac5b2879",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/40026038/1/w1",
+            "papyrus/cntr/P45/40026038/1/w2",
+            "papyrus/cntr/P45/40026038/1/w3"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "Then he says to them"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/40026038/1/w4",
+            "papyrus/cntr/P45/40026038/1/w5",
+            "papyrus/cntr/P45/40026038/1/w6",
+            "papyrus/cntr/P45/40026038/1/w7",
+            "papyrus/cntr/P45/40026038/1/w8",
+            "papyrus/cntr/P45/40026038/1/w9",
+            "papyrus/cntr/P45/40026038/1/w10"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "My soul is deeply sorrowful unto death."
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/40026038/1/w11",
+            "papyrus/cntr/P45/40026038/1/w12",
+            "papyrus/cntr/P45/40026038/1/w13",
+            "papyrus/cntr/P45/40026038/1/w14",
+            "papyrus/cntr/P45/40026038/1/w15",
+            "papyrus/cntr/P45/40026038/1/w16"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "Remain  here and keep watch with me."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/40026038/1/w1",
+            "papyrus/cntr/P45/40026038/1/w2",
+            "papyrus/cntr/P45/40026038/1/w3"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "Then he says to them"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/40026038/1/w4",
+            "papyrus/cntr/P45/40026038/1/w5",
+            "papyrus/cntr/P45/40026038/1/w6",
+            "papyrus/cntr/P45/40026038/1/w7",
+            "papyrus/cntr/P45/40026038/1/w8",
+            "papyrus/cntr/P45/40026038/1/w9",
+            "papyrus/cntr/P45/40026038/1/w10"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "My soul is deeply sorrowful unto death."
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/40026038/1/w11"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "Remain"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/40026038/1/w12",
+            "papyrus/cntr/P45/40026038/1/w13",
+            "papyrus/cntr/P45/40026038/1/w14",
+            "papyrus/cntr/P45/40026038/1/w15",
+            "papyrus/cntr/P45/40026038/1/w16"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "here and keep watch with me."
+        }
+      ],
+      "beforeFindings": [
+        "Deeply sorrowful unto death, remain gap here and watch with me."
+      ],
+      "afterFindings": [
+        "Deeply sorrowful unto death, remain gap here and watch with me. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 77,
+      "id": "papyrus/cntr/P45/41005021/1",
+      "sourceGroupSha256": "6e46264bec5010d25ea70c89c6f54ed637b751c395577583d53d1baf87ce0c9a",
+      "draftSha256": "a5402e0e2e7374cb86218850a2dda20d3f10221832a6696f932e26b6aeea028a",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41005021/1/w1",
+            "papyrus/cntr/P45/41005021/1/w2",
+            "papyrus/cntr/P45/41005021/1/w3",
+            "papyrus/cntr/P45/41005021/1/w4",
+            "papyrus/cntr/P45/41005021/1/w5"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "And Jesus having crossed over again"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41005021/1/w6",
+            "papyrus/cntr/P45/41005021/1/w7",
+            "papyrus/cntr/P45/41005021/1/w8",
+            "papyrus/cntr/P45/41005021/1/w9",
+            "papyrus/cntr/P45/41005021/1/w10"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "there gathered  a large crowd around him"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41005021/1/w11",
+            "papyrus/cntr/P45/41005021/1/w12",
+            "papyrus/cntr/P45/41005021/1/w13",
+            "papyrus/cntr/P45/41005021/1/w14",
+            "papyrus/cntr/P45/41005021/1/w15"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and he was beside the sea."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41005021/1/w1",
+            "papyrus/cntr/P45/41005021/1/w2",
+            "papyrus/cntr/P45/41005021/1/w3",
+            "papyrus/cntr/P45/41005021/1/w4",
+            "papyrus/cntr/P45/41005021/1/w5"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "And Jesus having crossed over again"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41005021/1/w6"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "there gathered"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41005021/1/w7",
+            "papyrus/cntr/P45/41005021/1/w8",
+            "papyrus/cntr/P45/41005021/1/w9",
+            "papyrus/cntr/P45/41005021/1/w10"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "a large crowd around him"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41005021/1/w11",
+            "papyrus/cntr/P45/41005021/1/w12",
+            "papyrus/cntr/P45/41005021/1/w13",
+            "papyrus/cntr/P45/41005021/1/w14",
+            "papyrus/cntr/P45/41005021/1/w15"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and he was beside the sea."
+        }
+      ],
+      "beforeFindings": [
+        "Gap after gathered; no ship from parallel accounts."
+      ],
+      "afterFindings": [
+        "Gap after gathered; no ship from parallel accounts. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 84,
+      "id": "papyrus/cntr/P45/41005039/1",
+      "sourceGroupSha256": "8407a3fb131a553f0ed77e72b5ddd5c594ea8139fc610e173f6be14983491186",
+      "draftSha256": "56e23d8c45dc250363c74ba8413e3872a4edcb6f06f3efd4794ced50ed21bda8",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41005039/1/w1",
+            "papyrus/cntr/P45/41005039/1/w2",
+            "papyrus/cntr/P45/41005039/1/w3",
+            "papyrus/cntr/P45/41005039/1/w4"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "And having entered, he says to them"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41005039/1/w5",
+            "papyrus/cntr/P45/41005039/1/w6",
+            "papyrus/cntr/P45/41005039/1/w7",
+            "papyrus/cntr/P45/41005039/1/w8"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "Why do you make an uproar and  weep?"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41005039/1/w9",
+            "papyrus/cntr/P45/41005039/1/w10",
+            "papyrus/cntr/P45/41005039/1/w11",
+            "papyrus/cntr/P45/41005039/1/w12",
+            "papyrus/cntr/P45/41005039/1/w13",
+            "papyrus/cntr/P45/41005039/1/w14"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "The child did not die, but sleeps."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41005039/1/w1",
+            "papyrus/cntr/P45/41005039/1/w2",
+            "papyrus/cntr/P45/41005039/1/w3",
+            "papyrus/cntr/P45/41005039/1/w4"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "And having entered, he says to them"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41005039/1/w5",
+            "papyrus/cntr/P45/41005039/1/w6",
+            "papyrus/cntr/P45/41005039/1/w7"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "Why do you make an uproar and"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41005039/1/w8"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "weep?"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41005039/1/w9",
+            "papyrus/cntr/P45/41005039/1/w10",
+            "papyrus/cntr/P45/41005039/1/w11",
+            "papyrus/cntr/P45/41005039/1/w12",
+            "papyrus/cntr/P45/41005039/1/w13",
+            "papyrus/cntr/P45/41005039/1/w14"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "The child did not die, but sleeps."
+        }
+      ],
+      "beforeFindings": [
+        "Uproar and weeping separated by unknown gap; child did not die but sleeps."
+      ],
+      "afterFindings": [
+        "Uproar and weeping separated by unknown gap; child did not die but sleeps. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 90,
+      "id": "papyrus/cntr/P45/41006002/1",
+      "sourceGroupSha256": "f2cf9e3cd63b7251db3c9f9eff0b2099cb6ddd8977a200e5eb53863614837ab7",
+      "draftSha256": "cdbd28fed3533735b0857bab8ba57dae5118081041a6e35862e8f7cf3a5ec83f",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41006002/1/w1",
+            "papyrus/cntr/P45/41006002/1/w2",
+            "papyrus/cntr/P45/41006002/1/w3",
+            "papyrus/cntr/P45/41006002/1/w4",
+            "papyrus/cntr/P45/41006002/1/w5",
+            "papyrus/cntr/P45/41006002/1/w6",
+            "papyrus/cntr/P45/41006002/1/w7",
+            "papyrus/cntr/P45/41006002/1/w8"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "And when the Sabbath came, he began to teach in the synagogue"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41006002/1/w9",
+            "papyrus/cntr/P45/41006002/1/w10",
+            "papyrus/cntr/P45/41006002/1/w11",
+            "papyrus/cntr/P45/41006002/1/w12",
+            "papyrus/cntr/P45/41006002/1/w13",
+            "papyrus/cntr/P45/41006002/1/w14",
+            "papyrus/cntr/P45/41006002/1/w15",
+            "papyrus/cntr/P45/41006002/1/w16"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and  many hearing were astonished at his teaching"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41006002/1/w17",
+            "papyrus/cntr/P45/41006002/1/w18",
+            "papyrus/cntr/P45/41006002/1/w19",
+            "papyrus/cntr/P45/41006002/1/w20"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "saying, Where did this man get these things?"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41006002/1/w21",
+            "papyrus/cntr/P45/41006002/1/w22",
+            "papyrus/cntr/P45/41006002/1/w23",
+            "papyrus/cntr/P45/41006002/1/w24",
+            "papyrus/cntr/P45/41006002/1/w25",
+            "papyrus/cntr/P45/41006002/1/w26",
+            "papyrus/cntr/P45/41006002/1/w27",
+            "papyrus/cntr/P45/41006002/1/w28",
+            "papyrus/cntr/P45/41006002/1/w29",
+            "papyrus/cntr/P45/41006002/1/w30",
+            "papyrus/cntr/P45/41006002/1/w31",
+            "papyrus/cntr/P45/41006002/1/w32",
+            "papyrus/cntr/P45/41006002/1/w33",
+            "papyrus/cntr/P45/41006002/1/w34",
+            "papyrus/cntr/P45/41006002/1/w35",
+            "papyrus/cntr/P45/41006002/1/w36"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "And what is the wisdom given to this man, and such powerful deeds coming about through his hands?"
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41006002/1/w1",
+            "papyrus/cntr/P45/41006002/1/w2",
+            "papyrus/cntr/P45/41006002/1/w3",
+            "papyrus/cntr/P45/41006002/1/w4",
+            "papyrus/cntr/P45/41006002/1/w5",
+            "papyrus/cntr/P45/41006002/1/w6",
+            "papyrus/cntr/P45/41006002/1/w7",
+            "papyrus/cntr/P45/41006002/1/w8"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "And when the Sabbath came, he began to teach in the synagogue"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41006002/1/w9"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "and"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41006002/1/w10",
+            "papyrus/cntr/P45/41006002/1/w11",
+            "papyrus/cntr/P45/41006002/1/w12",
+            "papyrus/cntr/P45/41006002/1/w13",
+            "papyrus/cntr/P45/41006002/1/w14",
+            "papyrus/cntr/P45/41006002/1/w15",
+            "papyrus/cntr/P45/41006002/1/w16"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "many hearing were astonished at his teaching"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41006002/1/w17",
+            "papyrus/cntr/P45/41006002/1/w18",
+            "papyrus/cntr/P45/41006002/1/w19",
+            "papyrus/cntr/P45/41006002/1/w20"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "saying, Where did this man get these things?"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41006002/1/w21",
+            "papyrus/cntr/P45/41006002/1/w22",
+            "papyrus/cntr/P45/41006002/1/w23",
+            "papyrus/cntr/P45/41006002/1/w24",
+            "papyrus/cntr/P45/41006002/1/w25",
+            "papyrus/cntr/P45/41006002/1/w26",
+            "papyrus/cntr/P45/41006002/1/w27",
+            "papyrus/cntr/P45/41006002/1/w28",
+            "papyrus/cntr/P45/41006002/1/w29",
+            "papyrus/cntr/P45/41006002/1/w30",
+            "papyrus/cntr/P45/41006002/1/w31",
+            "papyrus/cntr/P45/41006002/1/w32",
+            "papyrus/cntr/P45/41006002/1/w33",
+            "papyrus/cntr/P45/41006002/1/w34",
+            "papyrus/cntr/P45/41006002/1/w35",
+            "papyrus/cntr/P45/41006002/1/w36"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "And what is the wisdom given to this man, and such powerful deeds coming about through his hands?"
+        }
+      ],
+      "beforeFindings": [
+        "Sabbath, teaching synagogue and astonishment at teaching, unknown gap after and preserved."
+      ],
+      "afterFindings": [
+        "Sabbath, teaching synagogue and astonishment at teaching, unknown gap after and preserved. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 108,
+      "id": "papyrus/cntr/P45/41006041/1",
+      "sourceGroupSha256": "0a5a25a10da3fb09daf379f06352bfd0ec6a1bf4eaf5952e2c30711cef85efd0",
+      "draftSha256": "ffbece879c7f421838c437ccd1c2d8b8c14cb0ca439957be6b795892226cc622",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41006041/1/w1",
+            "papyrus/cntr/P45/41006041/1/w2",
+            "papyrus/cntr/P45/41006041/1/w3",
+            "papyrus/cntr/P45/41006041/1/w4",
+            "papyrus/cntr/P45/41006041/1/w5",
+            "papyrus/cntr/P45/41006041/1/w6",
+            "papyrus/cntr/P45/41006041/1/w7",
+            "papyrus/cntr/P45/41006041/1/w8",
+            "papyrus/cntr/P45/41006041/1/w9",
+            "papyrus/cntr/P45/41006041/1/w10",
+            "papyrus/cntr/P45/41006041/1/w11",
+            "papyrus/cntr/P45/41006041/1/w12"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "And taking the loaves and fish, looking up to heaven, he blessed them"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41006041/1/w13",
+            "papyrus/cntr/P45/41006041/1/w14",
+            "papyrus/cntr/P45/41006041/1/w15",
+            "papyrus/cntr/P45/41006041/1/w16"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and broke the  loaves"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41006041/1/w17",
+            "papyrus/cntr/P45/41006041/1/w18",
+            "papyrus/cntr/P45/41006041/1/w19",
+            "papyrus/cntr/P45/41006041/1/w20",
+            "papyrus/cntr/P45/41006041/1/w21",
+            "papyrus/cntr/P45/41006041/1/w22",
+            "papyrus/cntr/P45/41006041/1/w23",
+            "papyrus/cntr/P45/41006041/1/w24"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and was giving them to his disciples to set before them."
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41006041/1/w25",
+            "papyrus/cntr/P45/41006041/1/w26",
+            "papyrus/cntr/P45/41006041/1/w27",
+            "papyrus/cntr/P45/41006041/1/w28",
+            "papyrus/cntr/P45/41006041/1/w29",
+            "papyrus/cntr/P45/41006041/1/w30"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "And he divided the two fish among all."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41006041/1/w1",
+            "papyrus/cntr/P45/41006041/1/w2",
+            "papyrus/cntr/P45/41006041/1/w3",
+            "papyrus/cntr/P45/41006041/1/w4",
+            "papyrus/cntr/P45/41006041/1/w5",
+            "papyrus/cntr/P45/41006041/1/w6",
+            "papyrus/cntr/P45/41006041/1/w7",
+            "papyrus/cntr/P45/41006041/1/w8",
+            "papyrus/cntr/P45/41006041/1/w9",
+            "papyrus/cntr/P45/41006041/1/w10",
+            "papyrus/cntr/P45/41006041/1/w11",
+            "papyrus/cntr/P45/41006041/1/w12"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "And taking the loaves and fish, looking up to heaven, he blessed them"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41006041/1/w13",
+            "papyrus/cntr/P45/41006041/1/w14",
+            "papyrus/cntr/P45/41006041/1/w15"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and broke the"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41006041/1/w16"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "loaves"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41006041/1/w17",
+            "papyrus/cntr/P45/41006041/1/w18",
+            "papyrus/cntr/P45/41006041/1/w19",
+            "papyrus/cntr/P45/41006041/1/w20",
+            "papyrus/cntr/P45/41006041/1/w21",
+            "papyrus/cntr/P45/41006041/1/w22",
+            "papyrus/cntr/P45/41006041/1/w23",
+            "papyrus/cntr/P45/41006041/1/w24"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and was giving them to his disciples to set before them."
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41006041/1/w25",
+            "papyrus/cntr/P45/41006041/1/w26",
+            "papyrus/cntr/P45/41006041/1/w27",
+            "papyrus/cntr/P45/41006041/1/w28",
+            "papyrus/cntr/P45/41006041/1/w29",
+            "papyrus/cntr/P45/41006041/1/w30"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "And he divided the two fish among all."
+        }
+      ],
+      "beforeFindings": [
+        "Loaves and fish no opening quantities; blessing, breaking with gap, giving and divided two fish."
+      ],
+      "afterFindings": [
+        "Loaves and fish no opening quantities; blessing, breaking with gap, giving and divided two fish. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 110,
+      "id": "papyrus/cntr/P45/41006043/1",
+      "sourceGroupSha256": "4da4a1cb36ff6c83ecfd00a96366bab5fc39e0229ced206f5a7b485fbfe9faf7",
+      "draftSha256": "5cd2a2f00afaa946c8f3207bc85b58ecabd71f39ac5a072a41a416c0624b008c",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41006043/1/w1",
+            "papyrus/cntr/P45/41006043/1/w2",
+            "papyrus/cntr/P45/41006043/1/w3",
+            "papyrus/cntr/P45/41006043/1/w4",
+            "papyrus/cntr/P45/41006043/1/w5",
+            "papyrus/cntr/P45/41006043/1/w6"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "And they took up fragments, twelve basketfuls"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41006043/1/w7",
+            "papyrus/cntr/P45/41006043/1/w8",
+            "papyrus/cntr/P45/41006043/1/w9",
+            "papyrus/cntr/P45/41006043/1/w10"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and from the  fish."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41006043/1/w1",
+            "papyrus/cntr/P45/41006043/1/w2",
+            "papyrus/cntr/P45/41006043/1/w3",
+            "papyrus/cntr/P45/41006043/1/w4",
+            "papyrus/cntr/P45/41006043/1/w5",
+            "papyrus/cntr/P45/41006043/1/w6"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "And they took up fragments, twelve basketfuls"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41006043/1/w7",
+            "papyrus/cntr/P45/41006043/1/w8",
+            "papyrus/cntr/P45/41006043/1/w9"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and from the"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41006043/1/w10"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "fish."
+        }
+      ],
+      "beforeFindings": [
+        "Fragments twelve basketfuls and from the fish, gap after article preserved."
+      ],
+      "afterFindings": [
+        "Fragments twelve basketfuls and from the fish, gap after article preserved. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 146,
+      "id": "papyrus/cntr/P45/41008011/1",
+      "sourceGroupSha256": "62231328aef987685fe39a90c8dabe585e274caf77783ba31d7dcb815c8a5c4e",
+      "draftSha256": "b4c80efa029ae99a2cf51046d82213b513a6ff1a4832deedd7d32fb143e08416",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41008011/1/w1",
+            "papyrus/cntr/P45/41008011/1/w2",
+            "papyrus/cntr/P45/41008011/1/w3",
+            "papyrus/cntr/P45/41008011/1/w4",
+            "papyrus/cntr/P45/41008011/1/w5",
+            "papyrus/cntr/P45/41008011/1/w6",
+            "papyrus/cntr/P45/41008011/1/w7",
+            "papyrus/cntr/P45/41008011/1/w8"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "And the Pharisees went out and began to dispute  with him"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41008011/1/w9",
+            "papyrus/cntr/P45/41008011/1/w10",
+            "papyrus/cntr/P45/41008011/1/w11",
+            "papyrus/cntr/P45/41008011/1/w12",
+            "papyrus/cntr/P45/41008011/1/w13",
+            "papyrus/cntr/P45/41008011/1/w14",
+            "papyrus/cntr/P45/41008011/1/w15",
+            "papyrus/cntr/P45/41008011/1/w16",
+            "papyrus/cntr/P45/41008011/1/w17"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "seeking a sign from heaven from him, testing him."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41008011/1/w1",
+            "papyrus/cntr/P45/41008011/1/w2",
+            "papyrus/cntr/P45/41008011/1/w3",
+            "papyrus/cntr/P45/41008011/1/w4",
+            "papyrus/cntr/P45/41008011/1/w5",
+            "papyrus/cntr/P45/41008011/1/w6",
+            "papyrus/cntr/P45/41008011/1/w7"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "And the Pharisees went out and began to dispute"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41008011/1/w8"
+          ],
+          "note": "",
+          "status": "clear",
+          "text": "with him"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41008011/1/w9",
+            "papyrus/cntr/P45/41008011/1/w10",
+            "papyrus/cntr/P45/41008011/1/w11",
+            "papyrus/cntr/P45/41008011/1/w12",
+            "papyrus/cntr/P45/41008011/1/w13",
+            "papyrus/cntr/P45/41008011/1/w14",
+            "papyrus/cntr/P45/41008011/1/w15",
+            "papyrus/cntr/P45/41008011/1/w16",
+            "papyrus/cntr/P45/41008011/1/w17"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "seeking a sign from heaven from him, testing him."
+        }
+      ],
+      "beforeFindings": [
+        "Dispute gap, seeking sign from heaven and from him, testing him."
+      ],
+      "afterFindings": [
+        "Dispute gap, seeking sign from heaven and from him, testing him. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 203,
+      "id": "papyrus/cntr/P45/41012014/1",
+      "sourceGroupSha256": "7c4536416a17af1aa70358008a6eeab0e22ffe2dea4c33d5f9c75266bac351f7",
+      "draftSha256": "668da5f9724c5f25a6afb23225e635c63661b5d439646323cdb271d9f29b2100",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012014/1/w1",
+            "papyrus/cntr/P45/41012014/1/w2",
+            "papyrus/cntr/P45/41012014/1/w3",
+            "papyrus/cntr/P45/41012014/1/w4",
+            "papyrus/cntr/P45/41012014/1/w5",
+            "papyrus/cntr/P45/41012014/1/w6",
+            "papyrus/cntr/P45/41012014/1/w7",
+            "papyrus/cntr/P45/41012014/1/w8"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "But having come, they began to ask him deceitfully"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012014/1/w9",
+            "papyrus/cntr/P45/41012014/1/w10",
+            "papyrus/cntr/P45/41012014/1/w11",
+            "papyrus/cntr/P45/41012014/1/w12",
+            "papyrus/cntr/P45/41012014/1/w13",
+            "papyrus/cntr/P45/41012014/1/w14",
+            "papyrus/cntr/P45/41012014/1/w15",
+            "papyrus/cntr/P45/41012014/1/w16",
+            "papyrus/cntr/P45/41012014/1/w17",
+            "papyrus/cntr/P45/41012014/1/w18",
+            "papyrus/cntr/P45/41012014/1/w19"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "Teacher, we know that you are true and care for no one's opinion"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012014/1/w20",
+            "papyrus/cntr/P45/41012014/1/w21",
+            "papyrus/cntr/P45/41012014/1/w22",
+            "papyrus/cntr/P45/41012014/1/w23",
+            "papyrus/cntr/P45/41012014/1/w24",
+            "papyrus/cntr/P45/41012014/1/w25",
+            "papyrus/cntr/P45/41012014/1/w26",
+            "papyrus/cntr/P45/41012014/1/w27",
+            "papyrus/cntr/P45/41012014/1/w28",
+            "papyrus/cntr/P45/41012014/1/w29",
+            "papyrus/cntr/P45/41012014/1/w30",
+            "papyrus/cntr/P45/41012014/1/w31",
+            "papyrus/cntr/P45/41012014/1/w32",
+            "papyrus/cntr/P45/41012014/1/w33"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "for you do not look at people's faces, but teach God's way in truth."
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012014/1/w34",
+            "papyrus/cntr/P45/41012014/1/w35",
+            "papyrus/cntr/P45/41012014/1/w36",
+            "papyrus/cntr/P45/41012014/1/w37",
+            "papyrus/cntr/P45/41012014/1/w38",
+            "papyrus/cntr/P45/41012014/1/w39"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "Is it lawful  to give tax to Caesar or not?"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012014/1/w40",
+            "papyrus/cntr/P45/41012014/1/w41",
+            "papyrus/cntr/P45/41012014/1/w42",
+            "papyrus/cntr/P45/41012014/1/w43",
+            "papyrus/cntr/P45/41012014/1/w44"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "Then shall we give or not give?"
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012014/1/w1",
+            "papyrus/cntr/P45/41012014/1/w2",
+            "papyrus/cntr/P45/41012014/1/w3",
+            "papyrus/cntr/P45/41012014/1/w4",
+            "papyrus/cntr/P45/41012014/1/w5",
+            "papyrus/cntr/P45/41012014/1/w6",
+            "papyrus/cntr/P45/41012014/1/w7",
+            "papyrus/cntr/P45/41012014/1/w8"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "But having come, they began to ask him deceitfully"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012014/1/w9",
+            "papyrus/cntr/P45/41012014/1/w10",
+            "papyrus/cntr/P45/41012014/1/w11",
+            "papyrus/cntr/P45/41012014/1/w12",
+            "papyrus/cntr/P45/41012014/1/w13",
+            "papyrus/cntr/P45/41012014/1/w14",
+            "papyrus/cntr/P45/41012014/1/w15",
+            "papyrus/cntr/P45/41012014/1/w16",
+            "papyrus/cntr/P45/41012014/1/w17",
+            "papyrus/cntr/P45/41012014/1/w18",
+            "papyrus/cntr/P45/41012014/1/w19"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "Teacher, we know that you are true and care for no one's opinion"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012014/1/w20",
+            "papyrus/cntr/P45/41012014/1/w21",
+            "papyrus/cntr/P45/41012014/1/w22",
+            "papyrus/cntr/P45/41012014/1/w23",
+            "papyrus/cntr/P45/41012014/1/w24",
+            "papyrus/cntr/P45/41012014/1/w25",
+            "papyrus/cntr/P45/41012014/1/w26",
+            "papyrus/cntr/P45/41012014/1/w27",
+            "papyrus/cntr/P45/41012014/1/w28",
+            "papyrus/cntr/P45/41012014/1/w29",
+            "papyrus/cntr/P45/41012014/1/w30",
+            "papyrus/cntr/P45/41012014/1/w31",
+            "papyrus/cntr/P45/41012014/1/w32",
+            "papyrus/cntr/P45/41012014/1/w33"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "for you do not look at people's faces, but teach God's way in truth."
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012014/1/w34"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "Is it lawful"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012014/1/w35",
+            "papyrus/cntr/P45/41012014/1/w36",
+            "papyrus/cntr/P45/41012014/1/w37",
+            "papyrus/cntr/P45/41012014/1/w38",
+            "papyrus/cntr/P45/41012014/1/w39"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "to give tax to Caesar or not?"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012014/1/w40",
+            "papyrus/cntr/P45/41012014/1/w41",
+            "papyrus/cntr/P45/41012014/1/w42",
+            "papyrus/cntr/P45/41012014/1/w43",
+            "papyrus/cntr/P45/41012014/1/w44"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "Then shall we give or not give?"
+        }
+      ],
+      "beforeFindings": [
+        "Deceit explicit, face idiom, authority tax to Caesar and repeated shall give; gap after lawful."
+      ],
+      "afterFindings": [
+        "Deceit explicit, face idiom, authority tax to Caesar and repeated shall give; gap after lawful. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 204,
+      "id": "papyrus/cntr/P45/41012015/1",
+      "sourceGroupSha256": "1c519b7a8617a6f5b0fb7e4ac38a3cd1d5ac873f4678656cd46e165d5a389f85",
+      "draftSha256": "5cf18312c6caa2912bd0d7e38132e70c70c591df705b1c4e11bf854fb14640cd",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012015/1/w1",
+            "papyrus/cntr/P45/41012015/1/w2"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "But he"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012015/1/w3",
+            "papyrus/cntr/P45/41012015/1/w4",
+            "papyrus/cntr/P45/41012015/1/w5",
+            "papyrus/cntr/P45/41012015/1/w6",
+            "papyrus/cntr/P45/41012015/1/w7",
+            "papyrus/cntr/P45/41012015/1/w8"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "knowing their hypocrisy, said to them"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012015/1/w9",
+            "papyrus/cntr/P45/41012015/1/w10",
+            "papyrus/cntr/P45/41012015/1/w11",
+            "papyrus/cntr/P45/41012015/1/w12"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "Why are you testing me, hypocrites?"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012015/1/w13",
+            "papyrus/cntr/P45/41012015/1/w14",
+            "papyrus/cntr/P45/41012015/1/w15",
+            "papyrus/cntr/P45/41012015/1/w16",
+            "papyrus/cntr/P45/41012015/1/w17"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "Bring me a denarius  so that I may see."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012015/1/w1",
+            "papyrus/cntr/P45/41012015/1/w2"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "But he"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012015/1/w3",
+            "papyrus/cntr/P45/41012015/1/w4",
+            "papyrus/cntr/P45/41012015/1/w5",
+            "papyrus/cntr/P45/41012015/1/w6",
+            "papyrus/cntr/P45/41012015/1/w7",
+            "papyrus/cntr/P45/41012015/1/w8"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "knowing their hypocrisy, said to them"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012015/1/w9",
+            "papyrus/cntr/P45/41012015/1/w10",
+            "papyrus/cntr/P45/41012015/1/w11",
+            "papyrus/cntr/P45/41012015/1/w12"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "Why are you testing me, hypocrites?"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012015/1/w13",
+            "papyrus/cntr/P45/41012015/1/w14",
+            "papyrus/cntr/P45/41012015/1/w15"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "Bring me a denarius"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012015/1/w16",
+            "papyrus/cntr/P45/41012015/1/w17"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "so that I may see."
+        }
+      ],
+      "beforeFindings": [
+        "Hypocrisy and hypocrites vocative both, gaps after but and denarius."
+      ],
+      "afterFindings": [
+        "Hypocrisy and hypocrites vocative both, gaps after but and denarius. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 210,
+      "id": "papyrus/cntr/P45/41012025/1",
+      "sourceGroupSha256": "0300557ec91fa2e939a2d74489c23fa3b3879ba33f2ade7a9dc28401cc8693a9",
+      "draftSha256": "62c5b27cdc814937736afe994bb247b845b2d2777920e9f04d6933e631f65f35",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012025/1/w1",
+            "papyrus/cntr/P45/41012025/1/w2",
+            "papyrus/cntr/P45/41012025/1/w3",
+            "papyrus/cntr/P45/41012025/1/w4",
+            "papyrus/cntr/P45/41012025/1/w5",
+            "papyrus/cntr/P45/41012025/1/w6",
+            "papyrus/cntr/P45/41012025/1/w7",
+            "papyrus/cntr/P45/41012025/1/w8",
+            "papyrus/cntr/P45/41012025/1/w9"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "For when they rise from the dead, they neither marry nor are given in marriage"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012025/1/w10",
+            "papyrus/cntr/P45/41012025/1/w11",
+            "papyrus/cntr/P45/41012025/1/w12",
+            "papyrus/cntr/P45/41012025/1/w13",
+            "papyrus/cntr/P45/41012025/1/w14",
+            "papyrus/cntr/P45/41012025/1/w15",
+            "papyrus/cntr/P45/41012025/1/w16"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "but are like  angels  in the heavens."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012025/1/w1",
+            "papyrus/cntr/P45/41012025/1/w2",
+            "papyrus/cntr/P45/41012025/1/w3",
+            "papyrus/cntr/P45/41012025/1/w4",
+            "papyrus/cntr/P45/41012025/1/w5",
+            "papyrus/cntr/P45/41012025/1/w6",
+            "papyrus/cntr/P45/41012025/1/w7",
+            "papyrus/cntr/P45/41012025/1/w8",
+            "papyrus/cntr/P45/41012025/1/w9"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "For when they rise from the dead, they neither marry nor are given in marriage"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012025/1/w10",
+            "papyrus/cntr/P45/41012025/1/w11",
+            "papyrus/cntr/P45/41012025/1/w12"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "but are like"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012025/1/w13"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "angels"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012025/1/w14",
+            "papyrus/cntr/P45/41012025/1/w15",
+            "papyrus/cntr/P45/41012025/1/w16"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "in the heavens."
+        }
+      ],
+      "beforeFindings": [
+        "Rising dead no marriage, like angels heavens, gaps flank supplied angels."
+      ],
+      "afterFindings": [
+        "Rising dead no marriage, like angels heavens, gaps flank supplied angels. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 212,
+      "id": "papyrus/cntr/P45/41012027/1",
+      "sourceGroupSha256": "8a171e269fde84c2bc55525559a93bfb71f3faf14447845be419fbea9d610030",
+      "draftSha256": "975d1e86e2b4b0100b5e5003364af08f4c561ea20dbf9c831019f81605b37d20",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012027/1/w1",
+            "papyrus/cntr/P45/41012027/1/w2",
+            "papyrus/cntr/P45/41012027/1/w3",
+            "papyrus/cntr/P45/41012027/1/w4",
+            "papyrus/cntr/P45/41012027/1/w5",
+            "papyrus/cntr/P45/41012027/1/w6",
+            "papyrus/cntr/P45/41012027/1/w7",
+            "papyrus/cntr/P45/41012027/1/w8"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "He is not  God of dead people, but  of living people. You err greatly."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012027/1/w1",
+            "papyrus/cntr/P45/41012027/1/w2"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "He is not"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012027/1/w3",
+            "papyrus/cntr/P45/41012027/1/w4",
+            "papyrus/cntr/P45/41012027/1/w5"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "God of dead people, but"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012027/1/w6"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "of living people."
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/41012027/1/w7",
+            "papyrus/cntr/P45/41012027/1/w8"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "You err greatly."
+        }
+      ],
+      "beforeFindings": [
+        "No deity of dead but living, greatly err, gaps distinct."
+      ],
+      "afterFindings": [
+        "No deity of dead but living, greatly err, gaps distinct. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 218,
+      "id": "papyrus/cntr/P45/42006035/1",
+      "sourceGroupSha256": "224379f42e9f7a5aba3f202047c0cf01584c5ba2e191cacb684bc9569710e12b",
+      "draftSha256": "7983cba1087a7945040577e54a59ef073d9d6b33a9873fc007e2ff2109007b5d",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42006035/1/w1",
+            "papyrus/cntr/P45/42006035/1/w2",
+            "papyrus/cntr/P45/42006035/1/w3",
+            "papyrus/cntr/P45/42006035/1/w4",
+            "papyrus/cntr/P45/42006035/1/w5",
+            "papyrus/cntr/P45/42006035/1/w6",
+            "papyrus/cntr/P45/42006035/1/w7",
+            "papyrus/cntr/P45/42006035/1/w8",
+            "papyrus/cntr/P45/42006035/1/w9"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "But love your enemies and do good and lend"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42006035/1/w10",
+            "papyrus/cntr/P45/42006035/1/w11"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "despairing of nothing"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42006035/1/w12",
+            "papyrus/cntr/P45/42006035/1/w13",
+            "papyrus/cntr/P45/42006035/1/w14",
+            "papyrus/cntr/P45/42006035/1/w15",
+            "papyrus/cntr/P45/42006035/1/w16",
+            "papyrus/cntr/P45/42006035/1/w17"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and your reward will be great"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42006035/1/w18",
+            "papyrus/cntr/P45/42006035/1/w19",
+            "papyrus/cntr/P45/42006035/1/w20",
+            "papyrus/cntr/P45/42006035/1/w21"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "and you will be sons  of the Most High"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42006035/1/w22",
+            "papyrus/cntr/P45/42006035/1/w23",
+            "papyrus/cntr/P45/42006035/1/w24",
+            "papyrus/cntr/P45/42006035/1/w25",
+            "papyrus/cntr/P45/42006035/1/w26",
+            "papyrus/cntr/P45/42006035/1/w27",
+            "papyrus/cntr/P45/42006035/1/w28",
+            "papyrus/cntr/P45/42006035/1/w29",
+            "papyrus/cntr/P45/42006035/1/w30"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "because he himself is kind toward the ungrateful and evil."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42006035/1/w1",
+            "papyrus/cntr/P45/42006035/1/w2",
+            "papyrus/cntr/P45/42006035/1/w3",
+            "papyrus/cntr/P45/42006035/1/w4",
+            "papyrus/cntr/P45/42006035/1/w5",
+            "papyrus/cntr/P45/42006035/1/w6",
+            "papyrus/cntr/P45/42006035/1/w7",
+            "papyrus/cntr/P45/42006035/1/w8",
+            "papyrus/cntr/P45/42006035/1/w9"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "But love your enemies and do good and lend"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42006035/1/w10",
+            "papyrus/cntr/P45/42006035/1/w11"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "despairing of nothing"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42006035/1/w12",
+            "papyrus/cntr/P45/42006035/1/w13",
+            "papyrus/cntr/P45/42006035/1/w14",
+            "papyrus/cntr/P45/42006035/1/w15",
+            "papyrus/cntr/P45/42006035/1/w16",
+            "papyrus/cntr/P45/42006035/1/w17"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and your reward will be great"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42006035/1/w18",
+            "papyrus/cntr/P45/42006035/1/w19",
+            "papyrus/cntr/P45/42006035/1/w20"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "and you will be sons"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42006035/1/w21"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "of the Most High"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42006035/1/w22",
+            "papyrus/cntr/P45/42006035/1/w23",
+            "papyrus/cntr/P45/42006035/1/w24",
+            "papyrus/cntr/P45/42006035/1/w25",
+            "papyrus/cntr/P45/42006035/1/w26",
+            "papyrus/cntr/P45/42006035/1/w27",
+            "papyrus/cntr/P45/42006035/1/w28",
+            "papyrus/cntr/P45/42006035/1/w29",
+            "papyrus/cntr/P45/42006035/1/w30"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "because he himself is kind toward the ungrateful and evil."
+        }
+      ],
+      "beforeFindings": [
+        "Lend and apelpizontes ambiguity recorded; Most High sons with gap, kindness even toward evil and ungrateful."
+      ],
+      "afterFindings": [
+        "Lend and apelpizontes ambiguity recorded; Most High sons with gap, kindness even toward evil and ungrateful. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 290,
+      "id": "papyrus/cntr/P45/42010027/1",
+      "sourceGroupSha256": "48e08beb131d4454ca3b369fe13c0d9b671c6daf95b27a5493f4049062e4582e",
+      "draftSha256": "ab41cc4b67426225b8dd70b5a2e4ea7aab063c7bb34a8ce96f4bdfd0401b9713",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42010027/1/w1",
+            "papyrus/cntr/P45/42010027/1/w2",
+            "papyrus/cntr/P45/42010027/1/w3"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "But he  said"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42010027/1/w4",
+            "papyrus/cntr/P45/42010027/1/w5",
+            "papyrus/cntr/P45/42010027/1/w6",
+            "papyrus/cntr/P45/42010027/1/w7",
+            "papyrus/cntr/P45/42010027/1/w8",
+            "papyrus/cntr/P45/42010027/1/w9",
+            "papyrus/cntr/P45/42010027/1/w10",
+            "papyrus/cntr/P45/42010027/1/w11",
+            "papyrus/cntr/P45/42010027/1/w12",
+            "papyrus/cntr/P45/42010027/1/w13"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "You shall love the Lord your God from your whole heart"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42010027/1/w14",
+            "papyrus/cntr/P45/42010027/1/w15",
+            "papyrus/cntr/P45/42010027/1/w16",
+            "papyrus/cntr/P45/42010027/1/w17",
+            "papyrus/cntr/P45/42010027/1/w18",
+            "papyrus/cntr/P45/42010027/1/w19"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and with your whole soul"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42010027/1/w20",
+            "papyrus/cntr/P45/42010027/1/w21",
+            "papyrus/cntr/P45/42010027/1/w22",
+            "papyrus/cntr/P45/42010027/1/w23",
+            "papyrus/cntr/P45/42010027/1/w24",
+            "papyrus/cntr/P45/42010027/1/w25"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "and with your whole strength."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42010027/1/w1",
+            "papyrus/cntr/P45/42010027/1/w2"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "But he"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42010027/1/w3"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "said"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42010027/1/w4",
+            "papyrus/cntr/P45/42010027/1/w5",
+            "papyrus/cntr/P45/42010027/1/w6",
+            "papyrus/cntr/P45/42010027/1/w7",
+            "papyrus/cntr/P45/42010027/1/w8",
+            "papyrus/cntr/P45/42010027/1/w9",
+            "papyrus/cntr/P45/42010027/1/w10",
+            "papyrus/cntr/P45/42010027/1/w11",
+            "papyrus/cntr/P45/42010027/1/w12",
+            "papyrus/cntr/P45/42010027/1/w13"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "You shall love the Lord your God from your whole heart"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42010027/1/w14",
+            "papyrus/cntr/P45/42010027/1/w15",
+            "papyrus/cntr/P45/42010027/1/w16",
+            "papyrus/cntr/P45/42010027/1/w17",
+            "papyrus/cntr/P45/42010027/1/w18",
+            "papyrus/cntr/P45/42010027/1/w19"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and with your whole soul"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42010027/1/w20",
+            "papyrus/cntr/P45/42010027/1/w21",
+            "papyrus/cntr/P45/42010027/1/w22",
+            "papyrus/cntr/P45/42010027/1/w23",
+            "papyrus/cntr/P45/42010027/1/w24",
+            "papyrus/cntr/P45/42010027/1/w25"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "and with your whole strength."
+        }
+      ],
+      "beforeFindings": [
+        "Gap after but, whole heart soul strength only, no mind/neighbor supplied."
+      ],
+      "afterFindings": [
+        "Gap after but, whole heart soul strength only, no mind/neighbor supplied. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 330,
+      "id": "papyrus/cntr/P45/42011030/1",
+      "sourceGroupSha256": "c0bbbe420c35d6d819ad1048f7b57fd981ccd8c16316ab966cc10ce3c48b1854",
+      "draftSha256": "8adcd087adda9c4230c1c49b3e3608749f0b4c22406223a6ada37e8cbe6dc6ba",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42011030/1/w1",
+            "papyrus/cntr/P45/42011030/1/w2",
+            "papyrus/cntr/P45/42011030/1/w3",
+            "papyrus/cntr/P45/42011030/1/w4",
+            "papyrus/cntr/P45/42011030/1/w5",
+            "papyrus/cntr/P45/42011030/1/w6",
+            "papyrus/cntr/P45/42011030/1/w7"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "For just as  Jonah became a sign to the Ninevites"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42011030/1/w8",
+            "papyrus/cntr/P45/42011030/1/w9",
+            "papyrus/cntr/P45/42011030/1/w10",
+            "papyrus/cntr/P45/42011030/1/w11",
+            "papyrus/cntr/P45/42011030/1/w12",
+            "papyrus/cntr/P45/42011030/1/w13",
+            "papyrus/cntr/P45/42011030/1/w14",
+            "papyrus/cntr/P45/42011030/1/w15",
+            "papyrus/cntr/P45/42011030/1/w16"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "so will the Son of Man be to this generation."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42011030/1/w1",
+            "papyrus/cntr/P45/42011030/1/w2",
+            "papyrus/cntr/P45/42011030/1/w3"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "For just as it came about"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42011030/1/w4",
+            "papyrus/cntr/P45/42011030/1/w5",
+            "papyrus/cntr/P45/42011030/1/w6",
+            "papyrus/cntr/P45/42011030/1/w7"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "Jonah [as] a sign to the Ninevites"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42011030/1/w8",
+            "papyrus/cntr/P45/42011030/1/w9",
+            "papyrus/cntr/P45/42011030/1/w10",
+            "papyrus/cntr/P45/42011030/1/w11",
+            "papyrus/cntr/P45/42011030/1/w12",
+            "papyrus/cntr/P45/42011030/1/w13",
+            "papyrus/cntr/P45/42011030/1/w14",
+            "papyrus/cntr/P45/42011030/1/w15",
+            "papyrus/cntr/P45/42011030/1/w16"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "so will the Son of Man be to this generation."
+        }
+      ],
+      "beforeFindings": [
+        "Unknown gap follows became in source, before Jonah; English reordering could visually move gap. Keep physical boundary and note if runtime cannot place it faithfully."
+      ],
+      "afterFindings": [
+        "Unknown gap follows became in source, before Jonah; English reordering could visually move gap. Keep physical boundary and note if runtime cannot place it faithfully. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 421,
+      "id": "papyrus/cntr/P45/42013023/1",
+      "sourceGroupSha256": "1aa6cddb50eecbea6d33f4b26a277b1a4ebea81bcc8f2a5f963f43a6f68807ec",
+      "draftSha256": "bb1051fbf531f85147ba5d41f11d03c2298581ba6fb233626cf2e5f54de145ab",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42013023/1/w1",
+            "papyrus/cntr/P45/42013023/1/w2",
+            "papyrus/cntr/P45/42013023/1/w3",
+            "papyrus/cntr/P45/42013023/1/w4",
+            "papyrus/cntr/P45/42013023/1/w5",
+            "papyrus/cntr/P45/42013023/1/w6",
+            "papyrus/cntr/P45/42013023/1/w7",
+            "papyrus/cntr/P45/42013023/1/w8",
+            "papyrus/cntr/P45/42013023/1/w9"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "Now someone said to him, Lord, are those being saved few?"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42013023/1/w10",
+            "papyrus/cntr/P45/42013023/1/w11",
+            "papyrus/cntr/P45/42013023/1/w12",
+            "papyrus/cntr/P45/42013023/1/w13",
+            "papyrus/cntr/P45/42013023/1/w14"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "But he  said to them."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42013023/1/w1",
+            "papyrus/cntr/P45/42013023/1/w2",
+            "papyrus/cntr/P45/42013023/1/w3",
+            "papyrus/cntr/P45/42013023/1/w4",
+            "papyrus/cntr/P45/42013023/1/w5",
+            "papyrus/cntr/P45/42013023/1/w6",
+            "papyrus/cntr/P45/42013023/1/w7",
+            "papyrus/cntr/P45/42013023/1/w8",
+            "papyrus/cntr/P45/42013023/1/w9"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "Now someone said to him, Lord, are those being saved few?"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42013023/1/w10",
+            "papyrus/cntr/P45/42013023/1/w11"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "But he"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42013023/1/w12",
+            "papyrus/cntr/P45/42013023/1/w13",
+            "papyrus/cntr/P45/42013023/1/w14"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "said to them."
+        }
+      ],
+      "beforeFindings": [
+        "Question few saved and response gap after but, no speech inserted."
+      ],
+      "afterFindings": [
+        "Question few saved and response gap after but, no speech inserted. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 425,
+      "id": "papyrus/cntr/P45/42013030/1",
+      "sourceGroupSha256": "d3e87325acade51482f3b427fe1003f314440b8d70168256793a0f9896826d7b",
+      "draftSha256": "25a3ee8c1aeb9fd9c342bc705341bc597e8080836f4c7d7176e98a95174cab09",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42013030/1/w1",
+            "papyrus/cntr/P45/42013030/1/w2",
+            "papyrus/cntr/P45/42013030/1/w3",
+            "papyrus/cntr/P45/42013030/1/w4",
+            "papyrus/cntr/P45/42013030/1/w5",
+            "papyrus/cntr/P45/42013030/1/w6",
+            "papyrus/cntr/P45/42013030/1/w7"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "And look, there are  last ones who will be first"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42013030/1/w8",
+            "papyrus/cntr/P45/42013030/1/w9",
+            "papyrus/cntr/P45/42013030/1/w10",
+            "papyrus/cntr/P45/42013030/1/w11",
+            "papyrus/cntr/P45/42013030/1/w12",
+            "papyrus/cntr/P45/42013030/1/w13"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and there are first ones who will be last."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42013030/1/w1",
+            "papyrus/cntr/P45/42013030/1/w2",
+            "papyrus/cntr/P45/42013030/1/w3"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "And look, there are"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42013030/1/w4",
+            "papyrus/cntr/P45/42013030/1/w5",
+            "papyrus/cntr/P45/42013030/1/w6",
+            "papyrus/cntr/P45/42013030/1/w7"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "last ones who will be first"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/42013030/1/w8",
+            "papyrus/cntr/P45/42013030/1/w9",
+            "papyrus/cntr/P45/42013030/1/w10",
+            "papyrus/cntr/P45/42013030/1/w11",
+            "papyrus/cntr/P45/42013030/1/w12",
+            "papyrus/cntr/P45/42013030/1/w13"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and there are first ones who will be last."
+        }
+      ],
+      "beforeFindings": [
+        "Last first and first last, internal gap before last."
+      ],
+      "afterFindings": [
+        "Last first and first last, internal gap before last. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 557,
+      "id": "papyrus/cntr/P45/43011057/1",
+      "sourceGroupSha256": "dc517054b33477d009b92ab62434f31a3637e9785bba4e3f811d9a7241b19680",
+      "draftSha256": "aa06ffb22d0f0184561cf220a790d3ed68be0daf2276cf2e7120168d7254fa48",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/43011057/1/w1",
+            "papyrus/cntr/P45/43011057/1/w2",
+            "papyrus/cntr/P45/43011057/1/w3",
+            "papyrus/cntr/P45/43011057/1/w4",
+            "papyrus/cntr/P45/43011057/1/w5",
+            "papyrus/cntr/P45/43011057/1/w6",
+            "papyrus/cntr/P45/43011057/1/w7"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "But the chief priests and the elders had given"
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/43011057/1/w1",
+            "papyrus/cntr/P45/43011057/1/w2"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "But had given"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/43011057/1/w3",
+            "papyrus/cntr/P45/43011057/1/w4",
+            "papyrus/cntr/P45/43011057/1/w5",
+            "papyrus/cntr/P45/43011057/1/w6",
+            "papyrus/cntr/P45/43011057/1/w7"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "the chief priests and the elders"
+        }
+      ],
+      "beforeFindings": [
+        "Chief priests and elders, not Pharisees; missing command/object. Unknown gaps preserved."
+      ],
+      "afterFindings": [
+        "Chief priests and elders, not Pharisees; missing command/object. Unknown gaps preserved. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 563,
+      "id": "papyrus/cntr/P45/44004032/1",
+      "sourceGroupSha256": "7ec0b1fe285618cfc2e7d03c84647adcfdb6f2b1f1c5ab312e4ef79d7dbd8e8a",
+      "draftSha256": "258b34ec38f9a818f291a568130cfdc29b9c12991b1a7254d815f1b5c8eb18e6",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44004032/1/w1",
+            "papyrus/cntr/P45/44004032/1/w2",
+            "papyrus/cntr/P45/44004032/1/w3",
+            "papyrus/cntr/P45/44004032/1/w4",
+            "papyrus/cntr/P45/44004032/1/w5",
+            "papyrus/cntr/P45/44004032/1/w6",
+            "papyrus/cntr/P45/44004032/1/w7",
+            "papyrus/cntr/P45/44004032/1/w8",
+            "papyrus/cntr/P45/44004032/1/w9",
+            "papyrus/cntr/P45/44004032/1/w10"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "Now the multitude of believers was  one heart and  soul"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44004032/1/w11",
+            "papyrus/cntr/P45/44004032/1/w12",
+            "papyrus/cntr/P45/44004032/1/w13",
+            "papyrus/cntr/P45/44004032/1/w14",
+            "papyrus/cntr/P45/44004032/1/w15",
+            "papyrus/cntr/P45/44004032/1/w16",
+            "papyrus/cntr/P45/44004032/1/w17",
+            "papyrus/cntr/P45/44004032/1/w18",
+            "papyrus/cntr/P45/44004032/1/w19",
+            "papyrus/cntr/P45/44004032/1/w20"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and not a single one claimed any of his possessions as his own"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44004032/1/w21",
+            "papyrus/cntr/P45/44004032/1/w22",
+            "papyrus/cntr/P45/44004032/1/w23",
+            "papyrus/cntr/P45/44004032/1/w24",
+            "papyrus/cntr/P45/44004032/1/w25"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "but they had everything in common."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44004032/1/w1",
+            "papyrus/cntr/P45/44004032/1/w2",
+            "papyrus/cntr/P45/44004032/1/w3",
+            "papyrus/cntr/P45/44004032/1/w4",
+            "papyrus/cntr/P45/44004032/1/w5",
+            "papyrus/cntr/P45/44004032/1/w6"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "Now the multitude of believers was"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44004032/1/w7",
+            "papyrus/cntr/P45/44004032/1/w8"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "heart and"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44004032/1/w9",
+            "papyrus/cntr/P45/44004032/1/w10"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "one soul"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44004032/1/w11",
+            "papyrus/cntr/P45/44004032/1/w12",
+            "papyrus/cntr/P45/44004032/1/w13",
+            "papyrus/cntr/P45/44004032/1/w14",
+            "papyrus/cntr/P45/44004032/1/w15",
+            "papyrus/cntr/P45/44004032/1/w16",
+            "papyrus/cntr/P45/44004032/1/w17",
+            "papyrus/cntr/P45/44004032/1/w18",
+            "papyrus/cntr/P45/44004032/1/w19",
+            "papyrus/cntr/P45/44004032/1/w20"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and not a single one claimed any of his possessions as his own"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44004032/1/w21",
+            "papyrus/cntr/P45/44004032/1/w22",
+            "papyrus/cntr/P45/44004032/1/w23",
+            "papyrus/cntr/P45/44004032/1/w24",
+            "papyrus/cntr/P45/44004032/1/w25"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "but they had everything in common."
+        }
+      ],
+      "beforeFindings": [
+        "Multitude heart and soul one, multiple unknown gaps, possessions common; no hidden material inferred."
+      ],
+      "afterFindings": [
+        "Multitude heart and soul one, multiple unknown gaps, possessions common; no hidden material inferred. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 565,
+      "id": "papyrus/cntr/P45/44004034/1",
+      "sourceGroupSha256": "bc563d73b6a32454e334cb8e2ebd844d74283453061b36b116dc0c5b6126a85c",
+      "draftSha256": "71e184b63ba40838bef8ea1b6c173fb96874539aabfc7afc75a8d0ccfbf11227",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44004034/1/w1",
+            "papyrus/cntr/P45/44004034/1/w2",
+            "papyrus/cntr/P45/44004034/1/w3",
+            "papyrus/cntr/P45/44004034/1/w4",
+            "papyrus/cntr/P45/44004034/1/w5",
+            "papyrus/cntr/P45/44004034/1/w6",
+            "papyrus/cntr/P45/44004034/1/w7"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "For there was not even one needy person among them"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44004034/1/w8",
+            "papyrus/cntr/P45/44004034/1/w9",
+            "papyrus/cntr/P45/44004034/1/w10",
+            "papyrus/cntr/P45/44004034/1/w11",
+            "papyrus/cntr/P45/44004034/1/w12",
+            "papyrus/cntr/P45/44004034/1/w13",
+            "papyrus/cntr/P45/44004034/1/w14"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "for as many as were owners  of fields or houses"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44004034/1/w15",
+            "papyrus/cntr/P45/44004034/1/w16",
+            "papyrus/cntr/P45/44004034/1/w17",
+            "papyrus/cntr/P45/44004034/1/w18",
+            "papyrus/cntr/P45/44004034/1/w19",
+            "papyrus/cntr/P45/44004034/1/w20"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "sold them and brought the prices of what was sold."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44004034/1/w1",
+            "papyrus/cntr/P45/44004034/1/w2",
+            "papyrus/cntr/P45/44004034/1/w3",
+            "papyrus/cntr/P45/44004034/1/w4",
+            "papyrus/cntr/P45/44004034/1/w5",
+            "papyrus/cntr/P45/44004034/1/w6",
+            "papyrus/cntr/P45/44004034/1/w7"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "For there was not even one needy person among them"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44004034/1/w8",
+            "papyrus/cntr/P45/44004034/1/w9",
+            "papyrus/cntr/P45/44004034/1/w10"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "for as many as were owners"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44004034/1/w11",
+            "papyrus/cntr/P45/44004034/1/w12",
+            "papyrus/cntr/P45/44004034/1/w13",
+            "papyrus/cntr/P45/44004034/1/w14"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "of fields or houses"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44004034/1/w15",
+            "papyrus/cntr/P45/44004034/1/w16",
+            "papyrus/cntr/P45/44004034/1/w17",
+            "papyrus/cntr/P45/44004034/1/w18",
+            "papyrus/cntr/P45/44004034/1/w19",
+            "papyrus/cntr/P45/44004034/1/w20"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "sold them and brought the prices of what was sold."
+        }
+      ],
+      "beforeFindings": [
+        "No needy and owners gap before fields/houses, sold proceeds, no specified system."
+      ],
+      "afterFindings": [
+        "No needy and owners gap before fields/houses, sold proceeds, no specified system. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 582,
+      "id": "papyrus/cntr/P45/44005032/1",
+      "sourceGroupSha256": "da38330619cdf4b1ed0f53f74f31feb71901ee0bcbeead9345c795422610f45a",
+      "draftSha256": "22119a09f4295c0babc7afc4270a26db67149427c3642d4997621557ceef64db",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44005032/1/w1",
+            "papyrus/cntr/P45/44005032/1/w2",
+            "papyrus/cntr/P45/44005032/1/w3",
+            "papyrus/cntr/P45/44005032/1/w4",
+            "papyrus/cntr/P45/44005032/1/w5",
+            "papyrus/cntr/P45/44005032/1/w6",
+            "papyrus/cntr/P45/44005032/1/w7"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "And we are witnesses  of these words"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44005032/1/w8",
+            "papyrus/cntr/P45/44005032/1/w9",
+            "papyrus/cntr/P45/44005032/1/w10",
+            "papyrus/cntr/P45/44005032/1/w11",
+            "papyrus/cntr/P45/44005032/1/w12"
+          ],
+          "note": "Source span contains damaged or uncertain readings.",
+          "status": "uncertain",
+          "text": "and the Holy Spirit"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44005032/1/w13",
+            "papyrus/cntr/P45/44005032/1/w14",
+            "papyrus/cntr/P45/44005032/1/w15",
+            "papyrus/cntr/P45/44005032/1/w16",
+            "papyrus/cntr/P45/44005032/1/w17",
+            "papyrus/cntr/P45/44005032/1/w18",
+            "papyrus/cntr/P45/44005032/1/w19"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "which God gave to those who obey him."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44005032/1/w1",
+            "papyrus/cntr/P45/44005032/1/w2",
+            "papyrus/cntr/P45/44005032/1/w3",
+            "papyrus/cntr/P45/44005032/1/w4"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "And we are witnesses"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44005032/1/w5",
+            "papyrus/cntr/P45/44005032/1/w6",
+            "papyrus/cntr/P45/44005032/1/w7"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "of these words"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44005032/1/w8",
+            "papyrus/cntr/P45/44005032/1/w9",
+            "papyrus/cntr/P45/44005032/1/w10",
+            "papyrus/cntr/P45/44005032/1/w11",
+            "papyrus/cntr/P45/44005032/1/w12"
+          ],
+          "note": "Source span contains damaged or uncertain readings.",
+          "status": "uncertain",
+          "text": "and the Holy Spirit"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44005032/1/w13",
+            "papyrus/cntr/P45/44005032/1/w14",
+            "papyrus/cntr/P45/44005032/1/w15",
+            "papyrus/cntr/P45/44005032/1/w16",
+            "papyrus/cntr/P45/44005032/1/w17",
+            "papyrus/cntr/P45/44005032/1/w18",
+            "papyrus/cntr/P45/44005032/1/w19"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "which God gave to those who obey him."
+        }
+      ],
+      "beforeFindings": [
+        "Witnesses gap then these words, and Holy Spirit God gave obedient; explicit loss."
+      ],
+      "afterFindings": [
+        "Witnesses gap then these words, and Holy Spirit God gave obedient; explicit loss. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 595,
+      "id": "papyrus/cntr/P45/44006012/1",
+      "sourceGroupSha256": "d2687aca00e50d8da8147d52b6a710905737950cf4f1a30bd00108fbf3df3a1b",
+      "draftSha256": "d230a42e305db470ea2f3b30eafbc6c2f56a0c7f78d0413f2383b61d305a90da",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44006012/1/w1",
+            "papyrus/cntr/P45/44006012/1/w2",
+            "papyrus/cntr/P45/44006012/1/w3",
+            "papyrus/cntr/P45/44006012/1/w4",
+            "papyrus/cntr/P45/44006012/1/w5",
+            "papyrus/cntr/P45/44006012/1/w6",
+            "papyrus/cntr/P45/44006012/1/w7",
+            "papyrus/cntr/P45/44006012/1/w8",
+            "papyrus/cntr/P45/44006012/1/w9",
+            "papyrus/cntr/P45/44006012/1/w10"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "And they stirred up the people, elders and scribes"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44006012/1/w11",
+            "papyrus/cntr/P45/44006012/1/w12",
+            "papyrus/cntr/P45/44006012/1/w13",
+            "papyrus/cntr/P45/44006012/1/w14"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and came upon him and seized him"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44006012/1/w15",
+            "papyrus/cntr/P45/44006012/1/w16",
+            "papyrus/cntr/P45/44006012/1/w17",
+            "papyrus/cntr/P45/44006012/1/w18",
+            "papyrus/cntr/P45/44006012/1/w19"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and brought  into the council."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44006012/1/w1",
+            "papyrus/cntr/P45/44006012/1/w2",
+            "papyrus/cntr/P45/44006012/1/w3",
+            "papyrus/cntr/P45/44006012/1/w4",
+            "papyrus/cntr/P45/44006012/1/w5",
+            "papyrus/cntr/P45/44006012/1/w6",
+            "papyrus/cntr/P45/44006012/1/w7",
+            "papyrus/cntr/P45/44006012/1/w8",
+            "papyrus/cntr/P45/44006012/1/w9",
+            "papyrus/cntr/P45/44006012/1/w10"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "And they stirred up the people, elders and scribes"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44006012/1/w11",
+            "papyrus/cntr/P45/44006012/1/w12",
+            "papyrus/cntr/P45/44006012/1/w13",
+            "papyrus/cntr/P45/44006012/1/w14"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and came upon him and seized him"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44006012/1/w15",
+            "papyrus/cntr/P45/44006012/1/w16"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "and brought"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44006012/1/w17",
+            "papyrus/cntr/P45/44006012/1/w18",
+            "papyrus/cntr/P45/44006012/1/w19"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "into the council."
+        }
+      ],
+      "beforeFindings": [
+        "Stirred people elders scribes, seized him and brought gap into council; no object repeated beyond source."
+      ],
+      "afterFindings": [
+        "Stirred people elders scribes, seized him and brought gap into council; no object repeated beyond source. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 606,
+      "id": "papyrus/cntr/P45/44007015/1",
+      "sourceGroupSha256": "71364083e81406e454cd3e6139752af23b8cf6c0342d738328489c82693209bd",
+      "draftSha256": "31ac9f91054a4b6babea13f3c628554d510910dfd908a0fae9ff39fa17b00301",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44007015/1/w1",
+            "papyrus/cntr/P45/44007015/1/w2",
+            "papyrus/cntr/P45/44007015/1/w3",
+            "papyrus/cntr/P45/44007015/1/w4",
+            "papyrus/cntr/P45/44007015/1/w5"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "And Jacob went down into Egypt"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44007015/1/w6",
+            "papyrus/cntr/P45/44007015/1/w7",
+            "papyrus/cntr/P45/44007015/1/w8",
+            "papyrus/cntr/P45/44007015/1/w9",
+            "papyrus/cntr/P45/44007015/1/w10",
+            "papyrus/cntr/P45/44007015/1/w11",
+            "papyrus/cntr/P45/44007015/1/w12"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and he died  and our fathers."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44007015/1/w1",
+            "papyrus/cntr/P45/44007015/1/w2",
+            "papyrus/cntr/P45/44007015/1/w3",
+            "papyrus/cntr/P45/44007015/1/w4",
+            "papyrus/cntr/P45/44007015/1/w5"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "And Jacob went down into Egypt"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44007015/1/w6",
+            "papyrus/cntr/P45/44007015/1/w7",
+            "papyrus/cntr/P45/44007015/1/w8"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and he died"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44007015/1/w9",
+            "papyrus/cntr/P45/44007015/1/w10",
+            "papyrus/cntr/P45/44007015/1/w11",
+            "papyrus/cntr/P45/44007015/1/w12"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "and our fathers."
+        }
+      ],
+      "beforeFindings": [
+        "Jacob died, gap before and our fathers, no unknown material filled."
+      ],
+      "afterFindings": [
+        "Jacob died, gap before and our fathers, no unknown material filled. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 615,
+      "id": "papyrus/cntr/P45/44007034/1",
+      "sourceGroupSha256": "321149edda51f56b378062eea177ed69972cf08ab815b36d4edb013374a0a4e4",
+      "draftSha256": "9f7b3ebb44a3832fefb3339b7515128d544a84caedfe2adb9a69c8f55ff0084e",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44007034/1/w1",
+            "papyrus/cntr/P45/44007034/1/w2",
+            "papyrus/cntr/P45/44007034/1/w3",
+            "papyrus/cntr/P45/44007034/1/w4",
+            "papyrus/cntr/P45/44007034/1/w5",
+            "papyrus/cntr/P45/44007034/1/w6",
+            "papyrus/cntr/P45/44007034/1/w7",
+            "papyrus/cntr/P45/44007034/1/w8",
+            "papyrus/cntr/P45/44007034/1/w9",
+            "papyrus/cntr/P45/44007034/1/w10"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "Having seen  I saw the mistreatment of my people in Egypt"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44007034/1/w11",
+            "papyrus/cntr/P45/44007034/1/w12",
+            "papyrus/cntr/P45/44007034/1/w13",
+            "papyrus/cntr/P45/44007034/1/w14",
+            "papyrus/cntr/P45/44007034/1/w15"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and I heard their groaning"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44007034/1/w16",
+            "papyrus/cntr/P45/44007034/1/w17",
+            "papyrus/cntr/P45/44007034/1/w18",
+            "papyrus/cntr/P45/44007034/1/w19"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and I came down to rescue them"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44007034/1/w20",
+            "papyrus/cntr/P45/44007034/1/w21",
+            "papyrus/cntr/P45/44007034/1/w22",
+            "papyrus/cntr/P45/44007034/1/w23",
+            "papyrus/cntr/P45/44007034/1/w24",
+            "papyrus/cntr/P45/44007034/1/w25"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and come, I shall send you to Egypt."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44007034/1/w1"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "Having seen"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44007034/1/w2",
+            "papyrus/cntr/P45/44007034/1/w3",
+            "papyrus/cntr/P45/44007034/1/w4",
+            "papyrus/cntr/P45/44007034/1/w5",
+            "papyrus/cntr/P45/44007034/1/w6",
+            "papyrus/cntr/P45/44007034/1/w7",
+            "papyrus/cntr/P45/44007034/1/w8",
+            "papyrus/cntr/P45/44007034/1/w9",
+            "papyrus/cntr/P45/44007034/1/w10"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "I saw the mistreatment of my people in Egypt"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44007034/1/w11",
+            "papyrus/cntr/P45/44007034/1/w12",
+            "papyrus/cntr/P45/44007034/1/w13",
+            "papyrus/cntr/P45/44007034/1/w14",
+            "papyrus/cntr/P45/44007034/1/w15"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and I heard their groaning"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44007034/1/w16",
+            "papyrus/cntr/P45/44007034/1/w17",
+            "papyrus/cntr/P45/44007034/1/w18",
+            "papyrus/cntr/P45/44007034/1/w19"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and I came down to rescue them"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44007034/1/w20",
+            "papyrus/cntr/P45/44007034/1/w21",
+            "papyrus/cntr/P45/44007034/1/w22",
+            "papyrus/cntr/P45/44007034/1/w23",
+            "papyrus/cntr/P45/44007034/1/w24",
+            "papyrus/cntr/P45/44007034/1/w25"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and come, I shall send you to Egypt."
+        }
+      ],
+      "beforeFindings": [
+        "Gaps bracket having seen, mistreatment Egypt, groaning and rescue, send Egypt."
+      ],
+      "afterFindings": [
+        "Gaps bracket having seen, mistreatment Egypt, groaning and rescue, send Egypt. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 618,
+      "id": "papyrus/cntr/P45/44007037/1",
+      "sourceGroupSha256": "2d6c86157ebd06f49e6fddec53e0e10dc0bc9b0a2057d3e78d960c46c69e0085",
+      "draftSha256": "44e7724ec3620b763c2e8a6eb28f2a050129f30ff01145c5082ca436e7f9ef27",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44007037/1/w1",
+            "papyrus/cntr/P45/44007037/1/w2",
+            "papyrus/cntr/P45/44007037/1/w3",
+            "papyrus/cntr/P45/44007037/1/w4",
+            "papyrus/cntr/P45/44007037/1/w5",
+            "papyrus/cntr/P45/44007037/1/w6",
+            "papyrus/cntr/P45/44007037/1/w7",
+            "papyrus/cntr/P45/44007037/1/w8",
+            "papyrus/cntr/P45/44007037/1/w9"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "This is the Moses who said to the sons of Israel"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44007037/1/w10",
+            "papyrus/cntr/P45/44007037/1/w11",
+            "papyrus/cntr/P45/44007037/1/w12",
+            "papyrus/cntr/P45/44007037/1/w13",
+            "papyrus/cntr/P45/44007037/1/w14"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "God  will raise up a prophet for you"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44007037/1/w15",
+            "papyrus/cntr/P45/44007037/1/w16",
+            "papyrus/cntr/P45/44007037/1/w17",
+            "papyrus/cntr/P45/44007037/1/w18",
+            "papyrus/cntr/P45/44007037/1/w19",
+            "papyrus/cntr/P45/44007037/1/w20"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "from among your brothers like me."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44007037/1/w1",
+            "papyrus/cntr/P45/44007037/1/w2",
+            "papyrus/cntr/P45/44007037/1/w3",
+            "papyrus/cntr/P45/44007037/1/w4",
+            "papyrus/cntr/P45/44007037/1/w5",
+            "papyrus/cntr/P45/44007037/1/w6",
+            "papyrus/cntr/P45/44007037/1/w7",
+            "papyrus/cntr/P45/44007037/1/w8",
+            "papyrus/cntr/P45/44007037/1/w9"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "This is the Moses who said to the sons of Israel"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44007037/1/w10",
+            "papyrus/cntr/P45/44007037/1/w11",
+            "papyrus/cntr/P45/44007037/1/w12"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "will raise up a prophet for you"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44007037/1/w13",
+            "papyrus/cntr/P45/44007037/1/w14"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "God"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44007037/1/w15",
+            "papyrus/cntr/P45/44007037/1/w16",
+            "papyrus/cntr/P45/44007037/1/w17",
+            "papyrus/cntr/P45/44007037/1/w18",
+            "papyrus/cntr/P45/44007037/1/w19",
+            "papyrus/cntr/P45/44007037/1/w20"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "from among your brothers like me."
+        }
+      ],
+      "beforeFindings": [
+        "Source unknown markers bracket God between raise and from brothers. Direct reordering could misplace a gap; preserve physical boundary and use notes where runtime cannot."
+      ],
+      "afterFindings": [
+        "Source unknown markers bracket God between raise and from brothers. Direct reordering could misplace a gap; preserve physical boundary and use notes where runtime cannot. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 625,
+      "id": "papyrus/cntr/P45/44007054/1",
+      "sourceGroupSha256": "e562aaca4b659211ff999706d0c6788de52ae01294b17e71630d2a1a535d07c3",
+      "draftSha256": "2d4f3e4c24661789151c9ae22eb6513028e2686066ff03a477db1fa9669b58d4",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44007054/1/w1",
+            "papyrus/cntr/P45/44007054/1/w2",
+            "papyrus/cntr/P45/44007054/1/w3",
+            "papyrus/cntr/P45/44007054/1/w4",
+            "papyrus/cntr/P45/44007054/1/w5",
+            "papyrus/cntr/P45/44007054/1/w6",
+            "papyrus/cntr/P45/44007054/1/w7"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "But when they heard these things they were cut to the quick in their hearts"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44007054/1/w8",
+            "papyrus/cntr/P45/44007054/1/w9",
+            "papyrus/cntr/P45/44007054/1/w10",
+            "papyrus/cntr/P45/44007054/1/w11",
+            "papyrus/cntr/P45/44007054/1/w12",
+            "papyrus/cntr/P45/44007054/1/w13"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "and gnashed  their teeth at him."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44007054/1/w1",
+            "papyrus/cntr/P45/44007054/1/w2",
+            "papyrus/cntr/P45/44007054/1/w3",
+            "papyrus/cntr/P45/44007054/1/w4",
+            "papyrus/cntr/P45/44007054/1/w5",
+            "papyrus/cntr/P45/44007054/1/w6",
+            "papyrus/cntr/P45/44007054/1/w7"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "But when they heard these things they were cut to the quick in their hearts"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44007054/1/w8",
+            "papyrus/cntr/P45/44007054/1/w9"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "and gnashed"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44007054/1/w10",
+            "papyrus/cntr/P45/44007054/1/w11",
+            "papyrus/cntr/P45/44007054/1/w12",
+            "papyrus/cntr/P45/44007054/1/w13"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "their teeth at him."
+        }
+      ],
+      "beforeFindings": [
+        "Cut to quick hearts and gnash gap followed by teeth at him."
+      ],
+      "afterFindings": [
+        "Cut to quick hearts and gnash gap followed by teeth at him. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 658,
+      "id": "papyrus/cntr/P45/44009005/1",
+      "sourceGroupSha256": "9348d73fdfe6c40c85c31de643dace7733c27c64762063456a5b8bdbe805642e",
+      "draftSha256": "4f1dcc802bc652f9d520752139491ca0abd52bc2843606d21258dd61d0b6e7d6",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44009005/1/w1",
+            "papyrus/cntr/P45/44009005/1/w2",
+            "papyrus/cntr/P45/44009005/1/w3",
+            "papyrus/cntr/P45/44009005/1/w4",
+            "papyrus/cntr/P45/44009005/1/w5"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "But he said, Who are you  Lord?"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44009005/1/w6",
+            "papyrus/cntr/P45/44009005/1/w7",
+            "papyrus/cntr/P45/44009005/1/w8",
+            "papyrus/cntr/P45/44009005/1/w9",
+            "papyrus/cntr/P45/44009005/1/w10",
+            "papyrus/cntr/P45/44009005/1/w11",
+            "papyrus/cntr/P45/44009005/1/w12",
+            "papyrus/cntr/P45/44009005/1/w13"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "And he said, I am Jesus whom you persecute."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44009005/1/w1",
+            "papyrus/cntr/P45/44009005/1/w2",
+            "papyrus/cntr/P45/44009005/1/w3",
+            "papyrus/cntr/P45/44009005/1/w4"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "But he said, Who are you"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44009005/1/w5"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "Lord?"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44009005/1/w6",
+            "papyrus/cntr/P45/44009005/1/w7",
+            "papyrus/cntr/P45/44009005/1/w8",
+            "papyrus/cntr/P45/44009005/1/w9",
+            "papyrus/cntr/P45/44009005/1/w10",
+            "papyrus/cntr/P45/44009005/1/w11",
+            "papyrus/cntr/P45/44009005/1/w12",
+            "papyrus/cntr/P45/44009005/1/w13"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "And he said, I am Jesus whom you persecute."
+        }
+      ],
+      "beforeFindings": [
+        "Who are you gap Lord, I am Jesus whom you persecute; internal gap preserved."
+      ],
+      "afterFindings": [
+        "Who are you gap Lord, I am Jesus whom you persecute; internal gap preserved. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 682,
+      "id": "papyrus/cntr/P45/44010001/1",
+      "sourceGroupSha256": "90ad7d4ae8e0ac8c0df54db41e2f062080d4898e528292244fe14e2077fded89",
+      "draftSha256": "6b41157025cd735d96ab65058e13d0b4b4607c8e17d98f0810eccb3086c6f767",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44010001/1/w1",
+            "papyrus/cntr/P45/44010001/1/w2",
+            "papyrus/cntr/P45/44010001/1/w3",
+            "papyrus/cntr/P45/44010001/1/w4",
+            "papyrus/cntr/P45/44010001/1/w5",
+            "papyrus/cntr/P45/44010001/1/w6",
+            "papyrus/cntr/P45/44010001/1/w7"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "Now a certain man  in Caesarea named Cornelius"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44010001/1/w8",
+            "papyrus/cntr/P45/44010001/1/w9",
+            "papyrus/cntr/P45/44010001/1/w10",
+            "papyrus/cntr/P45/44010001/1/w11",
+            "papyrus/cntr/P45/44010001/1/w12",
+            "papyrus/cntr/P45/44010001/1/w13"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "a centurion from the cohort called Italian."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44010001/1/w1",
+            "papyrus/cntr/P45/44010001/1/w2",
+            "papyrus/cntr/P45/44010001/1/w3"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "Now a certain man"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44010001/1/w4",
+            "papyrus/cntr/P45/44010001/1/w5",
+            "papyrus/cntr/P45/44010001/1/w6",
+            "papyrus/cntr/P45/44010001/1/w7"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "in Caesarea named Cornelius"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44010001/1/w8",
+            "papyrus/cntr/P45/44010001/1/w9",
+            "papyrus/cntr/P45/44010001/1/w10",
+            "papyrus/cntr/P45/44010001/1/w11",
+            "papyrus/cntr/P45/44010001/1/w12",
+            "papyrus/cntr/P45/44010001/1/w13"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "a centurion from the cohort called Italian."
+        }
+      ],
+      "beforeFindings": [
+        "Certain man gap in Caesarea Cornelius centurion Italian cohort; exact."
+      ],
+      "afterFindings": [
+        "Certain man gap in Caesarea Cornelius centurion Italian cohort; exact. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 703,
+      "id": "papyrus/cntr/P45/44010036/1",
+      "sourceGroupSha256": "c5911a0b10baadfc5332c6346492875d2c8ca2b6822ce3dbb19f49ed1cc69911",
+      "draftSha256": "72ad0a0be8cd301976fdd69a53b2360763333f24f5e0476c262e53d40e6af795",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44010036/1/w1",
+            "papyrus/cntr/P45/44010036/1/w2",
+            "papyrus/cntr/P45/44010036/1/w3",
+            "papyrus/cntr/P45/44010036/1/w4",
+            "papyrus/cntr/P45/44010036/1/w5",
+            "papyrus/cntr/P45/44010036/1/w6",
+            "papyrus/cntr/P45/44010036/1/w7"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "the  word which he sent to the sons of Israel"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44010036/1/w8",
+            "papyrus/cntr/P45/44010036/1/w9",
+            "papyrus/cntr/P45/44010036/1/w10",
+            "papyrus/cntr/P45/44010036/1/w11",
+            "papyrus/cntr/P45/44010036/1/w12"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "proclaiming good news of peace through Jesus Christ"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44010036/1/w13",
+            "papyrus/cntr/P45/44010036/1/w14",
+            "papyrus/cntr/P45/44010036/1/w15",
+            "papyrus/cntr/P45/44010036/1/w16"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "this one is Lord of all."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44010036/1/w1"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "the"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44010036/1/w2",
+            "papyrus/cntr/P45/44010036/1/w3",
+            "papyrus/cntr/P45/44010036/1/w4",
+            "papyrus/cntr/P45/44010036/1/w5",
+            "papyrus/cntr/P45/44010036/1/w6",
+            "papyrus/cntr/P45/44010036/1/w7"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "word which he sent to the sons of Israel"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44010036/1/w8",
+            "papyrus/cntr/P45/44010036/1/w9",
+            "papyrus/cntr/P45/44010036/1/w10",
+            "papyrus/cntr/P45/44010036/1/w11",
+            "papyrus/cntr/P45/44010036/1/w12"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "proclaiming good news of peace through Jesus Christ"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44010036/1/w13",
+            "papyrus/cntr/P45/44010036/1/w14",
+            "papyrus/cntr/P45/44010036/1/w15",
+            "papyrus/cntr/P45/44010036/1/w16"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "this one is Lord of all."
+        }
+      ],
+      "beforeFindings": [
+        "Gap after initial article, word sent Israel, peace through Jesus Christ Lord of all."
+      ],
+      "afterFindings": [
+        "Gap after initial article, word sent Israel, peace through Jesus Christ Lord of all. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 711,
+      "id": "papyrus/cntr/P45/44011004/1",
+      "sourceGroupSha256": "9eddc485aa42da4f239fd2bf8b2332e54c8a66c576bd4bda87ec5ab93a3847ac",
+      "draftSha256": "548e8af42ff9ad725d3e5d6e1e2e981a0deecc84ade35465d30e30709533855c",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44011004/1/w1",
+            "papyrus/cntr/P45/44011004/1/w2",
+            "papyrus/cntr/P45/44011004/1/w3",
+            "papyrus/cntr/P45/44011004/1/w4",
+            "papyrus/cntr/P45/44011004/1/w5",
+            "papyrus/cntr/P45/44011004/1/w6",
+            "papyrus/cntr/P45/44011004/1/w7"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "But Peter began explaining to them  in sequence, saying."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44011004/1/w1",
+            "papyrus/cntr/P45/44011004/1/w2",
+            "papyrus/cntr/P45/44011004/1/w3",
+            "papyrus/cntr/P45/44011004/1/w4",
+            "papyrus/cntr/P45/44011004/1/w5"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "But Peter began explaining to them"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44011004/1/w6",
+            "papyrus/cntr/P45/44011004/1/w7"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "in sequence, saying."
+        }
+      ],
+      "beforeFindings": [
+        "Peter began explanation gap after to them, in sequence."
+      ],
+      "afterFindings": [
+        "Peter began explanation gap after to them, in sequence. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 773,
+      "id": "papyrus/cntr/P45/44013050/1",
+      "sourceGroupSha256": "4ba1644270894bfcf526ea6063a2a703b39db9c2a17faaf0be7100e5bdd0bf54",
+      "draftSha256": "08f0e514eaf6efe7d6227dafb0d362ad9ecc48519cde7b23a57ef1b3361c0953",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44013050/1/w1",
+            "papyrus/cntr/P45/44013050/1/w2",
+            "papyrus/cntr/P45/44013050/1/w3",
+            "papyrus/cntr/P45/44013050/1/w4",
+            "papyrus/cntr/P45/44013050/1/w5",
+            "papyrus/cntr/P45/44013050/1/w6",
+            "papyrus/cntr/P45/44013050/1/w7",
+            "papyrus/cntr/P45/44013050/1/w8",
+            "papyrus/cntr/P45/44013050/1/w9"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "But the Jews stirred up the devout women  the prominent ones"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44013050/1/w10",
+            "papyrus/cntr/P45/44013050/1/w11",
+            "papyrus/cntr/P45/44013050/1/w12",
+            "papyrus/cntr/P45/44013050/1/w13",
+            "papyrus/cntr/P45/44013050/1/w14"
+          ],
+          "note": "",
+          "status": "clear",
+          "text": "and the leading men of the city"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44013050/1/w15",
+            "papyrus/cntr/P45/44013050/1/w16",
+            "papyrus/cntr/P45/44013050/1/w17",
+            "papyrus/cntr/P45/44013050/1/w18",
+            "papyrus/cntr/P45/44013050/1/w19",
+            "papyrus/cntr/P45/44013050/1/w20",
+            "papyrus/cntr/P45/44013050/1/w21",
+            "papyrus/cntr/P45/44013050/1/w22"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and raised persecution against Paul and Barnabas"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44013050/1/w23",
+            "papyrus/cntr/P45/44013050/1/w24",
+            "papyrus/cntr/P45/44013050/1/w25",
+            "papyrus/cntr/P45/44013050/1/w26",
+            "papyrus/cntr/P45/44013050/1/w27",
+            "papyrus/cntr/P45/44013050/1/w28"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and drove them out of the borders."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44013050/1/w1",
+            "papyrus/cntr/P45/44013050/1/w2",
+            "papyrus/cntr/P45/44013050/1/w3",
+            "papyrus/cntr/P45/44013050/1/w4",
+            "papyrus/cntr/P45/44013050/1/w5",
+            "papyrus/cntr/P45/44013050/1/w6",
+            "papyrus/cntr/P45/44013050/1/w7"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "But the Jews stirred up the devout women"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44013050/1/w8",
+            "papyrus/cntr/P45/44013050/1/w9"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "the prominent ones"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44013050/1/w10",
+            "papyrus/cntr/P45/44013050/1/w11",
+            "papyrus/cntr/P45/44013050/1/w12",
+            "papyrus/cntr/P45/44013050/1/w13",
+            "papyrus/cntr/P45/44013050/1/w14"
+          ],
+          "note": "",
+          "status": "clear",
+          "text": "and the leading men of the city"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44013050/1/w15",
+            "papyrus/cntr/P45/44013050/1/w16",
+            "papyrus/cntr/P45/44013050/1/w17",
+            "papyrus/cntr/P45/44013050/1/w18",
+            "papyrus/cntr/P45/44013050/1/w19",
+            "papyrus/cntr/P45/44013050/1/w20",
+            "papyrus/cntr/P45/44013050/1/w21",
+            "papyrus/cntr/P45/44013050/1/w22"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and raised persecution against Paul and Barnabas"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44013050/1/w23",
+            "papyrus/cntr/P45/44013050/1/w24",
+            "papyrus/cntr/P45/44013050/1/w25",
+            "papyrus/cntr/P45/44013050/1/w26",
+            "papyrus/cntr/P45/44013050/1/w27",
+            "papyrus/cntr/P45/44013050/1/w28"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and drove them out of the borders."
+        }
+      ],
+      "beforeFindings": [
+        "Devout women gap prominent and leaders city, persecuted and expelled Paul/Barnabas."
+      ],
+      "afterFindings": [
+        "Devout women gap prominent and leaders city, persecuted and expelled Paul/Barnabas. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 774,
+      "id": "papyrus/cntr/P45/44013051/1",
+      "sourceGroupSha256": "f4f80b7e4183a843b4be364039f3cbf8c53ed19f56b309584c2426ef93cbc83b",
+      "draftSha256": "c3b2fe27630d4f1de529d9f7295b94cd1e037bc21f954f90d2d891ea2fa53f01",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44013051/1/w1",
+            "papyrus/cntr/P45/44013051/1/w2",
+            "papyrus/cntr/P45/44013051/1/w3",
+            "papyrus/cntr/P45/44013051/1/w4",
+            "papyrus/cntr/P45/44013051/1/w5",
+            "papyrus/cntr/P45/44013051/1/w6",
+            "papyrus/cntr/P45/44013051/1/w7",
+            "papyrus/cntr/P45/44013051/1/w8",
+            "papyrus/cntr/P45/44013051/1/w9"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "But they shook the dust of their feet  against them"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44013051/1/w10",
+            "papyrus/cntr/P45/44013051/1/w11",
+            "papyrus/cntr/P45/44013051/1/w12"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and came to Iconium."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44013051/1/w1",
+            "papyrus/cntr/P45/44013051/1/w2",
+            "papyrus/cntr/P45/44013051/1/w3",
+            "papyrus/cntr/P45/44013051/1/w4",
+            "papyrus/cntr/P45/44013051/1/w5",
+            "papyrus/cntr/P45/44013051/1/w6",
+            "papyrus/cntr/P45/44013051/1/w7"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "But they shook the dust of their feet"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44013051/1/w8",
+            "papyrus/cntr/P45/44013051/1/w9"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "against them"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44013051/1/w10",
+            "papyrus/cntr/P45/44013051/1/w11",
+            "papyrus/cntr/P45/44013051/1/w12"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and came to Iconium."
+        }
+      ],
+      "beforeFindings": [
+        "Shook feet dust gap before against them, Iconium."
+      ],
+      "afterFindings": [
+        "Shook feet dust gap before against them, Iconium. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 777,
+      "id": "papyrus/cntr/P45/44014002/1",
+      "sourceGroupSha256": "e915c1779e7f60b0b9603ff6e80cd05e0c61cb81bf6a0ca4aeefb4fd34e5d44f",
+      "draftSha256": "fc91b8c627db97f8ae90d380219426fb2142d9bb23af9952b9a391c4c70ab299",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44014002/1/w1",
+            "papyrus/cntr/P45/44014002/1/w2",
+            "papyrus/cntr/P45/44014002/1/w3",
+            "papyrus/cntr/P45/44014002/1/w4"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "But the disobedient Jews"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44014002/1/w5",
+            "papyrus/cntr/P45/44014002/1/w6",
+            "papyrus/cntr/P45/44014002/1/w7",
+            "papyrus/cntr/P45/44014002/1/w8",
+            "papyrus/cntr/P45/44014002/1/w9",
+            "papyrus/cntr/P45/44014002/1/w10",
+            "papyrus/cntr/P45/44014002/1/w11",
+            "papyrus/cntr/P45/44014002/1/w12",
+            "papyrus/cntr/P45/44014002/1/w13"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "stirred up and embittered the minds of the nations against  the brothers."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44014002/1/w1",
+            "papyrus/cntr/P45/44014002/1/w2",
+            "papyrus/cntr/P45/44014002/1/w3",
+            "papyrus/cntr/P45/44014002/1/w4"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "But the disobedient Jews"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44014002/1/w5",
+            "papyrus/cntr/P45/44014002/1/w6",
+            "papyrus/cntr/P45/44014002/1/w7",
+            "papyrus/cntr/P45/44014002/1/w8",
+            "papyrus/cntr/P45/44014002/1/w9",
+            "papyrus/cntr/P45/44014002/1/w10",
+            "papyrus/cntr/P45/44014002/1/w11",
+            "papyrus/cntr/P45/44014002/1/w12"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "stirred up and embittered the minds of the nations against"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44014002/1/w13"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "the brothers."
+        }
+      ],
+      "beforeFindings": [
+        "Disobedient Jews embittered minds nations against gap brothers; gap distinct."
+      ],
+      "afterFindings": [
+        "Disobedient Jews embittered minds nations against gap brothers; gap distinct. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 786,
+      "id": "papyrus/cntr/P45/44014021/1",
+      "sourceGroupSha256": "d37ff428e3357926e81f1fac82891724d27acd2e1fdbc424a93559c2a57e4d9c",
+      "draftSha256": "7e386eb1c82a4153dbd185690af0ca54e30f114d4bed3eda675f4a0a306f6ba5",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44014021/1/w1",
+            "papyrus/cntr/P45/44014021/1/w2",
+            "papyrus/cntr/P45/44014021/1/w3",
+            "papyrus/cntr/P45/44014021/1/w4",
+            "papyrus/cntr/P45/44014021/1/w5",
+            "papyrus/cntr/P45/44014021/1/w6",
+            "papyrus/cntr/P45/44014021/1/w7",
+            "papyrus/cntr/P45/44014021/1/w8"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "And having proclaimed good news to that city and made many disciples"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44014021/1/w9",
+            "papyrus/cntr/P45/44014021/1/w10",
+            "papyrus/cntr/P45/44014021/1/w11",
+            "papyrus/cntr/P45/44014021/1/w12",
+            "papyrus/cntr/P45/44014021/1/w13",
+            "papyrus/cntr/P45/44014021/1/w14",
+            "papyrus/cntr/P45/44014021/1/w15",
+            "papyrus/cntr/P45/44014021/1/w16"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "they returned to Lystra, Iconium and  Antioch."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44014021/1/w1",
+            "papyrus/cntr/P45/44014021/1/w2",
+            "papyrus/cntr/P45/44014021/1/w3",
+            "papyrus/cntr/P45/44014021/1/w4",
+            "papyrus/cntr/P45/44014021/1/w5",
+            "papyrus/cntr/P45/44014021/1/w6",
+            "papyrus/cntr/P45/44014021/1/w7",
+            "papyrus/cntr/P45/44014021/1/w8"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "And having proclaimed good news to that city and made many disciples"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44014021/1/w9",
+            "papyrus/cntr/P45/44014021/1/w10",
+            "papyrus/cntr/P45/44014021/1/w11",
+            "papyrus/cntr/P45/44014021/1/w12",
+            "papyrus/cntr/P45/44014021/1/w13",
+            "papyrus/cntr/P45/44014021/1/w14",
+            "papyrus/cntr/P45/44014021/1/w15"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "they returned to Lystra, Iconium and"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44014021/1/w16"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "Antioch."
+        }
+      ],
+      "beforeFindings": [
+        "Good news and made disciples, returned Lystra Iconium and gap Antioch."
+      ],
+      "afterFindings": [
+        "Good news and made disciples, returned Lystra Iconium and gap Antioch. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 795,
+      "id": "papyrus/cntr/P45/44015008/1",
+      "sourceGroupSha256": "d42ba03bf8350f3598b1046f1fc61da74c18ab7247e0c3c1c2c9ca4ef53d1ded",
+      "draftSha256": "954f16efbd95982dba2ed63ec8a79fbb53183a7d2de4abd9580c12a38fb53ff6",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44015008/1/w1",
+            "papyrus/cntr/P45/44015008/1/w2",
+            "papyrus/cntr/P45/44015008/1/w3",
+            "papyrus/cntr/P45/44015008/1/w4",
+            "papyrus/cntr/P45/44015008/1/w5",
+            "papyrus/cntr/P45/44015008/1/w6"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "And God, the knower of hearts  testified to them"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44015008/1/w7",
+            "papyrus/cntr/P45/44015008/1/w8",
+            "papyrus/cntr/P45/44015008/1/w9",
+            "papyrus/cntr/P45/44015008/1/w10",
+            "papyrus/cntr/P45/44015008/1/w11",
+            "papyrus/cntr/P45/44015008/1/w12",
+            "papyrus/cntr/P45/44015008/1/w13",
+            "papyrus/cntr/P45/44015008/1/w14"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "giving the Holy Spirit just as also to us."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44015008/1/w1",
+            "papyrus/cntr/P45/44015008/1/w2",
+            "papyrus/cntr/P45/44015008/1/w3"
+          ],
+          "note": "Entire source span is supplied by CNTR; not surviving letters.",
+          "status": "reconstructed",
+          "text": "And the knower of hearts"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44015008/1/w4",
+            "papyrus/cntr/P45/44015008/1/w5",
+            "papyrus/cntr/P45/44015008/1/w6"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "God testified to them"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44015008/1/w7",
+            "papyrus/cntr/P45/44015008/1/w8",
+            "papyrus/cntr/P45/44015008/1/w9",
+            "papyrus/cntr/P45/44015008/1/w10",
+            "papyrus/cntr/P45/44015008/1/w11",
+            "papyrus/cntr/P45/44015008/1/w12",
+            "papyrus/cntr/P45/44015008/1/w13",
+            "papyrus/cntr/P45/44015008/1/w14"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "giving the Holy Spirit just as also to us."
+        }
+      ],
+      "beforeFindings": [
+        "Heart-knower followed gap then God testified, Holy Spirit as to us. Direct reordering moves gap after heart-knower; retain original boundary and note runtime limitations."
+      ],
+      "afterFindings": [
+        "Heart-knower followed gap then God testified, Holy Spirit as to us. Direct reordering moves gap after heart-knower; retain original boundary and note runtime limitations. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 810,
+      "id": "papyrus/cntr/P45/44016001/1",
+      "sourceGroupSha256": "13d85f2ecdc44977a083ef8068556c7bed1cda76dabd6794675d8cbba9c68c89",
+      "draftSha256": "072067f46eacdfe3ddc75733c567579971b7deeb5d617ae43a628f25f7f973b1",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44016001/1/w1",
+            "papyrus/cntr/P45/44016001/1/w2",
+            "papyrus/cntr/P45/44016001/1/w3",
+            "papyrus/cntr/P45/44016001/1/w4",
+            "papyrus/cntr/P45/44016001/1/w5",
+            "papyrus/cntr/P45/44016001/1/w6",
+            "papyrus/cntr/P45/44016001/1/w7",
+            "papyrus/cntr/P45/44016001/1/w8"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "But he also arrived at Derbe and Lystra"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44016001/1/w9",
+            "papyrus/cntr/P45/44016001/1/w10",
+            "papyrus/cntr/P45/44016001/1/w11",
+            "papyrus/cntr/P45/44016001/1/w12",
+            "papyrus/cntr/P45/44016001/1/w13",
+            "papyrus/cntr/P45/44016001/1/w14",
+            "papyrus/cntr/P45/44016001/1/w15"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and look, a certain disciple was there, Timothy"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44016001/1/w16",
+            "papyrus/cntr/P45/44016001/1/w17",
+            "papyrus/cntr/P45/44016001/1/w18",
+            "papyrus/cntr/P45/44016001/1/w19"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "son of a  believing Jewish woman"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44016001/1/w20",
+            "papyrus/cntr/P45/44016001/1/w21",
+            "papyrus/cntr/P45/44016001/1/w22"
+          ],
+          "note": "",
+          "status": "clear",
+          "text": "but of a Greek father."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44016001/1/w1",
+            "papyrus/cntr/P45/44016001/1/w2",
+            "papyrus/cntr/P45/44016001/1/w3",
+            "papyrus/cntr/P45/44016001/1/w4",
+            "papyrus/cntr/P45/44016001/1/w5",
+            "papyrus/cntr/P45/44016001/1/w6",
+            "papyrus/cntr/P45/44016001/1/w7",
+            "papyrus/cntr/P45/44016001/1/w8"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "But he also arrived at Derbe and Lystra"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44016001/1/w9",
+            "papyrus/cntr/P45/44016001/1/w10",
+            "papyrus/cntr/P45/44016001/1/w11",
+            "papyrus/cntr/P45/44016001/1/w12",
+            "papyrus/cntr/P45/44016001/1/w13",
+            "papyrus/cntr/P45/44016001/1/w14",
+            "papyrus/cntr/P45/44016001/1/w15"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and look, a certain disciple was there, Timothy"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44016001/1/w16",
+            "papyrus/cntr/P45/44016001/1/w17"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "son of a woman"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44016001/1/w18",
+            "papyrus/cntr/P45/44016001/1/w19"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "Jewish, believing"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44016001/1/w20",
+            "papyrus/cntr/P45/44016001/1/w21",
+            "papyrus/cntr/P45/44016001/1/w22"
+          ],
+          "note": "",
+          "status": "clear",
+          "text": "but of a Greek father."
+        }
+      ],
+      "beforeFindings": [
+        "Derbe Lystra Timothy, son woman gap believing Jewish mother and Greek father."
+      ],
+      "afterFindings": [
+        "Derbe Lystra Timothy, son woman gap believing Jewish mother and Greek father. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    },
+    {
+      "index": 817,
+      "id": "papyrus/cntr/P45/44016018/1",
+      "sourceGroupSha256": "73292d5f6ccec3f9ecf89772e9c55f1fed8822dabb1aeaca38e0c79405fd6188",
+      "draftSha256": "13eb740ad4fa69a70862f1d5d748104ef061fae61bb0defccac05b2219d20217",
+      "beforeDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44016018/1/w1",
+            "papyrus/cntr/P45/44016018/1/w2",
+            "papyrus/cntr/P45/44016018/1/w3",
+            "papyrus/cntr/P45/44016018/1/w4",
+            "papyrus/cntr/P45/44016018/1/w5",
+            "papyrus/cntr/P45/44016018/1/w6"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "But she did this for many days"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44016018/1/w7",
+            "papyrus/cntr/P45/44016018/1/w8",
+            "papyrus/cntr/P45/44016018/1/w9",
+            "papyrus/cntr/P45/44016018/1/w10",
+            "papyrus/cntr/P45/44016018/1/w11",
+            "papyrus/cntr/P45/44016018/1/w12",
+            "papyrus/cntr/P45/44016018/1/w13"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and Paul, deeply troubled, turned and said to the spirit"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44016018/1/w14",
+            "papyrus/cntr/P45/44016018/1/w15",
+            "papyrus/cntr/P45/44016018/1/w16",
+            "papyrus/cntr/P45/44016018/1/w17",
+            "papyrus/cntr/P45/44016018/1/w18",
+            "papyrus/cntr/P45/44016018/1/w19",
+            "papyrus/cntr/P45/44016018/1/w20",
+            "papyrus/cntr/P45/44016018/1/w21",
+            "papyrus/cntr/P45/44016018/1/w22"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "I command you in  the name of Jesus Christ to come out of her"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44016018/1/w23",
+            "papyrus/cntr/P45/44016018/1/w24",
+            "papyrus/cntr/P45/44016018/1/w25",
+            "papyrus/cntr/P45/44016018/1/w26",
+            "papyrus/cntr/P45/44016018/1/w27"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and it came out that very hour."
+        }
+      ],
+      "afterDirect": [
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44016018/1/w1",
+            "papyrus/cntr/P45/44016018/1/w2",
+            "papyrus/cntr/P45/44016018/1/w3",
+            "papyrus/cntr/P45/44016018/1/w4",
+            "papyrus/cntr/P45/44016018/1/w5",
+            "papyrus/cntr/P45/44016018/1/w6"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "But she did this for many days"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44016018/1/w7",
+            "papyrus/cntr/P45/44016018/1/w8",
+            "papyrus/cntr/P45/44016018/1/w9",
+            "papyrus/cntr/P45/44016018/1/w10",
+            "papyrus/cntr/P45/44016018/1/w11",
+            "papyrus/cntr/P45/44016018/1/w12",
+            "papyrus/cntr/P45/44016018/1/w13"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and Paul, deeply troubled, turned and said to the spirit"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44016018/1/w14",
+            "papyrus/cntr/P45/44016018/1/w15",
+            "papyrus/cntr/P45/44016018/1/w16"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "I command you in"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44016018/1/w17",
+            "papyrus/cntr/P45/44016018/1/w18",
+            "papyrus/cntr/P45/44016018/1/w19",
+            "papyrus/cntr/P45/44016018/1/w20",
+            "papyrus/cntr/P45/44016018/1/w21",
+            "papyrus/cntr/P45/44016018/1/w22"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "the name of Jesus Christ to come out of her"
+        },
+        {
+          "nodes": [
+            "papyrus/cntr/P45/44016018/1/w23",
+            "papyrus/cntr/P45/44016018/1/w24",
+            "papyrus/cntr/P45/44016018/1/w25",
+            "papyrus/cntr/P45/44016018/1/w26",
+            "papyrus/cntr/P45/44016018/1/w27"
+          ],
+          "note": "Source span contains supplied or partly reconstructed elements.",
+          "status": "mixed",
+          "text": "and it came out that very hour."
+        }
+      ],
+      "beforeFindings": [
+        "Many days, Paul deeply troubled commanded spirit in gap name Jesus Christ, came out same hour."
+      ],
+      "afterFindings": [
+        "Many days, Paul deeply troubled commanded spirit in gap name Jesus Christ, came out same hour. Reviewed Direct split at exact source lacuna boundaries; no glyph or gap relocated."
+      ]
+    }
+  ]
+}

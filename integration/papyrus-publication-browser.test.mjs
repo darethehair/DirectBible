@@ -36,5 +36,25 @@ assert all(v in text for v in ('John 18:34','John 18:35','John 18:36','P52','Cen
 `,path]);
   if(process.env.DIRECTBIBLE_EPUB_DIR){mkdirSync(process.env.DIRECTBIBLE_EPUB_DIR,{recursive:true});copyFileSync(path,join(process.env.DIRECTBIBLE_EPUB_DIR,'P52-John18.epub'))}
   console.log('Reviewed P52 actual PDF preview and EPUB gap/source/rights verification pass');
+  // Physical source navigation must preserve selected witness in the URL without reloading its large payload.
+  const physical=page.locator('#db-papyrus-browser:visible');
+  await page.goto(root+'#resources/papyrus?witness=P46');
+  await physical.locator('.db-papyrus-physical').waitFor({timeout:45000});
+  const groups=physical.getByRole('combobox',{name:'Source group'});
+  await groups.locator('option').first().waitFor({state:'attached',timeout:45000});
+  const first=await groups.inputValue(), next=await groups.locator('option').nth(1).getAttribute('value');
+  assert.ok(first&&next&&first!==next);
+  await physical.locator('.db-papyrus-physical').evaluate(n=>n.dataset.regressionSentinel='retained');
+  await physical.getByRole('button',{name:'Next source group'}).click();
+  await page.waitForFunction(id=>new URLSearchParams(location.hash.split('?')[1]).get('group')===id,next,{timeout:30000});
+  assert.equal(new URLSearchParams(new URL(page.url()).hash.split('?')[1]).get('witness'),'P46');
+  assert.equal(await groups.inputValue(),next);
+  assert.equal(await physical.locator('.db-papyrus-physical').getAttribute('data-regression-sentinel'),'retained','physical Next should not remount the entire witness');
+  await page.reload();await groups.locator('option').first().waitFor({state:'attached',timeout:45000});
+  assert.equal(await groups.inputValue(),next);
+  await physical.getByRole('button',{name:'Previous source group'}).click();
+  await page.waitForFunction(id=>new URLSearchParams(location.hash.split('?')[1]).get('group')===id,first,{timeout:30000});
+  assert.equal(await groups.inputValue(),first);
+  console.log('Large P46 physical Next/Previous, exact witness URL and reload verified');
  }finally{await context.close()}
 }

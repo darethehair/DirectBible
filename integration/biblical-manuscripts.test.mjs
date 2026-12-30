@@ -3,8 +3,14 @@ import {readFileSync} from 'node:fs';
 const pinnedCatalogue=JSON.parse(readFileSync(new URL('./papyrus-catalogue/papyrus-catalogue.json',import.meta.url),'utf8')).filter(x=>!['P130','P135'].includes(x.ga));
 const historical=['ketef-hinnom','nash-papyrus','great-isaiah','sassoon','aleppo','leningrad','add-ms-15451','ibn-merwas','rylands-458','fouad-266','4q120','p52','p46','p66','p75','vaticanus','sinaiticus','alexandrinus','bezae'];
 const expectedIds=new Set([...historical,...pinnedCatalogue.map(x=>x.id)]);
-assert.equal(pinnedCatalogue.length,88);assert.equal(expectedIds.size,103);
-const expectedNT=new Set([...['p52','p46','p66','p75','vaticanus','sinaiticus','alexandrinus','bezae'],...pinnedCatalogue.filter(x=>x.groups.includes('nt')).map(x=>x.id)]);assert.equal(expectedNT.size,92);
+const inventory=JSON.parse(readFileSync(new URL('./papyrus-evidence/source-inventory.json',import.meta.url),'utf8'));
+const provenanceExclusions=new Set(['P130','P135']);
+const eligibleGA=new Set(Object.keys(inventory.witnesses).filter(ga=>!provenanceExclusions.has(ga)));
+assert.equal(new Set(pinnedCatalogue.map(x=>x.ga)).size,pinnedCatalogue.length,'Catalogue labels must be unique');
+assert.deepEqual(new Set(pinnedCatalogue.map(x=>x.ga)),eligibleGA,'Catalogue must match separately audited pinned source witness identities');
+assert.equal(new Set(historical).size,historical.length,'Protected original identities must be unique');
+assert.equal(new Set(pinnedCatalogue.map(x=>x.id)).size,pinnedCatalogue.length,'Catalogue row IDs must be unique');
+const expectedNT=new Set([...['p52','p46','p66','p75','vaticanus','sinaiticus','alexandrinus','bezae'],...pinnedCatalogue.filter(x=>x.groups.includes('nt')).map(x=>x.id)]);
 export async function verifyBiblicalManuscripts(b,root){for(const [width,theme] of [[1280,'light'],[390,'dark'],[320,'light']]){
  const c=await b.newContext({viewport:{width,height:850},colorScheme:theme,serviceWorkers:'block'}),p=await c.newPage();let errors=[],external=[];p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(!r.url().startsWith(root)&&r.resourceType()==='image')external.push(r.url())});
  try{
@@ -23,7 +29,7 @@ export async function verifyBiblicalManuscripts(b,root){for(const [width,theme] 
   await c.setOffline(true);if(width<=860)await chart.getByRole('button',{name:'Close details'}).click();await chart.getByRole('button',{name:'Reset filters'}).click();await chart.getByLabel('Search manuscripts',{exact:true}).fill('P75');await chart.locator('[data-id=p75] .bm-name').click();assert.match(await chart.locator('#bm-profile-content').innerText(),/4th c\.|fourth-century|4th c/);assert.equal(external.length,0);
   await c.setOffline(false);await chart.getByRole('link',{name:'John 1:1',exact:true}).click();await p.waitForURL(/#nt\/john\/1\/1/);await f.locator('.align-token').first().waitFor({timeout:60000});
   await p.goto(root+'#charts/manuscripts/great-isaiah');await chart.getByRole('link',{name:'Isaiah 53:11',exact:true}).click();await p.waitForURL(/#ot\/isaiah\/53\/11/);await f.locator('[data-isaiah-id="mt/wlc/Isa/53/11"]').scrollIntoViewIfNeeded({timeout:60000});await f.locator('[data-isaiah-id="mt/wlc/Isa/53/11"] [data-isaiah-layer=direct]').getByText(/light/i).first().waitFor({timeout:60000});
-  assert.deepEqual(errors,[]);console.log(width,theme,'PASS: 103 exact catalogue rows including 19 original, manuscript type and tradition filters, sources, deep links, offline-loaded metadata, no new image requests, witness links');
+  assert.deepEqual(errors,[]);console.log(width,theme,`PASS: ${expectedIds.size} exact catalogue rows preserving ${historical.length} original, manuscript type/tradition filters, sources, links, offline metadata, no new image requests` );
  }finally{await c.close()}
 }
  await verifyManuscriptDisclosures(b,root);

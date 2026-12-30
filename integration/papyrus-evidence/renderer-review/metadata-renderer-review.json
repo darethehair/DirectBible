@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "priorReaderSHA256": "042f5290ad1694c58e5d76275c24749669bc2c42a529086fef53339009d97a8c",
+  "currentReaderSHA256": "59465e170e861515ddc44ecc7d2f996e25f42fae4bc813d8f80abd62804c82ba",
+  "disposition": "accept",
+  "oldGapChecksPassed": true,
+  "p66MetadataChecksPassed": true,
+  "ordinaryRowsUnchanged": true,
+  "scope": "Independent technical renderer regression only; not linguistic review or human certification. P66 source metadata-only groups never presented as primary text; later-state raw source note explicitly untranslated/unreviewed. Native witness availability excludes held and absent groups. Actual Chromium DOM at 390 and 1280 widths. Export DOM verified, not PDF/EPUB package-level acceptance. Five intentional P66 layout-only changes remove only empty nonlexical rows, retaining raw line/page transitions and correction metadata. Exact row diff excludes those five empty rows; arbitrary nonempty rendering of the layout node rejected. Real DOM confirms no buttons associated with layout nodes, ordinary witness selection remains.",
+  "normalGroups": 1657,
+  "P66Groups": 836,
+  "P66ExplicitAbsence": 14,
+  "metadataOnlyGroups": [
+    "John 16:7",
+    "John 17:16"
+  ],
+  "gapSupplementCount": 9,
+  "inputHashes": {
+    "metadata-renderer-review/compare.mjs": "1fef28c13d10a3380416ee2e8bf4bf52345f2f8d4f9614b9cfc5ac918c772b3e",
+    "metadata-renderer-review/compare-results.json": "d9ecc3347dbf98babb933df7c43c471177cd3eab8f79a148a73ecfd1a725c2c2",
+    "metadata-renderer-review/dom.cjs": "22ab723795b89cb50c62b46f97d2f2b999f87417f151fd91d08bb45aad8f2ab3",
+    "metadata-renderer-review/dom-results.json": "16ef29cbc5175cbc4e0fc7c963cfbe651a9fa711e888e95db7da949641704fd4",
+    "next-candidate/GAP-ALIGNMENT-PROPOSALS.json": "61ca2661eb90b96ef0c95b05ad29822e6915e3991869b5966a3237d8eae5816e",
+    "p32-final-gap-supplement/receipt.json": "06f1d23949cd6299c7a739ca95fb3310f498f719beef047cfdf8e3229893a585",
+    "next-candidate/integration/papyrus-assets/data/index.json": "ec13d0b8c210b55c74f99e378dc7b2545110d628a1e279dc88e188aeabba7a18",
+    "next-candidate/integration/papyrus-assets/data/P66.json.gz": "646044f98c636dc62b60ecec87fba0ee94295f0500664bb932f7e4db0ce6a484",
+    "next-candidate/integration/papyrus-assets/publication.mjs": "e01e6c483da5cfcd459925558013fef2c39e32d0127ab2b7092887f02f793561"
+  },
+  "layoutOnlyChecksPassed": true,
+  "layoutOnlyGroups": [
+    {
+      "ref": "John 5:28",
+      "id": "papyrus/cntr/P66/43005028/1/c1/0/w1",
+      "raw": "/"
+    },
+    {
+      "ref": "John 11:50",
+      "id": "papyrus/cntr/P66/43011050/1/c1/0/w1",
+      "raw": "/"
+    },
+    {
+      "ref": "John 12:9",
+      "id": "papyrus/cntr/P66/43012009/1/c1/0/w1",
+      "raw": "/"
+    },
+    {
+      "ref": "John 14:14",
+      "id": "papyrus/cntr/P66/43014014/1/c1/0/w1",
+      "raw": "/"
+    },
+    {
+      "ref": "John 17:8",
+      "id": "papyrus/cntr/P66/43017008/1/c1/0/w1",
+      "raw": "\\"
+    }
+  ]
+}

@@ -14,7 +14,7 @@ export function installPapyrusStyle(doc){
  :is(html[data-db-greek-script=majuscule],[data-db-greek-script=majuscule]) [data-papyrus-layer=original]>.db-papyrus-line{font-family:DBManuscriptGreek,"Noto Serif",Georgia,serif!important}
  [data-papyrus-layer=transliteration]>.db-papyrus-line{font-size:calc(1.02rem * var(--reader-english-scale,var(--cc-ntEnglish-scale,1)));font-style:italic;color:var(--muted,#626966)}
  [data-papyrus-layer=literal]>.db-papyrus-line{font-size:calc(1.06rem * var(--reader-english-scale,var(--cc-ntEnglish-scale,1)));border-inline-start:3px solid var(--accent2,#bda55e);background:var(--literal,transparent);padding:.35rem .65rem;border-radius:0 8px 8px 0}
- .db-papyrus-group .db-papyrus-token{display:inline;border:0;padding:0 .025em;margin:0;min-width:0;min-height:0;font:inherit;color:inherit;background:transparent;text-align:inherit;white-space:normal;cursor:pointer;text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:.15em}
+ .db-papyrus-group .db-papyrus-token.papyrus-editorial-label{font-style:italic; text-decoration:underline dotted;} .db-papyrus-token{display:inline;border:0;padding:0 .025em;margin:0;min-width:0;min-height:0;font:inherit;color:inherit;background:transparent;text-align:inherit;white-space:normal;cursor:pointer;text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:.15em}
  .db-papyrus-token.papyrus-reconstructed{border-radius:.14em;color:var(--muted,#626966)}
  .db-papyrus-token.papyrus-uncertain,.db-papyrus-token.papyrus-mixed{text-decoration:underline dashed}
  .db-papyrus-token.papyrus-gap{cursor:help;color:var(--muted,#626966)}
