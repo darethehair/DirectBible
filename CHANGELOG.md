@@ -1,5 +1,10 @@
 # DirectBible changelog
 
+## [0.3.106] — 2026-12-31
+
+- Recognize the observed TinyASR transcription “Resum.” and the explicit spoken synonym “Continue” as Resume only when narration is paused. No broad fuzzy matching, microphone behavior, audio or Scripture changes.
+- Interpret the observed transcription “won” as “one” in numeric Scripture-reference fields only; a bare chapter request such as “Play John won.” opens and narrates the entire chapter, while explicit verse requests stay verse-specific and searches keep their literal words.
+
 ## [0.3.105] — 2026-12-31
 
 - Combined explicit Narrate/Play plus exact passage or same-book range. Validate native index and actual target reader selection before starting the requested narration; reject invalid, ambiguous and stale commands without playing the wrong passage.
