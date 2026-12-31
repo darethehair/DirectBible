@@ -1,5 +1,10 @@
 # DirectBible changelog
 
+## [0.3.107] — 2026-12-31
+
+- With automatic voice commands enabled, Listen on Home and either reader begins one command in a compact, nonmodal status; the toolbar shows active state with Stop listening and Cancel. The full Voice commands dialog remains reachable from Settings and Tools & Resources and appears for setup, review, or actionable errors.
+- Preserve explicit consent, manual Pause before voice capture over narration, exact route and command validation, microphone cleanup before playback, and cancellation on stale location, navigation or visibility changes. No changes to ASR, voice recordings or Scripture.
+
 ## [0.3.106] — 2026-12-31
 
 - Recognize the observed TinyASR transcription “Resum.” and the explicit spoken synonym “Continue” as Resume only when narration is paused. No broad fuzzy matching, microphone behavior, audio or Scripture changes.
