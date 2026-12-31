@@ -115,4 +115,71 @@ export async function verifyVoiceCommands(browser,root){
    console.log('Voice command no-download default, invalid asset and actual OT/NT root command bridge passed',width);
   }finally{await c.close()}
  }
+ await verifyHandsFreeRecognition(browser,root);
+}
+
+// Controlled recognition fixture only; no external model downloads or real microphone.
+async function verifyHandsFreeRecognition(browser,root){
+for(const width of [1280,390]){
+ const c=await browser.newContext({viewport:{width,height:850},serviceWorkers:'block'});
+ try{
+ await c.addInitScript(()=>{
+  if(window===top){
+   window.__voiceTest={words:'',plays:[],micRequests:0,stopped:0,workerCalls:0};
+   localStorage.setItem('directbible.voice.auto','yes'); // old, narrower consent
+   // Test-only recognition fixture; exact hash/length rejection is covered
+   // by the unmodified independent real integrity tests.
+   const nativeDigest=crypto.subtle.digest.bind(crypto.subtle);
+   const fakePins={885977:'feaf674f85b66ff80243397f3c10f103d5eef92ffae277490601ea45af2eb0e7',1936861:'4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13',33400935:'5215d4e6c90b9c119f1267862d83833ba5b6ea9c28c5df4ebefe4265e26f2f53'};
+   Object.defineProperty(crypto.subtle,'digest',{configurable:true,value:async(algorithm,raw)=>{const bytes=new Uint8Array(raw),h=fakePins[bytes.byteLength];if(h&&bytes[0]===0x76&&bytes[1]===0x35)return Uint8Array.from(h.match(/../g),x=>parseInt(x,16)).buffer;return nativeDigest(algorithm,raw)}});
+   Object.defineProperty(navigator.mediaDevices,'getUserMedia',{configurable:true,value:async()=>{window.__voiceTest.micRequests++;const ctx=new AudioContext(),stream=ctx.createMediaStreamDestination().stream;for(const track of stream.getTracks()){const orig=track.stop.bind(track);track.stop=()=>{if(track.readyState==='live')window.__voiceTest.stopped++;orig();ctx.close().catch(()=>{})}}return stream}});
+   const wav=()=>{const f=new ArrayBuffer(44+16000*2),v=new DataView(f);const a=(i,s)=>{for(let n=0;n<s.length;n++)v.setUint8(i+n,s.charCodeAt(n))};a(0,'RIFF');v.setUint32(4,f.byteLength-8,true);a(8,'WAVE');a(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);a(36,'data');v.setUint32(40,32000,true);return new Blob([f],{type:'audio/wav'})};
+   window.MediaRecorder=class{constructor(){this.state='inactive';this.mimeType='audio/wav'}start(){this.state='recording'}stop(){if(this.state!=='recording')return;this.state='inactive';queueMicrotask(()=>{this.ondataavailable?.({data:wav()});this.onstop?.()})}};
+   const RealWorker=window.Worker;
+   window.Worker=class extends EventTarget{constructor(url,options){super();if(!String(url).startsWith('blob:'))return new RealWorker(url,options);this.closed=false;window.__voiceTest.workerCalls++}postMessage(m){queueMicrotask(()=>{if(this.closed)return;const emit=data=>this.dispatchEvent(new MessageEvent('message',{data}));if(m.type==='init')emit({type:'ready'});if(m.type==='model')emit({type:'loaded'});if(m.type==='file'){emit({type:'events',ev:[{type:'commit',words:window.__voiceTest.words.split(' ').map(text=>({text,join:false}))}]});emit({type:'filedone'})}})}terminate(){this.closed=true}};
+  }else document.addEventListener('click',e=>{
+   const b=e.target.closest?.('#db-audio-quick,#db-ot-quick-play,#audioStop,#db-ot-listen-dock button');if(!b)return;
+   const isStop=b.id==='audioStop'||b.textContent.trim()==='Stop';
+   if(!isStop&&!['db-audio-quick','db-ot-quick-play'].includes(b.id))return;
+   const t=top.__voiceTest;if(!t)return;const label=b.getAttribute('aria-label')||b.textContent.trim();
+   t.plays.push({hash:top.location.hash,id:b.id,label,passage:document.querySelector('#audioPassage')?.value,ntRows:[...document.querySelectorAll('#rangeReading .range-verse[data-range-key]')].map(n=>n.dataset.rangeKey),mtRows:[...document.querySelectorAll('#passages .study-card:not([hidden]) section[data-tradition="mt"][data-verse-id]:not([hidden])')].map(n=>n.dataset.verseId),stopped:t.stopped,micRequests:t.micRequests});
+   e.preventDefault();e.stopImmediatePropagation();
+  },true);
+ });
+ const p=await c.newPage(),dlg=p.locator('#db-voice-command'),f=p.frameLocator('#reader');
+ await p.goto(root,{waitUntil:'domcontentloaded'});
+ // Cache is origin-scoped and deliberately synthetic, not a production bypass.
+ await p.evaluate(async()=>{const pin='c2e03f26442ab2e4b9e14c3919a85eede2f86d84',cache=await caches.open('DirectBible-TinyASR-'+pin);for(const [name,size] of [['web/tinyasr.wasm',885977],['models/silero_vad.onnx.gz',1936861],['models/en-ru-uk.tzf.gz',33400935]]){const b=new Uint8Array(size);b[0]=0x76;b[1]=0x35;await cache.put(new URL('voice-model-cache/'+pin+'/'+name,document.baseURI),new Response(b))}});
+ const say=async(words,fromHome=false,auto=true)=>{
+   await p.evaluate(words=>window.__voiceTest.words=words,words);
+   await (fromHome?p.locator('#db-vc-home-listen'):f.locator('#db-vc-quick-listen')).click();
+   await dlg.waitFor();await dlg.locator('#db-vc-stop').waitFor();await p.waitForFunction(()=>!document.querySelector('#db-vc-stop').disabled);
+   if(fromHome)assert.equal(await dlg.locator('#db-vc-auto').isChecked(),false,'Legacy navigation-only consent must not silently authorize narration');
+   await dlg.locator('#db-vc-auto').setChecked(auto);
+   await dlg.locator('#db-vc-stop').click();
+ };
+ const playCount=()=>p.evaluate(()=>window.__voiceTest.plays.length);
+ const expectPlay=async(n,check)=>{await p.waitForFunction(n=>window.__voiceTest.plays.length===n,n,{timeout:40000});const e=await p.evaluate(()=>window.__voiceTest.plays.at(-1));check(e);assert.equal(e.stopped,e.micRequests,'Microphone stopped before dispatch');console.log('PASS',width,e.hash,e.label,e.passage)};
+ await say('Narrate John 3:16.',true,true);await expectPlay(1,e=>{assert.equal(e.passage,'John 3:16');assert.match(e.hash,/#nt\/john\/3\/16(?:\?|$)/)});
+ await say('Play John 3 16',false,true);await expectPlay(2,e=>assert.equal(e.passage,'John 3:16'));
+ await say('Play',false,true);await expectPlay(3,e=>assert.equal(e.label,'Narrate'));
+ await say('Play Genesis 1:2-4',false,true);await expectPlay(4,e=>{assert.match(e.hash,/#ot\/genesis\/1\/2-4/);assert.deepEqual(e.mtRows,['mt/wlc/Gen/1/2','mt/wlc/Gen/1/3','mt/wlc/Gen/1/4'])});
+ await say('Narrate John 3:36-4:2',false,true);await expectPlay(5,e=>{assert.equal(e.passage,'John 3:36-4:2');assert.deepEqual(e.ntRows,['john/3/36','john/4/1','john/4/2'])});
+ // Invalid spoken destination must remain unexecuted and explain the problem.
+ await say('Narrate John 99:99',false,true);await p.waitForFunction(()=>document.querySelector('#db-vc-preview').textContent.includes('Chapter does not exist'));assert.equal(await playCount(),5);assert.ok(await dlg.locator('#db-vc-run').isDisabled());await dlg.locator('#db-vc-close').click();
+ // Opt-in disabled: a real recognized command stays in review.
+ await say('Play',false,false);await p.waitForFunction(()=>!document.querySelector('#db-vc-run').disabled);assert.equal(await playCount(),5);await dlg.locator('#db-vc-close').click();
+ // Typed command always waits for review, even with automatic preference on.
+ const settings=f.locator('#db-settings');if(!await settings.evaluate(n=>n.open))await settings.locator(':scope > summary').click();await f.locator('#db-settings-tools #db-voice-command-launch').click();await dlg.waitFor();await dlg.locator('#db-vc-auto').check();await dlg.locator('#db-vc-text').fill('Play');await dlg.locator('#db-vc-review').click();assert.equal(await playCount(),5);await dlg.locator('#db-vc-close').click();
+ // Explicitly simulate the existing native transport paused state, not real
+ // recorded playback; the dedicated real-audio tests retain that coverage.
+ await f.locator('#db-audio-quick').evaluate(n=>n.setAttribute('aria-label','Resume narration'));
+ await say('Resume',false,true);await expectPlay(6,e=>assert.equal(e.label,'Resume narration'));
+ await f.locator('#audioStop').evaluate(n=>n.disabled=false);
+ await say('Stop',false,true);await expectPlay(7,e=>assert.equal(e.id,'audioStop'));
+ // No capture during narration; the physical button is required.
+ await f.locator('#db-audio-quick').evaluate(n=>n.setAttribute('aria-label','Pause narration'));const before=await p.evaluate(()=>window.__voiceTest.micRequests);await f.locator('#db-vc-quick-listen').click();await dlg.waitFor();await dlg.getByText('Pause narration before using the microphone.',{exact:true}).waitFor();assert.equal(await p.evaluate(()=>window.__voiceTest.micRequests),before);await dlg.locator('#db-vc-close').click();
+ console.log('PASS hands-free recognition fixture',width);
+ }finally{await c.close()}
+}
 }
