@@ -229,6 +229,8 @@ DirectBible main is the single authoritative AIDBT development baseline. BibleDo
 
 ## Active backlog: remaining scope only
 
+- **Reading-plan duration, daily balance and chronological coverage (owner feedback, December 31, 2026; pending):** Provide a clear selectable number of days for daily reading plans and distribute reading reasonably evenly while respecting chronological groups and natural passage boundaries. Investigate the reported whole-Bible chronological plan's day 1 (Genesis 1:1–7:20) and day 2 (Genesis 12:1–19:21): determine whether the intervening passages are assigned elsewhere (for example, because of chronological ordering) or genuinely omitted; do not assume a coverage defect from a displayed gap. Audit complete native verse coverage, unintended duplication, ordering, daily load and final-day assignment for OT, NT and whole-Bible scopes and canonical/chronological modes where applicable. Preserve existing plans, stored progress and offline/native witness behavior; define separate progress identity for new durations. Verify both readers and responsive/offline behavior before marking complete. No implementation or release claimed.
+
 
 
 
