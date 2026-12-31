@@ -6,7 +6,9 @@
 
 **66 books · 1,189 chapters · Hebrew, Aramaic and Greek**
 
-**Current verified live version: v0.3.103** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/196845618c0cb86b3fe01c164ffbabd85b4b2b13)
+**Current verified live version: v0.3.104** · [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Verified release source](https://github.com/darethehair/DirectBible/tree/9688d6e4c1412071aacd91ee7396d9e6b5d86393)
+
+**Shipped and verified v0.3.104:** Narrate and Listen distinguish Scripture speech output from microphone input in the shared NT/OT reader toolbar, including Focus. Home offers Listen before a passage is opened. An explicit Listen opens setup if required, never downloads or records automatically on page load; an already-enabled Listen starts one command, with Stop listening or automatic silence endpoint. Narration settings replaces the old Listen-to-narration label; both OT and NT panel transports use Narrate, Pause and Resume. Typed commands and review remain available. Narrate is the canonical spoken start command, Play a compatibility synonym. Explicit same-book verse ranges such as John 3:16–18 or John 3:36–4:2 use the native passage lookup and exact endpoint validation, including cross-chapter spans. Ordinary passage-lookup context only; plans, physical witnesses and existing selected ranges retain native controls. No Scripture, audio, model binaries or native reader baseline changes.
 
 **Shipped and verified v0.3.103:** Optional local TinyASR voice commands with eleven context-aware action categories, typed fallback, explicit microphone activation, default review and optional automatic safe navigation/display actions; [supported contexts, setup and rights](docs/TINYASR-VOICE-COMMANDS.md). Great Isaiah Scroll English left alignment and native MT/LXX closing punctuation fixed without changing Scripture or audio. Both hosted release jobs passed; first exact resumable checkpoint reconstructed successfully. Physical device voice acceptance remains separate. No recognizer binaries mirrored.
 

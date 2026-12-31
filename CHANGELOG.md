@@ -1,5 +1,11 @@
 # DirectBible changelog
 
+## [0.3.104] — 2026-12-31
+
+- Narrate and Listen quick controls on both readers and Listen on Home; clear setup wording and explicit one-command microphone activation. Existing review, permission, cancellation and narration transport safeguards retained. Both narration settings panels use the same Narrate, Pause and Resume terminology.
+- Accept Narrate and Play as spoken start synonyms, natural chapter/verse references and explicit same-book range endpoints through native lookup. Reject invalid, reversed or ambiguous ranges.
+- Keep compact mobile and Focus navigation; no Scripture, voice recordings or model assets changed.
+
 ## [0.3.103] — 2026-12-30
 
 Optional local voice commands and the deferred Isaiah English alignment.
