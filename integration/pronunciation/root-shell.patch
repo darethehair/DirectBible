@@ -54,8 +54,8 @@
   const controls=el('div');controls.className='audio-controls';
 - controls.append(previous,start,next,stop,rateLabel,scrollLabel);
 + controls.append(previous,start,next,stop,rateLabel,scrollLabel,greekPronunciationLabel,hebrewPronunciationLabel);
-+  greekPronunciation.onchange=()=>{try{win.localStorage.setItem(greekPronunciationKey,greekPronunciation.value)}catch{}if(paused){status.textContent='Paused. Resume with the selected pronunciation.';reflect()}else cancel('Pronunciation changed. Press Play.')};
-+  hebrewPronunciation.onchange=()=>{try{win.localStorage.setItem(hebrewPronunciationKey,hebrewPronunciation.value)}catch{}if(paused){status.textContent='Paused. Resume with the selected pronunciation.';reflect()}else cancel('Pronunciation changed. Press Play.')};
++  greekPronunciation.onchange=()=>{try{win.localStorage.setItem(greekPronunciationKey,greekPronunciation.value)}catch{}if(paused){status.textContent='Paused. Resume with the selected pronunciation.';reflect()}else cancel('Pronunciation changed. Press Narrate.')};
++  hebrewPronunciation.onchange=()=>{try{win.localStorage.setItem(hebrewPronunciationKey,hebrewPronunciation.value)}catch{}if(paused){status.textContent='Paused. Resume with the selected pronunciation.';reflect()}else cancel('Pronunciation changed. Press Narrate.')};
   for(const n of [hint,loadBox])n.className='audio-message';
   dbArrangeNarration(doc,block,{passage:passageLabel,narrator:voiceLabel,readAloud:label,transport:controls,
    timeline,notices:[status,saveStatus],actions:[retry,manage,saveRecorded,close],technical:[hint,loadBox],offline:offlinePanel,media:audio,delivery:delivery.box});

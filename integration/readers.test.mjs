@@ -304,7 +304,7 @@ self.onmessage=({data:d})=>{
    await p.goto(root+'#ot/genesis/1?view=compact&reading=mt');
    await f.locator('#compact-prose').getByText('Hebrew MT',{exact:true}).waitFor({timeout:60000});
    const dock=f.locator('#db-ot-audio-dock');
-   await dock.getByRole('button',{name:'Play narration',exact:true}).click();
+   await dock.getByRole('button',{name:'Narrate',exact:true}).click();
    await request;
    await f.locator('#db-reading-feedback').getByText(/Download declined/).waitFor();
    assert.deepEqual(await dock.evaluate(n=>{
@@ -348,7 +348,7 @@ self.onmessage=({data:d})=>{
    await p.goto(root+'#ot/genesis/1/1-3?reading=mt');
    await f.locator('.study-card:not([hidden])').first().waitFor({timeout:60000});
    const dock=f.locator('#db-ot-audio-dock');
-   await dock.getByRole('button',{name:'Play narration',exact:true}).click();
+   await dock.getByRole('button',{name:'Narrate',exact:true}).click();
    await f.locator('#db-reading-feedback').getByText(/Passage finished/).waitFor({timeout:20000});
    const e=await p.evaluate(()=>window.speechEvents);
    const times=kind=>e.filter(x=>x.kind===kind).map(x=>x.time);
@@ -470,7 +470,7 @@ self.onmessage=({data:d})=>{
     assert.equal(await panel.getByRole('option',{name:/Unsaved QA voice/}).count(),0);
     if(section==='ot')console.log('Shared Narration and voice import layout verified for both testaments.');
     for(const name of ['Stop','Previous audio verse','Next audio verse','Hide'])await panel.getByRole('button',{name,exact:true}).waitFor();
-    const stickyPlay=f.locator('#db-reading-bar').getByRole('button',{name:'Play narration',exact:true});
+    const stickyPlay=f.locator('#db-reading-bar').getByRole('button',{name:'Narrate',exact:true});
     await stickyPlay.waitFor({state:'visible'});
 
     assert.deepEqual(await panel.getByRole('combobox',{name:'Speed'}).locator('option').evaluateAll(o=>o.map(x=>x.value)),['0.5','0.65','0.75','0.8','0.9','1','1.1','1.25','1.5','1.75','2']);
@@ -1482,20 +1482,21 @@ self.onmessage=({data:d})=>{
     const heading=d.querySelector('#compactView:not([hidden]) #compactHeading')||d.querySelector('body.compact #chapter-heading');
     return heading?.textContent.trim()===ref&&heading.getClientRects().length>0&&d.querySelector('#db-quick-view')?.getAttribute('aria-label')==='Switch to Study reading mode';
    },reference,{timeout:60000});
-   await quickBar.getByRole("button",{name:"Play narration",exact:true}).waitFor({timeout:60000});
+   await quickBar.getByRole("button",{name:"Narrate",exact:true}).waitFor({timeout:60000});
+   await quickBar.getByRole("button",{name:"Listen for voice commands",exact:true}).waitFor({timeout:60000});
    const layout=await quickBar.evaluate(bar=>{
     const previous=bar.querySelector("#db-previous"),next=bar.querySelector("#db-next");return {overflow:bar.scrollWidth-bar.clientWidth,previous:previous.innerText.trim(),next:next.innerText.trim(),previousHeight:previous.getBoundingClientRect().height,nextHeight:next.getBoundingClientRect().height,buttons:[...bar.querySelectorAll('button')].map(b=>b.getAttribute('aria-label')||b.textContent.trim()),repeated:!!bar.querySelector('.db-position')};
    });
    assert.ok(layout.overflow<=1,JSON.stringify(layout));
    assert.equal(layout.previous,"←");assert.equal(layout.next,"→");
    assert.ok(layout.previousHeight>=44&&layout.nextHeight>=44);
-   assert.deepEqual(layout.buttons,['Previous passage','Home','Picker','Play narration','Switch to Study reading mode','Focus reading','Next passage']);
+   assert.deepEqual(layout.buttons,['Previous passage','Home','Picker','Narrate','Listen for voice commands','Switch to Study reading mode','Focus reading','Next passage']);
    assert.equal(layout.repeated,false);
    const box=linkPage.frameLocator("#reader").locator("#db-settings");
    if(await box.evaluate(n=>n.open))await box.locator(':scope > summary').click();
-   await quickBar.getByRole('button',{name:'Play narration',exact:true}).waitFor();
+   await quickBar.getByRole('button',{name:'Narrate',exact:true}).waitFor();
    await box.locator(':scope > summary').click();
-   assert.ok(await quickBar.getByRole('button',{name:'Play narration',exact:true}).isVisible());
+   assert.ok(await quickBar.getByRole('button',{name:'Narrate',exact:true}).isVisible());
    await box.locator(':scope > summary').click();
    // Assert the actual preference synchronously before an immediate reload:
    // the native queued toggle event is too late if the iframe disappears.
@@ -1543,11 +1544,11 @@ self.onmessage=({data:d})=>{
  await page.locator("#picker-grid").getByRole("button",{name:"1",exact:true}).click({timeout:60000});
  await page.locator("#picker-grid").getByRole("button",{name:"1",exact:true}).click({timeout:60000});
  const frame=page.frameLocator("#reader");
- const ntListen=frame.locator(".lab-tools").getByRole("button",{name:"Listen",exact:true});
+ const ntListen=frame.locator(".lab-tools").getByRole("button",{name:"Narration settings",exact:true});
  await openSettings(frame);await ntListen.click({timeout:60000});
  await frame.locator("#audioPassage").waitFor({state:"visible"});
- assert.equal(await frame.locator("#audioPanel").evaluate(e=>e.open),true,"Listen must open the NT player directly");
- assert.equal(await frame.locator("#recordedAudio").evaluate(e=>e.paused),true,"Opening Listen must not begin playback");
+ assert.equal(await frame.locator("#audioPanel").evaluate(e=>e.open),true,"Narration settings must open the NT player directly");
+ assert.equal(await frame.locator("#recordedAudio").evaluate(e=>e.paused),true,"Opening narration settings must not begin playback");
  await frame.locator("#audioPanel > summary").click();
  await frame.locator("#db-audio-quick").waitFor({state:"visible"});
  await frame.locator("#db-study-tools").click({timeout:60000});
@@ -1978,7 +1979,7 @@ with zipfile.ZipFile(sys.argv[1]) as z:
  await frame.locator('label[for="passage-query"]').waitFor();
  assert.equal((await frame.locator('label[for="passage-query"]').textContent()).trim(),"Passage lookup");
  const otTools=frame.locator(".lab-tools");
- await otTools.getByRole("button",{name:"Listen",exact:true}).click();
+ await otTools.getByRole("button",{name:"Narration settings",exact:true}).click();
  const otListen=frame.locator("#db-ot-listen[open]");
  assert.deepEqual(await otListen.getByRole("combobox",{name:"Read aloud"}).locator("option").evaluateAll(nodes=>nodes.map(n=>n.value)),["english-mt","english-lxx","greek","hebrew"]);
  await otListen.getByRole("combobox",{name:"Narrator",exact:true}).getByRole("option",{name:"Built-in English · Alba",exact:true}).waitFor({state:"attached"});

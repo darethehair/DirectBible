@@ -33,9 +33,10 @@ export async function verifyFinalReaderParity(browser,root){
     if(name==='NT')await frame.locator('#studyView:not([hidden]) #verseCard').getByText(settled,{exact:true}).first().waitFor();
     else await frame.locator('body:not(.compact):not(.chapter-mode):not(.range-mode) #passages').getByRole('heading',{name:settled,exact:true}).first().waitFor();
     await toolbar.getByRole('button',{name:'Switch to Compact reading mode',exact:true}).waitFor();
-    await toolbar.getByRole('button',{name:'Play narration',exact:true}).waitFor();
+    await toolbar.getByRole('button',{name:'Narrate',exact:true}).waitFor();
+    await toolbar.getByRole('button',{name:'Listen for voice commands',exact:true}).waitFor();
     const labels=await toolbar.locator('button:visible').evaluateAll(buttons=>buttons.map(b=>b.getAttribute('aria-label')||b.textContent.trim()));
-    assert.deepEqual(labels,['Previous passage','Home','Picker','Play narration','Switch to Compact reading mode','Focus reading','Next passage'],name);
+    assert.deepEqual(labels,['Previous passage','Home','Picker','Narrate','Listen for voice commands','Switch to Compact reading mode','Focus reading','Next passage'],name);
     // User-visible branding and labels only, never native identifiers or witness data.
     const lookup=frame.getByRole('textbox',{name:'Passage lookup',exact:true}).or(frame.getByRole('searchbox',{name:'Passage lookup',exact:true}));
     assert.equal(await lookup.count(),1,name+' shared accessible lookup label');
