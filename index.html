@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.103">
+<meta name="directbible-version" content="0.3.104">
 <title>DirectBible</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>window.directBibleUnifiedOffline=true;</script>
@@ -90,7 +90,7 @@ body:has(#startup:not([hidden])){overflow-x:hidden}
 @media(prefers-reduced-motion:reduce){#startup .db-intro-panel * ,#startup .db-intro-panel{animation:none!important;transform:none!important}#startup .db-intro-panel .db-intro-ancient,#startup .db-intro-panel .db-intro-modern{opacity:1!important;grid-area:auto}}
 
 
-#startup .choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+#startup .choices{grid-template-columns:repeat(4,minmax(0,1fr))}
 #startup .choices button{height:10.8rem}
 #db-resource-nav{width:100%;margin:0;flex:0 0 auto;display:flex;justify-content:center;gap:.5rem;align-items:center;padding:.35rem .7rem;border-bottom:1px solid var(--line);background:var(--paper)}
 #db-resource-nav button{min-height:44px}
@@ -134,7 +134,7 @@ body:has(#startup:not([hidden])){overflow-x:hidden}
  <p class="db-intro-brand db-intro-reveal" style="--intro-delay:5.8s">DirectBible</p>
  <p class="db-intro-dedication db-intro-reveal" style="--intro-delay:6.3s" lang="la">SOLI DEO GLORIA</p>
 </section>
-<div class="choices" id="startup-choices"><button id="resume" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v15M12 5C9 2 4 3 2 4v15c4-2 8-1 10 1 2-2 6-3 10-1V4c-2-1-7-2-10 1Z"/></svg><strong>Continue reading</strong><span id="last-passage">John 1:1</span><small>Last selection</small></button><button id="quick-picker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg><strong>Quick picker</strong><span>Choose passage</span><small>Entire Bible</small></button><button id="open-resources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><strong>Tools &amp; Resources</strong><span>Explore Scripture</span><small>Charts, plans &amp; more</small></button></div><div class="welcome-languages"><span lang="he" dir="rtl">עברית</span><span aria-hidden="true">·</span><span lang="arc" dir="rtl">ארמית</span><span aria-hidden="true">·</span><span lang="grc">Ἑλληνική</span><span aria-hidden="true">·</span><span>English</span></div>
+<div class="choices" id="startup-choices"><button id="resume" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v15M12 5C9 2 4 3 2 4v15c4-2 8-1 10 1 2-2 6-3 10-1V4c-2-1-7-2-10 1Z"/></svg><strong>Continue reading</strong><span id="last-passage">John 1:1</span><small>Last selection</small></button><button id="quick-picker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg><strong>Quick picker</strong><span>Choose passage</span><small>Entire Bible</small></button><button id="open-resources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><strong>Tools &amp; Resources</strong><span>Explore Scripture</span><small>Charts, plans &amp; more</small></button><button id="db-vc-home-listen" type="button" aria-label="Listen for voice commands" title="Listen for voice commands"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg><strong>Listen</strong><span>Speak a command</span><small>Voice navigation</small></button></div><div class="welcome-languages"><span lang="he" dir="rtl">עברית</span><span aria-hidden="true">·</span><span lang="arc" dir="rtl">ארמית</span><span aria-hidden="true">·</span><span lang="grc">Ἑλληνική</span><span aria-hidden="true">·</span><span>English</span></div>
 <small class="welcome-version">Study edition</small><a class="welcome-about" href="#resources/about">About DirectBible</a><section id="picker" hidden><button id="picker-back">← Back</button><h2 id="picker-title"></h2><form id="picker-lookup"><label for="picker-reference">Scripture lookup</label><input id="picker-reference" maxlength="2000" placeholder="Isaiah 7:14, Matthew 1:23" required><button>Go</button></form><p id="picker-lookup-status" role="status"></p><div id="picker-grid"></div></section></main><nav id="db-resource-nav" aria-label="App navigation" hidden><button id="db-home" type="button">Home</button><button id="db-resources-back" type="button">Tools &amp; Resources</button></nav><main id="db-resources" hidden aria-labelledby="db-resources-title"><div class="db-resources-heading"><h1 id="db-resources-title" tabindex="-1">Tools &amp; Resources</h1><p>Explore Scripture without opening a reading passage.</p></div><div class="db-resource-grid"><button type="button" id="resources-search" data-resource="search"><strong>Word Study / Concordance</strong><small>Whole-Bible search across the Greek NT, MT, LXX and Isaiah Scroll</small></button><button type="button" id="resources-plans" data-resource="#plans?scope=bible"><strong>Reading plans</strong><small>Plan your daily reading, at your own pace</small></button><button type="button" id="resources-chronological" data-resource="#plans/sequence?scope=bible"><strong>Chronological reading</strong><small>Follow the biblical sequence</small></button><button type="button" id="resources-methodology" data-resource="#resources/methodology"><strong>Translation Methodology and Principles</strong><small>Source editions, translation decisions, AI review and correction policy</small></button><button type="button" id="resources-dss" data-resource="#resources/dss"><strong>Dead Sea Scrolls: surviving passages</strong><small>Individual witnesses and physical manuscript order</small></button><button type="button" id="resources-papyrus" data-resource="#resources/papyrus"><strong>Early NT papyri: surviving passages</strong><small>Read individual admitted papyri in manuscript order</small></button><button type="button" id="resources-about" data-resource="#resources/about"><strong>About DirectBible</strong><small>Dedication, project information and sources</small></button></div><details id="db-intro-options" class="db-resource-preferences"><summary>Preferences</summary><label><input id="db-intro-disabled" type="checkbox"> Disable startup introduction</label><small>Applies to future fresh launches. Navigation is always available while the introduction plays.</small></details><h2>Charts</h2><div class="db-resource-grid"><button type="button" id="resources-chart-dn" data-resource="#charts/divine-names"><strong>Divine Names &amp; Titles</strong><small>Names and titles in the original languages</small></button><button type="button" id="resources-chart-jerusalem" data-resource="#charts/jerusalem"><strong>Historical Jerusalem</strong><small>Places and periods in the city’s history</small></button><button type="button" id="resources-chart-oa" data-resource="#charts/ot-atlas"><strong>Old Testament Atlas</strong><small>Places, journeys and historical tribal overlays</small></button><button type="button" id="resources-chart-nt-atlas" data-resource="#resources/nt-atlas"><strong>New Testament Atlas</strong><small>Regional maps and journeys</small></button><button type="button" id="resources-chart-nt-timeline" data-resource="#resources/nt-timeline"><strong>New Testament Timeline</strong><small>Native historical chronology</small></button><button type="button" id="resources-chart-g" data-resource="#charts/genealogies"><strong>Genealogies of Jesus</strong><small>Matthew and Luke’s family lines</small></button><button type="button" id="resources-chart-hc" data-resource="#charts/hebrew-calendar"><strong>Hebrew Calendar &amp; Festivals</strong><small>Months, seasons and festivals</small></button><button type="button" id="resources-chart-gf" data-resource="#charts/genesis-genealogies"><strong>Genesis Genealogies</strong><small>Hebrew and Greek lifespan timelines</small></button><button type="button" id="resources-chart-fp" data-resource="#charts/family-profiles"><strong>Biblical Families &amp; People</strong><small>Named families and witness-specific relationships</small></button><button type="button" id="resources-chart-hs" data-resource="#charts/historical-scripts"><strong>Historical Scripts &amp; Manuscripts</strong><small>Historic writing systems</small></button><button type="button" id="resources-chart-cc" data-resource="#charts/christ"><strong>Christ in the Scriptures</strong><small>Prophecies and fulfillment connections</small></button><button type="button" id="resources-chart-qc" data-resource="#charts/ot-quotations"><strong>OT Quotations in the NT</strong><small>Quoted passages and their sources</small></button><button type="button" id="resources-chart-kp" data-resource="#charts/kings-prophets"><strong>Kings &amp; Prophets</strong><small>Reigns and prophetic transitions</small></button><button type="button" id="resources-chart-wh" data-resource="#charts/world-history"><strong>Biblical History in World Context</strong><small>Scripture alongside dated events and rulers</small></button><button type="button" id="resources-chart-bm" data-resource="#charts/manuscripts"><strong>Biblical Manuscripts</strong><small>Compare the manuscript witnesses through time</small></button></div><p id="db-resource-status" role="status"></p></main><main id="db-dss-browser" hidden aria-label="Dead Sea Scrolls manuscript browser"></main><main id="db-papyrus-browser" hidden aria-label="Greek New Testament papyrus browser"></main><main id="db-methodology" hidden aria-labelledby="db-methodology-title">
 <!-- BEGIN GENERATED TRANSLATION METHODOLOGY -->
 <article data-methodology-sha256="cd90ac831d66a6a68223c1c91b8155ca41a7c01868c61b4c5bcb0eba401855f7">
@@ -753,7 +753,7 @@ function enforceVisualStandard(){
  const listenDialog=doc.createElement('details');listenDialog.id='db-ot-listen';listenDialog.className='audio-panel';
  const listenTitle=doc.createElement('summary');listenTitle.textContent='Narration';listenDialog.append(listenTitle);listenDock.append(listenDialog);doc.body.append(listenDock);
  listenDialog.append(buildOTListen(doc,listenDialog));
- const listenButton=doc.createElement('button');listenButton.type='button';listenButton.textContent='Listen';
+ const listenButton=doc.createElement('button');listenButton.type='button';listenButton.textContent='Narration settings';
  listenButton.setAttribute('aria-controls',listenDialog.id);listenButton.setAttribute('aria-expanded','false');
  listenButton.id='db-ot-voice-launch';listenButton.onclick=()=>{listenDialog.open=!listenDialog.open};
  listenDialog.addEventListener('toggle',()=>listenButton.setAttribute('aria-expanded',String(listenDialog.open)));
@@ -769,7 +769,7 @@ function dbReadingFeedback(doc,message){const n=doc.getElementById('db-reading-f
 function dbQuickPlaybackLabel(button,label){
  if(button.dataset.dbPlaybackLabel===label)return;button.dataset.dbPlaybackLabel=label;
  const doc=button.ownerDocument,s=doc.createElementNS('http://www.w3.org/2000/svg','svg'),path=doc.createElementNS(s.namespaceURI,'path');
- s.setAttribute('viewBox','0 0 12 12');s.setAttribute('aria-hidden','true');path.setAttribute('d',label==='Pause'?'M2 1H5V11H2ZM7 1H10V11H7Z':'M2 1L11 6 2 11Z');s.append(path);button.replaceChildren(s,doc.createTextNode(label));
+ s.setAttribute('viewBox','0 0 12 12');s.setAttribute('aria-hidden','true');path.setAttribute('d',label==='Pause'?'M2 1H5V11H2ZM7 1H10V11H7Z':'M2 1L11 6 2 11Z');s.append(path);button.replaceChildren(s,doc.createTextNode(label==='Play'?'Narrate':label));
 }
 function dbNarrationStyle(doc){
  if(doc.getElementById('db-narration-style'))return;
@@ -1111,7 +1111,7 @@ function dbAudioCatalogWidget(doc,witnesses,currentBook){
   try{
    const rows=(await dbReadAudioCatalog()).filter(r=>witnesses().includes(r.witness));
    if(!rows.length){status.textContent=witnesses().length?'No downloadable book packs have been published for this witness yet.':'Recorded book packs are available for English MT and NT, not the selected original-language or Scroll audio.';return}
-   status.textContent='Optional manual offline method: download an archive, then import it here. For ordinary listening, just choose the Stream narrator and press Play.';
+   status.textContent='Optional manual offline method: download an archive, then import it here. For ordinary listening, just choose the Stream narrator and press Narrate.';
    for(const row of rows){
     const label=Object.entries(dbOTBookCodes()).find(([,code])=>code===row.book)?.[0]||row.book;
     const option=doc.createElement('option');option.value=row.url;
@@ -1134,7 +1134,7 @@ function dbAudioCatalogWidget(doc,witnesses,currentBook){
 function dbOfflineAudioPanel(doc,advanced,legacy){
  const panel=doc.createElement('details'),summary=doc.createElement('summary'),note=doc.createElement('p');
  panel.className='db-offline-audio';summary.textContent='Offline audio';
- note.className='audio-message';note.textContent='Recorded English streams automatically when you press Play. Previously played recordings may be available offline. No manual download or import is needed for ordinary listening.';
+ note.className='audio-message';note.textContent='Recorded English streams automatically when you press Narrate. Previously played recordings may be available offline. No manual download or import is needed for ordinary listening.';
  panel.append(summary,note);
  if(legacy)panel.append(legacy);
  panel.append(advanced);return panel;
@@ -1163,7 +1163,7 @@ function dbNarratorDelivery(doc,input,importStatus){
    const row=rows.find(r=>r.witness===q.witness&&String(r.slug||r.book).toLowerCase()===String(q.book).toLowerCase());
    if(!row){render('Unavailable','No prerecorded package is published for this book and witness. Choose another narrator; no voice has been substituted.',{allowImport:true,allowRetry:true});return}
    q.row=row;download.textContent='Download '+(row.bytes/1048576).toFixed(1)+' MB ZIP';
-   render('Download required','1. Download the book ZIP. 2. Import it here. 3. Press Play. Your browser handles the download and shows its progress.',{url:row.url,allowImport:true});
+   render('Download required','1. Download the book ZIP. 2. Import it here. 3. Press Narrate. Your browser handles the download and shows its progress.',{url:row.url,allowImport:true});
   }catch(e){if(token===epoch&&current===q)render('Download unavailable','Could not reach the recording catalog. Retry when online, or import a ZIP you already have. No voice was substituted.',{allowImport:true,allowRetry:true})}
   finally{if(token===epoch)loading=false}
  }
@@ -1172,8 +1172,8 @@ function dbNarratorDelivery(doc,input,importStatus){
   box.hidden=false;
   if(current&&current.key===value.key&&current.ready===value.ready&&current.unavailable===value.unavailable&&current.pending===value.pending)return;
   epoch++;loading=false;current=value;
-  if(value.stream)render('Stream recordings','Press Play to stream verified recordings. Matching saved recordings are reused automatically; played clips are cached when storage is available.');
-  else if(value.ready)render('Ready — saved on this device','Selected recorded narrator. Press Play or Resume to listen.');
+  if(value.stream)render('Stream recordings','Press Narrate to stream verified recordings. Matching saved recordings are reused automatically; played clips are cached when storage is available.');
+  else if(value.ready)render('Ready — saved on this device','Selected recorded narrator. Press Narrate or Resume to listen.');
   else if(value.pending)render('Checking saved recordings…','Checking this device before looking for a download.');
   else if(value.unavailable)render('Unavailable',value.unavailable+' Choose another narrator; no voice has been substituted.');
   else void catalog();
@@ -1657,8 +1657,8 @@ function buildOTListen(doc,panel){
  reflectVoices();void refreshVoices();
  const controls=el('div');controls.className='audio-controls';
  controls.append(previous,start,next,stop,rateLabel,scrollLabel,greekPronunciationLabel,hebrewPronunciationLabel);
-  greekPronunciation.onchange=()=>{try{win.localStorage.setItem(greekPronunciationKey,greekPronunciation.value)}catch{}if(paused){status.textContent='Paused. Resume with the selected pronunciation.';reflect()}else cancel('Pronunciation changed. Press Play.')};
-  hebrewPronunciation.onchange=()=>{try{win.localStorage.setItem(hebrewPronunciationKey,hebrewPronunciation.value)}catch{}if(paused){status.textContent='Paused. Resume with the selected pronunciation.';reflect()}else cancel('Pronunciation changed. Press Play.')};
+  greekPronunciation.onchange=()=>{try{win.localStorage.setItem(greekPronunciationKey,greekPronunciation.value)}catch{}if(paused){status.textContent='Paused. Resume with the selected pronunciation.';reflect()}else cancel('Pronunciation changed. Press Narrate.')};
+  hebrewPronunciation.onchange=()=>{try{win.localStorage.setItem(hebrewPronunciationKey,hebrewPronunciation.value)}catch{}if(paused){status.textContent='Paused. Resume with the selected pronunciation.';reflect()}else cancel('Pronunciation changed. Press Narrate.')};
  for(const n of [hint,loadBox])n.className='audio-message';
  dbArrangeNarration(doc,block,{passage:passageLabel,narrator:voiceLabel,readAloud:label,transport:controls,
   timeline,notices:[status,saveStatus],actions:[retry,manage,saveRecorded,close],technical:[hint,loadBox],offline:offlinePanel,media:audio,delivery:delivery.box});
@@ -1748,14 +1748,14 @@ function buildOTListen(doc,panel){
  }
  previous.onclick=()=>step(-1);next.onclick=()=>step(1);
  const dock=el('aside');dock.id='db-ot-audio-dock';dock.setAttribute('aria-label','Narration');
- const quick=el('button','▶︎ Play'),miniStatus=el('span');quick.id='db-ot-quick-play';miniStatus.setAttribute('role','status');
+ const quick=el('button','▶︎ Narrate'),miniStatus=el('span');quick.id='db-ot-quick-play';miniStatus.setAttribute('role','status');
  quick.type='button';
  dock.append(quick,miniStatus);(doc.getElementById('db-reading-actions')||doc.body).append(dock);
  function reflect(){
   const playing=controller?(paused?'Resume':'Pause'):'Play';
-  start.textContent=playing;
+  start.textContent=playing==='Play'?'Narrate':playing;
   dbQuickPlaybackLabel(quick,playing);
-  quick.setAttribute('aria-label',playing+' narration');
+  quick.setAttribute('aria-label',playing==='Play'?'Narrate':playing+' narration');
   miniStatus.textContent=paused?'Paused':status.textContent;
   miniStatus.title=status.textContent;dbReadingFeedback(doc,status.textContent);
   dock.hidden=false;quick.title=status.textContent||playing+' narration';
@@ -2009,7 +2009,7 @@ function buildOTListen(doc,panel){
     const equivalents=new Set(cards.flatMap(c=>[...c.mt,...c.lxx]));
     const exact=verses.findIndex(v=>mtId(v.id)===nativeId);
     const mapped=exact>=0?exact:verses.findIndex(v=>equivalents.has(mtId(v.id)));
-    if(mapped<0)throw Error('The paused verse has no matching passage in this witness. Press Play to begin the selected passage from its start.');
+    if(mapped<0)throw Error('The paused verse has no matching passage in this witness. Press Narrate to begin the selected passage from its start.');
     from=mapped;
    }
    signal.throwIfAborted();
@@ -3523,13 +3523,14 @@ function installReadingControls(){
  @media(max-width:560px){
   #db-reading-bar{grid-template-columns:44px minmax(0,1fr) 44px;gap:0;padding-inline:2px!important}
   #db-reading-bar :is(#db-previous,#db-next){min-width:44px;width:44px}
-  #db-reading-actions{gap:0}
+   #db-reading-actions{gap:0;flex-wrap:wrap}
   #db-reading-actions button{min-width:44px;padding-inline:.2rem}
   #db-reading-actions #db-focus-reading{padding-inline:.2rem}
   #db-reading-actions :is(#db-home-top,#db-picker-top) .db-quick-button-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   #db-reading-actions #db-quick-view{font:650 .72rem system-ui;min-width:52px}
-  #db-reading-actions :is(#db-audio-quick,#db-ot-quick-play){font-size:0;width:44px;padding-inline:0}
-  #db-reading-actions :is(#db-audio-quick,#db-ot-quick-play) svg{font-size:1rem;width:16px;height:16px;margin:0}
+  #db-reading-actions :is(#db-audio-quick,#db-ot-quick-play,#db-vc-quick-listen){font-size:0;width:44px;padding-inline:0}
+  #db-reading-actions :is(#db-audio-quick,#db-ot-quick-play,#db-vc-quick-listen) svg{font-size:1rem;width:16px;height:16px;margin:0}
+  #db-reading-actions #db-vc-quick-listen span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  }
  @media(min-width:391px) and (max-width:560px){
   #db-reading-actions{gap:.25rem}
@@ -3839,7 +3840,7 @@ function dbSpeechResourceIssue(lang,win=window,testament='ot'){
  return '';
 }
 async function dbVoiceAllowed(kind,win=window,report=()=>{},valid=()=>true){
- if(window.directBibleModelDownloadActive){report('Live speech preparation is already running in Offline availability. Finish or cancel it before pressing Play again.');return false}
+ if(window.directBibleModelDownloadActive){report('Live speech preparation is already running in Offline availability. Finish or cancel it before pressing Narrate again.');return false}
  // NT English playback and personal voice preparation both use the same
  // Pocket runtime; ask for neither the base model nor encoder if it will refuse.
  if((kind==='english'||kind==='encoder')&&win.document?.getElementById('audioPlay')){
@@ -3874,7 +3875,7 @@ async function dbVoiceAllowed(kind,win=window,report=()=>{},valid=()=>true){
  if(cached)return true;
  const mb=greek?116:hebrew?200:encoder?39:179;
  if(!win.confirm('Download the '+name+' model now? About '+mb+' MB. Audio is processed on this device.')){
-  report('Download declined. Choose Play or Use voice to try again.');return false;
+  report('Download declined. Choose Narrate or Use voice to try again.');return false;
  }
  try{win.localStorage.setItem(key,'yes')}catch{}
  return valid();
@@ -4193,9 +4194,9 @@ function installNTLiveVoice(){
   const root=host.shadowRoot, voice=root?.getElementById('voice');
   indicator.hidden=selectedRecorded()||narrator.value!==voiceType;
   const intended=selectedProfile(),builtin=selectedBuiltin();
-  if(!intended&&builtin&&voice?.value!==builtin){indicator.textContent='Selected built-in voice: '+dbEnglishPresetLabel(builtin)+'. Play prepares it when needed.';}
+  if(!intended&&builtin&&voice?.value!==builtin){indicator.textContent='Selected built-in voice: '+dbEnglishPresetLabel(builtin)+'. Narrate prepares it when needed.';}
   else if(intended&&(activeProfile?.id!==intended.id||voice?.value!=='personal')){
-   indicator.textContent='Saved live voice: '+intended.name+'. Play prepares it when needed.';
+   indicator.textContent='Saved live voice: '+intended.name+'. Narrate prepares it when needed.';
   }else if(voice?.value==='personal'&&activeProfile){
    const picker=root.querySelector('select[aria-label="Saved personal voice"]');
    const named=[...(picker?.options||[])].find(o=>o.value===activeProfile.id)?.textContent||activeProfile.name;
@@ -4353,7 +4354,7 @@ function installNTLiveVoice(){
   }
   if(settingsDoc){
    const heading=settingsDoc.querySelector('h2');if(heading)heading.textContent='Manage live English voices';
-   const hint=doc.createElement('p');hint.textContent='Record or import a voice here. To listen, pick a saved voice from Narrator and press Play.';
+   const hint=doc.createElement('p');hint.textContent='Record or import a voice here. To listen, pick a saved voice from Narrator and press Narrate.';
    settingsDoc.insertBefore(hint,host);
   }
   const readChoice=()=>{try{return win.localStorage.getItem(key)||''}catch{return ''}};
@@ -4472,9 +4473,9 @@ function installNTLiveVoice(){
    value.ready=async(report,valid)=>{
     const wanted=desired,builtin=dbReadEnglishPreset(win);
     if(wanted&&!profiles.some(p=>p.id===wanted)){await loadProfiles();if(!valid())return;if(desired!==wanted||!profiles.some(p=>p.id===wanted)){dbRevealNarration(doc,doc.getElementById('audioPanel'),visible);throw Error('Saved live voice unavailable on this device; no built-in voice was substituted.')}}
-    if(!await dbVoiceAllowed('english',win,report,valid))throw Error('English model download declined. Press Play to try again.');
+    if(!await dbVoiceAllowed('english',win,report,valid))throw Error('English model download declined. Press Narrate to try again.');
     if(wanted&&activeProfile?.id!==wanted&&!await dbVoiceAllowed('encoder',win,report,valid))
-     throw Error('Voice encoder download declined. Choose a built-in voice or press Play to try again.');
+     throw Error('Voice encoder download declined. Choose a built-in voice or press Narrate to try again.');
     if(!valid())return;
     report('Preparing live English…');
     const root=host.shadowRoot, picker=root?.querySelector('select[aria-label="Saved personal voice"]');
@@ -4630,18 +4631,20 @@ function installNTLiveVoice(){
    doc.head.append(style);
    
    const sync=()=>{
-    const label=play.textContent.trim();
+    const nativeLabel=play.textContent.trim(),label=nativeLabel==='Narrate'?'Play':nativeLabel;
+    if(nativeLabel==='Play')play.textContent='Narrate';
+    for(const node of [ao,availability])if(node){const text=node.textContent,updated=text.replace(/\b(Try|Press) Play\b/g,'$1 Narrate');if(updated!==text)node.textContent=updated}
     dbQuickPlaybackLabel(quick,label);
-    quick.setAttribute('aria-label',label+' narration');
+    quick.setAttribute('aria-label',label==='Play'?'Narrate':label+' narration');
     quick.disabled=play.disabled;
-    quick.hidden=false;quick.title=ao.textContent||label+' narration';dbReadingFeedback(doc,ao.textContent);
+    quick.hidden=false;quick.title=ao.textContent||(label==='Play'?'Narrate':label+' narration');dbReadingFeedback(doc,ao.textContent);
    };
    quick.onclick=()=>{if(dock.hidden){launch.click();panel.open=false}play.click();sync()};
 
    function wireListen(){
     const listen=[...doc.querySelectorAll('.lab-tools button')].find(b=>b.textContent.trim()==='Listen');
     if(!listen||listen.dataset.dbDirectListen)return;
-    listen.dataset.dbDirectListen='1';listen.id='db-nt-quick-launch';
+    listen.dataset.dbDirectListen='1';listen.id='db-nt-quick-launch';listen.textContent='Narration settings';
     const oldOpen=listen.onclick;
     listen.onclick=event=>{
      if(launch.disabled||typeof launch.onclick!=='function'){oldOpen?.call(listen,event);return}
@@ -4656,6 +4659,7 @@ function installNTLiveVoice(){
    const place=()=>{wireListen();const toolbar=doc.getElementById('db-reading-actions'),settings=doc.getElementById('db-settings');if(toolbar&&settings&&!quick.isConnected){toolbar.insertBefore(quick,toolbar.querySelector('#db-quick-view'));settings.append(dock);dock.classList.add('db-inline-audio');sync()}};
    const observer=new win.MutationObserver(()=>{place();sync()});
    observer.observe(play,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['disabled']});observer.observe(ao,{childList:true,characterData:true,subtree:true});
+   if(availability)observer.observe(availability,{childList:true,characterData:true,subtree:true});
    observer.observe(launch,{attributes:true,attributeFilter:['disabled']});
    observer.observe(dock,{attributes:true,attributeFilter:['hidden']});
    observer.observe(doc.body,{childList:true,attributes:true,attributeFilter:['class']});
@@ -5872,13 +5876,13 @@ function dbBindPlanPlayback(p,doc){
    doc.documentElement.dataset.dbPlanAudio=JSON.stringify({source:read.value,ids:item.audioIds});
   }
   // Do not silently use a Greek narrator for an English reading. Let the
-  // listener choose an available English voice, then press Play.
+  // listener choose an available English voice, then press Narrate.
   const compatible=()=>nt?!(narrator.value==='live-greek'||/greek|transliteration/i.test(narrator.selectedOptions[0]?.text||'')):true;
-  const voiceHint=el('span',compatible()?'Narrator: '+narrator.selectedOptions[0]?.text:'Select an English narrator, then Play.');row.append(voiceHint);
-  const showVoice=()=>{voiceHint.textContent=compatible()?'Narrator: '+narrator.selectedOptions[0]?.text:'Select an English narrator, then Play.'};
+  const voiceHint=el('span',compatible()?'Narrator: '+narrator.selectedOptions[0]?.text:'Select an English narrator, then Narrate.');row.append(voiceHint);
+  const showVoice=()=>{voiceHint.textContent=compatible()?'Narrator: '+narrator.selectedOptions[0]?.text:'Select an English narrator, then Narrate.'};
   narrator.addEventListener('change',showVoice);
   new doc.defaultView.MutationObserver(showVoice).observe(narrator,{childList:true,subtree:true});
-  const preventWrong=e=>{if(!compatible()){e.stopImmediatePropagation();e.preventDefault();voiceHint.textContent='Select an English narrator, then Play.'}};
+  const preventWrong=e=>{if(!compatible()){e.stopImmediatePropagation();e.preventDefault();voiceHint.textContent='Select an English narrator, then Narrate.'}};
   play.addEventListener('click',preventWrong,true);
   const haltDay=()=>{session.observer?.disconnect();voiceHint.textContent='Day audio stopped. Return to the plan to start again.'};
   stop?.addEventListener('click',haltDay,{once:true});
@@ -5891,7 +5895,7 @@ function dbBindPlanPlayback(p,doc){
    // Only advance after the existing player reports a clean finish.
    // A failure, skipped or unavailable recording never silently advances.
    const finished=nt?'Playback finished.':'Passage finished.';
-   if(notice.textContent.trim()!==finished){if(play.textContent.trim()==='Play'&&/skipped|failure|unavailable|not ready|could not|no recordings/i.test(notice.textContent))voiceHint.textContent='Day audio paused here. Retry or choose another voice; no range was skipped.';return}
+   if(notice.textContent.trim()!==finished){if(['Play','Narrate'].includes(play.textContent.trim())&&/skipped|failure|unavailable|not ready|could not|no recordings/i.test(notice.textContent))voiceHint.textContent='Day audio paused here. Retry or choose another voice; no range was skipped.';return}
    session.observer.disconnect();session.position++;dbPlayPlanRange(session);
   });
   session.observer.observe(notice,{subtree:true,childList:true,characterData:true});
@@ -9047,7 +9051,7 @@ const OT=BOOKS.slice(0,39);
 const aliases={
  Genesis:"gen ge", Exodus:"exod ex", Leviticus:"lev", Numbers:"num", Deuteronomy:"deut dt", Joshua:"josh", Judges:"judg", Ruth:"ru", "1 Samuel":"1 sam", "2 Samuel":"2 sam", "1 Kings":"1 kgs", "2 Kings":"2 kgs", "1 Chronicles":"1 chron 1 chr", "2 Chronicles":"2 chron 2 chr", Nehemiah:"neh", Esther:"esth", Psalms:"psalm ps psa", Proverbs:"prov", Ecclesiastes:"eccl eccles", "Song of Songs":"song of solomon|songs|canticles|song", Isaiah:"isa", Jeremiah:"jer", Lamentations:"lam", Ezekiel:"ezek", Daniel:"dan", Hosea:"hos", Obadiah:"obad", Micah:"mic", Nahum:"nah", Habakkuk:"hab", Zephaniah:"zeph", Haggai:"hag", Zechariah:"zech", Malachi:"mal", Matthew:"matt mt", Mark:"mk", Luke:"lk", John:"jn", Romans:"rom", "1 Corinthians":"1 cor", "2 Corinthians":"2 cor", Galatians:"gal", Ephesians:"eph", Philippians:"phil", Colossians:"col", "1 Thessalonians":"1 thess", "2 Thessalonians":"2 thess", "1 Timothy":"1 tim", "2 Timothy":"2 tim", Titus:"tit", Philemon:"phlm philem", Hebrews:"heb", James:"jas", "1 Peter":"1 pet", "2 Peter":"2 pet", "1 John":"1 jn", "2 John":"2 jn", "3 John":"3 jn", Revelation:"rev|revelations|apocalypse"
 };
-const norm=s=>s.toLowerCase().normalize("NFKC").replace(/[’']/g,"").replace(/[–—]/g,"-").replace(/-/g," ").replace(/[.,!?;]+$/g,"").replace(/[.,]/g," ").replace(/\s+/g," ").trim();
+const norm=s=>s.toLowerCase().normalize("NFKC").replace(/(\d+:\d+)\s*[-–—]\s*(?=\d)/g,"$1 through ").replace(/[’']/g,"").replace(/[–—]/g,"-").replace(/-/g," ").replace(/[.,!?;]+$/g,"").replace(/[.,]/g," ").replace(/\s+/g," ").trim();
 const BOOK_ALIASES=[];
 for(const b of BOOKS){let aa=[b.toLowerCase()];if(aliases[b])aa.push(...(aliases[b].includes("|")?aliases[b].split("|"):/^\d/.test(b)?aliases[b].match(/\d \w+/g):aliases[b].split(" ")));for(const a of [...aa])if(/^[123] /.test(a)){let d=+a[0];for(const x of [["one","first","i"],["two","second","ii"],["three","third","iii"]][d-1])aa.push(x+a.slice(1));}for(const a of aa)BOOK_ALIASES.push([a,b]);}
 BOOK_ALIASES.sort((a,b)=>b[0].length-a[0].length);
@@ -9058,6 +9062,20 @@ const layers=["original","transliteration","literal","direct"];
 const resources={"resources":"resources","tools and resources":"resources","about":"resources/about","translation methodology":"resources/methodology","reading plans":"plans","hebrew calendar":"charts/hebrew-calendar","world history":"charts/world-history","manuscripts":"charts/manuscripts","divine names":"charts/divine-names","genealogies":"charts/genealogies","jerusalem":"charts/jerusalem","ot atlas":"charts/ot-atlas","nt atlas":"resources/nt-atlas","nt timeline":"resources/nt-timeline","dead sea scrolls":"resources/dss","papyri":"resources/papyrus","historical scripts":"charts/historical-scripts","christ in the scriptures":"charts/christ"};
 function passageLocation(book,chapter,verse=null){if(!Number.isSafeInteger(chapter)||!COUNTS[book]?.[chapter])fail("Chapter does not exist in "+book+".");if(verse!==null&&(!Number.isSafeInteger(verse)||verse<1||verse>COUNTS[book][chapter]))fail("Verse outside the DirectBible chapter overview bounds.");return{book,chapter,verse,testament:OT.includes(book)?"ot":"nt"}}
 function passage(s){s=s.replace(/^(?:go to|open|read) /,"");let hits=BOOK_ALIASES.filter(([a])=>s===a||s.startsWith(a+" "));if(!hits.length)return null;let [a,b]=hits[0],rest=s.slice(a.length).trim();if(!rest)return {type:"passage",...passageLocation(b,1)};let c,v=null;
+const range=rest.match(/^(.+?)\s+(?:through|to)\s+(.+)$/);
+if(range){
+ // Explicit endpoints, never a guessed sequence of bare numbers.
+ const first=passage(a+' '+range[1].replace(/\bverses\b/,'verse'));
+ if(first?.type!=='passage'||first.verse===null)fail('Name the starting chapter and verse.');
+ const end=range[2].replace(/^verse\s+/,'');
+ let lastChapter=first.chapter,lastVerse;
+ if(end.includes(':')||/\bverse\b/.test(end)){
+  const last=passage(a+' '+end);lastChapter=last.chapter;lastVerse=last.verse;
+ }else lastVerse=number(end);
+ passageLocation(b,lastChapter,lastVerse);
+ if(!Number.isSafeInteger(lastVerse)||lastChapter<first.chapter||(lastChapter===first.chapter&&lastVerse<first.verse))fail('The range ends before it begins or has an invalid endpoint.');
+ return {...first,lastChapter,lastVerse};
+}
 if(rest.includes(":")){let p=rest.split(":");if(p.length!==2)fail("Use one chapter and verse.");c=number(p[0]);v=number(p[1]);}
 else if(/\bverse\b/.test(rest)){let p=rest.replace(/^chapter /,"").split(/\s+verse\s+/);if(p.length===2){c=number(p[0]);v=number(p[1])}else if(/^verse /.test(rest)&&Object.keys(COUNTS[b]).length===1){c=1;v=number(rest.slice(6))}else fail("Say chapter and verse.");}
 else {let explicit=rest.startsWith("chapter ");rest=rest.replace(/^chapter /,"");c=number(rest);if(Number.isFinite(c)){if(!explicit&&Object.keys(COUNTS[b]).length===1&&c!==1){v=c;c=1}}else{let t=rest.split(" "),options=[];for(let i=1;i<t.length;i++){let x=number(t.slice(0,i).join(" ")),y=number(t.slice(i).join(" "));if(COUNTS[b][x]&&y>=1&&y<=COUNTS[b][x])options.push([x,y]);}if(options.length!==1)fail("Invalid or ambiguous reference. Say chapter … verse ….");[c,v]=options[0];}}
@@ -9067,7 +9085,7 @@ const rules=[
  ["Passages","<book> <chapter>:<verse>","First Samuel 3:10",s=>null],
  ["Passages","Next/previous chapter/verse","Next verse",s=>{let m=s.match(/^(next|previous) (chapter|verse)$/);return m&&{type:"step",direction:m[1]==="next"?1:-1,unit:m[2]}}],
  ["Search","Search for <word or phrase>","Search for Immanuel",s=>{let m=s.match(/^search(?: for)? (.+)$/);return m&&{type:"search",query:m[1]}}],
- ["Narration","Start/pause/resume/stop narration","Start narration",s=>{let m=s.match(/^(start|play|pause|resume|stop)(?: narration| reading)$/);return m&&{type:"narration",action:m[1]==="play"?"start":m[1]}}],
+ ["Narration","Narrate / pause / resume / stop narration","Narrate",s=>{if(/^(narrate|play|start narration|play narration|start reading|play reading)$/.test(s))return{type:"narration",action:"start"};let m=s.match(/^(pause|resume|stop)(?: narration| reading)$/);return m&&{type:"narration",action:m[1]}}],
  ["Reading view","Study/compact/chapter reading mode","Compact mode",s=>{let m=s.match(/^(?:switch to |set )?(study|compact|chapter)(?: reading)?(?: mode| view)$/);return m&&{type:"mode",mode:m[1]}}],
  ["Reading view","Show/hide MT/LXX/Great Isaiah Scroll","Show Great Isaiah Scroll",s=>{let m=s.match(/^(show|hide|enable|disable) (mt|masoretic text|lxx|septuagint|great isaiah scroll|isaiah scroll|scroll)$/);if(!m)return null;return {type:"witness",witness:/^(mt|masoretic text)$/.test(m[2])?"mt":/^(lxx|septuagint)$/.test(m[2])?"lxx":"scroll",on:/show|enable/.test(m[1])}}],
  ["Reading view","Show/hide <layer> [for MT/LXX/Scroll/NT]","Hide transliteration for MT",s=>{let m=s.match(/^(show|hide) (original|transliteration|literal(?: english)?|direct(?: english)?)(?: for (mt|lxx|scroll|nt))?$/);return m&&{type:"layer",layer:m[2].split(" ")[0],edition:m[3]||null,on:m[1]==="show"}}],
@@ -9076,7 +9094,7 @@ const rules=[
  ["Resources","Open <resource name>","Open Hebrew calendar",s=>{let m=s.match(/^open (.+)$/);return m&&resources[m[1]]?{type:"resource",name:m[1],route:resources[m[1]]}:null}],
  ["Help","Help / show commands","Show commands",s=>/^(help|show commands|what can i say)$/.test(s)?{type:"help"}:null]
 ];
-const extraExamples={0:["Genesis 1","Psalm one hundred nineteen verse one hundred seventy six","Jude verse five"],2:["Previous verse","Next chapter","Previous chapter"],4:["Pause narration","Resume narration","Stop narration"],5:["Study mode","Chapter mode"],6:["Show MT","Hide LXX","Hide Great Isaiah Scroll"],7:["Show original for MT","Hide literal for LXX","Show direct for scroll","Show transliteration for NT"],8:["Set Greek font size 200 percent","Set Hebrew font size 150 percent"],9:["Set one column","Set four columns"]};
+const extraExamples={0:["Genesis 1","John three sixteen through eighteen","John 3:16-4:2","Psalm one hundred nineteen verse one hundred seventy six","Jude verse five"],2:["Previous verse","Next chapter","Previous chapter"],4:["Pause narration","Resume narration","Stop narration"],5:["Study mode","Chapter mode"],6:["Show MT","Hide LXX","Hide Great Isaiah Scroll"],7:["Show original for MT","Hide literal for LXX","Show direct for scroll","Show transliteration for NT"],8:["Set Greek font size 200 percent","Set Hebrew font size 150 percent"],9:["Set one column","Set four columns"]};
 function parse(input){let s=norm(input);if(!s)fail("Say or type one command.");if(s.length>250)fail("Command too long."); // Resource and other specific commands precede bare book matching.
 for(let r of rules.slice(2)){let a=r[3](s);if(a)return a;}let a=passage(s);if(a)return a;fail("Unrecognized command. Try a template in Help.");}
 
@@ -9093,7 +9111,7 @@ const urlFor=p=>'https://raw.githubusercontent.com/dkaraush/tinyasr/'+pin+'/'+p;
 const localKey=p=>new URL('voice-model-cache/'+pin+'/'+p,document.baseURI).href;
 const dialog=document.createElement('dialog');dialog.id='db-voice-command';dialog.setAttribute('aria-labelledby','db-vc-heading');
 dialog.style.cssText='box-sizing:border-box;width:min(92vw,35rem);max-height:90dvh;overflow:auto;background:var(--paper,#fff);color:var(--ink,#222);border:1px solid var(--line,#999);border-radius:10px;padding:1rem';
-dialog.innerHTML='<h2 id="db-vc-heading">Voice commands</h2><p>Say or type one command. Review the recognized words before running it. TinyASR works locally; your microphone audio and transcript are not sent to a service. You can also type or use the operating system’s own dictation (its privacy policy applies).</p><p id="db-vc-assets" role="status"></p><div class="db-vc-row"><button id="db-vc-setup" type="button">Download local recognizer (34.55 MiB)</button><button id="db-vc-remove" type="button">Remove recognizer</button></div><div class="db-vc-row"><button id="db-vc-record" type="button" disabled>Start microphone</button><button id="db-vc-stop" type="button" disabled>Stop &amp; recognize</button><button id="db-vc-cancel" type="button" disabled>Cancel operation</button></div><p id="db-vc-status" role="status" aria-live="polite"></p><label><input id="db-vc-auto" type="checkbox" style="width:auto"> Run clear spoken navigation/display commands after recognition</label><small style="display:block">Off by default. Narration, resources, search and typed commands always require review.</small><label for="db-vc-text">Command / recognized words</label><input id="db-vc-text" type="text" autocomplete="off" spellcheck="false" maxlength="250" placeholder="Open John chapter three verse sixteen"><div class="db-vc-row"><button id="db-vc-review" type="button">Review command</button><button id="db-vc-run" type="button" disabled>Run reviewed command</button><button id="db-vc-close" type="button">Close</button></div><p id="db-vc-preview" role="status" aria-live="polite"></p><details><summary>Supported commands</summary><ul><li>Open John chapter three verse sixteen; Genesis 1:2</li><li>Next verse / Previous verse (in Study); Next chapter / Previous chapter (in Chapter or Compact)</li><li>Study mode / Chapter mode / Compact mode</li><li>Show MT / Hide LXX; Show original for MT / Hide transliteration for NT</li><li>Set English font size 150 percent / Set two columns</li><li>Search for Immanuel / Open Hebrew calendar / Open manuscripts</li><li>Start, pause, resume or stop narration (current ordinary reader)</li></ul><p>Show or hide MT/LXX or the Great Isaiah Scroll where the existing Reading view offers it. Other witness changes, native variant references, physical manuscripts, selected ranges and plans may require the ordinary controls. A command never guesses an ambiguous reference or silently changes a witness.</p></details><details><summary>Recognizer sources and licences</summary><p>TinyASR and its model: Apache 2.0; upstream TelegramMessenger / dkaraush, revision '+pin+'. <a href="https://github.com/dkaraush/tinyasr/tree/'+pin+'" target="_blank" rel="noopener">Pinned source and license</a>. Training-data credit: YODAS v3, CC BY 3.0. Silero VAD: MIT, copyright Silero Team 2020–present. <a href="https://github.com/snakers4/silero-vad" target="_blank" rel="noopener">Silero VAD</a>. The optional download goes directly to the upstream server; DirectBible does not distribute the model or recognizer binary.</p></details>';
+dialog.innerHTML='<h2 id="db-vc-heading">Voice commands</h2><p>Say or type one command. Review the recognized words before running it. TinyASR works locally; your microphone audio and transcript are not sent to a service. You can also type or use the operating system’s own dictation (its privacy policy applies).</p><p id="db-vc-assets" role="status"></p><div class="db-vc-row"><button id="db-vc-setup" type="button">Enable voice commands (35 MB download)</button><button id="db-vc-remove" type="button">Remove voice download</button></div><div class="db-vc-row"><button id="db-vc-record" type="button" disabled>Listen</button><button id="db-vc-stop" type="button" disabled>Stop listening</button><button id="db-vc-cancel" type="button" disabled>Cancel operation</button></div><p id="db-vc-status" role="status" aria-live="polite"></p><label><input id="db-vc-auto" type="checkbox" style="width:auto"> Run clear spoken navigation/display commands after recognition</label><small style="display:block">Off by default. Narration, resources, search and typed commands always require review.</small><label for="db-vc-text">Command / recognized words</label><input id="db-vc-text" type="text" autocomplete="off" spellcheck="false" maxlength="250" placeholder="Open John chapter three verse sixteen"><div class="db-vc-row"><button id="db-vc-review" type="button">Review command</button><button id="db-vc-run" type="button" disabled>Run reviewed command</button><button id="db-vc-close" type="button">Close</button></div><p id="db-vc-preview" role="status" aria-live="polite"></p><details><summary>Supported commands</summary><ul><li>Open John chapter three verse sixteen; Genesis 1:2</li><li>Next verse / Previous verse (in Study); Next chapter / Previous chapter (in Chapter or Compact)</li><li>Study mode / Chapter mode / Compact mode</li><li>Show MT / Hide LXX; Show original for MT / Hide transliteration for NT</li><li>Set English font size 150 percent / Set two columns</li><li>Search for Immanuel / Open Hebrew calendar / Open manuscripts</li><li>Start, pause, resume or stop narration (current ordinary reader)</li></ul><p>Show or hide MT/LXX or the Great Isaiah Scroll where the existing Reading view offers it. Other witness changes, native variant references, physical manuscripts, selected ranges and plans may require the ordinary controls. A command never guesses an ambiguous reference or silently changes a witness.</p></details><details><summary>Recognizer sources and licences</summary><p>TinyASR and its model: Apache 2.0; upstream TelegramMessenger / dkaraush, revision '+pin+'. <a href="https://github.com/dkaraush/tinyasr/tree/'+pin+'" target="_blank" rel="noopener">Pinned source and license</a>. Training-data credit: YODAS v3, CC BY 3.0. Silero VAD: MIT, copyright Silero Team 2020–present. <a href="https://github.com/snakers4/silero-vad" target="_blank" rel="noopener">Silero VAD</a>. The optional download goes directly to the upstream server; DirectBible does not distribute the model or recognizer binary.</p></details>';
 const style=document.createElement('style');style.textContent='#db-voice-command::backdrop{background:#0008}#db-voice-command .db-vc-row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}#db-voice-command input{box-sizing:border-box;width:100%;font-size:1rem;padding:.55rem;color:inherit;background:transparent;border:1px solid currentColor;border-radius:.3rem}#db-voice-command button{min-height:44px}#db-voice-command button:disabled{opacity:.5}#db-voice-command [role=status]{overflow-wrap:anywhere}';document.head.append(style);document.body.append(dialog);
 const licence=document.createElement('details');const licenceHeading=document.createElement('summary');licenceHeading.textContent='Complete recognizer license notices';const licenceBody=document.createElement('pre');licenceBody.style.cssText='white-space:pre-wrap;font-size:.75rem';licenceBody.textContent='DirectBible adaptation of TinyASR upstream web/index.html at '+pin+' (standalone single-thread worker, file API, local command controller).\n\n'+apacheLicense+'\n\nSilero VAD upstream notice:\n'+sileroLicense;licence.append(licenceHeading,licenceBody);dialog.append(licence);
 const get=id=>dialog.querySelector('#db-vc-'+id),status=get('status'),assets=get('assets'),input=get('text'),preview=get('preview'),setup=get('setup'),record=get('record'),stop=get('stop'),cancel=get('cancel'),remove=get('remove'),run=get('run');
@@ -9108,7 +9126,7 @@ function begin(phase){if(operation)throw Error('Another operation is in progress
 function cleanup(op){clearTimeout(op.timer);clearInterval(op.poll);op.stream?.getTracks().forEach(t=>t.stop());op.worker?.terminate();if(op.ctx&&op.ctx.state!=='closed')op.ctx.close().catch(()=>{});if(op.workerUrl)URL.revokeObjectURL(op.workerUrl)}
 function finish(op){cleanup(op);if(operation===op){operation=null;refresh()}}
 function abort(){if(operation){const op=operation;op.controller.abort();cleanup(op);status.textContent='Cancelled.';/* async operation remains busy until its own cleanup has settled */if(op.phase==='recording'||op.phase==='permission')finish(op)}}
-setup.onclick=async()=>{let op;try{check();op=begin('download');op.timer=setTimeout(()=>op.controller.abort(),180000);const signal=op.controller.signal,c=await caches.open(cacheKey);let total=0;for(const row of pins){status.textContent='Downloading and verifying '+row[0]+' ('+(total/1048576).toFixed(2)+' / 34.55 MiB)…';let buf=null;try{buf=await verify(await c.match(localKey(row[0])),row,signal)}catch{}if(!buf){signal.throwIfAborted();const response=await fetch(urlFor(row[0]),{signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});buf=await verify(response,row,signal);await c.put(localKey(row[0]),new Response(buf));signal.throwIfAborted()}total+=row[1]}ready=true;assets.textContent='Recognizer downloaded and verified. Available offline while browser storage retains it.';status.textContent='Ready. Start microphone to speak.'}catch(e){ready=false;assets.textContent='Recognizer not ready. Retry downloads only missing/corrupt assets.';status.textContent=op?.controller.signal.aborted?'Download cancelled. Verified parts can be reused.':e.message}finally{if(op)finish(op)}};
+setup.onclick=async()=>{let op;try{check();op=begin('download');op.timer=setTimeout(()=>op.controller.abort(),180000);const signal=op.controller.signal,c=await caches.open(cacheKey);let total=0;for(const row of pins){status.textContent='Downloading and verifying '+row[0]+' ('+(total/1048576).toFixed(2)+' / 34.55 MiB)…';let buf=null;try{buf=await verify(await c.match(localKey(row[0])),row,signal)}catch{}if(!buf){signal.throwIfAborted();const response=await fetch(urlFor(row[0]),{signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});buf=await verify(response,row,signal);await c.put(localKey(row[0]),new Response(buf));signal.throwIfAborted()}total+=row[1]}ready=true;assets.textContent='Voice commands enabled and verified. Available offline while browser storage retains the download.';status.textContent='Ready. Tap Listen to speak.'}catch(e){ready=false;assets.textContent='Voice commands not ready. Retry downloads only missing or damaged files.';status.textContent=op?.controller.signal.aborted?'Download cancelled. Verified parts can be reused.':e.message}finally{if(op)finish(op)}};
 remove.onclick=async()=>{let op;try{op=begin('remove');await caches.delete(cacheKey);ready=false;assets.textContent='Recognizer removed.';status.textContent='Typing and OS dictation remain available.'}catch(e){status.textContent=e.message}finally{if(op)finish(op)}};
 function unpack(b){const h=new Uint8Array(b,0,Math.min(2,b.byteLength));return h[0]===31&&h[1]===139?new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():Promise.resolve(b)}
 function rpc(op,message,done,transfer=[]){return new Promise((resolve,reject)=>{const w=op.worker,s=op.controller.signal;let timer;const clean=()=>{clearTimeout(timer);s.removeEventListener('abort',aborted);w.removeEventListener('message',recv);w.removeEventListener('error',err)};const end=(e,v)=>{clean();e?reject(e):resolve(v)};const aborted=()=>end(Error('Cancelled.'));const err=e=>end(Error(e.message||'Local recognizer worker failed.'));const recv=({data:m})=>{if(m.type==='error')return end(Error(m.text));if(m.type==='events'){for(const e of m.ev){if(e.type==='commit')op.words.push(...e.words);if(e.type==='replace')op.words=[...e.words]}}if(m.type==='progress')status.textContent='Recognizing locally… '+Math.round(m.done*100)+'%';if(m.type===done)end(null,m)};if(s.aborted)return reject(Error('Cancelled.'));s.addEventListener('abort',aborted,{once:true});w.addEventListener('message',recv);w.addEventListener('error',err);timer=setTimeout(()=>end(Error('Recognition timed out. Try a shorter command.')),90000);try{w.postMessage(message,transfer)}catch(e){end(e)}})}
@@ -9124,7 +9142,7 @@ stop.onclick=()=>{if(operation)endRecording(operation)};cancel.onclick=abort;
 function context(){if(reader.hidden||routePending||resumePending)return null;const d=reader.contentDocument,nt=active==='nt';if(!d?.getElementById('db-settings-tools'))return null;const m=nt?(!d.getElementById('rangeView')?.hidden?'range':d.querySelector('.mode-switch [data-mode].active')?.dataset.mode):d.body.classList.contains('range-mode')?'range':d.querySelector('[data-view][aria-pressed=true]')?.dataset.view;const q=new URLSearchParams(location.hash.split('?')[1]||'');let ancient=q.has('papyrus')&&q.get('papyrus')!=='off'||q.has('dss')&&q.get('dss')!=='off'||d.documentElement.dataset.dbPlanAudio||d.getElementById('db-plan-presentation-note');const scroll=q.get('witnesses')?.includes('scroll')||d.getElementById('db-reading-scroll')?.checked;try{const dss=JSON.parse(d.getElementById('db-dss-controls')?.dataset.dbDssState||'{}'),pap=JSON.parse(d.documentElement.dataset.dbPapyrusState||'{}');ancient||=!!dss.enabled||!!(pap.name&&pap.mode!=='base')}catch{ancient=true}return{d,nt,mode:m,special:ancient||scroll,ancient,scroll,reading:d.getElementById('reading-mode')?.value}}
 function ordinary(){const c=context();if(!c||c.special||!['study','chapter','compact'].includes(c.mode))throw Error('Use the ordinary reader controls for a range, plan or ancient witness, or wait for the passage to load.');return c}
 function control(el){if(!el||el.disabled||el.hidden)throw Error('That control is not available here.');return el}
-async function passageAction(a){const c=context();if(!reader.hidden&&(!c||c.special||!['study','chapter','compact'].includes(c.mode)))throw Error('Return to the ordinary reader before changing passages.');const ref=a.book+' '+a.chapter+(a.verse?':'+a.verse:'');const entry=dbParseGroupedRefs(ref).entries[0];if(!entry)throw Error('Invalid passage.');const nt=a.testament==='nt';const path=nt?'nt/scripture-index.json':'ot/corpus/index.json';const data=await comparisonResource(path,()=>comparisonJSON(path));if(nt)dbNTLookupRows(data,entry,bookSlug(a.book));else{const reading=c&&!c.nt?c.reading:'parallel';if(reading==='lxx')throw Error('Use the native LXX lookup control for LXX-only passages.');const grouped=dbGroupedOTIndex(data);dbOTLookupRows(grouped,entry,'mt',dbOTBookCodes()[a.book]);}return()=>{openReader(a.testament);document.getElementById('reference').value=ref;document.getElementById('lookup').requestSubmit()}}
+async function passageAction(a){const c=context();if(!reader.hidden&&(!c||c.special||!['study','chapter','compact'].includes(c.mode)))throw Error('Return to the ordinary reader before changing passages.');const ref=a.book+' '+a.chapter+(a.verse?':'+a.verse:'')+(a.lastVerse!==undefined?'-'+(a.lastChapter!==a.chapter?a.lastChapter+':':'')+a.lastVerse:'');const entry=dbParseGroupedRefs(ref).entries[0];if(!entry)throw Error('Invalid passage.');const nt=a.testament==='nt';const path=nt?'nt/scripture-index.json':'ot/corpus/index.json';const data=await comparisonResource(path,()=>comparisonJSON(path));if(nt)dbNTLookupRows(data,entry,bookSlug(a.book));else{const reading=c&&!c.nt?c.reading:'parallel';if(reading==='lxx')throw Error('Use the native LXX lookup control for LXX-only passages.');const grouped=dbGroupedOTIndex(data);dbOTLookupRows(grouped,entry,'mt',dbOTBookCodes()[a.book]);}return()=>{openReader(a.testament);document.getElementById('reference').value=ref;document.getElementById('lookup').requestSubmit()}}
 async function action(a){switch(a.type){
  case 'passage':return passageAction(a);
  case 'resource':return()=>{if(!reader.hidden)remember();writeRoute('#'+a.route);applyRoute()};
@@ -9136,7 +9154,7 @@ async function action(a){switch(a.type){
  case 'layer':{const c=ordinary(),e=a.edition||(c.nt?'nt':c.reading==='parallel'?null:c.reading);if(!e||e==='scroll'||(e==='nt')!==c.nt)throw Error('Name an available ordinary witness (MT, LXX or NT).');const b=control(layerControl(c.d,e,a.layer));if(!a.on&&b.checked&&routeLayerNames.filter(n=>layerControl(c.d,e,n)?.checked).length<=1)throw Error('Keep at least one layer visible.');return()=>{if(b.checked!==a.on){b.checked=a.on;b.dispatchEvent(new c.d.defaultView.Event('change',{bubbles:true}))}}}
  case 'columns':{const c=ordinary();if(c.mode!=='compact')throw Error('Switch to Compact mode first.');const b=control(c.d.querySelector('#db-reading-columns [data-columns="'+a.count+'"]'));return()=>b.click()}
  case 'font':{const c=ordinary(),b=control(c.d.getElementById(c.nt?a.language+'Size':a.language+'-size'));if(a.percent<+b.min||a.percent>+b.max||(+b.step&&((a.percent-(+b.min))%+b.step)))throw Error('That font size is outside the native control increments.');return()=>{b.value=String(a.percent);b.dispatchEvent(new c.d.defaultView.Event('input',{bubbles:true}));b.dispatchEvent(new c.d.defaultView.Event('change',{bubbles:true}))}}
- case 'narration':{const c=ordinary(),b=control(c.d.getElementById(c.nt?'db-audio-quick':'db-ot-quick-play'));const label=b.getAttribute('aria-label');if(a.action==='stop'){const stopButton=control(c.nt?c.d.getElementById('audioStop'):[...c.d.querySelectorAll('#db-ot-listen-dock button')].find(x=>x.textContent==='Stop'));return()=>stopButton.click()}const wanted={start:'Play narration',pause:'Pause narration',resume:'Resume narration'}[a.action];if(label!==wanted)throw Error('Narration is not in the expected state.');return()=>b.click()}
+ case 'narration':{const c=ordinary(),b=control(c.d.getElementById(c.nt?'db-audio-quick':'db-ot-quick-play'));const label=b.getAttribute('aria-label');if(a.action==='stop'){const stopButton=control(c.nt?c.d.getElementById('audioStop'):[...c.d.querySelectorAll('#db-ot-listen-dock button')].find(x=>x.textContent==='Stop'));return()=>stopButton.click()}const wanted={start:'Narrate',pause:'Pause narration',resume:'Resume narration'}[a.action];if(label!==wanted)throw Error('Narration is not in the expected state.');return()=>b.click()}
  default:throw Error('This command is not yet available in the unified reader. Use the ordinary controls.');
 }}
 // The native reader is authoritative. Its debounced shareable URL may catch up
@@ -9177,12 +9195,35 @@ if(exampleList){
 }
 
 run.onclick=async()=>{const v=reviewed;if(running||!dialog.open)return;if(!v||v.text!==input.value||!sameCommandLocation(v.location)){reviewed=null;preview.textContent='Passage or reader state changed. Review the command again.';refresh();return}running=true;refresh();try{const fn=await action(v.a);if(!dialog.open||v!==reviewed||!sameCommandLocation(v.location))throw Error('Passage or reader state changed. Review the command again.');if(v.a.type!=='help')dialog.close();fn();if(v.a.type==='help')preview.textContent='Supported command examples are listed below.'}catch(e){preview.textContent=e.message;reviewed=null}finally{running=false;refresh()}};
-async function openVoice(source){if(dialog.open)return;owner=source;input.value='';invalidate();status.textContent='';dialog.showModal();input.focus();assets.textContent='Checking local recognizer storage…';ready=await diskReady();assets.textContent=ready?'Recognizer saved; assets are reverified before use.':'Optional local recognizer download (~34.55 MiB).';refresh()}
-get('close').onclick=()=>dialog.close();dialog.addEventListener('cancel',()=>abort());dialog.addEventListener('close',()=>{if(dialog.open)return;abort();invalidate();try{owner?.focus()}catch{}});
+let openSerial=0;
+async function openVoice(source,listen=false){
+ if(dialog.open)return;const serial=++openSerial;owner=source;input.value='';ready=false;invalidate();status.textContent='';dialog.showModal();input.focus();assets.textContent='Checking voice command setup…';
+ const saved=await diskReady();if(!dialog.open||serial!==openSerial)return;
+ ready=saved;assets.textContent=ready?'Voice commands enabled on this device. Files are checked before use.':'Enable voice commands once (35 MB download). Recognition happens on this device and works offline afterward.';refresh();
+ if(listen&&ready&&!operation&&!running){if(playback()){status.textContent='Pause narration before using the microphone.';return}void record.onclick()}
+}
+
+get('close').onclick=()=>dialog.close();dialog.addEventListener('cancel',()=>abort());dialog.addEventListener('close',()=>{if(dialog.open)return;++openSerial;abort();invalidate();try{owner?.focus()}catch{}});
 window.addEventListener('pagehide',abort);document.addEventListener('visibilitychange',()=>{if(document.hidden&&operation)abort()});window.addEventListener('hashchange',()=>{if(dialog.open){dialog.close()}});
 function launch(target){if(!target||target.querySelector('#db-voice-command-launch'))return;const b=target.ownerDocument.createElement('button');b.id='db-voice-command-launch';b.type='button';b.textContent='Voice commands';b.addEventListener('click',()=>void openVoice(b));target.append(b)}
+const homeListen=document.getElementById('db-vc-home-listen');homeListen?.addEventListener('click',()=>void openVoice(homeListen,true));
 launch(document.querySelector('#db-resources .db-resource-grid'));
-function install(){if(!reader.hidden)launch(reader.contentDocument?.getElementById('db-settings-tools'))}
+function install(){
+ if(reader.hidden)return;const d=reader.contentDocument;
+ launch(d?.getElementById('db-settings-tools'));
+ const bar=d?.getElementById('db-reading-actions'),narrate=d?.getElementById('db-audio-quick')||d?.getElementById('db-ot-audio-dock');if(!bar||!narrate||narrate.parentElement!==bar)return;
+ let b=d.getElementById('db-vc-quick-listen');
+ if(!b){
+  b=d.createElement('button');b.id='db-vc-quick-listen';b.type='button';
+  b.setAttribute('aria-label','Listen for voice commands');b.title='Listen for voice commands';
+  const ns='http://www.w3.org/2000/svg',svg=d.createElementNS(ns,'svg'),path=d.createElementNS(ns,'path'),label=d.createElement('span');
+  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+  path.setAttribute('d','M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3ZM5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8');
+  path.setAttribute('fill','none');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','2');path.setAttribute('stroke-linecap','round');svg.append(path);label.textContent='Listen';b.append(svg,label);
+  b.addEventListener('click',()=>void openVoice(b,true));
+ }
+ if(narrate.nextElementSibling!==b)narrate.after(b);
+}
 reader.addEventListener('load',()=>{if(dialog.open&&owner?.ownerDocument!==document)dialog.close();install()});setInterval(install,500);
 
 })();
