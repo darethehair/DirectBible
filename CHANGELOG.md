@@ -1,5 +1,11 @@
 # DirectBible changelog
 
+## [0.3.105] — 2026-12-31
+
+- Combined explicit Narrate/Play plus exact passage or same-book range. Validate native index and actual target reader selection before starting the requested narration; reject invalid, ambiguous and stale commands without playing the wrong passage.
+- Opt-in automatic execution includes explicit spoken narration, with short Play, Narrate, Pause, Resume and Stop aliases; typed commands and review-off-by-default remain manual. Re-enable the broadened automatic preference once after updating.
+- Preserve manual Pause before listening over narration; no automatic pause, persistent listening, wake word or cloud speech. Short Stop/Resume are available after manual Pause and Listen. Existing narration transport, Scripture, audio assets and model files unchanged.
+
 ## [0.3.104] — 2026-12-31
 
 - Narrate and Listen quick controls on both readers and Listen on Home; clear setup wording and explicit one-command microphone activation. Existing review, permission, cancellation and narration transport safeguards retained. Both narration settings panels use the same Narrate, Pause and Resume terminology.
