@@ -47,8 +47,28 @@ export async function verifyVoiceCommands(browser,root){
    assert.equal(await f.locator('#reading-mode').inputValue(),'mt');
    await openReader();await command('Hide MT');await p.waitForFunction(()=>document.querySelector('#db-vc-preview').textContent.includes('Keep at least one witness'));
    assert.equal(await f.locator('#reading-mode').inputValue(),'mt');await dlg.locator('#db-vc-close').click();
-   await openReader();await command('Show LXX');await dlg.waitFor({state:'hidden'});
+   await openReader();await dlg.locator('#db-vc-text').fill('Show LXX');
+   // Emulate the root URL's debounced catch-up while the actual MT passage,
+   // mode and witness selection are unchanged. Previously this lost the
+   // reviewed command with a blank dialog (compressed mobile race).
+   await p.evaluate(()=>{const [path,q='']=location.hash.split('?'),params=new URLSearchParams(q);
+    params.delete('reading');history.replaceState(history.state,'',location.pathname+path+'?'+params);
+    document.querySelector('#db-vc-review').click();
+    params.set('reading','mt');history.replaceState(history.state,'',location.pathname+path+'?'+params);
+   });
+   assert.ok(await dlg.locator('#db-vc-run').isEnabled());await dlg.locator('#db-vc-run').click();await dlg.waitFor({state:'hidden'});
    assert.equal(await f.locator('#reading-mode').inputValue(),'parallel');
+   // A real native state change (rather than URL normalization) must still
+   // require review again; no stale command silently hides or shows a witness.
+   await openReader();await dlg.locator('#db-vc-text').fill('Show LXX');await dlg.locator('#db-vc-review').click();
+   await p.evaluate(()=>{const d=document.querySelector('#reader').contentDocument;
+    const b=['db-reading-lxx','db-dss-reading-lxx','db-native-reading-lxx'].map(id=>d.getElementById(id)).find(n=>n&&n.getClientRects().length);
+    if(!b||!b.checked)throw Error('Expected selected LXX control');b.checked=false;b.dispatchEvent(new d.defaultView.Event('change',{bubbles:true}));
+   });
+   await dlg.locator('#db-vc-run').click();await p.waitForFunction(()=>document.querySelector('#db-vc-preview').textContent.includes('reader state changed'));
+   assert.equal(await f.locator('#reading-mode').inputValue(),'mt');assert.ok(await dlg.locator('#db-vc-run').isDisabled());
+   await dlg.locator('#db-vc-close').click();await dlg.waitFor({state:'hidden'});
+   await openReader();await command('Show LXX');await dlg.waitFor({state:'hidden'});assert.equal(await f.locator('#reading-mode').inputValue(),'parallel');
    await openReader();await dlg.locator('#db-vc-text').fill('Open Luke 99:99');await dlg.locator('#db-vc-review').click();assert.ok(await dlg.locator('#db-vc-run').isDisabled());
    assert.match(await p.evaluate(()=>location.hash),/^#ot\/genesis\/1\/2/);
    await dlg.locator('#db-vc-close').click();await dlg.waitFor({state:'hidden'});

@@ -9107,7 +9107,26 @@ async function action(a){switch(a.type){
  case 'narration':{const c=ordinary(),b=control(c.d.getElementById(c.nt?'db-audio-quick':'db-ot-quick-play'));const label=b.getAttribute('aria-label');if(a.action==='stop'){const stopButton=control(c.nt?c.d.getElementById('audioStop'):[...c.d.querySelectorAll('#db-ot-listen-dock button')].find(x=>x.textContent==='Stop'));return()=>stopButton.click()}const wanted={start:'Play narration',pause:'Pause narration',resume:'Resume narration'}[a.action];if(label!==wanted)throw Error('Narration is not in the expected state.');return()=>b.click()}
  default:throw Error('This command is not yet available in the unified reader. Use the ordinary controls.');
 }}
-function reviewCommand(){reviewed=null;try{const a=parse(input.value);reviewed={a,text:input.value,route:location.hash,doc:reader.contentDocument};preview.textContent='Review: '+input.value+'. Run only if these are your intended words.'}catch(e){preview.textContent=e.message}refresh()}
+// The native reader is authoritative. Its debounced shareable URL may catch up
+// after a witness/display change while the user is reviewing the next command.
+// Permit only that normalization, never a changed native passage, view or witness.
+function commandLocation(){
+ const doc=reader.contentDocument,route=location.hash,serial=routeSerial;
+ if(reader.hidden)return{doc,route,serial,signature:null,hidden:true};
+ const c=context();if(!c||c.special||!['study','chapter','compact'].includes(c.mode))return{doc,route,serial,signature:null,hidden:false};
+ const d=c.d,ids=c.nt?['book','chapter','verse']:['book-select','chapter-select','verse-select'];
+ const passage=ids.map(id=>d.getElementById(id)?.value||'');
+ const witnesses=[...d.querySelectorAll('#db-reading-witnesses:not([hidden]) input[type=checkbox],#db-dss-reading-witnesses:not([hidden]) input[type=checkbox],#db-native-reading-witnesses:not([hidden]) input[type=checkbox]')].filter(n=>n.getClientRects().length).map(n=>[n.id,n.checked]);
+ const signature=passage.every(Boolean)?JSON.stringify([active,c.mode,c.reading,passage,witnesses]):null;
+ return{doc,route,serial,signature,hidden:false};
+}
+function sameCommandLocation(saved){
+ const now=commandLocation();
+ if(now.doc!==saved.doc||now.serial!==saved.serial||now.hidden!==saved.hidden||now.signature!==saved.signature)return false;
+ if(now.route===saved.route)return true;
+ return !!now.signature&&now.route.split('?')[0]===saved.route.split('?')[0];
+}
+function reviewCommand(){reviewed=null;try{const a=parse(input.value);reviewed={a,text:input.value,location:commandLocation()};preview.textContent='Review: '+input.value+'. Run only if these are your intended words.'}catch(e){preview.textContent=e.message}refresh()}
 input.addEventListener('input',invalidate);get('review').onclick=reviewCommand;
 // Present examples from the actual grammar, omit deliberately unsupported witness-specific layers.
 // Choosing an example only fills and reviews it; it never executes a command automatically.
@@ -9125,9 +9144,9 @@ if(exampleList){
  exampleList.replaceWith(groupList)
 }
 
-run.onclick=async()=>{const v=reviewed;if(running||!dialog.open)return;if(!v||v.text!==input.value||v.route!==location.hash||v.doc!==reader.contentDocument)return invalidate();running=true;refresh();try{const fn=await action(v.a);if(!dialog.open||v!==reviewed||location.hash!==v.route||reader.contentDocument!==v.doc)throw Error('Passage changed. Review the command again.');if(v.a.type!=='help')dialog.close();fn();if(v.a.type==='help')preview.textContent='Supported command examples are listed below.'}catch(e){preview.textContent=e.message;reviewed=null}finally{running=false;refresh()}};
+run.onclick=async()=>{const v=reviewed;if(running||!dialog.open)return;if(!v||v.text!==input.value||!sameCommandLocation(v.location)){reviewed=null;preview.textContent='Passage or reader state changed. Review the command again.';refresh();return}running=true;refresh();try{const fn=await action(v.a);if(!dialog.open||v!==reviewed||!sameCommandLocation(v.location))throw Error('Passage or reader state changed. Review the command again.');if(v.a.type!=='help')dialog.close();fn();if(v.a.type==='help')preview.textContent='Supported command examples are listed below.'}catch(e){preview.textContent=e.message;reviewed=null}finally{running=false;refresh()}};
 async function openVoice(source){if(dialog.open)return;owner=source;input.value='';invalidate();status.textContent='';dialog.showModal();input.focus();assets.textContent='Checking local recognizer storage…';ready=await diskReady();assets.textContent=ready?'Recognizer saved; assets are reverified before use.':'Optional local recognizer download (~34.55 MiB).';refresh()}
-get('close').onclick=()=>dialog.close();dialog.addEventListener('cancel',()=>abort());dialog.addEventListener('close',()=>{abort();invalidate();try{owner?.focus()}catch{}});
+get('close').onclick=()=>dialog.close();dialog.addEventListener('cancel',()=>abort());dialog.addEventListener('close',()=>{if(dialog.open)return;abort();invalidate();try{owner?.focus()}catch{}});
 window.addEventListener('pagehide',abort);document.addEventListener('visibilitychange',()=>{if(document.hidden&&operation)abort()});window.addEventListener('hashchange',()=>{if(dialog.open){dialog.close()}});
 function launch(target){if(!target||target.querySelector('#db-voice-command-launch'))return;const b=target.ownerDocument.createElement('button');b.id='db-voice-command-launch';b.type='button';b.textContent='Voice commands';b.addEventListener('click',()=>void openVoice(b));target.append(b)}
 launch(document.querySelector('#db-resources .db-resource-grid'));
