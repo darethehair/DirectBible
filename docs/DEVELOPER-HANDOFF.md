@@ -1,6 +1,6 @@
 # DirectBible developer handoff
 
-**Current verified live source:** [v0.3.104](https://github.com/darethehair/DirectBible/tree/9688d6e4c1412071aacd91ee7396d9e6b5d86393), public-site `960f61bac182021e532fbd31a6e1e2f38618de23`; see the exact December 31 release record below. Main remains the preserved baseline and documentation branch.
+**Current verified live source:** [v0.3.107](https://github.com/darethehair/DirectBible/tree/aca7d0641bb4de44d53b46b7ef77ee8e3e793429), public-site `84ef69753de1c17a5f80b3fee20b0399353daf1f`; see the exact December 31 release record below. Main remains the preserved baseline and documentation branch.
 
 **Shipped and verified v0.3.100:** All 88 eligible pinned CNTR papyri independently source-reviewed and reconciled, 6,452 groups, 104,673 primary source slots, 370,197 identifiable letter/sign slots and 4,658 distinct native verse labels with surviving evidence (not complete verses). The two provenance exclusions remain blocked; 90 source files audited, not the entire INTF registry. No new images or changes to the base Scripture, pronunciation or audio. See [NT papyri source scope](NT-PAPYRI.md). Preserve all exact individual review receipts, negative and metadata-only controls, physical URL serialization, bounded active witness cache and text-only exports.
 
