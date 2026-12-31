@@ -1,5 +1,14 @@
 # DirectBible changelog
 
+## [0.3.103] — 2026-12-30
+
+Optional local voice commands and the deferred Isaiah English alignment.
+
+- Shared NT/OT voice-command dialog from Tools & Resources and reader settings. Typed/OS-dictated input needs no model; optional TinyASR upstream-only download (34.55 MiB) with exact bytes/checksums, explicit consent, remove/retry and local cache. No recognizer binaries bundled, no automatic microphone access or external transmission of TinyASR audio.
+- Automatic silence endpoint, manual stop/cancel, default recognized-command review, optional automatic execution of clear reversible navigation/display commands. Eleven actual action categories with explicit context limits; clickable examples derived from the grammar. Existing narration transport and position preserved.
+- Great Isaiah Scroll Literal and Direct English left-aligned when wrapping, linked native MT/LXX closing punctuation kept with preceding word. Text, token IDs, witness-specific numbering and recordings untouched.
+- Shared final verification can resume independently from the authenticated same-run reader checkpoint; no separate build. Local private actual browser/synthetic mic evidence; physical Firefox/Pixel and hosted exact gate require acceptance.
+
 ## [0.3.102] — 2026-12-30
 
 Historical papyrus plates (photograph-only release).
