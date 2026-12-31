@@ -1,4 +1,4 @@
-import {openSettings,listen,playback,importGenesisQA,qaGenesisVoice} from './reader-settings.test-utils.mjs';
+import {openSettings,openNarrationSettings,playback,importGenesisQA,qaGenesisVoice} from './reader-settings.test-utils.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
@@ -103,7 +103,7 @@ export async function verifyOfficialStreams(browser,root) {
    const p=await ctx.newPage();p.on('dialog',d=>d.accept());const f=p.frameLocator('#reader');let network='normal',hits=[];
    await p.route(localBase+'**',r=>{const path=r.request().url().slice(localBase.length);hits.push(path);if(network==='offline')return r.abort();if(network==='bad'&&path.endsWith('.opus'))return r.fulfill({body:'corrupt audio',contentType:'audio/ogg'});const b=resources.get(path);return b?r.fulfill({body:b,contentType:path.endsWith('.opus')?'audio/ogg':'application/json'}):r.fulfill({status:404})});
    await p.goto(root+'#ot/psalms/1?view=compact&reading=mt');
-   await listen(f);const panel=f.locator('#db-ot-listen'),narrator=panel.getByLabel('Narrator');
+   await openNarrationSettings(f);const panel=f.locator('#db-ot-listen'),narrator=panel.getByLabel('Narrator');
    assert.equal(await narrator.inputValue(),'db-stream:personal-db-darethehair-mt','Prior MT recorded choice did not migrate to the same streaming narrator');
    // Existing official imported local clip: verify exact manifest/audio is reused.
    const ps=sources.get('mt/Ps'),first=ps.manifest.recordings.find(e=>e.nativeId==='mt/wlc/Ps/1/1');
@@ -112,22 +112,22 @@ export async function verifyOfficialStreams(browser,root) {
    await panel.getByLabel('Import recorded book ZIP').setInputFiles({name:'psalm-local.zip',mimeType:'application/zip',buffer:zip(ps.manifest,first,resources.get(ps.path+first.path))});
    await panel.getByRole('status').filter({hasText:/Imported 1 verified recordings/}).waitFor();
    await narrator.selectOption('db-stream:personal-db-darethehair-mt');
-   await playback(f,'Play').click();await panel.getByText(/Playing Ps 1:1/).waitFor();assert.ok(await panel.locator('audio').evaluate(e=>!e.paused&&e.src.startsWith('blob:')));
+   await playback(f,'Narrate').click();await panel.getByText(/Playing Ps 1:1/).waitFor();assert.ok(await panel.locator('audio').evaluate(e=>!e.paused&&e.src.startsWith('blob:')));
    assert.ok(!hits.includes(ps.path+first.path),'Matching existing local book clip was downloaded again');
    const enhancement=panel.getByRole('checkbox',{name:'Voice enhancement'});assert.ok(await enhancement.isChecked(),'Default recorded enhancement must be on');
    await checkEnhancedPCM(panel.locator('audio'));
 
    await playback(f,'Pause').click();assert.ok(await panel.locator('audio').evaluate(e=>e.paused));await verifyPausedQuickViews(f,panel.locator('audio'));await playback(f,'Resume').click();await panel.getByText(/Playing Ps 1:1/).waitFor();await panel.getByRole('button',{name:'Stop'}).click();await verifyNarrationEmphasis(f,false);
    await enhancement.uncheck();
-   network='offline';await playback(f,'Play').click();await panel.getByText(/Playing Ps 1:1/).waitFor();
+   network='offline';await playback(f,'Narrate').click();await panel.getByText(/Playing Ps 1:1/).waitFor();
    const originalBytes=await panel.locator('audio').evaluate(async e=>Array.from(new Uint8Array(await (await fetch(e.src)).arrayBuffer())));assert.equal(sha(Buffer.from(originalBytes)),first.audioSha256,'Turning enhancement off must play byte-exact original');
    await panel.getByRole('button',{name:'Stop'}).click();network='normal';
-   await panel.getByLabel('Read aloud').selectOption('english-lxx');await playback(f,'Play').click();await panel.getByText(/only for MT/).first().waitFor();assert.ok(await panel.locator('audio').evaluate(e=>e.paused&&!e.src.startsWith('blob:')));
-   await p.goto(root+'#nt/jude/1/1');await listen(f);
+   await panel.getByLabel('Read aloud').selectOption('english-lxx');await playback(f,'Narrate').click();await panel.getByText(/only for MT/).first().waitFor();assert.ok(await panel.locator('audio').evaluate(e=>e.paused&&!e.src.startsWith('blob:')));
+   await p.goto(root+'#nt/jude/1/1');await openNarrationSettings(f);
    assert.equal(await f.locator('#db-narrator-choice').inputValue(),'personal-db-stream-nt','Prior NT recorded choice did not migrate to the same streaming narrator');
    assert.equal(await f.locator('#db-narrator-choice option[value="03"]').count(),0,'Legacy custom NT narrator is redundant once official stream is available');
    await p.evaluate(()=>{localStorage.setItem('lab-narrator','03');localStorage.removeItem('directbible:nt-recorded-book-choice')});
-   await p.reload();await listen(f);
+   await p.reload();await openNarrationSettings(f);
    await f.locator('#db-narrator-choice').evaluate(n=>{if(n.value!=='personal-db-stream-nt')throw Error('Legacy recorded choice did not migrate to the verified NT stream: '+n.value)});
    assert.equal(await f.locator('#db-narrator-choice option[value="03"]').count(),0);
 
@@ -147,8 +147,8 @@ export async function verifyOfficialStreams(browser,root) {
    // A wrong current Scripture shard must fail before audio (adapter text cache is new after reload).
    const ch=await fetch(root+'nt/data/jude/01.json.gz');const payload=JSON.parse(gunzipSync(Buffer.from(await ch.arrayBuffer())));payload.verses.find(v=>v.v===1).dgt='Deliberately wrong Scripture text';
    await p.route(root+'nt/data/jude/01.json.gz',r=>r.fulfill({body:gzipSync(JSON.stringify(payload)),contentType:'application/gzip'}));
-   await p.reload();await listen(f);await f.locator('#db-narrator-choice').selectOption('personal-db-stream-nt');await f.locator('#audioPassage').fill('Jude 1:1');await f.locator('#db-audio-quick').click();await f.locator('#audioStatus').getByText(/Scripture text changed/).waitFor();assert.ok(await f.locator('#recordedAudio').evaluate(e=>e.paused));await p.unroute(root+'nt/data/jude/01.json.gz');
-   await p.goto(root+'#ot/obadiah/1?view=compact&reading=mt');await listen(f);const op=f.locator('#db-ot-listen');await op.getByLabel('Narrator').selectOption('db-stream:personal-db-darethehair-mt');network='bad';await playback(f,'Play').click();await op.getByText(/checksum or format mismatch/).first().waitFor();assert.ok(await op.locator('audio').evaluate(e=>e.paused&&!e.src.startsWith('blob:')));
+   await p.reload();await openNarrationSettings(f);await f.locator('#db-narrator-choice').selectOption('personal-db-stream-nt');await f.locator('#audioPassage').fill('Jude 1:1');await f.locator('#db-audio-quick').click();await f.locator('#audioStatus').getByText(/Scripture text changed/).waitFor();assert.ok(await f.locator('#recordedAudio').evaluate(e=>e.paused));await p.unroute(root+'nt/data/jude/01.json.gz');
+   await p.goto(root+'#ot/obadiah/1?view=compact&reading=mt');await openNarrationSettings(f);const op=f.locator('#db-ot-listen');await op.getByLabel('Narrator').selectOption('db-stream:personal-db-darethehair-mt');network='bad';await playback(f,'Narrate').click();await op.getByText(/checksum or format mismatch/).first().waitFor();assert.ok(await op.locator('audio').evaluate(e=>e.paused&&!e.src.startsWith('blob:')));
    console.log('Official MT/NT streams: exact imported reuse, actual audio, pause/resume, offline replay, witness/text/audio refusal at '+width+'px');
   }finally{await ctx.close()}
  }

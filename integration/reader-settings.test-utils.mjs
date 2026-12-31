@@ -5,11 +5,11 @@ export async function openSettings(f){
  const box=f.locator('#db-settings');await box.waitFor();
  if(!await box.evaluate(n=>n.open))await box.locator(':scope > summary').click();
 }
-export async function listen(f){
+export async function openNarrationSettings(f){
  await openSettings(f);
- await f.locator('.lab-tools').getByRole('button',{name:'Listen',exact:true}).click();
+ await f.locator('.lab-tools').getByRole('button',{name:'Narration settings',exact:true}).click();
 }
-export const playback=(f,label)=>f.locator('#db-reading-bar').getByRole('button',{name:label+' narration',exact:true});
+export const playback=(f,label)=>f.locator('#db-reading-bar').getByRole('button',{name:label==='Narrate'?label:label+' narration',exact:true});
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const fixtureCache=new Map();
 async function genesisZip(root,corrupt=false){

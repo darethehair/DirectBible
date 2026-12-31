@@ -1,4 +1,4 @@
-import {openSettings,listen,playback,importGenesisQA,qaGenesisVoice} from './reader-settings.test-utils.mjs';
+import {openSettings,openNarrationSettings,playback,importGenesisQA,qaGenesisVoice} from './reader-settings.test-utils.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
@@ -30,7 +30,7 @@ self.onmessage=({data:d})=>{
     Worker.prototype.postMessage=function(d,...r){if(d?.kind==='speak')window.__spoken.push(d.text);return orig.call(this,d,...r)};
    });
    const plan=p.frameLocator('#db-plan-frame'),f=p.frameLocator('#reader');
-   await p.goto(root+'#ot/genesis/1?view=compact&reading=mt');await f.locator('#compact-prose section').first().waitFor();await listen(f);await importGenesisQA(f,root);
+   await p.goto(root+'#ot/genesis/1?view=compact&reading=mt');await f.locator('#compact-prose section').first().waitFor();await openNarrationSettings(f);await importGenesisQA(f,root);
    await p.goto(root+'#plans?scope=bible&order=canonical&start=2027-01-01&days=365&day=1');
    await plan.locator('#play-day').waitFor({state:'visible',timeout:30000});
    await plan.locator('#play-day').click({timeout:30000});
@@ -68,7 +68,7 @@ self.onmessage=({data:d})=>{
    await nextOT.locator('[data-audio-region=delivery]').getByText('Unavailable',{exact:true}).waitFor();
    assert.equal(await p.evaluate(()=>window.__spoken.length),0,'No silent narrator substitution at plan boundary');
    await nextOT.getByRole('combobox',{name:'Narrator'}).selectOption('');
-   await playback(f,'Play').click();
+   await playback(f,'Narrate').click();
    await nextOT.getByText(/Playing Gen 2:/).waitFor({timeout:30000});
    await f.locator('#db-plan-listening').getByRole('button',{name:'Return to plan'}).click();
    await plan.locator('#pages .prose').first().waitFor({timeout:30000});
@@ -76,7 +76,7 @@ self.onmessage=({data:d})=>{
    console.log(width,'PASS day queue advances and returns without marking read');
    // Use a partial chapter plan, not Genesis 1:1-31, to catch the original
    // accidental full-chapter expansion regardless of the display mode.
-   await p.goto(root+'#ot/genesis/1?view=compact&reading=mt');await f.locator('#compact-prose section').first().waitFor();await openSettings(f);if(!await f.locator('#db-ot-listen').evaluate(n=>n.open))await listen(f);await f.locator('#db-ot-listen').getByLabel('Narrator').selectOption(qaGenesisVoice);
+   await p.goto(root+'#ot/genesis/1?view=compact&reading=mt');await f.locator('#compact-prose section').first().waitFor();await openSettings(f);if(!await f.locator('#db-ot-listen').evaluate(n=>n.open))await openNarrationSettings(f);await f.locator('#db-ot-listen').getByLabel('Narrator').selectOption(qaGenesisVoice);
    await p.goto(root+'#plans?scope=ot&order=canonical&start=2027-01-01&days=1500&day=1');
    const title=await plan.locator('#pages .prose h3 a').first().innerText({timeout:30000});
    const range=title.match(/Genesis 1:1–(\d+)/);assert.ok(range&&+range[1]<31,title);
@@ -153,7 +153,7 @@ self.onmessage=({data:d})=>{
    await lxxPanel.locator('[data-audio-region=delivery]').getByText('Unavailable',{exact:true}).waitFor();
    assert.equal(await p.evaluate(()=>window.__spoken.length),0);
    await lxxPanel.getByRole('combobox',{name:'Narrator'}).selectOption('');
-   await playback(f,'Play').click();
+   await playback(f,'Narrate').click();
    await p.waitForFunction(()=>window.__spoken.length>=2,{},{timeout:30000});
    assert.match((await p.evaluate(()=>window.__spoken))[1],/unseen and unprepared/);
    await f.locator('#db-plan-listening').getByRole('button',{name:'Return to plan'}).click();

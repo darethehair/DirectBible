@@ -1,4 +1,4 @@
-import {openSettings,listen,playback} from './reader-settings.test-utils.mjs';
+import {openSettings,openNarrationSettings,playback} from './reader-settings.test-utils.mjs';
 import {verifyOfficialStreams} from './official-stream.test.mjs';
 import {verifyPlanAudioScroll} from "./plan-audio-scroll.test.mjs";
 import {verifyPausedWitness} from "./paused-witness.test.mjs";
@@ -90,7 +90,7 @@ try {
     catalogRequests++;return route.fulfill({status:200,body:cat,contentType:'application/json'});
    });
    await tp.goto(root+'#ot/genesis/1/1?reading=mt');
-   await listen(f);
+   await openNarrationSettings(f);
    const panel=f.locator('#db-ot-listen');
    await panel.getByText('Offline audio',{exact:true}).click();
    await panel.getByText('Advanced archive import',{exact:true}).click();
@@ -109,7 +109,7 @@ try {
    const pick='db-bookpack:personal-db-qa-mt';
    assert.equal(await narrator.locator('option[value="'+pick+'"]').count(),1);
    await narrator.selectOption(pick);await delivery.getByText('Ready — saved on this device',{exact:true}).waitFor();assert.equal(await narrator.inputValue(),pick);assert.equal(catalogRequests,1);
-   await playback(f,'Play').click();
+   await playback(f,'Narrate').click();
    await panel.getByText(/Playing Gen 1:1/).waitFor();
    assert.ok(await panel.locator('audio').evaluate(e=>!e.paused));
    await panel.getByRole('button',{name:'Stop',exact:true}).click();
@@ -120,13 +120,13 @@ try {
    await panel.getByText('Advanced archive import',{exact:true}).click();
    assert.equal(await narrator.inputValue(),'');
    await narrator.selectOption(pick);
-   await playback(f,'Play').click();
+   await playback(f,'Narrate').click();
    await panel.getByText(/Playing Gen 1:1 · QA saved MT/).waitFor();
    await panel.getByRole('button',{name:'Stop',exact:true}).click();
    await narrator.selectOption('');assert.equal(await narrator.inputValue(),'');
    await panel.getByLabel('Read aloud').selectOption('english-lxx');assert.equal(await narrator.locator('option[value="'+pick+'"]').count(),0);
    await narrator.selectOption(officialID);await delivery.getByText('Unavailable',{exact:true}).waitFor();assert.ok(await download.isHidden());assert.equal(catalogRequests,1);
-   await f.locator("#db-settings > summary").click();await f.locator("#db-settings:not([open])").waitFor();await playback(f,'Play').click();await f.locator("#db-settings[open]").waitFor();await panel.getByText(/selected recorded voice is unavailable for LXX English/).waitFor();assert.equal(await narrator.inputValue(),officialID);
+   await f.locator("#db-settings > summary").click();await f.locator("#db-settings:not([open])").waitFor();await playback(f,'Narrate').click();await f.locator("#db-settings[open]").waitFor();await panel.getByText(/selected recorded voice is unavailable for LXX English/).waitFor();assert.equal(await narrator.inputValue(),officialID);
    console.log('OT book pack: exact text, rejected corrupt replacement, native recorded playback, witness separation');
    // Use the currently deployed NT text and a test-only Opus sample.
    const url='nt/data/john/01.json',response=await fetch(root+url);
@@ -135,7 +135,7 @@ try {
    const ntRec={path:'John/001/001.opus',bytes:clip.length,textSha256:hash(Buffer.from(t)),audioSha256:hash(clip)};
    const ntM={type:'dgtbible-narrator',version:1,narrator:{id:'personal-db-qa-nt',name:'QA saved NT',corpus:'DGT-NT',corpusVersion:'v0.93-reviewed-nt',layer:'dgt',format:'opus'},recordings:[ntRec]};
    await tp.goto(root+'#nt/john/1/1');
-   await listen(f);
+   await openNarrationSettings(f);
    const ntChoice=f.locator('#db-narrator-choice'),ntDelivery=f.locator('#audioPanel [data-audio-region=delivery]');
    await ntChoice.selectOption('personal-dgt-darren');await ntDelivery.getByText('Download required',{exact:true}).waitFor();assert.equal(await ntDelivery.getByRole('link',{name:/Download .* ZIP/}).getAttribute('href'),officialNT);
    await f.locator("#db-settings > summary").click();await f.locator("#db-settings:not([open])").waitFor();await f.locator('#db-audio-quick').click();await f.locator("#db-settings[open]").waitFor();await f.locator('#audioStatus').getByText(/selected recorded voice is not ready for this passage/).waitFor();assert.equal(await ntChoice.inputValue(),"personal-dgt-darren");
@@ -204,10 +204,10 @@ self.onmessage=({data:d})=>{
   await p.goto(root+'#ot/genesis/1?view=compact&reading=lxx');
   const f=p.frameLocator('#reader'),cprose=f.locator('#compact-prose');
   await cprose.getByRole('heading',{name:'Greek LXX',exact:true}).waitFor({timeout:25000});
-  await listen(f);
+  await openNarrationSettings(f);
   const d=f.locator('#db-ot-listen[open]'),read=d.getByRole('combobox',{name:'Read aloud'}),scr=async()=>p.evaluate(()=>window.__spoken);
   const empty=()=>p.evaluate(()=>{window.__spoken=[]});
-  const play=async()=>{await playback(f,'Play').click();await p.waitForFunction(()=>window.__spoken.length>=2,{},{timeout:20000});const s=(await scr()).slice(0,2);await d.getByRole('button',{name:'Stop',exact:true}).click();return s};
+  const play=async()=>{await playback(f,'Narrate').click();await p.waitForFunction(()=>window.__spoken.length>=2,{},{timeout:20000});const s=(await scr()).slice(0,2);await d.getByRole('button',{name:'Stop',exact:true}).click();return s};
   const defaultChoice=await read.inputValue();const defaultSpoken=await play();
   await empty();await read.selectOption('english-lxx');const lxx=await play();
   await empty();await read.selectOption('english-mt');const mt=await play();
@@ -364,11 +364,11 @@ self.onmessage=({data:d})=>{
    // the open Narration panel. The sticky control must be a real hit target.
    await p.goto(root+'#ot/genesis/1?view=compact&reading=mt');
    await f.locator('#compact-prose section').first().waitFor({timeout:60000});
-   await listen(f);
+   await openNarrationSettings(f);
    const otPanel=f.locator('#db-ot-listen[open]'),toolbar=f.locator('#db-reading-bar');
    await otPanel.getByRole('checkbox',{name:'Auto-scroll'}).check();
    await p.evaluate(()=>{window.longAudio=true});
-   await playback(f,'Play').click();
+   await playback(f,'Narrate').click();
    await otPanel.getByRole('progressbar',{name:'Progress through current recording'}).waitFor();
    const stickyPause=toolbar.getByRole('button',{name:'Pause narration',exact:true});
    // Auto-scroll cannot rewind the test to verse 1 once its clip has started.
@@ -397,17 +397,17 @@ self.onmessage=({data:d})=>{
 
    await p.goto(root+'#nt/matthew/2');
    const nt=f.locator('#db-reading-bar');
-   await listen(f);
+   await openNarrationSettings(f);
    await f.locator('#audioPanel[open]').waitFor();
    assert.equal(await f.locator('#audioDock').evaluate(n=>getComputedStyle(n).position),'static');
-   await listen(f);
+   await openNarrationSettings(f);
    await nt.locator('#db-audio-quick').waitFor({state:'visible'});
    // OT and NT expose identical basic transport controls and share the
    // speed preference. Only witness/source choices are edition-specific.
    let narrationLayout,dialogLayout;
    for(const section of ['nt','ot']){
     await p.goto(root+(section==='nt'?'#nt/matthew/2':'#ot/genesis/1/1-3?reading=mt'));
-    await listen(f);
+    await openNarrationSettings(f);
     const panel=f.locator(section==='nt'?'#audioPanel[open]':'#db-ot-listen[open]');
     const layout=await panel.locator('.db-audio-surface').evaluate(n=>{
      const getStyle=x=>x.ownerDocument.defaultView.getComputedStyle(x);
@@ -481,7 +481,7 @@ self.onmessage=({data:d})=>{
      // Give click-driven transport assertions a realistic verse duration.
      await p.evaluate(()=>{window.longAudio=true});
      await panel.getByRole('checkbox',{name:'Auto-scroll'}).uncheck();
-     await playback(f,'Play').click();
+     await playback(f,'Narrate').click();
      const pause=playback(f,'Pause');
      await panel.getByText(/Playing Gen 1:1/).waitFor();
      assert.equal(await panel.locator('audio').evaluate(a=>a.playbackRate),1.5);
@@ -515,8 +515,8 @@ self.onmessage=({data:d})=>{
       });
      });
      const toolbar=f.locator('#db-reading-bar');
-     await listen(f);
-     await listen(f);
+     await openNarrationSettings(f);
+     await openNarrationSettings(f);
      const narrator=panel.getByRole('combobox',{name:'Narrator'}),audio=panel.locator('audio');
      await narrator.locator('option[value="qa-voice"]').waitFor({state:'attached'});
      await narrator.evaluate(n=>{n.savedChoice=n.options[1]});
@@ -539,8 +539,8 @@ self.onmessage=({data:d})=>{
        return request;
       };
      })});
-     await listen(f);
-     await listen(f);
+     await openNarrationSettings(f);
+     await openNarrationSettings(f);
      const refreshed=await narrator.evaluate(n=>n.refreshProbe);
      assert.equal(refreshed,true,'Reopening Narration must not remount unchanged saved-voice options');
      await narrator.focus();
@@ -595,7 +595,7 @@ self.onmessage=({data:d})=>{
       return [...n.options].map(x=>x.value);
      });
      assert.deepEqual(afterReadFailure,listed,'A transient refresh error must not drop saved voices');
-     await playback(f,'Play').click();
+     await playback(f,'Narrate').click();
      await panel.getByText(/Playing Gen 1:1/).waitFor();
      await panel.getByRole('button',{name:'Next audio verse'}).click();
      await panel.getByText(/Playing Gen 1:2/).waitFor();
@@ -1321,7 +1321,7 @@ self.onmessage=({data:d})=>{
   for(const [section,ref] of [['nt','#nt/matthew/2'],['ot','#ot/genesis/1/1-3?reading=mt']]){
    await p.goto(root+ref);await p.evaluate(()=>window.fixtureReady);
    const f=p.frameLocator('#reader');
-   await listen(f);
+   await openNarrationSettings(f);
    await f.getByRole('button',{name:'Manage voices',exact:true}).click();
    const dialog=f.getByRole('dialog',{name:'Manage voices'});
    await dialog.getByRole('option',{name:'Test voice',exact:true}).waitFor({state:'attached'});
@@ -1364,7 +1364,7 @@ self.onmessage=({data:d})=>{
     };
    }));
    await p.reload();
-   await listen(f);
+   await openNarrationSettings(f);
    const narrator=section==='nt'?f.locator('#db-narrator-choice'):f.getByRole('combobox',{name:'Narrator'});
    const selectedId=section==='nt'?'db-live:delete-qa':'delete-qa';
    await narrator.locator('option[value="'+selectedId+'"]').waitFor({state:'attached'});

@@ -1,4 +1,4 @@
-import {openSettings,listen,playback,importGenesisQA,qaGenesisVoice} from './reader-settings.test-utils.mjs';
+import {openSettings,openNarrationSettings,playback,importGenesisQA,qaGenesisVoice} from './reader-settings.test-utils.mjs';
 import assert from 'node:assert/strict';
 export async function verifyPausedWitness(browser,root){
  for(const width of [390,1280]){
@@ -17,13 +17,13 @@ self.onmessage=({data:d})=>{
    await p.goto(root+'#ot/genesis/1?view=compact&reading=mt');
    const f=p.frameLocator('#reader');
    await f.locator('#compact-prose section').first().waitFor({timeout:30000});
-   await listen(f);
+   await openNarrationSettings(f);
    const d=f.locator('#db-ot-listen[open]'),voice=d.getByRole('combobox',{name:'Narrator'}),read=d.getByRole('combobox',{name:'Read aloud'});
    const groups=()=>voice.locator('optgroup').evaluateAll(g=>g.map(x=>x.label));
    await importGenesisQA(f,root);assert.equal(await voice.locator('option[value="db-recorded-mt-pilot"]').count(),0);
    assert.deepEqual(await groups(),['Live narration','Prerecorded narration','Offline imports']);
    await voice.selectOption(qaGenesisVoice);
-   await playback(f,'Play').click();
+   await playback(f,'Narrate').click();
    await d.getByText(/Playing Gen 1:1 · Darethehair/).waitFor({timeout:20000});
    await d.getByRole('button',{name:'Next audio verse'}).click();
    await d.getByText(/Playing Gen 1:2 · Darethehair/).waitFor({timeout:20000});
