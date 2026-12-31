@@ -142,7 +142,7 @@ for(const width of [1280,390]){
    const isStop=b.id==='audioStop'||b.textContent.trim()==='Stop';
    if(!isStop&&!['db-audio-quick','db-ot-quick-play'].includes(b.id))return;
    const t=top.__voiceTest;if(!t)return;const label=b.getAttribute('aria-label')||b.textContent.trim();
-   t.plays.push({hash:top.location.hash,id:b.id,label,passage:document.querySelector('#audioPassage')?.value,ntRows:[...document.querySelectorAll('#rangeReading .range-verse[data-range-key]')].map(n=>n.dataset.rangeKey),mtRows:[...document.querySelectorAll('#passages .study-card:not([hidden]) section[data-tradition="mt"][data-verse-id]:not([hidden])')].map(n=>n.dataset.verseId),stopped:t.stopped,micRequests:t.micRequests});
+   t.plays.push({hash:top.location.hash,id:b.id,label,passage:document.querySelector('#audioPassage')?.value,ntRows:[...document.querySelectorAll('#rangeReading .range-verse[data-range-key]')].map(n=>n.dataset.rangeKey),chapterRows:[...document.querySelectorAll('#chapterView:not([hidden]) #chapterReading .chapter-verse')].map(n=>n.id),mtRows:[...document.querySelectorAll('#passages .study-card:not([hidden]) section[data-tradition="mt"][data-verse-id]:not([hidden])')].map(n=>n.dataset.verseId),stopped:t.stopped,micRequests:t.micRequests});
    e.preventDefault();e.stopImmediatePropagation();
   },true);
  });
@@ -175,8 +175,21 @@ for(const width of [1280,390]){
  // recorded playback; the dedicated real-audio tests retain that coverage.
  await f.locator('#db-audio-quick').evaluate(n=>n.setAttribute('aria-label','Resume narration'));
  await say('Resume',false,true);await expectPlay(6,e=>assert.equal(e.label,'Resume narration'));
+ await say('Resum.',false,true);await expectPlay(7,e=>assert.equal(e.label,'Resume narration'));
+ await say('Continue',false,true);await expectPlay(8,e=>assert.equal(e.label,'Resume narration'));
+ // These are exact aliases, not fuzzy substring matches or idle-start commands.
+ await say('continue with anything else',false,true);await p.waitForFunction(()=>document.querySelector('#db-vc-preview').textContent.includes('Unrecognized command'));assert.equal(await playCount(),8);assert.ok(await dlg.locator('#db-vc-run').isDisabled());await dlg.locator('#db-vc-close').click();
+ await f.locator('#db-audio-quick').evaluate(n=>n.setAttribute('aria-label','Narrate'));
+ await say('Continue',false,true);await p.waitForFunction(()=>document.querySelector('#db-vc-preview').textContent.includes('Narration is not in the expected state'));assert.equal(await playCount(),8);assert.ok(await dlg.locator('#db-vc-run').isDisabled());await dlg.locator('#db-vc-close').click();
+ await f.locator('#db-audio-quick').evaluate(n=>n.setAttribute('aria-label','Resume narration'));
  await f.locator('#audioStop').evaluate(n=>n.disabled=false);
- await say('Stop',false,true);await expectPlay(7,e=>assert.equal(e.id,'audioStop'));
+ await say('Stop',false,true);await expectPlay(9,e=>assert.equal(e.id,'audioStop'));
+ // Observed real transcription: a bare chapter number must open and narrate
+ // the whole chapter, not default silently to verse one.
+ await say('Play John won.',false,true);await expectPlay(10,e=>{assert.equal(e.passage,'John 1');assert.match(e.hash,/#nt\/john\/1(?:\?|$)/);assert.deepEqual(e.chapterRows,Array.from({length:51},(_,i)=>'v'+(i+1)))});
+ await say('Play John 1:1',false,true);await expectPlay(11,e=>{assert.equal(e.passage,'John 1:1');assert.match(e.hash,/#nt\/john\/1\/1(?:\?|$)/)});
+ await say('Play Genesis won.',false,true);await expectPlay(12,e=>{assert.match(e.hash,/#ot\/genesis\/1(?:\?|$)/);assert.deepEqual(e.mtRows,Array.from({length:31},(_,i)=>'mt/wlc/Gen/1/'+(i+1)))});
+ await say('Play John won 16',false,true);await expectPlay(13,e=>{assert.equal(e.passage,'John 1:16');assert.match(e.hash,/#nt\/john\/1\/16(?:\?|$)/)});
  // No capture during narration; the physical button is required.
  await f.locator('#db-audio-quick').evaluate(n=>n.setAttribute('aria-label','Pause narration'));const before=await p.evaluate(()=>window.__voiceTest.micRequests);await f.locator('#db-vc-quick-listen').click();await dlg.waitFor();await dlg.getByText('Pause narration before using the microphone.',{exact:true}).waitFor();assert.equal(await p.evaluate(()=>window.__voiceTest.micRequests),before);await dlg.locator('#db-vc-close').click();
  console.log('PASS hands-free recognition fixture',width);

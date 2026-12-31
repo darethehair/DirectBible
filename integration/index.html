@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.105">
+<meta name="directbible-version" content="0.3.106">
 <title>DirectBible</title>
 <style>
 :root{color-scheme:light dark;font:100% system-ui,sans-serif;--bg:#f5f2e9;--paper:#fffdf7;--ink:#1d2622;--accent:#2d6650;--line:#d9d5c8}
@@ -9029,6 +9029,9 @@ const fail=m=>{throw Error(m)};
 const layers=["original","transliteration","literal","direct"];
 const resources={"resources":"resources","tools and resources":"resources","about":"resources/about","translation methodology":"resources/methodology","reading plans":"plans","hebrew calendar":"charts/hebrew-calendar","world history":"charts/world-history","manuscripts":"charts/manuscripts","divine names":"charts/divine-names","genealogies":"charts/genealogies","jerusalem":"charts/jerusalem","ot atlas":"charts/ot-atlas","nt atlas":"resources/nt-atlas","nt timeline":"resources/nt-timeline","dead sea scrolls":"resources/dss","papyri":"resources/papyrus","historical scripts":"charts/historical-scripts","christ in the scriptures":"charts/christ"};
 function passageLocation(book,chapter,verse=null){if(!Number.isSafeInteger(chapter)||!COUNTS[book]?.[chapter])fail("Chapter does not exist in "+book+".");if(verse!==null&&(!Number.isSafeInteger(verse)||verse<1||verse>COUNTS[book][chapter]))fail("Verse outside the DirectBible chapter overview bounds.");return{book,chapter,verse,testament:OT.includes(book)?"ot":"nt"}}
+// TinyASR may spell the spoken numeral one as won. Interpret that spelling
+// only after a known book has been matched, in numeric reference fields.
+const passageNumber=s=>number(s.replace(/\bwon\b/g,"one"));
 function passage(s){s=s.replace(/^(?:go to|open|read) /,"");let hits=BOOK_ALIASES.filter(([a])=>s===a||s.startsWith(a+" "));if(!hits.length)return null;let [a,b]=hits[0],rest=s.slice(a.length).trim();if(!rest)return {type:"passage",...passageLocation(b,1)};let c,v=null;
 const range=rest.match(/^(.+?)\s+(?:through|to)\s+(.+)$/);
 if(range){
@@ -9039,21 +9042,21 @@ if(range){
  let lastChapter=first.chapter,lastVerse;
  if(end.includes(':')||/\bverse\b/.test(end)){
   const last=passage(a+' '+end);lastChapter=last.chapter;lastVerse=last.verse;
- }else lastVerse=number(end);
+ }else lastVerse=passageNumber(end);
  passageLocation(b,lastChapter,lastVerse);
  if(!Number.isSafeInteger(lastVerse)||lastChapter<first.chapter||(lastChapter===first.chapter&&lastVerse<first.verse))fail('The range ends before it begins or has an invalid endpoint.');
  return {...first,lastChapter,lastVerse};
 }
-if(rest.includes(":")){let p=rest.split(":");if(p.length!==2)fail("Use one chapter and verse.");c=number(p[0]);v=number(p[1]);}
-else if(/\bverse\b/.test(rest)){let p=rest.replace(/^chapter /,"").split(/\s+verse\s+/);if(p.length===2){c=number(p[0]);v=number(p[1])}else if(/^verse /.test(rest)&&Object.keys(COUNTS[b]).length===1){c=1;v=number(rest.slice(6))}else fail("Say chapter and verse.");}
-else {let explicit=rest.startsWith("chapter ");rest=rest.replace(/^chapter /,"");c=number(rest);if(Number.isFinite(c)){if(!explicit&&Object.keys(COUNTS[b]).length===1&&c!==1){v=c;c=1}}else{let t=rest.split(" "),options=[];for(let i=1;i<t.length;i++){let x=number(t.slice(0,i).join(" ")),y=number(t.slice(i).join(" "));if(COUNTS[b][x]&&y>=1&&y<=COUNTS[b][x])options.push([x,y]);}if(options.length!==1)fail("Invalid or ambiguous reference. Say chapter … verse ….");[c,v]=options[0];}}
+if(rest.includes(":")){let p=rest.split(":");if(p.length!==2)fail("Use one chapter and verse.");c=passageNumber(p[0]);v=passageNumber(p[1]);}
+else if(/\bverse\b/.test(rest)){let p=rest.replace(/^chapter /,"").split(/\s+verse\s+/);if(p.length===2){c=passageNumber(p[0]);v=passageNumber(p[1])}else if(/^verse /.test(rest)&&Object.keys(COUNTS[b]).length===1){c=1;v=passageNumber(rest.slice(6))}else fail("Say chapter and verse.");}
+else {let explicit=rest.startsWith("chapter ");rest=rest.replace(/^chapter /,"");c=passageNumber(rest);if(Number.isFinite(c)){if(!explicit&&Object.keys(COUNTS[b]).length===1&&c!==1){v=c;c=1}}else{let t=rest.split(" "),options=[];for(let i=1;i<t.length;i++){let x=passageNumber(t.slice(0,i).join(" ")),y=passageNumber(t.slice(i).join(" "));if(COUNTS[b][x]&&y>=1&&y<=COUNTS[b][x])options.push([x,y]);}if(options.length!==1)fail("Invalid or ambiguous reference. Say chapter … verse ….");[c,v]=options[0];}}
 return {type:"passage",...passageLocation(b,c,v)}}
 const rules=[
  ["Passages","Open <book> [chapter] [verse]","Open John chapter three verse sixteen",s=>passage(s)],
  ["Passages","<book> <chapter>:<verse>","First Samuel 3:10",s=>null],
  ["Passages","Next/previous chapter/verse","Next verse",s=>{let m=s.match(/^(next|previous) (chapter|verse)$/);return m&&{type:"step",direction:m[1]==="next"?1:-1,unit:m[2]}}],
  ["Search","Search for <word or phrase>","Search for Immanuel",s=>{let m=s.match(/^search(?: for)? (.+)$/);return m&&{type:"search",query:m[1]}}],
- ["Narration","Narrate / Play [passage]; Pause / Resume / Stop","Narrate",s=>{if(/^(narrate|play|start narration|play narration|start reading|play reading)$/.test(s))return{type:"narration",action:"start"};let m=s.match(/^(pause|resume|stop)(?: narration| reading)?$/);if(m)return{type:"narration",action:m[1]};m=s.match(/^(?:narrate|play) (.+)$/);if(!m)return null;const a=passage(m[1]);if(!a)fail("Name an exact Bible passage to narrate.");return {...a,type:"passage-narration"}}],
+ ["Narration","Narrate / Play [passage]; Pause / Resume / Continue / Stop","Narrate",s=>{if(/^(narrate|play|start narration|play narration|start reading|play reading)$/.test(s))return{type:"narration",action:"start"};let m=s.match(/^(pause|resume|resum|continue|stop)(?: narration| reading)?$/);if(m)return{type:"narration",action:/^(resum|continue)$/.test(m[1])?"resume":m[1]};m=s.match(/^(?:narrate|play) (.+)$/);if(!m)return null;const a=passage(m[1]);if(!a)fail("Name an exact Bible passage to narrate.");return {...a,type:"passage-narration"}}],
  ["Reading view","Study/compact/chapter reading mode","Compact mode",s=>{let m=s.match(/^(?:switch to |set )?(study|compact|chapter)(?: reading)?(?: mode| view)$/);return m&&{type:"mode",mode:m[1]}}],
  ["Reading view","Show/hide MT/LXX/Great Isaiah Scroll","Show Great Isaiah Scroll",s=>{let m=s.match(/^(show|hide|enable|disable) (mt|masoretic text|lxx|septuagint|great isaiah scroll|isaiah scroll|scroll)$/);if(!m)return null;return {type:"witness",witness:/^(mt|masoretic text)$/.test(m[2])?"mt":/^(lxx|septuagint)$/.test(m[2])?"lxx":"scroll",on:/show|enable/.test(m[1])}}],
  ["Reading view","Show/hide <layer> [for MT/LXX/Scroll/NT]","Hide transliteration for MT",s=>{let m=s.match(/^(show|hide) (original|transliteration|literal(?: english)?|direct(?: english)?)(?: for (mt|lxx|scroll|nt))?$/);return m&&{type:"layer",layer:m[2].split(" ")[0],edition:m[3]||null,on:m[1]==="show"}}],
@@ -9062,7 +9065,7 @@ const rules=[
  ["Resources","Open <resource name>","Open Hebrew calendar",s=>{let m=s.match(/^open (.+)$/);return m&&resources[m[1]]?{type:"resource",name:m[1],route:resources[m[1]]}:null}],
  ["Help","Help / show commands","Show commands",s=>/^(help|show commands|what can i say)$/.test(s)?{type:"help"}:null]
 ];
-const extraExamples={0:["Genesis 1","John three sixteen through eighteen","John 3:16-4:2","Psalm one hundred nineteen verse one hundred seventy six","Jude verse five"],2:["Previous verse","Next chapter","Previous chapter"],4:["Play","Pause","Resume","Stop","Narrate John 3:16","Play John three sixteen through eighteen","Narrate Genesis 1:1"],5:["Study mode","Chapter mode"],6:["Show MT","Hide LXX","Hide Great Isaiah Scroll"],7:["Show original for MT","Hide literal for LXX","Show direct for scroll","Show transliteration for NT"],8:["Set Greek font size 200 percent","Set Hebrew font size 150 percent"],9:["Set one column","Set four columns"]};
+const extraExamples={0:["Genesis 1","John three sixteen through eighteen","John 3:16-4:2","Psalm one hundred nineteen verse one hundred seventy six","Jude verse five"],2:["Previous verse","Next chapter","Previous chapter"],4:["Play","Pause","Resume","Continue","Stop","Narrate John 3:16","Play John three sixteen through eighteen","Narrate Genesis 1:1"],5:["Study mode","Chapter mode"],6:["Show MT","Hide LXX","Hide Great Isaiah Scroll"],7:["Show original for MT","Hide literal for LXX","Show direct for scroll","Show transliteration for NT"],8:["Set Greek font size 200 percent","Set Hebrew font size 150 percent"],9:["Set one column","Set four columns"]};
 function parse(input){let s=norm(input);if(!s)fail("Say or type one command.");if(s.length>250)fail("Command too long."); // Resource and other specific commands precede bare book matching.
 for(let r of rules.slice(2)){let a=r[3](s);if(a)return a;}let a=passage(s);if(a)return a;fail("Unrecognized command. Try a template in Help.");}
 
