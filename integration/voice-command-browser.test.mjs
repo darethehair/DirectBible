@@ -116,10 +116,11 @@ export async function verifyVoiceCommands(browser,root){
   }finally{await c.close()}
  }
  await verifyHandsFreeRecognition(browser,root);
+ await verifyQuickFallbacks(browser,root);
 }
 
 // Controlled recognition fixture only; no external model downloads or real microphone.
-async function verifyHandsFreeRecognition(browser,root){
+export async function verifyHandsFreeRecognition(browser,root){
 for(const width of [1280,390]){
  const c=await browser.newContext({viewport:{width,height:850},serviceWorkers:'block'});
  try{
@@ -150,13 +151,17 @@ for(const width of [1280,390]){
  await p.goto(root,{waitUntil:'domcontentloaded'});
  // Cache is origin-scoped and deliberately synthetic, not a production bypass.
  await p.evaluate(async()=>{const pin='c2e03f26442ab2e4b9e14c3919a85eede2f86d84',cache=await caches.open('DirectBible-TinyASR-'+pin);for(const [name,size] of [['web/tinyasr.wasm',885977],['models/silero_vad.onnx.gz',1936861],['models/en-ru-uk.tzf.gz',33400935]]){const b=new Uint8Array(size);b[0]=0x76;b[1]=0x35;await cache.put(new URL('voice-model-cache/'+pin+'/'+name,document.baseURI),new Response(b))}});
+ const compact=p.locator('#db-vc-quick-status'),quickStop=p.locator('#db-vc-quick-stop');
+ const readerSettings=async()=>{const settings=f.locator('#db-settings');if(!await settings.evaluate(n=>n.open))await settings.locator(':scope > summary').click();await f.locator('#db-settings-tools #db-voice-command-launch').click();await dlg.waitFor()};
  const say=async(words,fromHome=false,auto=true)=>{
+   let prior=await p.evaluate(()=>localStorage.getItem('directbible.voice.auto.v2')==='yes');
+   if(prior&&!auto){await readerSettings();await dlg.locator('#db-vc-auto').uncheck();await dlg.locator('#db-vc-close').click();await dlg.waitFor({state:'hidden'});prior=false}
    await p.evaluate(words=>window.__voiceTest.words=words,words);
    await (fromHome?p.locator('#db-vc-home-listen'):f.locator('#db-vc-quick-listen')).click();
-   await dlg.waitFor();await dlg.locator('#db-vc-stop').waitFor();await p.waitForFunction(()=>!document.querySelector('#db-vc-stop').disabled);
+   if(prior){await compact.waitFor();await quickStop.waitFor();assert.equal(await dlg.isVisible(),false,'Automatic quick Listen must not display a modal');assert.equal(await p.locator('#db-vc-quick-message').textContent(),'Listening…');await quickStop.click()}
+   else{await dlg.waitFor();await dlg.locator('#db-vc-stop').waitFor();await p.waitForFunction(()=>!document.querySelector('#db-vc-stop').disabled);
    if(fromHome)assert.equal(await dlg.locator('#db-vc-auto').isChecked(),false,'Legacy navigation-only consent must not silently authorize narration');
-   await dlg.locator('#db-vc-auto').setChecked(auto);
-   await dlg.locator('#db-vc-stop').click();
+   await dlg.locator('#db-vc-auto').setChecked(auto);await dlg.locator('#db-vc-stop').click()}
  };
  const playCount=()=>p.evaluate(()=>window.__voiceTest.plays.length);
  const expectPlay=async(n,check)=>{await p.waitForFunction(n=>window.__voiceTest.plays.length===n,n,{timeout:40000});const e=await p.evaluate(()=>window.__voiceTest.plays.at(-1));check(e);assert.equal(e.stopped,e.micRequests,'Microphone stopped before dispatch');console.log('PASS',width,e.hash,e.label,e.passage)};
@@ -167,6 +172,9 @@ for(const width of [1280,390]){
  await say('Narrate John 3:36-4:2',false,true);await expectPlay(5,e=>{assert.equal(e.passage,'John 3:36-4:2');assert.deepEqual(e.ntRows,['john/3/36','john/4/1','john/4/2'])});
  // Invalid spoken destination must remain unexecuted and explain the problem.
  await say('Narrate John 99:99',false,true);await p.waitForFunction(()=>document.querySelector('#db-vc-preview').textContent.includes('Chapter does not exist'));assert.equal(await playCount(),5);assert.ok(await dlg.locator('#db-vc-run').isDisabled());await dlg.locator('#db-vc-close').click();
+ // A supported but deliberately review-required spoken search must open
+ // the full dialogue without executing it automatically.
+ await say('Search for Immanuel',false,true);await dlg.waitFor();await p.waitForFunction(()=>!document.querySelector('#db-vc-run').disabled);assert.equal(await playCount(),5);assert.equal(await dlg.locator('#db-vc-text').inputValue(),'Search for Immanuel');await dlg.locator('#db-vc-close').click();
  // Opt-in disabled: a real recognized command stays in review.
  await say('Play',false,false);await p.waitForFunction(()=>!document.querySelector('#db-vc-run').disabled);assert.equal(await playCount(),5);await dlg.locator('#db-vc-close').click();
  // Typed command always waits for review, even with automatic preference on.
@@ -190,9 +198,49 @@ for(const width of [1280,390]){
  await say('Play John 1:1',false,true);await expectPlay(11,e=>{assert.equal(e.passage,'John 1:1');assert.match(e.hash,/#nt\/john\/1\/1(?:\?|$)/)});
  await say('Play Genesis won.',false,true);await expectPlay(12,e=>{assert.match(e.hash,/#ot\/genesis\/1(?:\?|$)/);assert.deepEqual(e.mtRows,Array.from({length:31},(_,i)=>'mt/wlc/Gen/1/'+(i+1)))});
  await say('Play John won 16',false,true);await expectPlay(13,e=>{assert.equal(e.passage,'John 1:16');assert.match(e.hash,/#nt\/john\/1\/16(?:\?|$)/)});
+ // A quick capture cancelled deliberately releases its microphone and never
+ // submits the pending words. Intentional Settings still opens the full dialog.
+ await p.evaluate(()=>window.__voiceTest.words='Play');
+ await f.locator('#db-vc-quick-listen').click();await compact.waitFor();await quickStop.waitFor();assert.equal(await dlg.isVisible(),false);await p.locator('#db-vc-quick-cancel').click();await compact.waitFor({state:'hidden'});assert.equal(await playCount(),13);assert.equal(await p.evaluate(()=>window.__voiceTest.stopped===window.__voiceTest.micRequests),true);
+ await readerSettings();assert.ok(await dlg.locator('#db-vc-text').isVisible());await dlg.locator('#db-vc-close').click();await dlg.waitFor({state:'hidden'});
+ // A nonmodal capture must not survive explicit passage navigation.
+ await f.locator('#db-vc-quick-listen').click();await quickStop.waitFor();await p.evaluate(()=>{location.hash='#nt/john/1/17'});await compact.waitFor({state:'hidden'});await p.waitForURL(/#nt\/john\/1\/17(?:\?|$)/);assert.equal(await playCount(),13);assert.equal(await p.evaluate(()=>window.__voiceTest.stopped===window.__voiceTest.micRequests),true);
+ // Home also uses the nonmodal entry once the broader opt-in is saved.
+ await f.locator('#db-home-top').click();await p.locator('#db-vc-home-listen').waitFor();await say('Play John 1:1',true,true);await expectPlay(14,e=>assert.equal(e.passage,'John 1:1'));
  // No capture during narration; the physical button is required.
- await f.locator('#db-audio-quick').evaluate(n=>n.setAttribute('aria-label','Pause narration'));const before=await p.evaluate(()=>window.__voiceTest.micRequests);await f.locator('#db-vc-quick-listen').click();await dlg.waitFor();await dlg.getByText('Pause narration before using the microphone.',{exact:true}).waitFor();assert.equal(await p.evaluate(()=>window.__voiceTest.micRequests),before);await dlg.locator('#db-vc-close').click();
+ await f.locator('#db-audio-quick').evaluate(n=>{n.setAttribute('aria-label','Pause narration');const a=n.ownerDocument.createElement('audio');Object.defineProperty(a,'paused',{get:()=>false});Object.defineProperty(a,'ended',{get:()=>false});n.ownerDocument.body.append(a)});const before=await p.evaluate(()=>window.__voiceTest.micRequests);await f.locator('#db-vc-quick-listen').click();await dlg.waitFor();await dlg.getByText('Pause narration before using the microphone.',{exact:true}).waitFor();assert.equal(await p.evaluate(()=>window.__voiceTest.micRequests),before);await dlg.locator('#db-vc-close').click();
  console.log('PASS hands-free recognition fixture',width);
  }finally{await c.close()}
 }
+}
+
+
+// Automatic Listen setup/permission failures must show the intentional review dialog,
+// while cancellation during a pending permission prompt must release any late stream.
+export async function verifyQuickFallbacks(browser,root){
+ for(const width of [1280,390]){
+  const c=await browser.newContext({viewport:{width,height:850},serviceWorkers:'block',colorScheme:width===390?'dark':'light'});
+  try{
+   await c.addInitScript(()=>{
+    if(window!==top)return;
+    localStorage.setItem('directbible.voice.auto.v2','yes');
+    window.__vcFallback={requests:0,stopped:0,pending:false};
+    Object.defineProperty(navigator.mediaDevices,'getUserMedia',{configurable:true,value:()=>{
+     const f=window.__vcFallback;f.requests++;
+     if(!f.pending)return Promise.reject(Error('Test microphone permission denied'));
+     return new Promise(resolve=>{window.__vcResolve=()=>{const ctx=new AudioContext(),stream=ctx.createMediaStreamDestination().stream;for(const track of stream.getTracks()){const stop=track.stop.bind(track);track.stop=()=>{if(track.readyState==='live')f.stopped++;stop();ctx.close().catch(()=>{})}}resolve(stream);delete window.__vcResolve}});
+    }});
+   });
+   const p=await c.newPage(),dlg=p.locator('#db-voice-command'),quick=p.locator('#db-vc-quick-status'),home=p.locator('#db-vc-home-listen');
+   await p.goto(root,{waitUntil:'domcontentloaded'});await home.click();await dlg.waitFor();await dlg.getByText('Enable voice commands (35 MB download)',{exact:true}).waitFor();assert.equal(await quick.isVisible(),false);assert.equal(await p.evaluate(()=>window.__vcFallback.requests),0);
+   await dlg.locator('#db-vc-close').click();await dlg.waitFor({state:'hidden'});
+   // Intentional Home tools entry shows the full dialogue even with automatic on.
+   await p.locator('#open-resources').click();await p.locator('#db-resources #db-voice-command-launch').click();await dlg.waitFor();assert.equal(await quick.isVisible(),false);assert.equal(await p.evaluate(()=>window.__vcFallback.requests),0);await dlg.locator('#db-vc-close').click();await dlg.waitFor({state:'hidden'});
+   await p.locator('#db-home').click();await home.waitFor();await p.evaluate(async()=>{const pin='c2e03f26442ab2e4b9e14c3919a85eede2f86d84',cache=await caches.open('DirectBible-TinyASR-'+pin);for(const name of ['web/tinyasr.wasm','models/silero_vad.onnx.gz','models/en-ru-uk.tzf.gz'])await cache.put(new URL('voice-model-cache/'+pin+'/'+name,document.baseURI),new Response('test cache presence only'))});
+   await home.click();await dlg.waitFor();await dlg.getByText('Test microphone permission denied',{exact:true}).waitFor();assert.equal(await quick.isVisible(),false);assert.equal(await p.evaluate(()=>window.__vcFallback.requests),1);await dlg.locator('#db-vc-close').click();await dlg.waitFor({state:'hidden'});
+   // Cancel an explicit nonmodal permission request before browser resolution.
+   await p.evaluate(()=>window.__vcFallback.pending=true);await home.click();await quick.waitFor();assert.equal(await dlg.isVisible(),false);await p.waitForFunction(()=>typeof window.__vcResolve==='function');await p.locator('#db-vc-quick-cancel').click();await quick.waitFor({state:'hidden'});await p.evaluate(()=>window.__vcResolve());await p.waitForFunction(()=>window.__vcFallback.stopped===1);assert.equal(await dlg.isVisible(),false);
+   console.log('PASS automatic Listen setup, intentional tools, permission denial and late-stream cancellation',width);
+  }finally{await c.close()}
+ }
 }

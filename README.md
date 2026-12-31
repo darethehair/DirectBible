@@ -10,7 +10,7 @@
 
 Free Bible study · Desktop and mobile · Offline options
 
-**Current verified live version: v0.3.105** · [What's new](https://darethehair.github.io/DirectBible/CHANGELOG.md)
+**Current verified live version: v0.3.106** · [What's new](https://darethehair.github.io/DirectBible/CHANGELOG.md)
 
 </div>
 
@@ -59,7 +59,7 @@ Read the **[Translation Methodology and Principles](docs/TRANSLATION-METHODOLOGY
 ## Project documentation
 
 - [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Development roadmap](docs/DEVELOPMENT-ROADMAP.md)
-- [Developer handoff, verification and release evidence](docs/DEVELOPER-HANDOFF.md) · [Verified live release source](https://github.com/darethehair/DirectBible/tree/cad9dac5cc737572a73a6a94dc6e7787051fecd2)
+- [Developer handoff, verification and release evidence](docs/DEVELOPER-HANDOFF.md) · [Verified live release source](https://github.com/darethehair/DirectBible/tree/7172501127d2a89c4596d4e1c2d51d4065a9effa)
 - [Preserved source projects and notices](preservation/README.md) · [NT papyri](docs/NT-PAPYRI.md) · [DSS scope](docs/DSS-EXPANSION.md) · [Voice commands](docs/TINYASR-VOICE-COMMANDS.md)
 - [Historical README and detailed release records](docs/README-ARCHIVE-v0.3.104.md) · [Report an issue](https://github.com/darethehair/DirectBible/issues)
 
