@@ -1,5 +1,23 @@
 # DirectBible changelog
 
+## [0.3.103] — 2026-12-30
+
+Optional local voice commands and the deferred Isaiah English alignment.
+
+- Shared NT/OT voice-command dialog from Tools & Resources and reader settings. Typed/OS-dictated input needs no model; optional TinyASR upstream-only download (34.55 MiB) with exact bytes/checksums, explicit consent, remove/retry and local cache. No recognizer binaries bundled, no automatic microphone access or external transmission of TinyASR audio.
+- Automatic silence endpoint, manual stop/cancel, default recognized-command review, optional automatic execution of clear reversible navigation/display commands. Eleven actual action categories with explicit context limits; clickable examples derived from the grammar. Existing narration transport and position preserved.
+- Great Isaiah Scroll Literal and Direct English left-aligned when wrapping, linked native MT/LXX closing punctuation kept with preceding word. Text, token IDs, witness-specific numbering and recordings untouched.
+- Shared final verification can resume independently from the authenticated same-run reader checkpoint; no separate build. Local private actual browser/synthetic mic evidence; both exact hosted jobs passed, including authenticated same-run final reconstruction, offline and package verification. Physical Firefox/Pixel acceptance remains separate.
+
+## [0.3.102] — 2026-12-30
+
+Historical papyrus plates (photograph-only release).
+
+- Two authentic historical printed collotype photographs: P1 (1898), Matthew 1:1–9, seven independently reviewed word anchors; P29 (1919), Acts 26:7 contextual only, no uncertain word geometry. P27 and modern photographs with unresolved rights remain excluded.
+- 11 photographs and 11 thumbnails across six witnesses, 89 contextual groups, 48 verified word regions; separate optional photo package, text-only PDF/EPUB.
+- English alignment and punctuation changes are deferred to a separate candidate; this release preserves the existing native reader and Scroll presentation.
+- No source Scripture, audio or workflow changes.
+
 ## [0.3.101] — 2026-12-30
 
 Rights-cleared NT papyrus photo viewer and catalogue improvements.
