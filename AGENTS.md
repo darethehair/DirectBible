@@ -47,6 +47,10 @@ After successfully deploying and smoke-testing a release, confirm that the **def
 
 Use **Darethehair** or **DirectBible project** for discretionary project attribution in public UI, chart captions, credits, metadata, documentation and generated/exported material. Omit the project owner's personal full name. Keep third-party required attributions and historical source provenance accurate; if a personal credit appears legally required, flag the conflict before publication rather than silently removing it. This convention does not alter Git history, account identity or existing permissions.
 
+### Keep the public README concise
+
+The default-branch README is a visitor-facing landing page, not a release log. Keep the launch link, verified live version, approved dedication (verbatim), concise feature overview, a few verified live examples, methodology and documentation links visible. Aim for roughly 500–700 words, with screenshots only when they are accurate and current. Replace the live version and its pinned source link on each verified release; do not append release-by-release summaries, CI logs, run IDs, hashes, timings or verification receipts to README. Store detailed release history in the public changelog and developer handoff, with exact evidence preserved and linked. Keep all historical details in their records, including the [archived README through v0.3.104](docs/README-ARCHIVE-v0.3.104.md). This rule applies to automatic documentation updates and must not relax existing checks, version policy, source lineage or rights safeguards. Reconcile this documentation advance before the next release candidate.
+
 ## Preflight before submitting a bounded or cold release
 
 - Reconcile every changed normalized NT chapter against all 260 raw and compressed SHA-256/length pins in `integration/offline/published-nt-gzip-pins.json`, accounting for unchanged predecessor bytes. Run the actual normalization preflight before admission; update changed pins only after exact native staging. Do not recycle stale pins from an earlier release.
