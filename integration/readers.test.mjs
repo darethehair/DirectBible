@@ -422,6 +422,7 @@ self.onmessage=({data:d})=>{
     assert.equal(await panel.locator('[data-audio-region=enhancement] input[type=checkbox]').count(),1);
     assert.equal(await panel.locator('[data-audio-region=transport].audio-controls').count(),1);
     assert.deepEqual(layout.labels,['Passage','Narrator']);
+    assert.deepEqual(layout.transport,['‹','Narrate','›','Stop']);
     if(narrationLayout)assert.deepEqual(layout,narrationLayout);
     else narrationLayout=layout;
     assert.equal(await panel.getByRole('combobox',{name:'Read aloud',exact:true}).count(),section==='ot'?1:0);

@@ -20,7 +20,29 @@ export async function verifyRecordedMTPilot(browser,base){
    await playback(f,'Narrate').click();await panel.getByText(/Playing Gen 1:1 · Darethehair/).waitFor({timeout:20000});
    const audio=panel.locator('audio');await audio.evaluate(a=>a.play());assert.ok(await audio.evaluate(a=>!a.paused&&a.duration>1));
    await playback(f,'Pause').click();assert.ok(await audio.evaluate(a=>a.paused));
-   await playback(f,'Resume').click();await panel.getByRole('button',{name:'Next audio verse'}).click();await panel.getByText(/Playing Gen 1:2 · Darethehair/).waitFor();
+   // Resume via the real transport. A slow host can naturally advance
+   // through a clip before the next click; check the actual playing verse
+   // within the browser immediately before triggering manual next.
+   await playback(f,'Resume').click();
+   const nextVerse=await panel.evaluate(async n=>{
+    const a=n.querySelector('audio'),next=n.querySelector('[aria-label="Next audio verse"]');
+    const deadline=Date.now()+20000;
+    let ref;
+    while(Date.now()<deadline){
+     ref=/Playing Gen 1:(\d+) · Darethehair/.exec(n.textContent);
+     if(ref&&!a.paused&&a.readyState>=2&&!next.disabled&&a.duration-a.currentTime>1)break;
+     await new Promise(r=>setTimeout(r,25));
+    }
+    if(!ref||a.paused||a.readyState<2||next.disabled||a.duration-a.currentTime<=1)throw Error('No actively playing recorded verse with a next verse: '+n.innerText);
+    const expected=Number(ref[1])+1,pattern=new RegExp('Playing Gen 1:'+expected+' · Darethehair');
+    return new Promise((resolve,reject)=>{
+     const watch=new MutationObserver(()=>{if(pattern.test(n.textContent)){watch.disconnect();clearTimeout(timer);resolve(expected)}});
+     watch.observe(n,{childList:true,subtree:true,characterData:true});
+     const timer=setTimeout(()=>{watch.disconnect();reject(Error('Manual next did not reach Gen 1:'+expected+'; '+n.innerText))},30000);
+     next.click();
+    });
+   });
+   assert.ok(nextVerse>=2&&nextVerse<=31);
    await panel.getByRole('button',{name:'Stop',exact:true}).click();
    await c.setOffline(true);await playback(f,'Narrate').click();await panel.getByText(/Playing Gen 1:1 · Darethehair/).waitFor();
    await audio.evaluate(a=>a.play());assert.ok(await audio.evaluate(a=>!a.paused&&a.duration>1));await panel.getByRole('button',{name:'Stop',exact:true}).click();

@@ -4601,10 +4601,12 @@ function installNTLiveVoice(){
    
    const sync=()=>{
     const nativeLabel=play.textContent.trim(),label=nativeLabel==='Narrate'?'Play':nativeLabel;
+    if(nativeLabel==='Play')play.textContent='Narrate';
+    for(const node of [ao,availability])if(node){const text=node.textContent,updated=text.replace(/\b(Try|Press) Play\b/g,'$1 Narrate');if(updated!==text)node.textContent=updated}
     dbQuickPlaybackLabel(quick,label);
     quick.setAttribute('aria-label',label==='Play'?'Narrate':label+' narration');
     quick.disabled=play.disabled;
-    quick.hidden=false;quick.title=ao.textContent||label+' narration';dbReadingFeedback(doc,ao.textContent);
+    quick.hidden=false;quick.title=ao.textContent||(label==='Play'?'Narrate':label+' narration');dbReadingFeedback(doc,ao.textContent);
    };
    quick.onclick=()=>{if(dock.hidden){launch.click();panel.open=false}play.click();sync()};
 
@@ -4626,6 +4628,7 @@ function installNTLiveVoice(){
    const place=()=>{wireListen();const toolbar=doc.getElementById('db-reading-actions'),settings=doc.getElementById('db-settings');if(toolbar&&settings&&!quick.isConnected){toolbar.insertBefore(quick,toolbar.querySelector('#db-quick-view'));settings.append(dock);dock.classList.add('db-inline-audio');sync()}};
    const observer=new win.MutationObserver(()=>{place();sync()});
    observer.observe(play,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['disabled']});observer.observe(ao,{childList:true,characterData:true,subtree:true});
+   if(availability)observer.observe(availability,{childList:true,characterData:true,subtree:true});
    observer.observe(launch,{attributes:true,attributeFilter:['disabled']});
    observer.observe(dock,{attributes:true,attributeFilter:['hidden']});
    observer.observe(doc.body,{childList:true,attributes:true,attributeFilter:['class']});
@@ -5844,11 +5847,11 @@ function dbBindPlanPlayback(p,doc){
   // Do not silently use a Greek narrator for an English reading. Let the
   // listener choose an available English voice, then press Narrate.
   const compatible=()=>nt?!(narrator.value==='live-greek'||/greek|transliteration/i.test(narrator.selectedOptions[0]?.text||'')):true;
-  const voiceHint=el('span',compatible()?'Narrator: '+narrator.selectedOptions[0]?.text:'Select an English narrator, then Play.');row.append(voiceHint);
-  const showVoice=()=>{voiceHint.textContent=compatible()?'Narrator: '+narrator.selectedOptions[0]?.text:'Select an English narrator, then Play.'};
+  const voiceHint=el('span',compatible()?'Narrator: '+narrator.selectedOptions[0]?.text:'Select an English narrator, then Narrate.');row.append(voiceHint);
+  const showVoice=()=>{voiceHint.textContent=compatible()?'Narrator: '+narrator.selectedOptions[0]?.text:'Select an English narrator, then Narrate.'};
   narrator.addEventListener('change',showVoice);
   new doc.defaultView.MutationObserver(showVoice).observe(narrator,{childList:true,subtree:true});
-  const preventWrong=e=>{if(!compatible()){e.stopImmediatePropagation();e.preventDefault();voiceHint.textContent='Select an English narrator, then Play.'}};
+  const preventWrong=e=>{if(!compatible()){e.stopImmediatePropagation();e.preventDefault();voiceHint.textContent='Select an English narrator, then Narrate.'}};
   play.addEventListener('click',preventWrong,true);
   const haltDay=()=>{session.observer?.disconnect();voiceHint.textContent='Day audio stopped. Return to the plan to start again.'};
   stop?.addEventListener('click',haltDay,{once:true});
@@ -5861,7 +5864,7 @@ function dbBindPlanPlayback(p,doc){
    // Only advance after the existing player reports a clean finish.
    // A failure, skipped or unavailable recording never silently advances.
    const finished=nt?'Playback finished.':'Passage finished.';
-   if(notice.textContent.trim()!==finished){if(play.textContent.trim()==='Play'&&/skipped|failure|unavailable|not ready|could not|no recordings/i.test(notice.textContent))voiceHint.textContent='Day audio paused here. Retry or choose another voice; no range was skipped.';return}
+   if(notice.textContent.trim()!==finished){if(['Play','Narrate'].includes(play.textContent.trim())&&/skipped|failure|unavailable|not ready|could not|no recordings/i.test(notice.textContent))voiceHint.textContent='Day audio paused here. Retry or choose another voice; no range was skipped.';return}
    session.observer.disconnect();session.position++;dbPlayPlanRange(session);
   });
   session.observer.observe(notice,{subtree:true,childList:true,characterData:true});
