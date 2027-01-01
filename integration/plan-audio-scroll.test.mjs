@@ -35,7 +35,8 @@ self.onmessage=({data:d})=>{
    await plan.locator('#play-day').waitFor({state:'visible',timeout:30000});
    await plan.locator('#play-day').click({timeout:30000});
    await f.locator('#db-plan-listening').waitFor({timeout:30000});
-   await f.locator('#db-ot-listen').getByText(/Playing Gen 1:1 · Darethehair/).waitFor({timeout:30000});
+   await f.locator('#db-ot-listen').getByText(/Playing Gen 1:1 · Darethehair/).waitFor({state:'attached',timeout:30000});
+   assert.equal(await f.locator('#db-settings').evaluate(n=>n.open),false,'Healthy plan narration begins with Settings collapsed');
    assert.match(await f.locator('#db-plan-listening').innerText(),/Day audio 1 \/ [2-9]/);
    // Use actual decoded audio but shorten the test by dispatching the last
    // verse ends. The normal player owns the queue and status transitions.
@@ -47,6 +48,7 @@ self.onmessage=({data:d})=>{
    const paused=await a.evaluate(n=>({src:n.src,time:n.currentTime,paused:n.paused}));
    assert.equal(paused.paused,true);
    const planRange=await f.locator('#db-plan-listening').innerText();
+   await openSettings(f);
    await f.locator('[data-view="chapter"]').click();
    assert.equal(await f.locator('#db-plan-compact').isVisible(),false);
    assert.equal(await f.locator('body.range-mode').count(),1);
@@ -59,7 +61,7 @@ self.onmessage=({data:d})=>{
    await playback(f,'Resume').click();
    console.log(width,'PASS OT defaults Compact; changing Chapter/Compact preserves exact range and paused clip');
    for(let i=1;i<=31;i++){
-    await d.getByText(new RegExp('Playing Gen 1:'+i+' · Darethehair')).waitFor({timeout:20000});
+    await d.getByText(new RegExp('Playing Gen 1:'+i+' · Darethehair')).waitFor({state:'attached',timeout:20000});
     await a.evaluate(n=>n.dispatchEvent(new Event('ended')));
    }
    await f.locator('#db-plan-listening').getByText(/Day audio 2 \/ /).waitFor({timeout:30000});
@@ -82,9 +84,11 @@ self.onmessage=({data:d})=>{
    const range=title.match(/Genesis 1:1–(\d+)/);assert.ok(range&&+range[1]<31,title);
    await plan.locator('#play-day').click({timeout:30000});
    await f.locator('#db-plan-compact').waitFor({timeout:30000});
-   await f.locator('#db-ot-listen').getByText(/Playing Gen 1:1 · Darethehair/).waitFor({timeout:30000});
+   await f.locator('#db-ot-listen').getByText(/Playing Gen 1:1 · Darethehair/).waitFor({state:'attached',timeout:30000});
+   assert.equal(await f.locator('#db-settings').evaluate(n=>n.open),false,'Healthy plan narration begins with Settings collapsed');
    assert.equal(await f.locator('#db-plan-compact .db-plan-verse').count(),+range[1]);
    await playback(f,'Pause').click();
+   await openSettings(f);
    await f.locator('[data-view="chapter"]').click();
    await f.locator('[data-view="compact"]').click();
    assert.equal(await f.locator('#db-plan-compact .db-plan-verse').count(),+range[1]);
@@ -106,11 +110,13 @@ self.onmessage=({data:d})=>{
    await f.locator('#db-plan-listening').getByText(/Day audio 1 \/ .*Matthew 1:1-25/).waitFor({timeout:30000});
    await p.waitForFunction(()=>{const d=document.querySelector('#reader').contentDocument;return d.querySelector('#audioPlay')?.textContent==='Pause'&&d.querySelector('#audioSummary')?.textContent.includes('Matthew 1:1')},{},{timeout:30000});
    assert.ok(ntRequests.some(u=>u.endsWith('/slot-02/Matt/001/001.opus')));
+   assert.equal(await f.locator('#db-settings').evaluate(n=>n.open),false,'Healthy NT day narration leaves Settings collapsed');
    assert.equal(await f.locator('#audioPassage').inputValue(),'Matthew 1:1-25');
    await f.locator('body.db-plan-compact').waitFor();
    assert.equal(await f.locator('#rangeReading .db-plan-verse').count(),25);
    await playback(f,'Pause').click();
    const ntAudio=await f.locator('#recordedAudio').evaluate(a=>({src:a.src,time:a.currentTime,paused:a.paused}));
+   await openSettings(f);
    await f.locator('[data-mode="chapter"]').click();
    assert.equal(await f.locator('#rangeView').isVisible(),true);
    await f.locator('[data-mode="compact"]').click();
@@ -134,9 +140,9 @@ self.onmessage=({data:d})=>{
      await q.goto(root+'#plans?scope=nt&order=canonical&start=2027-01-01&days=100&day=1');
      await q.frameLocator('#db-plan-frame').locator('#play-day').click({timeout:30000});
      const rf=q.frameLocator('#reader');await rf.locator('#db-plan-listening').waitFor({timeout:30000});
-     await rf.locator('#audioSummary').getByText(/Matthew 1:1/).waitFor({timeout:30000});
+     await rf.locator('#audioSummary').getByText(/Matthew 1:1/).waitFor({state:'attached',timeout:30000});
      await rf.locator('#recordedAudio').evaluate(a=>a.dispatchEvent(new Event('ended')));
-     await rf.locator('#audioStatus').getByText(/Playback finished.*Skipped/).waitFor({timeout:30000});
+     await rf.locator('#audioStatus').getByText(/Playback finished.*Skipped/).waitFor({state:'attached',timeout:30000});
      assert.match(await rf.locator('#db-plan-listening').innerText(),/Day audio 1 \/ /);
      await rf.locator('#db-plan-listening').getByRole('button',{name:'Return to plan'}).click();
      await q.frameLocator('#db-plan-frame').locator('#read').getByText('Mark day read',{exact:true}).waitFor({timeout:30000});

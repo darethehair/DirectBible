@@ -1,5 +1,9 @@
 # DirectBible changelog
 
+## [0.3.110] — 2027-01-01
+
+- Start scheduled and chronological plan passages with Settings collapsed, including day narration in both Testaments; keep preferences and manual access intact.
+
 ## [0.3.109] — 2027-01-01
 
 - Identify DirectBible founder Darethehair and welcome reuse of original application software under scoped MIT terms, preserving distinct source and asset licences. Reveal selected Dead Sea Scrolls passage results immediately instead of below the full passage list.

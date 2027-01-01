@@ -1234,10 +1234,18 @@ self.onmessage=({data:d})=>{
     const heading=p.frameLocator('#db-plan-frame').getByRole('link',{name:title,exact:true});
     await heading.waitFor({timeout:25000});
     assert.match(await heading.getAttribute('href'),route,'A plan heading must link the whole visible passage');
+    // An expanded preference must not force Settings open for plan passages.
+    await p.evaluate(()=>localStorage.setItem('directbible.controls.collapsed','false'));
     await heading.click();
     await p.waitForURL(route);
     if(scope==='ot')await reader.locator('body.range-mode').waitFor({timeout:25000});
     else await p.waitForFunction(()=>document.querySelector('#reader')?.contentWindow?.location.hash==='#range=Matthew%201%3A1-25',{},{timeout:25000});
+    const settings=reader.locator('#db-settings');
+    await settings.waitFor();
+    assert.equal(await settings.evaluate(n=>n.open),false);
+    assert.equal(await p.evaluate(()=>localStorage.getItem('directbible.controls.collapsed')),'false');
+    await settings.locator(':scope > summary').click();
+    assert.equal(await settings.evaluate(n=>n.open),true);
     await p.goBack();
     await heading.waitFor({timeout:25000});
    }

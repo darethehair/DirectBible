@@ -1,5 +1,9 @@
 # DirectBible OT/NT parity — active evidence matrix
 
+**Pending PLAN-01 v0.3.110:** Shared plan-entry Settings collapse in both native readers; retains manual access, local preferences and actionable narration remedies. Test links and day playback at desktop and phone widths; ordinary navigation remains unchanged.
+
+**Verified v0.3.109 (January 1):** Shared About route and local scoped MIT notice validated at 1280px and 390px after both OT and NT entry points and in disconnected offline package; six original dedication paragraphs retained. The DSS physical evidence browser now collapses its surviving-passage grid after selection and focuses the visible evidence, retains native witness/group routing and allows reopening; NT physical papyri already use a compact source-group selector, so no corresponding grid change is necessary. Tested actual Genesis 1:1 / 4Q7 navigation and parallel link locally and on published HTTPS. Initial misplaced About regression fixed in final-stage tests rather than skipping the assertion. [Exact bounded and Pages evidence](DEVELOPER-HANDOFF.md). No changes to any source or witness data, audio, rights or workflows.
+
 **Verified v0.3.100:** Full eligible NT papyri witness selection, contextual markers, four layers, source-only and parallel export, physical group and URL navigation, touch/hover and independent offline package; the source/witness inventory is independently derived. Distinguish absence-only from surviving groups and retain true book/witness-specific availability.
 
 
