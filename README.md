@@ -10,6 +10,8 @@
 
 Free Bible study · Desktop and mobile · Offline options
 
+Created and maintained by **Darethehair** with assistance from ChatGPT.
+
 **Current verified live version: v0.3.108** · [What's new](https://darethehair.github.io/DirectBible/CHANGELOG.md)
 
 </div>
@@ -65,4 +67,6 @@ Read the **[Translation Methodology and Principles](docs/TRANSLATION-METHODOLOGY
 
 DirectBible is the unified successor to [DGTBible](https://github.com/darethehair/DGTBible) and [DGTBible-OT](https://github.com/darethehair/DGTBible-OT). Recorded audio is maintained separately in [DirectBible-Audio](https://github.com/darethehair/DirectBible-Audio).
 
-Created by Darethehair with assistance from ChatGPT.
+## Authorship and reuse
+
+Forks and improvements are welcome. Independently authored application software is available under the scoped MIT terms in [Authorship and software licensing](LICENSE.md); preserve attribution and applicable notices. Scripture, derived data, photographs, recordings and other third-party components retain their own terms. Unofficial editions should be clearly identified.
