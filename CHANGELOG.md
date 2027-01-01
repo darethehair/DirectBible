@@ -1,5 +1,9 @@
 # DirectBible changelog
 
+## [0.3.109] — 2027-01-01
+
+- Identify DirectBible founder Darethehair and welcome reuse of original application software under scoped MIT terms, preserving distinct source and asset licences. Reveal selected Dead Sea Scrolls passage results immediately instead of below the full passage list.
+
 ## [0.3.108] — 2027-01-01
 
 - Restore editable Study text layers in both Testaments, with all four on when entering Study and one shared layer selection for NT/papyrus and OT/DSS comparisons. Keep native MT/LXX-only and Great Isaiah Scroll selection, chapter and Compact behavior, and shareable routes. Shorten the automatic voice command label and add a deliberate, accessible Listen arrow on Home and both reader toolbars; retain one-shot listening, review, timeout and narration safety.

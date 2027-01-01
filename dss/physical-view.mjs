@@ -29,6 +29,7 @@ function style(host){
  #db-dss-browser label{display:flex;align-items:center;gap:.3rem;max-width:100%}#db-dss-browser select{max-width:100%;min-width:0}
  #db-dss-browser .db-dss-group{border:1px solid var(--line);padding:.75rem;border-radius:.6rem;overflow-wrap:anywhere}
  #db-dss-browser .db-dss-passage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr));gap:.3rem}
+ #db-dss-browser h2[tabindex="-1"]{scroll-margin-top:5rem}
  #db-dss-browser a{color:var(--accent)}#db-dss-browser .db-dss-meta{font-size:.85em}
  `;host.ownerDocument.head.append(n);
 }
@@ -58,20 +59,21 @@ export async function mountPhysicalDss(host,{query=new URLSearchParams(),onRoute
  host.append(stats,m('p','Composition types in this inventory: '+witnessTypeCounts(witnesses)+'. Selected biblical passages in ritual texts are distinguished from continuous scrolls. Classification does not authenticate every fragment.'));
  if(witness.value)host.append(renderWitnessDetails(m('details'),witness.value));
  const archive=m('p');const link=m('a','Explore the Israel Antiquities Authority archive');link.href='https://www.deadseascrolls.org.il/explore-the-archive/';link.target='_blank';link.rel='noopener noreferrer';archive.append(link,' · Use the displayed witness and physical fragment/column identifiers to find the original catalogue entries.');host.append(archive);
- const refs=m('details');refs.append(m('summary','Find surviving passages ('+(witness.value?surviving.filter(id=>i.verses[id].some(g=>g.surviving&&g.witness===witness.value)).length:surviving.length)+')'));refs.open=!witness.value;
+ const selectedRef=query.get('ref'),matches=selectedRef&&i.verses[selectedRef]||[];
+ let resultHeading;
+ const refs=m('details');refs.append(m('summary','Find surviving passages ('+(witness.value?surviving.filter(id=>i.verses[id].some(g=>g.surviving&&g.witness===witness.value)).length:surviving.length)+')'));refs.open=!witness.value&&!matches.length;
  const grid=m('div');grid.className='db-dss-passage-grid';const selectable=surviving.filter(id=>!witness.value||i.verses[id].some(g=>g.witness===witness.value&&g.surviving));
  for(const id of selectable){
-   const b=m('button',nativeName(id));b.type='button';b.onclick=()=>{if(witness.value)route({book:book.value,witness:witness.value,ref:id,group:''});else route({book:book.value,witness:'',ref:id,group:''})};grid.append(b)
+   const b=m('button',nativeName(id));b.type='button';b.setAttribute('aria-pressed',String(id===selectedRef));b.onclick=()=>{if(witness.value)route({book:book.value,witness:witness.value,ref:id,group:''});else route({book:book.value,witness:'',ref:id,group:''})};grid.append(b)
  }
  refs.append(grid);host.append(refs);
- const selectedRef=query.get('ref'),matches=selectedRef&&i.verses[selectedRef]||[];
  if(!witness.value){
-  if(matches.length){host.append(m('h2',nativeName(selectedRef)));for(const g of matches){const b=m('button',witnessOptionLabel(g.witness)+' · '+(g.surviving?'surviving evidence':'no identifiable surviving letters'));b.type='button';b.onclick=()=>route({book:book.value,witness:g.witness,group:g.id});host.append(b)}}
+  if(matches.length){resultHeading=m('h2',nativeName(selectedRef)+' · manuscript evidence');host.append(resultHeading);for(const g of matches){const b=m('button',witnessOptionLabel(g.witness)+' · '+(g.surviving?'surviving evidence':'no identifiable surviving letters'));b.type='button';b.onclick=()=>route({book:book.value,witness:g.witness,group:g.id});host.append(b)}}
  }else{
   const data=await corpus.witness(witness.value);if(tick!==serial||host.hidden)return;
   const groups=data.groups;const selectedGroups=selectedRef?groups.filter(g=>g.mt===selectedRef):groups;
   const wanted=query.get('group')||selectedGroups[0]?.id||groups[0]?.id,idx=Math.max(0,groups.findIndex(g=>g.id===wanted)),g=groups[idx];if(!g)return;
-  const nav=m('div');nav.className='db-dss-toolbar';host.append(m('h2',witness.value+' · native physical order'),nav);
+  const nav=m('div');nav.className='db-dss-toolbar';resultHeading=m('h2',witness.value+' · native physical order');host.append(resultHeading,nav);
   const select=m('select');select.id='db-dss-physical-group';select.setAttribute('aria-label','Physical group in manuscript order');for(const [pos,record] of groups.entries()){
     const o=m('option',(pos+1)+'. '+record.fragment+' · lines '+record.lines.join(',')+' · '+(record.mt?nativeName(record.mt):record.book==='UNASSIGNED'?'unassigned text '+record.ref:record.book+' '+record.ref));o.value=record.id;select.append(o)
   }
@@ -82,4 +84,7 @@ export async function mountPhysicalDss(host,{query=new URLSearchParams(),onRoute
   host.append(m('p','Physical group '+(idx+1)+' of '+groups.length+' · stable ID '+g.id));
  }
  const credit=m('p',i.credits+' ');const source=m('a','Source and modifications');source.href=new URL('source.json',import.meta.url).href;source.target='_blank';source.rel='noopener noreferrer';const license=m('a','CC BY-NC 4.0');license.href='https://creativecommons.org/licenses/by-nc/4.0/';license.target='_blank';license.rel='noopener noreferrer';credit.append(source,' · ',license);host.append(credit);
+ // A passage click used to render its results beneath hundreds of buttons.
+ // Keep the picker available but reveal and focus the result for keyboard/touch.
+ if(resultHeading&&(matches.length||query.has('group'))){resultHeading.tabIndex=-1;resultHeading.focus({preventScroll:true});resultHeading.scrollIntoView({block:'start'});}
 }
