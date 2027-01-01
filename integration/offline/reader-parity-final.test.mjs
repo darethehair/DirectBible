@@ -36,7 +36,7 @@ export async function verifyFinalReaderParity(browser,root){
     await toolbar.getByRole('button',{name:'Narrate',exact:true}).waitFor();
     await toolbar.getByRole('button',{name:'Listen for voice commands',exact:true}).waitFor();
     const labels=await toolbar.locator('button:visible').evaluateAll(buttons=>buttons.map(b=>b.getAttribute('aria-label')||b.textContent.trim()));
-    assert.deepEqual(labels,['Previous passage','Home','Picker','Narrate','Listen for voice commands','Switch to Compact reading mode','Focus reading','Next passage'],name);
+    assert.deepEqual(labels,['Previous passage','Home','Picker','Narrate','Listen for voice commands','Open voice commands','Switch to Compact reading mode','Focus reading','Next passage'],name);
     // User-visible branding and labels only, never native identifiers or witness data.
     const lookup=frame.getByRole('textbox',{name:'Passage lookup',exact:true}).or(frame.getByRole('searchbox',{name:'Passage lookup',exact:true}));
     assert.equal(await lookup.count(),1,name+' shared accessible lookup label');
@@ -70,7 +70,7 @@ export async function verifyFinalReaderParity(browser,root){
     if(name==='NT'){
      for(const id of ['#chapterView','#rangeView']){
       const labels=frame.locator(id+' .layer-toggles label');
-      assert.equal(await labels.filter({hasText:'Direct translation'}).count(),1);
+      assert.equal(await labels.filter({hasText:'Direct English'}).count(),1);
       assert.equal(await labels.filter({hasText:/^\s*DGT\s*$/}).count(),0);
       assert.equal(await frame.locator(id+' input[data-layer="dgt"]').count(),1,'native layer identity preserved');
      }

@@ -164,11 +164,34 @@ for(const width of [1280,390]){
    await dlg.locator('#db-vc-auto').setChecked(auto);await dlg.locator('#db-vc-stop').click()}
  };
  const playCount=()=>p.evaluate(()=>window.__voiceTest.plays.length);
+ // Direct access deliberately avoids the microphone even with auto-run and
+ // an installed model. Use the same adjacent, accessible pair from Home,
+ // NT and OT, with actual keyboard activation and focus restoration.
+ const openViaArrow=async(fromHome=false,keyboard=false)=>{
+  const arrowId=fromHome?'db-vc-home-options':'db-vc-quick-options';
+  const arrow=fromHome?p.locator('#'+arrowId):f.locator('#'+arrowId);
+  await arrow.waitFor();
+  const geo=await arrow.evaluate(n=>{const b=n.previousElementSibling,r=n.getBoundingClientRect(),m=b.getBoundingClientRect();return {label:n.getAttribute('aria-label'),popup:n.getAttribute('aria-haspopup'),main:b.id,w:r.width,h:r.height,left:r.left,top:r.top,right:r.right,bottom:r.bottom,mr:m.right,mt:m.top,mb:m.bottom,viewport:n.ownerDocument.documentElement.clientWidth}});
+  assert.equal(geo.label,'Open voice commands');assert.equal(geo.popup,'dialog');
+  assert.equal(geo.main,fromHome?'db-vc-home-listen':'db-vc-quick-listen');
+  assert.ok(geo.w>=43&&geo.h>=43&&Math.abs(geo.left-geo.mr)<=1&&Math.abs(geo.top-geo.mt)<=1&&Math.abs(geo.bottom-geo.mb)<=1&&geo.right<=geo.viewport+1,JSON.stringify(geo));
+  const before=await p.evaluate(()=>({mic:window.__voiceTest.micRequests,hash:location.hash,plays:window.__voiceTest.plays.length}));
+  if(keyboard){await arrow.focus();await arrow.press('Enter')}else await arrow.click();
+  await dlg.waitFor();await p.waitForFunction(()=>!document.querySelector('#db-vc-record').disabled);
+  assert.ok(await dlg.locator('#db-vc-auto').isChecked());
+  assert.equal((await dlg.locator('label:has(#db-vc-auto)').innerText()).trim(),'Run voice commands automatically');
+  assert.equal(await compact.isVisible(),false);
+  assert.deepEqual(await p.evaluate(()=>({mic:window.__voiceTest.micRequests,hash:location.hash,plays:window.__voiceTest.plays.length})),before);
+  await dlg.locator('#db-vc-close').click();await dlg.waitFor({state:'hidden'});
+  await p.waitForFunction(id=>{const n=document.getElementById(id)||document.getElementById('reader')?.contentDocument?.getElementById(id);return n&&n.ownerDocument.activeElement===n},arrowId);
+ };
  const expectPlay=async(n,check)=>{await p.waitForFunction(n=>window.__voiceTest.plays.length===n,n,{timeout:40000});const e=await p.evaluate(()=>window.__voiceTest.plays.at(-1));check(e);assert.equal(e.stopped,e.micRequests,'Microphone stopped before dispatch');console.log('PASS',width,e.hash,e.label,e.passage)};
  await say('Narrate John 3:16.',true,true);await expectPlay(1,e=>{assert.equal(e.passage,'John 3:16');assert.match(e.hash,/#nt\/john\/3\/16(?:\?|$)/)});
+ await openViaArrow(false,true);
  await say('Play John 3 16',false,true);await expectPlay(2,e=>assert.equal(e.passage,'John 3:16'));
  await say('Play',false,true);await expectPlay(3,e=>assert.equal(e.label,'Narrate'));
  await say('Play Genesis 1:2-4',false,true);await expectPlay(4,e=>{assert.match(e.hash,/#ot\/genesis\/1\/2-4/);assert.deepEqual(e.mtRows,['mt/wlc/Gen/1/2','mt/wlc/Gen/1/3','mt/wlc/Gen/1/4'])});
+ await openViaArrow();
  await say('Narrate John 3:36-4:2',false,true);await expectPlay(5,e=>{assert.equal(e.passage,'John 3:36-4:2');assert.deepEqual(e.ntRows,['john/3/36','john/4/1','john/4/2'])});
  // Invalid spoken destination must remain unexecuted and explain the problem.
  await say('Narrate John 99:99',false,true);await p.waitForFunction(()=>document.querySelector('#db-vc-preview').textContent.includes('Chapter does not exist'));assert.equal(await playCount(),5);assert.ok(await dlg.locator('#db-vc-run').isDisabled());await dlg.locator('#db-vc-close').click();
@@ -203,10 +226,14 @@ for(const width of [1280,390]){
  await p.evaluate(()=>window.__voiceTest.words='Play');
  await f.locator('#db-vc-quick-listen').click();await compact.waitFor();await quickStop.waitFor();assert.equal(await dlg.isVisible(),false);await p.locator('#db-vc-quick-cancel').click();await compact.waitFor({state:'hidden'});assert.equal(await playCount(),13);assert.equal(await p.evaluate(()=>window.__voiceTest.stopped===window.__voiceTest.micRequests),true);
  await readerSettings();assert.ok(await dlg.locator('#db-vc-text').isVisible());await dlg.locator('#db-vc-close').click();await dlg.waitFor({state:'hidden'});
+ // Choosing the explicit dialog arrow during a quick capture cancels it,
+ // releases the microphone, and must not submit the recognized words.
+ await f.locator('#db-vc-quick-listen').click();await quickStop.waitFor();
+ await openViaArrow();assert.equal(await playCount(),13);assert.equal(await p.evaluate(()=>window.__voiceTest.stopped===window.__voiceTest.micRequests),true);
  // A nonmodal capture must not survive explicit passage navigation.
  await f.locator('#db-vc-quick-listen').click();await quickStop.waitFor();await p.evaluate(()=>{location.hash='#nt/john/1/17'});await compact.waitFor({state:'hidden'});await p.waitForURL(/#nt\/john\/1\/17(?:\?|$)/);assert.equal(await playCount(),13);assert.equal(await p.evaluate(()=>window.__voiceTest.stopped===window.__voiceTest.micRequests),true);
  // Home also uses the nonmodal entry once the broader opt-in is saved.
- await f.locator('#db-home-top').click();await p.locator('#db-vc-home-listen').waitFor();await say('Play John 1:1',true,true);await expectPlay(14,e=>assert.equal(e.passage,'John 1:1'));
+ await f.locator('#db-home-top').click();await p.locator('#db-vc-home-listen').waitFor();await openViaArrow(true,true);await say('Play John 1:1',true,true);await expectPlay(14,e=>assert.equal(e.passage,'John 1:1'));
  // No capture during narration; the physical button is required.
  await f.locator('#db-audio-quick').evaluate(n=>{n.setAttribute('aria-label','Pause narration');const a=n.ownerDocument.createElement('audio');Object.defineProperty(a,'paused',{get:()=>false});Object.defineProperty(a,'ended',{get:()=>false});n.ownerDocument.body.append(a)});const before=await p.evaluate(()=>window.__voiceTest.micRequests);await f.locator('#db-vc-quick-listen').click();await dlg.waitFor();await dlg.getByText('Pause narration before using the microphone.',{exact:true}).waitFor();assert.equal(await p.evaluate(()=>window.__voiceTest.micRequests),before);await dlg.locator('#db-vc-close').click();
  console.log('PASS hands-free recognition fixture',width);
@@ -232,7 +259,9 @@ export async function verifyQuickFallbacks(browser,root){
     }});
    });
    const p=await c.newPage(),dlg=p.locator('#db-voice-command'),quick=p.locator('#db-vc-quick-status'),home=p.locator('#db-vc-home-listen');
-   await p.goto(root,{waitUntil:'domcontentloaded'});await home.click();await dlg.waitFor();await dlg.getByText('Enable voice commands (35 MB download)',{exact:true}).waitFor();assert.equal(await quick.isVisible(),false);assert.equal(await p.evaluate(()=>window.__vcFallback.requests),0);
+   await p.goto(root,{waitUntil:'domcontentloaded'});
+   await p.locator('#db-vc-home-options').click();await dlg.waitFor();await dlg.getByText('Enable voice commands (35 MB download)',{exact:true}).waitFor();assert.equal(await quick.isVisible(),false);assert.equal(await p.evaluate(()=>window.__vcFallback.requests),0);await dlg.locator('#db-vc-close').click();await dlg.waitFor({state:'hidden'});
+   await home.click();await dlg.waitFor();await dlg.getByText('Enable voice commands (35 MB download)',{exact:true}).waitFor();assert.equal(await quick.isVisible(),false);assert.equal(await p.evaluate(()=>window.__vcFallback.requests),0);
    await dlg.locator('#db-vc-close').click();await dlg.waitFor({state:'hidden'});
    // Intentional Home tools entry shows the full dialogue even with automatic on.
    await p.locator('#open-resources').click();await p.locator('#db-resources #db-voice-command-launch').click();await dlg.waitFor();assert.equal(await quick.isVisible(),false);assert.equal(await p.evaluate(()=>window.__vcFallback.requests),0);await dlg.locator('#db-vc-close').click();await dlg.waitFor({state:'hidden'});

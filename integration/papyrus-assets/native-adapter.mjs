@@ -49,12 +49,25 @@ export function mountNativePapyrus({document:doc=globalThis.document,query=null,
   state={...state,name:mode!=='base'&&isPapyrusWitness(name)?name:'',mode:mode!=='base'&&isPapyrusWitness(name)?(mode==='only'?'only':'parallel'):'base'};
   explicit=!!state.name;reflect(true);queue();
  }
- function setLayers(layers){state={...state,layers:[...new Set(layers.filter(x=>papyrusLayers.includes(x)))]};reflect(true);queue();}
+ // Study, Chapter and Verses share the canonical NT checkbox identities.
+ // Compact reads the same single text selected by its native Text picker,
+ // without overwriting the user's multi-layer settings.
+ function linkedLayers(){
+  if(visible(doc.getElementById('compactView')))return [doc.getElementById('db-compact-text')?.value||'direct'];
+  if(visible(doc.getElementById('chronologicalView')))return ['direct'];
+  const map={original:'greek',transliteration:'translit',literal:'literal',direct:'dgt'};
+  const inputs=papyrusLayers.map(k=>doc.querySelector('input[data-layer="'+map[k]+'"]'));
+  return inputs.every(Boolean)?papyrusLayers.filter((_,i)=>inputs[i].checked):null;
+ }
+ function syncLinkedLayers(){
+  const layers=linkedLayers();if(!layers||layers.join(',')===state.layers.join(','))return;
+  state={...state,layers};reflect();
+ }
  function mountControls(){
   if(controls?.box.isConnected)return;
-  controls=createPapyrusControls(doc,{onSelect:choose,onLayers:setLayers});
-  // A narrow independent controls box near the passage selector, outside the
-  // native layer controls. No visibility if there is no manuscript evidence.
+  controls=createPapyrusControls(doc,{onSelect:choose,sharedLayers:true});
+  // Select the witness here; text layers are controlled by the reader's
+  // existing layer controls so both columns always show the same layers.
   const lookup=doc.querySelector('main .lookup');if(lookup)lookup.append(controls.box);
   else{const host=doc.querySelector('main')??doc.body;host.prepend(controls.box);}
  }
@@ -82,7 +95,7 @@ export function mountNativePapyrus({document:doc=globalThis.document,query=null,
   panel.append(el(doc,'p',message??(refs.length===1?'No surviving identifiable text from '+name+' at '+nativeLabel(refs[0])+'.':'No surviving identifiable text from '+name+' in this selection.')));panel.lastElementChild.className='db-papyrus-empty';
  }
  async function refresh(){
-  if(destroyed)return;mountControls();const token=++serial,targets=nativePapyrusTargets(doc),refs=refsOf(targets),selected=stable();
+  if(destroyed)return;mountControls();syncLinkedLayers();const token=++serial,targets=nativePapyrusTargets(doc),refs=refsOf(targets),selected=stable();
   let index,choices=[],data=null,error='';
   try{index=await corpus.index();choices=await corpus.choices(refs);if(state.mode!=='base'&&state.name)data=await corpus.witness(state.name);}
   catch(e){error=e?.message??'Papyrus data unavailable';}
@@ -126,11 +139,11 @@ export function mountNativePapyrus({document:doc=globalThis.document,query=null,
  function routeEvent(e){if(e.detail?.query!==undefined){setRoute(e.detail.query);return;}if(doc.documentElement.dataset.dbPapyrusRoute!==undefined){setRoute(doc.documentElement.dataset.dbPapyrusRoute);delete doc.documentElement.dataset.dbPapyrusRoute;}}
  function setRoute(raw){const next=papyrusState(raw);if(JSON.stringify(next)===stable())return;state=next;explicit=!!next.name;doc.documentElement.dataset.dbPapyrusReady='false';reflect();queue();}
  doc.addEventListener('db-ancient-witness-select',selectEvent);doc.addEventListener('directbible-papyrus-route',routeEvent);
- doc.addEventListener('directbible-route-settled',routeEvent);
+ doc.addEventListener('directbible-route-settled',queue);
  // Native passage selector updates aren't always reflected by mutations to the
  // current source card (chapter anchor changes), so observe direct changes too.
  doc.addEventListener('change',queue);doc.addEventListener('db-compact-text-painted',queue);
- const result={setRoute,state:()=>({...state,layers:[...state.layers]}),refresh:queue,select:choose,destroy(){destroyed=true;serial++;observer.disconnect();clear();controls?.box.remove();doc.removeEventListener('db-ancient-witness-select',selectEvent);doc.removeEventListener('directbible-papyrus-route',routeEvent);doc.removeEventListener('directbible-route-settled',routeEvent);doc.removeEventListener('change',queue);doc.removeEventListener('db-compact-text-painted',queue);adapters.delete(doc);}};
+ const result={setRoute,state:()=>({...state,layers:[...state.layers]}),refresh:queue,select:choose,destroy(){destroyed=true;serial++;observer.disconnect();clear();controls?.box.remove();doc.removeEventListener('db-ancient-witness-select',selectEvent);doc.removeEventListener('directbible-papyrus-route',routeEvent);doc.removeEventListener('directbible-route-settled',queue);doc.removeEventListener('change',queue);doc.removeEventListener('db-compact-text-painted',queue);adapters.delete(doc);}};
  adapters.set(doc,result);reflect();observe();queue();return result;
 }
 // External module script injected into the native iframe. The root can also

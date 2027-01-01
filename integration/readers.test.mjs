@@ -27,6 +27,7 @@ import {verifyGreekScripts} from './greek-script-browser.test.mjs';
 import {verifyEnglishFonts} from './english-font-browser.test.mjs';
 import {verifyReaderLayout} from './reader-layout.test.mjs';
 import {verifyVoiceCommands} from './voice-command-browser.test.mjs';
+import {verifyStudyLayers} from './study-layers-browser.test.mjs';
 import {chromium} from "playwright";
 import assert from "node:assert/strict";
 import {readFileSync,copyFileSync,mkdirSync} from "node:fs";
@@ -54,6 +55,7 @@ try {
  if(level==='full')await verifyEnglishFonts(browser,root);
  if(level==='full')await verifyReaderLayout(browser,root);
  if(level!=='feature')await verifyVoiceCommands(browser,root);
+ if(level!=='feature')await verifyStudyLayers(browser,root);
  if(level!=='feature')await verifyOfficialStreams(browser,root);
  if(level!=='feature')await verifyRecordedMTPilot(browser,root);
  if(level!=='feature')await verifyPausedWitness(browser,root);
@@ -1082,7 +1084,7 @@ self.onmessage=({data:d})=>{
     await cp.goto(root+'#'+route+'?view=compact'+(nt?'':'&reading=parallel'));
     await select.waitFor({timeout:60000});
     assert.equal(await select.inputValue(),'direct');
-    assert.deepEqual(await select.locator('option').allTextContents(),['Direct translation','Original','Transliteration','Literal English']);
+    assert.deepEqual(await select.locator('option').allTextContents(),['Direct English','Original','Transliteration','Literal English']);
     assert.ok(!(await layers.isVisible()),'Compact must hide multi-layer controls');
     await prose.getByText(/In the beginning/).first().waitFor({timeout:60000});
     const originalPrefs=await layers.isChecked();
@@ -1491,7 +1493,7 @@ self.onmessage=({data:d})=>{
    assert.ok(layout.overflow<=1,JSON.stringify(layout));
    assert.equal(layout.previous,"←");assert.equal(layout.next,"→");
    assert.ok(layout.previousHeight>=44&&layout.nextHeight>=44);
-   assert.deepEqual(layout.buttons,['Previous passage','Home','Picker','Narrate','Listen for voice commands','Switch to Study reading mode','Focus reading','Next passage']);
+   assert.deepEqual(layout.buttons,['Previous passage','Home','Picker','Narrate','Listen for voice commands','Open voice commands','Switch to Study reading mode','Focus reading','Next passage']);
    assert.equal(layout.repeated,false);
    const box=linkPage.frameLocator("#reader").locator("#db-settings");
    if(await box.evaluate(n=>n.open))await box.locator(':scope > summary').click();
@@ -2263,7 +2265,8 @@ with zipfile.ZipFile(sys.argv[1]) as z:
  assert.equal(await frame.locator(".db-ot-layer-grid > fieldset:visible").count(),3);
  await dssToggle.check();await dssReading.waitFor({state:"visible"});
  assert.equal(await dssReading.getByRole("checkbox").count(),4);
- assert.equal(await frame.locator(".db-ot-layer-grid > fieldset:visible").count(),4);
+ assert.equal(await frame.locator(".db-ot-layer-grid > fieldset:visible").count(),2);
+ assert.equal(await dssReading.locator("legend").textContent(),"Text layers");
  const dssPicker=reading.locator("#db-dss-witness");
  await dssPicker.locator('option[value="4Q7"]').waitFor({state:"attached"});await dssPicker.selectOption("4Q7");
  assert.equal(await frame.locator(".db-ot-lookup-meta #copy-passage-link").count(),1);
@@ -2279,7 +2282,7 @@ with zipfile.ZipFile(sys.argv[1]) as z:
    assert.ok(Math.abs(geometry.card.x-geometry.overview.x)<=2&&Math.abs(geometry.card.width-geometry.overview.width)<=2,"OT overview alignment at "+width+"px: "+JSON.stringify(geometry));
    assert.ok(geometry.form.x>=0&&geometry.form.x+geometry.form.width<=geometry.viewport+1,"OT form outside viewport");
    assert.equal(geometry.groups.length,2);
-   assert.ok(geometry.groups.every(w=>w>0),"Both scripture layer groups remain visible");
+   assert.ok(geometry.groups.every(w=>w===0),"Redundant MT/LXX layer controls are hidden during DSS comparison");
    assert.ok(geometry.reading.width>0&&geometry.reading.x>=0&&geometry.reading.x+geometry.reading.width<=geometry.viewport+1,"Reading view group outside viewport");
    assert.ok(geometry.dss.width>0&&geometry.dss.x>=0&&geometry.dss.x+geometry.dss.width<=geometry.viewport+1,"DSS witness group outside viewport");
  }

@@ -1,6 +1,6 @@
 import {papyrusLayers,layerLabels} from './state.mjs';
 const el=(d,t,text)=>{const n=d.createElement(t);if(text!==undefined)n.textContent=text;return n};
-export function createPapyrusControls(doc,{onSelect=()=>{},onLayers=()=>{}}={}){
+export function createPapyrusControls(doc,{onSelect=()=>{},onLayers=()=>{},sharedLayers=false}={}){
  const box=el(doc,'fieldset');box.className='db-papyrus-controls';box.id='db-nt-papyrus-controls';box.hidden=true;
  box.append(el(doc,'legend','Reading view · ancient witnesses'));
  const mode=el(doc,'select');mode.id='db-papyrus-mode';mode.setAttribute('aria-label','Reading witness view');
@@ -10,7 +10,7 @@ export function createPapyrusControls(doc,{onSelect=()=>{},onLayers=()=>{}}={}){
  const wl=el(doc,'label','Manuscript ');wl.append(witness);box.append(wl);
  const levels=el(doc,'div');levels.setAttribute('role','group');levels.setAttribute('aria-label','Papyrus text layers');const picks={};
  for(const k of papyrusLayers){const l=el(doc,'label'),c=el(doc,'input');c.type='checkbox';c.value=k;picks[k]=c;l.append(c,' '+layerLabels[k]);levels.append(l);c.onchange=()=>onLayers(papyrusLayers.filter(x=>picks[x].checked));}
- box.append(levels);
+ if(!sharedLayers)box.append(levels);
  const status=el(doc,'p');status.className='db-papyrus-status';status.setAttribute('role','status');box.append(status);
  mode.onchange=()=>onSelect(witness.value,mode.value);witness.onchange=()=>onSelect(witness.value,mode.value==='base'?'parallel':mode.value);
  function update(state,choices,message=''){

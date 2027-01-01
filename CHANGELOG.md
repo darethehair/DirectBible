@@ -1,5 +1,9 @@
 # DirectBible changelog
 
+## [0.3.108] — 2027-01-01
+
+- Restore editable Study text layers in both Testaments, with all four on when entering Study and one shared layer selection for NT/papyrus and OT/DSS comparisons. Keep native MT/LXX-only and Great Isaiah Scroll selection, chapter and Compact behavior, and shareable routes. Shorten the automatic voice command label and add a deliberate, accessible Listen arrow on Home and both reader toolbars; retain one-shot listening, review, timeout and narration safety.
+
 ## [0.3.107] — 2026-12-31
 
 - With automatic voice commands enabled, Listen on Home and either reader begins one command in a compact, nonmodal status; the toolbar shows active state with Stop listening and Cancel. The full Voice commands dialog remains reachable from Settings and Tools & Resources and appears for setup, review, or actionable errors.
