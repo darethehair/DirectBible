@@ -348,6 +348,17 @@ function dbInstallStudyLayers(){
  let lastMode=mode(),settling=!!routePending,box=null;
  const explicit=nt&&routePending?.display?.layers?.nt!==null&&routePending?.display?.layers?.nt!==undefined;
  const picks={};
+ // The reader card and layer options can be ready before the rooted URL's
+ // asynchronous restoration finishes. A deliberate checkbox edit in that
+ // new document takes precedence over the pending URL for that one layer;
+ // do not overwrite the user's action, nor lose the URL's other selections.
+ function retainPendingLayerEdit(edition,key,checked){
+  const pending=routePending;
+  if(pending?.key!==(nt?'nt':'ot')||pending.oldDoc===d||!Array.isArray(pending.display?.layers?.[edition]))return;
+  const wanted=new Set(pending.display.layers[edition]);
+  if(checked)wanted.add(key);else wanted.delete(key);
+  pending.display.layers[edition]=routeLayerNames.filter(k=>wanted.has(k));
+ }
  if(!nt)for(const edition of ['mt','lxx']){const label=native(edition,'direct')?.closest('label');if(label){for(const node of [...label.childNodes])if(node.nodeType===3)node.remove();label.append(' Direct English')}}
  if(nt){
   const host=d.querySelector('.lookup');
@@ -356,7 +367,8 @@ function dbInstallStudyLayers(){
   const legend=d.createElement('legend');legend.textContent='Text layers';box.append(legend);
   for(const [key,label] of Object.entries({original:'Original',transliteration:'Transliteration',literal:'Literal English',direct:'Direct English'})){
    const l=d.createElement('label'),cb=d.createElement('input');cb.type='checkbox';cb.dataset.dbStudyLayer=key;picks[key]=cb;l.append(cb,' '+label);box.append(l);
-   cb.addEventListener('change',()=>{
+   cb.addEventListener('change',e=>{
+    if(e.isTrusted)retainPendingLayerEdit('nt',key,cb.checked);
     const input=native('nt',key);
     if(input&&input.checked!==cb.checked){input.checked=cb.checked;input.dispatchEvent(new win.Event('change',{bubbles:true}))}
     render();
@@ -367,10 +379,12 @@ function dbInstallStudyLayers(){
   css.textContent='#db-nt-study-layers{border:1px solid var(--line);border-radius:.5rem;margin:.55rem 0;padding:.35rem .65rem .45rem;min-width:0}#db-nt-study-layers[hidden],#studyView [data-db-layer-hidden]{display:none!important}#db-nt-study-layers legend{font:650 .84rem system-ui;padding:0 .2rem}#db-nt-study-layers label{display:inline-flex;align-items:center;gap:.3rem;margin:.2rem .7rem .2rem 0;min-height:32px;font:.83rem system-ui;color:var(--ink,currentColor)}@media(max-width:650px){#db-nt-study-layers label{min-height:44px}}';
   d.head.append(css);
  }
- function setAll(){
+ function selectedNativeEditions(){
   const reading=nt?null:(d.querySelector('#db-reading-witnesses:not([hidden])')||d.querySelector('#db-dss-reading-witnesses:not([hidden])')||d.getElementById('db-native-reading-witnesses'));
-  const editions=nt?['nt']:['mt','lxx'].filter(k=>reading?!!reading.querySelector('#db-reading-'+k+',#db-dss-reading-'+k+',#db-native-reading-'+k)?.checked:(d.getElementById('reading-mode')?.value!==(k==='mt'?'lxx':'mt')));
-  for(const edition of editions)for(const key of routeLayerNames){
+  return nt?['nt']:['mt','lxx'].filter(k=>reading?!!reading.querySelector('#db-reading-'+k+',#db-dss-reading-'+k+',#db-native-reading-'+k)?.checked:(d.getElementById('reading-mode')?.value!==(k==='mt'?'lxx':'mt')));
+ }
+ function setAll(){
+  for(const edition of selectedNativeEditions())for(const key of routeLayerNames){
    const input=native(edition,key);
    if(input&&!input.checked){input.checked=true;input.dispatchEvent(new win.Event('change',{bubbles:true}))}
   }
@@ -402,7 +416,22 @@ function dbInstallStudyLayers(){
  }
  const obs=new win.MutationObserver(()=>sync());
  for(const b of modes)obs.observe(b,{attributes:true,attributeFilter:nt?['class']:['aria-pressed']});
- d.addEventListener('change',e=>{if(e.target.matches(nt?'input[data-layer]':'input[data-toggle]'))render()});
+ d.addEventListener('change',e=>{
+  if(!nt&&e.isTrusted&&e.target.matches('#db-dss-controls input[type=checkbox]')&&routeLayerNames.includes(e.target.value)){
+   for(const edition of selectedNativeEditions())retainPendingLayerEdit(edition,e.target.value,e.target.checked);
+  }
+  if(!e.target.matches(nt?'input[data-layer]':'input[data-toggle]'))return;
+  if(e.isTrusted){
+   if(nt){
+    const key=routeLayerNames.find(k=>layerKeys[k]===e.target.dataset.layer);
+    if(key)retainPendingLayerEdit('nt',key,e.target.checked);
+   }else{
+    const [edition,key]=e.target.dataset.toggle.split('.');
+    if(['mt','lxx'].includes(edition)&&routeLayerNames.includes(key))retainPendingLayerEdit(edition,key,e.target.checked);
+   }
+  }
+  render();
+ });
  d.addEventListener('directbible-route-settled',()=>{settling=false;lastMode=mode();initial()});
  win.addEventListener('pagehide',()=>obs.disconnect(),{once:true});
  if(!routePending)initial();else render();

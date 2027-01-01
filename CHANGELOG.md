@@ -3,6 +3,7 @@
 ## [0.3.108] — 2027-01-01
 
 - Restore editable Study text layers in both Testaments, with all four on when entering Study and one shared layer selection for NT/papyrus and OT/DSS comparisons. Keep native MT/LXX-only and Great Isaiah Scroll selection, chapter and Compact behavior, and shareable routes. Shorten the automatic voice command label and add a deliberate, accessible Listen arrow on Home and both reader toolbars; retain one-shot listening, review, timeout and narration safety.
+- Preserve deliberate layer selections while a rooted passage is still being restored; update papyrus layer visibility immediately without reloading witness text or photographs.
 
 ## [0.3.107] — 2026-12-31
 

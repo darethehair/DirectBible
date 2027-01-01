@@ -264,6 +264,11 @@ export async function verifyIsaiahScroll(browser,root){
    }
    await frame.locator('.db-dss-supplement:visible [data-dss-layer="literal"]').first().waitFor({state:'hidden'});
    assert.ok(await scrollLiteral.isChecked(),'Great Isaiah Scroll retains its independent literal layer');
+   // Native layer changes can replace the card while the checkbox has
+   // scrolled the viewport back to the settings. The separately lazy-loaded
+   // Scroll column needs to be brought into view again on a phone before
+   // requiring that its actual text layer is painted.
+   await bring(four);
    await four.locator('[data-isaiah-layer="literal"]').waitFor();
    await sharedLiteral.check();
    for(const edition of ['mt','lxx'])await native(edition).first().locator('div[data-layer="literal"]').waitFor();

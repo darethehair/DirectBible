@@ -7,7 +7,7 @@ const expectedAll=keys.join(',');
 function q(page,key,value){return page.waitForFunction(([k,v])=>new URLSearchParams(location.hash.split('?')[1]||'').get(k)===v,[key,value],{timeout:30000})}
 async function ntState(page,f,expected,hasPapyrus){
  const selected=keys.filter(k=>expected.includes(k));
- await page.waitForFunction(({keys,ids,selected,hasPapyrus})=>{
+ try{await page.waitForFunction(({keys,ids,selected,hasPapyrus})=>{
   const d=document.querySelector('#reader').contentDocument;
   return keys.every((k,i)=>{
    const row=d.getElementById(ids[i]),label=row?.previousElementSibling,cb=d.querySelector('#db-nt-study-layers input[data-db-study-layer="'+k+'"]');
@@ -15,17 +15,107 @@ async function ntState(page,f,expected,hasPapyrus){
    const papyrus=d.querySelector('.db-papyrus-panel [data-papyrus-layer="'+k+'"]');
    return cb?.checked===show&&!!row?.getClientRects().length===show&&!!label?.getClientRects().length===show&&(!hasPapyrus||!!papyrus?.getClientRects().length===show);
   });
- },{keys,ids,selected,hasPapyrus},{timeout:30000});
+ },{keys,ids,selected,hasPapyrus},{timeout:30000});}
+ catch(error){
+  const actual=await page.evaluate(({keys,ids})=>{
+   const d=document.querySelector('#reader')?.contentDocument,shown=n=>!!n?.getClientRects().length;
+   return {hash:location.hash,pending:!!routePending,pendingLayers:routePending?.display?.layers?.nt??null,papyrusState:d?.documentElement.dataset.dbPapyrusState,
+    rows:keys.map((k,i)=>{const row=d?.getElementById(ids[i]);return {key:k,checked:d?.querySelector('#db-nt-study-layers [data-db-study-layer="'+k+'"]')?.checked,shown:shown(row),labelShown:shown(row?.previousElementSibling),papyrusShown:shown(d?.querySelector('.db-papyrus-panel [data-papyrus-layer="'+k+'"]'))}})};
+  },{keys,ids}).catch(e=>({error:String(e)}));
+  throw Error('NT Study layers expected '+JSON.stringify({selected,hasPapyrus})+'; observed '+JSON.stringify(actual),{cause:error});
+ }
 }
 async function otState(page,expected,hasDss,edition=['mt','lxx']){
- await page.waitForFunction(({keys,expected,hasDss,edition})=>{
+ try{await page.waitForFunction(({keys,expected,hasDss,edition})=>{
   const d=document.querySelector('#reader').contentDocument;
   return keys.every(k=>edition.every(e=>{
    const cb=d.querySelector('input[data-toggle="'+e+'.'+k+'"]');
    const layer=d.querySelector('section[data-tradition="'+e+'"] [data-layer="'+k+'"]');
    return !!cb&&cb.checked===expected.includes(k)&&!!layer?.getClientRects().length===expected.includes(k)
   })&&(!hasDss||!!d.querySelector('.db-dss-group [data-dss-layer="'+k+'"]')?.getClientRects().length===expected.includes(k)));
- },{keys,expected,hasDss,edition},{timeout:30000});
+ },{keys,expected,hasDss,edition},{timeout:30000});}
+ catch(error){
+  const actual=await page.evaluate(({keys,edition})=>{
+   const d=document.querySelector('#reader')?.contentDocument,shown=n=>!!n?.getClientRects().length;
+   return {hash:location.hash,pending:!!routePending,pendingLayers:routePending?.display?.layers??null,rows:keys.map(k=>({key:k,native:edition.map(e=>({edition:e,checked:d?.querySelector('input[data-toggle="'+e+'.'+k+'"]')?.checked,shown:shown(d?.querySelector('section[data-tradition="'+e+'"] [data-layer="'+k+'"]'))})),dssChecked:d?.querySelector('#db-dss-controls input[value="'+k+'"]')?.checked,dssShown:shown(d?.querySelector('.db-dss-group [data-dss-layer="'+k+'"]'))}))};
+  },{keys,edition}).catch(e=>({error:String(e)}));
+  throw Error('OT Study layers expected '+JSON.stringify({expected,hasDss,edition})+'; observed '+JSON.stringify(actual),{cause:error});
+ }
+}
+async function throttle(ctx,page){
+ const rate=Number(process.env.DIRECTBIBLE_TEST_CPU_THROTTLE||1);
+ if(rate>1){const cdp=await ctx.newCDPSession(page);await cdp.send('Emulation.setCPUThrottlingRate',{rate})}
+}
+// Deliberately defer ONLY the existing pending-route callback until the user
+// has changed the already-rendered controls, reproducing the hosted race
+// without stubbing the reader, witness source, or native event handlers.
+export async function verifyPendingLayerRestore(browser,root){
+ const ctx=await browser.newContext({viewport:{width:390,height:900},colorScheme:'dark',hasTouch:true,serviceWorkers:'block'});
+ const p=await ctx.newPage(),f=p.frameLocator('#reader');
+ try{
+  await throttle(ctx,p);
+  await p.addInitScript(()=>{
+   localStorage.setItem('directbible.controls.collapsed','false');
+   if(!localStorage.getItem('dgt-layers'))localStorage.setItem('dgt-layers',JSON.stringify({greek:false,translit:false,literal:true,dgt:true,notes:false}));
+   if(window===window.top){
+    window.__holdLayerRoutePoll=false;
+    const original=window.setInterval;
+    window.setInterval=(fn,ms,...args)=>fn.name==='finishRoutedReader'?original(()=>{if(!window.__holdLayerRoutePoll)fn()},ms,...args):original(fn,ms,...args);
+   }
+  });
+  const beginResume=async()=>{
+   await p.waitForFunction(()=>routePending===null&&JSON.parse(localStorage.getItem('directbible.last')||'null')?.rootRoute===location.hash);
+   await f.locator('#db-home-top').click();
+   await p.evaluate(()=>window.__holdLayerRoutePoll=true);
+   await p.locator('#resume').click();
+   await p.waitForFunction(()=>!!routePending&&routePending.oldDoc!==document.querySelector('#reader').contentDocument);
+   await openSettings(f);
+  };
+  const settle=async()=>{
+   assert.equal(await p.evaluate(()=>!!routePending),true,'test must edit during pending route restoration');
+   await p.evaluate(()=>window.__holdLayerRoutePoll=false);
+   await p.waitForFunction(()=>routePending===null);
+  };
+  await p.goto(root+'#nt/john/1/4?layers=literal,direct&papyrus=P66');
+  await f.locator('[data-papyrus-group]').first().waitFor({timeout:60000});await openSettings(f);
+  await ntState(p,f,['literal','direct'],true);await q(p,'layers','literal,direct');await q(p,'papyruslayers','literal,direct');
+  await beginResume();await f.locator('[data-papyrus-group]').first().waitFor({timeout:60000});
+  await ntState(p,f,['literal','direct'],true);
+  const pick=k=>f.locator('#db-nt-study-layers [data-db-study-layer="'+k+'"]');
+  await f.locator('[data-papyrus-group]').first().evaluate(n=>{n.ownerDocument.defaultView.__studyLayerGroup=n});
+  await pick('literal').uncheck();await pick('direct').uncheck();
+  await ntState(p,f,[],true);
+  await settle();await ntState(p,f,[],true);await q(p,'layers','none');await q(p,'papyruslayers','none');
+  await pick('literal').check();await pick('direct').check();
+  await ntState(p,f,['literal','direct'],true);await q(p,'layers','literal,direct');await q(p,'papyruslayers','literal,direct');
+  assert.equal(await f.locator('[data-papyrus-group]').first().evaluate(n=>n.ownerDocument.defaultView.__studyLayerGroup===n),true,'a layer-only edit must not re-render the mounted P66 group');
+  // A same-witness native route notification must restore readiness even
+  // though the canonical NT layers supersede a stale papyrus-only list.
+  await f.locator('html').evaluate(el=>{const d=el.ownerDocument;d.dispatchEvent(new d.defaultView.CustomEvent('directbible-papyrus-route',{detail:{query:'papyrus=P66&papyrusmode=parallel&papyruslayers=none'}}));});
+  await f.locator('html[data-db-papyrus-ready=true]').waitFor({state:'attached'});
+  await ntState(p,f,['literal','direct'],true);
+  // Uncheck both and recheck only one during the next deliberately delayed
+  // restoration; the last user edit wins, not the old saved URL.
+  await beginResume();await f.locator('[data-papyrus-group]').first().waitFor({timeout:60000});
+  await ntState(p,f,['literal','direct'],true);
+  await pick('literal').uncheck();await pick('direct').uncheck();await pick('literal').check();
+  await ntState(p,f,['literal'],true);
+  await settle();await ntState(p,f,['literal'],true);await q(p,'layers','literal');await q(p,'papyruslayers','literal');
+
+  // Same hazard in the selected OT/DSS comparison: a shared edit before
+  // Resume settles must retain MT + DSS changes without overwriting the
+  // independently saved, currently unselected LXX layer set.
+  await p.goto(root+'#ot/genesis/1/1?reading=mt&dss=4Q7&mtlayers=original,direct&lxxlayers=transliteration,direct&dsslayers=original,direct');
+  await f.locator('.db-dss-group').first().waitFor({timeout:60000});await openSettings(f);
+  await otState(p,['original','direct'],true,['mt']);await q(p,'lxxlayers','transliteration,direct');
+  await beginResume();await f.locator('.db-dss-group').first().waitFor({timeout:60000});
+  const shared=k=>f.locator('#db-dss-controls input[value="'+k+'"]');
+  await shared('direct').uncheck();await shared('literal').check();
+  await otState(p,['original','literal'],true,['mt']);
+  await settle();await otState(p,['original','literal'],true,['mt']);
+  await q(p,'mtlayers','original,literal');await q(p,'dsslayers','original,literal');await q(p,'lxxlayers','transliteration,direct');
+  console.log('Deliberately delayed NT/P66 and OT/DSS Resume layer edits survive restoration; no P66 layer-only repaint');
+ }finally{await ctx.close()}
 }
 export async function verifyStudyLayers(browser,root){
  for(const width of [1280,390]){
@@ -33,6 +123,7 @@ export async function verifyStudyLayers(browser,root){
   const p=await ctx.newPage(),f=p.frameLocator('#reader'),errors=[];
   p.on('pageerror',e=>errors.push(String(e)));
   try{
+   await throttle(ctx,p);
    await p.addInitScript(()=>localStorage.setItem('directbible.controls.collapsed','false'));
    await p.goto(root+'#nt/john/1/4?papyrus=P66');
    await f.locator('[data-papyrus-group]').first().waitFor({timeout:60000});
@@ -125,4 +216,5 @@ export async function verifyStudyLayers(browser,root){
    console.log('Editable Study and shared ancient-witness layers passed at '+width+'px');
   }finally{await ctx.close()}
  }
+ await verifyPendingLayerRestore(browser,root);
 }
