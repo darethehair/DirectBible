@@ -63,6 +63,15 @@ export async function verifyFinalReaderParity(browser,root){
       'May it serve as a window into His Word, never as a substitute for it, and may it draw its readers closer to Him.'
     ]);
     assert.equal(await about.locator('#dedication').evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);
+    // Credits are installed only after the native/compressed reader stage.
+    await about.getByRole('heading',{name:'Project authorship and reuse'}).waitFor();
+    assert.match(await about.locator('#project-authorship').innerText(),/Darethehair/);
+    const mitNotice=about.locator('#project-authorship details');
+
+    if(!await mitNotice.evaluate(el=>el.open))await mitNotice.locator('summary').click();
+    await mitNotice.locator('pre').waitFor({state:'visible'});
+    assert.match(await about.locator('#project-authorship pre').innerText(),/Copyright \(c\) 2026–2027 Darethehair/);
+    assert.equal(await about.getByRole('link',{name:'Authorship and software licensing (full notice)'}).getAttribute('href'),'https://github.com/darethehair/DirectBible/blob/main/LICENSE.md');
     assert.equal(await about.locator('html').evaluate(el=>el.ownerDocument.defaultView.matchMedia('(prefers-color-scheme: dark)').matches),width===390);
     await page.locator('#db-home').click();assert.equal(await page.locator('#last-passage').textContent(),settled);
     await page.locator('#resume').click();await frame.locator('#db-settings').waitFor({timeout:60000});

@@ -155,6 +155,12 @@ try{
   await ff.locator('#db-home-top').click();await q.getByRole('link',{name:'About DirectBible',exact:true}).click();
   const about=q.frameLocator('#db-resource-frame');
   await about.getByRole('heading',{name:'Dedication',exact:true}).waitFor({timeout:30000});assert.match(await about.locator('#dedication').innerText(),/Soli Deo Gloria/);
+  await about.getByRole('heading',{name:'Project authorship and reuse'}).waitFor();
+  const mitNotice=about.locator('#project-authorship details');
+
+  if(!await mitNotice.evaluate(el=>el.open))await mitNotice.locator('summary').click();
+  await mitNotice.locator('pre').waitFor({state:'visible'});
+  assert.match(await about.locator('#project-authorship pre').innerText(),/Copyright \(c\) 2026–2027 Darethehair/);
   await about.getByRole('link',{name:'Read our Translation Methodology and Principles'}).click();await q.locator('#db-methodology-title').waitFor();assert.equal(await q.locator('#db-methodology h2').count(),11);
   await q.locator('#db-home').click();await q.locator('#open-resources').click();await q.locator('#db-resources').waitFor();
   await q.locator('#resources-chart-oa').click();await q.locator('#oa-map .oa-stop').first().waitFor({timeout:30000});

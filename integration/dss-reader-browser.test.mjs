@@ -58,14 +58,6 @@ export async function verifyDssReader(browser,root){
   assert.match(await p.getByRole('link',{name:'Open parallel Bible reader'}).getAttribute('href'),/#ot\/genesis\/1\/1\?/);
   await p.locator('#db-dss-browser summary').filter({hasText:'Find surviving passages'}).click();
   await p.getByRole('button',{name:'Genesis 1:1',exact:true}).waitFor({state:'visible'});
-  await p.goto(url('#resources/about'));
-  const about=p.frameLocator('iframe[src*="credits.html"]');
-  await about.getByRole('heading',{name:'Project authorship and reuse'}).waitFor();
-  assert.equal(await about.locator('#dedication p').count(),6);
-  assert.match(await about.locator('#project-authorship').innerText(),/Darethehair/);
-  await about.getByText('MIT software licence and copyright notice',{exact:true}).click();
-  assert.match(await about.locator('#project-authorship pre').innerText(),/Copyright \(c\) 2026–2027 Darethehair/);
-  assert.equal(await about.getByRole('link',{name:'Authorship and software licensing (full notice)'}).getAttribute('href'),'https://github.com/darethehair/DirectBible/blob/main/LICENSE.md');
 
   assert.deepEqual(errors,[]);console.log('DSS mobile actual rooted reader, touch clear, shared route, compact, grouped and physical order pass');
  }finally{await ctx.close()}
