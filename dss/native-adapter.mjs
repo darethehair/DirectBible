@@ -18,6 +18,34 @@ const picks={};
 const fromNative=()=>native.value==='lxx'?['lxx']:native.value==='mt'?['mt']:['mt','lxx'];
 const chosen=()=>['mt','lxx','dss'].filter(k=>picks[k]?.checked);
 const isaiahChosen=()=>isaiahSet?['mt','lxx','scroll'].filter(k=>doc.getElementById('db-reading-'+k)?.checked):[];
+// DSS comparison has one set of presentation layers for its selected native
+// MT/LXX columns and the DSS column. Other witnesses' independent controls,
+// including the Great Isaiah Scroll, are retained when they are applicable;
+// ordinary MT/LXX-only comparison is not changed.
+const visibleNative=()=>only?[]:isaiahSet?isaiahChosen().filter(k=>k!=='scroll'):fromNative();
+const nativeLayer=(edition,key)=>doc.querySelector('input[data-toggle="'+edition+'.'+key+'"]');
+let syncingLayers=false;
+function applySharedLayers(){
+ if(!controls||!active||!state.enabled||syncingLayers)return;
+ syncingLayers=true;
+ try{
+  for(const edition of visibleNative())for(const key of dssLayers){
+   const cb=nativeLayer(edition,key),wanted=state.layers.includes(key);
+   if(cb&&cb.checked!==wanted){cb.checked=wanted;cb.dispatchEvent(new Event('change',{bubbles:true}))}
+  }
+  for(const cb of layerSet.querySelectorAll('input[type=checkbox]'))cb.checked=state.layers.includes(cb.value);
+ }finally{syncingLayers=false}
+}
+function nativeLayerSelection(){
+ const edition=visibleNative()[0];if(!edition)return null;
+ return dssLayers.filter(key=>nativeLayer(edition,key)?.checked);
+}
+function inheritNativeLayers(){const selection=nativeLayerSelection();if(selection)state.layers=selection}
+function renderedLayers(){
+ const compact=doc.getElementById('compact-prose');
+ return compact&&!compact.hidden?[doc.getElementById('db-compact-text')?.value||'direct']:state.layers;
+}
+
 function ready(){controls.dataset.dbDssReady='true';doc.documentElement.dataset.dbDssReady='true'}
 function mergeIsaiah(cards){
  // A distinct Great Isaiah Scroll retains its own existing controls, data,
@@ -39,6 +67,7 @@ function reflect(){
 function reflectChoices(){for(const k of ['mt','lxx'])picks[k].checked=!only&&fromNative().includes(k);enabled.checked=state.enabled}
 function syncVisibility(){
  doc.documentElement.classList.toggle('db-dss-only',active&&only&&state.enabled);
+ doc.documentElement.classList.toggle('db-dss-linked-layers',active&&state.enabled);
  const visible=active&&state.enabled;
  const own=active&&!isaiahSet;
  if(reading.hidden===own)reading.hidden=!own;
@@ -48,9 +77,11 @@ function syncVisibility(){
  provenance.hidden=!visible||!state.name;
 }
 function applySelection(){
+ const wasEnabled=state.enabled;
  if(isaiahSet){
   if(!enabled.checked&&!isaiahChosen().length){enabled.checked=true;notice.textContent='Keep at least one witness selected.';return}
   state.enabled=enabled.checked;only=state.enabled&&!isaiahChosen().length;
+  if(state.enabled&&!wasEnabled)inheritNativeLayers();applySharedLayers();
   syncVisibility();reflect();doc.dispatchEvent(new Event('directbible-dss-selection'));queue(true);return;
  }
  const selected=chosen();
@@ -58,6 +89,7 @@ function applySelection(){
  state.enabled=selected.includes('dss');only=state.enabled&&!selected.includes('mt')&&!selected.includes('lxx');
  const mode=selected.includes('lxx')?(selected.includes('mt')?'parallel':'lxx'):'mt';
  if(native.value!==mode){applying=true;native.value=mode;native.dispatchEvent(new Event('change',{bubbles:true}));applying=false}
+ if(state.enabled&&!wasEnabled)inheritNativeLayers();applySharedLayers();
  syncVisibility();reflect();doc.dispatchEvent(new Event('directbible-dss-selection'));queue(true);
 }
 function mount(){
@@ -76,13 +108,13 @@ function mount(){
  notice=el('span','');notice.setAttribute('role','status');reading.append(notice);
  status=el('span','');status.setAttribute('role','status');reading.append(status);
  provenance=el('details');provenance.id='db-dss-witness-provenance';provenance.hidden=true;reading.append(provenance);
- controls=el('fieldset');controls.id='db-dss-controls';controls.dataset.dbLayers='dss';controls.hidden=true;controls.append(el('legend','Dead Sea Scrolls layers'));
- layerSet=controls;for(const name of dssLayers){const l=el('label'),cb=el('input');cb.type='checkbox';cb.checked=state.layers.includes(name);cb.value=name;l.append(cb,({original:'Original Hebrew / Aramaic',transliteration:'Transliteration',literal:'Literal English',direct:'Direct English'})[name]);layerSet.append(l);cb.onchange=()=>{state.layers=[...layerSet.querySelectorAll(':checked')].map(x=>x.value);reflect();queue(true)}}
+ controls=el('fieldset');controls.id='db-dss-controls';controls.dataset.dbLayers='dss';controls.hidden=true;controls.append(el('legend','Text layers'));
+ layerSet=controls;for(const name of dssLayers){const l=el('label'),cb=el('input');cb.type='checkbox';cb.checked=state.layers.includes(name);cb.value=name;l.append(cb,({original:'Original',transliteration:'Transliteration',literal:'Literal English',direct:'Direct English'})[name]);layerSet.append(l);cb.onchange=()=>{state.layers=[...layerSet.querySelectorAll(':checked')].map(x=>x.value);applySharedLayers();reflect();queue(true)}}
  choose.onchange=()=>{state.name=choose.value;reflect();queue(true)};
  anchor.prepend(reading);anchor.append(controls);reflectChoices();reflect();
- native.addEventListener('change',()=>{if(applying)return;if(active&&!isaiahSet){only=false;reflectChoices();reflect();queue(true)}});
+ native.addEventListener('change',()=>{if(applying)return;if(active&&!isaiahSet){only=false;reflectChoices();applySharedLayers();reflect();queue(true)}});
  doc.addEventListener('change',ev=>{if(!active||!isaiahSet||!/^db-reading-(?:mt|lxx|scroll)$/.test(ev.target.id))return;
-  only=state.enabled&&!isaiahChosen().length;syncVisibility();reflect();doc.dispatchEvent(new Event('directbible-dss-selection'));queue(true);
+  only=state.enabled&&!isaiahChosen().length;applySharedLayers();syncVisibility();reflect();doc.dispatchEvent(new Event('directbible-dss-selection'));queue(true);
  });
  const css=el('style',`
  #reader-controls .db-ot-layer-grid #db-dss-reading-witnesses{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,max-content));column-gap:1rem}
@@ -92,6 +124,8 @@ function mount(){
  @media(max-width:850px){#reader-controls .db-ot-layer-grid #db-reading-witnesses.db-dss-four-way{grid-template-columns:repeat(2,minmax(0,max-content))}}
  #reader-controls .db-ot-layer-grid:has(#db-dss-reading-witnesses:not([hidden])) #db-native-reading-witnesses{display:none!important}
  #db-dss-reading-witnesses[hidden],#db-dss-controls[hidden],#db-dss-witness-label[hidden]{display:none!important}
+ .db-dss-linked-layers .db-ot-layer-grid > fieldset[data-db-layers=mt],.db-dss-linked-layers .db-ot-layer-grid > fieldset[data-db-layers=lxx]{display:none!important}
+ .db-dss-linked-layers .db-ot-layer-grid > #db-dss-controls{grid-column:1/-1}
  #db-dss-reading-witnesses [role=status],#db-dss-witness-label{grid-column:1/-1}
  #db-dss-reading-witnesses [role=status]:empty{display:none}
  #db-dss-witness-label select{min-width:0;max-width:100%}
@@ -142,11 +176,11 @@ async function update(force=false){
  if(isaiahSet)only=state.enabled&&!isaiahChosen().length;
  if(active!==visible){
   active=visible;syncVisibility();
-  if(active){reflectChoices();if(only&&!isaiahSet&&native.value!=='mt'){applying=true;native.value='mt';native.dispatchEvent(new Event('change',{bubbles:true}));applying=false}reflect()}
+  if(active){reflectChoices();if(only&&!isaiahSet&&native.value!=='mt'){applying=true;native.value='mt';native.dispatchEvent(new Event('change',{bubbles:true}));applying=false}applySharedLayers();reflect()}
   else{notice.textContent='';status.textContent='';clear()}
  }
- syncVisibility();
- const signature=JSON.stringify([cards.map(([,ids])=>ids),state,only,!!isaiahSet]);
+ syncVisibility();applySharedLayers();
+ const signature=JSON.stringify([cards.map(([,ids])=>ids),state,only,!!isaiahSet,renderedLayers()]);
  if(!force&&signature===previous&&[...mounted.keys()].every(grid=>grid.isConnected&&mounted.get(grid)?.isConnected))return;
  previous=signature;const ticket=++generation;
  if(!visible||!state.enabled){clear();choose.disabled=true;status.textContent='';renderWitnessDetails(provenance,'');ready();return}
@@ -160,7 +194,7 @@ async function update(force=false){
   for(const name of allChoices){const opt=el('option',witnessOptionLabel(name));opt.value=name;choose.append(opt)}
   if(old&&!allChoices.includes(old)){const unavailable=el('option',witnessOptionLabel(old)+' (not indexed here)');unavailable.value=old;choose.append(unavailable)}
   choose.disabled=!allChoices.length;choose.value=old||'';renderWitnessDetails(provenance,old);reflect();
-  previous=JSON.stringify([cards.map(([,ids])=>ids),state,only,!!isaiahSet]);
+  previous=JSON.stringify([cards.map(([,ids])=>ids),state,only,!!isaiahSet,renderedLayers()]);
   status.textContent=allChoices.length?allChoices.length+' available manuscript witness labels in this passage.':'No DSS source is indexed for this passage.';
   clear();ready();
   const name=state.name;
@@ -175,12 +209,21 @@ async function update(force=false){
     if((cards.length>12||unique.length>12)&&typeof IntersectionObserver==='function'){
       r.textContent=name+' · '+group.fragment+' · '+group.ref+' (loads when nearby)';
       if(!observer)observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){observer.unobserve(entry.target);entry.target._dssLoad?.()}},{rootMargin:'250px 0px'});
-      r._dssLoad=()=>{if(ticket===generation&&r.isConnected)renderGroup(r,group,{layers:state.layers})};observer.observe(r);
-    }else renderGroup(r,group,{layers:state.layers});
+      r._dssLoad=()=>{if(ticket===generation&&r.isConnected)renderGroup(r,group,{layers:renderedLayers()})};observer.observe(r);
+    }else renderGroup(r,group,{layers:renderedLayers()});
    }
   }
  }catch(err){if(ticket===generation){clear();status.textContent='DSS text not available. Original Bible text remains unchanged.';renderWitnessDetails(provenance,state.name);for(const [grid] of cards)gap(sectionFor(grid),'DSS text not available; reconnect or prepare the offline DSS package.');ready()}}
 }
 function queue(force=false){requested ||= force;if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{const work=requested;requested=false;void update(work)})}
 new MutationObserver(()=>queue()).observe(doc.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','data-verse-id','data-db-compact-verse-id']});
-doc.addEventListener('change',()=>queue(),true);queue();
+doc.addEventListener('change',ev=>{
+ const m=/^(mt|lxx)\.(original|transliteration|literal|direct)$/.exec(ev.target.dataset?.toggle||'');
+ if(m&&active&&state.enabled&&!syncingLayers&&visibleNative().includes(m[1])){
+  const next=new Set(state.layers);if(ev.target.checked)next.add(m[2]);else next.delete(m[2]);
+  state.layers=dssLayers.filter(k=>next.has(k));applySharedLayers();reflect();queue(true);return;
+ }
+ queue();
+});
+doc.addEventListener('db-compact-text-painted',()=>queue());
+doc.addEventListener('directbible-study-layers-default',()=>{if(active&&state.enabled){state.layers=[...dssLayers];applySharedLayers();reflect();queue(true)}});queue();

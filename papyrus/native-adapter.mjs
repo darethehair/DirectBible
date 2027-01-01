@@ -41,6 +41,9 @@ export function mountNativePapyrus({document:doc=globalThis.document,query=null,
  const initial=query??doc.documentElement.dataset.dbPapyrusRoute??'';delete doc.documentElement.dataset.dbPapyrusRoute;doc.documentElement.dataset.dbPapyrusReady='false';
  let state=papyrusState(initial),serial=0,scheduled=false,destroyed=false,observer,focusRef=null,activeGrid=new Set(),explicit=!!state.name;
  let controls=null,lastPaint=null;const stable=()=>JSON.stringify(state);
+ // Layer visibility is presentation state, not witness identity. Changing a
+ // checkbox need not rewrap the native passage or reload its witness/photo.
+ const selectionKey=()=>JSON.stringify([state.name,state.mode]);
  function reflect(notify=false){
   doc.documentElement.dataset.dbPapyrusState=stable();
   if(notify){doc.dispatchEvent(new doc.defaultView.CustomEvent('directbible-papyrus-change',{detail:{...state,layers:[...state.layers]}}));onChange({...state,layers:[...state.layers]});}
@@ -49,12 +52,33 @@ export function mountNativePapyrus({document:doc=globalThis.document,query=null,
   state={...state,name:mode!=='base'&&isPapyrusWitness(name)?name:'',mode:mode!=='base'&&isPapyrusWitness(name)?(mode==='only'?'only':'parallel'):'base'};
   explicit=!!state.name;reflect(true);queue();
  }
- function setLayers(layers){state={...state,layers:[...new Set(layers.filter(x=>papyrusLayers.includes(x)))]};reflect(true);queue();}
+ // Study, Chapter and Verses share the canonical NT checkbox identities.
+ // Compact reads the same single text selected by its native Text picker,
+ // without overwriting the user's multi-layer settings.
+ function linkedLayers(){
+  if(visible(doc.getElementById('compactView')))return [doc.getElementById('db-compact-text')?.value||'direct'];
+  if(visible(doc.getElementById('chronologicalView')))return ['direct'];
+  const map={original:'greek',transliteration:'translit',literal:'literal',direct:'dgt'};
+  const inputs=papyrusLayers.map(k=>doc.querySelector('input[data-layer="'+map[k]+'"]'));
+  return inputs.every(Boolean)?papyrusLayers.filter((_,i)=>inputs[i].checked):null;
+ }
+ function syncLinkedLayers(){
+  const layers=linkedLayers();if(!layers)return;
+  if(layers.join(',')!==state.layers.join(',')){state={...state,layers};reflect();}
+  // renderPapyrusGroup mounts all four independent source rows, even when
+  // hidden. Project the current shared controls synchronously on existing
+  // rows, so rapid edits and the root route never see stale layer state.
+  const selected=new Set(layers);
+  for(const grid of activeGrid)if(grid.isConnected)for(const row of grid.querySelectorAll('.db-papyrus-panel [data-papyrus-layer]')){
+   const hidden=!selected.has(row.dataset.papyrusLayer);if(row.hidden!==hidden)row.hidden=hidden;
+  }
+ }
+ function linkedChange(){syncLinkedLayers();queue();}
  function mountControls(){
   if(controls?.box.isConnected)return;
-  controls=createPapyrusControls(doc,{onSelect:choose,onLayers:setLayers});
-  // A narrow independent controls box near the passage selector, outside the
-  // native layer controls. No visibility if there is no manuscript evidence.
+  controls=createPapyrusControls(doc,{onSelect:choose,sharedLayers:true});
+  // Select the witness here; text layers are controlled by the reader's
+  // existing layer controls so both columns always show the same layers.
   const lookup=doc.querySelector('main .lookup');if(lookup)lookup.append(controls.box);
   else{const host=doc.querySelector('main')??doc.body;host.prepend(controls.box);}
  }
@@ -82,16 +106,24 @@ export function mountNativePapyrus({document:doc=globalThis.document,query=null,
   panel.append(el(doc,'p',message??(refs.length===1?'No surviving identifiable text from '+name+' at '+nativeLabel(refs[0])+'.':'No surviving identifiable text from '+name+' in this selection.')));panel.lastElementChild.className='db-papyrus-empty';
  }
  async function refresh(){
-  if(destroyed)return;mountControls();const token=++serial,targets=nativePapyrusTargets(doc),refs=refsOf(targets),selected=stable();
+  if(destroyed)return;mountControls();syncLinkedLayers();const token=++serial,targets=nativePapyrusTargets(doc),refs=refsOf(targets),selected=selectionKey();
   let index,choices=[],data=null,error='';
   try{index=await corpus.index();choices=await corpus.choices(refs);if(state.mode!=='base'&&state.name)data=await corpus.witness(state.name);}
   catch(e){error=e?.message??'Papyrus data unavailable';}
-  if(destroyed||token!==serial||selected!==stable())return;
+  if(destroyed||token!==serial||selected!==selectionKey())return;
+  // A checkbox can change while an independently loaded source awaits its
+  // corpus. Paint the latest native layer state, never a stale snapshot.
+  syncLinkedLayers();
   // Confirm that the same native passage still occupies each target; a native
   // async navigation can replace objects before its observer callback executes.
   const now=nativePapyrusTargets(doc);
   if(refsOf(now).join('|')!==refs.join('|')||now.length!==targets.length||now.some((r,i)=>r.host!==targets[i].host)){queue();return;}
-  if(samePaint(snapshot(now),selected,error)&&!focusRef)return;
+  if(samePaint(snapshot(now),selected,error)&&!focusRef){
+   // An explicit same-witness route can request a layer-only refresh. We
+   // have verified the same passage/source choices; complete readiness
+   // even when preserving existing mounted DOM is the correct action.
+   doc.documentElement.dataset.dbPapyrusReady='true';return;
+  }
   observer.disconnect();
   try{
    clear();
@@ -126,11 +158,11 @@ export function mountNativePapyrus({document:doc=globalThis.document,query=null,
  function routeEvent(e){if(e.detail?.query!==undefined){setRoute(e.detail.query);return;}if(doc.documentElement.dataset.dbPapyrusRoute!==undefined){setRoute(doc.documentElement.dataset.dbPapyrusRoute);delete doc.documentElement.dataset.dbPapyrusRoute;}}
  function setRoute(raw){const next=papyrusState(raw);if(JSON.stringify(next)===stable())return;state=next;explicit=!!next.name;doc.documentElement.dataset.dbPapyrusReady='false';reflect();queue();}
  doc.addEventListener('db-ancient-witness-select',selectEvent);doc.addEventListener('directbible-papyrus-route',routeEvent);
- doc.addEventListener('directbible-route-settled',routeEvent);
+ doc.addEventListener('directbible-route-settled',linkedChange);
  // Native passage selector updates aren't always reflected by mutations to the
  // current source card (chapter anchor changes), so observe direct changes too.
- doc.addEventListener('change',queue);doc.addEventListener('db-compact-text-painted',queue);
- const result={setRoute,state:()=>({...state,layers:[...state.layers]}),refresh:queue,select:choose,destroy(){destroyed=true;serial++;observer.disconnect();clear();controls?.box.remove();doc.removeEventListener('db-ancient-witness-select',selectEvent);doc.removeEventListener('directbible-papyrus-route',routeEvent);doc.removeEventListener('directbible-route-settled',routeEvent);doc.removeEventListener('change',queue);doc.removeEventListener('db-compact-text-painted',queue);adapters.delete(doc);}};
+ doc.addEventListener('change',linkedChange);doc.addEventListener('db-compact-text-painted',linkedChange);
+ const result={setRoute,state:()=>({...state,layers:[...state.layers]}),refresh:queue,select:choose,destroy(){destroyed=true;serial++;observer.disconnect();clear();controls?.box.remove();doc.removeEventListener('db-ancient-witness-select',selectEvent);doc.removeEventListener('directbible-papyrus-route',routeEvent);doc.removeEventListener('directbible-route-settled',linkedChange);doc.removeEventListener('change',linkedChange);doc.removeEventListener('db-compact-text-painted',linkedChange);adapters.delete(doc);}};
  adapters.set(doc,result);reflect();observe();queue();return result;
 }
 // External module script injected into the native iframe. The root can also

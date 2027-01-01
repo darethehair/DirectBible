@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="directbible-version" content="0.3.107">
+<meta name="directbible-version" content="0.3.108">
 <title>DirectBible</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>window.directBibleUnifiedOffline=true;</script>
@@ -111,6 +111,12 @@ body:has(#startup:not([hidden])){overflow-x:hidden}
 #db-methodology p{margin:.65rem 0}#db-methodology ul{padding-inline-start:1.4rem}#db-methodology li{margin:.55rem 0}
 #db-methodology a{color:var(--accent);text-decoration:underline;text-underline-offset:.16em}#db-methodology a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 #db-methodology code{font-size:.9em;overflow-wrap:anywhere}
+#startup .choices .db-vc-listen-split{display:flex;align-items:stretch;min-width:0}
+#startup .choices .db-vc-listen-split #db-vc-home-listen{flex:1;min-width:0;padding-inline:.4rem;border-start-end-radius:0;border-end-end-radius:0}
+#startup .choices .db-vc-listen-split #db-vc-home-options{display:grid;grid-template-columns:1fr;place-items:center;flex:0 0 44px;width:44px;min-width:44px;min-height:44px;height:auto;padding:0;font-size:1.2rem;line-height:1;border-inline-start:0;border-start-start-radius:0;border-end-start-radius:0}
+#startup .choices .db-vc-listen-split button:hover{transform:none}
+#startup .choices .db-vc-listen-split button:focus-visible{position:relative;z-index:1;outline-offset:-3px}
+@media(min-width:521px) and (max-width:700px){#startup .choices .db-vc-listen-split #db-vc-home-listen :is(span,small){display:none}}
 @media(max-width:520px){#startup .choices{grid-template-columns:1fr;gap:.4rem;margin:.65rem 0}#startup .choices button,#startup:has(#db-intro-panel:not([hidden])) .choices button{height:auto;min-height:55px;display:grid;grid-template-columns:34px 1fr;column-gap:.65rem;row-gap:0;text-align:left;align-items:center;padding:.4rem .7rem}#startup .choices svg{grid-column:1;grid-row:1/3;width:1.65rem;height:1.65rem;margin:0}#startup .choices strong{grid-column:2;grid-row:1;font-size:.93rem}#startup .choices span{grid-column:2;grid-row:2;font-size:.8rem}#startup .choices small{display:none}#db-resources .db-resource-grid{grid-template-columns:1fr}}
 </style>
 <main id="startup"><div class="welcome-emblem" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 14C18 9 10 9 5 11v25c7-2 13-1 19 3 6-4 12-5 19-3V11c-5-2-13-2-19 3Zm0 0v25M10 17c4-.5 7 .3 10 2M10 22c4-.5 7 .3 10 2M10 27c4-.5 7 .3 10 2M28 19c3-1.7 6-2.5 10-2M28 24c3-1.7 6-2.5 10-2M28 29c3-1.7 6-2.5 10-2M24 4v5M17 6l3 4M31 6l-3 4"/></svg></div><h1>DirectBible</h1><small class="welcome-subtitle">AI Direct Bible Translation</small><p class="welcome-line">Explore Scripture through its original languages.</p><div class="welcome-divider" aria-hidden="true">◆</div><section id="db-intro-panel" class="db-intro-panel" aria-label="Scripture introduction" hidden>
@@ -134,7 +140,7 @@ body:has(#startup:not([hidden])){overflow-x:hidden}
  <p class="db-intro-brand db-intro-reveal" style="--intro-delay:5.8s">DirectBible</p>
  <p class="db-intro-dedication db-intro-reveal" style="--intro-delay:6.3s" lang="la">SOLI DEO GLORIA</p>
 </section>
-<div class="choices" id="startup-choices"><button id="resume" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v15M12 5C9 2 4 3 2 4v15c4-2 8-1 10 1 2-2 6-3 10-1V4c-2-1-7-2-10 1Z"/></svg><strong>Continue reading</strong><span id="last-passage">John 1:1</span><small>Last selection</small></button><button id="quick-picker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg><strong>Quick picker</strong><span>Choose passage</span><small>Entire Bible</small></button><button id="open-resources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><strong>Tools &amp; Resources</strong><span>Explore Scripture</span><small>Charts, plans &amp; more</small></button><button id="db-vc-home-listen" type="button" aria-label="Listen for voice commands" title="Listen for voice commands"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg><strong>Listen</strong><span>Speak a command</span><small>Voice navigation</small></button></div><div class="welcome-languages"><span lang="he" dir="rtl">עברית</span><span aria-hidden="true">·</span><span lang="arc" dir="rtl">ארמית</span><span aria-hidden="true">·</span><span lang="grc">Ἑλληνική</span><span aria-hidden="true">·</span><span>English</span></div>
+<div class="choices" id="startup-choices"><button id="resume" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v15M12 5C9 2 4 3 2 4v15c4-2 8-1 10 1 2-2 6-3 10-1V4c-2-1-7-2-10 1Z"/></svg><strong>Continue reading</strong><span id="last-passage">John 1:1</span><small>Last selection</small></button><button id="quick-picker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg><strong>Quick picker</strong><span>Choose passage</span><small>Entire Bible</small></button><button id="open-resources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><strong>Tools &amp; Resources</strong><span>Explore Scripture</span><small>Charts, plans &amp; more</small></button><div class="db-vc-listen-split" role="group" aria-label="Voice command controls"><button id="db-vc-home-listen" type="button" aria-label="Listen for voice commands" title="Listen for voice commands"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg><strong>Listen</strong><span>Speak a command</span><small>Voice navigation</small></button><button id="db-vc-home-options" type="button" aria-label="Open voice commands" aria-haspopup="dialog" aria-controls="db-voice-command" title="Open voice commands">▾</button></div></div><div class="welcome-languages"><span lang="he" dir="rtl">עברית</span><span aria-hidden="true">·</span><span lang="arc" dir="rtl">ארמית</span><span aria-hidden="true">·</span><span lang="grc">Ἑλληνική</span><span aria-hidden="true">·</span><span>English</span></div>
 <small class="welcome-version">Study edition</small><a class="welcome-about" href="#resources/about">About DirectBible</a><section id="picker" hidden><button id="picker-back">← Back</button><h2 id="picker-title"></h2><form id="picker-lookup"><label for="picker-reference">Scripture lookup</label><input id="picker-reference" maxlength="2000" placeholder="Isaiah 7:14, Matthew 1:23" required><button>Go</button></form><p id="picker-lookup-status" role="status"></p><div id="picker-grid"></div></section></main><nav id="db-resource-nav" aria-label="App navigation" hidden><button id="db-home" type="button">Home</button><button id="db-resources-back" type="button">Tools &amp; Resources</button></nav><main id="db-resources" hidden aria-labelledby="db-resources-title"><div class="db-resources-heading"><h1 id="db-resources-title" tabindex="-1">Tools &amp; Resources</h1><p>Explore Scripture without opening a reading passage.</p></div><div class="db-resource-grid"><button type="button" id="resources-search" data-resource="search"><strong>Word Study / Concordance</strong><small>Whole-Bible search across the Greek NT, MT, LXX and Isaiah Scroll</small></button><button type="button" id="resources-plans" data-resource="#plans?scope=bible"><strong>Reading plans</strong><small>Plan your daily reading, at your own pace</small></button><button type="button" id="resources-chronological" data-resource="#plans/sequence?scope=bible"><strong>Chronological reading</strong><small>Follow the biblical sequence</small></button><button type="button" id="resources-methodology" data-resource="#resources/methodology"><strong>Translation Methodology and Principles</strong><small>Source editions, translation decisions, AI review and correction policy</small></button><button type="button" id="resources-dss" data-resource="#resources/dss"><strong>Dead Sea Scrolls: surviving passages</strong><small>Individual witnesses and physical manuscript order</small></button><button type="button" id="resources-papyrus" data-resource="#resources/papyrus"><strong>Early NT papyri: surviving passages</strong><small>Read individual admitted papyri in manuscript order</small></button><button type="button" id="resources-about" data-resource="#resources/about"><strong>About DirectBible</strong><small>Dedication, project information and sources</small></button></div><details id="db-intro-options" class="db-resource-preferences"><summary>Preferences</summary><label><input id="db-intro-disabled" type="checkbox"> Disable startup introduction</label><small>Applies to future fresh launches. Navigation is always available while the introduction plays.</small></details><h2>Charts</h2><div class="db-resource-grid"><button type="button" id="resources-chart-dn" data-resource="#charts/divine-names"><strong>Divine Names &amp; Titles</strong><small>Names and titles in the original languages</small></button><button type="button" id="resources-chart-jerusalem" data-resource="#charts/jerusalem"><strong>Historical Jerusalem</strong><small>Places and periods in the city’s history</small></button><button type="button" id="resources-chart-oa" data-resource="#charts/ot-atlas"><strong>Old Testament Atlas</strong><small>Places, journeys and historical tribal overlays</small></button><button type="button" id="resources-chart-nt-atlas" data-resource="#resources/nt-atlas"><strong>New Testament Atlas</strong><small>Regional maps and journeys</small></button><button type="button" id="resources-chart-nt-timeline" data-resource="#resources/nt-timeline"><strong>New Testament Timeline</strong><small>Native historical chronology</small></button><button type="button" id="resources-chart-g" data-resource="#charts/genealogies"><strong>Genealogies of Jesus</strong><small>Matthew and Luke’s family lines</small></button><button type="button" id="resources-chart-hc" data-resource="#charts/hebrew-calendar"><strong>Hebrew Calendar &amp; Festivals</strong><small>Months, seasons and festivals</small></button><button type="button" id="resources-chart-gf" data-resource="#charts/genesis-genealogies"><strong>Genesis Genealogies</strong><small>Hebrew and Greek lifespan timelines</small></button><button type="button" id="resources-chart-fp" data-resource="#charts/family-profiles"><strong>Biblical Families &amp; People</strong><small>Named families and witness-specific relationships</small></button><button type="button" id="resources-chart-hs" data-resource="#charts/historical-scripts"><strong>Historical Scripts &amp; Manuscripts</strong><small>Historic writing systems</small></button><button type="button" id="resources-chart-cc" data-resource="#charts/christ"><strong>Christ in the Scriptures</strong><small>Prophecies and fulfillment connections</small></button><button type="button" id="resources-chart-qc" data-resource="#charts/ot-quotations"><strong>OT Quotations in the NT</strong><small>Quoted passages and their sources</small></button><button type="button" id="resources-chart-kp" data-resource="#charts/kings-prophets"><strong>Kings &amp; Prophets</strong><small>Reigns and prophetic transitions</small></button><button type="button" id="resources-chart-wh" data-resource="#charts/world-history"><strong>Biblical History in World Context</strong><small>Scripture alongside dated events and rulers</small></button><button type="button" id="resources-chart-bm" data-resource="#charts/manuscripts"><strong>Biblical Manuscripts</strong><small>Compare the manuscript witnesses through time</small></button></div><p id="db-resource-status" role="status"></p></main><main id="db-dss-browser" hidden aria-label="Dead Sea Scrolls manuscript browser"></main><main id="db-papyrus-browser" hidden aria-label="Greek New Testament papyrus browser"></main><main id="db-methodology" hidden aria-labelledby="db-methodology-title">
 <!-- BEGIN GENERATED TRANSLATION METHODOLOGY -->
 <article data-methodology-sha256="cd90ac831d66a6a68223c1c91b8155ca41a7c01868c61b4c5bcb0eba401855f7">
@@ -330,6 +336,110 @@ for(const key of Object.keys(layerKeys)){
  try{const value=localStorage.getItem('directbible.shared.layer.'+key);if(value!==null){control.checked=value==='on';control.dataset.configured='yes'}}catch{}
  control.addEventListener('change',()=>{control.dataset.configured='yes';try{localStorage.setItem('directbible.shared.layer.'+key,control.checked?'on':'off')}catch{}applyLayers()});
 }
+// Study presentation uses the same four native layer identities as Chapter
+// and Verses. The native NT Study card has no layer controls; keep its
+// immutable DOM and bridge the existing native checkboxes rather than
+// duplicating their preferences or changing the authored verse.
+function dbInstallStudyLayers(){
+ const d=reader.contentDocument,nt=active==='nt',win=d?.defaultView;
+ if(!d?.body||d.documentElement.dataset.dbStudyLayers==='true')return;
+ const modeSelector=nt?'.mode-switch [data-mode]':'#navigation [data-view]';
+ const modes=[...d.querySelectorAll(modeSelector)];
+ if(!modes.length)return;
+ d.documentElement.dataset.dbStudyLayers='true';
+ const mode=()=>modes.find(b=>nt?b.classList.contains('active'):b.getAttribute('aria-pressed')==='true')?.dataset[nt?'mode':'view'];
+ const native=(edition,key)=>layerControl(d,edition,key);
+ let lastMode=mode(),settling=!!routePending,box=null;
+ const explicit=nt&&routePending?.display?.layers?.nt!==null&&routePending?.display?.layers?.nt!==undefined;
+ const picks={};
+ // The reader card and layer options can be ready before the rooted URL's
+ // asynchronous restoration finishes. A deliberate checkbox edit in that
+ // new document takes precedence over the pending URL for that one layer;
+ // do not overwrite the user's action, nor lose the URL's other selections.
+ function retainPendingLayerEdit(edition,key,checked){
+  const pending=routePending;
+  if(pending?.key!==(nt?'nt':'ot')||pending.oldDoc===d||!Array.isArray(pending.display?.layers?.[edition]))return;
+  const wanted=new Set(pending.display.layers[edition]);
+  if(checked)wanted.add(key);else wanted.delete(key);
+  pending.display.layers[edition]=routeLayerNames.filter(k=>wanted.has(k));
+ }
+ if(!nt)for(const edition of ['mt','lxx']){const label=native(edition,'direct')?.closest('label');if(label){for(const node of [...label.childNodes])if(node.nodeType===3)node.remove();label.append(' Direct English')}}
+ if(nt){
+  const host=d.querySelector('.lookup');
+  if(!host)return;
+  box=d.createElement('fieldset');box.id='db-nt-study-layers';box.hidden=lastMode!=='study';
+  const legend=d.createElement('legend');legend.textContent='Text layers';box.append(legend);
+  for(const [key,label] of Object.entries({original:'Original',transliteration:'Transliteration',literal:'Literal English',direct:'Direct English'})){
+   const l=d.createElement('label'),cb=d.createElement('input');cb.type='checkbox';cb.dataset.dbStudyLayer=key;picks[key]=cb;l.append(cb,' '+label);box.append(l);
+   cb.addEventListener('change',e=>{
+    if(e.isTrusted)retainPendingLayerEdit('nt',key,cb.checked);
+    const input=native('nt',key);
+    if(input&&input.checked!==cb.checked){input.checked=cb.checked;input.dispatchEvent(new win.Event('change',{bubbles:true}))}
+    render();
+   });
+  }
+  host.append(box);
+  const css=d.createElement('style');
+  css.textContent='#db-nt-study-layers{border:1px solid var(--line);border-radius:.5rem;margin:.55rem 0;padding:.35rem .65rem .45rem;min-width:0}#db-nt-study-layers[hidden],#studyView [data-db-layer-hidden]{display:none!important}#db-nt-study-layers legend{font:650 .84rem system-ui;padding:0 .2rem}#db-nt-study-layers label{display:inline-flex;align-items:center;gap:.3rem;margin:.2rem .7rem .2rem 0;min-height:32px;font:.83rem system-ui;color:var(--ink,currentColor)}@media(max-width:650px){#db-nt-study-layers label{min-height:44px}}';
+  d.head.append(css);
+ }
+ function selectedNativeEditions(){
+  const reading=nt?null:(d.querySelector('#db-reading-witnesses:not([hidden])')||d.querySelector('#db-dss-reading-witnesses:not([hidden])')||d.getElementById('db-native-reading-witnesses'));
+  return nt?['nt']:['mt','lxx'].filter(k=>reading?!!reading.querySelector('#db-reading-'+k+',#db-dss-reading-'+k+',#db-native-reading-'+k)?.checked:(d.getElementById('reading-mode')?.value!==(k==='mt'?'lxx':'mt')));
+ }
+ function setAll(){
+  for(const edition of selectedNativeEditions())for(const key of routeLayerNames){
+   const input=native(edition,key);
+   if(input&&!input.checked){input.checked=true;input.dispatchEvent(new win.Event('change',{bubbles:true}))}
+  }
+  d.dispatchEvent(new win.Event('directbible-study-layers-default'));
+ }
+ function render(){
+  if(!nt)return;
+  box.hidden=mode()!=='study';
+  const ids={original:'greek',transliteration:'translit',literal:'literal',direct:'english'};
+  for(const key of routeLayerNames){
+   const checked=native('nt',key)?.checked??true;picks[key].checked=checked;
+   const text=d.getElementById(ids[key]);
+   if(text){text.toggleAttribute('data-db-layer-hidden',!checked);const label=text.previousElementSibling;if(label?.classList.contains('language-label'))label.toggleAttribute('data-db-layer-hidden',!checked)}
+  }
+ }
+ function sync(reset=true){
+  const now=mode();if(!now)return;
+  if(reset&&!settling&&!routePending&&now==='study'&&lastMode!==now){lastMode=now;setAll()}
+  lastMode=now;render();
+ }
+ // An explicit shared route always wins over the default all-layer entry.
+ // On a new NT Study visit, the immutable Chapter defaults omit two layers.
+ // If no preference exists, start Study with all four as it always did.
+ function initial(){
+  let fresh=false;
+  try{fresh=nt&&!localStorage.getItem('dgt-layers')&&!routeLayerNames.some(k=>document.getElementById('shared-'+k)?.dataset.configured)}catch{}
+  if(fresh&&!explicit&&mode()==='study'&&!routePending)setAll();
+  sync(false);
+ }
+ const obs=new win.MutationObserver(()=>sync());
+ for(const b of modes)obs.observe(b,{attributes:true,attributeFilter:nt?['class']:['aria-pressed']});
+ d.addEventListener('change',e=>{
+  if(!nt&&e.isTrusted&&e.target.matches('#db-dss-controls input[type=checkbox]')&&routeLayerNames.includes(e.target.value)){
+   for(const edition of selectedNativeEditions())retainPendingLayerEdit(edition,e.target.value,e.target.checked);
+  }
+  if(!e.target.matches(nt?'input[data-layer]':'input[data-toggle]'))return;
+  if(e.isTrusted){
+   if(nt){
+    const key=routeLayerNames.find(k=>layerKeys[k]===e.target.dataset.layer);
+    if(key)retainPendingLayerEdit('nt',key,e.target.checked);
+   }else{
+    const [edition,key]=e.target.dataset.toggle.split('.');
+    if(['mt','lxx'].includes(edition)&&routeLayerNames.includes(key))retainPendingLayerEdit(edition,key,e.target.checked);
+   }
+  }
+  render();
+ });
+ d.addEventListener('directbible-route-settled',()=>{settling=false;lastMode=mode();initial()});
+ win.addEventListener('pagehide',()=>obs.disconnect(),{once:true});
+ if(!routePending)initial();else render();
+}
 function unifyFooter(){
  const doc=reader.contentDocument,footer=doc?.querySelector('footer.project-footer');
  if(!footer)return;
@@ -350,7 +460,7 @@ function consolidateBrand(){
  const lookupLabel=doc.querySelector(nt?'label[for="ref"]':'label[for="passage-query"]');
  if(lookupLabel)lookupLabel.textContent='Passage lookup';
  if(nt){
-  const names={greek:'Original',translit:'Transliteration',literal:'Literal English',dgt:'Direct translation'};
+  const names={greek:'Original',translit:'Transliteration',literal:'Literal English',dgt:'Direct English'};
   for(const control of doc.querySelectorAll('.layer-toggles input[data-layer]')){
    const name=names[control.dataset.layer];if(!name)continue;
    const label=control.closest('label');if(!label)continue;
@@ -3510,6 +3620,10 @@ function installReadingControls(){
  #db-reading-actions #db-focus-reading{padding-inline:.55rem;min-width:44px}
  #db-reading-actions #db-focus-reading .db-quick-button-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  #db-reading-actions #db-quick-view{white-space:nowrap}
+ #db-reading-actions .db-vc-listen-split{display:inline-flex;flex:none;align-items:stretch;gap:0;min-width:0}
+ #db-reading-actions .db-vc-listen-split #db-vc-quick-listen{border-start-end-radius:0;border-end-end-radius:0}
+ #db-reading-actions .db-vc-listen-split #db-vc-quick-options{width:44px;min-width:44px;min-height:44px;padding:0;font-size:1.15rem;line-height:1;border-inline-start:0;border-start-start-radius:0;border-end-start-radius:0}
+ #db-reading-actions .db-vc-listen-split button:focus-visible{position:relative;z-index:1;outline-offset:-3px}
  #db-focus-brand{display:none;white-space:nowrap;color:var(--ink);font:650 .82rem system-ui;flex:none;padding-inline:.35rem}
  #db-focus-brand .db-focus-brand-short{display:none}
  body.db-focus-reading #db-focus-brand{display:inline-block}
@@ -4740,7 +4854,7 @@ function dbInstallManuscriptDetails(){
  w.addEventListener('pagehide',()=>observer.disconnect(),{once:true});
 }
 reader.addEventListener('load',()=>{try{dbInstallManuscriptDetails()}catch(e){console.warn('Manuscript details layout unavailable',e)}});
-reader.addEventListener('load',()=>{installNTLiveVoice();enforceVisualStandard();installOverviews();installReadingControls();installConnections();restoreOTReadingPreference();persistManuscripts();improveOTStudy();installMTScript();installGreekScript();addOTChapterGrid();consolidateBrand();unifyFooter();applyTheme();applyWidth();applyFonts();applyLayers()});
+reader.addEventListener('load',()=>{installNTLiveVoice();enforceVisualStandard();installOverviews();installReadingControls();dbInstallStudyLayers();installConnections();restoreOTReadingPreference();persistManuscripts();improveOTStudy();installMTScript();installGreekScript();addOTChapterGrid();consolidateBrand();unifyFooter();applyTheme();applyWidth();applyFonts();applyLayers()});
 applyTheme();applyWidth();applyFonts();applyLayers();
 function choose(key,pickerOnly=false){
  if(key===active)return;
@@ -4877,7 +4991,9 @@ function openReader(key){dbResourceMode=false;hideChartPages();startup.hidden=tr
 document.getElementById('resume').onclick=()=>{
  // Keep the canonical rooted witness URL for DSS reading, including explicit
  // off and DSS-only. Native hash alone cannot encode these independent layers.
- if(last.key==='ot'&&typeof last.rootRoute==='string'&&/^#ot\//.test(last.rootRoute)&&last.rootRoute.length<=4000&&new URLSearchParams(last.rootRoute.split('?')[1]||'').has('dss')){
+ if(typeof last.rootRoute==='string'&&last.rootRoute.length<=4000&&(
+  last.key==='ot'&&/^#ot\//.test(last.rootRoute)&&new URLSearchParams(last.rootRoute.split('?')[1]||'').has('dss')||
+  last.key==='nt'&&/^#nt\//.test(last.rootRoute)&&new URLSearchParams(last.rootRoute.split('?')[1]||'').has('papyrus'))){
    dbResourceMode=false;writeRoute(last.rootRoute);applyRoute();return;
  }
  if(last.hash){
@@ -5364,7 +5480,7 @@ async function dbApplyChristWords(rows,b,c,current){
  return ()=>restores.reverse().forEach(fn=>fn());
 }
 
-const dbCompactOptions={direct:'Direct translation',original:'Original',transliteration:'Transliteration',literal:'Literal English'};
+const dbCompactOptions={direct:'Direct English',original:'Original',transliteration:'Transliteration',literal:'Literal English'};
 function dbInstallCompactText(){
  const d=reader.contentDocument,win=d.defaultView,nt=active==='nt';
  const view=d.getElementById(nt?'compactView':'compact-prose'),prose=nt?d.getElementById('compactReading'):view;
@@ -5540,7 +5656,16 @@ function parseRouteDisplay(q,key){
  const script=q.get('script');
  const selected={greekScript:greekScriptModes.includes(q.get('greekscript'))?q.get('greekscript'):null,script:key==='ot'&&routeScripts.includes(script)?script:null,layers:{},manuscripts:parseRouteList(q.get('manuscripts'),Object.keys(routeManuscripts[key]))};
  for(const edition of key==='nt'?['nt']:['mt','lxx']){
-  selected.layers[edition]=parseRouteList(q.get(edition==='nt'?'layers':edition+'layers')??q.get('layers'),routeLayerNames);
+  selected.layers[edition]=parseRouteList(q.get(edition==='nt'?'layers':edition+'layers')??q.get('layers')??(key==='nt'&&q.has('papyrus')&&q.get('papyrus')!=='off'?q.get('papyruslayers'):null),routeLayerNames);
+ }
+ if(key==='ot'&&q.has('dss')&&q.get('dss')!=='off'){
+  const witnesses=parseRouteList(q.get('witnesses'),routeWitnessNames);
+  const native=q.get('dssonly')==='on'?[]:(witnesses??(q.get('reading')==='mt'?['mt']:q.get('reading')==='lxx'?['lxx']:['mt','lxx'])).filter(k=>k!=='scroll');
+  // Old links may still specify several different layer selections. The
+  // canonical comparison uses the first explicitly selected native set,
+  // otherwise the old DSS layer list; unselected MT/LXX preferences survive.
+  const shared=native.map(k=>selected.layers[k]).find(v=>v!==null)??parseRouteList(q.get('dsslayers'),routeLayerNames);
+  if(shared!==null){for(const edition of native)selected.layers[edition]=shared;q.set('dsslayers',shared.join(',')||'none')}
  }
  selected.compactText=Object.hasOwn(dbCompactOptions,q.get('text'))?q.get('text'):'direct';
  return selected;
@@ -9114,7 +9239,7 @@ const urlFor=p=>'https://raw.githubusercontent.com/dkaraush/tinyasr/'+pin+'/'+p;
 const localKey=p=>new URL('voice-model-cache/'+pin+'/'+p,document.baseURI).href;
 const dialog=document.createElement('dialog');dialog.id='db-voice-command';dialog.setAttribute('aria-labelledby','db-vc-heading');
 dialog.style.cssText='box-sizing:border-box;width:min(92vw,35rem);max-height:90dvh;overflow:auto;background:var(--paper,#fff);color:var(--ink,#222);border:1px solid var(--line,#999);border-radius:10px;padding:1rem';
-dialog.innerHTML='<h2 id="db-vc-heading">Voice commands</h2><p>Say or type one command. When automatic commands are off, review recognized words before running them. Use Listen on Home or the reader for direct spoken commands when automatic execution is enabled. TinyASR works locally; your microphone audio and transcript are not sent to a service. You can also type or use the operating system’s own dictation (its privacy policy applies).</p><p id="db-vc-assets" role="status"></p><div class="db-vc-row"><button id="db-vc-setup" type="button">Enable voice commands (35 MB download)</button><button id="db-vc-remove" type="button">Remove voice download</button></div><div class="db-vc-row"><button id="db-vc-record" type="button" disabled>Listen</button><button id="db-vc-stop" type="button" disabled>Stop listening</button><button id="db-vc-cancel" type="button" disabled>Cancel operation</button></div><p id="db-vc-status" role="status" aria-live="polite"></p><label><input id="db-vc-auto" type="checkbox" style="width:auto"> Run clear spoken navigation, display and narration commands automatically</label><small style="display:block">Off by default. Enable again after this update to include narration. Resources, search and typed commands still require review. Press Pause before listening during narration; the microphone closes before audio starts.</small><label for="db-vc-text">Command / recognized words</label><input id="db-vc-text" type="text" autocomplete="off" spellcheck="false" maxlength="250" placeholder="Open John chapter three verse sixteen"><div class="db-vc-row"><button id="db-vc-review" type="button">Review command</button><button id="db-vc-run" type="button" disabled>Run reviewed command</button><button id="db-vc-close" type="button">Close</button></div><p id="db-vc-preview" role="status" aria-live="polite"></p><details><summary>Supported commands</summary><ul><li>Open John chapter three verse sixteen; Genesis 1:2</li><li>Next verse / Previous verse (in Study); Next chapter / Previous chapter (in Chapter or Compact)</li><li>Study mode / Chapter mode / Compact mode</li><li>Show MT / Hide LXX; Show original for MT / Hide transliteration for NT</li><li>Set English font size 150 percent / Set two columns</li><li>Search for Immanuel / Open Hebrew calendar / Open manuscripts</li><li>Narrate John 3:16; Play; Pause; Resume; Stop (ordinary reader, including verified ranges)</li></ul><p>Show or hide MT/LXX or the Great Isaiah Scroll where the existing Reading view offers it. Other witness changes, native variant references, physical manuscripts, selected ranges and plans may require the ordinary controls. A command never guesses an ambiguous reference or silently changes a witness.</p></details><details><summary>Recognizer sources and licences</summary><p>TinyASR and its model: Apache 2.0; upstream TelegramMessenger / dkaraush, revision '+pin+'. <a href="https://github.com/dkaraush/tinyasr/tree/'+pin+'" target="_blank" rel="noopener">Pinned source and license</a>. Training-data credit: YODAS v3, CC BY 3.0. Silero VAD: MIT, copyright Silero Team 2020–present. <a href="https://github.com/snakers4/silero-vad" target="_blank" rel="noopener">Silero VAD</a>. The optional download goes directly to the upstream server; DirectBible does not distribute the model or recognizer binary.</p></details>';
+dialog.innerHTML='<h2 id="db-vc-heading">Voice commands</h2><p>Say or type one command. When automatic commands are off, review recognized words before running them. Use Listen on Home or the reader for direct spoken commands when automatic execution is enabled, or its arrow to open this dialogue without listening. TinyASR works locally; your microphone audio and transcript are not sent to a service. You can also type or use the operating system’s own dictation (its privacy policy applies).</p><p id="db-vc-assets" role="status"></p><div class="db-vc-row"><button id="db-vc-setup" type="button">Enable voice commands (35 MB download)</button><button id="db-vc-remove" type="button">Remove voice download</button></div><div class="db-vc-row"><button id="db-vc-record" type="button" disabled>Listen</button><button id="db-vc-stop" type="button" disabled>Stop listening</button><button id="db-vc-cancel" type="button" disabled>Cancel operation</button></div><p id="db-vc-status" role="status" aria-live="polite"></p><label><input id="db-vc-auto" type="checkbox" style="width:auto"> Run voice commands automatically</label><small style="display:block">Off by default. Resources, search and typed commands still require review. Pause narration before listening; the microphone closes before audio starts.</small><label for="db-vc-text">Command / recognized words</label><input id="db-vc-text" type="text" autocomplete="off" spellcheck="false" maxlength="250" placeholder="Open John chapter three verse sixteen"><div class="db-vc-row"><button id="db-vc-review" type="button">Review command</button><button id="db-vc-run" type="button" disabled>Run reviewed command</button><button id="db-vc-close" type="button">Close</button></div><p id="db-vc-preview" role="status" aria-live="polite"></p><details><summary>Supported commands</summary><ul><li>Open John chapter three verse sixteen; Genesis 1:2</li><li>Next verse / Previous verse (in Study); Next chapter / Previous chapter (in Chapter or Compact)</li><li>Study mode / Chapter mode / Compact mode</li><li>Show MT / Hide LXX; Show original for MT / Hide transliteration for NT</li><li>Set English font size 150 percent / Set two columns</li><li>Search for Immanuel / Open Hebrew calendar / Open manuscripts</li><li>Narrate John 3:16; Play; Pause; Resume; Stop (ordinary reader, including verified ranges)</li></ul><p>Show or hide MT/LXX or the Great Isaiah Scroll where the existing Reading view offers it. Other witness changes, native variant references, physical manuscripts, selected ranges and plans may require the ordinary controls. A command never guesses an ambiguous reference or silently changes a witness.</p></details><details><summary>Recognizer sources and licences</summary><p>TinyASR and its model: Apache 2.0; upstream TelegramMessenger / dkaraush, revision '+pin+'. <a href="https://github.com/dkaraush/tinyasr/tree/'+pin+'" target="_blank" rel="noopener">Pinned source and license</a>. Training-data credit: YODAS v3, CC BY 3.0. Silero VAD: MIT, copyright Silero Team 2020–present. <a href="https://github.com/snakers4/silero-vad" target="_blank" rel="noopener">Silero VAD</a>. The optional download goes directly to the upstream server; DirectBible does not distribute the model or recognizer binary.</p></details>';
 const style=document.createElement('style');style.textContent='#db-voice-command::backdrop{background:#0008}#db-voice-command .db-vc-row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}#db-voice-command input{box-sizing:border-box;width:100%;font-size:1rem;padding:.55rem;color:inherit;background:transparent;border:1px solid currentColor;border-radius:.3rem}#db-voice-command button{min-height:44px}#db-voice-command button:disabled{opacity:.5}#db-voice-command [role=status]{overflow-wrap:anywhere}';document.head.append(style);document.body.append(dialog);
 const licence=document.createElement('details');const licenceHeading=document.createElement('summary');licenceHeading.textContent='Complete recognizer license notices';const licenceBody=document.createElement('pre');licenceBody.style.cssText='white-space:pre-wrap;font-size:.75rem';licenceBody.textContent='DirectBible adaptation of TinyASR upstream web/index.html at '+pin+' (standalone single-thread worker, file API, local command controller).\n\n'+apacheLicense+'\n\nSilero VAD upstream notice:\n'+sileroLicense;licence.append(licenceHeading,licenceBody);dialog.append(licence);
 const get=id=>dialog.querySelector('#db-vc-'+id),status=get('status'),assets=get('assets'),input=get('text'),preview=get('preview'),setup=get('setup'),record=get('record'),stop=get('stop'),cancel=get('cancel'),remove=get('remove'),run=get('run');
@@ -9303,14 +9428,17 @@ get('close').onclick=()=>dialog.close();dialog.addEventListener('cancel',()=>abo
 window.addEventListener('pagehide',()=>{if(quickSession)cancelQuick(false);else abort()});document.addEventListener('visibilitychange',()=>{if(document.hidden){if(quickSession)cancelQuick(false);else if(operation)abort()}});window.addEventListener('hashchange',()=>{if(quickSession&&!quickLocationValid())cancelQuick(false);if(dialog.open)dialog.close()});
 function launch(target){if(!target||target.querySelector('#db-voice-command-launch'))return;const b=target.ownerDocument.createElement('button');b.id='db-voice-command-launch';b.type='button';b.textContent='Voice commands';b.addEventListener('click',()=>void openVoice(b));target.append(b)}
 const homeListen=document.getElementById('db-vc-home-listen');homeListen?.addEventListener('click',()=>void openVoice(homeListen,true));
+const homeOptions=document.getElementById('db-vc-home-options');homeOptions?.addEventListener('click',()=>void openVoice(homeOptions));
 launch(document.querySelector('#db-resources .db-resource-grid'));
 function install(){
  if(quickSession&&(!quickLocationValid()||(operation&&playback())))cancelQuick(false);
  if(reader.hidden)return;const d=reader.contentDocument;
  launch(d?.getElementById('db-settings-tools'));
  const bar=d?.getElementById('db-reading-actions'),narrate=d?.getElementById('db-audio-quick')||d?.getElementById('db-ot-audio-dock');if(!bar||!narrate||narrate.parentElement!==bar)return;
- let b=d.getElementById('db-vc-quick-listen');
- if(!b){
+ let split=d.getElementById('db-vc-quick-split');
+ if(!split){
+  split=d.createElement('div');split.id='db-vc-quick-split';split.className='db-vc-listen-split';split.setAttribute('role','group');split.setAttribute('aria-label','Voice command controls');
+  let b;
   b=d.createElement('button');b.id='db-vc-quick-listen';b.type='button';
   b.setAttribute('aria-label','Listen for voice commands');b.title='Listen for voice commands';
   const ns='http://www.w3.org/2000/svg',svg=d.createElementNS(ns,'svg'),path=d.createElementNS(ns,'path'),label=d.createElement('span');
@@ -9318,8 +9446,12 @@ function install(){
   path.setAttribute('d','M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3ZM5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8');
   path.setAttribute('fill','none');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','2');path.setAttribute('stroke-linecap','round');svg.append(path);label.textContent='Listen';b.append(svg,label);
   b.addEventListener('click',()=>void openVoice(b,true));
+  const options=d.createElement('button');options.id='db-vc-quick-options';options.type='button';options.textContent='▾';
+  options.setAttribute('aria-label','Open voice commands');options.setAttribute('aria-haspopup','dialog');options.title='Open voice commands';
+  options.addEventListener('click',()=>void openVoice(options));
+  split.append(b,options);
  }
- if(narrate.nextElementSibling!==b)narrate.after(b);
+ if(narrate.nextElementSibling!==split)narrate.after(split);
 }
 reader.addEventListener('load',()=>{if(quickSession&&!quickLocationValid())cancelQuick(false);if(dialog.open&&owner?.ownerDocument!==document)dialog.close();install()});setInterval(install,500);
 
