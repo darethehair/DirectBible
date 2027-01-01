@@ -31,11 +31,21 @@ export async function verifyIsaiahScroll(browser,root){
     if(old)await frame.locator(`body:not([data-old-test-document="${nonce}"])`).waitFor({state:'attached'});
    }
    const bring=async n=>{await n.waitFor();await n.scrollIntoViewIfNeeded()};
-   async function check(selected){
+   async function check(selected,{sharedDss=false}={}){
+    if(sharedDss)await frame.locator('#db-dss-reading-dss:checked').waitFor();
     for(const k of modes){
      await frame.locator('#db-reading-'+k+(selected.includes(k)?':checked':':not(:checked)')).waitFor();
      await (k==='scroll'?primary:native(k)).first().waitFor({state:selected.includes(k)?'visible':'hidden'});
-     await layerGroup(k).waitFor({state:selected.includes(k)?'visible':'hidden'});
+     await layerGroup(k).waitFor({state:selected.includes(k)&&(!sharedDss||k==='scroll')?'visible':'hidden'});
+    }
+    if(sharedDss){
+     const shared=frame.locator('#db-dss-controls');await shared.waitFor();
+     assert.equal(await shared.locator('legend').textContent(),'Text layers');
+     assert.equal(await shared.getByRole('checkbox').count(),4);
+     for(const key of ['original','transliteration','literal','direct']){
+      const checked=await shared.locator('input[value="'+key+'"]').isChecked();
+      for(const edition of selected.filter(e=>e!=='scroll'))assert.equal(await layerGroup(edition).locator('input[data-toggle="'+edition+'.'+key+'"]').isChecked(),checked,'Shared native layer '+edition+'.'+key);
+     }
     }
     await page.waitForFunction(v=>new URLSearchParams(location.hash.split('?')[1]).get('witnesses')===v,selected.join(','));
    }
@@ -240,10 +250,24 @@ export async function verifyIsaiahScroll(browser,root){
    assert.deepEqual(new Set(requests.filter(u=>u.includes('/chapters/')).map(u=>u.split('/').pop())),new Set(['1.json','2.json','53.json']));
    // Native MT/LXX English punctuation and linked Scroll phrases share
    // the left margin; a closing punctuation mark never wraps alone.
-   await go('isaiah/53/11','?witnesses=mt,lxx,scroll&dss=1Q8&scrollphoto=off&scrolllayers=original,transliteration,literal,direct');await check(modes);
+   await go('isaiah/53/11','?witnesses=mt,lxx,scroll&dss=1Q8&scrollphoto=off&scrolllayers=original,transliteration,literal,direct');await check(modes,{sharedDss:true});
    const four=verse(53,11);await bring(four);
    await frame.locator('#db-dss-reading-dss:checked').waitFor();
    await frame.locator('.db-dss-supplement:visible').first().waitFor();
+   // Verify the new shared control in a four-witness comparison without
+   // disturbing the independent Great Isaiah Scroll layer selection.
+   const sharedLiteral=frame.locator('#db-dss-controls input[value="literal"]');
+   await sharedLiteral.check();await sharedLiteral.uncheck();
+   for(const edition of ['mt','lxx']){
+    assert.equal(await layerGroup(edition).locator('input[data-toggle="'+edition+'.literal"]').isChecked(),false);
+    await native(edition).first().locator('div[data-layer="literal"]').waitFor({state:'hidden'});
+   }
+   await frame.locator('.db-dss-supplement:visible [data-dss-layer="literal"]').first().waitFor({state:'hidden'});
+   assert.ok(await scrollLiteral.isChecked(),'Great Isaiah Scroll retains its independent literal layer');
+   await four.locator('[data-isaiah-layer="literal"]').waitFor();
+   await sharedLiteral.check();
+   for(const edition of ['mt','lxx'])await native(edition).first().locator('div[data-layer="literal"]').waitFor();
+   await frame.locator('.db-dss-supplement:visible [data-dss-layer="literal"]').first().waitFor();
    const nativeDirect=native('mt').first().locator('div.layer-direct');
    const iniquities=nativeDirect.locator('button[data-token="mt/wlc/Isa/53/11/direct/31"]');
    await iniquities.waitFor();
