@@ -46,6 +46,27 @@ export async function verifyDssReader(browser,root){
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await p.goto(url('#resources/dss?book=Gen'));await p.getByText('Genesis: 314 of 1,533 MT verse labels',{exact:false}).waitFor();
   assert(await p.getByRole('button',{name:'Genesis 1:1',exact:true}).count());assert.equal(await p.getByRole('button',{name:'Genesis 1:30',exact:true}).count(),0);
+  // Clicking a surviving passage reveals the actual witness choices immediately,
+  // rather than hiding them below the full book's passage grid.
+  await p.getByRole('button',{name:'Genesis 1:1',exact:true}).click();
+  const evidence=p.getByRole('heading',{name:'Genesis 1:1 · manuscript evidence'});
+  await evidence.waitFor({state:'visible'});
+  assert.equal(await p.locator('#db-dss-browser .db-dss-passage-grid').isVisible(),false);
+  assert(await evidence.evaluate(e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&document.activeElement===e}));
+  const result=p.getByRole('button',{name:/4Q7.*surviving evidence/}).first();assert(await result.evaluate(e=>e.getBoundingClientRect().top<innerHeight));await result.click();
+  await p.locator('#db-dss-physical-group').waitFor();
+  assert.match(await p.getByRole('link',{name:'Open parallel Bible reader'}).getAttribute('href'),/#ot\/genesis\/1\/1\?/);
+  await p.locator('#db-dss-browser summary').filter({hasText:'Find surviving passages'}).click();
+  await p.getByRole('button',{name:'Genesis 1:1',exact:true}).waitFor({state:'visible'});
+  await p.goto(url('#resources/about'));
+  const about=p.frameLocator('iframe[src*="credits.html"]');
+  await about.getByRole('heading',{name:'Project authorship and reuse'}).waitFor();
+  assert.equal(await about.locator('#dedication p').count(),6);
+  assert.match(await about.locator('#project-authorship').innerText(),/Darethehair/);
+  await about.getByText('MIT software licence and copyright notice',{exact:true}).click();
+  assert.match(await about.locator('#project-authorship pre').innerText(),/Copyright \(c\) 2026–2027 Darethehair/);
+  assert.equal(await about.getByRole('link',{name:'Authorship and software licensing (full notice)'}).getAttribute('href'),'https://github.com/darethehair/DirectBible/blob/main/LICENSE.md');
+
   assert.deepEqual(errors,[]);console.log('DSS mobile actual rooted reader, touch clear, shared route, compact, grouped and physical order pass');
  }finally{await ctx.close()}
  const desktop=await browser.newContext({viewport:{width:1280,height:900},colorScheme:'light'});
