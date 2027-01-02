@@ -1,5 +1,9 @@
 # DirectBible changelog
 
+## [0.3.111] — 2027-01-02
+
+- Upgrade optional English voice-command recognition to the newer TinyASR English model, with verified explicit downloads, offline migration from the existing installed model, and no changes to narration voices or Scripture. Existing voice commands remain usable until the update completes.
+
 ## [0.3.110] — 2027-01-01
 
 - Start scheduled and chronological plan passages with Settings collapsed, including day narration in both Testaments; keep preferences and manual access intact.

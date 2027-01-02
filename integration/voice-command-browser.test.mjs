@@ -13,7 +13,7 @@ export async function verifyVoiceCommands(browser,root){
    const openResource=async()=>{await p.locator('#db-resources #db-voice-command-launch').click();await dlg.waitFor()};
    const openReader=async()=>{const settings=f.locator('#db-settings');await settings.waitFor({state:'attached'});if(!await settings.evaluate(n=>n.open))await settings.locator(':scope>summary').click();await f.locator('#db-settings-tools #db-voice-command-launch').click();await dlg.waitFor()};
    const command=async(text)=>{await dlg.locator('#db-vc-text').fill(text);await dlg.locator('#db-vc-review').click();assert.ok(await dlg.locator('#db-vc-run').isEnabled());await dlg.locator('#db-vc-run').click()};
-   await p.locator('#db-vc-home-listen').click();await dlg.waitFor();await dlg.getByText('Enable voice commands (35 MB download)',{exact:true}).waitFor();
+   await p.locator('#db-vc-home-listen').click();await dlg.waitFor();await dlg.getByText('Enable voice commands (37 MiB download)',{exact:true}).waitFor();
    assert.equal(await p.evaluate(()=>window.dbTestMicRequests),0);
    assert.ok(await dlg.locator('#db-vc-record').isDisabled());assert.equal(external.length,0);
    await dlg.locator('#db-vc-close').click();await dlg.waitFor({state:'hidden'});
@@ -47,6 +47,15 @@ export async function verifyVoiceCommands(browser,root){
    // Simulate only the presence of cached assets and a denied microphone.
    // Nothing is fetched or recognized; genuine inference is a separate test.
    await p.evaluate(async()=>{const pin='c2e03f26442ab2e4b9e14c3919a85eede2f86d84',cache=await caches.open('DirectBible-TinyASR-'+pin);for(const path of ['web/tinyasr.wasm','models/silero_vad.onnx.gz','models/en-ru-uk.tzf.gz'])await cache.put(new URL('voice-model-cache/'+pin+'/'+path,document.baseURI),new Response('fixture'))});
+   // Migration: an existing old download remains usable with no new network request.
+   await f.locator('#db-vc-quick-options').click();await dlg.waitFor();
+   await dlg.getByText('Update English voice commands (37 MiB download)',{exact:true}).waitFor();
+   assert.ok(await dlg.locator('#db-vc-record').isEnabled());assert.equal(await p.evaluate(()=>window.dbTestMicRequests),0);
+   const beforeUpdate=external.length;await dlg.locator('#db-vc-setup').click();
+   await p.waitForFunction(()=>document.querySelector('#db-vc-assets').textContent.includes('Update incomplete.')&&!document.querySelector('#db-vc-record').disabled);
+   assert.equal(external.length,beforeUpdate+1,'failed new download stops before further requests');
+   assert.ok(await dlg.locator('#db-vc-record').isEnabled());
+   await dlg.locator('#db-vc-close').click();await dlg.waitFor({state:'hidden'});
    await listen.click();await dlg.waitFor();await p.waitForFunction(()=>window.dbTestMicRequests===1);await p.waitForFunction(()=>document.querySelector('#db-vc-status').textContent.includes('Test microphone'));
    await dlg.locator('#db-vc-remove').click();await p.waitForFunction(()=>document.querySelector('#db-vc-assets').textContent==='Recognizer removed.');
    await dlg.locator('#db-vc-close').click();await dlg.waitFor({state:'hidden'});
@@ -97,7 +106,7 @@ export async function verifyVoiceCommands(browser,root){
    await openReader();await dlg.locator('#db-vc-text').fill('Open Luke 99:99');await dlg.locator('#db-vc-review').click();assert.ok(await dlg.locator('#db-vc-run').isDisabled());
    assert.match(await p.evaluate(()=>location.hash),/^#ot\/genesis\/1\/2/);
    await dlg.locator('#db-vc-close').click();await dlg.waitFor({state:'hidden'});
-   assert.equal(external.length,1,'typing and native commands never fetch recognizer');
+   assert.equal(external.length,beforeUpdate+1,'typing and native commands never fetch recognizer');
    await p.goto(root,{waitUntil:'domcontentloaded'});await p.locator('#db-vc-home-listen').click();await dlg.waitFor();
    await dlg.locator('#db-vc-text').fill('John three eighteen through sixteen');await dlg.locator('#db-vc-review').click();assert.ok(await dlg.locator('#db-vc-run').isDisabled());
    await command('John three sixteen through eighteen');await p.waitForURL(/#nt\/john\/3\/16-18(?:\?|$)/,{timeout:60000});
@@ -131,13 +140,13 @@ for(const width of [1280,390]){
    // Test-only recognition fixture; exact hash/length rejection is covered
    // by the unmodified independent real integrity tests.
    const nativeDigest=crypto.subtle.digest.bind(crypto.subtle);
-   const fakePins={885977:'feaf674f85b66ff80243397f3c10f103d5eef92ffae277490601ea45af2eb0e7',1936861:'4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13',33400935:'5215d4e6c90b9c119f1267862d83833ba5b6ea9c28c5df4ebefe4265e26f2f53'};
+   const fakePins={1087561:'5affc51b68e54fbfe0038413557565fa387c620930b450ea6370bdfc7f7953a7',1936861:'4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13',35370459:'90099a89382206519d84202a902d818cac6779187932e2b1f4571c48ba314574'};
    Object.defineProperty(crypto.subtle,'digest',{configurable:true,value:async(algorithm,raw)=>{const bytes=new Uint8Array(raw),h=fakePins[bytes.byteLength];if(h&&bytes[0]===0x76&&bytes[1]===0x35)return Uint8Array.from(h.match(/../g),x=>parseInt(x,16)).buffer;return nativeDigest(algorithm,raw)}});
    Object.defineProperty(navigator.mediaDevices,'getUserMedia',{configurable:true,value:async()=>{window.__voiceTest.micRequests++;const ctx=new AudioContext(),stream=ctx.createMediaStreamDestination().stream;for(const track of stream.getTracks()){const orig=track.stop.bind(track);track.stop=()=>{if(track.readyState==='live')window.__voiceTest.stopped++;orig();ctx.close().catch(()=>{})}}return stream}});
    const wav=()=>{const f=new ArrayBuffer(44+16000*2),v=new DataView(f);const a=(i,s)=>{for(let n=0;n<s.length;n++)v.setUint8(i+n,s.charCodeAt(n))};a(0,'RIFF');v.setUint32(4,f.byteLength-8,true);a(8,'WAVE');a(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);a(36,'data');v.setUint32(40,32000,true);return new Blob([f],{type:'audio/wav'})};
    window.MediaRecorder=class{constructor(){this.state='inactive';this.mimeType='audio/wav'}start(){this.state='recording'}stop(){if(this.state!=='recording')return;this.state='inactive';queueMicrotask(()=>{this.ondataavailable?.({data:wav()});this.onstop?.()})}};
    const RealWorker=window.Worker;
-   window.Worker=class extends EventTarget{constructor(url,options){super();if(!String(url).startsWith('blob:'))return new RealWorker(url,options);this.closed=false;window.__voiceTest.workerCalls++}postMessage(m){queueMicrotask(()=>{if(this.closed)return;const emit=data=>this.dispatchEvent(new MessageEvent('message',{data}));if(m.type==='init')emit({type:'ready'});if(m.type==='model')emit({type:'loaded'});if(m.type==='file'){emit({type:'events',ev:[{type:'commit',words:window.__voiceTest.words.split(' ').map(text=>({text,join:false}))}]});emit({type:'filedone'})}})}terminate(){this.closed=true}};
+   window.Worker=class extends EventTarget{constructor(url,options){super();if(!String(url).startsWith('blob:'))return new RealWorker(url,options);this.closed=false;window.__voiceTest.workerCalls++}postMessage(m){queueMicrotask(()=>{if(this.closed)return;const emit=data=>this.dispatchEvent(new MessageEvent('message',{data}));if(m.type==='init')emit({type:'ready'});if(m.type==='model')emit({type:'loaded'});if(m.type==='file'){if(m.lang!=='en-CA'||m.file!=='en.tzf'){emit({type:'error',text:'Wrong new English model or language'});return}emit({type:'events',ev:[{type:'commit',words:window.__voiceTest.words.split(' ').map(text=>({text,join:false}))}]});emit({type:'filedone'})}})}terminate(){this.closed=true}};
   }else document.addEventListener('click',e=>{
    const b=e.target.closest?.('#db-audio-quick,#db-ot-quick-play,#audioStop,#db-ot-listen-dock button');if(!b)return;
    const isStop=b.id==='audioStop'||b.textContent.trim()==='Stop';
@@ -150,7 +159,7 @@ for(const width of [1280,390]){
  const p=await c.newPage(),dlg=p.locator('#db-voice-command'),f=p.frameLocator('#reader');
  await p.goto(root,{waitUntil:'domcontentloaded'});
  // Cache is origin-scoped and deliberately synthetic, not a production bypass.
- await p.evaluate(async()=>{const pin='c2e03f26442ab2e4b9e14c3919a85eede2f86d84',cache=await caches.open('DirectBible-TinyASR-'+pin);for(const [name,size] of [['web/tinyasr.wasm',885977],['models/silero_vad.onnx.gz',1936861],['models/en-ru-uk.tzf.gz',33400935]]){const b=new Uint8Array(size);b[0]=0x76;b[1]=0x35;await cache.put(new URL('voice-model-cache/'+pin+'/'+name,document.baseURI),new Response(b))}});
+ await p.evaluate(async()=>{const pin='e708d1154b5da759ca9badf4d0a34d5949860fa0',cache=await caches.open('DirectBible-TinyASR-'+pin);for(const [name,size] of [['web/tinyasr.wasm',1087561],['models/silero_vad.onnx.gz',1936861],['models/en.tzf.gz',35370459]]){const b=new Uint8Array(size);b[0]=0x76;b[1]=0x35;await cache.put(new URL('voice-model-cache/'+pin+'/'+name,document.baseURI),new Response(b))}});
  const compact=p.locator('#db-vc-quick-status'),quickStop=p.locator('#db-vc-quick-stop');
  const readerSettings=async()=>{const settings=f.locator('#db-settings');if(!await settings.evaluate(n=>n.open))await settings.locator(':scope > summary').click();await f.locator('#db-settings-tools #db-voice-command-launch').click();await dlg.waitFor()};
  const say=async(words,fromHome=false,auto=true)=>{
@@ -260,12 +269,12 @@ export async function verifyQuickFallbacks(browser,root){
    });
    const p=await c.newPage(),dlg=p.locator('#db-voice-command'),quick=p.locator('#db-vc-quick-status'),home=p.locator('#db-vc-home-listen');
    await p.goto(root,{waitUntil:'domcontentloaded'});
-   await p.locator('#db-vc-home-options').click();await dlg.waitFor();await dlg.getByText('Enable voice commands (35 MB download)',{exact:true}).waitFor();assert.equal(await quick.isVisible(),false);assert.equal(await p.evaluate(()=>window.__vcFallback.requests),0);await dlg.locator('#db-vc-close').click();await dlg.waitFor({state:'hidden'});
-   await home.click();await dlg.waitFor();await dlg.getByText('Enable voice commands (35 MB download)',{exact:true}).waitFor();assert.equal(await quick.isVisible(),false);assert.equal(await p.evaluate(()=>window.__vcFallback.requests),0);
+   await p.locator('#db-vc-home-options').click();await dlg.waitFor();await dlg.getByText('Enable voice commands (37 MiB download)',{exact:true}).waitFor();assert.equal(await quick.isVisible(),false);assert.equal(await p.evaluate(()=>window.__vcFallback.requests),0);await dlg.locator('#db-vc-close').click();await dlg.waitFor({state:'hidden'});
+   await home.click();await dlg.waitFor();await dlg.getByText('Enable voice commands (37 MiB download)',{exact:true}).waitFor();assert.equal(await quick.isVisible(),false);assert.equal(await p.evaluate(()=>window.__vcFallback.requests),0);
    await dlg.locator('#db-vc-close').click();await dlg.waitFor({state:'hidden'});
    // Intentional Home tools entry shows the full dialogue even with automatic on.
    await p.locator('#open-resources').click();await p.locator('#db-resources #db-voice-command-launch').click();await dlg.waitFor();assert.equal(await quick.isVisible(),false);assert.equal(await p.evaluate(()=>window.__vcFallback.requests),0);await dlg.locator('#db-vc-close').click();await dlg.waitFor({state:'hidden'});
-   await p.locator('#db-home').click();await home.waitFor();await p.evaluate(async()=>{const pin='c2e03f26442ab2e4b9e14c3919a85eede2f86d84',cache=await caches.open('DirectBible-TinyASR-'+pin);for(const name of ['web/tinyasr.wasm','models/silero_vad.onnx.gz','models/en-ru-uk.tzf.gz'])await cache.put(new URL('voice-model-cache/'+pin+'/'+name,document.baseURI),new Response('test cache presence only'))});
+   await p.locator('#db-home').click();await home.waitFor();await p.evaluate(async()=>{const pin='e708d1154b5da759ca9badf4d0a34d5949860fa0',cache=await caches.open('DirectBible-TinyASR-'+pin);for(const name of ['web/tinyasr.wasm','models/silero_vad.onnx.gz','models/en.tzf.gz'])await cache.put(new URL('voice-model-cache/'+pin+'/'+name,document.baseURI),new Response('test cache presence only'))});
    await home.click();await dlg.waitFor();await dlg.getByText('Test microphone permission denied',{exact:true}).waitFor();assert.equal(await quick.isVisible(),false);assert.equal(await p.evaluate(()=>window.__vcFallback.requests),1);await dlg.locator('#db-vc-close').click();await dlg.waitFor({state:'hidden'});
    // Cancel an explicit nonmodal permission request before browser resolution.
    await p.evaluate(()=>window.__vcFallback.pending=true);await home.click();await quick.waitFor();assert.equal(await dlg.isVisible(),false);await p.waitForFunction(()=>typeof window.__vcResolve==='function');await p.locator('#db-vc-quick-cancel').click();await quick.waitFor({state:'hidden'});await p.evaluate(()=>window.__vcResolve());await p.waitForFunction(()=>window.__vcFallback.stopped===1);assert.equal(await dlg.isVisible(),false);
