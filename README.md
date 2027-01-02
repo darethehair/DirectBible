@@ -12,7 +12,7 @@ Free Bible study · Desktop and mobile · Offline options
 
 Created and maintained by **Darethehair** with assistance from ChatGPT.
 
-**Current verified live version: v0.3.110** · [What's new](https://darethehair.github.io/DirectBible/CHANGELOG.md)
+**Current verified live version: v0.3.111** · [What's new](https://darethehair.github.io/DirectBible/CHANGELOG.md)
 
 </div>
 
@@ -61,7 +61,7 @@ Read the **[Translation Methodology and Principles](docs/TRANSLATION-METHODOLOGY
 ## Project documentation
 
 - [Public release history](https://darethehair.github.io/DirectBible/CHANGELOG.md) · [Development roadmap](docs/DEVELOPMENT-ROADMAP.md)
-- [Developer handoff, verification and release evidence](docs/DEVELOPER-HANDOFF.md) · [Verified live release source](https://github.com/darethehair/DirectBible/tree/a8de7766b6d361fc8ce1b0beb8e7e2ae784d3ccc)
+- [Developer handoff, verification and release evidence](docs/DEVELOPER-HANDOFF.md) · [Verified live release source](https://github.com/darethehair/DirectBible/tree/6a9048ad51c65d7a44112e6903d540a3c71caec8)
 - [Preserved source projects and notices](preservation/README.md) · [NT papyri](docs/NT-PAPYRI.md) · [DSS scope](docs/DSS-EXPANSION.md) · [Voice commands](docs/TINYASR-VOICE-COMMANDS.md)
 - [Historical README and detailed release records](docs/README-ARCHIVE-v0.3.104.md) · [Report an issue](https://github.com/darethehair/DirectBible/issues)
 
